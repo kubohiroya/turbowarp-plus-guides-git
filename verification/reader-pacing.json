@@ -1,18 +1,20 @@
 {
   "ok": true,
   "headless": true,
-  "editorRevision": "b8fd5dbe6a0c4147f0fdb83f510c2c1bc0496f65",
+  "editorRevision": "f91807a9f45decb1c0cb2dc3232a9a8fb67ee591",
   "launchOptions": {
     "twPlusStandardLayout": "1"
   },
   "artifact": {
     "filename": "git-4.0.sb3",
-    "bytes": 5261619,
-    "sha256": "58280fbff51574b3678b3a111a2c24cac3aa26a3a23925a52cf3eb235eda4da2"
+    "bytes": 5262119,
+    "sha256": "e62e3d6e14fde33ef2a37744545a9908edb5936636c4932a3de4303da6be7768"
   },
+  "projectSource": "Local SB3 supplied to the published Editor",
   "checks": [
-    "backdrop-only reading holds with both actors hidden and the cue blinking",
-    "speech holds past the old timeout; clicking the cue and Space each replace one bubble",
-    "quiz and recap are readable without avatars; wrong answer retries and menu navigation still works"
+    "rendered canvas pixels show at least two full-contrast blink transitions while both actors are hidden",
+    "upper-left background, avatar, and Space each advance a single read; holding the pointer down does not skip",
+    "quiz and recap are readable without avatars; wrong answer retries and menu navigation still works",
+    "lower-right click advances while the cue is fully invisible; blank clicks do not choose a menu item"
   ]
 }
