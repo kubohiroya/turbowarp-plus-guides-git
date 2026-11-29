@@ -15,6 +15,6 @@ npm run prepare:app
 npm run build
 ```
 
-固定した公式App 4.0.21のベースSB3とbuilderを使います。上の手順で `story/git.k4.yml`、素材SVG、`docs/work/git-4.0.sb3` と生成記録を再生成できます。
+固定した公式App 4.0.39のベースSB3とbuilderを使います。上の手順で `story/git.k4.yml`、素材SVG、`docs/work/git-4.0.sb3` と生成記録を再生成できます。
 
 素材や出所は [NOTICE.md](NOTICE.md) を参照してください。
