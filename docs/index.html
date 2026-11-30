@@ -36,6 +36,7 @@
 </section>
 <section class="unit" id="snapshot">
 <h2>1. Gitの正体</h2>
+<figure><img src="images/lesson/snapshot.svg" width="480" height="360" loading="lazy" alt="保存・現在の作品フォルダ。コミット・手元の Git 履歴。プッシュ・リモートの Git 履歴。"><figcaption>記録の行き先</figcaption></figure>
 <p>有効な保存形式で書き出してから、Gitで意味のある時点をコミットします。共有先へのpushは、手元で記録されたコミットを送る操作です。</p>
 <ul><li>保存・commit・pushは別の操作</li>
 <li>履歴は、記録した状態と意図を残す</li>
@@ -44,6 +45,7 @@
 </section>
 <section class="unit" id="diff">
 <h2>2. 変更を読む</h2>
+<figure><img src="images/lesson/diff.svg" width="480" height="360" loading="lazy" alt="変更前・星を並べる (5) (60)。変更箇所・2 番目の値だけ。変更後・星を並べる (5) (70)。"><figcaption>変更した引数を読む</figcaption></figure>
 <p>状態は変更のあるファイルや領域を示します。差分は具体的にどの行やブロックが変わったかを示します。SB3の中身を作品フォルダとして展開して扱う環境では、ブロック差分を読めます。</p>
 <ul><li>状態と差分で、何が変わったか確認</li>
 <li>無関係な変更を混ぜない</li>
@@ -52,6 +54,7 @@
 </section>
 <section class="unit" id="stage">
 <h2>3. 記録する範囲</h2>
+<figure><img src="images/lesson/stage.svg" width="480" height="360" loading="lazy" alt="変更したファイル・コードと素材。ステージ・コードだけ選ぶ。コミット・選んだコードの記録。"><figcaption>記録に入れる範囲</figcaption></figure>
 <p>作業中の変更から、次に記録する内容をステージします。ゲームのルールと説明の誤字修正を分けて記録すれば、後から差分を読んで理由を追えます。</p>
 <ul><li>次のcommitへ入れる内容を選ぶ</li>
 <li>ステージ側の差分を確認する</li>
@@ -60,6 +63,7 @@
 </section>
 <section class="unit" id="branch">
 <h2>4. 枝を分けて試す</h2>
+<figure><img src="images/lesson/branch.svg" width="480" height="360" loading="lazy" alt="基点 B・作業前のコミット。main → C・元の作品を続ける。star → D → E・星の改良を試す。"><figcaption>例で見る分岐</figcaption></figure>
 <p>ブランチはコミットを指す名前です。動作する版を保ちながら試作を進めるために、作業用のブランチを切れます。切り替える前に現在のブランチと変更の状態を見ます。</p>
 <ul><li>共通の履歴から、作業の流れを分ける</li>
 <li>今いるブランチを確認する</li>
@@ -68,6 +72,7 @@
 </section>
 <section class="unit" id="merge">
 <h2>5. 合わせる・直す</h2>
+<figure><img src="images/lesson/merge.svg" width="480" height="360" loading="lazy" alt="main の変更・背景の説明。作業ブランチの変更・星の個数。マージ結果・両方を開いて動作確認。"><figcaption>二つの変更を合わせる</figcaption></figure>
 <p>merge後は、競合の有無にかかわらず、残った変更と作品の動作を確かめます。共有した変更を取り消す場合は、取り消しのコミットを新しく残す revert が候補になります。</p>
 <ul><li>自動mergeでも、統合結果を確認する</li>
 <li>競合は意図を読んで解消する</li>
@@ -76,6 +81,7 @@
 </section>
 <section class="unit" id="remote">
 <h2>6. 安全に共有する</h2>
+<figure><img src="images/lesson/remote.svg" width="480" height="360" loading="lazy" alt="fetch・相手の履歴 → 手元に取得。pull・相手の履歴 → 作業へ統合。push・手元の履歴 → 相手へ送る。"><figcaption>矢印で見る同期</figcaption></figure>
 <p>fetchで相手の履歴を取得し、pullで取り込み、pushで自分の変更を送ります。送信先とブランチ、差分、公開範囲を確認し、共有後はレビューを使って変更を見てもらいます。</p>
 <ul><li>fetch・pull・pushの役割を区別する</li>
 <li>送信先と枝、差分を確認して共有</li>
@@ -84,7 +90,7 @@
 </section>
 <section id="references"><h2>参考資料</h2><ul><li><a href="https://git-scm.com/book/ja/v2">Pro Git 日本語版</a></li>
 <li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/features/git/">TurboWarp Plus Editorの作品フォルダとGit</a></li></ul></section>
-<footer><p>Hiroya Kubo · Kamishibai App 4.0.21</p></footer>
+<footer><p>Hiroya Kubo · Kamishibai App 4.0.39</p></footer>
 </main>
 </body>
 </html>

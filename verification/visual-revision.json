@@ -1,0 +1,23 @@
+{
+  "headless": true,
+  "editorRevision": "dc09164e1633a7fe6bd8badafd9bfc91a707ce57",
+  "artifact": {
+    "filename": "git-4.0.sb3",
+    "bytes": 2498496,
+    "sha256": "6187cef92d9af01da58be53d86ecfa97f356e29a597a35ab0a19d5bc0b6f46a7"
+  },
+  "stageVisuals": 6,
+  "observedDialogueCostumes": [
+    "MokoThink",
+    "PuraIdle",
+    "PuraExplain",
+    "MokoIdle",
+    "MokoSurprise",
+    "PuraSurprise",
+    "MokoExplain"
+  ],
+  "checks": [
+    "diagram, read pacing, expression switches",
+    "wrong-answer retry, both celebrations, return to menu"
+  ]
+}
