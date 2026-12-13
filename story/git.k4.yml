@@ -1,1607 +1,1086 @@
+# 各単元の story/lessons/*.k4.yml から生成した通し台本。作品内では直接編集できます。
 kamishibai: "4.0"
-controls:
-  keymaps:
-    production:
-      Space: navigation.nextAction
+variables:
+  title: プラとモコのGit講座
+  summary: 編集・保存・コミット・共有の違いを、星の数を変える小さな作業で学びます。
+scenes:
+  git-snapshot__motivation:
+    - stage: git-snapshot__motivationBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Moko.say:
+        stableId: git-snapshot__want
+        text: 星を並べる個数を変える前の状態へ、あとから戻れるようにしたい。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-snapshot__clarify
+        text: 画面のUndoだけでなく、作業の区切りを名前付きの履歴として残したいのかな？
+        waitFor: advance
+    - Moko.say:
+        stableId: git-snapshot__answer
+        text: そう。保存しただけの状態と、履歴に記録した状態を見分けたい。
+        waitFor: advance
+    - goto: git-snapshot__feature
+  git-snapshot__feature:
+    - stage: git-snapshot__featureBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Pura.say:
+        stableId: git-snapshot__capability
+        text: 編集内容、保存したファイル、コミットに記録した版を区別できます。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-snapshot__feature-0
+        text: また「最終版の最終版3.sb3」が増えた！ 最終版の大家族だよ。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-snapshot__feature-1
+        text: Gitは変更の履歴を扱う道具。いつ、どんな意図で変えたかを、コミットとして残せるんだ。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-snapshot__feature-2
+        text: 保存したら、世界中に作品が公開されるの？
+        waitFor: advance
+    - Pura.say:
+        stableId: git-snapshot__feature-3
+        text: 保存、コミット、共有は別の操作だよ。ローカルにコミットしても、それだけで外へは送られない。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-snapshot__feature-4
+        text: セーブは作業中の状態。コミットは、説明を添えて残す区切りだね。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-snapshot__feature-5
+        text: そう。Gitの履歴は、記録した内容を取り出したり、変更の理由を調べたりする手がかりになる。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-snapshot__feature-6
+        text: Gitがあれば、バックアップは全部いらない？
+        waitFor: advance
+    - Pura.say:
+        stableId: git-snapshot__feature-7
+        text: 未記録の変更や、追跡していないファイルまで守るわけじゃないよ。別の保存先も必要に応じて用意しよう。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-snapshot__feature-8
+        text: SB3はひとまとめのファイル。中身の差分を、行として読めるとは限らないね。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-snapshot__feature-9
+        text: Plusのフォルダー形式なら、ソースや素材を分けて扱える。形式と対応環境を確認し、まず複製した練習作品で試そう。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-snapshot__feature-10
+        text: この講座は説明とクイズで進むよ。ぼくたちが勝手にcommitやpushをすることはないんだ。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-snapshot__how
+        text: 「Gitの正体」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        waitFor: advance
+    - goto: git-snapshot__practice
+  git-snapshot__practice:
+    - stage: git-snapshot__practiceBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Pura.say:
+        stableId: git-snapshot__prepare
+        text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。コードの練習は認証なしでできる。Git操作には、複製した作品をフォルダ形式で開き、Gitを使える状態にしておこう。SB3を開いただけでは、Gitの履歴や差分を使えるとは限らない。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-snapshot__practice-0
+        text: 講座用スプライトのGのかたまりをクリックして、変数「表示した数」が5になることを確認しよう。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-snapshot__practice-1
+        text: この教材を開いたまま、別のタブで練習用の作品フォルダを開き、ファイルメニューから作品を保存するね。フォルダを開くとそのタブの作品が切り替わるので、台本を読むタブと操作するタブを分けよう。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-snapshot__practice-2
+        text: Gitパネルの「ファイルの保存」と「保存のコミット」を見比べよう。保存はファイルへの書き込み、コミットは選んだ保存内容を履歴に記録する操作だよ。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-snapshot__practice-3
+        text: 差分と作者を確認して、練習用のローカル履歴に「星を5個並べる基準版」と記録するね。履歴にできたコミットと、共有先へ送ったかどうかは別々に確認する。
+        waitFor: advance
+    - goto: git-snapshot__more
+  git-snapshot__more:
+    - stage: git-snapshot__moreBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Pura.say:
+        stableId: git-snapshot__question
+        text: |-
+          ローカルのcommitだけで起きることは？
+          A：選んだ状態が手元の履歴に残る
+          B：必ずインターネットへ公開される
+          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-snapshot__explanation
+        text: A。ローカルの履歴に記録されるよ。共有先へ送るpushは別の操作。保存とも区別して覚えよう。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-snapshot__caution-0
+        text: 未保存の編集、未追跡の素材、秘密情報まで自動的に適切に保護・記録されるわけではない。対象の一覧を読む。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-snapshot__caution-1
+        text: 会話を先へ進めてもコミットは作られない。Git操作を試せない環境では、未実施として手順を読み、コードの比較だけ行う。
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        stableId: git-snapshot__takeaway
+        text: |-
+          操作した場所と結果を自分で確かめるね。
+          保存・commit・pushは別の操作
+          履歴は、記録した状態と意図を残す
+          未記録の作業や素材の扱いも確認する
+        waitFor: advance
+    - goto: git-diff__motivation
+  git-diff__motivation:
+    - stage: git-diff__motivationBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Moko.say:
+        stableId: git-diff__want
+        text: 五つの星を六つにしたのに、差分には関係なさそうな変更も出てきた。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-diff__clarify
+        text: 自分が意図した変更と、実行や画面配置で変わった項目を分けたいのかな？
+        waitFor: advance
+    - Moko.say:
+        stableId: git-diff__answer
+        text: うん。個数5から6への変更を見つけて、余分な変更を説明したい。
+        waitFor: advance
+    - goto: git-diff__feature
+  git-diff__feature:
+    - stage: git-diff__featureBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Pura.say:
+        stableId: git-diff__capability
+        text: 一つの数値を変えた前後を、実行結果と保存前後の差分で照合できます。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-diff__feature-0
+        text: コミットの前に、目を閉じて「きっとうまくいった」と念じます！
+        waitFor: advance
+    - Pura.say:
+        stableId: git-diff__feature-1
+        text: 目を開けて。まず何が変わったかを見よう。状態と差分は、作業を理解する入口だよ。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-diff__feature-2
+        text: 上の図は、60を70に変えた例。マイナス行が前、プラス行が後だね。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-diff__feature-3
+        text: そう。これは説明用の図で、今のGitの状態を読み取った表示ではないよ。実際の差分はGit画面で確認しよう。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-diff__feature-4
+        text: 間隔だけを変えたつもりなのに、音の素材も変わっていたら？
+        waitFor: advance
+    - Pura.say:
+        stableId: git-diff__feature-5
+        text: 意図した変更か調べよう。関連のない変更は混ぜず、必要な作業を別の区切りにすると説明しやすい。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-diff__feature-6
+        text: 自動で生成されるファイルが大量にあると、読みたい変更が埋もれそう。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-diff__feature-7
+        text: 何を追跡するかはプロジェクトの方針に合わせよう。素材や生成物を、全部同じ扱いにはしないんだ。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-diff__feature-8
+        text: じゃあ実際のコードで、数値を一つ変えるところから試そう。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-diff__feature-9
+        text: 講座用スプライトの個数だけを5から6へ変え、実行と差分で確かめよう。この会話は変更やコミットの完了を自動判定しないよ。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-diff__how
+        text: 「変更を読む」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        waitFor: advance
+    - goto: git-diff__practice
+  git-diff__practice:
+    - stage: git-diff__practiceBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Pura.say:
+        stableId: git-diff__prepare
+        text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。コードの練習は認証なしでできる。Git操作には、複製した作品をフォルダ形式で開き、Gitを使える状態にしておこう。SB3を開いただけでは、Gitの履歴や差分を使えるとは限らない。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-diff__practice-0
+        text: Gの呼び出し「星を並べる 5 60」の最初の5だけを6へ変更しよう。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-diff__practice-1
+        text: Gのかたまりをクリックし、「表示した数」が6になることと、間隔60が同じことを確認するね。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-diff__practice-2
+        text: Gitパネルの「ファイルの保存」で、変更したスプライトのブロック差分を開こう。数値以外の位置・変数値・画面配置の変化がある場合も区別する。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-diff__practice-3
+        text: 保存後に「保存のコミット」の差分をもう一度読むね。AIや外部エディターが変更した場合は「外部変更あり」の内容を確認し、読み込んだ版で再実行する。
+        waitFor: advance
+    - broadcastMessageAndWait: git-diff__講座の操作を確かめる
+    - goto: git-diff__more
+  git-diff__more:
+    - stage: git-diff__moreBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Pura.say:
+        stableId: git-diff__question
+        text: |-
+          commitの前に確認したいのは？
+          A：変更内容を見ずに全部まとめる
+          B：意図した変更か、状態と差分を見る
+          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-diff__explanation
+        text: B。差分から対象と意図を確かめよう。動作確認も必要で、差分が小さいだけで正しいとは限らないよ。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-diff__caution-0
+        text: 差分を表示できたことは動作確認の代わりにならない。6個になった実行結果も確かめる。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-diff__caution-1
+        text: 外部変更と未保存の編集が重なったら、どちらを残すかを確認する。未保存の内容を無条件に読み直して失わない。
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        stableId: git-diff__takeaway
+        text: |-
+          操作した場所と結果を自分で確かめるね。
+          状態と差分で、何が変わったか確認
+          無関係な変更を混ぜない
+          差分レビューと動作確認を組み合わせる
+        waitFor: advance
+    - goto: git-stage__motivation
+  git-stage__motivation:
+    - stage: git-stage__motivationBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Moko.say:
+        stableId: git-stage__want
+        text: 星の個数の変更と、まだ途中の別の修正を同じ記録に入れそうになった。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-stage__clarify
+        text: 今回の目的に必要な変更だけを、一つのコミットとして取り出したいのかな？
+        waitFor: advance
+    - Moko.say:
+        stableId: git-stage__answer
+        text: そう。必要なコードや素材は落とさず、途中の作業とは分けたい。
+        waitFor: advance
+    - goto: git-stage__feature
+  git-stage__feature:
+    - stage: git-stage__featureBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Pura.say:
+        stableId: git-stage__capability
+        text: コミットに含める変更を選び、関連する素材や説明の不足を確認できます。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-stage__feature-0
+        text: Gitにもステージ？ スプライトが漫才をする場所？
+        waitFor: advance
+    - Pura.say:
+        stableId: git-stage__feature-1
+        text: 同じ言葉でも別物！ Gitのステージは、次のコミットへ入れる内容を準備する場所だよ。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-stage__feature-2
+        text: ファイルを編集しただけでは、まだコミットに入れる準備ができたとは限らないんだね。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-stage__feature-3
+        text: 対象の変更を選び、ステージした内容を確認し、意味のある区切りでコミットする。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-stage__feature-4
+        text: ステージした後、さらに数値を変えた。その変更も勝手に入る？
+        waitFor: advance
+    - Pura.say:
+        stableId: git-stage__feature-5
+        text: 通常は、後の編集は別の未ステージ変更になる。コミット直前には、ステージ側の差分を見よう。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-stage__feature-6
+        text: メッセージは「変更しました」で毎回よい？
+        waitFor: advance
+    - Pura.say:
+        stableId: git-stage__feature-7
+        text: 何を、なぜ変えたかが分かると役に立つ。「星が重ならないよう間隔を広げる」なら意図が伝わるね。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-stage__feature-8
+        text: 一行につき一コミットにすれば、最高に小さい！
+        waitFor: advance
+    - Pura.say:
+        stableId: git-stage__feature-9
+        text: 行数競争じゃないよ。一つの目的として理解し、確認できる単位を考えよう。必要な関連変更は一緒に含める。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-stage__feature-10
+        text: 記録できたら履歴を見て、入れたつもりの変更が入ったか確かめよう！
+        waitFor: advance
+    - Moko.say:
+        stableId: git-stage__how
+        text: 「記録する範囲」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        waitFor: advance
+    - goto: git-stage__practice
+  git-stage__practice:
+    - stage: git-stage__practiceBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Pura.say:
+        stableId: git-stage__prepare
+        text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。コードの練習は認証なしでできる。Git操作には、複製した作品をフォルダ形式で開き、Gitを使える状態にしておこう。SB3を開いただけでは、Gitの履歴や差分を使えるとは限らない。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-stage__practice-0
+        text: 講座用スプライトの個数を5から6へ変更し、実行結果を確認して保存しよう。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-stage__practice-1
+        text: 「保存のコミット」で講座用スプライトの差分を選ぶね。ファイル単位の一覧でも、関連する素材や設定を確認する。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-stage__practice-2
+        text: 今回の変更に必要な項目を選び、関係のない作業中の項目は外そう。選択件数だけでなく、選ばれた差分を読む。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-stage__practice-3
+        text: コミットの説明に目的と確認結果を書いて記録するね。記録後の履歴と残った変更の一覧を読み、意図した範囲になったか確かめる。
+        waitFor: advance
+    - goto: git-stage__more
+  git-stage__more:
+    - stage: git-stage__moreBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Pura.say:
+        stableId: git-stage__question
+        text: |-
+          ステージ後に追加で編集したら？
+          A：ステージ側の差分をもう一度確認する
+          B：追加編集は必ずそのままcommitに入る
+          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-stage__explanation
+        text: A。コミットに入るのは準備した内容。未ステージの変更と分けて、直前の対象を確認しよう。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-stage__caution-0
+        text: 部分的に選ぶと、コードと必要な素材が別々になって動かない版を作る場合がある。依存する変更を一緒に確認する。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-stage__caution-1
+        text: 保存・選択・コミットは別の段階。ボタン名だけでGit一般のステージ操作と完全に同じだと決めつけず、Editorの対象一覧を見る。
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        stableId: git-stage__takeaway
+        text: |-
+          操作した場所と結果を自分で確かめるね。
+          次のcommitへ入れる内容を選ぶ
+          ステージ側の差分を確認する
+          一つの目的と、その理由を記録する
+        waitFor: advance
+    - goto: git-branch__motivation
+  git-branch__motivation:
+    - stage: git-branch__motivationBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Moko.say:
+        stableId: git-branch__want
+        text: 間隔を変える案を試しながら、元の版も残したい。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-branch__clarify
+        text: 同時に別の作品を開くことより、試した履歴を別の枝で管理したいのかな？
+        waitFor: advance
+    - Moko.say:
+        stableId: git-branch__answer
+        text: そう。今どの枝を編集しているかも分かるようにしたい。
+        waitFor: advance
+    - goto: git-branch__feature
+  git-branch__feature:
+    - stage: git-branch__featureBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Pura.say:
+        stableId: git-branch__capability
+        text: 作業前の変更を整理してから枝を作り、現在の枝と比較元を確認できます。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-branch__feature-0
+        text: 新しい演出を試したい。でも、元の作品も見失いたくない！
+        waitFor: advance
+    - Pura.say:
+        stableId: git-branch__feature-1
+        text: ブランチで作業の流れを分けられる。共通の履歴から別の変更を重ね、あとで統合を考えよう。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-branch__feature-2
+        text: 枝を作ると、全ファイルが別の箱に丸ごとコピーされるの？
+        waitFor: advance
+    - Pura.say:
+        stableId: git-branch__feature-3
+        text: Gitのブランチは、あるコミットを指す名前として考えるとよいよ。新しいコミットで、その指す先が進む。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-branch__feature-4
+        text: 名前は「星の改良」みたいに目的を示すと分かりやすいね。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-branch__feature-5
+        text: 実際の命名規則はチームに合わせよう。作業を始める前に、今いるブランチを確認する習慣も大切だ。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-branch__feature-6
+        text: 未コミットの変更があるけど、とにかく切り替えれば大丈夫？
+        waitFor: advance
+    - Pura.say:
+        stableId: git-branch__feature-7
+        text: 切り替えが止められる場合も、変更が持ち越される場合もある。先に状態を確認し、保存や記録の方針を決めよう。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-branch__feature-8
+        text: 履歴と作業中のファイルは、いつも同じ話ではないんだね。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-branch__feature-9
+        text: うん。どの枝で、どの変更を作っているかを意識すると、後から追いやすくなるよ。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-branch__how
+        text: 「枝を分けて試す」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        waitFor: advance
+    - goto: git-branch__practice
+  git-branch__practice:
+    - stage: git-branch__practiceBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Pura.say:
+        stableId: git-branch__prepare
+        text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。コードの練習は認証なしでできる。Git操作には、複製した作品をフォルダ形式で開き、Gitを使える状態にしておこう。SB3を開いただけでは、Gitの履歴や差分を使えるとは限らない。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-branch__practice-0
+        text: 現在の変更を保存・記録し、Gitパネルで現在のブランチ名と最新コミットを確認しよう。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-branch__practice-1
+        text: 「PRを作成」のローカルブランチから、練習用に「practice/star-spacing」のような枝を作るね。作成元の枝とコミットを控える。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-branch__practice-2
+        text: 講座用スプライトの間隔60を50に変え、Gのかたまりを実行して星の数は5のままか確認しよう。差分を読んで、この枝に記録する。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-branch__practice-3
+        text: 枝を切り替える前に未保存・未コミットの変更を調べるね。切り替え後は、枝名だけでなく読み込まれた作品の間隔も確認する。
+        waitFor: advance
+    - goto: git-branch__more
+  git-branch__more:
+    - stage: git-branch__moreBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Pura.say:
+        stableId: git-branch__question
+        text: |-
+          ブランチを切り替える前の習慣は？
+          A：現在の枝と未記録の変更を確認
+          B：ファイルは必ず全部コピーされると考える
+          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-branch__explanation
+        text: A。現在地と作業状態を確認しよう。ブランチの履歴と、未コミットの作業を混同しないことが大切だよ。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-branch__caution-0
+        text: ブランチを作っても、通常は別フォルダが丸ごと作られるわけではない。作業ツリーの状態と履歴を区別する。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-branch__caution-1
+        text: 未記録の作業を残したままの切り替えは、拒否されたり変更を持ち越したりする場合がある。削除や強制操作で解決せず、保存先を確かめる。
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        stableId: git-branch__takeaway
+        text: |-
+          操作した場所と結果を自分で確かめるね。
+          共通の履歴から、作業の流れを分ける
+          今いるブランチを確認する
+          未コミットの変更を把握して切り替える
+        waitFor: advance
+    - goto: git-merge__motivation
+  git-merge__motivation:
+    - stage: git-merge__motivationBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Moko.say:
+        stableId: git-merge__want
+        text: 二つの枝の変更を合わせたら、競合がなくても動きが変わりそう。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-merge__clarify
+        text: 文字上の競合だけでなく、星の数や間隔の組み合わせも確認したいのかな？
+        waitFor: advance
+    - Moko.say:
+        stableId: git-merge__answer
+        text: そう。どの版へ何を取り込んだかと、取り込んだ後の動きを確かめたい。
+        waitFor: advance
+    - goto: git-merge__feature
+  git-merge__feature:
+    - stage: git-merge__featureBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Pura.say:
+        stableId: git-merge__capability
+        text: 取り込み元と取り込み先を確認し、統合後の作品を実行して確かめられます。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-merge__feature-0
+        text: 別の枝を合わせよう。Gitがあるから、作品の意味も全部理解してくれるよね？
+        waitFor: advance
+    - Pura.say:
+        stableId: git-merge__feature-1
+        text: 文字として合わせられても、意図や動作まで保証しないよ。統合後には差分と動作を確認しよう。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-merge__feature-2
+        text: 同じ場所を違う内容に変えると、競合になることがあるんだね。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-merge__feature-3
+        text: 両方の目的を読み、最終的にどんな状態にするか決める。片方を機械的に選べば正解とは限らない。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-merge__feature-4
+        text: 競合の印を消しただけで、仕事が終わった気になりそう！
+        waitFor: advance
+    - Pura.say:
+        stableId: git-merge__feature-5
+        text: 必要な内容が残っているか確かめ、関連する処理も試そう。解消と動作確認はセットだよ。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-merge__feature-6
+        text: 公開したコミットに間違いを見つけたら、過去を消せばよい？
+        waitFor: advance
+    - Pura.say:
+        stableId: git-merge__feature-7
+        text: 共有済みの履歴を勝手に書き換えると、他の人に影響する。打ち消す変更を新たに記録するrevertも選択肢になる。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-merge__feature-8
+        text: 履歴を消すのと、変更を打ち消して履歴を残すのは、違う操作だね。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-merge__feature-9
+        text: 修正方法は状況とチームの方針に合わせよう。分からない状態で破壊的な操作を連打せず、差分を確かめるんだ。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-merge__how
+        text: 「合わせる・直す」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        waitFor: advance
+    - goto: git-merge__practice
+  git-merge__practice:
+    - stage: git-merge__practiceBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Pura.say:
+        stableId: git-merge__prepare
+        text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。コードの練習は認証なしでできる。Git操作には、複製した作品をフォルダ形式で開き、Gitを使える状態にしておこう。SB3を開いただけでは、Gitの履歴や差分を使えるとは限らない。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-merge__practice-0
+        text: 取り込み先の枝と、取り込み元の枝の差分を読むところから始めよう。個数と間隔など、期待する統合後の値を先に書く。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-merge__practice-1
+        text: 競合が出たら、両方の変更の目的を読んで解決するね。どちらかを丸ごと採用するだけで正しいとは決めない。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-merge__practice-2
+        text: 統合できたら作品を再読み込みし、実際に開いた枝とコミットを確認しよう。講座用スプライトのGのかたまりを実行し、期待する数と間隔を照合する。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-merge__practice-3
+        text: GitHubのPRを使う場合は、マージ済み表示と取り込み先のコミットを確認するね。手元でも取り込み先へ切り替えて更新し、Editorが表示している版で同じ確認を行う。
+        waitFor: advance
+    - goto: git-merge__more
+  git-merge__more:
+    - stage: git-merge__moreBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Pura.say:
+        stableId: git-merge__question
+        text: |-
+          競合を解消した後に必要なのは？
+          A：印が消えたら、動作は必ず正しい
+          B：意図した内容と動作を確認する
+          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-merge__explanation
+        text: B。競合の印を消すだけでは十分ではないね。統合した結果が、両方の目的を満たすか確かめよう。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-merge__caution-0
+        text: マージ済みでも、開いたままのEditorが自動的にその版を表示するとは限らない。ブランチ・コミット・読み込んだ作品を揃える。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-merge__caution-1
+        text: この講座は共有先へのマージを自動実行しない。共同作業の公開操作は、対象と差分を相手と確認してから行う。
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        stableId: git-merge__takeaway
+        text: |-
+          操作した場所と結果を自分で確かめるね。
+          自動mergeでも、統合結果を確認する
+          競合は意図を読んで解消する
+          共有済み履歴の修正方法を慎重に選ぶ
+        waitFor: advance
+    - goto: git-remote__motivation
+  git-remote__motivation:
+    - stage: git-remote__motivationBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Moko.say:
+        stableId: git-remote__want
+        text: 手元の変更をGitHubへ送りたいけれど、別のアカウントや枝に送りそうで不安。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-remote__clarify
+        text: 送る内容・相手先・実行するアカウントを、送る前に確かめたいのかな？
+        waitFor: advance
+    - Moko.say:
+        stableId: git-remote__answer
+        text: うん。接続できたことと、送信が完了したことも分けて確認したい。
+        waitFor: advance
+    - goto: git-remote__feature
+  git-remote__feature:
+    - stage: git-remote__featureBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Pura.say:
+        stableId: git-remote__capability
+        text: 取得・取り込み・送信を区別し、共有先と送信者を確認して作業できます。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-remote__feature-0
+        text: リモートって、遠くからエアコンを操作するやつ？
+        waitFor: advance
+    - Pura.say:
+        stableId: git-remote__feature-1
+        text: それはリモコン。Gitでは共有先のリポジトリ。GitHubはその置き場所を提供するサービスの一つだよ。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-remote__feature-2
+        text: fetchで履歴を取り寄せて、相手の変更を調べる。pullは統合も行うんだね。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-remote__feature-3
+        text: そう。pullでどう統合するかは設定や指定による。実行前に現在の枝と作業状態を確認しよう。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-remote__feature-4
+        text: pushすれば、自分のコミットが共有先へ送られる。コミット前のファイル全部が送られるわけじゃないね。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-remote__feature-5
+        text: 送信先と枝を確かめよう。共有前に差分を読み、必要な動作確認を行い、チームならレビューを依頼する。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-remote__feature-6
+        text: パスワードも作品の素材と一緒に記録しておけば、便利そう！
+        waitFor: advance
+    - Pura.say:
+        stableId: git-remote__feature-7
+        text: それは記録しない。秘密情報を履歴へ入れると、後でファイルを消しただけでは過去の記録に残る場合がある。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-remote__feature-8
+        text: .gitignoreに書けば、すでに追跡中の秘密まで自動で消える？
+        waitFor: advance
+    - Pura.say:
+        stableId: git-remote__feature-9
+        text: 消えないよ。ignoreは主に未追跡ファイルを扱う設定。漏えいした秘密は失効・再発行など、別の対応も必要になる。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-remote__feature-10
+        text: まず手元で、小さく記録して、変更を読めるようにする。Gitは制作の相談相手になりそう！
+        waitFor: advance
+    - Moko.say:
+        stableId: git-remote__how
+        text: 「安全に共有する」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        waitFor: advance
+    - goto: git-remote__practice
+  git-remote__practice:
+    - stage: git-remote__practiceBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Pura.say:
+        stableId: git-remote__prepare
+        text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。コードの練習は認証なしでできる。Git操作には、複製した作品をフォルダ形式で開き、Gitを使える状態にしておこう。SB3を開いただけでは、Gitの履歴や差分を使えるとは限らない。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-remote__practice-0
+        text: GitHub接続を使えるWeb版やDesktop版で、選択中のアカウントと名前・メールを確認しよう。読み取り用の接続と、pushを許可した接続を区別する。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-remote__practice-1
+        text: Gitパネルで共有先のowner/repository、現在の枝、送信先の枝を読むね。送るコミットに秘密情報や不要な素材がないか差分も確認する。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-remote__practice-2
+        text: まずfetchで共有先の情報を取得しよう。pullはその内容を手元へ取り込む操作なので、未保存の変更と履歴の分岐を確認してから行う。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-remote__practice-3
+        text: 送信する場合は対象と内容を確認してpushするね。結果の履歴やPRで届いたコミットを確認し、失敗時は原因を読んでから再試行する。接続済み表示だけを成功の証拠にしない。
+        waitFor: advance
+    - goto: git-remote__more
+  git-remote__more:
+    - stage: git-remote__moreBoard
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Pura.say:
+        stableId: git-remote__question
+        text: |-
+          共有前の確認として正しいのは？
+          A：送信先・枝・差分・秘密の混入を確認
+          B：追跡中の秘密もignoreだけで完全に消える
+          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-remote__explanation
+        text: A。共有する対象を確認しよう。履歴に入れた秘密は、ignoreや現在のファイル削除だけでは消えない場合があるよ。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-remote__caution-0
+        text: アカウントを切り替えても過去のコミットの作者は変わらない。ペア作業中の代表者・ドライバー・送信するアカウントも区別する。
+        waitFor: advance
+    - Moko.say:
+        stableId: git-remote__caution-1
+        text: サインアウトは保存済みの作品や過去のコミットの削除ではない。Editorの接続解除とGitHub側の認可・トークンの失効も別の操作。
+        waitFor: advance
+    - Pura.say:
+        stableId: git-remote__caution-2
+        text: AIに変更を頼む場合も、対象ファイルと受け入れ条件を指定し、差分・保存・再実行を確認する。pushや公開を依頼したかどうかは別に判断する。
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        stableId: git-remote__takeaway
+        text: |-
+          操作した場所と結果を自分で確かめるね。
+          fetch・pull・pushの役割を区別する
+          送信先と枝、差分を確認して共有
+          秘密を履歴へ入れない
+        waitFor: advance
 assets:
-  PuraIdle:
-    kind: costume
-    target: Pura
-    name: PuraIdle
   PuraExplain:
     kind: costume
     target: Pura
     name: PuraExplain
-  PuraThink:
-    kind: costume
-    target: Pura
-    name: PuraThink
-  PuraSurprise:
-    kind: costume
-    target: Pura
-    name: PuraSurprise
-  PuraCelebrate:
-    kind: costume
-    target: Pura
-    name: PuraCelebrate
-  MokoIdle:
-    kind: costume
-    target: Moko
-    name: MokoIdle
-  MokoExplain:
-    kind: costume
-    target: Moko
-    name: MokoExplain
   MokoThink:
     kind: costume
     target: Moko
     name: MokoThink
-  MokoSurprise:
-    kind: costume
-    target: Moko
-    name: MokoSurprise
   MokoCelebrate:
     kind: costume
     target: Moko
     name: MokoCelebrate
-  Unit1:
-    kind: costume
-    file: assets/Unit1.svg
-    target: Unit1
-  Unit2:
-    kind: costume
-    file: assets/Unit2.svg
-    target: Unit2
-  Unit3:
-    kind: costume
-    file: assets/Unit3.svg
-    target: Unit3
-  Unit4:
-    kind: costume
-    file: assets/Unit4.svg
-    target: Unit4
-  Unit5:
-    kind: costume
-    file: assets/Unit5.svg
-    target: Unit5
-  Unit6:
-    kind: costume
-    file: assets/Unit6.svg
-    target: Unit6
-  AnswerA:
-    kind: costume
-    file: assets/AnswerA.svg
-    target: AnswerA
-  AnswerB:
-    kind: costume
-    file: assets/AnswerB.svg
-    target: AnswerB
-  NextUnit:
-    kind: costume
-    file: assets/NextUnit.svg
-    target: NextUnit
-  Menu:
-    kind: costume
-    file: assets/Menu.svg
-    target: Menu
-  AdvanceCue:
-    kind: costume
-    file: assets/AdvanceCue.svg
-    target: AdvanceCue
-  gitMenu:
+  git-snapshot__motivationBoard:
     kind: backdrop
-    file: assets/gitMenu.svg
-  gitButton1:
-    kind: costume
-    file: assets/gitButton1.svg
-    target: Unit1
-  gitButton2:
-    kind: costume
-    file: assets/gitButton2.svg
-    target: Unit2
-  gitButton3:
-    kind: costume
-    file: assets/gitButton3.svg
-    target: Unit3
-  gitButton4:
-    kind: costume
-    file: assets/gitButton4.svg
-    target: Unit4
-  gitButton5:
-    kind: costume
-    file: assets/gitButton5.svg
-    target: Unit5
-  gitButton6:
-    kind: costume
-    file: assets/gitButton6.svg
-    target: Unit6
-  Figure_git_snapshot:
+    name: git-snapshot__motivation
+  git-snapshot__featureBoard:
     kind: backdrop
-    file: assets/Figure_git_snapshot.svg
-  Board_git_snapshot:
+    name: git-snapshot__feature
+  git-snapshot__practiceBoard:
     kind: backdrop
-    file: assets/Board_git_snapshot.svg
-  Quiz_git_snapshot:
+    name: git-snapshot__practice
+  git-snapshot__moreBoard:
     kind: backdrop
-    file: assets/Quiz_git_snapshot.svg
-  Recap_git_snapshot:
+    name: git-snapshot__more
+  git-diff__motivationBoard:
     kind: backdrop
-    file: assets/Recap_git_snapshot.svg
-  Figure_git_diff:
+    name: git-diff__motivation
+  git-diff__featureBoard:
     kind: backdrop
-    file: assets/Figure_git_diff.svg
-  Board_git_diff:
+    name: git-diff__feature
+  git-diff__practiceBoard:
     kind: backdrop
-    file: assets/Board_git_diff.svg
-  Quiz_git_diff:
+    name: git-diff__practice
+  git-diff__moreBoard:
     kind: backdrop
-    file: assets/Quiz_git_diff.svg
-  Recap_git_diff:
+    name: git-diff__more
+  git-stage__motivationBoard:
     kind: backdrop
-    file: assets/Recap_git_diff.svg
-  Figure_git_stage:
+    name: git-stage__motivation
+  git-stage__featureBoard:
     kind: backdrop
-    file: assets/Figure_git_stage.svg
-  Board_git_stage:
+    name: git-stage__feature
+  git-stage__practiceBoard:
     kind: backdrop
-    file: assets/Board_git_stage.svg
-  Quiz_git_stage:
+    name: git-stage__practice
+  git-stage__moreBoard:
     kind: backdrop
-    file: assets/Quiz_git_stage.svg
-  Recap_git_stage:
+    name: git-stage__more
+  git-branch__motivationBoard:
     kind: backdrop
-    file: assets/Recap_git_stage.svg
-  Figure_git_branch:
+    name: git-branch__motivation
+  git-branch__featureBoard:
     kind: backdrop
-    file: assets/Figure_git_branch.svg
-  Board_git_branch:
+    name: git-branch__feature
+  git-branch__practiceBoard:
     kind: backdrop
-    file: assets/Board_git_branch.svg
-  Quiz_git_branch:
+    name: git-branch__practice
+  git-branch__moreBoard:
     kind: backdrop
-    file: assets/Quiz_git_branch.svg
-  Recap_git_branch:
+    name: git-branch__more
+  git-merge__motivationBoard:
     kind: backdrop
-    file: assets/Recap_git_branch.svg
-  Figure_git_merge:
+    name: git-merge__motivation
+  git-merge__featureBoard:
     kind: backdrop
-    file: assets/Figure_git_merge.svg
-  Board_git_merge:
+    name: git-merge__feature
+  git-merge__practiceBoard:
     kind: backdrop
-    file: assets/Board_git_merge.svg
-  Quiz_git_merge:
+    name: git-merge__practice
+  git-merge__moreBoard:
     kind: backdrop
-    file: assets/Quiz_git_merge.svg
-  Recap_git_merge:
+    name: git-merge__more
+  git-remote__motivationBoard:
     kind: backdrop
-    file: assets/Recap_git_merge.svg
-  Figure_git_remote:
+    name: git-remote__motivation
+  git-remote__featureBoard:
     kind: backdrop
-    file: assets/Figure_git_remote.svg
-  Board_git_remote:
+    name: git-remote__feature
+  git-remote__practiceBoard:
     kind: backdrop
-    file: assets/Board_git_remote.svg
-  Quiz_git_remote:
+    name: git-remote__practice
+  git-remote__moreBoard:
     kind: backdrop
-    file: assets/Quiz_git_remote.svg
-  Recap_git_remote:
-    kind: backdrop
-    file: assets/Recap_git_remote.svg
+    name: git-remote__more
 actors:
-  Pura: PuraIdle
-  Moko: MokoIdle
-  Unit1: Unit1
-  Unit2: Unit2
-  Unit3: Unit3
-  Unit4: Unit4
-  Unit5: Unit5
-  Unit6: Unit6
-  AnswerA: AnswerA
-  AnswerB: AnswerB
-  NextUnit: NextUnit
-  Menu: Menu
-  AdvanceCue: AdvanceCue
+  Pura: PuraExplain
+  Moko: MokoThink
 cover:
-  backdrop: gitMenu
-scenes:
-  menu:
-    - stage: gitMenu
-    - Unit1.hide: {}
-    - Unit2.hide: {}
-    - Unit3.hide: {}
-    - Unit4.hide: {}
-    - Unit5.hide: {}
-    - Unit6.hide: {}
-    - AnswerA.hide: {}
-    - AnswerB.hide: {}
-    - NextUnit.hide: {}
-    - Menu.hide: {}
-    - AdvanceCue.hide: {}
-    - Pura.hide: {}
-    - Moko.hide: {}
-    - Unit1.show:
-        skin: gitButton1
-        x: -112
-        y: 55
-        scale: 100
-    - Unit2.show:
-        skin: gitButton2
-        x: 112
-        y: 55
-        scale: 100
-    - Unit3.show:
-        skin: gitButton3
-        x: -112
-        y: -12
-        scale: 100
-    - Unit4.show:
-        skin: gitButton4
-        x: 112
-        y: -12
-        scale: 100
-    - Unit5.show:
-        skin: gitButton5
-        x: -112
-        y: -79
-        scale: 100
-    - Unit6.show:
-        skin: gitButton6
-        x: 112
-        y: -79
-        scale: 100
-    - broadcastMessageAndWait: choice:git_menu
-    - goto: menu
-  snapshot_intro:
-    - stage: Figure_git_snapshot
-    - Unit1.hide: {}
-    - Unit2.hide: {}
-    - Unit3.hide: {}
-    - Unit4.hide: {}
-    - Unit5.hide: {}
-    - Unit6.hide: {}
-    - AnswerA.hide: {}
-    - AnswerB.hide: {}
-    - NextUnit.hide: {}
-    - Menu.hide: {}
-    - AdvanceCue.hide: {}
-    - Pura.hide: {}
-    - Moko.hide: {}
-    - AdvanceCue.show:
-        skin: AdvanceCue
-        x: 220
-        y: -151
-        scale: 100
-    - broadcastMessageAndWait: reading:0
-    - broadcastMessageAndWait: reading:clear
-    - AdvanceCue.hide: {}
-    - stage: Board_git_snapshot
-    - Pura.show:
-        skin: PuraIdle
-        x: -135
-        y: -110
-        scale: 30
-    - Moko.show:
-        skin: MokoIdle
-        x: 135
-        y: -110
-        scale: 30
-    - AdvanceCue.show:
-        skin: AdvanceCue
-        x: 220
-        y: -151
-        scale: 100
-    - Moko.show:
-        skin: MokoThink
-        x: 135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:1
-    - broadcastMessageAndWait: reading:clear
-    - Pura.show:
-        skin: PuraExplain
-        x: -135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:2
-    - broadcastMessageAndWait: reading:clear
-    - Moko.show:
-        skin: MokoThink
-        x: 135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:3
-    - broadcastMessageAndWait: reading:clear
-    - Pura.show:
-        skin: PuraExplain
-        x: -135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:4
-    - broadcastMessageAndWait: reading:clear
-    - Moko.show:
-        skin: MokoIdle
-        x: 135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:5
-    - broadcastMessageAndWait: reading:clear
-    - Pura.show:
-        skin: PuraExplain
-        x: -135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:6
-    - broadcastMessageAndWait: reading:clear
-    - Moko.show:
-        skin: MokoThink
-        x: 135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:7
-    - broadcastMessageAndWait: reading:clear
-    - Pura.show:
-        skin: PuraExplain
-        x: -135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:8
-    - broadcastMessageAndWait: reading:clear
-    - Moko.show:
-        skin: MokoIdle
-        x: 135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:9
-    - broadcastMessageAndWait: reading:clear
-    - Pura.show:
-        skin: PuraExplain
-        x: -135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:10
-    - broadcastMessageAndWait: reading:clear
-    - Moko.show:
-        skin: MokoExplain
-        x: 135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:11
-    - broadcastMessageAndWait: reading:clear
-    - AdvanceCue.hide: {}
-    - goto: snapshot_quiz
-  snapshot_quiz:
-    - stage: Quiz_git_snapshot
-    - Unit1.hide: {}
-    - Unit2.hide: {}
-    - Unit3.hide: {}
-    - Unit4.hide: {}
-    - Unit5.hide: {}
-    - Unit6.hide: {}
-    - AnswerA.hide: {}
-    - AnswerB.hide: {}
-    - NextUnit.hide: {}
-    - Menu.hide: {}
-    - AdvanceCue.hide: {}
-    - Pura.hide: {}
-    - Moko.hide: {}
-    - AnswerA.show:
-        skin: AnswerA
-        x: -112
-        y: -57
-        scale: 100
-    - AnswerB.show:
-        skin: AnswerB
-        x: 112
-        y: -57
-        scale: 100
-    - broadcastMessageAndWait: choice:git_snapshot_quiz
-    - goto: snapshot_quiz
-  snapshot_retry:
-    - stage: Quiz_git_snapshot
-    - Unit1.hide: {}
-    - Unit2.hide: {}
-    - Unit3.hide: {}
-    - Unit4.hide: {}
-    - Unit5.hide: {}
-    - Unit6.hide: {}
-    - AnswerA.hide: {}
-    - AnswerB.hide: {}
-    - NextUnit.hide: {}
-    - Menu.hide: {}
-    - AdvanceCue.hide: {}
-    - Pura.hide: {}
-    - Moko.hide: {}
-    - AdvanceCue.show:
-        skin: AdvanceCue
-        x: 220
-        y: -151
-        scale: 100
-    - Pura.show:
-        skin: PuraThink
-        x: -135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:12
-    - broadcastMessageAndWait: reading:clear
-    - AdvanceCue.hide: {}
-    - goto: snapshot_quiz
-  snapshot_yes:
-    - stage: Recap_git_snapshot
-    - Unit1.hide: {}
-    - Unit2.hide: {}
-    - Unit3.hide: {}
-    - Unit4.hide: {}
-    - Unit5.hide: {}
-    - Unit6.hide: {}
-    - AnswerA.hide: {}
-    - AnswerB.hide: {}
-    - NextUnit.hide: {}
-    - Menu.hide: {}
-    - AdvanceCue.hide: {}
-    - Pura.hide: {}
-    - Moko.hide: {}
-    - AdvanceCue.show:
-        skin: AdvanceCue
-        x: 220
-        y: -151
-        scale: 100
-    - broadcastMessageAndWait: reading:0
-    - broadcastMessageAndWait: reading:clear
-    - AdvanceCue.hide: {}
-    - Moko.show:
-        skin: MokoCelebrate
-        x: 135
-        y: -110
-        scale: 30
-    - AdvanceCue.show:
-        skin: AdvanceCue
-        x: 220
-        y: -151
-        scale: 100
-    - Pura.show:
-        skin: PuraCelebrate
-        x: -135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:13
-    - broadcastMessageAndWait: reading:clear
-    - AdvanceCue.hide: {}
-    - Pura.hide: {}
-    - Moko.hide: {}
-    - Menu.show:
-        skin: Menu
-        x: 112
-        y: -57
-        scale: 100
-    - NextUnit.show:
-        skin: NextUnit
-        x: -112
-        y: -57
-        scale: 100
-    - broadcastMessageAndWait: choice:git_snapshot_yes
-    - goto: menu
-  diff_intro:
-    - stage: Figure_git_diff
-    - Unit1.hide: {}
-    - Unit2.hide: {}
-    - Unit3.hide: {}
-    - Unit4.hide: {}
-    - Unit5.hide: {}
-    - Unit6.hide: {}
-    - AnswerA.hide: {}
-    - AnswerB.hide: {}
-    - NextUnit.hide: {}
-    - Menu.hide: {}
-    - AdvanceCue.hide: {}
-    - Pura.hide: {}
-    - Moko.hide: {}
-    - AdvanceCue.show:
-        skin: AdvanceCue
-        x: 220
-        y: -151
-        scale: 100
-    - broadcastMessageAndWait: reading:0
-    - broadcastMessageAndWait: reading:clear
-    - AdvanceCue.hide: {}
-    - stage: Board_git_diff
-    - Pura.show:
-        skin: PuraIdle
-        x: -135
-        y: -110
-        scale: 30
-    - Moko.show:
-        skin: MokoIdle
-        x: 135
-        y: -110
-        scale: 30
-    - AdvanceCue.show:
-        skin: AdvanceCue
-        x: 220
-        y: -151
-        scale: 100
-    - Moko.show:
-        skin: MokoThink
-        x: 135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:14
-    - broadcastMessageAndWait: reading:clear
-    - Pura.show:
-        skin: PuraExplain
-        x: -135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:15
-    - broadcastMessageAndWait: reading:clear
-    - Moko.show:
-        skin: MokoIdle
-        x: 135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:16
-    - broadcastMessageAndWait: reading:clear
-    - Pura.show:
-        skin: PuraExplain
-        x: -135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:17
-    - broadcastMessageAndWait: reading:clear
-    - Moko.show:
-        skin: MokoThink
-        x: 135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:18
-    - broadcastMessageAndWait: reading:clear
-    - Pura.show:
-        skin: PuraExplain
-        x: -135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:19
-    - broadcastMessageAndWait: reading:clear
-    - Moko.show:
-        skin: MokoIdle
-        x: 135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:20
-    - broadcastMessageAndWait: reading:clear
-    - Pura.show:
-        skin: PuraExplain
-        x: -135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:21
-    - broadcastMessageAndWait: reading:clear
-    - Moko.show:
-        skin: MokoExplain
-        x: 135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:22
-    - broadcastMessageAndWait: reading:clear
-    - Pura.show:
-        skin: PuraExplain
-        x: -135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:23
-    - broadcastMessageAndWait: reading:clear
-    - AdvanceCue.hide: {}
-    - broadcastMessageAndWait: lesson:git_diff
-    - goto: diff_quiz
-  diff_quiz:
-    - stage: Quiz_git_diff
-    - Unit1.hide: {}
-    - Unit2.hide: {}
-    - Unit3.hide: {}
-    - Unit4.hide: {}
-    - Unit5.hide: {}
-    - Unit6.hide: {}
-    - AnswerA.hide: {}
-    - AnswerB.hide: {}
-    - NextUnit.hide: {}
-    - Menu.hide: {}
-    - AdvanceCue.hide: {}
-    - Pura.hide: {}
-    - Moko.hide: {}
-    - AnswerA.show:
-        skin: AnswerA
-        x: -112
-        y: -57
-        scale: 100
-    - AnswerB.show:
-        skin: AnswerB
-        x: 112
-        y: -57
-        scale: 100
-    - broadcastMessageAndWait: choice:git_diff_quiz
-    - goto: diff_quiz
-  diff_retry:
-    - stage: Quiz_git_diff
-    - Unit1.hide: {}
-    - Unit2.hide: {}
-    - Unit3.hide: {}
-    - Unit4.hide: {}
-    - Unit5.hide: {}
-    - Unit6.hide: {}
-    - AnswerA.hide: {}
-    - AnswerB.hide: {}
-    - NextUnit.hide: {}
-    - Menu.hide: {}
-    - AdvanceCue.hide: {}
-    - Pura.hide: {}
-    - Moko.hide: {}
-    - AdvanceCue.show:
-        skin: AdvanceCue
-        x: 220
-        y: -151
-        scale: 100
-    - Pura.show:
-        skin: PuraThink
-        x: -135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:24
-    - broadcastMessageAndWait: reading:clear
-    - AdvanceCue.hide: {}
-    - goto: diff_quiz
-  diff_yes:
-    - stage: Recap_git_diff
-    - Unit1.hide: {}
-    - Unit2.hide: {}
-    - Unit3.hide: {}
-    - Unit4.hide: {}
-    - Unit5.hide: {}
-    - Unit6.hide: {}
-    - AnswerA.hide: {}
-    - AnswerB.hide: {}
-    - NextUnit.hide: {}
-    - Menu.hide: {}
-    - AdvanceCue.hide: {}
-    - Pura.hide: {}
-    - Moko.hide: {}
-    - AdvanceCue.show:
-        skin: AdvanceCue
-        x: 220
-        y: -151
-        scale: 100
-    - broadcastMessageAndWait: reading:0
-    - broadcastMessageAndWait: reading:clear
-    - AdvanceCue.hide: {}
-    - Moko.show:
-        skin: MokoCelebrate
-        x: 135
-        y: -110
-        scale: 30
-    - AdvanceCue.show:
-        skin: AdvanceCue
-        x: 220
-        y: -151
-        scale: 100
-    - Pura.show:
-        skin: PuraCelebrate
-        x: -135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:25
-    - broadcastMessageAndWait: reading:clear
-    - AdvanceCue.hide: {}
-    - Pura.hide: {}
-    - Moko.hide: {}
-    - Menu.show:
-        skin: Menu
-        x: 112
-        y: -57
-        scale: 100
-    - NextUnit.show:
-        skin: NextUnit
-        x: -112
-        y: -57
-        scale: 100
-    - broadcastMessageAndWait: choice:git_diff_yes
-    - goto: menu
-  stage_intro:
-    - stage: Figure_git_stage
-    - Unit1.hide: {}
-    - Unit2.hide: {}
-    - Unit3.hide: {}
-    - Unit4.hide: {}
-    - Unit5.hide: {}
-    - Unit6.hide: {}
-    - AnswerA.hide: {}
-    - AnswerB.hide: {}
-    - NextUnit.hide: {}
-    - Menu.hide: {}
-    - AdvanceCue.hide: {}
-    - Pura.hide: {}
-    - Moko.hide: {}
-    - AdvanceCue.show:
-        skin: AdvanceCue
-        x: 220
-        y: -151
-        scale: 100
-    - broadcastMessageAndWait: reading:0
-    - broadcastMessageAndWait: reading:clear
-    - AdvanceCue.hide: {}
-    - stage: Board_git_stage
-    - Pura.show:
-        skin: PuraIdle
-        x: -135
-        y: -110
-        scale: 30
-    - Moko.show:
-        skin: MokoIdle
-        x: 135
-        y: -110
-        scale: 30
-    - AdvanceCue.show:
-        skin: AdvanceCue
-        x: 220
-        y: -151
-        scale: 100
-    - Moko.show:
-        skin: MokoThink
-        x: 135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:26
-    - broadcastMessageAndWait: reading:clear
-    - Pura.show:
-        skin: PuraExplain
-        x: -135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:27
-    - broadcastMessageAndWait: reading:clear
-    - Moko.show:
-        skin: MokoIdle
-        x: 135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:28
-    - broadcastMessageAndWait: reading:clear
-    - Pura.show:
-        skin: PuraExplain
-        x: -135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:29
-    - broadcastMessageAndWait: reading:clear
-    - Moko.show:
-        skin: MokoThink
-        x: 135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:30
-    - broadcastMessageAndWait: reading:clear
-    - Pura.show:
-        skin: PuraExplain
-        x: -135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:31
-    - broadcastMessageAndWait: reading:clear
-    - Moko.show:
-        skin: MokoThink
-        x: 135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:32
-    - broadcastMessageAndWait: reading:clear
-    - Pura.show:
-        skin: PuraExplain
-        x: -135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:33
-    - broadcastMessageAndWait: reading:clear
-    - Moko.show:
-        skin: MokoIdle
-        x: 135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:34
-    - broadcastMessageAndWait: reading:clear
-    - Pura.show:
-        skin: PuraExplain
-        x: -135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:35
-    - broadcastMessageAndWait: reading:clear
-    - Moko.show:
-        skin: MokoExplain
-        x: 135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:36
-    - broadcastMessageAndWait: reading:clear
-    - AdvanceCue.hide: {}
-    - goto: stage_quiz
-  stage_quiz:
-    - stage: Quiz_git_stage
-    - Unit1.hide: {}
-    - Unit2.hide: {}
-    - Unit3.hide: {}
-    - Unit4.hide: {}
-    - Unit5.hide: {}
-    - Unit6.hide: {}
-    - AnswerA.hide: {}
-    - AnswerB.hide: {}
-    - NextUnit.hide: {}
-    - Menu.hide: {}
-    - AdvanceCue.hide: {}
-    - Pura.hide: {}
-    - Moko.hide: {}
-    - AnswerA.show:
-        skin: AnswerA
-        x: -112
-        y: -57
-        scale: 100
-    - AnswerB.show:
-        skin: AnswerB
-        x: 112
-        y: -57
-        scale: 100
-    - broadcastMessageAndWait: choice:git_stage_quiz
-    - goto: stage_quiz
-  stage_retry:
-    - stage: Quiz_git_stage
-    - Unit1.hide: {}
-    - Unit2.hide: {}
-    - Unit3.hide: {}
-    - Unit4.hide: {}
-    - Unit5.hide: {}
-    - Unit6.hide: {}
-    - AnswerA.hide: {}
-    - AnswerB.hide: {}
-    - NextUnit.hide: {}
-    - Menu.hide: {}
-    - AdvanceCue.hide: {}
-    - Pura.hide: {}
-    - Moko.hide: {}
-    - AdvanceCue.show:
-        skin: AdvanceCue
-        x: 220
-        y: -151
-        scale: 100
-    - Pura.show:
-        skin: PuraThink
-        x: -135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:37
-    - broadcastMessageAndWait: reading:clear
-    - AdvanceCue.hide: {}
-    - goto: stage_quiz
-  stage_yes:
-    - stage: Recap_git_stage
-    - Unit1.hide: {}
-    - Unit2.hide: {}
-    - Unit3.hide: {}
-    - Unit4.hide: {}
-    - Unit5.hide: {}
-    - Unit6.hide: {}
-    - AnswerA.hide: {}
-    - AnswerB.hide: {}
-    - NextUnit.hide: {}
-    - Menu.hide: {}
-    - AdvanceCue.hide: {}
-    - Pura.hide: {}
-    - Moko.hide: {}
-    - AdvanceCue.show:
-        skin: AdvanceCue
-        x: 220
-        y: -151
-        scale: 100
-    - broadcastMessageAndWait: reading:0
-    - broadcastMessageAndWait: reading:clear
-    - AdvanceCue.hide: {}
-    - Moko.show:
-        skin: MokoCelebrate
-        x: 135
-        y: -110
-        scale: 30
-    - AdvanceCue.show:
-        skin: AdvanceCue
-        x: 220
-        y: -151
-        scale: 100
-    - Pura.show:
-        skin: PuraCelebrate
-        x: -135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:38
-    - broadcastMessageAndWait: reading:clear
-    - AdvanceCue.hide: {}
-    - Pura.hide: {}
-    - Moko.hide: {}
-    - Menu.show:
-        skin: Menu
-        x: 112
-        y: -57
-        scale: 100
-    - NextUnit.show:
-        skin: NextUnit
-        x: -112
-        y: -57
-        scale: 100
-    - broadcastMessageAndWait: choice:git_stage_yes
-    - goto: menu
-  branch_intro:
-    - stage: Figure_git_branch
-    - Unit1.hide: {}
-    - Unit2.hide: {}
-    - Unit3.hide: {}
-    - Unit4.hide: {}
-    - Unit5.hide: {}
-    - Unit6.hide: {}
-    - AnswerA.hide: {}
-    - AnswerB.hide: {}
-    - NextUnit.hide: {}
-    - Menu.hide: {}
-    - AdvanceCue.hide: {}
-    - Pura.hide: {}
-    - Moko.hide: {}
-    - AdvanceCue.show:
-        skin: AdvanceCue
-        x: 220
-        y: -151
-        scale: 100
-    - broadcastMessageAndWait: reading:0
-    - broadcastMessageAndWait: reading:clear
-    - AdvanceCue.hide: {}
-    - stage: Board_git_branch
-    - Pura.show:
-        skin: PuraIdle
-        x: -135
-        y: -110
-        scale: 30
-    - Moko.show:
-        skin: MokoIdle
-        x: 135
-        y: -110
-        scale: 30
-    - AdvanceCue.show:
-        skin: AdvanceCue
-        x: 220
-        y: -151
-        scale: 100
-    - Moko.show:
-        skin: MokoThink
-        x: 135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:39
-    - broadcastMessageAndWait: reading:clear
-    - Pura.show:
-        skin: PuraExplain
-        x: -135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:40
-    - broadcastMessageAndWait: reading:clear
-    - Moko.show:
-        skin: MokoThink
-        x: 135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:41
-    - broadcastMessageAndWait: reading:clear
-    - Pura.show:
-        skin: PuraExplain
-        x: -135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:42
-    - broadcastMessageAndWait: reading:clear
-    - Moko.show:
-        skin: MokoIdle
-        x: 135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:43
-    - broadcastMessageAndWait: reading:clear
-    - Pura.show:
-        skin: PuraExplain
-        x: -135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:44
-    - broadcastMessageAndWait: reading:clear
-    - Moko.show:
-        skin: MokoThink
-        x: 135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:45
-    - broadcastMessageAndWait: reading:clear
-    - Pura.show:
-        skin: PuraExplain
-        x: -135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:46
-    - broadcastMessageAndWait: reading:clear
-    - Moko.show:
-        skin: MokoExplain
-        x: 135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:47
-    - broadcastMessageAndWait: reading:clear
-    - Pura.show:
-        skin: PuraExplain
-        x: -135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:48
-    - broadcastMessageAndWait: reading:clear
-    - AdvanceCue.hide: {}
-    - goto: branch_quiz
-  branch_quiz:
-    - stage: Quiz_git_branch
-    - Unit1.hide: {}
-    - Unit2.hide: {}
-    - Unit3.hide: {}
-    - Unit4.hide: {}
-    - Unit5.hide: {}
-    - Unit6.hide: {}
-    - AnswerA.hide: {}
-    - AnswerB.hide: {}
-    - NextUnit.hide: {}
-    - Menu.hide: {}
-    - AdvanceCue.hide: {}
-    - Pura.hide: {}
-    - Moko.hide: {}
-    - AnswerA.show:
-        skin: AnswerA
-        x: -112
-        y: -57
-        scale: 100
-    - AnswerB.show:
-        skin: AnswerB
-        x: 112
-        y: -57
-        scale: 100
-    - broadcastMessageAndWait: choice:git_branch_quiz
-    - goto: branch_quiz
-  branch_retry:
-    - stage: Quiz_git_branch
-    - Unit1.hide: {}
-    - Unit2.hide: {}
-    - Unit3.hide: {}
-    - Unit4.hide: {}
-    - Unit5.hide: {}
-    - Unit6.hide: {}
-    - AnswerA.hide: {}
-    - AnswerB.hide: {}
-    - NextUnit.hide: {}
-    - Menu.hide: {}
-    - AdvanceCue.hide: {}
-    - Pura.hide: {}
-    - Moko.hide: {}
-    - AdvanceCue.show:
-        skin: AdvanceCue
-        x: 220
-        y: -151
-        scale: 100
-    - Pura.show:
-        skin: PuraThink
-        x: -135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:49
-    - broadcastMessageAndWait: reading:clear
-    - AdvanceCue.hide: {}
-    - goto: branch_quiz
-  branch_yes:
-    - stage: Recap_git_branch
-    - Unit1.hide: {}
-    - Unit2.hide: {}
-    - Unit3.hide: {}
-    - Unit4.hide: {}
-    - Unit5.hide: {}
-    - Unit6.hide: {}
-    - AnswerA.hide: {}
-    - AnswerB.hide: {}
-    - NextUnit.hide: {}
-    - Menu.hide: {}
-    - AdvanceCue.hide: {}
-    - Pura.hide: {}
-    - Moko.hide: {}
-    - AdvanceCue.show:
-        skin: AdvanceCue
-        x: 220
-        y: -151
-        scale: 100
-    - broadcastMessageAndWait: reading:0
-    - broadcastMessageAndWait: reading:clear
-    - AdvanceCue.hide: {}
-    - Moko.show:
-        skin: MokoCelebrate
-        x: 135
-        y: -110
-        scale: 30
-    - AdvanceCue.show:
-        skin: AdvanceCue
-        x: 220
-        y: -151
-        scale: 100
-    - Pura.show:
-        skin: PuraCelebrate
-        x: -135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:50
-    - broadcastMessageAndWait: reading:clear
-    - AdvanceCue.hide: {}
-    - Pura.hide: {}
-    - Moko.hide: {}
-    - Menu.show:
-        skin: Menu
-        x: 112
-        y: -57
-        scale: 100
-    - NextUnit.show:
-        skin: NextUnit
-        x: -112
-        y: -57
-        scale: 100
-    - broadcastMessageAndWait: choice:git_branch_yes
-    - goto: menu
-  merge_intro:
-    - stage: Figure_git_merge
-    - Unit1.hide: {}
-    - Unit2.hide: {}
-    - Unit3.hide: {}
-    - Unit4.hide: {}
-    - Unit5.hide: {}
-    - Unit6.hide: {}
-    - AnswerA.hide: {}
-    - AnswerB.hide: {}
-    - NextUnit.hide: {}
-    - Menu.hide: {}
-    - AdvanceCue.hide: {}
-    - Pura.hide: {}
-    - Moko.hide: {}
-    - AdvanceCue.show:
-        skin: AdvanceCue
-        x: 220
-        y: -151
-        scale: 100
-    - broadcastMessageAndWait: reading:0
-    - broadcastMessageAndWait: reading:clear
-    - AdvanceCue.hide: {}
-    - stage: Board_git_merge
-    - Pura.show:
-        skin: PuraIdle
-        x: -135
-        y: -110
-        scale: 30
-    - Moko.show:
-        skin: MokoIdle
-        x: 135
-        y: -110
-        scale: 30
-    - AdvanceCue.show:
-        skin: AdvanceCue
-        x: 220
-        y: -151
-        scale: 100
-    - Moko.show:
-        skin: MokoThink
-        x: 135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:51
-    - broadcastMessageAndWait: reading:clear
-    - Pura.show:
-        skin: PuraExplain
-        x: -135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:52
-    - broadcastMessageAndWait: reading:clear
-    - Moko.show:
-        skin: MokoIdle
-        x: 135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:53
-    - broadcastMessageAndWait: reading:clear
-    - Pura.show:
-        skin: PuraExplain
-        x: -135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:54
-    - broadcastMessageAndWait: reading:clear
-    - Pura.show:
-        skin: PuraSurprise
-        x: -135
-        y: -110
-        scale: 30
-    - Moko.show:
-        skin: MokoSurprise
-        x: 135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:55
-    - broadcastMessageAndWait: reading:clear
-    - Pura.show:
-        skin: PuraExplain
-        x: -135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:56
-    - broadcastMessageAndWait: reading:clear
-    - Moko.show:
-        skin: MokoThink
-        x: 135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:57
-    - broadcastMessageAndWait: reading:clear
-    - Pura.show:
-        skin: PuraExplain
-        x: -135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:58
-    - broadcastMessageAndWait: reading:clear
-    - Moko.show:
-        skin: MokoExplain
-        x: 135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:59
-    - broadcastMessageAndWait: reading:clear
-    - Pura.show:
-        skin: PuraExplain
-        x: -135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:60
-    - broadcastMessageAndWait: reading:clear
-    - AdvanceCue.hide: {}
-    - goto: merge_quiz
-  merge_quiz:
-    - stage: Quiz_git_merge
-    - Unit1.hide: {}
-    - Unit2.hide: {}
-    - Unit3.hide: {}
-    - Unit4.hide: {}
-    - Unit5.hide: {}
-    - Unit6.hide: {}
-    - AnswerA.hide: {}
-    - AnswerB.hide: {}
-    - NextUnit.hide: {}
-    - Menu.hide: {}
-    - AdvanceCue.hide: {}
-    - Pura.hide: {}
-    - Moko.hide: {}
-    - AnswerA.show:
-        skin: AnswerA
-        x: -112
-        y: -57
-        scale: 100
-    - AnswerB.show:
-        skin: AnswerB
-        x: 112
-        y: -57
-        scale: 100
-    - broadcastMessageAndWait: choice:git_merge_quiz
-    - goto: merge_quiz
-  merge_retry:
-    - stage: Quiz_git_merge
-    - Unit1.hide: {}
-    - Unit2.hide: {}
-    - Unit3.hide: {}
-    - Unit4.hide: {}
-    - Unit5.hide: {}
-    - Unit6.hide: {}
-    - AnswerA.hide: {}
-    - AnswerB.hide: {}
-    - NextUnit.hide: {}
-    - Menu.hide: {}
-    - AdvanceCue.hide: {}
-    - Pura.hide: {}
-    - Moko.hide: {}
-    - AdvanceCue.show:
-        skin: AdvanceCue
-        x: 220
-        y: -151
-        scale: 100
-    - Pura.show:
-        skin: PuraThink
-        x: -135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:61
-    - broadcastMessageAndWait: reading:clear
-    - AdvanceCue.hide: {}
-    - goto: merge_quiz
-  merge_yes:
-    - stage: Recap_git_merge
-    - Unit1.hide: {}
-    - Unit2.hide: {}
-    - Unit3.hide: {}
-    - Unit4.hide: {}
-    - Unit5.hide: {}
-    - Unit6.hide: {}
-    - AnswerA.hide: {}
-    - AnswerB.hide: {}
-    - NextUnit.hide: {}
-    - Menu.hide: {}
-    - AdvanceCue.hide: {}
-    - Pura.hide: {}
-    - Moko.hide: {}
-    - AdvanceCue.show:
-        skin: AdvanceCue
-        x: 220
-        y: -151
-        scale: 100
-    - broadcastMessageAndWait: reading:0
-    - broadcastMessageAndWait: reading:clear
-    - AdvanceCue.hide: {}
-    - Moko.show:
-        skin: MokoCelebrate
-        x: 135
-        y: -110
-        scale: 30
-    - AdvanceCue.show:
-        skin: AdvanceCue
-        x: 220
-        y: -151
-        scale: 100
-    - Pura.show:
-        skin: PuraCelebrate
-        x: -135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:62
-    - broadcastMessageAndWait: reading:clear
-    - AdvanceCue.hide: {}
-    - Pura.hide: {}
-    - Moko.hide: {}
-    - Menu.show:
-        skin: Menu
-        x: 112
-        y: -57
-        scale: 100
-    - NextUnit.show:
-        skin: NextUnit
-        x: -112
-        y: -57
-        scale: 100
-    - broadcastMessageAndWait: choice:git_merge_yes
-    - goto: menu
-  remote_intro:
-    - stage: Figure_git_remote
-    - Unit1.hide: {}
-    - Unit2.hide: {}
-    - Unit3.hide: {}
-    - Unit4.hide: {}
-    - Unit5.hide: {}
-    - Unit6.hide: {}
-    - AnswerA.hide: {}
-    - AnswerB.hide: {}
-    - NextUnit.hide: {}
-    - Menu.hide: {}
-    - AdvanceCue.hide: {}
-    - Pura.hide: {}
-    - Moko.hide: {}
-    - AdvanceCue.show:
-        skin: AdvanceCue
-        x: 220
-        y: -151
-        scale: 100
-    - broadcastMessageAndWait: reading:0
-    - broadcastMessageAndWait: reading:clear
-    - AdvanceCue.hide: {}
-    - stage: Board_git_remote
-    - Pura.show:
-        skin: PuraIdle
-        x: -135
-        y: -110
-        scale: 30
-    - Moko.show:
-        skin: MokoIdle
-        x: 135
-        y: -110
-        scale: 30
-    - AdvanceCue.show:
-        skin: AdvanceCue
-        x: 220
-        y: -151
-        scale: 100
-    - Moko.show:
-        skin: MokoThink
-        x: 135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:63
-    - broadcastMessageAndWait: reading:clear
-    - Pura.show:
-        skin: PuraExplain
-        x: -135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:64
-    - broadcastMessageAndWait: reading:clear
-    - Moko.show:
-        skin: MokoIdle
-        x: 135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:65
-    - broadcastMessageAndWait: reading:clear
-    - Pura.show:
-        skin: PuraExplain
-        x: -135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:66
-    - broadcastMessageAndWait: reading:clear
-    - Moko.show:
-        skin: MokoIdle
-        x: 135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:67
-    - broadcastMessageAndWait: reading:clear
-    - Pura.show:
-        skin: PuraExplain
-        x: -135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:68
-    - broadcastMessageAndWait: reading:clear
-    - Moko.show:
-        skin: MokoIdle
-        x: 135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:69
-    - broadcastMessageAndWait: reading:clear
-    - Pura.show:
-        skin: PuraExplain
-        x: -135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:70
-    - broadcastMessageAndWait: reading:clear
-    - Moko.show:
-        skin: MokoThink
-        x: 135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:71
-    - broadcastMessageAndWait: reading:clear
-    - Pura.show:
-        skin: PuraExplain
-        x: -135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:72
-    - broadcastMessageAndWait: reading:clear
-    - Moko.show:
-        skin: MokoExplain
-        x: 135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:73
-    - broadcastMessageAndWait: reading:clear
-    - AdvanceCue.hide: {}
-    - goto: remote_quiz
-  remote_quiz:
-    - stage: Quiz_git_remote
-    - Unit1.hide: {}
-    - Unit2.hide: {}
-    - Unit3.hide: {}
-    - Unit4.hide: {}
-    - Unit5.hide: {}
-    - Unit6.hide: {}
-    - AnswerA.hide: {}
-    - AnswerB.hide: {}
-    - NextUnit.hide: {}
-    - Menu.hide: {}
-    - AdvanceCue.hide: {}
-    - Pura.hide: {}
-    - Moko.hide: {}
-    - AnswerA.show:
-        skin: AnswerA
-        x: -112
-        y: -57
-        scale: 100
-    - AnswerB.show:
-        skin: AnswerB
-        x: 112
-        y: -57
-        scale: 100
-    - broadcastMessageAndWait: choice:git_remote_quiz
-    - goto: remote_quiz
-  remote_retry:
-    - stage: Quiz_git_remote
-    - Unit1.hide: {}
-    - Unit2.hide: {}
-    - Unit3.hide: {}
-    - Unit4.hide: {}
-    - Unit5.hide: {}
-    - Unit6.hide: {}
-    - AnswerA.hide: {}
-    - AnswerB.hide: {}
-    - NextUnit.hide: {}
-    - Menu.hide: {}
-    - AdvanceCue.hide: {}
-    - Pura.hide: {}
-    - Moko.hide: {}
-    - AdvanceCue.show:
-        skin: AdvanceCue
-        x: 220
-        y: -151
-        scale: 100
-    - Pura.show:
-        skin: PuraThink
-        x: -135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:74
-    - broadcastMessageAndWait: reading:clear
-    - AdvanceCue.hide: {}
-    - goto: remote_quiz
-  remote_yes:
-    - stage: Recap_git_remote
-    - Unit1.hide: {}
-    - Unit2.hide: {}
-    - Unit3.hide: {}
-    - Unit4.hide: {}
-    - Unit5.hide: {}
-    - Unit6.hide: {}
-    - AnswerA.hide: {}
-    - AnswerB.hide: {}
-    - NextUnit.hide: {}
-    - Menu.hide: {}
-    - AdvanceCue.hide: {}
-    - Pura.hide: {}
-    - Moko.hide: {}
-    - AdvanceCue.show:
-        skin: AdvanceCue
-        x: 220
-        y: -151
-        scale: 100
-    - broadcastMessageAndWait: reading:0
-    - broadcastMessageAndWait: reading:clear
-    - AdvanceCue.hide: {}
-    - Moko.show:
-        skin: MokoCelebrate
-        x: 135
-        y: -110
-        scale: 30
-    - AdvanceCue.show:
-        skin: AdvanceCue
-        x: 220
-        y: -151
-        scale: 100
-    - Pura.show:
-        skin: PuraCelebrate
-        x: -135
-        y: -110
-        scale: 30
-    - broadcastMessageAndWait: reading:75
-    - broadcastMessageAndWait: reading:clear
-    - AdvanceCue.hide: {}
-    - Pura.hide: {}
-    - Moko.hide: {}
-    - Menu.show:
-        skin: Menu
-        x: 112
-        y: -57
-        scale: 100
-    - broadcastMessageAndWait: choice:git_remote_yes
-    - goto: menu
+  backdrop: git-snapshot__motivationBoard
+controls:
+  keymaps:
+    production:
+      Space: null
+      ArrowLeft: null
+      ArrowRight: null
+      ArrowUp: null
+      ArrowDown: null

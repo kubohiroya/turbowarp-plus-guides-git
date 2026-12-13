@@ -1,49 +1,73 @@
 {
   "version": 1,
   "course": "git",
-  "title": "Git",
+  "title": "プラとモコのGit講座",
   "lessons": [
     {
       "id": "git-snapshot",
       "unit": "snapshot",
+      "file": "snapshot.json",
+      "source": "lessons/git-snapshot.k4.yml",
+      "presentation": "lessons/git-snapshot.presentation.json",
       "title": "Git：Gitの正体",
       "summary": "編集内容、保存したファイル、コミットに記録した版を区別できます。",
-      "file": "snapshot.json"
+      "project": "../work/git-snapshot-4.0.sb3",
+      "script": "../work/git-snapshot.k4.yml"
     },
     {
       "id": "git-diff",
       "unit": "diff",
+      "file": "diff.json",
+      "source": "lessons/git-diff.k4.yml",
+      "presentation": "lessons/git-diff.presentation.json",
       "title": "Git：変更を読む",
       "summary": "一つの数値を変えた前後を、実行結果と保存前後の差分で照合できます。",
-      "file": "diff.json"
+      "project": "../work/git-diff-4.0.sb3",
+      "script": "../work/git-diff.k4.yml"
     },
     {
       "id": "git-stage",
       "unit": "stage",
+      "file": "stage.json",
+      "source": "lessons/git-stage.k4.yml",
+      "presentation": "lessons/git-stage.presentation.json",
       "title": "Git：記録する範囲",
       "summary": "コミットに含める変更を選び、関連する素材や説明の不足を確認できます。",
-      "file": "stage.json"
+      "project": "../work/git-stage-4.0.sb3",
+      "script": "../work/git-stage.k4.yml"
     },
     {
       "id": "git-branch",
       "unit": "branch",
+      "file": "branch.json",
+      "source": "lessons/git-branch.k4.yml",
+      "presentation": "lessons/git-branch.presentation.json",
       "title": "Git：枝を分けて試す",
       "summary": "作業前の変更を整理してから枝を作り、現在の枝と比較元を確認できます。",
-      "file": "branch.json"
+      "project": "../work/git-branch-4.0.sb3",
+      "script": "../work/git-branch.k4.yml"
     },
     {
       "id": "git-merge",
       "unit": "merge",
+      "file": "merge.json",
+      "source": "lessons/git-merge.k4.yml",
+      "presentation": "lessons/git-merge.presentation.json",
       "title": "Git：合わせる・直す",
       "summary": "取り込み元と取り込み先を確認し、統合後の作品を実行して確かめられます。",
-      "file": "merge.json"
+      "project": "../work/git-merge-4.0.sb3",
+      "script": "../work/git-merge.k4.yml"
     },
     {
       "id": "git-remote",
       "unit": "remote",
+      "file": "remote.json",
+      "source": "lessons/git-remote.k4.yml",
+      "presentation": "lessons/git-remote.presentation.json",
       "title": "Git：安全に共有する",
       "summary": "取得・取り込み・送信を区別し、共有先と送信者を確認して作業できます。",
-      "file": "remote.json"
+      "project": "../work/git-remote-4.0.sb3",
+      "script": "../work/git-remote.k4.yml"
     }
   ]
 }

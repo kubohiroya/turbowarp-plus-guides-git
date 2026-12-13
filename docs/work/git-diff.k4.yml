@@ -1,0 +1,164 @@
+# この単元の正本。会話・場面・操作の順序をここで編集します。
+# ▼が点滅したらステージをクリック／Space。実操作の待機は操作そのもので完了します。
+
+kamishibai: "4.0"
+variables:
+  title: Git：変更を読む
+  summary: 一つの数値を変えた前後を、実行結果と保存前後の差分で照合できます。
+  motivation_title: 動機
+  feature_title: 機能
+  practice_title: 使い方
+  more_title: 補足
+scenes:
+  motivation:
+    # 1 動機
+    - stage: motivationBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Moko.say:
+        stableId: want
+        text: 五つの星を六つにしたのに、差分には関係なさそうな変更も出てきた。
+        waitFor: advance
+    - Pura.say:
+        stableId: clarify
+        text: 自分が意図した変更と、実行や画面配置で変わった項目を分けたいのかな？
+        waitFor: advance
+    - Moko.say:
+        stableId: answer
+        text: うん。個数5から6への変更を見つけて、余分な変更を説明したい。
+        waitFor: advance
+    - goto: feature
+  feature:
+    # 2 機能
+    - stage: featureBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Pura.say:
+        stableId: capability
+        text: 一つの数値を変えた前後を、実行結果と保存前後の差分で照合できます。
+        waitFor: advance
+    - Moko.say:
+        stableId: feature-0
+        text: コミットの前に、目を閉じて「きっとうまくいった」と念じます！
+        waitFor: advance
+    - Pura.say:
+        stableId: feature-1
+        text: 目を開けて。まず何が変わったかを見よう。状態と差分は、作業を理解する入口だよ。
+        waitFor: advance
+    - Moko.say:
+        stableId: feature-2
+        text: 上の図は、60を70に変えた例。マイナス行が前、プラス行が後だね。
+        waitFor: advance
+    - Pura.say:
+        stableId: feature-3
+        text: そう。これは説明用の図で、今のGitの状態を読み取った表示ではないよ。実際の差分はGit画面で確認しよう。
+        waitFor: advance
+    - Moko.say:
+        stableId: feature-4
+        text: 間隔だけを変えたつもりなのに、音の素材も変わっていたら？
+        waitFor: advance
+    - Pura.say:
+        stableId: feature-5
+        text: 意図した変更か調べよう。関連のない変更は混ぜず、必要な作業を別の区切りにすると説明しやすい。
+        waitFor: advance
+    - Moko.say:
+        stableId: feature-6
+        text: 自動で生成されるファイルが大量にあると、読みたい変更が埋もれそう。
+        waitFor: advance
+    - Pura.say:
+        stableId: feature-7
+        text: 何を追跡するかはプロジェクトの方針に合わせよう。素材や生成物を、全部同じ扱いにはしないんだ。
+        waitFor: advance
+    - Moko.say:
+        stableId: feature-8
+        text: じゃあ実際のコードで、数値を一つ変えるところから試そう。
+        waitFor: advance
+    - Pura.say:
+        stableId: feature-9
+        text: 講座用スプライトの個数だけを5から6へ変え、実行と差分で確かめよう。この会話は変更やコミットの完了を自動判定しないよ。
+        waitFor: advance
+    - Moko.say:
+        stableId: how
+        text: 「変更を読む」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        waitFor: advance
+    - goto: practice
+  practice:
+    # 3 使い方
+    - stage: practiceBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Pura.say:
+        stableId: prepare
+        text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。コードの練習は認証なしでできる。Git操作には、複製した作品をフォルダ形式で開き、Gitを使える状態にしておこう。SB3を開いただけでは、Gitの履歴や差分を使えるとは限らない。
+        waitFor: advance
+    - Pura.say:
+        stableId: practice-0
+        text: Gの呼び出し「星を並べる 5 60」の最初の5だけを6へ変更しよう。
+        waitFor: advance
+    - Moko.say:
+        stableId: practice-1
+        text: Gのかたまりをクリックし、「表示した数」が6になることと、間隔60が同じことを確認するね。
+        waitFor: advance
+    - Pura.say:
+        stableId: practice-2
+        text: Gitパネルの「ファイルの保存」で、変更したスプライトのブロック差分を開こう。数値以外の位置・変数値・画面配置の変化がある場合も区別する。
+        waitFor: advance
+    - Moko.say:
+        stableId: practice-3
+        text: 保存後に「保存のコミット」の差分をもう一度読むね。AIや外部エディターが変更した場合は「外部変更あり」の内容を確認し、読み込んだ版で再実行する。
+        waitFor: advance
+    - broadcastMessageAndWait: 講座の操作を確かめる
+    - goto: more
+  more:
+    # 4 補足
+    - stage: moreBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Pura.say:
+        stableId: question
+        text: |-
+          commitの前に確認したいのは？
+          A：変更内容を見ずに全部まとめる
+          B：意図した変更か、状態と差分を見る
+          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+        waitFor: advance
+    - Pura.say:
+        stableId: explanation
+        text: B。差分から対象と意図を確かめよう。動作確認も必要で、差分が小さいだけで正しいとは限らないよ。
+        waitFor: advance
+    - Pura.say:
+        stableId: caution-0
+        text: 差分を表示できたことは動作確認の代わりにならない。6個になった実行結果も確かめる。
+        waitFor: advance
+    - Moko.say:
+        stableId: caution-1
+        text: 外部変更と未保存の編集が重なったら、どちらを残すかを確認する。未保存の内容を無条件に読み直して失わない。
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        stableId: takeaway
+        text: |-
+          操作した場所と結果を自分で確かめるね。
+          状態と差分で、何が変わったか確認
+          無関係な変更を混ぜない
+          差分レビューと動作確認を組み合わせる
+        waitFor: advance
+assets:
+  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
+  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
+  MokoThink: { kind: costume, target: Moko, name: MokoThink }
+  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
+  motivationBoard: { kind: backdrop, name: motivation }
+  featureBoard: { kind: backdrop, name: feature }
+  practiceBoard: { kind: backdrop, name: practice }
+  moreBoard: { kind: backdrop, name: more }
+actors: { Pura: PuraExplain, Moko: MokoThink }
+cover: { backdrop: motivationBoard }
+controls:
+  keymaps:
+    production:
+      Space: null
+      ArrowLeft: null
+      ArrowRight: null
+      ArrowUp: null
+      ArrowDown: null
