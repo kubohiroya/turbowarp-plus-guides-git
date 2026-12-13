@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "course": "git",
+  "app": {
+    "version": "4.0.91",
+    "baseSha256": "0e0237feaecf7c189caf09612adac63b962ba47a7e936807804de203d3374f8b",
+    "runtimeSha256": "58b3edd66c207cfa7d17bd2c295d8b4daedad485bacedcedba41cb9723b73e0a",
+    "requiredCapability": "direct-story-start-v1"
+  },
+  "artifacts": [
+    {
+      "filename": "git-snapshot-4.0.sb3",
+      "bytes": 1846996,
+      "sha256": "f8c975ae8f1a235ed35c301decb9a5b2430e68e1fb76c99df3cc9ce603717f64",
+      "source": "story/lessons/git-snapshot.k4.yml",
+      "sourceSha256": "98966e6d8f064865109e4c26a3bdd1eeec22bddc1c97cca2aab0cde19ac7b146",
+      "sections": 4,
+      "speeches": 26,
+      "targets": [
+        "Stage",
+        "講座：Gitの正体",
+        "Pura",
+        "Moko"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "git-diff-4.0.sb3",
+      "bytes": 1847400,
+      "sha256": "09b205d547807ecfe6230928f25b611f84e8de57806c4fe23c684302992f1772",
+      "source": "story/lessons/git-diff.k4.yml",
+      "sourceSha256": "0e7805df5a45878c60b6a41af8d9b1bd7ae3f9e72b6d48a2be29c46912ab809a",
+      "sections": 4,
+      "speeches": 25,
+      "targets": [
+        "Stage",
+        "講座：変更を読む",
+        "Pura",
+        "Moko"
+      ],
+      "operationWaits": 1
+    },
+    {
+      "filename": "git-stage-4.0.sb3",
+      "bytes": 1846736,
+      "sha256": "50ee24733d3472e058967a724d7873bc76c7ec28b2cdcf7e5157d4b201ac7dbc",
+      "source": "story/lessons/git-stage.k4.yml",
+      "sourceSha256": "b9916c7ac575352e200260cd25d7a569f2a72fec1f1a9ebdb7c6e00534112b42",
+      "sections": 4,
+      "speeches": 26,
+      "targets": [
+        "Stage",
+        "講座：記録する範囲",
+        "Pura",
+        "Moko"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "git-branch-4.0.sb3",
+      "bytes": 1846587,
+      "sha256": "ba81f85676b5c81392c57794d345f4adf61f89738457d0a953a4096390bd3594",
+      "source": "story/lessons/git-branch.k4.yml",
+      "sourceSha256": "0d4cc298ebb00ae2a2085d25ab57f1d15507f3d42d4c57d355f366a5507c9853",
+      "sections": 4,
+      "speeches": 25,
+      "targets": [
+        "Stage",
+        "講座：枝を分けて試す",
+        "Pura",
+        "Moko"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "git-merge-4.0.sb3",
+      "bytes": 1846820,
+      "sha256": "c4f0df2d354fc419527f891b4949b90fa92af8ea70d674e8349ebf0ab3ac47dd",
+      "source": "story/lessons/git-merge.k4.yml",
+      "sourceSha256": "550a41c3f437ebdcf1aff55e593202aa9e142f30d3c12e1eb660fd6d5c241018",
+      "sections": 4,
+      "speeches": 25,
+      "targets": [
+        "Stage",
+        "講座：合わせる・直す",
+        "Pura",
+        "Moko"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "git-remote-4.0.sb3",
+      "bytes": 1847594,
+      "sha256": "70d34f3bbfccd0e72acdc3d1d7559a170848165d2ed6be240c587666ada6c358",
+      "source": "story/lessons/git-remote.k4.yml",
+      "sourceSha256": "5d71613e4b566c33c4a7d104f680e478f6da1206eda00395b68d59b561e5e36d",
+      "sections": 4,
+      "speeches": 27,
+      "targets": [
+        "Stage",
+        "講座：安全に共有する",
+        "Pura",
+        "Moko"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "git-4.0.sb3",
+      "bytes": 1892884,
+      "sha256": "2c2db217592985ee3c56bd4c23c44274c26aacbc33d0bc6fc2af796105913976",
+      "source": "story/git.k4.yml",
+      "sourceSha256": "6448160c6ca79353e03f537473f036b13e384e3fff4a5b390f78754622f09b38",
+      "sections": 24,
+      "speeches": 154,
+      "targets": [
+        "Stage",
+        "講座：Gitの正体",
+        "講座：変更を読む",
+        "講座：記録する範囲",
+        "講座：枝を分けて試す",
+        "講座：合わせる・直す",
+        "講座：安全に共有する",
+        "Pura",
+        "Moko"
+      ],
+      "operationWaits": 1
+    }
+  ]
+}

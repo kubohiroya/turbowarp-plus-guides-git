@@ -1,0 +1,152 @@
+{
+  "date": "2026-12-13",
+  "course": "git",
+  "baseCommit": "f53b4f27e90abf605ec9b596c0e6b9a13d146365",
+  "branch": "codex/guide/all-tutorial-dsl",
+  "issue": "kubohiroya/turbowarp-plus-guides-intro#5",
+  "lessons": 6,
+  "sections": 24,
+  "speeches": 154,
+  "references": 60,
+  "wordingChanges": 14,
+  "contentParity": "All original speech IDs, actors, order, stamps, links and placement retained; only documented wording adapted to native playback.",
+  "practiceSprites": "Original practice target JSON and every asset matched the pre-migration git contents.",
+  "staticChecks": {
+    "talk": "passed",
+    "dslTests": 6,
+    "gitDiffCheck": "passed"
+  },
+  "headless": {
+    "editorCommit": "88477f07cbf7d0799e987595a18998cbaf904126",
+    "guiCommit": "ee8b44bfc8a40aa9afd62e459c6801216d7d01eb",
+    "artifacts": [
+      {
+        "course": "git",
+        "artifact": "git-snapshot-4.0.sb3",
+        "source": "story/lessons/git-snapshot.k4.yml",
+        "sha256": "f8c975ae8f1a235ed35c301decb9a5b2430e68e1fb76c99df3cc9ce603717f64",
+        "fullFlow": true,
+        "checks": [
+          "editable source on open",
+          "direct story start",
+          "default continue indicator",
+          "stable actor pair"
+        ]
+      },
+      {
+        "course": "git",
+        "artifact": "git-stage-4.0.sb3",
+        "source": "story/lessons/git-stage.k4.yml",
+        "sha256": "50ee24733d3472e058967a724d7873bc76c7ec28b2cdcf7e5157d4b201ac7dbc",
+        "fullFlow": false,
+        "checks": [
+          "editable source on open",
+          "direct story start",
+          "default continue indicator",
+          "stable actor pair"
+        ]
+      },
+      {
+        "course": "git",
+        "artifact": "git-merge-4.0.sb3",
+        "source": "story/lessons/git-merge.k4.yml",
+        "sha256": "c4f0df2d354fc419527f891b4949b90fa92af8ea70d674e8349ebf0ab3ac47dd",
+        "fullFlow": false,
+        "checks": [
+          "editable source on open",
+          "direct story start",
+          "default continue indicator",
+          "stable actor pair"
+        ]
+      },
+      {
+        "course": "git",
+        "artifact": "git-4.0.sb3",
+        "source": "story/git.k4.yml",
+        "sha256": "2c2db217592985ee3c56bd4c23c44274c26aacbc33d0bc6fc2af796105913976",
+        "fullFlow": false,
+        "checks": [
+          "editable source on open",
+          "direct story start",
+          "default continue indicator",
+          "stable actor pair"
+        ]
+      },
+      {
+        "course": "git",
+        "artifact": "git-diff-4.0.sb3",
+        "source": "story/lessons/git-diff.k4.yml",
+        "sha256": "09b205d547807ecfe6230928f25b611f84e8de57806c4fe23c684302992f1772",
+        "fullFlow": false,
+        "checks": [
+          "editable source on open",
+          "direct story start",
+          "default continue indicator",
+          "stable actor pair"
+        ]
+      },
+      {
+        "course": "git",
+        "artifact": "git-branch-4.0.sb3",
+        "source": "story/lessons/git-branch.k4.yml",
+        "sha256": "ba81f85676b5c81392c57794d345f4adf61f89738457d0a953a4096390bd3594",
+        "fullFlow": false,
+        "checks": [
+          "editable source on open",
+          "direct story start",
+          "default continue indicator",
+          "stable actor pair"
+        ]
+      },
+      {
+        "course": "git",
+        "artifact": "git-remote-4.0.sb3",
+        "source": "story/lessons/git-remote.k4.yml",
+        "sha256": "70d34f3bbfccd0e72acdc3d1d7559a170848165d2ed6be240c587666ada6c358",
+        "fullFlow": false,
+        "checks": [
+          "editable source on open",
+          "direct story start",
+          "default continue indicator",
+          "stable actor pair"
+        ]
+      }
+    ],
+    "errors": [],
+    "scope": "Every unit and combined course: editable source, direct start, default triangle, stable pair. Full dialogue playback for the first unit of each course and keyword search.",
+    "documentEditor": {
+      "version": "0.4.1",
+      "shasum": "3e7a81de8421cdfb6018bd808b71dbe0dbf9602a",
+      "integrity": "sha512-jmBlO5OY6YfiqOySCmQk97k8nBN2qgHYGLfyfteSu+eW4tgiCTzCDeI6+73RKW3ZDTggWL2RP6AwxsvijfTngw==",
+      "runtimeFilesMatchLocalPreview": true,
+      "provenance": {
+        "url": "https://registry.npmjs.org/-/npm/v1/attestations/@kubohiroya%2fturbowarp-document-editor@0.4.1",
+        "provenance": {
+          "predicateType": "https://slsa.dev/provenance/v1"
+        }
+      }
+    },
+    "previewSnapshot": "1797150744198-c0657051"
+  },
+  "runtime": {
+    "version": "4.0.91",
+    "baseSha256": "0e0237feaecf7c189caf09612adac63b962ba47a7e936807804de203d3374f8b",
+    "runtimeSha256": "58b3edd66c207cfa7d17bd2c295d8b4daedad485bacedcedba41cb9723b73e0a",
+    "requiredCapability": "direct-story-start-v1"
+  },
+  "publication": "Built from the published App package and official SB3; every archive matches the headless-tested bytes. PR and Pages publication are tracked in GitHub.",
+  "publishedArtifactParity": {
+    "appRelease": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.91",
+    "appCommit": "4be764e233247b71897928ad0dd59a82592902b2",
+    "allCourseArchivesMatchBrowserTestedBytes": true,
+    "sha256": {
+      "git-snapshot-4.0.sb3": "f8c975ae8f1a235ed35c301decb9a5b2430e68e1fb76c99df3cc9ce603717f64",
+      "git-diff-4.0.sb3": "09b205d547807ecfe6230928f25b611f84e8de57806c4fe23c684302992f1772",
+      "git-stage-4.0.sb3": "50ee24733d3472e058967a724d7873bc76c7ec28b2cdcf7e5157d4b201ac7dbc",
+      "git-branch-4.0.sb3": "ba81f85676b5c81392c57794d345f4adf61f89738457d0a953a4096390bd3594",
+      "git-merge-4.0.sb3": "c4f0df2d354fc419527f891b4949b90fa92af8ea70d674e8349ebf0ab3ac47dd",
+      "git-remote-4.0.sb3": "70d34f3bbfccd0e72acdc3d1d7559a170848165d2ed6be240c587666ada6c358",
+      "git-4.0.sb3": "2c2db217592985ee3c56bd4c23c44274c26aacbc33d0bc6fc2af796105913976"
+    }
+  }
+}

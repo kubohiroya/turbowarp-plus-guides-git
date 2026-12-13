@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "git",
+  "title": "プラとモコのGit講座",
+  "summary": "編集・保存・コミット・共有の違いを、星の数を変える小さな作業で学びます。",
+  "legacyName": "git",
+  "extraSources": [],
+  "lessons": [
+    {
+      "id": "git-snapshot",
+      "unit": "snapshot",
+      "file": "snapshot.json",
+      "source": "lessons/git-snapshot.k4.yml",
+      "presentation": "lessons/git-snapshot.presentation.json"
+    },
+    {
+      "id": "git-diff",
+      "unit": "diff",
+      "file": "diff.json",
+      "source": "lessons/git-diff.k4.yml",
+      "presentation": "lessons/git-diff.presentation.json"
+    },
+    {
+      "id": "git-stage",
+      "unit": "stage",
+      "file": "stage.json",
+      "source": "lessons/git-stage.k4.yml",
+      "presentation": "lessons/git-stage.presentation.json"
+    },
+    {
+      "id": "git-branch",
+      "unit": "branch",
+      "file": "branch.json",
+      "source": "lessons/git-branch.k4.yml",
+      "presentation": "lessons/git-branch.presentation.json"
+    },
+    {
+      "id": "git-merge",
+      "unit": "merge",
+      "file": "merge.json",
+      "source": "lessons/git-merge.k4.yml",
+      "presentation": "lessons/git-merge.presentation.json"
+    },
+    {
+      "id": "git-remote",
+      "unit": "remote",
+      "file": "remote.json",
+      "source": "lessons/git-remote.k4.yml",
+      "presentation": "lessons/git-remote.presentation.json"
+    }
+  ]
+}

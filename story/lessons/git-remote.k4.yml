@@ -1,0 +1,171 @@
+# この単元の正本。会話・場面・操作の順序をここで編集します。
+# ▼が点滅したらステージをクリック／Space。実操作の待機は操作そのもので完了します。
+
+kamishibai: "4.0"
+variables:
+  title: Git：安全に共有する
+  summary: 取得・取り込み・送信を区別し、共有先と送信者を確認して作業できます。
+  motivation_title: 動機
+  feature_title: 機能
+  practice_title: 使い方
+  more_title: 補足
+scenes:
+  motivation:
+    # 1 動機
+    - stage: motivationBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Moko.say:
+        stableId: want
+        text: 手元の変更をGitHubへ送りたいけれど、別のアカウントや枝に送りそうで不安。
+        waitFor: advance
+    - Pura.say:
+        stableId: clarify
+        text: 送る内容・相手先・実行するアカウントを、送る前に確かめたいのかな？
+        waitFor: advance
+    - Moko.say:
+        stableId: answer
+        text: うん。接続できたことと、送信が完了したことも分けて確認したい。
+        waitFor: advance
+    - goto: feature
+  feature:
+    # 2 機能
+    - stage: featureBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Pura.say:
+        stableId: capability
+        text: 取得・取り込み・送信を区別し、共有先と送信者を確認して作業できます。
+        waitFor: advance
+    - Moko.say:
+        stableId: feature-0
+        text: リモートって、遠くからエアコンを操作するやつ？
+        waitFor: advance
+    - Pura.say:
+        stableId: feature-1
+        text: それはリモコン。Gitでは共有先のリポジトリ。GitHubはその置き場所を提供するサービスの一つだよ。
+        waitFor: advance
+    - Moko.say:
+        stableId: feature-2
+        text: fetchで履歴を取り寄せて、相手の変更を調べる。pullは統合も行うんだね。
+        waitFor: advance
+    - Pura.say:
+        stableId: feature-3
+        text: そう。pullでどう統合するかは設定や指定による。実行前に現在の枝と作業状態を確認しよう。
+        waitFor: advance
+    - Moko.say:
+        stableId: feature-4
+        text: pushすれば、自分のコミットが共有先へ送られる。コミット前のファイル全部が送られるわけじゃないね。
+        waitFor: advance
+    - Pura.say:
+        stableId: feature-5
+        text: 送信先と枝を確かめよう。共有前に差分を読み、必要な動作確認を行い、チームならレビューを依頼する。
+        waitFor: advance
+    - Moko.say:
+        stableId: feature-6
+        text: パスワードも作品の素材と一緒に記録しておけば、便利そう！
+        waitFor: advance
+    - Pura.say:
+        stableId: feature-7
+        text: それは記録しない。秘密情報を履歴へ入れると、後でファイルを消しただけでは過去の記録に残る場合がある。
+        waitFor: advance
+    - Moko.say:
+        stableId: feature-8
+        text: .gitignoreに書けば、すでに追跡中の秘密まで自動で消える？
+        waitFor: advance
+    - Pura.say:
+        stableId: feature-9
+        text: 消えないよ。ignoreは主に未追跡ファイルを扱う設定。漏えいした秘密は失効・再発行など、別の対応も必要になる。
+        waitFor: advance
+    - Moko.say:
+        stableId: feature-10
+        text: まず手元で、小さく記録して、変更を読めるようにする。Gitは制作の相談相手になりそう！
+        waitFor: advance
+    - Moko.say:
+        stableId: how
+        text: 「安全に共有する」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        waitFor: advance
+    - goto: practice
+  practice:
+    # 3 使い方
+    - stage: practiceBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Pura.say:
+        stableId: prepare
+        text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。コードの練習は認証なしでできる。Git操作には、複製した作品をフォルダ形式で開き、Gitを使える状態にしておこう。SB3を開いただけでは、Gitの履歴や差分を使えるとは限らない。
+        waitFor: advance
+    - Pura.say:
+        stableId: practice-0
+        text: GitHub接続を使えるWeb版やDesktop版で、選択中のアカウントと名前・メールを確認しよう。読み取り用の接続と、pushを許可した接続を区別する。
+        waitFor: advance
+    - Moko.say:
+        stableId: practice-1
+        text: Gitパネルで共有先のowner/repository、現在の枝、送信先の枝を読むね。送るコミットに秘密情報や不要な素材がないか差分も確認する。
+        waitFor: advance
+    - Pura.say:
+        stableId: practice-2
+        text: まずfetchで共有先の情報を取得しよう。pullはその内容を手元へ取り込む操作なので、未保存の変更と履歴の分岐を確認してから行う。
+        waitFor: advance
+    - Moko.say:
+        stableId: practice-3
+        text: 送信する場合は対象と内容を確認してpushするね。結果の履歴やPRで届いたコミットを確認し、失敗時は原因を読んでから再試行する。接続済み表示だけを成功の証拠にしない。
+        waitFor: advance
+    - goto: more
+  more:
+    # 4 補足
+    - stage: moreBoard
+    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
+    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
+    - Pura.say:
+        stableId: question
+        text: |-
+          共有前の確認として正しいのは？
+          A：送信先・枝・差分・秘密の混入を確認
+          B：追跡中の秘密もignoreだけで完全に消える
+          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+        waitFor: advance
+    - Pura.say:
+        stableId: explanation
+        text: A。共有する対象を確認しよう。履歴に入れた秘密は、ignoreや現在のファイル削除だけでは消えない場合があるよ。
+        waitFor: advance
+    - Pura.say:
+        stableId: caution-0
+        text: アカウントを切り替えても過去のコミットの作者は変わらない。ペア作業中の代表者・ドライバー・送信するアカウントも区別する。
+        waitFor: advance
+    - Moko.say:
+        stableId: caution-1
+        text: サインアウトは保存済みの作品や過去のコミットの削除ではない。Editorの接続解除とGitHub側の認可・トークンの失効も別の操作。
+        waitFor: advance
+    - Pura.say:
+        stableId: caution-2
+        text: AIに変更を頼む場合も、対象ファイルと受け入れ条件を指定し、差分・保存・再実行を確認する。pushや公開を依頼したかどうかは別に判断する。
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        stableId: takeaway
+        text: |-
+          操作した場所と結果を自分で確かめるね。
+          fetch・pull・pushの役割を区別する
+          送信先と枝、差分を確認して共有
+          秘密を履歴へ入れない
+        waitFor: advance
+assets:
+  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
+  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
+  MokoThink: { kind: costume, target: Moko, name: MokoThink }
+  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
+  motivationBoard: { kind: backdrop, name: motivation }
+  featureBoard: { kind: backdrop, name: feature }
+  practiceBoard: { kind: backdrop, name: practice }
+  moreBoard: { kind: backdrop, name: more }
+actors: { Pura: PuraExplain, Moko: MokoThink }
+cover: { backdrop: motivationBoard }
+controls:
+  keymaps:
+    production:
+      Space: null
+      ArrowLeft: null
+      ArrowRight: null
+      ArrowUp: null
+      ArrowDown: null
