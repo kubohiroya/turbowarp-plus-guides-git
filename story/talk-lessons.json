@@ -1,0 +1,293 @@
+{
+  "id": "git",
+  "name": "Git",
+  "intro": "編集・保存・コミット・共有の違いを、星の数を変える小さな作業で学びます。",
+  "units": {
+    "snapshot": {
+      "summary": "編集内容、保存したファイル、コミットに記録した版を区別できます。",
+      "want": "星を並べる個数を変える前の状態へ、あとから戻れるようにしたい。",
+      "clarify": "画面のUndoだけでなく、作業の区切りを名前付きの履歴として残したいのかな？",
+      "answer": "そう。保存しただけの状態と、履歴に記録した状態を見分けたい。",
+      "steps": [
+        {
+          "text": "講座用スプライトのGのかたまりをクリックして、変数「表示した数」が5になることを確認しよう。",
+          "target": "code.workspace"
+        },
+        {
+          "text": "練習用の作品フォルダを開き、ファイルメニューから作品を保存するね。フォルダを開くと作品が切り替わるので、必要ならその後に「とびだすガイド」をオンにし直すよ。",
+          "target": "editor.fileMenu"
+        },
+        {
+          "text": "Gitパネルの「ファイルの保存」と「保存のコミット」を見比べよう。保存はファイルへの書き込み、コミットは選んだ保存内容を履歴に記録する操作だよ。",
+          "target": "code.workspace"
+        },
+        {
+          "text": "差分と作者を確認して、練習用のローカル履歴に「星を5個並べる基準版」と記録するね。履歴にできたコミットと、共有先へ送ったかどうかは別々に確認する。",
+          "target": "code.workspace"
+        }
+      ],
+      "cautions": [
+        "未保存の編集、未追跡の素材、秘密情報まで自動的に適切に保護・記録されるわけではない。対象の一覧を読む。",
+        "講座の「次」を押してもコミットは作られない。Git操作を試せない環境では、未実施として手順を読み、コードの比較だけ行う。"
+      ],
+      "preparation": "編集中の作品を保存してから「とびだすガイド」をオンにし、追加・選択された講座用スプライトを確認しよう。コードの練習は認証なしでできる。Git操作には、複製した作品をフォルダ形式で開き、Gitを使える状態にしておこう。SB3を開いただけでは、Gitの履歴や差分を使えるとは限らない。",
+      "links": [
+        {
+          "label": "機能ガイド：作品フォルダとGit",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#local-git"
+        },
+        {
+          "label": "機能ガイド：GitHubで共同作業",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit"
+        },
+        {
+          "label": "外部変更を読み込む",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#external-changes"
+        },
+        {
+          "label": "マージ後の確認",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#after-merge"
+        }
+      ]
+    },
+    "diff": {
+      "summary": "一つの数値を変えた前後を、実行結果と保存前後の差分で照合できます。",
+      "want": "五つの星を六つにしたのに、差分には関係なさそうな変更も出てきた。",
+      "clarify": "自分が意図した変更と、実行や画面配置で変わった項目を分けたいのかな？",
+      "answer": "うん。個数5から6への変更を見つけて、余分な変更を説明したい。",
+      "steps": [
+        {
+          "text": "Gの呼び出し「星を並べる 5 60」の最初の5だけを6へ変更しよう。",
+          "target": "code.workspace"
+        },
+        {
+          "text": "Gのかたまりをクリックし、「表示した数」が6になることと、間隔60が同じことを確認するね。",
+          "target": "code.workspace"
+        },
+        {
+          "text": "Gitパネルの「ファイルの保存」で、変更したスプライトのブロック差分を開こう。数値以外の位置・変数値・画面配置の変化がある場合も区別する。",
+          "target": "code.workspace"
+        },
+        {
+          "text": "保存後に「保存のコミット」の差分をもう一度読むね。AIや外部エディターが変更した場合は「外部変更あり」の内容を確認し、読み込んだ版で再実行する。",
+          "target": "code.workspace"
+        }
+      ],
+      "cautions": [
+        "差分を表示できたことは動作確認の代わりにならない。6個になった実行結果も確かめる。",
+        "外部変更と未保存の編集が重なったら、どちらを残すかを確認する。未保存の内容を無条件に読み直して失わない。"
+      ],
+      "featureReplacements": {
+        "9": "講座用スプライトの個数だけを5から6へ変え、実行と差分で確かめよう。この会話は変更やコミットの完了を自動判定しないよ。"
+      },
+      "preparation": "編集中の作品を保存してから「とびだすガイド」をオンにし、追加・選択された講座用スプライトを確認しよう。コードの練習は認証なしでできる。Git操作には、複製した作品をフォルダ形式で開き、Gitを使える状態にしておこう。SB3を開いただけでは、Gitの履歴や差分を使えるとは限らない。",
+      "links": [
+        {
+          "label": "機能ガイド：作品フォルダとGit",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#local-git"
+        },
+        {
+          "label": "機能ガイド：GitHubで共同作業",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit"
+        },
+        {
+          "label": "外部変更を読み込む",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#external-changes"
+        },
+        {
+          "label": "マージ後の確認",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#after-merge"
+        }
+      ]
+    },
+    "stage": {
+      "summary": "コミットに含める変更を選び、関連する素材や説明の不足を確認できます。",
+      "want": "星の個数の変更と、まだ途中の別の修正を同じ記録に入れそうになった。",
+      "clarify": "今回の目的に必要な変更だけを、一つのコミットとして取り出したいのかな？",
+      "answer": "そう。必要なコードや素材は落とさず、途中の作業とは分けたい。",
+      "steps": [
+        {
+          "text": "講座用スプライトの個数を5から6へ変更し、実行結果を確認して保存しよう。",
+          "target": "code.workspace"
+        },
+        {
+          "text": "「保存のコミット」で講座用スプライトの差分を選ぶね。ファイル単位の一覧でも、関連する素材や設定を確認する。",
+          "target": "code.workspace"
+        },
+        {
+          "text": "今回の変更に必要な項目を選び、関係のない作業中の項目は外そう。選択件数だけでなく、選ばれた差分を読む。",
+          "target": "code.workspace"
+        },
+        {
+          "text": "コミットの説明に目的と確認結果を書いて記録するね。記録後の履歴と残った変更の一覧を読み、意図した範囲になったか確かめる。",
+          "target": "code.workspace"
+        }
+      ],
+      "cautions": [
+        "部分的に選ぶと、コードと必要な素材が別々になって動かない版を作る場合がある。依存する変更を一緒に確認する。",
+        "保存・選択・コミットは別の段階。ボタン名だけでGit一般のステージ操作と完全に同じだと決めつけず、Editorの対象一覧を見る。"
+      ],
+      "preparation": "編集中の作品を保存してから「とびだすガイド」をオンにし、追加・選択された講座用スプライトを確認しよう。コードの練習は認証なしでできる。Git操作には、複製した作品をフォルダ形式で開き、Gitを使える状態にしておこう。SB3を開いただけでは、Gitの履歴や差分を使えるとは限らない。",
+      "links": [
+        {
+          "label": "機能ガイド：作品フォルダとGit",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#local-git"
+        },
+        {
+          "label": "機能ガイド：GitHubで共同作業",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit"
+        },
+        {
+          "label": "外部変更を読み込む",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#external-changes"
+        },
+        {
+          "label": "マージ後の確認",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#after-merge"
+        }
+      ]
+    },
+    "branch": {
+      "summary": "作業前の変更を整理してから枝を作り、現在の枝と比較元を確認できます。",
+      "want": "間隔を変える案を試しながら、元の版も残したい。",
+      "clarify": "同時に別の作品を開くことより、試した履歴を別の枝で管理したいのかな？",
+      "answer": "そう。今どの枝を編集しているかも分かるようにしたい。",
+      "steps": [
+        {
+          "text": "現在の変更を保存・記録し、Gitパネルで現在のブランチ名と最新コミットを確認しよう。",
+          "target": "code.workspace"
+        },
+        {
+          "text": "「PRを作成」のローカルブランチから、練習用に「practice/star-spacing」のような枝を作るね。作成元の枝とコミットを控える。",
+          "target": "code.workspace"
+        },
+        {
+          "text": "講座用スプライトの間隔60を50に変え、Gのかたまりを実行して星の数は5のままか確認しよう。差分を読んで、この枝に記録する。",
+          "target": "code.workspace"
+        },
+        {
+          "text": "枝を切り替える前に未保存・未コミットの変更を調べるね。切り替え後は、枝名だけでなく読み込まれた作品の間隔も確認する。",
+          "target": "code.workspace"
+        }
+      ],
+      "cautions": [
+        "ブランチを作っても、通常は別フォルダが丸ごと作られるわけではない。作業ツリーの状態と履歴を区別する。",
+        "未記録の作業を残したままの切り替えは、拒否されたり変更を持ち越したりする場合がある。削除や強制操作で解決せず、保存先を確かめる。"
+      ],
+      "preparation": "編集中の作品を保存してから「とびだすガイド」をオンにし、追加・選択された講座用スプライトを確認しよう。コードの練習は認証なしでできる。Git操作には、複製した作品をフォルダ形式で開き、Gitを使える状態にしておこう。SB3を開いただけでは、Gitの履歴や差分を使えるとは限らない。",
+      "links": [
+        {
+          "label": "機能ガイド：作品フォルダとGit",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#local-git"
+        },
+        {
+          "label": "機能ガイド：GitHubで共同作業",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit"
+        },
+        {
+          "label": "外部変更を読み込む",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#external-changes"
+        },
+        {
+          "label": "マージ後の確認",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#after-merge"
+        }
+      ]
+    },
+    "merge": {
+      "summary": "取り込み元と取り込み先を確認し、統合後の作品を実行して確かめられます。",
+      "want": "二つの枝の変更を合わせたら、競合がなくても動きが変わりそう。",
+      "clarify": "文字上の競合だけでなく、星の数や間隔の組み合わせも確認したいのかな？",
+      "answer": "そう。どの版へ何を取り込んだかと、取り込んだ後の動きを確かめたい。",
+      "steps": [
+        {
+          "text": "取り込み先の枝と、取り込み元の枝の差分を読むところから始めよう。個数と間隔など、期待する統合後の値を先に書く。",
+          "target": "code.workspace"
+        },
+        {
+          "text": "競合が出たら、両方の変更の目的を読んで解決するね。どちらかを丸ごと採用するだけで正しいとは決めない。",
+          "target": "code.workspace"
+        },
+        {
+          "text": "統合できたら作品を再読み込みし、実際に開いた枝とコミットを確認しよう。講座用スプライトのGのかたまりを実行し、期待する数と間隔を照合する。",
+          "target": "code.workspace"
+        },
+        {
+          "text": "GitHubのPRを使う場合は、マージ済み表示と取り込み先のコミットを確認するね。手元でも取り込み先へ切り替えて更新し、Editorが表示している版で同じ確認を行う。",
+          "target": "code.workspace"
+        }
+      ],
+      "cautions": [
+        "マージ済みでも、開いたままのEditorが自動的にその版を表示するとは限らない。ブランチ・コミット・読み込んだ作品を揃える。",
+        "この講座は共有先へのマージを自動実行しない。共同作業の公開操作は、対象と差分を相手と確認してから行う。"
+      ],
+      "preparation": "編集中の作品を保存してから「とびだすガイド」をオンにし、追加・選択された講座用スプライトを確認しよう。コードの練習は認証なしでできる。Git操作には、複製した作品をフォルダ形式で開き、Gitを使える状態にしておこう。SB3を開いただけでは、Gitの履歴や差分を使えるとは限らない。",
+      "links": [
+        {
+          "label": "機能ガイド：作品フォルダとGit",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#local-git"
+        },
+        {
+          "label": "機能ガイド：GitHubで共同作業",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit"
+        },
+        {
+          "label": "外部変更を読み込む",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#external-changes"
+        },
+        {
+          "label": "マージ後の確認",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#after-merge"
+        }
+      ]
+    },
+    "remote": {
+      "summary": "取得・取り込み・送信を区別し、共有先と送信者を確認して作業できます。",
+      "want": "手元の変更をGitHubへ送りたいけれど、別のアカウントや枝に送りそうで不安。",
+      "clarify": "送る内容・相手先・実行するアカウントを、送る前に確かめたいのかな？",
+      "answer": "うん。接続できたことと、送信が完了したことも分けて確認したい。",
+      "steps": [
+        {
+          "text": "GitHub接続を使えるWeb版やDesktop版で、選択中のアカウントと名前・メールを確認しよう。読み取り用の接続と、pushを許可した接続を区別する。",
+          "target": "editor.account"
+        },
+        {
+          "text": "Gitパネルで共有先のowner/repository、現在の枝、送信先の枝を読むね。送るコミットに秘密情報や不要な素材がないか差分も確認する。",
+          "target": "code.workspace"
+        },
+        {
+          "text": "まずfetchで共有先の情報を取得しよう。pullはその内容を手元へ取り込む操作なので、未保存の変更と履歴の分岐を確認してから行う。",
+          "target": "code.workspace"
+        },
+        {
+          "text": "送信する場合は対象と内容を確認してpushするね。結果の履歴やPRで届いたコミットを確認し、失敗時は原因を読んでから再試行する。接続済み表示だけを成功の証拠にしない。",
+          "target": "code.workspace"
+        }
+      ],
+      "cautions": [
+        "アカウントを切り替えても過去のコミットの作者は変わらない。ペア作業中の代表者・ドライバー・送信するアカウントも区別する。",
+        "サインアウトは保存済みの作品や過去のコミットの削除ではない。Editorの接続解除とGitHub側の認可・トークンの失効も別の操作。",
+        "AIに変更を頼む場合も、対象ファイルと受け入れ条件を指定し、差分・保存・再実行を確認する。pushや公開を依頼したかどうかは別に判断する。"
+      ],
+      "preparation": "編集中の作品を保存してから「とびだすガイド」をオンにし、追加・選択された講座用スプライトを確認しよう。コードの練習は認証なしでできる。Git操作には、複製した作品をフォルダ形式で開き、Gitを使える状態にしておこう。SB3を開いただけでは、Gitの履歴や差分を使えるとは限らない。",
+      "links": [
+        {
+          "label": "機能ガイド：作品フォルダとGit",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#local-git"
+        },
+        {
+          "label": "機能ガイド：GitHubで共同作業",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit"
+        },
+        {
+          "label": "外部変更を読み込む",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#external-changes"
+        },
+        {
+          "label": "マージ後の確認",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#after-merge"
+        }
+      ]
+    }
+  }
+}
