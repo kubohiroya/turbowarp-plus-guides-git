@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "course": "git",
+  "title": "Git",
+  "lessons": [
+    {
+      "id": "git-snapshot",
+      "unit": "snapshot",
+      "title": "Git：Gitの正体",
+      "summary": "編集内容、保存したファイル、コミットに記録した版を区別できます。",
+      "file": "snapshot.json"
+    },
+    {
+      "id": "git-diff",
+      "unit": "diff",
+      "title": "Git：変更を読む",
+      "summary": "一つの数値を変えた前後を、実行結果と保存前後の差分で照合できます。",
+      "file": "diff.json"
+    },
+    {
+      "id": "git-stage",
+      "unit": "stage",
+      "title": "Git：記録する範囲",
+      "summary": "コミットに含める変更を選び、関連する素材や説明の不足を確認できます。",
+      "file": "stage.json"
+    },
+    {
+      "id": "git-branch",
+      "unit": "branch",
+      "title": "Git：枝を分けて試す",
+      "summary": "作業前の変更を整理してから枝を作り、現在の枝と比較元を確認できます。",
+      "file": "branch.json"
+    },
+    {
+      "id": "git-merge",
+      "unit": "merge",
+      "title": "Git：合わせる・直す",
+      "summary": "取り込み元と取り込み先を確認し、統合後の作品を実行して確かめられます。",
+      "file": "merge.json"
+    },
+    {
+      "id": "git-remote",
+      "unit": "remote",
+      "title": "Git：安全に共有する",
+      "summary": "取得・取り込み・送信を区別し、共有先と送信者を確認して作業できます。",
+      "file": "remote.json"
+    }
+  ]
+}
