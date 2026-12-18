@@ -30,7 +30,7 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
     await writeFile(path.join(output, 'index.html'), page(course.title, `<h1>${escape(course.title)}</h1><p>${escape(course.summary)}</p>${contents}${instructions}<p>「動機 → 機能 → 使い方 → 補足」の4場面で学びます。会話ガイドではスクロールして会話を読み返せます。</p>${nav}${rally}${cards}`));
     const workLinks = index.map(item => `<li>${native({...item, project: item.id + '-4.0.sb3'})}</li>`).join('');
     await writeFile(path.join(root, 'docs/work', course.legacyName + '-index.html'), page(course.title,
-        `<h1>${escape(course.title)}</h1>${instructions}<a data-catalog href="../talk-lessons/">単元ごとの台本と操作手順</a><a data-project="${course.legacyName}-4.0.sb3" href="${editorHref(publicRoot + '/work/' + course.legacyName + '-4.0.sb3')}">全単元を続けて開く</a><ol>${workLinks}</ol>`));
+        `<h1>${escape(course.title)}</h1>${instructions}<a data-catalog href="../talk-lessons/">単元ごとの台本と操作手順</a><a data-project="${index[0].id}-4.0.sb3" href="${editorHref(publicRoot + '/work/' + index[0].id + '-4.0.sb3')}">単元1「${escape(index[0].title)}」から始める</a><ol>${workLinks}</ol>`));
     if (course.id === 'intro') {
         const courses = JSON.parse(await readFile(path.join(root, 'story/specialist-courses.json'), 'utf8'));
         await writeFile(path.join(output, 'specialists.html'), page('プラとモコの専門講座', '<h1>専門11講座・66単元</h1><p>すべての単元を編集可能な紙芝居DSLで用意しています。</p><a data-catalog href="index.html">入門56単元へ</a>' + courses.map((c: any) => `<article><h2>${escape(c.title)}</h2><p>${escape(c.summary)}</p><a data-course="${escape(c.id)}" href="https://kubohiroya.github.io/turbowarp-plus-guides-${c.id}/talk-lessons/">6単元の台本を選ぶ</a></article>`).join('')));

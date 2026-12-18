@@ -26,7 +26,7 @@
     "story/lessons/git-remote.presentation.json": "3b2778ed4c42f314cda813eea61cbc5498b4e2b73317e435cc64826416c381c5",
     "scripts/build-talk-lessons.ts": "8fe6fce25d095761f0bf4f9f681bf8cb272cb1de84c377ad8b1dae7ff2b95c4e",
     "scripts/build-talk-assets.ts": "5dc575a1fe790eeb380a013124b092877fd728348b319a95bf6895e514ba642b",
-    "scripts/build-lesson-pages.ts": "4fc38c428375dcd248c6992fbbb6d129fa0c688e48e4dd44af02149dafad8681",
+    "scripts/build-lesson-pages.ts": "6c92dfe3e1780ecceb35f4e98350c6cac59d09149d0d497d00e087e7f83e2823",
     "scripts/lesson-dsl.ts": "671e0f67540e128c14a9c039c5f9fda0f4b2a05fd2dcb2d7788cc6d17b5d4591",
     "story/assets/pura-explain.png": "dba18c3e6a36ad4878ea00ef523facffec7242d4a045935d491852ccd17068c4",
     "story/assets/moko-think.png": "e63c011190b84cdc3acd0edc1737cde517c068e94cebe772e905f81203306831",
@@ -38,7 +38,7 @@
   "files": {
     "index.json": "da6236d4a74c5efe53af2d17ea5bcc502ff05f8a3541ff8b2b24e674c55bb964",
     "index.html": "7e950b4b12c2b697a6ff366c6e192a5b88b62590493e7942bc3a6c7583f97589",
-    "../index.html": "2c695480d32c980bb54aa91d2751f8a0b3166a458cedcf8488fb2b7abe87ce98",
+    "../index.html": "75f8037512cf4d65b0e340443b2f371def5eca5fae9979aef293b1b5567ab2f1",
     "practice-checks.json": "5771131f053c2a6cf7d01eefa1585ef61b9f858cfbd2357976dc913d85f1644e",
     "snapshot.json": "3d5e664ad48701114223cf819111ecce4f4836247553d176d117b265c1be5bea",
     "diff.json": "a336bbd7f54ab3341158a65e0782950c8a26a36385f15d86cbb4f5f8b685f3e8",
