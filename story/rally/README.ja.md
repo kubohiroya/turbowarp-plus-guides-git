@@ -14,10 +14,10 @@
 
 ## SB3を作る
 
-原稿と素材を同じ場所に展開し、Node.js で次のコマンドを実行します。紙芝居 App 4.0.105 ではマクロや分割台本の保存を追加指定する必要はありません。
+原稿と素材を同じ場所に展開し、Node.js で次のコマンドを実行します。紙芝居 App 4.0.106 ではマクロや分割台本の保存を追加指定する必要はありません。
 
 ```sh
-npx --yes --package=@kubohiroya/turbowarp-kamishibai-app@4.0.105 turbowarp-kamishibai build-dsl4 --project-root . --source git-rally.k4.yml --control-profile tutorial --channel bundled --sprites ./sprites --output ./git-rally.sb3
+npx --yes --package=@kubohiroya/turbowarp-kamishibai-app@4.0.106 turbowarp-kamishibai build-dsl4 --project-root . --source git-rally.k4.yml --control-profile tutorial --channel bundled --sprites ./sprites --output ./git-rally.sb3
 ```
 
 単体で生成した作品はタイトルから始まります。Git 講座で配布する作品は、講座のビルド時に緑の旗から直接再生する設定を加えています。
