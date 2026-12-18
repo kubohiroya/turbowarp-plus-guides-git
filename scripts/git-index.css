@@ -138,18 +138,25 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
     background: var(--soft);
 }
 .git-card p { margin: 9px 0 12px; color: var(--second); font-size: 14px; line-height: 1.65; }
-.git-plot {
-    margin-top: auto;
-    border-radius: 11px;
-    background: radial-gradient(#dfe3f2 .8px, transparent 1px) center / 13px 13px, var(--plot);
+/* Clip the standalone GIF's caption strip. The HTML caption remains selectable. */
+.git-plot { position: relative; overflow: hidden; }
+.git-motion {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 100%;
+    max-width: 410px;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    visibility: hidden;
 }
-.git-diagram { display: block; width: 100%; max-width: 410px; margin: auto; font-weight: 700; }
-.git-diagram text { dominant-baseline: central; }
+.git-motion.loaded { visibility: visible; }
 .git-controls { gap: 10px; padding: 10px 0 4px; }
 .git-index .git-toggle { flex: none; width: 36px; height: 36px; border-radius: 50%; justify-content: center; }
 .git-toggle:not(.playing) { background: var(--soft); }
 .git-index .git-toggle:not(.playing):hover { box-shadow: inset 0 0 0 2px var(--purple); }
-.git-timeline { flex: 1; }
+.git-timeline { flex: 1; min-width: 0; }
 .git-caption { font-size: 13px; font-weight: 600; }
 .git-caption span { display: none; }
 [data-step="0"] .git-caption .s0, [data-step="1"] .git-caption .s1, [data-step="2"] .git-caption .s2 { display: block; }
@@ -157,20 +164,21 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
 .git-steps button { flex: 1; height: 24px; }
 .git-steps button::after { content: ""; width: 100%; height: 4px; border-radius: 5px; background: var(--border); }
 .git-steps button:is([aria-current="step"], :hover)::after { background: var(--purple); }
+.git-file { display: grid; justify-items: center; gap: 1px; }
+.git-index .git-download {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px 5px;
+    border-radius: 6px;
+    color: var(--purple);
+    font: 700 12px/1.5 system-ui, sans-serif;
+    text-decoration: none;
+}
+.git-download .git-icon { width: 14px; height: 14px; }
+.git-download:hover { background: var(--soft); }
 .git-counter { color: var(--second); font-size: 12px; font-weight: 650; font-variant-numeric: tabular-nums; }
 
-.git-diagram .reveal { opacity: 0; transform: translateY(5px); }
-[data-step="0"] .s0, [data-step="1"] .s1, [data-step="2"] .s2 { opacity: 1; transform: none; }
-[data-step="0"] .t0, [data-step="1"] .t1, [data-step="2"] .t2 { transform: translate(var(--dx),var(--dy)); }
-.git-diagram .arrive { transform: translateX(var(--from)); }
-[data-step="0"] .s0 .arrive, [data-step="1"] .s1 .arrive, [data-step="2"] .s2 .arrive { transform: none; }
-.git-diagram .reveal .wire { stroke-dasharray: 1; stroke-dashoffset: 1; }
-[data-step="0"] .s0 .wire, [data-step="1"] .s1 .wire, [data-step="2"] .s2 .wire { stroke-dashoffset: 0; }
-@media (prefers-reduced-motion: no-preference) {
-    .advancing .git-diagram .reveal { transition: opacity .28s, transform .32s; }
-    .advancing .git-diagram .wire { transition: stroke-dashoffset .65s ease-in-out; }
-    .advancing .git-diagram :is(.arrive, .travel) { transition: transform .58s ease-in-out; }
-}
 @media (max-width: 1060px) {
     .git-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
 }

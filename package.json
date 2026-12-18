@@ -9,6 +9,7 @@
     "prepare:app": "node scripts/prepare.ts",
     "build": "node scripts/build.ts",
     "preview": "node scripts/preview.mjs",
+    "build:git-gifs": "node scripts/render-git-gifs.ts",
     "build:talk": "node scripts/build-talk-lessons.ts",
     "check:talk": "node scripts/check-talk-lessons.ts",
     "build:dsl": "node scripts/build-dsl-lessons.ts",
@@ -18,5 +19,11 @@
     "@kubohiroya/turbowarp-kamishibai-app": "4.0.106",
     "fflate": "0.8.3",
     "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "gifenc": "1.0.3",
+    "omggif": "1.0.10",
+    "playwright": "1.64.1",
+    "pngjs": "7.0.0"
   }
 }

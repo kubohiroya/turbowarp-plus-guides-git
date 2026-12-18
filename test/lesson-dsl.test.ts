@@ -5,6 +5,8 @@ import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import YAML from 'yaml';
+import omggif from 'omggif';
+import {gifDigest, gifTiming} from '../scripts/git-gifs.ts';
 import {createHash} from 'node:crypto';
 import {unzipSync, strFromU8} from 'fflate';
 import {readCourse, lessonManifest, sectionIds, combineCourse} from '../scripts/lesson-dsl.ts';
@@ -46,6 +48,7 @@ test('all unit conversations are generated from the editable DSL', async () => {
 test('both Git indexes explain each unit from four angles with three selectable frames', async () => {
     const talk = await readFile(path.join(root, 'docs/talk-lessons/index.html'), 'utf8');
     const home = await readFile(path.join(root, 'docs/index.html'), 'utf8');
+    const {files} = await readJSON('scripts/git-gifs.json');
     for (const [html, prefix] of [[home, 'talk-lessons/index.html'], [talk, '']]) {
         const panels = [...html.matchAll(/<ul id="git-panel-\d" class="git-grid" aria-label="([^"]+)">([\s\S]+?)<\/ul>/g)];
         assert.deepEqual(panels.map(match => match[1]), ['Gitの機能', 'Git・GitHubの用語', 'Plus Editorの機能', 'FAQ']);
@@ -64,11 +67,52 @@ test('both Git indexes explain each unit from four angles with three selectable 
                 const plot = card.match(/<svg class="git-diagram"[\s\S]+?<\/svg>/)?.[0];
                 assert.ok(plot);
                 diagrams.add(plot);
+                const file = `git-${scene}.gif`;
+                const download = `href="${prefix ? 'talk-lessons/' : ''}assets/${file}" download="${file}"`;
+                assert.ok(card.includes(download + ` data-offsets="${files[scene].offsets.join(',')}"`), scene);
             }
         }
         assert.equal(scenes.size, 24);
         assert.equal(diagrams.size, 24);
     }
+});
+
+test('each captioned GIF loops, changes the plot and can resume at each of its three steps', async () => {
+    const {source, files} = await readJSON('scripts/git-gifs.json');
+    assert.equal(source, await gifDigest());
+    assert.equal(Object.keys(files).length, 24);
+    const unique = new Set<string>();
+    for (const scene of Object.keys(files)) {
+        const data = await readFile(path.join(root, 'docs/talk-lessons/assets', `git-${scene}.gif`));
+        const {offsets, sha256} = files[scene];
+        assert.equal(sha(data), sha256, scene);
+        unique.add(sha256);
+        const gif = new omggif.GifReader(data);
+        assert.deepEqual([gif.width, gif.height, gif.loopCount()], [640, 328, 0], scene);
+        const steps = gifTiming.tweenMs / gifTiming.frameMs + 1;
+        assert.equal(gif.numFrames(), 1 + 2 * steps, scene);
+        const canvas = Buffer.alloc(gif.width * gif.height * 4);
+        const split = gif.width * 264 * 4;
+        const plots = new Set<string>(), captions = new Set<string>();
+        let elapsed = 0;
+        for (let i = 0; i < gif.numFrames(); i++) {
+            const info = gif.frameInfo(i);
+            gif.decodeAndBlitFrameRGBA(i, canvas);
+            elapsed += info.delay * 10;
+            if (i % steps) continue;
+            const step = i / steps;
+            assert.equal(elapsed, (step + 1) * gifTiming.stepMs, scene);
+            plots.add(sha(canvas.subarray(0, split)));
+            captions.add(sha(canvas.subarray(split)));
+            const resumed = new omggif.GifReader(Buffer.concat([data.subarray(0, offsets[0]), data.subarray(offsets[step])]));
+            const still = Buffer.alloc(canvas.length);
+            resumed.decodeAndBlitFrameRGBA(0, still);
+            assert.ok(still.equals(canvas), scene + ' step ' + step);
+        }
+        assert.equal(plots.size, 3, scene);
+        assert.equal(captions.size, 3, scene);
+    }
+    assert.equal(unique.size, 24);
 });
 
 test('authors can insert and edit a speech without a duplicate conversation source', () => {

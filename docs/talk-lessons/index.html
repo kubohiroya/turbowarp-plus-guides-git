@@ -138,18 +138,25 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
     background: var(--soft);
 }
 .git-card p { margin: 9px 0 12px; color: var(--second); font-size: 14px; line-height: 1.65; }
-.git-plot {
-    margin-top: auto;
-    border-radius: 11px;
-    background: radial-gradient(#dfe3f2 .8px, transparent 1px) center / 13px 13px, var(--plot);
+/* Clip the standalone GIF's caption strip. The HTML caption remains selectable. */
+.git-plot { position: relative; overflow: hidden; }
+.git-motion {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 100%;
+    max-width: 410px;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    visibility: hidden;
 }
-.git-diagram { display: block; width: 100%; max-width: 410px; margin: auto; font-weight: 700; }
-.git-diagram text { dominant-baseline: central; }
+.git-motion.loaded { visibility: visible; }
 .git-controls { gap: 10px; padding: 10px 0 4px; }
 .git-index .git-toggle { flex: none; width: 36px; height: 36px; border-radius: 50%; justify-content: center; }
 .git-toggle:not(.playing) { background: var(--soft); }
 .git-index .git-toggle:not(.playing):hover { box-shadow: inset 0 0 0 2px var(--purple); }
-.git-timeline { flex: 1; }
+.git-timeline { flex: 1; min-width: 0; }
 .git-caption { font-size: 13px; font-weight: 600; }
 .git-caption span { display: none; }
 [data-step="0"] .git-caption .s0, [data-step="1"] .git-caption .s1, [data-step="2"] .git-caption .s2 { display: block; }
@@ -157,20 +164,21 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
 .git-steps button { flex: 1; height: 24px; }
 .git-steps button::after { content: ""; width: 100%; height: 4px; border-radius: 5px; background: var(--border); }
 .git-steps button:is([aria-current="step"], :hover)::after { background: var(--purple); }
+.git-file { display: grid; justify-items: center; gap: 1px; }
+.git-index .git-download {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px 5px;
+    border-radius: 6px;
+    color: var(--purple);
+    font: 700 12px/1.5 system-ui, sans-serif;
+    text-decoration: none;
+}
+.git-download .git-icon { width: 14px; height: 14px; }
+.git-download:hover { background: var(--soft); }
 .git-counter { color: var(--second); font-size: 12px; font-weight: 650; font-variant-numeric: tabular-nums; }
 
-.git-diagram .reveal { opacity: 0; transform: translateY(5px); }
-[data-step="0"] .s0, [data-step="1"] .s1, [data-step="2"] .s2 { opacity: 1; transform: none; }
-[data-step="0"] .t0, [data-step="1"] .t1, [data-step="2"] .t2 { transform: translate(var(--dx),var(--dy)); }
-.git-diagram .arrive { transform: translateX(var(--from)); }
-[data-step="0"] .s0 .arrive, [data-step="1"] .s1 .arrive, [data-step="2"] .s2 .arrive { transform: none; }
-.git-diagram .reveal .wire { stroke-dasharray: 1; stroke-dashoffset: 1; }
-[data-step="0"] .s0 .wire, [data-step="1"] .s1 .wire, [data-step="2"] .s2 .wire { stroke-dashoffset: 0; }
-@media (prefers-reduced-motion: no-preference) {
-    .advancing .git-diagram .reveal { transition: opacity .28s, transform .32s; }
-    .advancing .git-diagram .wire { transition: stroke-dashoffset .65s ease-in-out; }
-    .advancing .git-diagram :is(.arrive, .travel) { transition: transform .58s ease-in-out; }
-}
 @media (max-width: 1060px) {
     .git-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
 }
@@ -203,8 +211,28 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
     main a { color: #cabaff; }
     .git-index { --text: #f4f6ff; --second: #ccd3eb; --border: #465676; --purple: #c4afff; --surface: #222e47; --soft: #3e386b; }
 }
+/* SPDX-License-Identifier: MPL-2.0 */
+.git-plot {
+    margin-top: auto;
+    border-radius: 11px;
+    background: radial-gradient(#dfe3f2 .8px, transparent 1px) center / 13px 13px, var(--plot, #f6f7fd);
+}
+.git-diagram { display: block; width: 100%; max-width: 410px; margin: auto; font-weight: 700; }
+.git-diagram text { dominant-baseline: central; }
+.git-diagram .reveal { opacity: 0; transform: translateY(5px); }
+[data-step="0"] .s0, [data-step="1"] .s1, [data-step="2"] .s2 { opacity: 1; transform: none; }
+[data-step="0"] .t0, [data-step="1"] .t1, [data-step="2"] .t2 { transform: translate(var(--dx),var(--dy)); }
+.git-diagram .arrive { transform: translateX(var(--from)); }
+[data-step="0"] .s0 .arrive, [data-step="1"] .s1 .arrive, [data-step="2"] .s2 .arrive { transform: none; }
+.git-diagram .reveal .wire { stroke-dasharray: 1; stroke-dashoffset: 1; }
+[data-step="0"] .s0 .wire, [data-step="1"] .s1 .wire, [data-step="2"] .s2 .wire { stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: no-preference) {
+    .advancing .git-diagram .reveal { transition: opacity .28s, transform .32s; }
+    .advancing .git-diagram .wire { transition: stroke-dashoffset .65s ease-in-out; }
+    .advancing .git-diagram :is(.arrive, .travel) { transition: transform .58s ease-in-out; }
+}
 </style>
-    <section class="git-index" id="git-index" aria-labelledby="git-heading">
+    <section class="git-index" id="git-index" aria-labelledby="git-heading" data-step-ms="2600" data-tween-ms="600">
         <div class="git-toolbar">
             <h2 id="git-heading">動く図解目次</h2>
             <span class="git-key">図の A や B は、作品を記録した版です。</span>
@@ -221,7 +249,10 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
                 <div class="git-caption"><span class="s0">A は星を5個並べる版</span><span class="s1">個数を6に変えて保存</span><span class="s2">新しい版 B を記録</span></div>
                 <div class="git-steps"><button type="button" data-frame="0" aria-current="false" aria-label="1、A は星を5個並べる版" title="A は星を5個並べる版"></button><button type="button" data-frame="1" aria-current="false" aria-label="2、個数を6に変えて保存" title="個数を6に変えて保存"></button><button type="button" data-frame="2" aria-current="step" aria-label="3、新しい版 B を記録" title="新しい版 B を記録"></button></div>
             </div>
-            <span class="git-counter" aria-hidden="true">3/3</span>
+            <div class="git-file">
+                <span class="git-counter" aria-hidden="true">3/3</span>
+                <a class="git-download" href="assets/git-record.gif" download="git-record.gif" data-offsets="800,38993,76636" aria-label="「履歴に残す」のGIFを保存" title="字幕付きのGIFを保存">GIF<svg class="git-icon saveGif" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+            </div>
         </div>
     </li>
 <li class="git-card" data-scene="diff" data-step="2">
@@ -234,7 +265,10 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
                 <div class="git-caption"><span class="s0">変更前は5個、間隔は60</span><span class="s1">個数だけを6に変更</span><span class="s2">間隔は60のまま</span></div>
                 <div class="git-steps"><button type="button" data-frame="0" aria-current="false" aria-label="1、変更前は5個、間隔は60" title="変更前は5個、間隔は60"></button><button type="button" data-frame="1" aria-current="false" aria-label="2、個数だけを6に変更" title="個数だけを6に変更"></button><button type="button" data-frame="2" aria-current="step" aria-label="3、間隔は60のまま" title="間隔は60のまま"></button></div>
             </div>
-            <span class="git-counter" aria-hidden="true">3/3</span>
+            <div class="git-file">
+                <span class="git-counter" aria-hidden="true">3/3</span>
+                <a class="git-download" href="assets/git-diff.gif" download="git-diff.gif" data-offsets="800,49415,85120" aria-label="「変更を比べる」のGIFを保存" title="字幕付きのGIFを保存">GIF<svg class="git-icon saveGif" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+            </div>
         </div>
     </li>
 <li class="git-card" data-scene="stage" data-step="2">
@@ -247,7 +281,10 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
                 <div class="git-caption"><span class="s0">コードと背景を編集中</span><span class="s1">コードだけを選ぶ</span><span class="s2">背景の変更は手元に残る</span></div>
                 <div class="git-steps"><button type="button" data-frame="0" aria-current="false" aria-label="1、コードと背景を編集中" title="コードと背景を編集中"></button><button type="button" data-frame="1" aria-current="false" aria-label="2、コードだけを選ぶ" title="コードだけを選ぶ"></button><button type="button" data-frame="2" aria-current="step" aria-label="3、背景の変更は手元に残る" title="背景の変更は手元に残る"></button></div>
             </div>
-            <span class="git-counter" aria-hidden="true">3/3</span>
+            <div class="git-file">
+                <span class="git-counter" aria-hidden="true">3/3</span>
+                <a class="git-download" href="assets/git-stage.gif" download="git-stage.gif" data-offsets="800,38368,90498" aria-label="「記録する範囲を選ぶ」のGIFを保存" title="字幕付きのGIFを保存">GIF<svg class="git-icon saveGif" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+            </div>
         </div>
     </li>
 <li class="git-card" data-scene="branch" data-step="2">
@@ -260,7 +297,10 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
                 <div class="git-caption"><span class="s0">main は B を指す</span><span class="s1">B から作業用の枝を作る</span><span class="s2">作業用の枝だけ C へ進む</span></div>
                 <div class="git-steps"><button type="button" data-frame="0" aria-current="false" aria-label="1、main は B を指す" title="main は B を指す"></button><button type="button" data-frame="1" aria-current="false" aria-label="2、B から作業用の枝を作る" title="B から作業用の枝を作る"></button><button type="button" data-frame="2" aria-current="step" aria-label="3、作業用の枝だけ C へ進む" title="作業用の枝だけ C へ進む"></button></div>
             </div>
-            <span class="git-counter" aria-hidden="true">3/3</span>
+            <div class="git-file">
+                <span class="git-counter" aria-hidden="true">3/3</span>
+                <a class="git-download" href="assets/git-branch.gif" download="git-branch.gif" data-offsets="800,26573,79178" aria-label="「枝を分けて試す」のGIFを保存" title="字幕付きのGIFを保存">GIF<svg class="git-icon saveGif" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+            </div>
         </div>
     </li>
 <li class="git-card" data-scene="merge" data-step="2">
@@ -273,7 +313,10 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
                 <div class="git-caption"><span class="s0">同じ版から作業を分ける</span><span class="s1">個数と間隔を別々に編集</span><span class="s2">両方を含む版 M ができる</span></div>
                 <div class="git-steps"><button type="button" data-frame="0" aria-current="false" aria-label="1、同じ版から作業を分ける" title="同じ版から作業を分ける"></button><button type="button" data-frame="1" aria-current="false" aria-label="2、個数と間隔を別々に編集" title="個数と間隔を別々に編集"></button><button type="button" data-frame="2" aria-current="step" aria-label="3、両方を含む版 M ができる" title="両方を含む版 M ができる"></button></div>
             </div>
-            <span class="git-counter" aria-hidden="true">3/3</span>
+            <div class="git-file">
+                <span class="git-counter" aria-hidden="true">3/3</span>
+                <a class="git-download" href="assets/git-merge.gif" download="git-merge.gif" data-offsets="800,41697,84508" aria-label="「変更を合わせる」のGIFを保存" title="字幕付きのGIFを保存">GIF<svg class="git-icon saveGif" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+            </div>
         </div>
     </li>
 <li class="git-card" data-scene="send" data-step="2">
@@ -286,7 +329,10 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
                 <div class="git-caption"><span class="s0">手元にだけ新しい版 B</span><span class="s1">B を GitHub に送信</span><span class="s2">仲間が B を取り込む</span></div>
                 <div class="git-steps"><button type="button" data-frame="0" aria-current="false" aria-label="1、手元にだけ新しい版 B" title="手元にだけ新しい版 B"></button><button type="button" data-frame="1" aria-current="false" aria-label="2、B を GitHub に送信" title="B を GitHub に送信"></button><button type="button" data-frame="2" aria-current="step" aria-label="3、仲間が B を取り込む" title="仲間が B を取り込む"></button></div>
             </div>
-            <span class="git-counter" aria-hidden="true">3/3</span>
+            <div class="git-file">
+                <span class="git-counter" aria-hidden="true">3/3</span>
+                <a class="git-download" href="assets/git-send.gif" download="git-send.gif" data-offsets="800,45971,89992" aria-label="「GitHub と共有する」のGIFを保存" title="字幕付きのGIFを保存">GIF<svg class="git-icon saveGif" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+            </div>
         </div>
     </li></ul>
 <ul id="git-panel-1" class="git-grid" aria-label="Git・GitHubの用語"><li class="git-card" data-scene="repo" data-step="2">
@@ -299,7 +345,10 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
                 <div class="git-caption"><span class="s0">リポジトリを用意</span><span class="s1">最初の版 A を記録</span><span class="s2">B は一つ前の A に続く</span></div>
                 <div class="git-steps"><button type="button" data-frame="0" aria-current="false" aria-label="1、リポジトリを用意" title="リポジトリを用意"></button><button type="button" data-frame="1" aria-current="false" aria-label="2、最初の版 A を記録" title="最初の版 A を記録"></button><button type="button" data-frame="2" aria-current="step" aria-label="3、B は一つ前の A に続く" title="B は一つ前の A に続く"></button></div>
             </div>
-            <span class="git-counter" aria-hidden="true">3/3</span>
+            <div class="git-file">
+                <span class="git-counter" aria-hidden="true">3/3</span>
+                <a class="git-download" href="assets/git-repo.gif" download="git-repo.gif" data-offsets="800,32576,63775" aria-label="「リポジトリとコミット」のGIFを保存" title="字幕付きのGIFを保存">GIF<svg class="git-icon saveGif" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+            </div>
         </div>
     </li>
 <li class="git-card" data-scene="patch" data-step="2">
@@ -312,7 +361,10 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
                 <div class="git-caption"><span class="s0">元の行は「個数 5」</span><span class="s1">古い行をマイナスで示す</span><span class="s2">新しい行をプラスで示す</span></div>
                 <div class="git-steps"><button type="button" data-frame="0" aria-current="false" aria-label="1、元の行は「個数 5」" title="元の行は「個数 5」"></button><button type="button" data-frame="1" aria-current="false" aria-label="2、古い行をマイナスで示す" title="古い行をマイナスで示す"></button><button type="button" data-frame="2" aria-current="step" aria-label="3、新しい行をプラスで示す" title="新しい行をプラスで示す"></button></div>
             </div>
-            <span class="git-counter" aria-hidden="true">3/3</span>
+            <div class="git-file">
+                <span class="git-counter" aria-hidden="true">3/3</span>
+                <a class="git-download" href="assets/git-patch.gif" download="git-patch.gif" data-offsets="800,31402,65972" aria-label="「diff（差分）」のGIFを保存" title="字幕付きのGIFを保存">GIF<svg class="git-icon saveGif" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+            </div>
         </div>
     </li>
 <li class="git-card" data-scene="index" data-step="2">
@@ -325,7 +377,10 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
                 <div class="git-caption"><span class="s0">変更はまだ作業中</span><span class="s1">ステージに内容を用意</span><span class="s2">用意した内容を記録</span></div>
                 <div class="git-steps"><button type="button" data-frame="0" aria-current="false" aria-label="1、変更はまだ作業中" title="変更はまだ作業中"></button><button type="button" data-frame="1" aria-current="false" aria-label="2、ステージに内容を用意" title="ステージに内容を用意"></button><button type="button" data-frame="2" aria-current="step" aria-label="3、用意した内容を記録" title="用意した内容を記録"></button></div>
             </div>
-            <span class="git-counter" aria-hidden="true">3/3</span>
+            <div class="git-file">
+                <span class="git-counter" aria-hidden="true">3/3</span>
+                <a class="git-download" href="assets/git-index.gif" download="git-index.gif" data-offsets="800,55800,100702" aria-label="「ステージとコミット」のGIFを保存" title="字幕付きのGIFを保存">GIF<svg class="git-icon saveGif" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+            </div>
         </div>
     </li>
 <li class="git-card" data-scene="ref" data-step="2">
@@ -338,7 +393,10 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
                 <div class="git-caption"><span class="s0">main という名前が A を指す</span><span class="s1">次の版 B を記録</span><span class="s2">main の指す先が B に移る</span></div>
                 <div class="git-steps"><button type="button" data-frame="0" aria-current="false" aria-label="1、main という名前が A を指す" title="main という名前が A を指す"></button><button type="button" data-frame="1" aria-current="false" aria-label="2、次の版 B を記録" title="次の版 B を記録"></button><button type="button" data-frame="2" aria-current="step" aria-label="3、main の指す先が B に移る" title="main の指す先が B に移る"></button></div>
             </div>
-            <span class="git-counter" aria-hidden="true">3/3</span>
+            <div class="git-file">
+                <span class="git-counter" aria-hidden="true">3/3</span>
+                <a class="git-download" href="assets/git-ref.gif" download="git-ref.gif" data-offsets="800,25718,67280" aria-label="「ブランチと main」のGIFを保存" title="字幕付きのGIFを保存">GIF<svg class="git-icon saveGif" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+            </div>
         </div>
     </li>
 <li class="git-card" data-scene="pr" data-step="2">
@@ -351,7 +409,10 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
                 <div class="git-caption"><span class="s0">作業用の枝に変更を記録</span><span class="s1">PR で差分を相談</span><span class="s2">マージで main に反映</span></div>
                 <div class="git-steps"><button type="button" data-frame="0" aria-current="false" aria-label="1、作業用の枝に変更を記録" title="作業用の枝に変更を記録"></button><button type="button" data-frame="1" aria-current="false" aria-label="2、PR で差分を相談" title="PR で差分を相談"></button><button type="button" data-frame="2" aria-current="step" aria-label="3、マージで main に反映" title="マージで main に反映"></button></div>
             </div>
-            <span class="git-counter" aria-hidden="true">3/3</span>
+            <div class="git-file">
+                <span class="git-counter" aria-hidden="true">3/3</span>
+                <a class="git-download" href="assets/git-pr.gif" download="git-pr.gif" data-offsets="800,35459,91718" aria-label="「プルリクエストとマージ」のGIFを保存" title="字幕付きのGIFを保存">GIF<svg class="git-icon saveGif" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+            </div>
         </div>
     </li>
 <li class="git-card" data-scene="sync" data-step="2">
@@ -364,7 +425,10 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
                 <div class="git-caption"><span class="s0">fetch で B の情報を取得</span><span class="s1">pull で B を手元の枝へ</span><span class="s2">新しい版 C を push</span></div>
                 <div class="git-steps"><button type="button" data-frame="0" aria-current="false" aria-label="1、fetch で B の情報を取得" title="fetch で B の情報を取得"></button><button type="button" data-frame="1" aria-current="false" aria-label="2、pull で B を手元の枝へ" title="pull で B を手元の枝へ"></button><button type="button" data-frame="2" aria-current="step" aria-label="3、新しい版 C を push" title="新しい版 C を push"></button></div>
             </div>
-            <span class="git-counter" aria-hidden="true">3/3</span>
+            <div class="git-file">
+                <span class="git-counter" aria-hidden="true">3/3</span>
+                <a class="git-download" href="assets/git-sync.gif" download="git-sync.gif" data-offsets="800,39949,87876" aria-label="「fetch・pull・push」のGIFを保存" title="字幕付きのGIFを保存">GIF<svg class="git-icon saveGif" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+            </div>
         </div>
     </li></ul>
 <ul id="git-panel-2" class="git-grid" aria-label="Plus Editorの機能"><li class="git-card" data-scene="save" data-step="2">
@@ -377,7 +441,10 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
                 <div class="git-caption"><span class="s0">ブロックの数値を編集</span><span class="s1">変更をファイルに書き込む</span><span class="s2">「保存のコミット」で記録</span></div>
                 <div class="git-steps"><button type="button" data-frame="0" aria-current="false" aria-label="1、ブロックの数値を編集" title="ブロックの数値を編集"></button><button type="button" data-frame="1" aria-current="false" aria-label="2、変更をファイルに書き込む" title="変更をファイルに書き込む"></button><button type="button" data-frame="2" aria-current="step" aria-label="3、「保存のコミット」で記録" title="「保存のコミット」で記録"></button></div>
             </div>
-            <span class="git-counter" aria-hidden="true">3/3</span>
+            <div class="git-file">
+                <span class="git-counter" aria-hidden="true">3/3</span>
+                <a class="git-download" href="assets/git-save.gif" download="git-save.gif" data-offsets="800,34979,76814" aria-label="「ファイルの保存」のGIFを保存" title="字幕付きのGIFを保存">GIF<svg class="git-icon saveGif" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+            </div>
         </div>
     </li>
 <li class="git-card" data-scene="compare" data-step="2">
@@ -390,7 +457,10 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
                 <div class="git-caption"><span class="s0">1番目の引数は個数</span><span class="s1">5 を 6 に変更</span><span class="s2">2番目の間隔は変えない</span></div>
                 <div class="git-steps"><button type="button" data-frame="0" aria-current="false" aria-label="1、1番目の引数は個数" title="1番目の引数は個数"></button><button type="button" data-frame="1" aria-current="false" aria-label="2、5 を 6 に変更" title="5 を 6 に変更"></button><button type="button" data-frame="2" aria-current="step" aria-label="3、2番目の間隔は変えない" title="2番目の間隔は変えない"></button></div>
             </div>
-            <span class="git-counter" aria-hidden="true">3/3</span>
+            <div class="git-file">
+                <span class="git-counter" aria-hidden="true">3/3</span>
+                <a class="git-download" href="assets/git-compare.gif" download="git-compare.gif" data-offsets="800,49148,84737" aria-label="「ブロックの差分」のGIFを保存" title="字幕付きのGIFを保存">GIF<svg class="git-icon saveGif" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+            </div>
         </div>
     </li>
 <li class="git-card" data-scene="select" data-step="2">
@@ -403,7 +473,10 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
                 <div class="git-caption"><span class="s0">変更の一覧を開く</span><span class="s1">コードと素材を選ぶ</span><span class="s2">選んだ2件を記録</span></div>
                 <div class="git-steps"><button type="button" data-frame="0" aria-current="false" aria-label="1、変更の一覧を開く" title="変更の一覧を開く"></button><button type="button" data-frame="1" aria-current="false" aria-label="2、コードと素材を選ぶ" title="コードと素材を選ぶ"></button><button type="button" data-frame="2" aria-current="step" aria-label="3、選んだ2件を記録" title="選んだ2件を記録"></button></div>
             </div>
-            <span class="git-counter" aria-hidden="true">3/3</span>
+            <div class="git-file">
+                <span class="git-counter" aria-hidden="true">3/3</span>
+                <a class="git-download" href="assets/git-select.gif" download="git-select.gif" data-offsets="800,41070,101095" aria-label="「コミットの対象」のGIFを保存" title="字幕付きのGIFを保存">GIF<svg class="git-icon saveGif" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+            </div>
         </div>
     </li>
 <li class="git-card" data-scene="switch" data-step="2">
@@ -416,7 +489,10 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
                 <div class="git-caption"><span class="s0">main では間隔60</span><span class="s1">試作用の枝を選ぶ</span><span class="s2">試作の版では間隔50</span></div>
                 <div class="git-steps"><button type="button" data-frame="0" aria-current="false" aria-label="1、main では間隔60" title="main では間隔60"></button><button type="button" data-frame="1" aria-current="false" aria-label="2、試作用の枝を選ぶ" title="試作用の枝を選ぶ"></button><button type="button" data-frame="2" aria-current="step" aria-label="3、試作の版では間隔50" title="試作の版では間隔50"></button></div>
             </div>
-            <span class="git-counter" aria-hidden="true">3/3</span>
+            <div class="git-file">
+                <span class="git-counter" aria-hidden="true">3/3</span>
+                <a class="git-download" href="assets/git-switch.gif" download="git-switch.gif" data-offsets="800,54989,97280" aria-label="「作業ブランチの切り替え」のGIFを保存" title="字幕付きのGIFを保存">GIF<svg class="git-icon saveGif" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+            </div>
         </div>
     </li>
 <li class="git-card" data-scene="inspect" data-step="2">
@@ -429,7 +505,10 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
                 <div class="git-caption"><span class="s0">取り込み先は6個、間隔60</span><span class="s1">取り込み元では間隔50</span><span class="s2">統合後は6個、間隔50</span></div>
                 <div class="git-steps"><button type="button" data-frame="0" aria-current="false" aria-label="1、取り込み先は6個、間隔60" title="取り込み先は6個、間隔60"></button><button type="button" data-frame="1" aria-current="false" aria-label="2、取り込み元では間隔50" title="取り込み元では間隔50"></button><button type="button" data-frame="2" aria-current="step" aria-label="3、統合後は6個、間隔50" title="統合後は6個、間隔50"></button></div>
             </div>
-            <span class="git-counter" aria-hidden="true">3/3</span>
+            <div class="git-file">
+                <span class="git-counter" aria-hidden="true">3/3</span>
+                <a class="git-download" href="assets/git-inspect.gif" download="git-inspect.gif" data-offsets="800,66050,139702" aria-label="「マージ前後の確認」のGIFを保存" title="字幕付きのGIFを保存">GIF<svg class="git-icon saveGif" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+            </div>
         </div>
     </li>
 <li class="git-card" data-scene="publish" data-step="2">
@@ -442,7 +521,10 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
                 <div class="git-caption"><span class="s0">送信する版 B を確認</span><span class="s1">送り先の枝を確認</span><span class="s2">両方の枝先が B に揃う</span></div>
                 <div class="git-steps"><button type="button" data-frame="0" aria-current="false" aria-label="1、送信する版 B を確認" title="送信する版 B を確認"></button><button type="button" data-frame="1" aria-current="false" aria-label="2、送り先の枝を確認" title="送り先の枝を確認"></button><button type="button" data-frame="2" aria-current="step" aria-label="3、両方の枝先が B に揃う" title="両方の枝先が B に揃う"></button></div>
             </div>
-            <span class="git-counter" aria-hidden="true">3/3</span>
+            <div class="git-file">
+                <span class="git-counter" aria-hidden="true">3/3</span>
+                <a class="git-download" href="assets/git-publish.gif" download="git-publish.gif" data-offsets="800,39468,89832" aria-label="「GitHub へ送る」のGIFを保存" title="字幕付きのGIFを保存">GIF<svg class="git-icon saveGif" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+            </div>
         </div>
     </li></ul>
 <ul id="git-panel-3" class="git-grid" aria-label="FAQ"><li class="git-card" data-scene="alone" data-step="2">
@@ -455,7 +537,10 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
                 <div class="git-caption"><span class="s0">保存したファイルは手元だけ</span><span class="s1">コミットもまだ手元だけ</span><span class="s2">push で初めて共有</span></div>
                 <div class="git-steps"><button type="button" data-frame="0" aria-current="false" aria-label="1、保存したファイルは手元だけ" title="保存したファイルは手元だけ"></button><button type="button" data-frame="1" aria-current="false" aria-label="2、コミットもまだ手元だけ" title="コミットもまだ手元だけ"></button><button type="button" data-frame="2" aria-current="step" aria-label="3、push で初めて共有" title="push で初めて共有"></button></div>
             </div>
-            <span class="git-counter" aria-hidden="true">3/3</span>
+            <div class="git-file">
+                <span class="git-counter" aria-hidden="true">3/3</span>
+                <a class="git-download" href="assets/git-alone.gif" download="git-alone.gif" data-offsets="800,38351,85605" aria-label="「保存したら共有される？」のGIFを保存" title="字幕付きのGIFを保存">GIF<svg class="git-icon saveGif" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+            </div>
         </div>
     </li>
 <li class="git-card" data-scene="score" data-step="2">
@@ -468,7 +553,10 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
                 <div class="git-caption"><span class="s0">2会場を回って星が2個</span><span class="s1">もう1つ集めて 3/5</span><span class="s2">美術室の枠を足して 3/6</span></div>
                 <div class="git-steps"><button type="button" data-frame="0" aria-current="false" aria-label="1、2会場を回って星が2個" title="2会場を回って星が2個"></button><button type="button" data-frame="1" aria-current="false" aria-label="2、もう1つ集めて 3/5" title="もう1つ集めて 3/5"></button><button type="button" data-frame="2" aria-current="step" aria-label="3、美術室の枠を足して 3/6" title="美術室の枠を足して 3/6"></button></div>
             </div>
-            <span class="git-counter" aria-hidden="true">3/3</span>
+            <div class="git-file">
+                <span class="git-counter" aria-hidden="true">3/3</span>
+                <a class="git-download" href="assets/git-score.gif" download="git-score.gif" data-offsets="800,42738,101490" aria-label="「星を集めると、コードも変わる？」のGIFを保存" title="字幕付きのGIFを保存">GIF<svg class="git-icon saveGif" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+            </div>
         </div>
     </li>
 <li class="git-card" data-scene="omit" data-step="2">
@@ -481,7 +569,10 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
                 <div class="git-caption"><span class="s0">背景はまだ描きかけ</span><span class="s1">背景を選ばずに記録</span><span class="s2">背景の編集を続けられる</span></div>
                 <div class="git-steps"><button type="button" data-frame="0" aria-current="false" aria-label="1、背景はまだ描きかけ" title="背景はまだ描きかけ"></button><button type="button" data-frame="1" aria-current="false" aria-label="2、背景を選ばずに記録" title="背景を選ばずに記録"></button><button type="button" data-frame="2" aria-current="step" aria-label="3、背景の編集を続けられる" title="背景の編集を続けられる"></button></div>
             </div>
-            <span class="git-counter" aria-hidden="true">3/3</span>
+            <div class="git-file">
+                <span class="git-counter" aria-hidden="true">3/3</span>
+                <a class="git-download" href="assets/git-omit.gif" download="git-omit.gif" data-offsets="800,42297,74647" aria-label="「途中の作業も記録される？」のGIFを保存" title="字幕付きのGIFを保存">GIF<svg class="git-icon saveGif" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+            </div>
         </div>
     </li>
 <li class="git-card" data-scene="safe" data-step="2">
@@ -494,7 +585,10 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
                 <div class="git-caption"><span class="s0">元の版 B は5個</span><span class="s1">試作の版 C は6個</span><span class="s2">main に戻ると5個</span></div>
                 <div class="git-steps"><button type="button" data-frame="0" aria-current="false" aria-label="1、元の版 B は5個" title="元の版 B は5個"></button><button type="button" data-frame="1" aria-current="false" aria-label="2、試作の版 C は6個" title="試作の版 C は6個"></button><button type="button" data-frame="2" aria-current="step" aria-label="3、main に戻ると5個" title="main に戻ると5個"></button></div>
             </div>
-            <span class="git-counter" aria-hidden="true">3/3</span>
+            <div class="git-file">
+                <span class="git-counter" aria-hidden="true">3/3</span>
+                <a class="git-download" href="assets/git-safe.gif" download="git-safe.gif" data-offsets="800,65710,125934" aria-label="「元の版に戻れる？」のGIFを保存" title="字幕付きのGIFを保存">GIF<svg class="git-icon saveGif" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+            </div>
         </div>
     </li>
 <li class="git-card" data-scene="conflict" data-step="2">
@@ -507,7 +601,10 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
                 <div class="git-caption"><span class="s0">同じ個数を6と7に変更</span><span class="s1">必要な会場数を相談</span><span class="s2">6会場に合わせて6を採用</span></div>
                 <div class="git-steps"><button type="button" data-frame="0" aria-current="false" aria-label="1、同じ個数を6と7に変更" title="同じ個数を6と7に変更"></button><button type="button" data-frame="1" aria-current="false" aria-label="2、必要な会場数を相談" title="必要な会場数を相談"></button><button type="button" data-frame="2" aria-current="step" aria-label="3、6会場に合わせて6を採用" title="6会場に合わせて6を採用"></button></div>
             </div>
-            <span class="git-counter" aria-hidden="true">3/3</span>
+            <div class="git-file">
+                <span class="git-counter" aria-hidden="true">3/3</span>
+                <a class="git-download" href="assets/git-conflict.gif" download="git-conflict.gif" data-offsets="800,33100,82430" aria-label="「変更がぶつかったら？」のGIFを保存" title="字幕付きのGIFを保存">GIF<svg class="git-icon saveGif" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+            </div>
         </div>
     </li>
 <li class="git-card" data-scene="old" data-step="2">
@@ -520,7 +617,10 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
                 <div class="git-caption"><span class="s0">GitHub は B、仲間は A</span><span class="s1">fetch で B を見つける</span><span class="s2">pull で B を取り込む</span></div>
                 <div class="git-steps"><button type="button" data-frame="0" aria-current="false" aria-label="1、GitHub は B、仲間は A" title="GitHub は B、仲間は A"></button><button type="button" data-frame="1" aria-current="false" aria-label="2、fetch で B を見つける" title="fetch で B を見つける"></button><button type="button" data-frame="2" aria-current="step" aria-label="3、pull で B を取り込む" title="pull で B を取り込む"></button></div>
             </div>
-            <span class="git-counter" aria-hidden="true">3/3</span>
+            <div class="git-file">
+                <span class="git-counter" aria-hidden="true">3/3</span>
+                <a class="git-download" href="assets/git-old.gif" download="git-old.gif" data-offsets="800,53635,94767" aria-label="「仲間の画面が古いのはなぜ？」のGIFを保存" title="字幕付きのGIFを保存">GIF<svg class="git-icon saveGif" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+            </div>
         </div>
     </li></ul>
     </section>
@@ -539,7 +639,8 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
 
     function frame(card, index) {
         // Restart directly at the beginning so a push never looks like a pull.
-        card.classList.toggle('advancing', index > Number(card.dataset.step));
+        card.classList.toggle('advancing', card.classList.contains('playing') &&
+            !card.querySelector('.git-motion.loaded') && index > Number(card.dataset.step));
         card.dataset.step = index;
         card.querySelector('.git-counter').textContent = (index + 1) + '/3';
         card.querySelectorAll('[data-frame]').forEach((button, i) => {
@@ -549,6 +650,13 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
 
     function playing(card, active) {
         if (!card) return;
+        if (!active) {
+            clearTimeout(timeout);
+            const image = card.querySelector('.git-motion');
+            if (image?.src.startsWith('blob:')) URL.revokeObjectURL(image.src);
+            image?.remove();
+            card.classList.remove('advancing');
+        }
         card.classList.toggle('playing', active);
         const button = card.querySelector('.git-toggle');
         button.classList.toggle('playing', active);
@@ -564,12 +672,65 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
         }) || candidates[0];
     }
 
-    // One timer per page. Never scroll the reader to a different diagram.
-    function schedule() {
-        clearTimeout(timeout);
+    const stepMs = Number(root.dataset.stepMs);
+    const tweenMs = Number(root.dataset.tweenMs);
+
+    // GIF images cannot seek. On resume reuse the global palette and the
+    // selected full frame onwards. No second copy of the animation is shipped.
+    async function startGif(card) {
+        const link = card.querySelector('.git-download');
+        const step = Number(card.dataset.step);
+        const image = new Image();
+        image.alt = '';
+        image.className = 'git-motion';
+        card.querySelector('.git-plot').append(image);
+        try {
+            if (step === 0) {
+                image.src = link.href;
+            } else {
+                if (link.protocol === 'file:') throw new Error('Local file');
+                const response = await fetch(link.href);
+                if (!response.ok) throw new Error(response.statusText);
+                const data = await response.blob();
+                if (!image.isConnected) return;
+                const offsets = link.dataset.offsets.split(',').map(Number);
+                const resumed = new Blob([data.slice(0, offsets[0]), data.slice(offsets[step])], {type: 'image/gif'});
+                image.src = URL.createObjectURL(resumed);
+            }
+            await image.decode();
+            if (!image.isConnected) return;
+            image.classList.add('loaded');
+            timeout = setTimeout(advance, stepMs - (step ? tweenMs : 0));
+        } catch {
+            // Keep the original selectable SVG and captions on read/decode failure.
+            if (image.isConnected) timeout = setTimeout(advance, stepMs);
+        }
+    }
+
+    function advance() {
+        const step = Number(current.dataset.step);
+        if (step < 2) {
+            frame(current, step + 1);
+            timeout = setTimeout(advance, stepMs);
+            return;
+        }
         playing(current, false);
+        if (mode === 'cycle') {
+            const start = cards.indexOf(current) + 1;
+            current = cards.slice(start).concat(cards.slice(0, start)).find(card => visible.has(card));
+            if (current) frame(current, 0);
+        } else {
+            mode = null;
+        }
+        schedule();
+    }
+
+    // A visibility change elsewhere must not restart the current GIF.
+    function schedule() {
         cycle.classList.toggle('playing', !!mode);
         cycle.querySelector('span').textContent = mode ? '一時停止' : '連続再生';
+        if (mode && !document.hidden && visible.has(current) && current.classList.contains('playing')) return;
+        playing(current, false);
         if (!mode || document.hidden) return;
         if (mode === 'cycle' && !visible.has(current)) {
             current = firstVisible();
@@ -577,20 +738,7 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
         }
         if (!visible.has(current)) return;
         playing(current, true);
-        timeout = setTimeout(() => {
-            const step = Number(current.dataset.step);
-            if (step < 2) {
-                frame(current, step + 1);
-            } else if (mode === 'cycle') {
-                const start = cards.indexOf(current) + 1;
-                playing(current, false);
-                current = cards.slice(start).concat(cards.slice(0, start)).find(card => visible.has(card));
-                frame(current, 0);
-            } else {
-                mode = null;
-            }
-            schedule();
-        }, 2600);
+        startGif(current);
     }
 
     const observer = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver(entries => {

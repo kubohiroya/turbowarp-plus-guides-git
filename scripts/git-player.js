@@ -13,7 +13,8 @@
 
     function frame(card, index) {
         // Restart directly at the beginning so a push never looks like a pull.
-        card.classList.toggle('advancing', index > Number(card.dataset.step));
+        card.classList.toggle('advancing', card.classList.contains('playing') &&
+            !card.querySelector('.git-motion.loaded') && index > Number(card.dataset.step));
         card.dataset.step = index;
         card.querySelector('.git-counter').textContent = (index + 1) + '/3';
         card.querySelectorAll('[data-frame]').forEach((button, i) => {
@@ -23,6 +24,13 @@
 
     function playing(card, active) {
         if (!card) return;
+        if (!active) {
+            clearTimeout(timeout);
+            const image = card.querySelector('.git-motion');
+            if (image?.src.startsWith('blob:')) URL.revokeObjectURL(image.src);
+            image?.remove();
+            card.classList.remove('advancing');
+        }
         card.classList.toggle('playing', active);
         const button = card.querySelector('.git-toggle');
         button.classList.toggle('playing', active);
@@ -38,12 +46,65 @@
         }) || candidates[0];
     }
 
-    // One timer per page. Never scroll the reader to a different diagram.
-    function schedule() {
-        clearTimeout(timeout);
+    const stepMs = Number(root.dataset.stepMs);
+    const tweenMs = Number(root.dataset.tweenMs);
+
+    // GIF images cannot seek. On resume reuse the global palette and the
+    // selected full frame onwards. No second copy of the animation is shipped.
+    async function startGif(card) {
+        const link = card.querySelector('.git-download');
+        const step = Number(card.dataset.step);
+        const image = new Image();
+        image.alt = '';
+        image.className = 'git-motion';
+        card.querySelector('.git-plot').append(image);
+        try {
+            if (step === 0) {
+                image.src = link.href;
+            } else {
+                if (link.protocol === 'file:') throw new Error('Local file');
+                const response = await fetch(link.href);
+                if (!response.ok) throw new Error(response.statusText);
+                const data = await response.blob();
+                if (!image.isConnected) return;
+                const offsets = link.dataset.offsets.split(',').map(Number);
+                const resumed = new Blob([data.slice(0, offsets[0]), data.slice(offsets[step])], {type: 'image/gif'});
+                image.src = URL.createObjectURL(resumed);
+            }
+            await image.decode();
+            if (!image.isConnected) return;
+            image.classList.add('loaded');
+            timeout = setTimeout(advance, stepMs - (step ? tweenMs : 0));
+        } catch {
+            // Keep the original selectable SVG and captions on read/decode failure.
+            if (image.isConnected) timeout = setTimeout(advance, stepMs);
+        }
+    }
+
+    function advance() {
+        const step = Number(current.dataset.step);
+        if (step < 2) {
+            frame(current, step + 1);
+            timeout = setTimeout(advance, stepMs);
+            return;
+        }
         playing(current, false);
+        if (mode === 'cycle') {
+            const start = cards.indexOf(current) + 1;
+            current = cards.slice(start).concat(cards.slice(0, start)).find(card => visible.has(card));
+            if (current) frame(current, 0);
+        } else {
+            mode = null;
+        }
+        schedule();
+    }
+
+    // A visibility change elsewhere must not restart the current GIF.
+    function schedule() {
         cycle.classList.toggle('playing', !!mode);
         cycle.querySelector('span').textContent = mode ? '一時停止' : '連続再生';
+        if (mode && !document.hidden && visible.has(current) && current.classList.contains('playing')) return;
+        playing(current, false);
         if (!mode || document.hidden) return;
         if (mode === 'cycle' && !visible.has(current)) {
             current = firstVisible();
@@ -51,20 +112,7 @@
         }
         if (!visible.has(current)) return;
         playing(current, true);
-        timeout = setTimeout(() => {
-            const step = Number(current.dataset.step);
-            if (step < 2) {
-                frame(current, step + 1);
-            } else if (mode === 'cycle') {
-                const start = cards.indexOf(current) + 1;
-                playing(current, false);
-                current = cards.slice(start).concat(cards.slice(0, start)).find(card => visible.has(card));
-                frame(current, 0);
-            } else {
-                mode = null;
-            }
-            schedule();
-        }, 2600);
+        startGif(current);
     }
 
     const observer = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver(entries => {

@@ -1,0 +1,197 @@
+{
+  "source": "8d19753e01bc9cdcf4cedd8b2107091574dd049a10d8d939dd04774b758997cf",
+  "files": {
+    "record": {
+      "sha256": "890265a865954e7388397b1a5ec80fc951ab29a4bb5ba60eef7490dd563499be",
+      "offsets": [
+        800,
+        38993,
+        76636
+      ]
+    },
+    "diff": {
+      "sha256": "7ea105668d9ab8eab8a98261711cccac42b1790f787ad62eb1c9900fea0e1133",
+      "offsets": [
+        800,
+        49415,
+        85120
+      ]
+    },
+    "stage": {
+      "sha256": "0073b611c71ab05abd28fdca3602f010b3fb6e3ff60a8952a7879fe65bb8b260",
+      "offsets": [
+        800,
+        38368,
+        90498
+      ]
+    },
+    "branch": {
+      "sha256": "d4ded6b793f4d8eae5950e23174d259dae07204a676955862b31296878050c05",
+      "offsets": [
+        800,
+        26573,
+        79178
+      ]
+    },
+    "merge": {
+      "sha256": "9cb2b2380739e3d04491ff513016a5ab52798e56c247654b4f6c3332575d7d97",
+      "offsets": [
+        800,
+        41697,
+        84508
+      ]
+    },
+    "send": {
+      "sha256": "e5d0a51a7f2845c53568eedb04704ca7a4b3938f5491d3e3ab070e3821fcc33d",
+      "offsets": [
+        800,
+        45971,
+        89992
+      ]
+    },
+    "repo": {
+      "sha256": "54350abf450ce236c222493c06723a1e26134c112869e81cd3f95904f87e5dea",
+      "offsets": [
+        800,
+        32576,
+        63775
+      ]
+    },
+    "patch": {
+      "sha256": "f090aff4d369c99d79174e06136453ea1d9042b8fda76bc6bd2357a1944e6c31",
+      "offsets": [
+        800,
+        31402,
+        65972
+      ]
+    },
+    "index": {
+      "sha256": "3998faa2d09c01e083311393c8aadc216ba9a774053738a8b17f154fcb71fd9c",
+      "offsets": [
+        800,
+        55800,
+        100702
+      ]
+    },
+    "ref": {
+      "sha256": "1267814acdebe807f043fc868598a38ad617dd898390f328111c89c7448c9da8",
+      "offsets": [
+        800,
+        25718,
+        67280
+      ]
+    },
+    "pr": {
+      "sha256": "e6ffb92ab3fa4b2e4ea984ffa8fb6e6b189c446cfc119548130607869c38b94b",
+      "offsets": [
+        800,
+        35459,
+        91718
+      ]
+    },
+    "sync": {
+      "sha256": "2c593d7c6e4fb5427fb1d27d539c38100bd76bca0dcd19f132bf86a8706dccab",
+      "offsets": [
+        800,
+        39949,
+        87876
+      ]
+    },
+    "save": {
+      "sha256": "cc5a03c0d928f7e8fbb6e35af49dec436640c2266130481718be298c864a5544",
+      "offsets": [
+        800,
+        34979,
+        76814
+      ]
+    },
+    "compare": {
+      "sha256": "50bad2a8962c18c903dc9c939007705a8ae016d94001412318d12343e57fb8c3",
+      "offsets": [
+        800,
+        49148,
+        84737
+      ]
+    },
+    "select": {
+      "sha256": "e8e1767ec5379fd9c53f907a851504b1e31226b33e700992b7e86762a6f7063d",
+      "offsets": [
+        800,
+        41070,
+        101095
+      ]
+    },
+    "switch": {
+      "sha256": "2edb7b352b80c408982cc0bd6e5bcaa1c8d455e9a9973eac80576bf9083ee357",
+      "offsets": [
+        800,
+        54989,
+        97280
+      ]
+    },
+    "inspect": {
+      "sha256": "70fed9d9604c556ccd0d055a0161579073988f507988b8c2a0be76e0378e6eff",
+      "offsets": [
+        800,
+        66050,
+        139702
+      ]
+    },
+    "publish": {
+      "sha256": "b386fe66e5dadb7a2cf79d45a5cf7314e8bf51edffebc6b7425ec123b2259b1c",
+      "offsets": [
+        800,
+        39468,
+        89832
+      ]
+    },
+    "alone": {
+      "sha256": "c830d732517361bb3d7edaacaafa3180714614246967e49ee4a65dd1a0582ceb",
+      "offsets": [
+        800,
+        38351,
+        85605
+      ]
+    },
+    "score": {
+      "sha256": "ddc06f77cf35c33807b00750e472b371c6e5ee4820d87edb0cbd63bfb38bc462",
+      "offsets": [
+        800,
+        42738,
+        101490
+      ]
+    },
+    "omit": {
+      "sha256": "4a82c648514af22458ef06520b207cbab17c17223293e6cf481b3400544e7c06",
+      "offsets": [
+        800,
+        42297,
+        74647
+      ]
+    },
+    "safe": {
+      "sha256": "c91b6f475ab66d3e68b5f3e133b172642b6b684f550341e880fc9e62a710dfdc",
+      "offsets": [
+        800,
+        65710,
+        125934
+      ]
+    },
+    "conflict": {
+      "sha256": "2ceb4329fb1204904cb0379b0ed9a85e356c7e635ccff936fed473e131defb8b",
+      "offsets": [
+        800,
+        33100,
+        82430
+      ]
+    },
+    "old": {
+      "sha256": "5054b9d1cb076a7662c07e91237d8d270926f6a904522115411065d53a800a25",
+      "offsets": [
+        800,
+        53635,
+        94767
+      ]
+    }
+  }
+}
