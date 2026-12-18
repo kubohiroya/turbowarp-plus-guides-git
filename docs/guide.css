@@ -25,4 +25,7 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 .download { display: inline-block; border: 1px solid currentColor; border-radius: 10px; padding: 6px 12px; font-weight: 650; }
 img { display: block; max-width: 100%; height: auto; border-radius: 8px; }
 figure { margin: 1em 0; }
-.unit { scroll-margin: 16px; }
+.toc { padding-left: 1.6em; }
+.toc > li { margin: 0 0 16px; scroll-margin: 16px; }
+.toc h3 { margin: 0; font-size: 1.05rem; }
+.toc p { margin: 2px 0; }
