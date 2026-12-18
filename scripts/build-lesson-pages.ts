@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 import {readFile, writeFile, readdir} from 'node:fs/promises';
 import path from 'node:path';
-import {gitIndex, indexAssets} from './git-index.ts';
+import {gitIndex, indexAssets, indexSources} from './git-index.ts';
 import {createHash} from 'node:crypto';
 const escape = (value: string) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const style = 'body{font:16px/1.8 system-ui,sans-serif;background:#f3f5fa;color:#263044;margin:0}main{max-width:960px;margin:auto;padding:24px}article{background:white;border:1px solid #d8dce7;border-radius:12px;padding:20px;margin:18px 0}h1{font-size:26px}h2{font-size:20px}a{color:#584087}a:focus-visible{outline:3px solid #7051b5}nav,a[data-project]{display:block;margin:12px 0}a[data-project]{padding:8px 12px;background:#eee8ff;border-radius:6px}details{margin-top:12px}li{margin:6px 0}';
@@ -17,7 +17,7 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
         project: '../work/' + entry.id + '-4.0.sb3', script: '../work/' + entry.id + '.k4.yml'}));
     await writeFile(path.join(output, 'index.json'), JSON.stringify({version: 1, course: course.id, title: course.title, lessons: index}, null, 2) + '\n');
     for (const {entry, manifest} of lessons) await writeFile(path.join(output, entry.file), JSON.stringify(manifest, null, 2) + '\n');
-    const instructions = '<p>作品を開くと、練習用スプライトのコードと実行画面が並び、プラとモコの会話が始まります。▼が点滅したら、ステージをクリックするかSpaceキーで進めます。会話の指示に沿って、練習用スプライトのコードで操作を試してください。プラとモコはPlus Editorの新レイアウトで案内します。旧レイアウトで開いたときは「切り替えて続ける」を選びます。初回から、左右の矢印キーで説明を、上下の矢印キーで場面を行き来できます。コードの編集中は、ステージをクリックして会話を進めてください。説明を飛ばしても、練習の操作は完了になりません。</p>';
+    const instructions = '<p>作品を開くと、練習用スプライトのコードと実行画面が並び、プラとモコの会話が始まります。ステージをクリックして次のセリフへ進みます。ステージにポインターを置いて Space キーを押すと、一時停止と再生を切り替えられます。会話の指示に沿って、練習用スプライトのコードで操作を試してください。プラとモコはPlus Editorの新レイアウトで案内します。旧レイアウトで開いたときは「切り替えて続ける」を選びます。初回から、左右の矢印キーで説明を、上下の矢印キーで場面を行き来できます。コードの編集中は、ステージをクリックして会話を進めてください。説明を飛ばしても、練習の操作は完了になりません。</p>';
     const native = (item: any) => `<a data-project="${escape(item.project)}" href="${editorHref(publicRoot + '/work/' + item.id + '-4.0.sb3')}">${escape(item.title)}を開いて始める</a>`;
     const contents = await gitIndex(root, index.map(item => item.id));
     const cards = index.map((item: any, i: number) => `<article id="chapter-${String(i + 1).padStart(2, '0')}"><h2>${i + 1}　${escape(item.title)}</h2><p>${escape(item.summary)}</p>${native(item)}<a href="${escape(item.script)}">DSL台本</a> · <a href="${escape(item.project)}" download>作品を保存</a> · <a data-lesson="${escape(item.file)}" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=${encodeURIComponent(publicRoot + '/talk-lessons/' + item.file)}">今の作品で会話ガイドを開く</a><details><summary>会話と操作手順を読む</summary>${transcript(lessons[i].manifest.sections)}</details><a href="#git-index">図解目次に戻る</a></article>`).join('\n');
@@ -27,7 +27,7 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
         '">図解を再生</a> · <a href="../work/git-rally-4.0.sb3" download>SB3を保存</a> · ' +
         '<a href="../work/git-rally-dsl4.zip" download>編集用の台本と素材</a></section>';
     const nav = course.id === 'intro' ? '<nav><a data-catalog href="specialists.html">専門11講座・66単元</a> · <a href="../features/">機能ガイド</a></nav>' : '<nav><a href="../index.html">講座の補足資料</a></nav>';
-    await writeFile(path.join(output, 'index.html'), page(course.title, `<h1>${escape(course.title)}</h1><p>${escape(course.summary)}</p>${contents}${instructions}<p>「動機 → 機能 → 使い方 → 補足」の4場面で学びます。会話ガイドではスクロールして会話を読み返せます。</p>${nav}${rally}${cards}`));
+    await writeFile(path.join(output, 'index.html'), page(course.title, `<header><h1>${escape(course.title)}</h1><p>${escape(course.summary)}</p></header>${contents}${instructions}<p>「動機 → 機能 → 使い方 → 補足」の4場面で学びます。会話ガイドではスクロールして会話を読み返せます。</p>${nav}${rally}${cards}`));
     const workLinks = index.map(item => `<li>${native({...item, project: item.id + '-4.0.sb3'})}</li>`).join('');
     await writeFile(path.join(root, 'docs/work', course.legacyName + '-index.html'), page(course.title,
         `<h1>${escape(course.title)}</h1>${instructions}<a data-catalog href="../talk-lessons/">単元ごとの台本と操作手順</a><a data-project="${course.legacyName}-4.0.sb3" href="${editorHref(publicRoot + '/work/' + course.legacyName + '-4.0.sb3')}">全単元を続けて開く</a><ol>${workLinks}</ol>`));
@@ -36,11 +36,14 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
         await writeFile(path.join(output, 'specialists.html'), page('プラとモコの専門講座', '<h1>専門11講座・66単元</h1><p>すべての単元を編集可能な紙芝居DSLで用意しています。</p><a data-catalog href="index.html">入門56単元へ</a>' + courses.map((c: any) => `<article><h2>${escape(c.title)}</h2><p>${escape(c.summary)}</p><a data-course="${escape(c.id)}" href="https://kubohiroya.github.io/turbowarp-plus-guides-${c.id}/talk-lessons/">6単元の台本を選ぶ</a></article>`).join('')));
     } else {
         const file = path.join(root, 'docs/index.html');
-        let doc = (await readFile(file, 'utf8')).replace(/<!-- talk-(?:lessons|rally):start -->[\s\S]*?<!-- talk-(?:lessons|rally):end -->\s*/g, '');
+        let doc = (await readFile(file, 'utf8')).replace(/<!-- talk-(?:lessons|rally|index):start -->[\s\S]*?<!-- talk-(?:lessons|rally|index):end -->\s*/g, '');
+        const homeIndex = contents.replaceAll('href="#chapter-', 'href="talk-lessons/index.html#chapter-')
+            .replaceAll('url("assets/', 'url("talk-lessons/assets/');
+        doc = doc.replace('</header>', () => '</header><!-- talk-index:start -->' + homeIndex + '<!-- talk-index:end -->\n');
         const rallyCard = `<!-- talk-rally:start -->${rally.replaceAll('../work/', 'work/')}<!-- talk-rally:end -->`;
         // The full conversations live in talk-lessons/ (folded per unit). This page is the course's table of contents,
         // so it only links each unit's conversation and keeps the old #talk-<unit> anchors working.
-        const detail = `<!-- talk-lessons:start --><section id="talk-lessons"><h2>単元ごとの会話</h2><p><a href="talk-lessons/#git-index">4つの図解目次から6単元の会話を開く</a></p>${instructions}<ol>${lessons.map(({entry, manifest}: any, i: number) => `<li id="talk-${entry.unit}"><a href="talk-lessons/#chapter-${String(i + 1).padStart(2, '0')}">${escape(manifest.title)}</a>：${escape(manifest.summary)}</li>`).join('')}</ol></section><!-- talk-lessons:end -->`;
+        const detail = `<!-- talk-lessons:start --><section id="talk-lessons"><h2>単元ごとの会話</h2><p><a href="talk-lessons/#git-index">図解目次と6単元の会話を開く</a></p>${instructions}<ol>${lessons.map(({entry, manifest}: any, i: number) => `<li id="talk-${entry.unit}"><a href="talk-lessons/#chapter-${String(i + 1).padStart(2, '0')}">${escape(manifest.title)}</a>：${escape(manifest.summary)}</li>`).join('')}</ol></section><!-- talk-lessons:end -->`;
         // Keep the page's header and table of contents first, then the short rally card and the list of conversations.
         doc = doc.replace(/(<\/nav>)/, '$1' + rallyCard + detail);
         if (!doc.includes('<!-- talk-lessons:start -->')) doc = doc.replace(/(<\/main>)/, detail + '$1');
@@ -51,7 +54,7 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
 export async function recordTalkBuild(root: string, course: any, lessons: any[]) {
     const output = path.join(root, 'docs/talk-lessons');
     const sha = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
-    const sources = ['scripts/git-index.ts', ...indexAssets.map(file => 'story/' + file), 'story/course.json', ...lessons.flatMap(({entry}: any) => ['story/' + entry.source, 'story/' + entry.presentation]),
+    const sources = [...indexSources.map(file => 'scripts/' + file), ...indexAssets.map(file => 'story/' + file), 'story/course.json', ...lessons.flatMap(({entry}: any) => ['story/' + entry.source, 'story/' + entry.presentation]),
         ...['build-talk-lessons.ts', 'build-talk-assets.ts', 'build-lesson-pages.ts', 'lesson-dsl.ts'].map(s => 'scripts/' + s),
         ...['pura-explain.png', 'moko-think.png', 'moko-celebrate.png'].map(s => 'story/assets/' + s),
         ...(course.id === 'intro' ? ['story/specialist-courses.json', 'exercises/talk/functions-practice.sprite3', 'exercises/talk/keyword-search.sprite3'] :

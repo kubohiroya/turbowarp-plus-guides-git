@@ -4,7 +4,7 @@
 
 ## 読む
 
-ステージをクリックすると会話が進みます。左右の矢印キーで説明、上下で場面を行き来できます。矢印を入力する前に台本の編集欄からフォーカスを外してください。Git の作業は図解です。再生だけでファイルや GitHub の履歴が変わることはありません。実習では Git 講座の「変更を読む」を開いて、スプライトが星を並べる個数を指定する引数を変えてみましょう。
+ステージをクリックして次のセリフへ進みます。ステージにポインターを置いて Space キーを押すと、一時停止と再生を切り替えられます。左右の矢印キーで説明、上下で場面を行き来できます。矢印を入力する前に台本の編集欄からフォーカスを外してください。Git の作業は図解です。再生だけでファイルや GitHub の履歴が変わることはありません。実習では Git 講座の「変更を読む」を開いて、スプライトが星を並べる個数を指定する引数を変えてみましょう。
 
 ## 書き換える
 
@@ -14,10 +14,10 @@
 
 ## SB3を作る
 
-原稿と素材を同じ場所に展開し、Node.js で次のコマンドを実行します。紙芝居 App 4.0.105 ではマクロや分割台本の保存を追加指定する必要はありません。
+原稿と素材を同じ場所に展開し、Node.js で次のコマンドを実行します。紙芝居 App 4.0.106 ではマクロや分割台本の保存を追加指定する必要はありません。
 
 ```sh
-npx --yes --package=@kubohiroya/turbowarp-kamishibai-app@4.0.105 turbowarp-kamishibai build-dsl4 --project-root . --source git-rally.k4.yml --control-profile tutorial --channel bundled --sprites ./sprites --output ./git-rally.sb3
+npx --yes --package=@kubohiroya/turbowarp-kamishibai-app@4.0.106 turbowarp-kamishibai build-dsl4 --project-root . --source git-rally.k4.yml --control-profile tutorial --channel bundled --sprites ./sprites --output ./git-rally.sb3
 ```
 
 単体で生成した作品はタイトルから始まります。Git 講座で配布する作品は、講座のビルド時に緑の旗から直接再生する設定を加えています。
