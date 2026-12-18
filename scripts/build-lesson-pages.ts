@@ -38,11 +38,11 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
         const file = path.join(root, 'docs/index.html');
         let doc = (await readFile(file, 'utf8')).replace(/<!-- talk-(?:lessons|rally):start -->[\s\S]*?<!-- talk-(?:lessons|rally):end -->\s*/g, '');
         const rallyCard = `<!-- talk-rally:start -->${rally.replaceAll('../work/', 'work/')}<!-- talk-rally:end -->`;
-        const detail = `<!-- talk-lessons:start --><section id="talk-lessons"><h2>編集できるプラとモコの台本</h2><p><a href="talk-lessons/#git-index">4つの図解目次から6単元の台本を開く</a></p>${instructions}${lessons.map(({entry, manifest}: any) => `<article id="talk-${entry.unit}"><h3>${escape(manifest.title)}</h3><p>${escape(manifest.summary)}</p>${transcript(manifest.sections.filter((s: any) => ['practice', 'more'].includes(s.id)), false)}</article>`).join('')}</section><!-- talk-lessons:end -->`;
-        // Keep the page's header and table of contents first: the short rally card follows the table of contents,
-        // and the long transcripts go after the units, before the references.
-        doc = doc.replace(/(<\/nav>)/, '$1' + rallyCard);
-        doc = doc.replace(/(<section id="references")/, detail + '$1');
+        // The full conversations live in talk-lessons/ (folded per unit). This page is the course's table of contents,
+        // so it only links each unit's conversation and keeps the old #talk-<unit> anchors working.
+        const detail = `<!-- talk-lessons:start --><section id="talk-lessons"><h2>編集できるプラとモコの台本</h2><p><a href="talk-lessons/#git-index">4つの図解目次から6単元の台本を開く</a></p>${instructions}<ol>${lessons.map(({entry, manifest}: any, i: number) => `<li id="talk-${entry.unit}"><a href="talk-lessons/#chapter-${String(i + 1).padStart(2, '0')}">${escape(manifest.title)}</a>：${escape(manifest.summary)}</li>`).join('')}</ol></section><!-- talk-lessons:end -->`;
+        // Keep the page's header and table of contents first, then the short rally card and the list of conversations.
+        doc = doc.replace(/(<\/nav>)/, '$1' + rallyCard + detail);
         if (!doc.includes('<!-- talk-lessons:start -->')) doc = doc.replace(/(<\/main>)/, detail + '$1');
         await writeFile(file, doc);
     }
