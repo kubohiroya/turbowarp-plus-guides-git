@@ -36,10 +36,14 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
         await writeFile(path.join(output, 'specialists.html'), page('プラとモコの専門講座', '<h1>専門11講座・66単元</h1><p>すべての単元を編集可能な紙芝居DSLで用意しています。</p><a data-catalog href="index.html">入門56単元へ</a>' + courses.map((c: any) => `<article><h2>${escape(c.title)}</h2><p>${escape(c.summary)}</p><a data-course="${escape(c.id)}" href="https://kubohiroya.github.io/turbowarp-plus-guides-${c.id}/talk-lessons/">6単元の台本を選ぶ</a></article>`).join('')));
     } else {
         const file = path.join(root, 'docs/index.html');
-        let doc = (await readFile(file, 'utf8')).replace(/<!-- talk-lessons:start -->[\s\S]*?<!-- talk-lessons:end -->\s*/g, '');
-        const detail = `<!-- talk-lessons:start --><section id="talk-lessons">${rally.replaceAll('../work/', 'work/')}<h2>編集できるプラとモコの台本</h2><p><a href="talk-lessons/#git-index">4つの図解目次から6単元の台本を開く</a></p>${instructions}${lessons.map(({entry, manifest}: any) => `<article id="talk-${entry.unit}"><h3>${escape(manifest.title)}</h3><p>${escape(manifest.summary)}</p>${transcript(manifest.sections.filter((s: any) => ['practice', 'more'].includes(s.id)), false)}</article>`).join('')}</section><!-- talk-lessons:end -->`;
-        doc = doc.replace(/(<main\b[^>]*>)/, '$1' + detail);
-        if (!doc.includes('<!-- talk-lessons:start -->')) doc = doc.replace(/(<body\b[^>]*>)/, '$1' + detail);
+        let doc = (await readFile(file, 'utf8')).replace(/<!-- talk-(?:lessons|rally):start -->[\s\S]*?<!-- talk-(?:lessons|rally):end -->\s*/g, '');
+        const rallyCard = `<!-- talk-rally:start -->${rally.replaceAll('../work/', 'work/')}<!-- talk-rally:end -->`;
+        const detail = `<!-- talk-lessons:start --><section id="talk-lessons"><h2>編集できるプラとモコの台本</h2><p><a href="talk-lessons/#git-index">4つの図解目次から6単元の台本を開く</a></p>${instructions}${lessons.map(({entry, manifest}: any) => `<article id="talk-${entry.unit}"><h3>${escape(manifest.title)}</h3><p>${escape(manifest.summary)}</p>${transcript(manifest.sections.filter((s: any) => ['practice', 'more'].includes(s.id)), false)}</article>`).join('')}</section><!-- talk-lessons:end -->`;
+        // Keep the page's header and table of contents first: the short rally card follows the table of contents,
+        // and the long transcripts go after the units, before the references.
+        doc = doc.replace(/(<\/nav>)/, '$1' + rallyCard);
+        doc = doc.replace(/(<section id="references")/, detail + '$1');
+        if (!doc.includes('<!-- talk-lessons:start -->')) doc = doc.replace(/(<\/main>)/, detail + '$1');
         await writeFile(file, doc);
     }
 }
