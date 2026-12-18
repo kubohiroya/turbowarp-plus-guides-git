@@ -20,7 +20,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: want
-        text: 五つの星を六つにしたのに、差分には関係なさそうな変更も出てきた。
+        text: 台紙に並べる星の枠をコードで5個から6個に変えたら、ほかの変更も差分に出てきたよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -159,7 +159,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: caution-0
-        text: 差分を表示できたことは動作確認の代わりにならない。6個になった実行結果も確かめる。
+        text: 差分を表示できたことは動作確認の代わりにならない。スプライトを実行して六つの星が並ぶかも確かめよう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -194,9 +194,9 @@ actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
 cover: { backdrop: board }
 controls:
   keymaps:
-    production:
+    tutorial:
       Space: null
-      ArrowLeft: null
-      ArrowRight: null
-      ArrowUp: null
-      ArrowDown: null
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "文字上の競合だけでなく、星の数や間隔の組み合わせも確認したいのかな？",
+          "text": "文字上の競合だけでなく、コードで指定した星の最大数や間隔の組み合わせも確認したいのかな？",
           "placement": {
             "pura": {
               "target": "code.workspace",

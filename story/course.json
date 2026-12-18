@@ -2,7 +2,7 @@
   "version": 1,
   "id": "git",
   "title": "プラとモコのGit講座",
-  "summary": "編集・保存・コミット・共有の違いを、星の数を変える小さな作業で学びます。",
+  "summary": "編集・保存・コミット・共有の違いを、星を並べる個数をコードで5から6に変える練習で学びます。",
   "legacyName": "git",
   "extraSources": [],
   "lessons": [

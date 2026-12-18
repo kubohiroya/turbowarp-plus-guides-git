@@ -4,6 +4,7 @@ import {test} from 'node:test';
 import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
+import YAML from 'yaml';
 import {createHash} from 'node:crypto';
 import {unzipSync, strFromU8} from 'fflate';
 import {readCourse, lessonManifest, sectionIds, combineCourse} from '../scripts/lesson-dsl.ts';
@@ -11,14 +12,23 @@ import {isolatePractice, lessonWorkspace} from '../scripts/build-dsl-lessons.ts'
 import {staleAppVersionLabels, withAppVersion} from '../scripts/app-version-labels.ts';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const {course, lessons} = await readCourse(root);
+const navigation = {ArrowLeft: 'history.previousAction', ArrowRight: 'navigation.nextAction',
+            ArrowUp: 'history.previousScene', ArrowDown: 'navigation.nextScene'};
 const sha = (bytes: Uint8Array | string) => createHash('sha256').update(bytes).digest('hex');
 const readJSON = async (file: string) => JSON.parse(await readFile(path.join(root, file), 'utf8'));
 
 test('all unit conversations are generated from the editable DSL', async () => {
     assert.equal(lessons.length, course.id === 'intro' ? 56 : 6);
+    const page = await readFile(path.join(root, 'docs/talk-lessons/index.html'), 'utf8');
+    assert.doesNotMatch(page, /twPlusStandardLayout/);
+    assert.equal(page.match(/name="git-route"/g)?.length, 4);
+    for (let i = 1; i <= lessons.length; i++) {
+        assert.equal(page.split('href="#chapter-' + String(i).padStart(2, '0') + '"').length - 1, 4);
+    }
+    assert.equal(page.match(/autoplay=1&amp;screen=editor&amp;project_url=/g)?.length, lessons.length + 1);
     for (const {entry, document, manifest} of lessons) {
         assert.deepEqual(await readJSON('docs/talk-lessons/' + entry.file), manifest);
-        assert.deepEqual(document.controls.keymaps.production, {Space: null, ArrowLeft: null, ArrowRight: null, ArrowUp: null, ArrowDown: null});
+        assert.deepEqual(document.controls.keymaps.tutorial, {Space: null, ...navigation});
         assert.deepEqual(Object.keys(document.actors), ['Pura', 'Moko', 'Heading']);
         for (const id of sectionIds) {
             const actions = document.scenes[id];
@@ -102,7 +112,9 @@ test('every SB3 embeds its exact source, source-first workspace, direct start an
         const component = project.extensionStorage.kubohiroyakamishibai4.components.kubohiroyakamishibairuntime4;
         const sourceName = path.basename(artifact.source);
         assert.equal(component.application.startup, 'story');
-        assert.deepEqual(component.artifact.resolvedKeymap, {});
+        assert.equal(component.artifact.controlProfile, 'tutorial');
+        assert.equal(component.artifact.historyNavigationEnabled, true);
+        assert.deepEqual(component.artifact.resolvedKeymap, navigation);
         assert.equal(component.sourceDocuments.entryPath, sourceName);
         assert.equal(component.sourceDocuments.files[sourceName].source, source);
         assert.deepEqual(project.targets.map((t: any) => t.name), artifact.targets);
@@ -133,4 +145,21 @@ test('pages name the App release the SB3 is built from', async () => {
         withAppVersion('[Kamishibai App 4.0.39](https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v4.0.39) · Kamishibai App 4.0.0-rc.12', version),
         `[Kamishibai App ${version}](https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/tag/v${version}) · Kamishibai App ${version}`,
     );
+});
+
+test('the rally opens directly and its editable sources accompany the complete illustration assets', async () => {
+    const files = unzipSync(await readFile('docs/work/git-rally-4.0.sb3'));
+    const project = JSON.parse(strFromU8(files['project.json']));
+    const component = project.extensionStorage.kubohiroyakamishibai4.components.kubohiroyakamishibairuntime4;
+    assert.equal(component.application.startup, 'story');
+    assert.deepEqual(component.artifact.resolvedKeymap, navigation);
+    assert.ok(project.targets[0].blocks.titleFlagShow.opcode.endsWith('__startStory'));
+    const sources = unzipSync(await readFile('docs/work/git-rally-dsl4.zip'));
+    for (const name of ['git-rally.k4.yml', 'common.k4.yml', 'artwork.k4.yml']) {
+        assert.equal(strFromU8(sources[name]), await readFile('story/rally/' + name, 'utf8'));
+        assert.equal(component.sourceDocuments.files[name].source, strFromU8(sources[name]));
+    }
+    for (const asset of Object.values({...YAML.parse(strFromU8(sources['common.k4.yml'])).assets,
+        ...YAML.parse(strFromU8(sources['artwork.k4.yml'])).assets}) as any[]) assert.ok(sources[asset.file], asset.file);
+    assert.ok(sources['NOTICE.md'] && sources['LICENSE.MPL-2.0']);
 });
