@@ -12,6 +12,7 @@ import {isolatePractice, lessonWorkspace} from '../scripts/build-dsl-lessons.ts'
 import {staleAppVersionLabels, withAppVersion} from '../scripts/app-version-labels.ts';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const {course, lessons} = await readCourse(root);
+// Omit Space to inherit play/pause from the App. A null binding disables the shortcut.
 const navigation = {ArrowLeft: 'history.previousAction', ArrowRight: 'navigation.nextAction',
             ArrowUp: 'history.previousScene', ArrowDown: 'navigation.nextScene'};
 const sha = (bytes: Uint8Array | string) => createHash('sha256').update(bytes).digest('hex');
@@ -28,7 +29,7 @@ test('all unit conversations are generated from the editable DSL', async () => {
     assert.equal(page.match(/autoplay=1&amp;screen=editor&amp;project_url=/g)?.length, lessons.length + 1);
     for (const {entry, document, manifest} of lessons) {
         assert.deepEqual(await readJSON('docs/talk-lessons/' + entry.file), manifest);
-        assert.deepEqual(document.controls.keymaps.tutorial, {Space: null, ...navigation});
+        assert.deepEqual(document.controls.keymaps.tutorial, navigation);
         assert.deepEqual(Object.keys(document.actors), ['Pura', 'Moko', 'Heading']);
         for (const id of sectionIds) {
             const actions = document.scenes[id];
@@ -39,6 +40,34 @@ test('all unit conversations are generated from the editable DSL', async () => {
             const heading = actions.find((a: any) => a['Heading.setText'])['Heading.setText'];
             assert.deepEqual(heading.text.interpolate.join[1].join[1], {variable: id + '_title'});
         }
+    }
+});
+
+test('both Git indexes explain each unit from four angles with three selectable frames', async () => {
+    const talk = await readFile(path.join(root, 'docs/talk-lessons/index.html'), 'utf8');
+    const home = await readFile(path.join(root, 'docs/index.html'), 'utf8');
+    for (const [html, prefix] of [[home, 'talk-lessons/index.html'], [talk, '']]) {
+        const panels = [...html.matchAll(/<ul id="git-panel-\d" class="git-grid" aria-label="([^"]+)">([\s\S]+?)<\/ul>/g)];
+        assert.deepEqual(panels.map(match => match[1]), ['Gitの機能', 'Git・GitHubの用語', 'Plus Editorの機能', 'FAQ']);
+        const scenes = new Set<string>();
+        const diagrams = new Set<string>();
+        for (const [, , panel] of panels) {
+            const cards = [...panel.matchAll(/<li class="git-card" data-scene="([^"]+)"[^>]*>([\s\S]*?)<\/li>/g)];
+            assert.equal(cards.length, 6);
+            for (const [i, [, scene, card]] of cards.entries()) {
+                const id = 'chapter-' + String(i+1).padStart(2, '0');
+                scenes.add(scene);
+                assert.ok(card.includes(`href="${prefix}#${id}"`), scene);
+                assert.ok(talk.includes(`<article id="${id}">`));
+                assert.match(card, /<p>[^<]+。<\/p>/);
+                assert.deepEqual([...card.matchAll(/data-frame="(\d)"/g)].map(m => m[1]), ['0','1','2']);
+                const plot = card.match(/<svg class="git-diagram"[\s\S]+?<\/svg>/)?.[0];
+                assert.ok(plot);
+                diagrams.add(plot);
+            }
+        }
+        assert.equal(scenes.size, 24);
+        assert.equal(diagrams.size, 24);
     }
 });
 
@@ -115,6 +144,9 @@ test('every SB3 embeds its exact source, source-first workspace, direct start an
         assert.equal(component.artifact.controlProfile, 'tutorial');
         assert.equal(component.artifact.historyNavigationEnabled, true);
         assert.deepEqual(component.artifact.resolvedKeymap, navigation);
+        assert.deepEqual(YAML.parse(component.source.text).controls.keymaps.tutorial, navigation);
+        const board = project.targets[0].costumes.find((costume: any) => costume.name === 'board');
+        assert.match(strFromU8(files[board.md5ext]), /ステージをクリックして進む　Space で一時停止・再生/);
         assert.equal(component.sourceDocuments.entryPath, sourceName);
         assert.equal(component.sourceDocuments.files[sourceName].source, source);
         assert.deepEqual(project.targets.map((t: any) => t.name), artifact.targets);
@@ -153,6 +185,7 @@ test('the rally opens directly and its editable sources accompany the complete i
     const component = project.extensionStorage.kubohiroyakamishibai4.components.kubohiroyakamishibairuntime4;
     assert.equal(component.application.startup, 'story');
     assert.deepEqual(component.artifact.resolvedKeymap, navigation);
+    assert.deepEqual(YAML.parse(component.source.text).controls.keymaps.tutorial, navigation);
     assert.ok(project.targets[0].blocks.titleFlagShow.opcode.endsWith('__startStory'));
     const sources = unzipSync(await readFile('docs/work/git-rally-dsl4.zip'));
     for (const name of ['git-rally.k4.yml', 'common.k4.yml', 'artwork.k4.yml']) {

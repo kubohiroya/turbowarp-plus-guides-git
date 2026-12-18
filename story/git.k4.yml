@@ -229,7 +229,7 @@ scenes:
           ローカルのcommitだけで起きることは？
           A：選んだ状態が手元の履歴に残る
           B：必ずインターネットへ公開される
-          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+          自分の答えを考えてから、ステージをクリックして説明を読もう。
         waitFor: advance
     - Pura.say:
         styles:
@@ -481,7 +481,7 @@ scenes:
           commitの前に確認したいのは？
           A：変更内容を見ずに全部まとめる
           B：意図した変更か、状態と差分を見る
-          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+          自分の答えを考えてから、ステージをクリックして説明を読もう。
         waitFor: advance
     - Pura.say:
         styles:
@@ -738,7 +738,7 @@ scenes:
           ステージ後に追加で編集したら？
           A：ステージ側の差分をもう一度確認する
           B：追加編集は必ずそのままcommitに入る
-          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+          自分の答えを考えてから、ステージをクリックして説明を読もう。
         waitFor: advance
     - Pura.say:
         styles:
@@ -989,7 +989,7 @@ scenes:
           ブランチを切り替える前の習慣は？
           A：現在の枝と未記録の変更を確認
           B：ファイルは必ず全部コピーされると考える
-          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+          自分の答えを考えてから、ステージをクリックして説明を読もう。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1240,7 +1240,7 @@ scenes:
           競合を解消した後に必要なのは？
           A：印が消えたら、動作は必ず正しい
           B：意図した内容と動作を確認する
-          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+          自分の答えを考えてから、ステージをクリックして説明を読もう。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1497,7 +1497,7 @@ scenes:
           共有前の確認として正しいのは？
           A：送信先・枝・差分・秘密の混入を確認
           B：追跡中の秘密もignoreだけで完全に消える
-          自分の答えを考えてから、ステージをクリックするかSpaceキーで説明を読もう。
+          自分の答えを考えてから、ステージをクリックして説明を読もう。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1574,7 +1574,6 @@ cover:
 controls:
   keymaps:
     tutorial:
-      Space: null
       ArrowLeft: history.previousAction
       ArrowRight: navigation.nextAction
       ArrowUp: history.previousScene
