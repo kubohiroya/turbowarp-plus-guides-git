@@ -25,7 +25,7 @@
 ## 生成物と依存
 
 - `docs/work/<単元ID>-4.0.sb3`：単元ごとの台本・プラ・モコ・実際の練習コードを同梱。
-- `docs/work/git-4.0.sb3`：従来のURLを保つ通し再生版。全単元の会話を一つの編集可能な台本にまとめています。
+- `docs/work/git-4.0.sb3`：従来のURLを保つ通し再生版。全単元の会話を一つの編集可能な台本にまとめています。ページの入口は単元1（`git-snapshot-4.0.sb3`）へ向けています。
 - `docs/talk-lessons/*.json`：同じDSLから生成する会話ガイド。スクロール履歴と「とびだすガイド」はEditor Guideの共通UIを使います。
 - `docs/work/dsl-build-manifest.json`：台本・Appランタイム・SB3のSHA-256と、発話数・実操作待ちを記録。
 
