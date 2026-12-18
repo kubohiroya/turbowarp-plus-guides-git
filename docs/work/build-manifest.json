@@ -5,22 +5,22 @@
   "app": {
     "formatVersion": 1,
     "repository": "kubohiroya/turbowarp-kamishibai-app",
-    "version": "4.0.103",
-    "tag": "v4.0.103",
-    "commit": "e1e52ccecc01517f360cdbc9a01533f6500cfe50",
-    "publishedAt": "2026-12-16T10:55:54Z",
-    "sourceIdentity": "sha256:c53b2a829071065f849c5d522b78a2c3eabbed3b2e3dc1faad47d06c0107d519",
+    "version": "4.0.104",
+    "tag": "v4.0.104",
+    "commit": "fee70d5620157aa1d5f41889e784364fd9915a51",
+    "publishedAt": "2026-12-18T19:41:18Z",
+    "sourceIdentity": "sha256:55f4078ac7200b36a73c79942e2147668fecb62aa948e640e92b7511e4dd8e87",
     "artifact": {
-      "filename": "kamishibai-4.0.103.sb3",
-      "sha256": "35ae0f537f3eb057295fed65164b4746a0429f8148a0646e50c5cfcab863fd8a",
-      "size": 1784800,
-      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/download/v4.0.103/kamishibai-4.0.103.sb3"
+      "filename": "kamishibai-4.0.104.sb3",
+      "sha256": "78e764d472e72109e2595bac23a59abf9f1617c1bdaf2ba24ea1b827d899e158",
+      "size": 1784438,
+      "url": "https://github.com/kubohiroya/turbowarp-kamishibai-app/releases/download/v4.0.104/kamishibai-4.0.104.sb3"
     }
   },
   "runtime": {
-    "version": "4.0.103",
-    "baseSha256": "35ae0f537f3eb057295fed65164b4746a0429f8148a0646e50c5cfcab863fd8a",
-    "runtimeSha256": "4b5198b9892bb1479685998a4215151848aa51ed0e57e365662d8108921e63a1",
+    "version": "4.0.104",
+    "baseSha256": "78e764d472e72109e2595bac23a59abf9f1617c1bdaf2ba24ea1b827d899e158",
+    "runtimeSha256": "bff489ac75b0928de3c637da588ed0612d5c75d79a43057cce8228da4a3bf20a",
     "requiredCapability": "direct-story-start-v1"
   },
   "sources": {
@@ -38,8 +38,8 @@
   },
   "artifact": {
     "filename": "git-4.0.sb3",
-    "bytes": 1901610,
-    "sha256": "fa81bd5d9c8f5a43d6f09c0e448cd2ec7815f88decc6d0e9c717fa7712204292",
+    "bytes": 1901216,
+    "sha256": "c8c3ec6ecbb78957d71fca5f8d9411c5ec4419d6b268ce244ca5dbe65027ecea",
     "source": "story/git.k4.yml",
     "sourceSha256": "c821a8a1c350290679914576bfea18db8a5ed26df2c7dbdc44d47b8fe9d6701e",
     "sections": 24,
@@ -61,8 +61,8 @@
   "artifacts": [
     {
       "filename": "git-snapshot-4.0.sb3",
-      "bytes": 1857736,
-      "sha256": "785d3144add836c7f078ddc532776ff56a0b8f38c9590b6e75e17daafcabe448",
+      "bytes": 1857313,
+      "sha256": "15073e233c2716c65f067f56e3f36655577f9c1be0b0fe8a269d4f8ec374578f",
       "source": "story/lessons/git-snapshot.k4.yml",
       "sourceSha256": "b0e29c172d083d68116ce5ea2a95213252268fa655a3c16014305c3455880f56",
       "sections": 4,
@@ -78,8 +78,8 @@
     },
     {
       "filename": "git-diff-4.0.sb3",
-      "bytes": 1857805,
-      "sha256": "3985b27a464aff81e91a71504e5dcf0a5db8e0fa6d29d1b321db8474977db5c7",
+      "bytes": 1857383,
+      "sha256": "d8d71100dd69c8c668efca0e84b34ff3afad03a13ea1fcfc880c807a9d9614fa",
       "source": "story/lessons/git-diff.k4.yml",
       "sourceSha256": "a3295467ae2241abf2c6570305cb255bb3605a87ccfab71c5decd21d9358331d",
       "sections": 4,
@@ -95,8 +95,8 @@
     },
     {
       "filename": "git-stage-4.0.sb3",
-      "bytes": 1857429,
-      "sha256": "dadea3704da1a849819b2a79637c76ac4863e9502b035fdef8973fdd89c1f079",
+      "bytes": 1857003,
+      "sha256": "81611926afd6b1425dad53512da663149f0939f4b5099fa4817028063e41969a",
       "source": "story/lessons/git-stage.k4.yml",
       "sourceSha256": "540a47c05881d355531e940c67c1a3aa8d36aac66a2ea219e5890141ed35eac6",
       "sections": 4,
@@ -112,8 +112,8 @@
     },
     {
       "filename": "git-branch-4.0.sb3",
-      "bytes": 1857272,
-      "sha256": "105a7fb7c2e0ae65171a59b3e30da7586325c4e5d5a05495cd98684b4bf49f16",
+      "bytes": 1856845,
+      "sha256": "8abdb2ffd7053b407396ab49e71565c5b842f0ef43eb61ebfd30d3b72ad211df",
       "source": "story/lessons/git-branch.k4.yml",
       "sourceSha256": "9788075e3669dcd34a826b3e3d0024e3018a223e51e51d47d822c256d62a59e5",
       "sections": 4,
@@ -129,8 +129,8 @@
     },
     {
       "filename": "git-merge-4.0.sb3",
-      "bytes": 1857484,
-      "sha256": "109edf1d05dc86e407c0aa3d9dfcf620297e661358ce8924bfe1c580ca995f4b",
+      "bytes": 1857056,
+      "sha256": "b396f1bd66ebc20fb582846c9d9566bc4e4164a8932905fd9bd01f5231d74c10",
       "source": "story/lessons/git-merge.k4.yml",
       "sourceSha256": "c36224ba83e8774551b42bb7a3a5961d9666dbb9e3ff3a3c61abe3bc7ede41a2",
       "sections": 4,
@@ -146,8 +146,8 @@
     },
     {
       "filename": "git-remote-4.0.sb3",
-      "bytes": 1858327,
-      "sha256": "8665237c6bdb3e93e9c083f94d44170a7d03497c715d3d946690c00f4aa74c91",
+      "bytes": 1857900,
+      "sha256": "7dc3949ad970844176a5369272948f63fee7649505b37afbe02de381f7a7f2ee",
       "source": "story/lessons/git-remote.k4.yml",
       "sourceSha256": "f7dac71d2a9fab3d3db188dbd01105e4d946acdd4dc12997b70358cc21dcaf76",
       "sections": 4,
@@ -163,8 +163,8 @@
     },
     {
       "filename": "git-4.0.sb3",
-      "bytes": 1901610,
-      "sha256": "fa81bd5d9c8f5a43d6f09c0e448cd2ec7815f88decc6d0e9c717fa7712204292",
+      "bytes": 1901216,
+      "sha256": "c8c3ec6ecbb78957d71fca5f8d9411c5ec4419d6b268ce244ca5dbe65027ecea",
       "source": "story/git.k4.yml",
       "sourceSha256": "c821a8a1c350290679914576bfea18db8a5ed26df2c7dbdc44d47b8fe9d6701e",
       "sections": 24,
