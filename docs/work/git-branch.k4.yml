@@ -126,7 +126,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: practice-2
-        text: 講座用スプライトの間隔60を50に変え、Gのかたまりを実行して星の数は5のままか確認しよう。差分を読んで、この枝に記録する。
+        text: 講座用スプライトの間隔60を50に変え、Gのかたまりを実行してコードで指定した5個の星が並ぶか確認しよう。差分を読んで、この枝に記録する。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -193,9 +193,9 @@ actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
 cover: { backdrop: board }
 controls:
   keymaps:
-    production:
+    tutorial:
       Space: null
-      ArrowLeft: null
-      ArrowRight: null
-      ArrowUp: null
-      ArrowDown: null
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

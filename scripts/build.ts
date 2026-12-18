@@ -4,3 +4,5 @@ await syncAppVersionLabels();
 await import('./build-talk-lessons.ts');
 const {buildDslLessons} = await import('./build-dsl-lessons.ts');
 await buildDslLessons();
+const {buildGitRally} = await import('./build-git-rally.ts');
+await buildGitRally();
