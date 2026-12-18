@@ -38,6 +38,7 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
         const file = path.join(root, 'docs/index.html');
         let doc = (await readFile(file, 'utf8')).replace(/<!-- talk-(?:lessons|rally|index):start -->[\s\S]*?<!-- talk-(?:lessons|rally|index):end -->\s*/g, '');
         const homeIndex = contents.replaceAll('href="#chapter-', 'href="talk-lessons/index.html#chapter-')
+            .replaceAll('href="assets/', 'href="talk-lessons/assets/')
             .replaceAll('url("assets/', 'url("talk-lessons/assets/');
         doc = doc.replace('</header>', () => '</header><!-- talk-index:start -->' + homeIndex + '<!-- talk-index:end -->\n');
         const rallyCard = `<!-- talk-rally:start -->${rally.replaceAll('../work/', 'work/')}<!-- talk-rally:end -->`;

@@ -8,6 +8,22 @@
 
 [図解目次](docs/talk-lessons/index.html#git-index)では、Gitの機能、Git・GitHubの用語、Plus Editorの機能、FAQから同じ6単元に進めます。
 
+各項目の図解は字幕付きのGIFアニメーションです。画面内で1本ずつ再生し、「一時停止」で止められます。図解の再生ボタンにフォーカスして左右の矢印キーを押すか、字幕の下のバーを選ぶと、3つの場面を見返せます。「GIF」からその項目だけを保存できます。端末で動きを減らす設定を使っているときは、自動再生しません。
+
+### 図解と字幕を編集する
+
+図は [git-figures.ts](scripts/git-figures.ts)、動きは [git-diagram.css](scripts/git-diagram.css)、字幕は [git-topics.ts](scripts/git-topics.ts) にまとめています。図解を変更したときは、`npm ci` のあと、日本語フォントが使える環境で次の順に実行します。
+
+```sh
+npx playwright install chromium
+npm run build:git-gifs
+npm run build:talk
+npm run check:talk
+npm run check:dsl
+```
+
+最初のコマンドはChromiumを準備するときだけ必要です。生成した24本の `docs/talk-lessons/assets/git-*.gif` と、各場面の開始位置を記録した `scripts/git-gifs.json` を目次と一緒に更新します。通常の教材ビルドは保存済みのGIFを検証して使うため、ブラウザーを起動しません。
+
 ## 台紙を使った図解
 
 [紙芝居の作例](docs/work/git-rally-4.0.sb3) では、スタンプラリーの「3/5」を出発点に、実行中に変わる獲得数と、コードで決める最大数を区別します。美術室の枠を加える変更が手元とGitHubのどこまで届いたかを、プラとモコが図で説明します。[台本・共通マクロと素材](story/rally/README.ja.md) を編集して `npm run build` を実行すると、SB3と[原稿一式](docs/work/git-rally-dsl4.zip)を再生成できます。

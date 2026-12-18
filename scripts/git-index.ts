@@ -1,18 +1,21 @@
 // SPDX-License-Identifier: MPL-2.0
 import {copyFile, readFile} from 'node:fs/promises';
 import path from 'node:path';
+import {gifDigest, gifTiming, sha} from './git-gifs.ts';
 import {diagram} from './git-figures.ts';
 import {topics} from './git-topics.ts';
 
 // Retain the original illustration URLs for readers with saved links.
 export const indexAssets = ['Record', 'Compare', 'Capacity', 'Branch', 'Merge', 'Push'].map(name => 'rally/art/' + name + '.svg');
-export const indexSources = ['git-index.ts', 'git-topics.ts', 'git-figures.ts', 'git-index.css', 'git-player.js'];
+export const indexSources = ['git-index.ts', 'git-topics.ts', 'git-figures.ts', 'git-index.css', 'git-player.js',
+    'git-diagram.css', 'git-gifs.ts', 'git-gifs.json', 'render-git-gifs.ts'];
 const icons = {
     branch: '<circle cx="6" cy="5" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="6" cy="19" r="2.6"/><path d="M6 8v8m0-1c0-5 12-1 12-6"/>',
     book: '<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>',
     panel: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M9 9v11m4-7h5m-5 3h3"/>',
     question: '<circle cx="12" cy="12" r="9.5"/><path d="M9 9c0-4 6-4 6 0 0 2.7-3 2-3 5m0 3h.01"/>',
     arrow: '<path d="M4 12h16m-6-6 6 6-6 6"/>',
+    saveGif: '<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>',
     play: '<path fill="currentColor" d="M7 4l12 8-12 8Z"/>',
     pause: '<path stroke-width="4" d="M8 6v12M16 6v12"/>'
 };
@@ -21,7 +24,7 @@ const icon = (name: keyof typeof icons) =>
 const playback = icon('play') + icon('pause');
 const escape = (value: string) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 
-function card(ids: string[], item: typeof topics[number]['items'][number]) {
+function card(ids: string[], item: typeof topics[number]['items'][number], offsets: number[]) {
     const [unit, scene, title, description, ...captions] = item;
     const index = ids.indexOf('git-' + unit);
     if (index < 0) throw new Error('Unknown Git unit ' + unit);
@@ -38,22 +41,34 @@ function card(ids: string[], item: typeof topics[number]['items'][number]) {
                 <div class="git-caption">${captions.map((s, i) => `<span class="s${i}">${escape(s)}</span>`).join('')}</div>
                 <div class="git-steps">${steps.join('')}</div>
             </div>
-            <span class="git-counter" aria-hidden="true">3/3</span>
+            <div class="git-file">
+                <span class="git-counter" aria-hidden="true">3/3</span>
+                <a class="git-download" href="assets/git-${scene}.gif" download="git-${scene}.gif" data-offsets="${offsets.join(',')}" aria-label="「${escape(title)}」のGIFを保存" title="字幕付きのGIFを保存">GIF${icon('saveGif')}</a>
+            </div>
         </div>
     </li>`;
 }
 
 export async function gitIndex(root: string, ids: string[]) {
+    const gifs = JSON.parse(await readFile(path.join(root, 'scripts/git-gifs.json'), 'utf8'));
+    if (gifs.source !== await gifDigest()) throw new Error('図解の変更後は npm run build:git-gifs を実行してください。');
+    for (const {items} of topics) {
+        for (const [, scene] of items) {
+            const bytes = await readFile(path.join(root, 'docs/talk-lessons/assets', `git-${scene}.gif`));
+            if (sha(bytes) !== gifs.files[scene]?.sha256) throw new Error(`git-${scene}.gif を再生成してください。`);
+        }
+    }
     const panels = topics.map(({name, items}, i) =>
-        `<ul id="git-panel-${i}" class="git-grid" aria-label="${name}">${items.map(item => card(ids, item)).join('\n')}</ul>`);
+        `<ul id="git-panel-${i}" class="git-grid" aria-label="${name}">${items.map(item => card(ids, item, gifs.files[item[1]].offsets)).join('\n')}</ul>`);
     const tabs = topics.map(({name, icon: glyph}, i) =>
         `<label><input type="radio" name="git-route" aria-controls="git-panel-${i}" ${i === 0 ? 'checked' : ''}>${icon(glyph)}${name}</label>`);
     for (const file of indexAssets) await copyFile(path.join(root, 'story', file),
         path.join(root, 'docs/talk-lessons/assets', 'git-' + path.basename(file)));
     const css = await readFile(path.join(root, 'scripts/git-index.css'), 'utf8');
+    const plot = await readFile(path.join(root, 'scripts/git-diagram.css'), 'utf8');
     const player = await readFile(path.join(root, 'scripts/git-player.js'), 'utf8');
-    return `<style>${css}</style>
-    <section class="git-index" id="git-index" aria-labelledby="git-heading">
+    return `<style>${css}${plot}</style>
+    <section class="git-index" id="git-index" aria-labelledby="git-heading" data-step-ms="${gifTiming.stepMs}" data-tween-ms="${gifTiming.tweenMs}">
         <div class="git-toolbar">
             <h2 id="git-heading">動く図解目次</h2>
             <span class="git-key">図の A や B は、作品を記録した版です。</span>
