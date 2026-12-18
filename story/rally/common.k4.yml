@@ -1,0 +1,66 @@
+assets:
+  PuraPose: {kind: costume, target: Pura, file: art/pura.png}
+  MokoPose: {kind: costume, target: Moko, file: art/moko.png}
+  Clear: {kind: costume, target: Frame, file: art/clear.svg}
+  Title: {kind: costume, target: Heading, file: art/clear.svg}
+  Summary: {kind: costume, target: Caption, file: art/clear.svg}
+actors: {Pura: PuraPose, Moko: MokoPose, Frame: Clear, Heading: Title, Caption: Summary}
+textStyles:
+  heading: {background: '#224c83', color: '#ffffff', size: 100, align: center}
+  caption: {background: '#fffcf2', color: '#20354a', size: 75, align: center}
+bubbleStyles:
+  pura: {placement: FOOTER_LIKE, fillColor: '#cfe2ff', borderColor: '#2362a4'}
+  moko: {placement: FOOTER_LIKE, fillColor: '#d3f1c8', borderColor: '#247556'}
+controls:
+  keymaps:
+    tutorial:
+      ArrowRight: navigation.nextAction
+      ArrowLeft: history.previousAction
+      ArrowDown: navigation.nextScene
+      ArrowUp: history.previousScene
+
+macros:
+  登場:
+    params: {}
+    actions:
+      - Pura.show: {skin: PuraPose, x: -204, y: 11, scale: 20.8}
+      - Moko.show: {skin: MokoPose, x: 204, y: 11, scale: 20.8}
+      - Frame.hide: {}
+      - Heading.show: {skin: Title, x: 0, y: 156, scale: 100}
+      - Caption.show: {skin: Summary, x: 0, y: 126, scale: 100}
+
+  図:
+    params: {絵: string, 見出し: string, 要点: string}
+    actions:
+      - stage: {backdrop: {param: 絵}, transition: 0.2}
+      - Heading.setText: {style: heading, text: {param: 見出し}}
+      - Caption.setText: {style: caption, text: {param: 要点}}
+
+  囲む:
+    params: {枠: string}
+    actions:
+      - Frame.show: {skin: {param: 枠}, x: 0, y: 0, scale: 100}
+
+  プラが指す:
+    params: {枠: string, x: number, y: number}
+    actions:
+      - include: {macro: 囲む, args: {枠: {param: 枠}}}
+      - Pura.moveTo: {x: {param: x}, y: {param: y}, seconds: 0.45, easing: easeInOut}
+
+  モコが指す:
+    params: {枠: string, x: number, y: number}
+    actions:
+      - include: {macro: 囲む, args: {枠: {param: 枠}}}
+      - Moko.moveTo: {x: {param: x}, y: {param: y}, seconds: 0.45, easing: easeInOut}
+
+  プラが戻る:
+    params: {}
+    actions:
+      - Frame.hide: {}
+      - Pura.moveTo: {x: -204, y: 11, seconds: 0.32, easing: easeInOut}
+
+  モコが戻る:
+    params: {}
+    actions:
+      - Frame.hide: {}
+      - Moko.moveTo: {x: 204, y: 11, seconds: 0.32, easing: easeInOut}

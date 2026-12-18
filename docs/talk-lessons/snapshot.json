@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "星を並べる個数を変える前の状態へ、あとから戻れるようにしたい。",
+          "text": "学園祭に美術室が加わったから、台紙の星の枠を5個から6個に増やしたい。あとで元の台紙にも戻れるかな？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "画面のUndoだけでなく、作業の区切りを名前付きの履歴として残したいのかな？",
+          "text": "台紙の「3/5」の3は、参加者が集めた星の数だね。モコが変えたい数はどっちかな？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "そう。保存しただけの状態と、履歴に記録した状態を見分けたい。",
+          "text": "5のほうだよ。コードで決めた枠の最大数を6に直したい。直す前のコードも残しておきたいな。",
           "placement": {
             "pura": {
               "target": "code.workspace",

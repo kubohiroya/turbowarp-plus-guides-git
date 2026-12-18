@@ -1,0 +1,29 @@
+assets:
+  Card: {kind: backdrop, file: art/Card.svg}
+  Visit: {kind: backdrop, file: art/Visit.svg}
+  NewVenue: {kind: backdrop, file: art/NewVenue.svg}
+  Capacity: {kind: backdrop, file: art/Capacity.svg}
+  Compare: {kind: backdrop, file: art/Compare.svg}
+  Record: {kind: backdrop, file: art/Record.svg}
+  OpenFolder: {kind: backdrop, file: art/OpenFolder.svg}
+  Branch: {kind: backdrop, file: art/Branch.svg}
+  Save: {kind: backdrop, file: art/Save.svg}
+  Commit: {kind: backdrop, file: art/Commit.svg}
+  Fetch: {kind: backdrop, file: art/Fetch.svg}
+  Push: {kind: backdrop, file: art/Push.svg}
+  Proposal: {kind: backdrop, file: art/Proposal.svg}
+  Merge: {kind: backdrop, file: art/Merge.svg}
+  Pull: {kind: backdrop, file: art/Pull.svg}
+  Spacing: {kind: backdrop, file: art/Spacing.svg}
+  MarkVisit: {kind: costume, target: Frame, file: art/MarkVisit.svg}
+  MarkNewVenue: {kind: costume, target: Frame, file: art/MarkNewVenue.svg}
+  MarkCompare: {kind: costume, target: Frame, file: art/MarkCompare.svg}
+  MarkRecord: {kind: costume, target: Frame, file: art/MarkRecord.svg}
+  MarkBranch: {kind: costume, target: Frame, file: art/MarkBranch.svg}
+  MarkSave: {kind: costume, target: Frame, file: art/MarkSave.svg}
+  MarkCommit: {kind: costume, target: Frame, file: art/MarkCommit.svg}
+  MarkFetch: {kind: costume, target: Frame, file: art/MarkFetch.svg}
+  MarkPush: {kind: costume, target: Frame, file: art/MarkPush.svg}
+  MarkProposal: {kind: costume, target: Frame, file: art/MarkProposal.svg}
+  MarkMerge: {kind: costume, target: Frame, file: art/MarkMerge.svg}
+  MarkPull: {kind: costume, target: Frame, file: art/MarkPull.svg}

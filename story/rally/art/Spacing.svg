@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360">
+<rect width="480" height="360" fill="#fffcf2"/>
+<g transform="translate(0 70) scale(0.6956522)" font-family="sans-serif">
+<g stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<text x="345" y="31" text-anchor="middle" fill="#506174" stroke="none" font-size="14" font-weight="650">別の枝で、間隔だけを変更</text>
+<path d="M207 92V178" fill="none" stroke="#225fa6">
+</path>
+<text x="345" y="64" text-anchor="middle" fill="#225fa6" stroke="none" font-size="13" font-weight="660">間隔 60</text>
+<g>
+<circle cx="207" cy="90" r="11" fill="#fffefb" stroke="#225fa6">
+</circle>
+<text x="207" y="94.5" text-anchor="middle" fill="#225fa6" stroke="none" font-size="13" font-weight="700">C</text>
+</g>
+<path d="M245.0 76.0L249.0 84.5L258.3 85.7L251.5 92.1L253.2 101.3L245.0 96.9L236.8 101.3L238.5 92.1L231.7 85.7L241.0 84.5Z" fill="#ffca49" stroke="#a6650d" stroke-width="1.5">
+</path>
+<path d="M285.0 76.0L289.0 84.5L298.3 85.7L291.5 92.1L293.2 101.3L285.0 96.9L276.8 101.3L278.5 92.1L271.7 85.7L281.0 84.5Z" fill="#ffca49" stroke="#a6650d" stroke-width="1.5">
+</path>
+<path d="M325.0 76.0L329.0 84.5L338.3 85.7L331.5 92.1L333.2 101.3L325.0 96.9L316.8 101.3L318.5 92.1L311.7 85.7L321.0 84.5Z" fill="#ffca49" stroke="#a6650d" stroke-width="1.5">
+</path>
+<path d="M365.0 76.0L369.0 84.5L378.3 85.7L371.5 92.1L373.2 101.3L365.0 96.9L356.8 101.3L358.5 92.1L351.7 85.7L361.0 84.5Z" fill="#fffefb" stroke="#506174" stroke-width="1.5">
+</path>
+<path d="M405.0 76.0L409.0 84.5L418.3 85.7L411.5 92.1L413.2 101.3L405.0 96.9L396.8 101.3L398.5 92.1L391.7 85.7L401.0 84.5Z" fill="#fffefb" stroke="#506174" stroke-width="1.5">
+</path>
+<path d="M445.0 76.0L449.0 84.5L458.3 85.7L451.5 92.1L453.2 101.3L445.0 96.9L436.8 101.3L438.5 92.1L431.7 85.7L441.0 84.5Z" fill="#fffefb" stroke="#506174" stroke-width="1.5">
+</path>
+<text x="484" y="95" text-anchor="middle" fill="#225fa6" stroke="none" font-size="15" font-weight="680">3/6</text>
+<text x="345" y="149" text-anchor="middle" fill="#0c705a" stroke="none" font-size="13" font-weight="660">間隔 50</text>
+<g>
+<circle cx="207" cy="175" r="11" fill="#fffefb" stroke="#0c705a">
+</circle>
+<text x="207" y="179.5" text-anchor="middle" fill="#0c705a" stroke="none" font-size="13" font-weight="700">D</text>
+</g>
+<path d="M261.7 161.0L265.7 169.5L275.0 170.7L268.2 177.1L269.9 186.3L261.7 181.9L253.4 186.3L255.1 177.1L248.4 170.7L257.6 169.5Z" fill="#ffca49" stroke="#a6650d" stroke-width="1.5">
+</path>
+<path d="M295.0 161.0L299.0 169.5L308.3 170.7L301.5 177.1L303.2 186.3L295.0 181.9L286.8 186.3L288.5 177.1L281.7 170.7L291.0 169.5Z" fill="#ffca49" stroke="#a6650d" stroke-width="1.5">
+</path>
+<path d="M328.3 161.0L332.4 169.5L341.6 170.7L334.9 177.1L336.6 186.3L328.3 181.9L320.1 186.3L321.8 177.1L315.0 170.7L324.3 169.5Z" fill="#ffca49" stroke="#a6650d" stroke-width="1.5">
+</path>
+<path d="M361.7 161.0L365.7 169.5L375.0 170.7L368.2 177.1L369.9 186.3L361.7 181.9L353.4 186.3L355.1 177.1L348.4 170.7L357.6 169.5Z" fill="#fffefb" stroke="#506174" stroke-width="1.5">
+</path>
+<path d="M395.0 161.0L399.0 169.5L408.3 170.7L401.5 177.1L403.2 186.3L395.0 181.9L386.8 186.3L388.5 177.1L381.7 170.7L391.0 169.5Z" fill="#fffefb" stroke="#506174" stroke-width="1.5">
+</path>
+<path d="M428.3 161.0L432.4 169.5L441.6 170.7L434.9 177.1L436.6 186.3L428.3 181.9L420.1 186.3L421.8 177.1L415.0 170.7L424.3 169.5Z" fill="#fffefb" stroke="#506174" stroke-width="1.5">
+</path>
+<text x="484" y="180" text-anchor="middle" fill="#0c705a" stroke="none" font-size="15" font-weight="680">3/6</text>
+<g transform="translate(203.826 242.371) rotate(-90)">
+</g>
+</g>
+</g>
+</svg>

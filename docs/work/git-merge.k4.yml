@@ -25,7 +25,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: clarify
-        text: 文字上の競合だけでなく、星の数や間隔の組み合わせも確認したいのかな？
+        text: 文字上の競合だけでなく、コードで指定した星の最大数や間隔の組み合わせも確認したいのかな？
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -193,9 +193,9 @@ actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
 cover: { backdrop: board }
 controls:
   keymaps:
-    production:
+    tutorial:
       Space: null
-      ArrowLeft: null
-      ArrowRight: null
-      ArrowUp: null
-      ArrowDown: null
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene
