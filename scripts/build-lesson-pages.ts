@@ -16,7 +16,7 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
         project: '../work/' + entry.id + '-4.0.sb3', script: '../work/' + entry.id + '.k4.yml'}));
     await writeFile(path.join(output, 'index.json'), JSON.stringify({version: 1, course: course.id, title: course.title, lessons: index}, null, 2) + '\n');
     for (const {entry, manifest} of lessons) await writeFile(path.join(output, entry.file), JSON.stringify(manifest, null, 2) + '\n');
-    const instructions = '<p>作品を開くと台本が表示され、プラとモコの会話が始まります。▼が点滅したら、ステージをクリックするかSpaceキーで進めます。台本を編集・適用し、ファイルメニューで作品を保存できます。台本の隣にあるスプライトのタブで操作を試してください。台本やコードを編集中は、ステージのクリックで会話を進めてください。実操作が必要な場面は、Spaceや矢印キーでは先へ進みません。</p>';
+    const instructions = '<p>作品を開くと台本が表示され、プラとモコの会話が始まります。▼が点滅したら、ステージをクリックするかSpaceキーで進めます。台本を編集・適用し、ファイルメニューで作品を保存できます。台本の隣にあるスプライトのタブで操作を試してください。台本やコードを編集中は、ステージのクリックで会話を進めてください。実操作が必要な場面は、Spaceや矢印キーでは先へ進みません。</p><p>作品を開くと、最初に「この作品は機能拡張を使います」という確認が表示されます。紙芝居を動かす「Kamishibai DSL 4.0 Runtime」（製作者 Hiroya Kubo）であることを確かめてから、「すべて有効にして実行」を選んでください。「実行しない」を選ぶと会話は始まりません。</p>';
     const native = (item: any) => `<a data-project="${escape(item.project)}" href="${editorHref(publicRoot + '/work/' + item.id + '-4.0.sb3')}">${escape(item.title)}の台本を開いて再生・編集する</a>`;
     const cards = index.map((item: any, i: number) => `<article id="chapter-${String(i + 1).padStart(2, '0')}"><h2>${i + 1}　${escape(item.title)}</h2><p>${escape(item.summary)}</p>${native(item)}<a href="${escape(item.script)}">DSL台本</a> · <a href="${escape(item.project)}" download>作品を保存</a> · <a data-lesson="${escape(item.file)}" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?locale=ja&amp;twPlusStandardLayout=1&amp;twPlusLesson=${encodeURIComponent(publicRoot + '/talk-lessons/' + item.file)}">今の作品で会話ガイドを開く</a><details><summary>会話と操作手順を読む</summary>${transcript(lessons[i].manifest.sections)}</details></article>`).join('\n');
     const nav = course.id === 'intro' ? '<nav><a data-catalog href="specialists.html">専門11講座・66単元</a> · <a href="../features/">機能ガイド</a></nav>' : '<nav><a href="../index.html">講座の補足資料</a></nav>';
@@ -31,8 +31,9 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
         const file = path.join(root, 'docs/index.html');
         let doc = (await readFile(file, 'utf8')).replace(/<!-- talk-lessons:start -->[\s\S]*?<!-- talk-lessons:end -->\s*/g, '');
         const detail = `<!-- talk-lessons:start --><section id="talk-lessons"><h2>編集できるプラとモコの台本</h2><p><a href="talk-lessons/">6単元の台本を開く</a></p>${instructions}${lessons.map(({entry, manifest}: any) => `<article id="talk-${entry.unit}"><h3>${escape(manifest.title)}</h3><p>${escape(manifest.summary)}</p>${transcript(manifest.sections.filter((s: any) => ['practice', 'more'].includes(s.id)), false)}</article>`).join('')}</section><!-- talk-lessons:end -->`;
-        doc = doc.replace(/(<main\b[^>]*>)/, '$1' + detail);
-        if (!doc.includes('<!-- talk-lessons:start -->')) doc = doc.replace(/(<body\b[^>]*>)/, '$1' + detail);
+        // Keep the page's header and table of contents first: the transcripts go after the units, before the references.
+        doc = doc.replace(/(<section id="references")/, detail + '$1');
+        if (!doc.includes('<!-- talk-lessons:start -->')) doc = doc.replace(/(<\/main>)/, detail + '$1');
         await writeFile(file, doc);
     }
 }
