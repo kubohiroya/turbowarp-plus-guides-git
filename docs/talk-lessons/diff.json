@@ -469,5 +469,51 @@
         }
       ]
     }
+  ],
+  "diagrams": [
+    {
+      "category": "Gitの機能",
+      "title": "変更を比べる",
+      "description": "変更前と変更後を比べると、書き換えた数や残した値を見分けられます。",
+      "src": "assets/git-diff.gif",
+      "captions": [
+        "変更前は5個、間隔は60",
+        "個数だけを6に変更",
+        "間隔は60のまま"
+      ]
+    },
+    {
+      "category": "Git・GitHubの用語",
+      "title": "diff（差分）",
+      "description": "マイナスは取り除いた行、プラスは加えた行を表します。",
+      "src": "assets/git-patch.gif",
+      "captions": [
+        "元の行は「個数 5」",
+        "古い行をマイナスで示す",
+        "新しい行をプラスで示す"
+      ]
+    },
+    {
+      "category": "Plus Editorの機能",
+      "title": "ブロックの差分",
+      "description": "星を並べるブロックを見比べ、変更した引数が個数だけか確かめます。",
+      "src": "assets/git-compare.gif",
+      "captions": [
+        "1番目の引数は個数",
+        "5 を 6 に変更",
+        "2番目の間隔は変えない"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "星を集めると、コードも変わる？",
+      "description": "参加者が集めた数は実行中の状態です。コードを直すのは、台紙の最大数を変えるときです。",
+      "src": "assets/git-score.gif",
+      "captions": [
+        "2会場を回って星が2個",
+        "もう1つ集めて 3/5",
+        "美術室の枠を足して 3/6"
+      ]
+    }
   ]
 }
