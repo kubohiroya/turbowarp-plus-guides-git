@@ -28,9 +28,9 @@ npm run check:dsl
 
 最初のコマンドはChromiumを準備するときだけ必要です。生成した24本の `docs/talk-lessons/assets/git-*.gif` と、各場面の開始位置を記録した `scripts/git-gifs.json` を目次と一緒に更新します。通常の教材ビルドは保存済みのGIFを検証して使うため、ブラウザーを起動しません。
 
-## 台紙を使った図解
+## スタンプラリーの図解
 
-[紙芝居の作例](docs/work/git-rally-4.0.sb3) では、スタンプラリーの「3/5」を出発点に、実行中に変わる獲得数と、コードで決める最大数を区別します。美術室の枠を加える変更が手元とGitHubのどこまで届いたかを、プラとモコが図で説明します。[台本・共通マクロと素材](story/rally/README.ja.md) を編集して `npm run build` を実行すると、SB3と[原稿一式](docs/work/git-rally-dsl4.zip)を再生成できます。
+[紙芝居の作例](docs/work/git-rally-4.0.sb3) では、スタンプラリーの「3/5」を出発点に、実行中に変わる獲得数と、コードで決める最大数を区別します。最大数を6にする変更が手元とGitHubのどこまで届いたかを、プラとモコが図で説明します。[台本・共通マクロと素材](story/rally/README.ja.md) を編集して `npm run build` を実行すると、SB3と[原稿一式](docs/work/git-rally-dsl4.zip)を再生成できます。
 
 [講座の目次](docs/index.html)から各単元の作品と会話を開けます。単元ごとの解説と操作手順は会話のページにあります。
 

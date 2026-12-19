@@ -9,7 +9,7 @@
       "file": "snapshot.json",
       "source": "lessons/git-snapshot.k4.yml",
       "presentation": "lessons/git-snapshot.presentation.json",
-      "title": "Git：Gitの正体",
+      "title": "Git：Gitって何だろう？",
       "summary": "編集内容、保存したファイル、コミットに記録した版を区別できます。",
       "project": "../work/git-snapshot-4.0.sb3",
       "script": "../work/git-snapshot.k4.yml"

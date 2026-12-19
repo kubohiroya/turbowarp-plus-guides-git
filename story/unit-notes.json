@@ -2,7 +2,7 @@
   "version": 1,
   "units": {
     "snapshot": {
-      "title": "Gitの正体",
+      "title": "Gitって何だろう？",
       "figure": {
         "src": "images/lesson/snapshot.svg",
         "width": 480,

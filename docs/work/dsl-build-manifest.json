@@ -10,15 +10,15 @@
   "artifacts": [
     {
       "filename": "git-snapshot-4.0.sb3",
-      "bytes": 1858340,
-      "sha256": "f4c127b3629f8d8161ff487a6f6948e4de75fb955d4db286267edd9f719badb3",
+      "bytes": 1858337,
+      "sha256": "2f2a76add09f719a26b2b92ad10c51a9c1aa9fdea82aeb05d0fbd0657b000b0f",
       "source": "story/lessons/git-snapshot.k4.yml",
-      "sourceSha256": "257ea3a2dc7fc074ee4c0700401d70a49ec93525dff9bbe8d0f56e2c583f62f7",
+      "sourceSha256": "fd71409af01e107ca426bee6ab00f256d40bd59355cc155eb7c9d9459b08aade",
       "sections": 4,
       "speeches": 26,
       "targets": [
         "Stage",
-        "講座：Gitの正体",
+        "講座：Gitって何だろう？",
         "Pura",
         "Moko",
         "Heading"
@@ -27,10 +27,10 @@
     },
     {
       "filename": "git-diff-4.0.sb3",
-      "bytes": 1858483,
-      "sha256": "cd46809d1bb88cb6a4e6f244c73d006bb99a3f3fa00e7084590005e003a354ab",
+      "bytes": 1858438,
+      "sha256": "c3c21b37d6b59f14843c7069b8d24d9b65ca85159f2b60345946c672a9af072e",
       "source": "story/lessons/git-diff.k4.yml",
-      "sourceSha256": "81d9410b744f2b02d47a145e5914dc26185d30a5bff6caa7aef2817fa6937e87",
+      "sourceSha256": "106234bd9345d85af44faf02d879ca3707bd2740865852aa87188a93b32f6d18",
       "sections": 4,
       "speeches": 25,
       "targets": [
@@ -44,10 +44,10 @@
     },
     {
       "filename": "git-stage-4.0.sb3",
-      "bytes": 1857766,
-      "sha256": "da1d7e86d60baf216c1ced9c044bab6e0d766be0fa358885ad6a169a030dc01d",
+      "bytes": 1857744,
+      "sha256": "0a44c0d14c0168dbcf2faaf1d8fc391b0dd1c38562df2557daaa5622bd458531",
       "source": "story/lessons/git-stage.k4.yml",
-      "sourceSha256": "16e712949c8f7972ce4b4cbb07c556dbd86278b7aee809354c367bb3764bd7e9",
+      "sourceSha256": "6e83c375cc55272f1c00d2675e87b53a05d31e198be88f01661b5bfd829379da",
       "sections": 4,
       "speeches": 26,
       "targets": [
@@ -112,15 +112,15 @@
     },
     {
       "filename": "git-4.0.sb3",
-      "bytes": 1903851,
-      "sha256": "675f7952eedff35abe3561f7785d7d2c8300c9d5735982c6f14713770c6d8485",
+      "bytes": 1903767,
+      "sha256": "869dfe2a744fa6bee526abeff330b384aca5dd3038321bc247a72607beba8b98",
       "source": "story/git.k4.yml",
-      "sourceSha256": "35eb6d8917ca19dddb60231ef75974d5c46c9d5510fa4283bdad6ed6a4a669ef",
+      "sourceSha256": "af0ba3ae78771216cf657c61943de81b48298e8fe8905248301323ab0ffc4a87",
       "sections": 24,
       "speeches": 154,
       "targets": [
         "Stage",
-        "講座：Gitの正体",
+        "講座：Gitって何だろう？",
         "講座：変更を読む",
         "講座：記録する範囲",
         "講座：ブランチを分けて試す",

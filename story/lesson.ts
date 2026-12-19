@@ -1,6 +1,6 @@
 /** Original Japanese lesson script. P is Pura and M is Moko. */
 export const units = [
-  {id:'snapshot',title:'Gitの正体',subtitle:'保存・履歴・共有を区別する',minutes:'約2分',
+  {id:'snapshot',title:'Gitって何だろう？',subtitle:'保存・履歴・共有を区別する',minutes:'約2分',
     board:['保存：今のファイルを残す','commit：選んだ状態を履歴に記録','push：コミットをリモートへ送る'],
     lines:[
       ['M','また「最終版の最終版3.sb3」が増えた！ 最終版の大家族だよ。', 'Think'],

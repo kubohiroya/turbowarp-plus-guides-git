@@ -26,11 +26,11 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
     const contents = await gitIndex(root, index.map(item => item.id));
     const notes = JSON.parse(await readFile(path.join(root, 'story/unit-notes.json'), 'utf8')).units;
     const cards = index.map((item: any, i: number) => `<article id="chapter-${String(i + 1).padStart(2, '0')}"><h2>${i + 1}　${escape(item.title)}</h2><p>${escape(item.summary)}</p>${native(item)}<details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="${escape(item.script)}">DSL台本</a></li><li><a href="${escape(item.project)}" download>作品を保存</a></li><li><a data-lesson="${escape(item.file)}" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=${encodeURIComponent(publicRoot + '/talk-lessons/' + item.file)}">今の作品で会話ガイドを開く</a></li></ul></details>${notesHtml(notes[item.unit], '../')}<details><summary>会話と操作手順を読む</summary>${transcript(lessons[i].manifest.sections)}</details><a href="#git-index">図解目次に戻る</a></article>`).join('\n');
-    const rally = '<section><h2>図解　美術室の枠を、プラの台紙にも届けよう</h2>' +
-        '<p>「3/5」の3は集めた星の数、5はコードで決めた最大数。美術室の分を加えて「3/6」にすると、どの変更がGitHubを通ってプラに届くでしょうか。</p>' +
+    const rally = '<section><h2>図解　スタンプラリーの変更を、GitHubを通して届ける</h2>' +
+        '<p>スタンプを集めるゲームを例にした図解です。「3/5」の3は集めた星の数、5はコードで決めた最大数です。最大数を6にして「3/6」にすると、どの変更がGitHubを通って仲間に届くのかを、プラとモコが説明します。</p>' +
         '<a data-project="../work/git-rally-4.0.sb3" href="' + editorHref(publicRoot + '/work/git-rally-4.0.sb3') +
-        '">図解を再生</a> · <a href="../work/git-rally-4.0.sb3" download>SB3を保存</a> · ' +
-        '<a href="../work/git-rally-dsl4.zip" download>編集用の台本と素材</a></section>';
+        '">図解を再生</a><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul>' +
+        '<li><a href="../work/git-rally-4.0.sb3" download>作品を保存</a></li><li><a href="../work/git-rally-dsl4.zip" download>編集用の台本と素材</a></li></ul></details></section>';
     const nav = course.id === 'intro' ? '<nav><a data-catalog href="specialists.html">専門11講座・66単元</a> · <a href="../features/">機能ガイド</a></nav>' : '<nav><a href="../index.html">講座の目次</a></nav>';
     await writeFile(path.join(output, 'index.html'), page(course.title, `<header><h1>${escape(course.title)}</h1><p>${escape(course.summary)}</p></header>${contents}${instructions}<p>「動機 → 機能 → 使い方 → 補足」の4場面で学びます。会話ガイドではスクロールして会話を読み返せます。</p>${nav}${rally}${cards}`));
     const workLinks = index.map(item => `<li>${native({...item, project: item.id + '-4.0.sb3'})}</li>`).join('');
