@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "まず操作した後にどんな状態になってほしいか、予想してみよう。",
+          "text": "今の版を残したまま、別の流れで試作できるよ。Gitではブランチ（branch）と呼ぶんだ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "予想をメモして、操作した結果と比べてみるね。",
+          "text": "ブランチって木の枝のこと？ 作品の未来を分けられるの？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,7 +80,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "ブランチとHEADの位置を理解し、元の版を保ちながら試作できます。",
+          "text": "そう。今のBから、mainとexperimentという二つの記録の流れを作ろう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -95,7 +95,7 @@
         {
           "id": "feature-0",
           "actor": "pura",
-          "text": "ブランチはコミットを指す動く名前。mainとexperimentが同じBを指すところから始めよう。",
+          "text": "ブランチはコミットを指す名前。最初はmainもexperimentも同じBを指すよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -125,7 +125,37 @@
         {
           "id": "feature-2",
           "actor": "pura",
-          "text": "普通は違うよ。HEADは今どの版・ブランチで作業しているかを示す。新規コミットで現在のブランチだけが進む。",
+          "text": "作品を丸ごと複製するわけではないよ。HEADは現在作業している位置を示す。experimentでコミットすると、experimentだけが進む。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "branch-head-question",
+          "actor": "moko",
+          "text": "mainに戻れば、試作Dがなくなるわけではないの？",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "branch-head-answer",
+          "actor": "pura",
+          "text": "Dはexperimentの先端として残るよ。枝の切替と、過去の版を復元して新しく記録する操作は別なんだ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -140,7 +170,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "自分でも試して、予想と同じか確かめたい！",
+          "text": "枝を切り替えれば、元の60と試作の50を比べられるんだね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -161,7 +191,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "練習の開始状態：main=B=6/60のクリーンなコピー。作品は必ず複製し、会話と実際の操作を区別しよう。",
+          "text": "練習用ZIPの08-branchを開こう。mainはB（6個・60）、まだ別の枝はないよ。",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -173,6 +203,10 @@
             }
           },
           "links": [
+            {
+              "label": "練習用ZIPとフォルダ対応表",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-git/practice-guide.html"
+            },
             {
               "label": "この単元の詳しい操作と確認事項",
               "url": "index.html#chapter-08"
@@ -213,7 +247,7 @@
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "ローカルブランチの作成でexperimentを作り切り替える。PRはまだ作らない。",
+          "text": "Bの履歴からexperimentというブランチを作り、作業先をexperimentに切り替える。外部Gitなら git switch -c experiment。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -228,7 +262,7 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "間隔50へ変更して実行し、差分を読んでDとして記録。",
+          "text": "間隔を50へ変更してGキーで実行。保存して差分を読み、Dとしてコミットする。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -243,7 +277,7 @@
         {
           "id": "practice-3",
           "actor": "moko",
-          "text": "mainへ切替、再読込が必要なら行って6/60を確認。説明の変更をEとして記録。",
+          "text": "mainへ切り替え、再読込して6個・60を確認。説明の変更をEとしてコミットしよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -258,7 +292,7 @@
         {
           "id": "practice-4",
           "actor": "pura",
-          "text": "experimentに戻って6/50、履歴でDとEがBから分岐しているか見るね。",
+          "text": "experimentに戻って6個・50、履歴でDとEがBから分かれていることを確認する。",
           "placement": {
             "pura": {
               "target": "code.workspace",

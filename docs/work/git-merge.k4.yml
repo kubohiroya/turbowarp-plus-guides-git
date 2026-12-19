@@ -58,13 +58,13 @@ scenes:
       styles:
       - pura
       stableId: clarify
-      text: まず操作した後にどんな状態になってほしいか、予想してみよう。
+      text: "第8単元で作った二つの枝の変更を、一つに取り込もう。これをマージ（merge）と呼ぶよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       stableId: answer
-      text: 予想をメモして、操作した結果と比べてみるね。
+      text: "どちらかの作品を上書きするのではなく、両方を生かせるの？"
       waitFor: advance
   - goto: feature
   feature:
@@ -99,13 +99,13 @@ scenes:
       styles:
       - pura
       stableId: capability
-      text: マージの向きと統合の結果をコミットグラフから説明できます。
+      text: "そう。まず取り込み先をmainに決め、そこへexperimentの変更をマージしよう。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       stableId: feature-0
-      text: 取り込み先と取り込み元を決める。共通祖先は両方が分かれた版Bだね。
+      text: "両方の枝の出発点Bを共通祖先と呼ぶよ。GitはBからそれぞれ何が変わったか調べる。"
       waitFor: advance
   - Moko.say:
       styles:
@@ -117,13 +117,37 @@ scenes:
       styles:
       - pura
       stableId: feature-2
-      text: mainがBのままならFast-forwardでDへ進められる。両方進んだ場合は二つの親を持つマージコミットができる場合がある。スカッシュは変更をまとめて別コミットにする。
+      text: "mainがBのままなら、mainの目印をDまで進めるだけで済む。これがFast-forward（早送り）だよ。"
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: merge-diverged
+      text: "mainもEへ進んでいたら？"
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: merge-two-parents
+      text: "変更が両立するなら、EとDを親に持つ新しいマージコミットMを作れるよ。両方の変更が入るかは必ず確認しよう。"
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: merge-squash
+      text: "別の方法もあるの？"
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: merge-squash-answer
+      text: "スカッシュ（squash）は変更をまとめて一つの新しいコミットにする方法。第14単元で違いを確かめよう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       stableId: how
-      text: 自分でも試して、予想と同じか確かめたい！
+      text: "早送りと二つの枝の統合は、履歴を見れば見分けられそう！"
       waitFor: advance
   - goto: practice
   practice:
@@ -158,37 +182,37 @@ scenes:
       styles:
       - pura
       stableId: prepare
-      text: 練習の開始状態：FF用main=B, experiment=D／分岐用main=E, experiment=D。作品は必ず複製し、会話と実際の操作を区別しよう。
+      text: "ZIPの09-fast-forwardと09-mergeを別々に開こう。前者はmain=B、後者はmain=E。experimentは両方ともDだよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       stableId: practice-0
-      text: 図解または外部Git練習用フォルダのFFケースでmain=B、experiment=Dを確認。
+      text: "外部Gitで09-fast-forwardの main と experiment を git log --graph --all --oneline で確認。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       stableId: practice-1
-      text: mainにexperimentをマージした場合の参照を予想。外部Gitなら git switch main と git merge experiment。
+      text: "mainで git merge --ff-only experiment。mainとexperimentが同じDを指すか確認。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       stableId: practice-2
-      text: 分岐ケースはmain=E、experiment=Dで同じ操作。統合Mの親を履歴で確認。
+      text: "09-mergeのmainで git merge experiment。新しい統合コミットMの二つの親を履歴で確認。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       stableId: practice-3
-      text: 両方の変更を含む作品で6個・50と新しい説明を確認しよう。
+      text: "6個・50の作品と、新しい説明ファイル background-note.txt が両方残ったことを確認しよう。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       stableId: practice-4
-      text: Plus EditorのPR経由マージは単元14で学ぶよ。ローカルマージのUIがない場合は外部Gitか図解で試そう。
+      text: "Plus EditorのPR経由のマージは第14単元で学ぶよ。ローカルマージは外部Gitで練習しよう。"
       waitFor: advance
   - goto: more
   more:
