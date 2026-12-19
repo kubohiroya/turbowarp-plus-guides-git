@@ -19,21 +19,22 @@ try {
         assert.equal(await page.locator('.git-card').count(),60);
         const first=page.locator('.git-card').nth(0);
         await first.scrollIntoViewIfNeeded();
-        await first.locator('img').waitFor({state:'visible'});
+        await first.locator('canvas').waitFor({state:'visible'});
         await page.waitForFunction(()=>document.querySelector('.git-card img').naturalWidth===640);
-        assert.equal(await first.locator('.git-play').innerText(),'再生');
-        assert.match(await first.locator('img').getAttribute('src'),/^blob:/);
-        await first.locator('[data-frame="1"]').click();
-        await first.locator('[data-frame="1"]').press('ArrowRight');
-        assert.equal(await first.locator('[data-frame="2"]').getAttribute('aria-pressed'),'true');
-        await first.locator('.git-play').click();
-        assert.equal(await first.locator('.git-play').innerText(),'一時停止');
-        const second=page.locator('.git-card').nth(1);
-        await second.locator('.git-play').click();
-        assert.equal(await first.locator('.git-play').innerText(),'再生');
-        assert.equal(await second.locator('.git-play').innerText(),'一時停止');
-        await second.locator('.git-play').click();
-        assert.equal(await second.locator('.git-play').innerText(),'再生');
+        assert.equal(await first.locator('img').isVisible(),false);
+        assert.equal(await first.locator('ol').isVisible(),true);
+        assert.equal(await first.locator('ol li').count(),3);
+        const still=await first.locator('canvas').evaluate(c=>c.toDataURL());
+        await page.waitForTimeout(500);
+        assert.equal(await first.locator('canvas').evaluate(c=>c.toDataURL()),still);
+        await first.locator('.git-gif').focus();
+        await first.locator('.git-gif').press('Enter');
+        assert.match(page.url(),/#chapter-01$/);
+        await page.emulateMedia({reducedMotion:'no-preference'});
+        assert.equal(await first.locator('img').isVisible(),true);
+        assert.equal(await first.locator('canvas').isVisible(),false);
+        assert.equal(await first.locator('ol').isVisible(),false);
+        assert.match(await first.locator('img').getAttribute('src'),/\.gif$/);
         await page.locator('.git-routes input').nth(1).check();
         assert.equal(await page.locator('.git-grid:visible').count(),1);
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
@@ -41,6 +42,6 @@ try {
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
         assert.deepEqual(errors,[]);
         await page.close();
-        console.log('PASS',width,'px: static, keyboard, one-at-a-time play, stop, navigation, reduced motion, layout');
+        console.log('PASS',width,'px: static reduced-motion canvas/captions, keyboard link, normal-motion GIF, route, layout');
     }
 } finally {await browser.close();}
