@@ -71,7 +71,7 @@ test('both Git indexes explain each unit from four angles with three selectable 
         const scenes = new Set<string>();
         const diagrams = new Set<string>();
         for (const [category, [, name, panel]] of panels.entries()) {
-            const cards = [...panel.matchAll(/<li class="git-card" data-scene="([^"]+)"[^>]*>([\s\S]*?)<\/li>/g)];
+            const cards = [...panel.matchAll(/<li class="git-card" data-scene="([^"]+)"[^>]*>([\s\S]*?<\/ol>\s*)<\/li>/g)];
             assert.equal(cards.length, lessons.length);
             for (const [i, [, scene, card]] of cards.entries()) {
                 const id = 'chapter-' + String(i+1).padStart(2, '0');
@@ -85,13 +85,13 @@ test('both Git indexes explain each unit from four angles with three selectable 
                 assert.equal(item.src, 'assets/' + file);
                 for (const text of [item.title, item.description, ...item.captions]) assert.ok(card.includes(text), text);
                 assert.equal(item.captions.length, 3);
-                // The image links to its unit, and controls allow playback or still frame selection.
-                const gif = `<a class="git-gif" href="${prefix}#${id}" title="単元を開く"><img src="${prefix ? 'talk-lessons/' : ''}assets/${file}"`;
+                // The image links to its unit, with a static alternative for reduced motion.
+                const gif = `<a class="git-gif" href="${prefix}#${id}" title="単元を開く" aria-label="${item.title}の単元を開く"><img src="${prefix ? 'talk-lessons/' : ''}assets/${file}"`;
                 assert.ok(card.includes(gif), scene);
                 diagrams.add(file);
-                assert.match(card, /class="git-play"/, scene);
-                assert.equal([...card.matchAll(/data-frame="\d"/g)].length, 3, scene);
-                assert.match(card, / download>GIF<\/a>/, scene);
+                assert.doesNotMatch(card, /<button|data-frame=|download|git-controls/, scene);
+                assert.match(card, /<canvas width="640" height="328"/, scene);
+                assert.equal([...card.matchAll(/<li>/g)].length, 3, scene);
             }
         }
         assert.equal(scenes.size, lessons.length * 4);
@@ -195,7 +195,7 @@ test('shared practice blocks and broadcast receivers retain matching references 
     assert.equal(fixture.blocks.hat.next, 'send');
 });
 
-test('every SB3 embeds its exact source, source-first workspace, direct start and only real actors/practice', async () => {
+test('every SB3 starts on practice blocks beside the stage and keeps its editable source', async () => {
     const build = await readJSON('docs/work/dsl-build-manifest.json');
     assert.equal(build.artifacts.length, lessons.length + 1);
     for (const artifact of build.artifacts) {
@@ -225,6 +225,18 @@ test('every SB3 embeds its exact source, source-first workspace, direct start an
         }
         const workspace = JSON.parse(strFromU8(files['tw-plus/workspace.json']));
         assert.deepEqual(workspace, lessonWorkspace(project, 'kamishibai-dsl4', 'file:' + sourceName, project.targets[1].name));
+        const layout = workspace.slices.workspace;
+        const [code, stageView] = layout.grid.root.data.map((leaf: any) => leaf.data);
+        assert.equal(layout.activeGroup, code.id);
+        assert.deepEqual(code.views, ['lesson-source', 'lesson-practice']);
+        assert.equal(code.activeView, 'lesson-practice', artifact.filename);
+        assert.equal(layout.editingView, code.activeView);
+        assert.deepEqual(layout.panels[code.activeView], {
+            kind: 'sprite', name: project.targets[1].name, stage: false, section: 0,
+            pane: {code: {scale: 0.625, x: 0, y: 50}}
+        });
+        assert.ok(Object.values(project.targets[1].blocks).some((block: any) => block.topLevel));
+        assert.equal(stageView.activeView, 'tw-plus-stage-display');
         const stage = project.targets[0];
         assert.equal(stage.blocks.titleFlagShow.opcode, 'kubohiroyakamishibai4_kubohiroyakamishibairuntime4__startStory');
         const waits = Object.values(stage.blocks).filter((b: any) => b.opcode === 'kubohiroyaeditorguide_showAndWait');
@@ -248,6 +260,8 @@ test('pages name the App release the SB3 is built from', async () => {
 
 test('the rally opens directly and its editable sources accompany the complete illustration assets', async () => {
     const files = unzipSync(await readFile('docs/work/git-rally-4.0.sb3'));
+    const {panels} = JSON.parse(strFromU8(files['tw-plus/workspace.json'])).slices.workspace;
+    assert.equal(panels['lesson-practice'].pane, undefined);
     const project = JSON.parse(strFromU8(files['project.json']));
     const component = project.extensionStorage.kubohiroyakamishibai4.components.kubohiroyakamishibairuntime4;
     assert.equal(component.application.startup, 'story');
