@@ -27,7 +27,7 @@ test('all unit conversations are generated from the editable DSL', async () => {
     assert.doesNotMatch(page, /twPlusStandardLayout/);
     assert.equal(page.match(/name="git-route"/g)?.length, 4);
     for (let i = 1; i <= lessons.length; i++) {
-        assert.equal(page.split('href="#chapter-' + String(i).padStart(2, '0') + '"').length - 1, 4);
+        assert.equal(page.split('href="#chapter-' + String(i).padStart(2, '0') + '"').length - 1, 8); // heading and GIF of each of the 4 cards
     }
     assert.equal(page.match(/autoplay=1&amp;screen=editor&amp;project_url=/g)?.length, lessons.length + 1);
     for (const {entry, document, manifest} of lessons) {
@@ -49,7 +49,6 @@ test('all unit conversations are generated from the editable DSL', async () => {
 test('both Git indexes explain each unit from four angles with three selectable frames', async () => {
     const talk = await readFile(path.join(root, 'docs/talk-lessons/index.html'), 'utf8');
     const home = await readFile(path.join(root, 'docs/index.html'), 'utf8');
-    const {files} = await readJSON('scripts/git-gifs.json');
     const units = await Promise.all(lessons.map(({entry}) => readJSON('docs/talk-lessons/' + entry.file)));
     for (const {diagrams} of units) assert.equal(diagrams.length, 4);
     for (const [html, prefix] of [[home, 'talk-lessons/index.html'], [talk, '']]) {
@@ -66,18 +65,17 @@ test('both Git indexes explain each unit from four angles with three selectable 
                 assert.ok(card.includes(`href="${prefix}#${id}"`), scene);
                 assert.ok(talk.includes(`<article id="${id}">`));
                 assert.match(card, /<p>[^<]+。<\/p>/);
-                assert.deepEqual([...card.matchAll(/data-frame="(\d)"/g)].map(m => m[1]), ['0','1','2']);
-                const plot = card.match(/<svg class="git-diagram"[\s\S]+?<\/svg>/)?.[0];
-                assert.ok(plot);
-                diagrams.add(plot);
                 const file = `git-${scene}.gif`;
                 const item = units[i].diagrams[category];
                 assert.equal(item.category, name);
                 assert.equal(item.src, 'assets/' + file);
                 for (const text of [item.title, item.description, ...item.captions]) assert.ok(card.includes(text), text);
                 assert.equal(item.captions.length, 3);
-                const download = `href="${prefix ? 'talk-lessons/' : ''}assets/${file}" download="${file}"`;
-                assert.ok(card.includes(download + ` data-offsets="${files[scene].offsets.join(',')}"`), scene);
+                // The card shows the looping GIF itself, which opens the unit, with no player controls.
+                const gif = `<a class="git-gif" href="${prefix}#${id}" title="単元を開く"><img src="${prefix ? 'talk-lessons/' : ''}assets/${file}"`;
+                assert.ok(card.includes(gif), scene);
+                diagrams.add(file);
+                assert.doesNotMatch(card, /<button|download|data-frame/, scene);
             }
         }
         assert.equal(scenes.size, 24);

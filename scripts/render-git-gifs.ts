@@ -20,15 +20,13 @@ type Frame = {pixels: Uint8Array; delay: number; key: boolean};
 async function capture(page: import('playwright').Page, items: typeof topics[number]['items']) {
     const figures = items.map(([, scene]) =>
         `<section data-step="0"><div class="git-plot">${diagram(scene)}</div>
-        <footer><b></b><span></span></footer></section>`);
+        <footer><span></span></footer></section>`);
     await page.setContent(`<!doctype html><html lang="ja"><style>${css}
         body { margin: 0; font: 700 14px system-ui, sans-serif; }
         .git-index { --soft: #ede9fc; --purple: #6040c5; --border: #d9dfef; display: grid; grid-template-columns: repeat(3,320px); margin: 0; }
         .git-plot { border-radius: 0; }
         footer { display: flex; align-items: center; gap: 10px; padding: 0 12px; height: 32px; box-sizing: border-box;
             background: white; border-top: 1px solid var(--border); white-space: nowrap; }
-        b { font: 700 12px system-ui; background: var(--soft); color: var(--purple);
-            border-radius: 6px; padding: 2px 8px; }
         </style><body><div class="git-index">${figures.join('')}</div></body></html>`);
     await page.evaluate(() => document.fonts.ready.then(() => {}));
     const frames: Frame[][] = items.map(() => []);
@@ -45,7 +43,6 @@ async function capture(page: import('playwright').Page, items: typeof topics[num
             document.querySelectorAll('section').forEach((el, i) => {
                 el.classList.add('advancing');
                 el.dataset.step = String(step);
-                el.querySelector('b')!.textContent = (step + 1) + ' / 3';
                 el.querySelector('span')!.textContent = captions[i];
                 if (el.scrollWidth > el.clientWidth) throw new Error(captions[i]);
             });

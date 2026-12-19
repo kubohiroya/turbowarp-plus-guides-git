@@ -1,27 +1,36 @@
 // SPDX-License-Identifier: MPL-2.0
 import {copyFile, readFile} from 'node:fs/promises';
 import path from 'node:path';
-import {gifDigest, gifTiming, sha} from './git-gifs.ts';
-import {diagram} from './git-figures.ts';
+import {gifDigest, sha} from './git-gifs.ts';
 import {topics} from './git-topics.ts';
 
 // Retain the original illustration URLs for readers with saved links.
 export const indexAssets = ['Record', 'Compare', 'Capacity', 'Branch', 'Merge', 'Push'].map(name => 'rally/art/' + name + '.svg');
-export const indexSources = ['git-index.ts', 'git-topics.ts', 'git-figures.ts', 'git-index.css', 'git-player.js',
+export const indexSources = ['git-index.ts', 'git-topics.ts', 'git-figures.ts', 'git-index.css',
     'git-diagram.css', 'git-gifs.ts', 'git-gifs.json', 'render-git-gifs.ts'];
 const icons = {
     branch: '<circle cx="6" cy="5" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="6" cy="19" r="2.6"/><path d="M6 8v8m0-1c0-5 12-1 12-6"/>',
     book: '<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>',
     panel: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M9 9v11m4-7h5m-5 3h3"/>',
     question: '<circle cx="12" cy="12" r="9.5"/><path d="M9 9c0-4 6-4 6 0 0 2.7-3 2-3 5m0 3h.01"/>',
-    arrow: '<path d="M4 12h16m-6-6 6 6-6 6"/>',
-    saveGif: '<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>',
-    play: '<path fill="currentColor" d="M7 4l12 8-12 8Z"/>',
-    pause: '<path stroke-width="4" d="M8 6v12M16 6v12"/>'
+    arrow: '<path d="M4 12h16m-6-6 6 6-6 6"/>'
 };
 const icon = (name: keyof typeof icons) =>
     `<svg class="git-icon ${name}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icons[name]}</svg>`;
-const playback = icon('play') + icon('pause');
+// Only the four topic tabs need script; without it every panel is listed in turn.
+const tabScript = `(() => {
+    const root = document.currentScript.previousElementSibling;
+    const routes = [...root.querySelectorAll('.git-routes input')];
+    const panels = [...root.querySelectorAll('.git-grid')];
+    const route = () => {
+        const selected = routes.findIndex(radio => radio.checked);
+        panels.forEach((panel, i) => { panel.hidden = i !== selected; });
+    };
+    routes.forEach(radio => radio.addEventListener('change', route));
+    window.addEventListener('pageshow', route);
+    root.classList.add('ready');
+    route();
+})();`;
 const escape = (value: string) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 
 const gifPath = (scene: string) => `assets/git-${scene}.gif`;
@@ -36,28 +45,16 @@ export function unitDiagrams(unit: string) {
     });
 }
 
-function card(ids: string[], item: typeof topics[number]['items'][number], offsets: number[]) {
+function card(ids: string[], item: typeof topics[number]['items'][number]) {
     const [unit, scene, title, description, ...captions] = item;
     const index = ids.indexOf('git-' + unit);
     if (index < 0) throw new Error('Unknown Git unit ' + unit);
     const number = String(index + 1).padStart(2, '0');
-    const steps = captions.map((caption, step) =>
-        `<button type="button" data-frame="${step}" aria-current="${step === 2 ? 'step' : 'false'}" aria-label="${step+1}、${escape(caption)}" title="${escape(caption)}"></button>`);
-    return `<li class="git-card" data-scene="${scene}" data-step="2">
+    // The GIF itself is the figure: it loops with its captions, and clicking it opens the unit.
+    return `<li class="git-card" data-scene="${scene}">
         <h3><a href="#chapter-${number}"><span class="git-number">${number}</span>${escape(title)}<span class="git-open">単元へ${icon('arrow')}</span></a></h3>
         <p>${escape(description)}</p>
-        <div class="git-plot">${diagram(scene)}</div>
-        <div class="git-controls" role="group" aria-label="${escape(title)}の図解">
-            <button type="button" class="git-toggle" aria-label="図解を再生" aria-keyshortcuts="ArrowLeft ArrowRight" title="図解を再生（左右の矢印キーで場面を選択）">${playback}</button>
-            <div class="git-timeline">
-                <div class="git-caption">${captions.map((s, i) => `<span class="s${i}">${escape(s)}</span>`).join('')}</div>
-                <div class="git-steps">${steps.join('')}</div>
-            </div>
-            <div class="git-file">
-                <span class="git-counter" aria-hidden="true">3/3</span>
-                <a class="git-download" href="${gifPath(scene)}" download="git-${scene}.gif" data-offsets="${offsets.join(',')}" aria-label="「${escape(title)}」のGIFを保存" title="字幕付きのGIFを保存">GIF${icon('saveGif')}</a>
-            </div>
-        </div>
+        <a class="git-gif" href="#chapter-${number}" title="単元を開く"><img src="${gifPath(scene)}" width="640" height="328" loading="lazy" decoding="async" alt="${escape(title)}の図解：${captions.map(escape).join('→')}（クリックで単元を開く）"></a>
     </li>`;
 }
 
@@ -71,23 +68,20 @@ export async function gitIndex(root: string, ids: string[]) {
         }
     }
     const panels = topics.map(({name, items}, i) =>
-        `<ul id="git-panel-${i}" class="git-grid" aria-label="${name}">${items.map(item => card(ids, item, gifs.files[item[1]].offsets)).join('\n')}</ul>`);
+        `<ul id="git-panel-${i}" class="git-grid" aria-label="${name}">${items.map(item => card(ids, item)).join('\n')}</ul>`);
     const tabs = topics.map(({name, icon: glyph}, i) =>
         `<label><input type="radio" name="git-route" aria-controls="git-panel-${i}" ${i === 0 ? 'checked' : ''}>${icon(glyph)}${name}</label>`);
     for (const file of indexAssets) await copyFile(path.join(root, 'story', file),
         path.join(root, 'docs/talk-lessons/assets', 'git-' + path.basename(file)));
     const css = await readFile(path.join(root, 'scripts/git-index.css'), 'utf8');
-    const plot = await readFile(path.join(root, 'scripts/git-diagram.css'), 'utf8');
-    const player = await readFile(path.join(root, 'scripts/git-player.js'), 'utf8');
-    return `<style>${css}${plot}</style>
-    <section class="git-index" id="git-index" aria-labelledby="git-heading" data-step-ms="${gifTiming.stepMs}" data-tween-ms="${gifTiming.tweenMs}">
+    return `<style>${css}</style>
+    <section class="git-index" id="git-index" aria-labelledby="git-heading">
         <div class="git-toolbar">
             <h2 id="git-heading">動く図解目次</h2>
             <span class="git-key">図の A や B は、作品を記録した版です。</span>
-            <button type="button" class="git-cycle">${playback}<span>連続再生</span></button>
         </div>
         <fieldset class="git-routes" aria-label="どこから学ぶ？">${tabs.join('')}</fieldset>
         ${panels.join('\n')}
     </section>
-    <script>${player}</script>`;
+    <script>${tabScript}</script>`;
 }

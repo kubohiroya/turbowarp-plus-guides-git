@@ -44,6 +44,7 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
         let doc = (await readFile(file, 'utf8')).replace(/<!-- talk-(?:toc|index):start -->[\s\S]*?<!-- talk-(?:toc|index):end -->\s*/g, '');
         const homeIndex = contents.replaceAll('href="#chapter-', 'href="talk-lessons/index.html#chapter-')
             .replaceAll('href="assets/', 'href="talk-lessons/assets/')
+            .replaceAll('src="assets/', 'src="talk-lessons/assets/')
             .replaceAll('url("assets/', 'url("talk-lessons/assets/');
         doc = doc.replace('</header>', () => '</header><!-- talk-index:start -->' + homeIndex + '<!-- talk-index:end -->\n');
         // The top page is the course's table of contents: one entry per unit, each linking its work and its
@@ -53,11 +54,11 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
         const entries = index.map((item: any, i: number) => {
             const chapter = 'talk-lessons/#chapter-' + String(i + 1).padStart(2, '0');
             return `<li id="${item.unit}"><span id="talk-${item.unit}"></span><h3><a href="${chapter}">${escape(notes[item.unit]?.title ?? item.title)}</a></h3><p>${escape(item.summary)}</p>` +
-                `<p>${open(item.id + '-4.0.sb3', 'エディタで開く')} · <a href="${chapter}">会話と解説</a> · <a href="work/${item.id}-4.0.sb3" download>SB3を保存</a></p></li>`;
+                `<p>${open(item.id + '-4.0.sb3', 'エディタで開く')} · <a href="${chapter}">会話と解説</a></p></li>`;
         }).join('');
         const toc = `<!-- talk-toc:start --><section id="contents" aria-labelledby="contents-heading"><h2 id="contents-heading">目次</h2>` +
             '<p>作品はエディタで開くと自動で始まります。ステージをクリックすると次のセリフへ進み、ステージにポインターを置いて Space キーを押すと一時停止と再生を切り替えます。</p>' +
-            `<ol class="toc">${entries}</ol><p>全単元を続けて見る：${open(course.legacyName + '-4.0.sb3', 'エディタで開く')} · <a href="work/${course.legacyName}-4.0.sb3" download>SB3を保存</a></p></section>` +
+            `<ol class="toc">${entries}</ol><p>全単元を続けて見る：${open(course.legacyName + '-4.0.sb3', 'エディタで開く')}</p></section>` +
             '<section id="appendix"><h2>付録</h2>' + rally.replace('<section><h2>', '<h3>').replace('</h2>', '</h3>').replace('</section>', '').replaceAll('../work/', 'work/') +
             '<p><a href="examples/GIT-PRACTICE.html">空のフォルダーで試すGitの手順</a></p></section><!-- talk-toc:end -->\n';
         doc = doc.replace('<section id="references">', () => toc + '<section id="references">');
