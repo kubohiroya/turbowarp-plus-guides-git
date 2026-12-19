@@ -28,7 +28,7 @@ npm run check:dsl
 
 [紙芝居の作例](docs/work/git-rally-4.0.sb3) では、スタンプラリーの「3/5」を出発点に、実行中に変わる獲得数と、コードで決める最大数を区別します。美術室の枠を加える変更が手元とGitHubのどこまで届いたかを、プラとモコが図で説明します。[台本・共通マクロと素材](story/rally/README.ja.md) を編集して `npm run build` を実行すると、SB3と[原稿一式](docs/work/git-rally-dsl4.zip)を再生成できます。
 
-[補足資料と実際の操作手順](docs/index.html)も参照できます。
+[講座の目次](docs/index.html)から各単元の作品と会話を開けます。単元ごとの解説と操作手順は会話のページにあります。
 
 ## 台本を編集する
 
@@ -41,7 +41,7 @@ npm run check:dsl
 ## 生成物と依存
 
 - `docs/work/<単元ID>-4.0.sb3`：単元ごとの台本・プラ・モコ・実際の練習コードを同梱。
-- `docs/work/git-4.0.sb3`：従来のURLを保つ通し再生版。全単元の会話を一つの編集可能な台本にまとめています。ページの入口は単元1（`git-snapshot-4.0.sb3`）へ向けています。
+- `docs/work/git-4.0.sb3`：従来のURLを保つ通し再生版。全単元の会話を一つの編集可能な台本にまとめています。目次の末尾から開けます。
 - `docs/talk-lessons/*.json`：同じDSLから生成する会話ガイド。スクロール履歴と「とびだすガイド」はEditor Guideの共通UIを使います。
 - `docs/work/dsl-build-manifest.json`：台本・Appランタイム・SB3のSHA-256と、発話数・実操作待ちを記録。
 
