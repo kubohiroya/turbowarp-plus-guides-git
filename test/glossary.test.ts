@@ -18,7 +18,7 @@ test('順に読むと、用語は説明より前に使われない', async () =>
 test('説明より前の使用を見つけ、同じ場面の問いかけは導入として許す', () => {
     const lesson = (id: string, lines: [string, string][]) => ({entry: {id}, manifest: {title: id, sections: [
         {id: 'motivation', title: '動機', steps: lines.map(([line, text]) => ({id: line, actor: 'pura', text}))}]}});
-    const glossary: Glossary = {scope: {units: ['a', 'b']}, guideBase: '', terms: [
+    const glossary: Glossary = {title: 't', scope: {units: ['a', 'b']}, guideBase: '', terms: [
         {id: 'commit', term: 'コミット', reading: 'こみっと', match: ['コミット'], definition: '', explained: [{unit: 'b', line: 'def'}]}]};
     const early = analyse(glossary, [lesson('a', [['x', 'コミットしよう']]), lesson('b', [['def', '記録することをコミットと呼ぶよ']])]);
     assert.equal(early.problems.length, 1);
@@ -79,10 +79,10 @@ test('複数の説明・except・二つの用語への一致を扱う', () => {
     const staging = {id: 'staging', term: 'ステージ（Git）', reading: 'すてーじ', match: ['ステージ'], definition: '', explained: [{unit: 'b', line: 'git'}]};
     const scope = {units: ['a', 'b']};
     // 同じ文字列に二つの用語が一致し、どちらか決めていない
-    const ambiguous = analyse({scope, guideBase: '', terms: [stage, staging]}, lessons);
+    const ambiguous = analyse({title: 't', scope, guideBase: '', terms: [stage, staging]}, lessons);
     assert.ok(ambiguous.problems.some(p => p.includes('両方に一致')));
     // except で意味を決めると、説明の順序も出現箇所も用語ごとに分かれる
-    const resolved = analyse({scope, guideBase: '', terms: [
+    const resolved = analyse({title: 't', scope, guideBase: '', terms: [
         {...stage, except: [{unit: 'b', line: 'git', reason: 'Gitのステージ'}]},
         {...staging, except: [{unit: 'a', line: 'def', reason: 'Scratchのステージ'}, {unit: 'a', line: 'use', reason: 'Scratchのステージ'}, {unit: 'b', line: 'more', reason: 'Scratchのステージ'}]}]}, lessons);
     assert.deepEqual(resolved.problems, []);
@@ -92,9 +92,37 @@ test('複数の説明・except・二つの用語への一致を扱う', () => {
     assert.deepEqual(s2.map(p => p.line), ['git']);
     assert.deepEqual([...resolved.occurrences.values()].map(ps => ps.map(p => p.line)), [['def', 'use', 'more'], ['git']]);
     // 一致しないセリフを except に書くと、不要な except として知らせる
-    const stale = analyse({scope, guideBase: '', terms: [{...stage, except: [{unit: 'a', line: 'nope', reason: 'x'}]}]}, lessons);
-    assert.ok(stale.problems.some(p => p.includes('except のセリフ a/nope がありません')));
+    const stale = analyse({title: 't', scope, guideBase: '', terms: [{...stage, except: [{unit: 'a', line: 'nope', reason: 'x'}]}]}, lessons);
+    assert.ok(stale.problems.some(p => p.includes('except の a/nope がありません')));
     // explained が読む順でない
-    const reversed = analyse({scope, guideBase: '', terms: [{...stage, explained: [...stage.explained].reverse()}]}, lessons);
+    const reversed = analyse({title: 't', scope, guideBase: '', terms: [{...stage, explained: [...stage.explained].reverse()}]}, lessons);
     assert.ok(reversed.problems.some(p => p.includes('読む順')));
+});
+
+test('機能ガイドの節を読む順に検査し、用語リンクを付け直せる', async () => {
+    const {analyse: run, linkGuidePage, parseGuide} = await import('../scripts/glossary.ts');
+    const html = (body: string) => `<html><head><title>x</title></head><body><header>ヘッダーのコミット</header><main><p class="breadcrumb">パンくずのコミット</p><h1>保存</h1>${body}</main></body></html>`;
+    const pages = [
+        {page: 'save', title: '保存', file: '', html: html('<section id="a"><h2>保存する</h2><p>保存したらコミットします。</p></section><section id="b"><h2>記録</h2><p>変更を記録することをコミットと呼びます。コミットは何度でも。</p><!-- lesson-block:start --><p>コミット</p><!-- lesson-block:end --></section>')},
+        {page: 'git', title: 'Git', file: '', html: html('<section id="c"><h2>履歴</h2><p>コミットを<code>コミット</code>で見ます。</p></section>')}];
+    const term = {id: 'commit', term: 'コミット', reading: 'こみっと', match: ['コミット'], definition: ''};
+    const base = {title: 't', scope: {units: ['none'], guidePages: ['save', 'git']}, guideBase: ''};
+    // 節 a で、節 b の説明より前に使っている
+    const early = run({...base, terms: [{...term, explained: [{page: 'save', anchor: 'b'}]}]}, [], pages);
+    assert.ok(early.problems.some(p => p.includes('guide:save#b') && p.includes('guide:save#a')));
+    // 説明がなければ、そう知らせる
+    const missing = run({...base, terms: [{...term, explained: [{unit: 'none', line: 'x'}]}]}, [], pages);
+    assert.ok(missing.problems.some(p => p.includes('機能ガイドに説明がありません')));
+    // 節 a で説明すれば問題はない。パンくず・ヘッダー・講座への入口は読まない
+    const ok = run({...base, terms: [{...term, explained: [{page: 'save', anchor: 'a'}]}]}, [], pages);
+    assert.deepEqual(ok.problems, []);
+    assert.deepEqual(ok.occurrences.get(ok.explanations.keys().next().value!)!.map(p => p.line), ['a', 'b', 'c']);
+    // 説明の節では dfn、ほかの節では最初の一つをリンクし、code の中は触らない。付け直しても同じ結果になる
+    const once = linkGuidePage(pages[0], ok, '../../glossary.html');
+    assert.match(once, /<dfn data-glossary id="dfn-commit"><a class="term" data-glossary href="\.\.\/\.\.\/glossary\.html#term-commit"[^>]*>コミット<\/a><\/dfn>します/);
+    assert.equal((once.match(/class="term"/g) ?? []).length, 2);
+    assert.equal(linkGuidePage({...pages[0], html: once}, ok, '../../glossary.html'), once);
+    const other = linkGuidePage(pages[1], ok, '../../glossary.html');
+    assert.match(other, /<code>コミット<\/code>/);
+    assert.equal(parseGuide(once).segments.map(s => s.text).join('|'), parseGuide(pages[0].html).segments.map(s => s.text).join('|'));
 });

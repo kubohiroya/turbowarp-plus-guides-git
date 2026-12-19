@@ -1,22 +1,33 @@
 # 用語索引の正本。npm run build:talk で docs/glossary.html（索引）、
 # docs/talk-lessons/scripts/<単元ID>.html（台本ページ）、会話ページの用語リンクに変換します。
 #
-# 各用語の項目：
+# 最上位の項目：
+#   title       索引ページの題に使う講座名。
+#   related     索引ページの先頭に並べる、関連する索引へのリンク（省略可）。
+#   scope       units：探す講座の単元（省略すると全単元）。guidePages：探す機能ガイドのページ（同じリポジトリに機能ガイドがあるときだけ）。
+#   guideBase   別のリポジトリにある機能ガイドのURL（guide のリンクに使う）。
+#
+# 各用語（terms）の項目：
 #   id          索引のアンカー（docs/glossary.html#term-<id>）。英小文字・数字・ハイフン。
 #   term        見出しに出す用語。
 #   reading     五十音順に並べるための読み（ひらがな）。
 #   match       本文から用語を見つける正規表現（JavaScript）。長く一致したものを優先します。
 #               一致したセリフはすべて、索引の「出てくるところ」に自動で並びます。
 #   definition  索引に載せる短い説明。
-#   explained   講座でこの用語を説明しているセリフ（複数可）。unit は単元ID、line はセリフの stableId。
-#               読む順に書き、最初が「初めての説明」、2つ目以降が「詳しい説明」です。
+#   explained   この用語を説明している箇所（複数可）。講座のセリフは unit（単元ID）と line（stableId）、
+#               機能ガイドの節は page（ページのフォルダ名）と anchor（節のid）で書きます。
+#               講座・機能ガイドそれぞれで読む順に書き、最初が「初めての説明」、2つ目以降が「詳しい説明」です。
 #               note に、その箇所で何を説明しているかを書けます（省略可）。
 #               初めての説明より前でこの用語を使うと npm run check:glossary が失敗します
 #               （同じ場面の直前2セリフまでの問いかけは導入として許可）。
-#   except      本文が一致しても、この用語の意味ではないセリフ（省略可）。unit・line と、reason（理由）を書きます。
+#   except      本文が一致しても、この用語の意味ではない箇所（省略可）。explained と同じ書き方に reason（理由）を添えます。
 #               同じ文字列が二つの用語に一致するセリフでは、意味が違う方の except に書かないと検査が失敗します。
-#   guide       機能ガイドの節（省略可、複数可）。page は features/ の下のフォルダ名（空なら目次）、anchor は節のid。
+#   guide       別のリポジトリにある機能ガイドの、案内したい節（省略可、複数可）。page は features/ の下のフォルダ名（空なら目次）、anchor は節のid、label は表示名。
 
+title: プラとモコのGit講座
+related:
+  - label: Plus Editor講座と機能ガイドの用語索引
+    url: https://kubohiroya.github.io/turbowarp-plus-guides-intro/glossary.html
 scope:
   units:
     - git-history-intro
