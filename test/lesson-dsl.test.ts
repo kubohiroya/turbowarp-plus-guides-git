@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import YAML from 'yaml';
 import omggif from 'omggif';
+import {unitDiagrams} from '../scripts/git-index.ts';
 import {gifDigest, gifTiming} from '../scripts/git-gifs.ts';
 import {createHash} from 'node:crypto';
 import {unzipSync, strFromU8} from 'fflate';
@@ -30,7 +31,7 @@ test('all unit conversations are generated from the editable DSL', async () => {
     }
     assert.equal(page.match(/autoplay=1&amp;screen=editor&amp;project_url=/g)?.length, lessons.length + 1);
     for (const {entry, document, manifest} of lessons) {
-        assert.deepEqual(await readJSON('docs/talk-lessons/' + entry.file), manifest);
+        assert.deepEqual(await readJSON('docs/talk-lessons/' + entry.file), {...manifest, diagrams: unitDiagrams(entry.unit)});
         assert.deepEqual(document.controls.keymaps.tutorial, navigation);
         assert.deepEqual(Object.keys(document.actors), ['Pura', 'Moko', 'Heading']);
         for (const id of sectionIds) {
@@ -49,12 +50,14 @@ test('both Git indexes explain each unit from four angles with three selectable 
     const talk = await readFile(path.join(root, 'docs/talk-lessons/index.html'), 'utf8');
     const home = await readFile(path.join(root, 'docs/index.html'), 'utf8');
     const {files} = await readJSON('scripts/git-gifs.json');
+    const units = await Promise.all(lessons.map(({entry}) => readJSON('docs/talk-lessons/' + entry.file)));
+    for (const {diagrams} of units) assert.equal(diagrams.length, 4);
     for (const [html, prefix] of [[home, 'talk-lessons/index.html'], [talk, '']]) {
         const panels = [...html.matchAll(/<ul id="git-panel-\d" class="git-grid" aria-label="([^"]+)">([\s\S]+?)<\/ul>/g)];
         assert.deepEqual(panels.map(match => match[1]), ['Gitの機能', 'Git・GitHubの用語', 'Plus Editorの機能', 'FAQ']);
         const scenes = new Set<string>();
         const diagrams = new Set<string>();
-        for (const [, , panel] of panels) {
+        for (const [category, [, name, panel]] of panels.entries()) {
             const cards = [...panel.matchAll(/<li class="git-card" data-scene="([^"]+)"[^>]*>([\s\S]*?)<\/li>/g)];
             assert.equal(cards.length, 6);
             for (const [i, [, scene, card]] of cards.entries()) {
@@ -68,6 +71,11 @@ test('both Git indexes explain each unit from four angles with three selectable 
                 assert.ok(plot);
                 diagrams.add(plot);
                 const file = `git-${scene}.gif`;
+                const item = units[i].diagrams[category];
+                assert.equal(item.category, name);
+                assert.equal(item.src, 'assets/' + file);
+                for (const text of [item.title, item.description, ...item.captions]) assert.ok(card.includes(text), text);
+                assert.equal(item.captions.length, 3);
                 const download = `href="${prefix ? 'talk-lessons/' : ''}assets/${file}" download="${file}"`;
                 assert.ok(card.includes(download + ` data-offsets="${files[scene].offsets.join(',')}"`), scene);
             }

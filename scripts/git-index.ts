@@ -24,6 +24,18 @@ const icon = (name: keyof typeof icons) =>
 const playback = icon('play') + icon('pause');
 const escape = (value: string) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 
+const gifPath = (scene: string) => `assets/git-${scene}.gif`;
+
+// Reuse the four index entries, including their order and embedded captions.
+export function unitDiagrams(unit: string) {
+    return topics.map(({name, items}) => {
+        const matches = items.filter(([id]) => id === unit);
+        if (matches.length !== 1) throw new Error(`Expected one diagram for ${unit} in ${name}`);
+        const [, scene, title, description, ...captions] = matches[0]!;
+        return {category: name, title, description, src: gifPath(scene), captions};
+    });
+}
+
 function card(ids: string[], item: typeof topics[number]['items'][number], offsets: number[]) {
     const [unit, scene, title, description, ...captions] = item;
     const index = ids.indexOf('git-' + unit);
@@ -43,7 +55,7 @@ function card(ids: string[], item: typeof topics[number]['items'][number], offse
             </div>
             <div class="git-file">
                 <span class="git-counter" aria-hidden="true">3/3</span>
-                <a class="git-download" href="assets/git-${scene}.gif" download="git-${scene}.gif" data-offsets="${offsets.join(',')}" aria-label="「${escape(title)}」のGIFを保存" title="字幕付きのGIFを保存">GIF${icon('saveGif')}</a>
+                <a class="git-download" href="${gifPath(scene)}" download="git-${scene}.gif" data-offsets="${offsets.join(',')}" aria-label="「${escape(title)}」のGIFを保存" title="字幕付きのGIFを保存">GIF${icon('saveGif')}</a>
             </div>
         </div>
     </li>`;
@@ -54,7 +66,7 @@ export async function gitIndex(root: string, ids: string[]) {
     if (gifs.source !== await gifDigest()) throw new Error('図解の変更後は npm run build:git-gifs を実行してください。');
     for (const {items} of topics) {
         for (const [, scene] of items) {
-            const bytes = await readFile(path.join(root, 'docs/talk-lessons/assets', `git-${scene}.gif`));
+            const bytes = await readFile(path.join(root, 'docs/talk-lessons', gifPath(scene)));
             if (sha(bytes) !== gifs.files[scene]?.sha256) throw new Error(`git-${scene}.gif を再生成してください。`);
         }
     }

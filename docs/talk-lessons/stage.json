@@ -484,5 +484,51 @@
         }
       ]
     }
+  ],
+  "diagrams": [
+    {
+      "category": "Gitの機能",
+      "title": "記録する範囲を選ぶ",
+      "description": "今回の作業に必要な変更だけを選んで、ひとつのコミットにまとめます。",
+      "src": "assets/git-stage.gif",
+      "captions": [
+        "コードと背景を編集中",
+        "コードだけを選ぶ",
+        "背景の変更は手元に残る"
+      ]
+    },
+    {
+      "category": "Git・GitHubの用語",
+      "title": "ステージとコミット",
+      "description": "ステージは次の版に入れる内容を準備する場所。コミットで履歴に残します。",
+      "src": "assets/git-index.gif",
+      "captions": [
+        "変更はまだ作業中",
+        "ステージに内容を用意",
+        "用意した内容を記録"
+      ]
+    },
+    {
+      "category": "Plus Editorの機能",
+      "title": "コミットの対象",
+      "description": "変更の一覧でコードと必要な素材を照らし合わせてから、記録する項目を選びます。",
+      "src": "assets/git-select.gif",
+      "captions": [
+        "変更の一覧を開く",
+        "コードと素材を選ぶ",
+        "選んだ2件を記録"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "途中の作業も記録される？",
+      "description": "ステージに入れなかった変更はそのまま手元に残り、次の作業を続けられます。",
+      "src": "assets/git-omit.gif",
+      "captions": [
+        "背景はまだ描きかけ",
+        "背景を選ばずに記録",
+        "背景の編集を続けられる"
+      ]
+    }
   ]
 }
