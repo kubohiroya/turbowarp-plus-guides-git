@@ -12,11 +12,18 @@ export const escape = (value: string) => value.replaceAll('&', '&amp;').replaceA
 /** 説明のセリフより前でも、同じ場面の直前この行数以内なら「導入中」（「〜って何？」の問いかけなど）とみなす。 */
 const leadIn = 2;
 
+/** 講座のセリフ（単元ID と stableId）。 */
+export type LineRef = {unit: string; line: string};
 export type Term = {id: string; term: string; reading: string; match: string[]; definition: string;
-    course: {unit: string; line: string}; guide?: {page: string; anchor: string; label: string}[]};
+    /** 講座でこの用語を説明しているセリフ。複数可。読む順で最初のものが初めての説明。 */
+    explained: (LineRef & {note?: string})[];
+    /** 本文が一致しても、この用語の意味ではないセリフ。 */
+    except?: (LineRef & {reason: string})[];
+    guide?: {page: string; anchor: string; label: string}[]};
 export type Glossary = {scope: {units: string[]}; guideBase: string; terms: Term[]};
 export type Hit = {term: Term; start: number; end: number};
-export type Place = {unit: string; unitIndex: number; title: string; scene: string; sceneTitle: string; line: string; text: string; order: number; sceneOrder: number};
+/** 講座のセリフ1つ。order は講座全体の通し番号、step は場面の中の番号（会話ページの番号と同じ）。 */
+export type Place = {unit: string; unitIndex: number; title: string; scene: string; sceneTitle: string; line: string; text: string; order: number; sceneOrder: number; step: number};
 
 export const glossarySource = 'story/glossary.yml';
 
@@ -40,7 +47,7 @@ export async function readGlossary(root: string): Promise<Glossary> {
     if (!Array.isArray(data.terms)) fail('terms', '用語の並びが必要です');
     data.terms.forEach((term: any, i: number) => {
         const at = `terms[${i}]${term?.id ? ` (${term.id})` : ''}`;
-        keys(term, at, ['id', 'term', 'reading', 'match', 'definition', 'course'], ['guide']);
+        keys(term, at, ['id', 'term', 'reading', 'match', 'definition', 'explained'], ['except', 'guide']);
         if (typeof term.id !== 'string' || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(term.id)) fail(at + '.id', '英小文字・数字・ハイフンで書きます');
         for (const key of ['term', 'reading', 'definition']) text(term[key], `${at}.${key}`);
         if (!/^[ぁ-ゖー]+$/.test(term.reading)) fail(at + '.reading', 'ひらがなで書きます');
@@ -49,9 +56,20 @@ export async function readGlossary(root: string): Promise<Glossary> {
             text(m, `${at}.match[${j}]`);
             try { new RegExp(m, 'u'); } catch (error) { fail(`${at}.match[${j}]`, `正規表現が正しくありません：${(error as Error).message}`); }
         });
-        keys(term.course, at + '.course', ['unit', 'line']);
-        text(term.course.unit, at + '.course.unit'); text(term.course.line, at + '.course.line');
-        if (!data.scope.units.includes(term.course.unit)) fail(at + '.course.unit', `scope.units にない単元 ${term.course.unit} です`);
+        const lineRefs = (list: any, where: string, extra: string[], optional: string[]) => {
+            if (!Array.isArray(list) || !list.length) fail(where, 'セリフの並びが必要です');
+            list.forEach((ref: any, j: number) => {
+                const w = `${where}[${j}]`;
+                keys(ref, w, ['unit', 'line', ...extra], optional);
+                for (const key of ['unit', 'line', ...extra, ...optional.filter(k => k in ref)]) text(ref[key], `${w}.${key}`);
+                if (!data.scope.units.includes(ref.unit)) fail(w + '.unit', `scope.units にない単元 ${ref.unit} です`);
+            });
+        };
+        lineRefs(term.explained, at + '.explained', [], ['note']);
+        if (term.except !== undefined) lineRefs(term.except, at + '.except', ['reason'], []);
+        const key = (ref: any) => ref.unit + '/' + ref.line;
+        for (const ref of term.except ?? []) if (term.explained.some((e: any) => key(e) === key(ref))) fail(at + '.except', `${key(ref)} は explained にもあります`);
+        if (new Set(term.explained.map(key)).size !== term.explained.length) fail(at + '.explained', '同じセリフが重複しています');
         if (term.guide !== undefined) {
             if (!Array.isArray(term.guide)) fail(at + '.guide', '節の並びが必要です');
             term.guide.forEach((g: any, j: number) => {
@@ -88,16 +106,20 @@ export function places(lessons: any[], units: string[]): Place[] {
         if (!units.includes(entry.id)) return;
         for (const section of manifest.sections) {
             sceneOrder++;
-            for (const step of section.steps) result.push({unit: entry.id, unitIndex, title: manifest.title, scene: section.id,
-                sceneTitle: section.title, line: step.id, text: step.text, order: order++, sceneOrder});
+            section.steps.forEach((step: any, i: number) => result.push({unit: entry.id, unitIndex, title: manifest.title, scene: section.id,
+                sceneTitle: section.title, line: step.id, text: step.text, order: order++, sceneOrder, step: i + 1}));
         }
     });
     return result;
 }
 
 export type Analysis = {
-    definitions: Map<Term, Place>;
+    /** 用語を説明しているセリフ（読む順）。 */
+    explanations: Map<Term, (Place & {note?: string})[]>;
+    /** 用語が出てくるセリフ（読む順。except を除く）。 */
     occurrences: Map<Term, Place[]>;
+    /** そのセリフで探す用語（except で外した用語を除く）。 */
+    termsAt: (unit: string, line: string) => Term[];
     /** 単元の最初の場面の直前までの場面数（場面の通し番号の基準）。 */
     sceneBase: Map<string, number>;
     problems: string[];
@@ -105,44 +127,77 @@ export type Analysis = {
 
 export function analyse(glossary: Glossary, lessons: any[]): Analysis {
     const list = places(lessons, glossary.scope.units);
-    const definitions = new Map<Term, Place>(), occurrences = new Map<Term, Place[]>(), problems: string[] = [];
+    const find = (ref: LineRef) => list.find(p => p.unit === ref.unit && p.line === ref.line);
+    const explanations = new Map<Term, (Place & {note?: string})[]>(), occurrences = new Map<Term, Place[]>(), problems: string[] = [];
     const ids = new Set<string>();
+    const excluded = new Map<string, Set<Term>>();
     for (const term of glossary.terms) {
         if (ids.has(term.id)) problems.push(`${term.id}: 用語IDが重複しています`);
         ids.add(term.id);
-        const def = list.find(p => p.unit === term.course.unit && p.line === term.course.line);
-        if (!def) { problems.push(`${term.id}: 説明のセリフ ${term.course.unit}/${term.course.line} がありません`); continue; }
-        if (!findTerms(def.text, [term]).length) problems.push(`${term.id}: 説明のセリフ ${term.course.unit}/${term.course.line} に「${term.term}」が出てきません`);
-        definitions.set(term, def);
-        occurrences.set(term, list.filter(p => findTerms(p.text, [term]).length));
+        for (const ref of term.except ?? []) {
+            const place = find(ref);
+            if (!place) problems.push(`${term.id}: except のセリフ ${ref.unit}/${ref.line} がありません`);
+            else if (!findTerms(place.text, [term]).length) problems.push(`${term.id}: except のセリフ ${ref.unit}/${ref.line} に「${term.term}」が出てきません（不要な except）`);
+            const k = ref.unit + '/' + ref.line;
+            excluded.set(k, new Set([...(excluded.get(k) ?? []), term]));
+        }
     }
-    for (const [term, def] of definitions) {
+    const termsAt = (unit: string, line: string) => {
+        const out = excluded.get(unit + '/' + line);
+        return out ? glossary.terms.filter(t => !out.has(t)) : glossary.terms;
+    };
+    // 同じ文字列に二つの用語が一致したら、どちらの意味かを except で決めてもらう。
+    for (const place of list) {
+        const terms = termsAt(place.unit, place.line), spans = new Map<string, Term>();
+        for (const term of terms) for (const m of place.text.matchAll(patternOf(term))) {
+            const span = `${m.index}:${m[0].length}`, other = spans.get(span);
+            if (other && other !== term) problems.push(`${place.unit}/${place.line}: 「${m[0]}」が ${other.id} と ${term.id} の両方に一致します。違う方の except に書いてください`);
+            spans.set(span, term);
+        }
+    }
+    const hitsAt = new Map<Place, Hit[]>(list.map(p => [p, findTerms(p.text, termsAt(p.unit, p.line))]));
+    for (const term of glossary.terms) {
+        occurrences.set(term, list.filter(p => hitsAt.get(p)!.some(h => h.term === term)));
+        const found: (Place & {note?: string})[] = [];
+        for (const ref of term.explained) {
+            const place = find(ref);
+            if (!place) { problems.push(`${term.id}: 説明のセリフ ${ref.unit}/${ref.line} がありません`); continue; }
+            if (!hitsAt.get(place)!.some(h => h.term === term)) problems.push(`${term.id}: 説明のセリフ ${ref.unit}/${ref.line} に「${term.term}」が出てきません`);
+            found.push({...place, ...(ref.note ? {note: ref.note} : {})});
+        }
+        found.sort((a, b) => a.order - b.order);
+        if (found.length && term.explained[0] && (found[0].unit !== term.explained[0].unit || found[0].line !== term.explained[0].line))
+            problems.push(`${term.id}: explained は読む順に書いてください（最初は ${found[0].unit}/${found[0].line}）`);
+        explanations.set(term, found);
+        const first = found[0];
+        if (!first) continue;
         for (const use of occurrences.get(term)!) {
-            if (use.order >= def.order) break;
-            const leading = use.sceneOrder === def.sceneOrder && def.order - use.order <= leadIn;
-            if (!leading) problems.push(`${term.id}: 「${term.term}」が説明（${def.unit}/${def.line}）より前の ${use.unit}/${use.line} で使われています：${use.text}`);
+            if (use.order >= first.order) break;
+            const leading = use.sceneOrder === first.sceneOrder && first.order - use.order <= leadIn;
+            if (!leading) problems.push(`${term.id}: 「${term.term}」が初めての説明（${first.unit}/${first.line}）より前の ${use.unit}/${use.line} で使われています：${use.text}`);
         }
     }
     const sceneBase = new Map<string, number>();
     for (const p of list) if (!sceneBase.has(p.unit)) sceneBase.set(p.unit, p.sceneOrder - 1);
-    return {definitions, occurrences, sceneBase, problems};
+    return {explanations, occurrences, termsAt, sceneBase, problems};
 }
 
 /**
  * 会話ページの1セリフ分のHTML。説明のセリフでは用語を <dfn> にし、
- * その場面より前に説明がない用語は、場面で最初に出てきた箇所を索引へリンクする。
+ * その場面で説明していない用語は、場面で最初に出てきた箇所を索引へリンクする。
  */
 export function linkTerms(text: string, unit: string, line: string, sceneOrder: number, seen: Set<string>, glossary: Glossary, analysis: Analysis, toIndex: string) {
     let html = '', at = 0;
-    for (const hit of findTerms(text, glossary.terms)) {
-        const def = analysis.definitions.get(hit.term);
+    const link = (term: Term, word: string) => `<a class="term" href="${toIndex}#term-${term.id}" title="索引：${escape(term.term)}">${word}</a>`;
+    for (const hit of findTerms(text, analysis.termsAt(unit, line))) {
+        const explained = analysis.explanations.get(hit.term) ?? [];
         html += escape(text.slice(at, hit.start)).replaceAll('\n', '<br>');
         const word = escape(text.slice(hit.start, hit.end));
-        if (def && def.unit === unit && def.line === line && !seen.has('dfn:' + hit.term.id)) {
-            html += `<dfn id="dfn-${unit}--${hit.term.id}"><a class="term" href="${toIndex}#term-${hit.term.id}" title="索引：${escape(hit.term.term)}">${word}</a></dfn>`;
+        if (explained.some(p => p.unit === unit && p.line === line) && !seen.has('dfn:' + hit.term.id)) {
+            html += `<dfn id="dfn-${unit}--${hit.term.id}">${link(hit.term, word)}</dfn>`;
             seen.add('dfn:' + hit.term.id); seen.add(hit.term.id);
-        } else if (def && !seen.has(hit.term.id) && !(def.unit === unit && def.sceneOrder === sceneOrder)) {
-            html += `<a class="term" href="${toIndex}#term-${hit.term.id}" title="索引：${escape(hit.term.term)}">${word}</a>`;
+        } else if (explained.length && !seen.has(hit.term.id) && !explained.some(p => p.unit === unit && p.sceneOrder === sceneOrder)) {
+            html += link(hit.term, word);
             seen.add(hit.term.id);
         } else html += word;
         at = hit.end;
@@ -204,25 +259,30 @@ export function glossaryPage(glossary: Glossary, analysis: Analysis, lessons: an
     for (const term of terms) groups.set(rowOf(term.reading), [...(groups.get(rowOf(term.reading)) ?? []), term]);
     const order = [...rows.map(r => r[0]), '英数字'].filter(r => groups.has(r));
     const unitLabel = (p: Place) => `第${chapterOf(p.unit)}単元「${escape(p.title)}」`;
+    const sayHref = (p: Place) => `talk-lessons/index.html#${lineAnchor(p.unit, p.line)}`;
     const entries = (term: Term) => {
-        const def = analysis.definitions.get(term)!;
-        const say = `talk-lessons/index.html#${lineAnchor(def.unit, def.line)}`;
-        const script = `talk-lessons/scripts/${def.unit}.html#${encodeURIComponent(def.line)}`;
-        const uses = new Map<string, Place>();
-        for (const p of analysis.occurrences.get(term) ?? []) if (!uses.has(p.unit)) uses.set(p.unit, p);
+        const explained = (analysis.explanations.get(term) ?? []).map((p, i) =>
+            `<li><strong>${i === 0 ? '初めての説明' : '詳しい説明'}</strong>${p.note ? `（${escape(p.note)}）` : ''}：${unitLabel(p)} › ${escape(p.sceneTitle)} ${p.step}` +
+            `<blockquote>${escape(p.text).replaceAll('\n', '<br>')}</blockquote>` +
+            `<a href="${sayHref(p)}">会話で読む</a> · <a href="talk-lessons/scripts/${p.unit}.html#${encodeURIComponent(p.line)}">台本のアクションを見る</a> · <a href="${escape(editorHref(p.unit))}">作品をエディターで開く</a></li>`).join('');
+        const byUnit = new Map<string, Place[]>();
+        for (const p of analysis.occurrences.get(term) ?? []) byUnit.set(p.unit, [...(byUnit.get(p.unit) ?? []), p]);
+        const isExplanation = (p: Place) => (analysis.explanations.get(term) ?? []).some(e => e.order === p.order);
+        const uses = [...byUnit.values()].map(ps => `<li>${unitLabel(ps[0])}：` + ps.map(p =>
+            `<a href="${sayHref(p)}" title="${escape(p.text)}">${escape(p.sceneTitle)} ${p.step}${isExplanation(p) ? '（説明）' : ''}</a>`).join('、') + '</li>').join('');
+        const count = (analysis.occurrences.get(term) ?? []).length;
         const guide = (term.guide ?? []).map(g => `<li><a href="${escape(guideHref(glossary, g))}">機能ガイド：${escape(g.label)}</a></li>`).join('');
         return `<article id="term-${term.id}"><h3>${escape(term.term)} <small>（${escape(term.reading)}）</small></h3><p>${escape(term.definition)}</p>` +
-            `<dl><dt>講座で説明しているところ</dt><dd>${unitLabel(def)} › ${escape(def.sceneTitle)}<blockquote>${escape(def.text).replaceAll('\n', '<br>')}</blockquote>` +
-            `<a href="${say}">会話で読む</a> · <a href="${script}">台本のアクションを見る</a> · <a href="${escape(editorHref(def.unit))}">作品をエディターで開く</a></dd>` +
+            `<dl><dt>講座で説明しているところ</dt><dd><ul>${explained}</ul></dd>` +
             (guide ? `<dt>機能ガイド</dt><dd><ul>${guide}</ul></dd>` : '') +
-            `<dt>出てくる単元</dt><dd>${[...uses.values()].map(p => `<a href="talk-lessons/index.html#${lineAnchor(p.unit, p.line)}">第${chapterOf(p.unit)}単元・${escape(p.sceneTitle)}</a>`).join(' · ')}</dd></dl></article>`;
+            `<dt>出てくるところ（${count}か所）</dt><dd><ul class="uses">${uses}</ul></dd></dl></article>`;
     };
     const nav = order.map(r => `<a href="#row-${r}">${r}</a>`).join(' ');
     const units = glossary.scope.units.map(u => `第${chapterOf(u)}単元`).join('・');
     return `<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>用語索引｜プラとモコのGit講座</title>` +
         `<style>${style}article:target{outline:3px solid #f0c24b}blockquote{margin:6px 0;padding:6px 12px;border-left:4px solid #b9a7e6;background:#f7f5fc}dt{font-weight:bold;margin-top:8px}dd{margin-left:1em}nav.rows a{display:inline-block;padding:2px 10px;margin:2px;border:1px solid #d8dce7;border-radius:6px;background:white}h2{margin-top:28px}</style>` +
         `<main><nav><a href="index.html">講座の目次</a> · <a href="talk-lessons/index.html">単元ごとの会話と解説</a></nav><h1>用語索引</h1>` +
-        `<p>講座と機能ガイドに出てくる用語を、五十音順に並べています。「会話で読む」はその用語を説明しているセリフ、「台本のアクションを見る」は作品の台本の中でそのセリフを表示するアクションへ移動します。会話のページでは、まだ説明していない用語に点線の下線が付き、この索引へ移動できます。</p>` +
+        `<p>講座と機能ガイドに出てくる用語を、五十音順に並べています。「会話で読む」はその用語を説明しているセリフ、「出てくるところ」の場面名と番号（会話ページの番号と同じ）はその用語が出てくるセリフ、「台本のアクションを見る」は作品の台本の中でそのセリフを表示するアクションへ移動します。会話のページでは、まだ説明していない用語に点線の下線が付き、この索引へ移動できます。</p>` +
         `<p>（試行版：${units}と機能ガイド「11. 作品フォルダとGitで管理する」の用語のみを収録しています。）</p>` +
         `<nav class="rows" aria-label="五十音">${nav}</nav>` +
         order.map(r => `<section id="row-${r}"><h2>${r}</h2>${groups.get(r)!.map(entries).join('')}</section>`).join('') + `</main></html>\n`;

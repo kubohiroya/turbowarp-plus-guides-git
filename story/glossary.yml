@@ -6,11 +6,16 @@
 #   term        見出しに出す用語。
 #   reading     五十音順に並べるための読み（ひらがな）。
 #   match       本文から用語を見つける正規表現（JavaScript）。長く一致したものを優先します。
+#               一致したセリフはすべて、索引の「出てくるところ」に自動で並びます。
 #   definition  索引に載せる短い説明。
-#   course      講座の中でこの用語を説明しているセリフ。unit は単元ID、line はセリフの stableId。
-#               順に読んだとき、ここより前でこの用語を使うと npm run check:glossary が失敗します
+#   explained   講座でこの用語を説明しているセリフ（複数可）。unit は単元ID、line はセリフの stableId。
+#               読む順に書き、最初が「初めての説明」、2つ目以降が「詳しい説明」です。
+#               note に、その箇所で何を説明しているかを書けます（省略可）。
+#               初めての説明より前でこの用語を使うと npm run check:glossary が失敗します
 #               （同じ場面の直前2セリフまでの問いかけは導入として許可）。
-#   guide       機能ガイドの節（省略可）。page は features/ の下のフォルダ名（空なら目次）、anchor は節のid。
+#   except      本文が一致しても、この用語の意味ではないセリフ（省略可）。unit・line と、reason（理由）を書きます。
+#               同じ文字列が二つの用語に一致するセリフでは、意味が違う方の except に書かないと検査が失敗します。
+#   guide       機能ガイドの節（省略可、複数可）。page は features/ の下のフォルダ名（空なら目次）、anchor は節のid。
 
 scope:
   units:
@@ -27,9 +32,9 @@ terms:
     match:
       - Git(?!Hub)
     definition: 作品の変更を記録し、前の状態と比べたり取り戻したりできる道具。自分の端末だけでも使えます。
-    course:
-      unit: git-history-intro
-      line: git-definition
+    explained:
+      - unit: git-history-intro
+        line: git-definition
     guide:
       - page: git
         anchor: local-git
@@ -41,9 +46,9 @@ terms:
     match:
       - バージョン管理
     definition: 変更を記録して、前の状態と比べたり取り戻したりできるようにする仕組み。Gitはそのための道具です。
-    course:
-      unit: git-history-intro
-      line: git-definition
+    explained:
+      - unit: git-history-intro
+        line: git-definition
 
   - id: github
     term: GitHub
@@ -51,9 +56,9 @@ terms:
     match:
       - GitHub
     definition: Gitの記録を仲間と共有できるインターネット上のサービス。Gitそのものとは別のものです。
-    course:
-      unit: git-history-intro
-      line: git-local
+    explained:
+      - unit: git-history-intro
+        line: git-local
     guide:
       - page: github
         anchor: ""
@@ -65,9 +70,9 @@ terms:
     match:
       - (?<![最終過去])版(?!権)
     definition: Gitで記録した一つ一つの作品の状態。
-    course:
-      unit: git-history-intro
-      line: capability
+    explained:
+      - unit: git-history-intro
+        line: capability
 
   - id: history
     term: 履歴
@@ -75,9 +80,9 @@ terms:
     match:
       - 履歴
     definition: 記録した版を古い順に並べたもの。Plus Editorでは左の「Git 履歴」で一覧できます。
-    course:
-      unit: git-history-intro
-      line: capability
+    explained:
+      - unit: git-history-intro
+        line: capability
     guide:
       - page: git
         anchor: local-git
@@ -89,9 +94,12 @@ terms:
     match:
       - コミット
     definition: 保存した作品の状態を、Gitの履歴に新しい版として記録すること。記録された版そのものもコミットと呼びます。
-    course:
-      unit: git-history-intro
-      line: feature-0
+    explained:
+      - unit: git-history-intro
+        line: feature-0
+      - unit: git-snapshot
+        line: capability
+        note: 保存との違い
     guide:
       - page: git
         anchor: local-git
@@ -103,9 +111,9 @@ terms:
     match:
       - プレイヤー
     definition: 作品を編集せずに動かして見るための画面。「この版を開く」は選んだ版をプレイヤーで開き、編集中の作品は変えません。
-    course:
-      unit: git-history-intro
-      line: feature-2
+    explained:
+      - unit: git-history-intro
+        line: feature-2
     guide:
       - page: git
         anchor: local-git
@@ -118,9 +126,9 @@ terms:
       - 復元
       - この版に戻す
     definition: 過去の版の内容を、今の作品に新しいコミットとして記録し直すこと。過去の版も今までの版も消えません。
-    course:
-      unit: git-history-intro
-      line: feature-restore
+    explained:
+      - unit: git-history-intro
+        line: feature-restore
     guide:
       - page: git
         anchor: local-git
@@ -132,9 +140,9 @@ terms:
     match:
       - SB3
     definition: 作品のコード・画像・音などを一つにまとめて持ち運ぶファイル。Gitの履歴は入っていません。
-    course:
-      unit: git-repository
-      line: clarify
+    explained:
+      - unit: git-repository
+        line: clarify
     guide:
       - page: open
         anchor: ""
@@ -146,9 +154,9 @@ terms:
     match:
       - リポジトリ
     definition: 作品のファイルと、その変更の記録（履歴）をまとめて管理する場所。
-    course:
-      unit: git-repository
-      line: capability
+    explained:
+      - unit: git-repository
+        line: capability
     guide:
       - page: git
         anchor: local-git
@@ -160,9 +168,9 @@ terms:
     match:
       - 作品フォルダ
     definition: 作品をSB3にまとめずに、コードと素材を別々のファイルとして置いたフォルダ。Gitで管理できます。
-    course:
-      unit: git-repository
-      line: feature-0
+    explained:
+      - unit: git-repository
+        line: feature-0
     guide:
       - page: git
         anchor: project-folder
@@ -174,9 +182,9 @@ terms:
     match:
       - (?<!未)初期化
     definition: フォルダにGitの管理領域（.git）を作り、履歴を記録できる状態にする準備。初期化しただけでは版はまだ記録されません。
-    course:
-      unit: git-repository
-      line: init-definition
+    explained:
+      - unit: git-repository
+        line: init-definition
 
   - id: local-repository
     term: ローカルリポジトリ
@@ -184,9 +192,9 @@ terms:
     match:
       - ローカルリポジトリ
     definition: 自分の端末の中にあるリポジトリ。GitHubのアカウントがなくても作れます。
-    course:
-      unit: git-repository
-      line: feature-2
+    explained:
+      - unit: git-repository
+        line: feature-2
     guide:
       - page: git
         anchor: local-git
@@ -198,9 +206,9 @@ terms:
     match:
       - 外部Git
     definition: Plus Editorの外で、git コマンドなどで操作するGit。エディターの中の「ローカル Git」と同じリポジトリを扱えます。
-    course:
-      unit: git-repository
-      line: practice-1
+    explained:
+      - unit: git-repository
+        line: practice-1
     guide:
       - page: git
         anchor: external-changes
@@ -212,9 +220,9 @@ terms:
     match:
       - main
     definition: 最初の記録の流れ（ブランチ）に付ける名前。
-    course:
-      unit: git-repository
-      line: main-explain
+    explained:
+      - unit: git-repository
+        line: main-explain
     guide:
       - page: git
         anchor: local-git
@@ -228,9 +236,9 @@ terms:
       - 作者設定
       - 作者情報
     definition: Gitがコミットごとに記録する「誰が記録したか」の情報。GitHubのログイン名とは別に設定します。
-    course:
-      unit: git-repository
-      line: practice-3
+    explained:
+      - unit: git-repository
+        line: practice-3
 
   - id: published-editor
     term: 公開版とGitHub接続付きのエディター
@@ -239,9 +247,9 @@ terms:
       - 公開版
       - GitHub接続付きのエディター
     definition: GitHub Pagesで公開しているWeb版のPlus Editorを「公開版」、GitHubへの接続を設定したWeb版や対応するDesktop版を「GitHub接続付きのエディター」と呼びます。使える機能が違います。
-    course:
-      unit: git-repository
-      line: caution-0
+    explained:
+      - unit: git-repository
+        line: caution-0
     guide:
       - page: ""
         anchor: ""
@@ -253,9 +261,9 @@ terms:
     match:
       - 作業ツリー
     definition: ファイルに保存した今の作品。エディターでまだ保存していない編集は含まれません。
-    course:
-      unit: git-snapshot
-      line: feature-0
+    explained:
+      - unit: git-snapshot
+        line: feature-0
 
   - id: diff
     term: 差分
@@ -263,9 +271,9 @@ terms:
     match:
       - 差分
     definition: 二つの版（または保存前と保存後）を比べたときの違い。
-    course:
-      unit: git-snapshot
-      line: feature-2
+    explained:
+      - unit: git-snapshot
+        line: feature-2
     guide:
       - page: git
         anchor: block-diff
@@ -278,9 +286,9 @@ terms:
       - index(?!\.)
       - インデックス
     definition: 外部Gitで、次のコミットに入れる内容を置いておく領域。Plus Editorの「保存のコミット」でファイルを選ぶ操作とは別のものです。
-    course:
-      unit: git-snapshot
-      line: index-definition
+    explained:
+      - unit: git-snapshot
+        line: index-definition
 
   - id: push
     term: push（プッシュ）
@@ -289,9 +297,9 @@ terms:
       - push
       - プッシュ
     definition: 自分の端末のコミットをGitHubなどの共有先へ送る操作。
-    course:
-      unit: git-snapshot
-      line: push-definition
+    explained:
+      - unit: git-snapshot
+        line: push-definition
     guide:
       - page: git
         anchor: github-sync

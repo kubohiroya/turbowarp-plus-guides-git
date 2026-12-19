@@ -30,7 +30,7 @@ npm run check:dsl
 
 ## 用語索引（試行版）
 
-[用語索引](docs/glossary.html)は、用語から「講座でその用語を説明しているセリフ」「作品の台本でそのセリフを表示するアクション」「機能ガイドの節」へ移動できます。正本は [story/glossary.yml](story/glossary.yml) で、各用語の説明のセリフ（単元IDと `stableId`）と機能ガイドのアンカーを書きます。`npm run build:talk` で索引、台本ページ（`docs/talk-lessons/scripts/<単元ID>.html#<stableId>`）、会話ページの用語リンク（場面ごとに最初の出現）を生成します。`npm run check:glossary` は、順に読んだとき用語が説明のセリフより前に使われていないか（同じ場面の直前2セリフまでの問いかけは導入として許可）と、リンク先の存在を検査します。隣に `turbowarp-plus-guides-intro` をチェックアウトしていれば、機能ガイドのアンカーも照合します。現在は第1〜3単元と機能ガイド11章が対象です。
+[用語索引](docs/glossary.html)は、用語から「講座でその用語を説明しているセリフ」「作品の台本でそのセリフを表示するアクション」「機能ガイドの節」へ移動できます。正本は [story/glossary.yml](story/glossary.yml) で、各用語について、説明しているセリフ（`explained`：単元IDと `stableId`、複数可。最初が初めての説明）、一致しても別の意味のセリフ（`except`）、機能ガイドの節（`guide`、複数可）を書きます。用語が出てくるセリフは本文から自動で探し、索引にすべて並べます。`npm run build:talk` で索引、台本ページ（`docs/talk-lessons/scripts/<単元ID>.html#<stableId>`）、会話ページの用語リンク（場面ごとに最初の出現）を生成します。`npm run check:glossary` は、順に読んだとき用語が説明のセリフより前に使われていないか（同じ場面の直前2セリフまでの問いかけは導入として許可）と、リンク先の存在を検査します。隣に `turbowarp-plus-guides-intro` をチェックアウトしていれば、機能ガイドのアンカーも照合します。現在は第1〜3単元と機能ガイド11章が対象です。
 
 ## 他の教材と組み合わせて学ぶ
 
