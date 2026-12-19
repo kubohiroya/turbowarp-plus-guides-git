@@ -4,10 +4,10 @@
   "course": "git",
   "lessons": 15,
   "sources": {
-    "scripts/git-index.ts": "d8bc519a53ad29c4603540ada71ca928f3f08e3abd1c13a27f83bbd18e97b495",
+    "scripts/git-index.ts": "71625c809625d143545e3e536c9cffa4d9995cdce528774cd8d54ee7161a2281",
     "scripts/git-topics.ts": "3e77dc3996b6c753005ed2faa9e731fbe84cf195cbb6e95b79e5e3ddc67a678c",
     "scripts/git-figures.ts": "9af94c64c87c97549d5e3ec4afd0b991bf0e236a225225ad21d48c057fa52885",
-    "scripts/git-index.css": "c2aae7dbbc2aa0473baa2606a4930ec9ea5685e6f7a9dea87884f0f661108939",
+    "scripts/git-index.css": "7136dbee78091fd7362f1c8b033bae97ff0367ef22ba97db0e99b555884a671e",
     "scripts/git-diagram.css": "a733aa6febe225130fd635fbca9eab3d71d9746d2df0fd2c339643bb77934291",
     "scripts/git-gifs.ts": "db1f2bca2df51da871aefd894b0cd455916d7d605515f3f5e930b9c6a00c618b",
     "scripts/git-gifs.json": "d70cf7dd50dce174c34e5ae614e388397c8b458f92fc0454d9c039ae50e961d0",
@@ -63,8 +63,8 @@
   },
   "files": {
     "index.json": "3f8869b591923e7be5f1af39c852b648f5350e6770bd1ed1f0d8ac448731320c",
-    "index.html": "1b75f8e420aa40c515cc2e8c4712c08e6f04e07a5a5ad837c79244b793cb6742",
-    "../index.html": "91e37c8016f9be495d3afb57e363eb162cba88a9c82bae05b1654dc245c64301",
+    "index.html": "32fd8461f164d633f4cce973a2c42fab25ba71e762421247e09994e09ccaa99b",
+    "../index.html": "9746fbffa931ff11885ee7d5c399188d9ba3e6a58be1612780e1c51a2eeb1352",
     "practice-checks.json": "550a0e5e57f31030b5a36648c8c36ff1f43ced8ca93a5421e981c3a9bc6be4dc",
     "history-intro.json": "9615a391315dcb643af59f1d3ba854fac75e8b7deeb2be01cb98b4497bdc44e0",
     "repository.json": "880261db004b21277c0b7daeafb20f043eeb02d895707cb321d23369ff8c5e2f",

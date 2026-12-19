@@ -71,11 +71,13 @@ test('both Git indexes explain each unit from four angles with three selectable 
                 assert.equal(item.src, 'assets/' + file);
                 for (const text of [item.title, item.description, ...item.captions]) assert.ok(card.includes(text), text);
                 assert.equal(item.captions.length, 3);
-                // The card shows the looping GIF itself, which opens the unit, with no player controls.
+                // The image links to its unit, and controls allow playback or still frame selection.
                 const gif = `<a class="git-gif" href="${prefix}#${id}" title="単元を開く"><img src="${prefix ? 'talk-lessons/' : ''}assets/${file}"`;
                 assert.ok(card.includes(gif), scene);
                 diagrams.add(file);
-                assert.doesNotMatch(card, /<button|download|data-frame/, scene);
+                assert.match(card, /class="git-play"/, scene);
+                assert.equal([...card.matchAll(/data-frame="\d"/g)].length, 3, scene);
+                assert.match(card, / download>GIF<\/a>/, scene);
             }
         }
         assert.equal(scenes.size, lessons.length * 4);
