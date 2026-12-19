@@ -1,5 +1,17 @@
 # この単元の正本。会話・場面・操作の順序をここで編集します。
 kamishibai: '4.0'
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: プラとモコ
+  speakers:
+    Pura: {name: プラ, side: left}
+    Moko: {name: モコ, side: right}
 variables:
   title: Git：作品を安全に公開しよう
   summary: 共有先・権限・追跡対象・秘密・素材のライセンスを確認できます。

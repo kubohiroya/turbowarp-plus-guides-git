@@ -1,5 +1,17 @@
 # この単元の正本。会話・場面・操作の順序をここで編集します。
 kamishibai: '4.0'
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: プラとモコ
+  speakers:
+    Pura: {name: プラ, side: left}
+    Moko: {name: モコ, side: right}
 variables:
   title: Git：保存と記録は違う？
   summary: 未保存の編集、保存済みのファイル、コミット、共有を区別できます。

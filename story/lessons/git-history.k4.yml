@@ -1,5 +1,17 @@
 # この単元の正本。会話・場面・操作の順序をここで編集します。
 kamishibai: '4.0'
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: プラとモコ
+  speakers:
+    Pura: {name: プラ, side: left}
+    Moko: {name: モコ, side: right}
 variables:
   title: Git：昨日のコードを読んでみよう
   summary: 履歴から変更の理由を調べ、現在の作品を変えずに過去版を開けます。

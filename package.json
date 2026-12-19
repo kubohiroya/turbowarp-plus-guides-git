@@ -17,7 +17,7 @@
     "check:practice": "node --test test/practice-repositories.test.ts"
   },
   "dependencies": {
-    "@kubohiroya/turbowarp-kamishibai-app": "4.0.106",
+    "@kubohiroya/turbowarp-kamishibai-app": "4.0.108",
     "fflate": "0.8.3",
     "yaml": "2.9.1"
   },
