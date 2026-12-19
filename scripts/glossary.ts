@@ -24,6 +24,7 @@ export type Term = {id: string; term: string; reading: string; match: string[]; 
     guide?: {page: string; anchor: string; label: string}[]};
 export type Glossary = {
     title: string;
+    /** guidePages の "" は機能ガイドの目次（docs/features/index.html）。 */
     scope: {units?: string[]; guidePages?: string[]};
     guideBase: string;
     related?: {label: string; url: string}[];
@@ -63,7 +64,7 @@ export async function readGlossary(root: string): Promise<Glossary> {
     keys(data.scope, 'scope', [], ['units', 'guidePages']);
     for (const key of ['units', 'guidePages']) if (key in data.scope) {
         list(data.scope[key], 'scope.' + key);
-        data.scope[key].forEach((v: any, i: number) => text(v, `scope.${key}[${i}]`));
+        data.scope[key].forEach((v: any, i: number) => text(v, `scope.${key}[${i}]`, key === 'guidePages'));
     }
     text(data.guideBase, 'guideBase');
     if (data.related !== undefined) {
@@ -79,7 +80,7 @@ export async function readGlossary(root: string): Promise<Glossary> {
             keys(ref, w, [...pair, ...extra], optional);
             for (const key of [...pair, ...extra, ...optional.filter(k => k in ref)]) text(ref[key], `${w}.${key}`, key === 'anchor');
             if (pair[0] === 'unit' && data.scope.units && !data.scope.units.includes(ref.unit)) fail(w + '.unit', `scope.units にない単元 ${ref.unit} です`);
-            if (pair[0] === 'page' && !data.scope.guidePages?.includes(ref.page)) fail(w + '.page', `scope.guidePages にないページ ${ref.page} です`);
+            if (pair[0] === 'page' && !data.scope.guidePages?.includes(ref.page)) fail(w + '.page', `scope.guidePages にないページ「${ref.page}」です`);
         });
     };
     data.terms.forEach((term: any, i: number) => {
@@ -423,8 +424,9 @@ export function glossaryPage(glossary: Glossary, analysis: Analysis, editorHref:
     const groups = new Map<string, Term[]>();
     for (const term of terms) groups.set(rowOf(term.reading), [...(groups.get(rowOf(term.reading)) ?? []), term]);
     const order = [...rows.map(r => r[0]), '英数字'].filter(r => groups.has(r));
-    const chapterOfPage = (page: string) => guide.findIndex(g => g.page === page) + 1;
-    const unitLabel = (p: Place) => p.doc === 'course' ? `第${chapterOf(p.unit)}単元「${escape(p.title)}」` : `機能ガイド ${chapterOfPage(p.unit)}. ${escape(p.title)}`;
+    // 機能ガイドの目次（page ""）は番号を付けず、各分野は 1. から数える。
+    const chapterOfPage = (page: string) => guide.filter(g => g.page).findIndex(g => g.page === page) + 1;
+    const unitLabel = (p: Place) => p.doc === 'course' ? `第${chapterOf(p.unit)}単元「${escape(p.title)}」` : p.unit ? `機能ガイド ${chapterOfPage(p.unit)}. ${escape(p.title)}` : '機能ガイドの目次';
     const placeHref = (p: Place) => p.doc === 'course' ? `talk-lessons/index.html#${lineAnchor(p.unit, p.line)}` : guideHref(glossary, {page: p.unit, anchor: p.line});
     const placeName = (p: Place) => p.doc === 'course' ? `${escape(p.sceneTitle)} ${p.step}` : escape(p.sceneTitle);
     const entries = (term: Term) => {
@@ -452,7 +454,7 @@ export function glossaryPage(glossary: Glossary, analysis: Analysis, editorHref:
     const nav = order.map(r => `<a href="#row-${r}">${r}</a>`).join(' ');
     const related = (glossary.related ?? []).map(r => ` · <a href="${escape(r.url)}">${escape(r.label)}</a>`).join('');
     const units = analysis.sceneBase.size;
-    const sources = guide.length ? `講座の全${units}単元の会話と、機能ガイドの全${guide.length}分野` : `講座の全${units}単元の会話`;
+    const sources = guide.length ? `講座の全${units}単元の会話と、機能ガイドの全${guide.filter(g => g.page).length}分野` : `講座の全${units}単元の会話`;
     return `<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>用語索引｜${escape(glossary.title)}</title>` +
         `<style>${style}article:target{outline:3px solid #f0c24b}blockquote{margin:6px 0;padding:6px 12px;border-left:4px solid #b9a7e6;background:#f7f5fc}dt{font-weight:bold;margin-top:8px}dd{margin-left:1em}nav.rows a{display:inline-block;padding:2px 10px;margin:2px;border:1px solid #d8dce7;border-radius:6px;background:white}h2{margin-top:28px}</style>` +
         `<main><nav><a href="index.html">目次</a> · <a href="talk-lessons/index.html">単元ごとの会話と解説</a>${guide.length ? ' · <a href="features/">機能ガイド</a>' : ''}${related}</nav><h1>用語索引</h1>` +
