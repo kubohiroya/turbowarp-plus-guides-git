@@ -163,9 +163,11 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
     .git-index { --text: #f4f6ff; --second: #ccd3eb; --border: #465676; --purple: #c4afff; --surface: #222e47; --soft: #3e386b; }
 }
 
-.git-gif img[hidden], .git-controls[hidden] { display:none; }
-.git-controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:0 0 10px; }
-.git-controls button { border:1px solid var(--border); border-radius:6px; padding:3px 8px; }
-.git-controls button[aria-pressed="true"] { background:var(--purple); color:white; }
-.git-card .git-frame-caption { min-height:2.5em; margin:0 0 8px; }
-@media (prefers-reduced-motion: reduce) { .git-index:not(.ready) .git-gif img { display:none; } }
+.git-gif[hidden], .git-gif canvas { display: none; }
+.git-card ol { margin: 0 0 12px; padding-left: 1.6em; font-size: .9rem; }
+@media (prefers-reduced-motion: reduce) {
+    .git-gif { position: relative; }
+    .git-gif img { visibility: hidden; }
+    .git-gif canvas { display: block; position: absolute; inset: 0; width: 100%; height: auto; }
+    .git-index:not(.ready) .git-card ol[hidden] { display: block; }
+}
