@@ -1,4 +1,16 @@
 kamishibai: '4.0'
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: プラとモコ
+  speakers:
+    Pura: {name: プラ, side: left}
+    Moko: {name: モコ, side: right}
 include: [common.k4.yml, artwork.k4.yml]
 cover: {backdrop: Card}
 variables:

@@ -21,6 +21,20 @@ const navigation = {ArrowLeft: 'history.previousAction', ArrowRight: 'navigation
 const sha = (bytes: Uint8Array | string) => createHash('sha256').update(bytes).digest('hex');
 const readJSON = async (file: string) => JSON.parse(await readFile(path.join(root, file), 'utf8'));
 
+function assertPresentation(project: any, source: string, filename: string) {
+    const author = YAML.parse(source);
+    assert.equal(author.stage.mode, 'short');
+    assert.equal(author.presentation.layout, 'chat');
+    const marker = ' // _twconfig_';
+    const config = Object.values(project.targets[0].comments).flatMap((comment: any) =>
+        comment.text.split('\n')).find(line => line.endsWith(marker));
+    assert.ok(config, filename);
+    const options = JSON.parse(config.slice(0, -marker.length));
+    assert.deepEqual(options.plusStage, {backdrop: 'original', ...author.stage});
+    assert.deepEqual(options.plusPresentation, {layout: 'chat', history: true, chatTitle: 'プラとモコ',
+        speakers: [{target: 'Pura', name: 'プラ', side: 'left'}, {target: 'Moko', name: 'モコ', side: 'right'}]});
+}
+
 test('all unit conversations are generated from the editable DSL', async () => {
     assert.equal(lessons.length, course.id === 'intro' ? 56 : 15);
     const page = await readFile(path.join(root, 'docs/talk-lessons/index.html'), 'utf8');
@@ -201,6 +215,7 @@ test('every SB3 embeds its exact source, source-first workspace, direct start an
         assert.match(strFromU8(files[board.md5ext]), /ステージをクリックして進む　Space で一時停止・再生/);
         assert.equal(component.sourceDocuments.entryPath, sourceName);
         assert.equal(component.sourceDocuments.files[sourceName].source, source);
+        assertPresentation(project, source, artifact.filename);
         assert.deepEqual(project.targets.map((t: any) => t.name), artifact.targets);
         assert.ok(!project.targets.some((t: any) => /LibrarySlot|AdvanceCue|Answer[AB]|^Unit\d+$/.test(t.name)));
         assert.deepEqual(project.targets[0].costumes.map((c: any) => c.name).filter((n: string) => n !== 'Backdrop'), ['board']);
@@ -239,6 +254,7 @@ test('the rally opens directly and its editable sources accompany the complete i
     assert.deepEqual(component.artifact.resolvedKeymap, navigation);
     assert.deepEqual(YAML.parse(component.source.text).controls.keymaps.tutorial, navigation);
     assert.ok(project.targets[0].blocks.titleFlagShow.opcode.endsWith('__startStory'));
+    assertPresentation(project, component.sourceDocuments.files['git-rally.k4.yml'].source, 'git-rally-4.0.sb3');
     const sources = unzipSync(await readFile('docs/work/git-rally-dsl4.zip'));
     for (const name of ['git-rally.k4.yml', 'common.k4.yml', 'artwork.k4.yml']) {
         assert.equal(strFromU8(sources[name]), await readFile('story/rally/' + name, 'utf8'));
