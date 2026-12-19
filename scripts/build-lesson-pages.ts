@@ -85,7 +85,7 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
 export async function recordTalkBuild(root: string, course: any, lessons: any[]) {
     const output = path.join(root, 'docs/talk-lessons');
     const sha = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
-    const sources = [...indexSources.map(file => 'scripts/' + file), ...indexAssets.map(file => 'story/' + file), 'story/course.json', 'story/glossary.json', 'scripts/glossary.ts', ...(course.id === 'intro' ? [] : ['story/unit-notes.json']), ...lessons.flatMap(({entry}: any) => ['story/' + entry.source, 'story/' + entry.presentation]),
+    const sources = [...indexSources.map(file => 'scripts/' + file), ...indexAssets.map(file => 'story/' + file), 'story/course.json', 'story/glossary.yml', 'scripts/glossary.ts', ...(course.id === 'intro' ? [] : ['story/unit-notes.json']), ...lessons.flatMap(({entry}: any) => ['story/' + entry.source, 'story/' + entry.presentation]),
         ...['build-talk-lessons.ts', 'build-talk-assets.ts', 'build-lesson-pages.ts', 'lesson-dsl.ts'].map(s => 'scripts/' + s),
         ...['pura-explain.png', 'moko-think.png', 'moko-celebrate.png'].map(s => 'story/assets/' + s),
         ...(course.id === 'intro' ? ['story/specialist-courses.json', 'exercises/talk/functions-practice.sprite3', 'exercises/talk/keyword-search.sprite3'] :

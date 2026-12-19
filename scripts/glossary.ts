@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: MPL-2.0
-// 用語索引：story/glossary.json の用語を講座の会話から探し、
+// 用語索引：正本 story/glossary.yml の用語を講座の会話から探し、
 // (1) 順に読んだとき説明より前に使われていないかを検査し、
 // (2) 会話ページの用語に索引へのリンクを付け、
 // (3) 索引ページと、セリフのアクションへ飛べる台本ページを生成する。
 import {readFile, writeFile, mkdir} from 'node:fs/promises';
 import {existsSync} from 'node:fs';
 import path from 'node:path';
+import YAML from 'yaml';
 
 export const escape = (value: string) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 /** 説明のセリフより前でも、同じ場面の直前この行数以内なら「導入中」（「〜って何？」の問いかけなど）とみなす。 */
@@ -13,11 +14,54 @@ const leadIn = 2;
 
 export type Term = {id: string; term: string; reading: string; match: string[]; definition: string;
     course: {unit: string; line: string}; guide?: {page: string; anchor: string; label: string}[]};
-export type Glossary = {version: 1; scope: {units: string[]}; guideBase: string; terms: Term[]};
+export type Glossary = {scope: {units: string[]}; guideBase: string; terms: Term[]};
 export type Hit = {term: Term; start: number; end: number};
 export type Place = {unit: string; unitIndex: number; title: string; scene: string; sceneTitle: string; line: string; text: string; order: number; sceneOrder: number};
 
-export const readGlossary = async (root: string): Promise<Glossary> => JSON.parse(await readFile(path.join(root, 'story/glossary.json'), 'utf8'));
+export const glossarySource = 'story/glossary.yml';
+
+/** 正本のYAMLを読み、項目の形を確かめてから返す。書き間違いはここで止める。 */
+export async function readGlossary(root: string): Promise<Glossary> {
+    const data = YAML.parse(await readFile(path.join(root, glossarySource), 'utf8'), {uniqueKeys: true});
+    const fail = (where: string, message: string): never => { throw new Error(`${glossarySource}: ${where}: ${message}`); };
+    const keys = (value: any, where: string, required: string[], optional: string[] = []) => {
+        if (!value || typeof value !== 'object' || Array.isArray(value)) fail(where, 'マッピングが必要です');
+        for (const key of required) if (!(key in value)) fail(where, `${key} がありません`);
+        for (const key of Object.keys(value)) if (![...required, ...optional].includes(key)) fail(where, `知らない項目 ${key} があります`);
+    };
+    const text = (value: any, where: string, allowEmpty = false) => {
+        if (typeof value !== 'string' || (!allowEmpty && !value.trim())) fail(where, '文字列が必要です');
+    };
+    keys(data, '最上位', ['scope', 'guideBase', 'terms']);
+    keys(data.scope, 'scope', ['units']);
+    if (!Array.isArray(data.scope.units) || !data.scope.units.length) fail('scope.units', '単元IDの並びが必要です');
+    data.scope.units.forEach((unit: any, i: number) => text(unit, `scope.units[${i}]`));
+    text(data.guideBase, 'guideBase');
+    if (!Array.isArray(data.terms)) fail('terms', '用語の並びが必要です');
+    data.terms.forEach((term: any, i: number) => {
+        const at = `terms[${i}]${term?.id ? ` (${term.id})` : ''}`;
+        keys(term, at, ['id', 'term', 'reading', 'match', 'definition', 'course'], ['guide']);
+        if (typeof term.id !== 'string' || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(term.id)) fail(at + '.id', '英小文字・数字・ハイフンで書きます');
+        for (const key of ['term', 'reading', 'definition']) text(term[key], `${at}.${key}`);
+        if (!/^[ぁ-ゖー]+$/.test(term.reading)) fail(at + '.reading', 'ひらがなで書きます');
+        if (!Array.isArray(term.match) || !term.match.length) fail(at + '.match', '正規表現の並びが必要です');
+        term.match.forEach((m: any, j: number) => {
+            text(m, `${at}.match[${j}]`);
+            try { new RegExp(m, 'u'); } catch (error) { fail(`${at}.match[${j}]`, `正規表現が正しくありません：${(error as Error).message}`); }
+        });
+        keys(term.course, at + '.course', ['unit', 'line']);
+        text(term.course.unit, at + '.course.unit'); text(term.course.line, at + '.course.line');
+        if (!data.scope.units.includes(term.course.unit)) fail(at + '.course.unit', `scope.units にない単元 ${term.course.unit} です`);
+        if (term.guide !== undefined) {
+            if (!Array.isArray(term.guide)) fail(at + '.guide', '節の並びが必要です');
+            term.guide.forEach((g: any, j: number) => {
+                keys(g, `${at}.guide[${j}]`, ['page', 'anchor', 'label']);
+                text(g.page, `${at}.guide[${j}].page`, true); text(g.anchor, `${at}.guide[${j}].anchor`, true); text(g.label, `${at}.guide[${j}].label`);
+            });
+        }
+    });
+    return data as Glossary;
+}
 export const lineAnchor = (unit: string, line: string) => `${unit}--${line}`;
 
 const patterns = new Map<Term, RegExp>();
