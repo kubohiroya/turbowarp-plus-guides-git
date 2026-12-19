@@ -3,8 +3,8 @@
 
 kamishibai: "4.0"
 variables:
-  title: Git：枝を分けて試す
-  summary: 作業前の変更を整理してから枝を作り、現在の枝と比較元を確認できます。
+  title: Git：ブランチを分けて試す
+  summary: 作業前の変更を整理してからブランチを作り、現在のブランチと比較元を確認できます。
   motivation_title: 動機
   feature_title: 機能
   practice_title: 使い方
@@ -98,7 +98,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「枝を分けて試す」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        text: 「ブランチを分けて試す」を自分でも試したいな。どこを操作して、何を確かめればいいの？
         waitFor: advance
     - goto: practice
   practice:
@@ -146,7 +146,7 @@ scenes:
         stableId: question
         text: |-
           ブランチを切り替える前の習慣は？
-          A：現在の枝と未記録の変更を確認
+          A：現在のブランチと未記録の変更を確認
           B：未記録の変更があっても気にせずすぐ切り替える
           自分の答えを考えてから、ステージをクリックして説明を読もう。
         waitFor: advance

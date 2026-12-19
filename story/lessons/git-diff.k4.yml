@@ -4,7 +4,7 @@
 kamishibai: "4.0"
 variables:
   title: Git：変更を読む
-  summary: 一つの数値を変えた前後を、実行結果と保存前後の差分で照合できます。
+  summary: 1つの数値を変えた前後を、実行結果と保存前後の差分で照合できます。
   motivation_title: 動機
   feature_title: 機能
   practice_title: 使い方
@@ -146,7 +146,7 @@ scenes:
         styles: [pura]
         stableId: question
         text: |-
-          commitの前に確認したいのは？
+          コミットの前に確認したいのは？
           A：変更内容を見ずに全部まとめる
           B：意図した変更か、状態と差分を見る
           自分の答えを考えてから、ステージをクリックして説明を読もう。

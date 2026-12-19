@@ -226,7 +226,7 @@ scenes:
           - pura
         stableId: git-snapshot__question
         text: |-
-          ローカルのcommitだけで起きることは？
+          ローカルのコミットだけで起きることは？
           A：選んだ状態が手元の履歴に残る
           B：必ずインターネットへ公開される
           自分の答えを考えてから、ステージをクリックして説明を読もう。
@@ -478,7 +478,7 @@ scenes:
           - pura
         stableId: git-diff__question
         text: |-
-          commitの前に確認したいのは？
+          コミットの前に確認したいのは？
           A：変更内容を見ずに全部まとめる
           B：意図した変更か、状態と差分を見る
           自分の答えを考えてから、ステージをクリックして説明を読もう。
@@ -737,7 +737,7 @@ scenes:
         text: |-
           ステージ後に追加で編集したら？
           A：ステージ側の差分をもう一度確認する
-          B：追加編集は必ずそのままcommitに入る
+          B：追加編集は必ずそのままコミットに入る
           自分の答えを考えてから、ステージをクリックして説明を読もう。
         waitFor: advance
     - Pura.say:
@@ -790,7 +790,7 @@ scenes:
     - Heading.setText:
         style: heading
         text: |-
-          Git：枝を分けて試す
+          Git：ブランチを分けて試す
           1 動機
     - Moko.say:
         styles:
@@ -831,7 +831,7 @@ scenes:
     - Heading.setText:
         style: heading
         text: |-
-          Git：枝を分けて試す
+          Git：ブランチを分けて試す
           2 機能
     - Pura.say:
         styles:
@@ -903,7 +903,7 @@ scenes:
         styles:
           - moko
         stableId: git-branch__how
-        text: 「枝を分けて試す」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        text: 「ブランチを分けて試す」を自分でも試したいな。どこを操作して、何を確かめればいいの？
         waitFor: advance
     - goto: git-branch__practice
   git-branch__practice:
@@ -926,7 +926,7 @@ scenes:
     - Heading.setText:
         style: heading
         text: |-
-          Git：枝を分けて試す
+          Git：ブランチを分けて試す
           3 使い方
     - Pura.say:
         styles:
@@ -979,7 +979,7 @@ scenes:
     - Heading.setText:
         style: heading
         text: |-
-          Git：枝を分けて試す
+          Git：ブランチを分けて試す
           4 補足
     - Pura.say:
         styles:
@@ -987,7 +987,7 @@ scenes:
         stableId: git-branch__question
         text: |-
           ブランチを切り替える前の習慣は？
-          A：現在の枝と未記録の変更を確認
+          A：現在のブランチと未記録の変更を確認
           B：未記録の変更があっても気にせずすぐ切り替える
           自分の答えを考えてから、ステージをクリックして説明を読もう。
         waitFor: advance
@@ -1495,8 +1495,8 @@ scenes:
         stableId: git-remote__question
         text: |-
           共有前の確認として正しいのは？
-          A：送信先・枝・差分・秘密の混入を確認
-          B：追跡中の秘密もignoreだけで完全に消える
+          A：送信先・ブランチ・差分・秘密の混入を確認
+          B：追跡中の秘密も.gitignoreだけで完全に消える
           自分の答えを考えてから、ステージをクリックして説明を読もう。
         waitFor: advance
     - Pura.say:

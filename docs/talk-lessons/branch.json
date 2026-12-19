@@ -15,8 +15,8 @@
       "sprite": "assets/moko.sprite3"
     }
   },
-  "title": "Git：枝を分けて試す",
-  "summary": "作業前の変更を整理してから枝を作り、現在の枝と比較元を確認できます。",
+  "title": "Git：ブランチを分けて試す",
+  "summary": "作業前の変更を整理してからブランチを作り、現在のブランチと比較元を確認できます。",
   "sections": [
     {
       "id": "motivation",
@@ -245,7 +245,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "「枝を分けて試す」を自分でも試したいな。どこを操作して、何を確かめればいいの？",
+          "text": "「ブランチを分けて試す」を自分でも試したいな。どこを操作して、何を確かめればいいの？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -369,7 +369,7 @@
         {
           "id": "question",
           "actor": "pura",
-          "text": "ブランチを切り替える前の習慣は？\nA：現在の枝と未記録の変更を確認\nB：未記録の変更があっても気にせずすぐ切り替える\n自分の答えを考えてから、ステージをクリックして説明を読もう。",
+          "text": "ブランチを切り替える前の習慣は？\nA：現在のブランチと未記録の変更を確認\nB：未記録の変更があっても気にせずすぐ切り替える\n自分の答えを考えてから、ステージをクリックして説明を読もう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -473,19 +473,19 @@
   "diagrams": [
     {
       "category": "Gitの機能",
-      "title": "枝を分けて試す",
-      "description": "作業用の枝で新しい版を作ると、元の枝を保ったまま試せます。",
+      "title": "ブランチを分けて試す",
+      "description": "作業用のブランチで新しい版を作ると、元のブランチを保ったまま試せます。",
       "src": "assets/git-branch.gif",
       "captions": [
         "main は B を指す",
-        "B から作業用の枝を作る",
-        "作業用の枝だけ C へ進む"
+        "B から作業用のブランチを作る",
+        "作業用のブランチだけ C へ進む"
       ]
     },
     {
       "category": "Git・GitHubの用語",
       "title": "ブランチと main",
-      "description": "ブランチは版を指す名前です。main は主な作業の枝によく使う名前です。",
+      "description": "ブランチは版を指す名前です。main は主な作業のブランチによく使う名前です。",
       "src": "assets/git-ref.gif",
       "captions": [
         "main という名前が A を指す",
@@ -496,18 +496,18 @@
     {
       "category": "Plus Editorの機能",
       "title": "作業ブランチの切り替え",
-      "description": "変更を保存・記録してから枝を切り替え、現在の枝と星の間隔を確かめます。",
+      "description": "変更を保存・記録してからブランチを切り替え、現在のブランチと星の間隔を確かめます。",
       "src": "assets/git-switch.gif",
       "captions": [
         "main では間隔60",
-        "試作用の枝を選ぶ",
+        "試作用のブランチを選ぶ",
         "試作の版では間隔50"
       ]
     },
     {
       "category": "FAQ",
       "title": "元の版に戻れる？",
-      "description": "試作用の枝に変更を記録した後に main へ切り替えると、元の版を開けます。",
+      "description": "試作用のブランチに変更を記録した後に main へ切り替えると、元の版を開けます。",
       "src": "assets/git-safe.gif",
       "captions": [
         "元の版 B は5個",
