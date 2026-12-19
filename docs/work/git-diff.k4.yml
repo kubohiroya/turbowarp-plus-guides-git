@@ -58,7 +58,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: feature-2
-        text: 上の図は、60を70に変えた例。マイナス行が前、プラス行が後だね。
+        text: 上の図は、間隔を60から70に変えた例。マイナス行が前、プラス行が後だね。練習では個数を5から6に変えるよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -159,12 +159,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: caution-0
-        text: 差分を表示できたことは動作確認の代わりにならない。スプライトを実行して六つの星が並ぶかも確かめよう。
+        text: 差分を表示できたことは動作確認の代わりにならない。スプライトを実行して6個の星が並ぶかも確かめよう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: caution-1
-        text: 外部変更と未保存の編集が重なったら、どちらを残すかを確認する。未保存の内容を無条件に読み直して失わない。
+        text: 外部変更と未保存の編集が重なったら、どちらを残すか確かめよう。確かめずに外部変更を読み込むと、保存していない編集が消えることがあるよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:

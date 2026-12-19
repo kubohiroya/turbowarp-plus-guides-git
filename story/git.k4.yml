@@ -101,7 +101,7 @@ scenes:
         styles:
           - moko
         stableId: git-snapshot__feature-4
-        text: セーブは作業中の状態。コミットは、説明を添えて残す区切りだね。
+        text: 保存は、今の作品をファイルに書き込むこと。コミットは、説明を添えて履歴に残す区切りだね。
         waitFor: advance
     - Pura.say:
         styles:
@@ -119,7 +119,7 @@ scenes:
         styles:
           - pura
         stableId: git-snapshot__feature-7
-        text: 未記録の変更や、追跡していないファイルまで守るわけじゃないよ。別の保存先も必要に応じて用意しよう。
+        text: いらなくはならないよ。手元の履歴は同じパソコンの中にあるから、パソコンが壊れたら一緒に消えてしまう。まだ記録していない変更も守れない。GitHubなど別の場所にも置いておこう。
         waitFor: advance
     - Moko.say:
         styles:
@@ -137,7 +137,7 @@ scenes:
         styles:
           - moko
         stableId: git-snapshot__feature-10
-        text: この講座は説明とクイズで進むよ。ぼくたちが勝手にcommitやpushをすることはないんだ。
+        text: 共有先へ送る操作は「プッシュ」っていうんだよね。この講座が勝手にコミットやプッシュをすることはないんだ。
         waitFor: advance
     - Moko.say:
         styles:
@@ -184,7 +184,7 @@ scenes:
         styles:
           - moko
         stableId: git-snapshot__practice-1
-        text: この教材を開いたまま、別のタブで練習用の作品フォルダを開き、ファイルメニューから作品を保存するね。フォルダを開くとそのタブの作品が切り替わるので、台本を読むタブと操作するタブを分けよう。
+        text: この教材を開いたまま、別のタブで練習用の作品を用意するね。左端の「プロジェクトフォルダ」から「フォルダを選んで保存…」を押して、空のフォルダーに作品を保存する。会話を読むタブと操作するタブは分けておこう。
         waitFor: advance
     - Pura.say:
         styles:
@@ -196,7 +196,7 @@ scenes:
         styles:
           - moko
         stableId: git-snapshot__practice-3
-        text: 差分と作者を確認して、練習用のローカル履歴に「星を5個並べる基準版」と記録するね。履歴にできたコミットと、共有先へ送ったかどうかは別々に確認する。
+        text: まず今の状態（星5個）を「星を5個並べる基準版」としてコミットするね。あとで6個に変えても、ここへ戻れる。コミットしただけでは、まだ共有先へ送られていないことも確かめる。
         waitFor: advance
     - goto: git-snapshot__more
   git-snapshot__more:
@@ -241,7 +241,7 @@ scenes:
         styles:
           - pura
         stableId: git-snapshot__caution-0
-        text: 未保存の編集、未追跡の素材、秘密情報まで自動的に適切に保護・記録されるわけではない。対象の一覧を読む。
+        text: Gitが記録するのは、選んでコミットした内容だけ。保存していない編集や、追跡していない素材は記録されないよ。パスワードなどの秘密は、そもそも記録しないものだよ。
         waitFor: advance
     - Moko.say:
         styles:
@@ -346,7 +346,7 @@ scenes:
         styles:
           - moko
         stableId: git-diff__feature-2
-        text: 上の図は、60を70に変えた例。マイナス行が前、プラス行が後だね。
+        text: 上の図は、間隔を60から70に変えた例。マイナス行が前、プラス行が後だね。練習では個数を5から6に変えるよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -493,13 +493,13 @@ scenes:
         styles:
           - pura
         stableId: git-diff__caution-0
-        text: 差分を表示できたことは動作確認の代わりにならない。スプライトを実行して六つの星が並ぶかも確かめよう。
+        text: 差分を表示できたことは動作確認の代わりにならない。スプライトを実行して6個の星が並ぶかも確かめよう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: git-diff__caution-1
-        text: 外部変更と未保存の編集が重なったら、どちらを残すかを確認する。未保存の内容を無条件に読み直して失わない。
+        text: 外部変更と未保存の編集が重なったら、どちらを残すか確かめよう。確かめずに外部変更を読み込むと、保存していない編集が消えることがあるよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -687,7 +687,7 @@ scenes:
         styles:
           - pura
         stableId: git-stage__practice-0
-        text: 講座用スプライトの個数を5から6へ変更し、実行結果を確認して保存しよう。
+        text: 講座用スプライトの個数を5から6へ変更し、実行結果を確認しよう。それとは別に、背景にも小さな線を描き足して「途中の別の作業」を作ってから保存しよう。
         waitFor: advance
     - Moko.say:
         styles:
@@ -699,7 +699,7 @@ scenes:
         styles:
           - pura
         stableId: git-stage__practice-2
-        text: 今回の変更に必要な項目を選び、関係のない作業中の項目は外そう。選択件数だけでなく、選ばれた差分を読む。
+        text: 個数を変えたコードの項目を選び、描きかけの背景の項目は外そう。選んだ件数だけでなく、選ばれた差分も読もう。
         waitFor: advance
     - Moko.say:
         styles:
@@ -756,7 +756,7 @@ scenes:
         styles:
           - moko
         stableId: git-stage__caution-1
-        text: 保存・選択・コミットは別の段階。ボタン名だけでGit一般のステージ操作と完全に同じだと決めつけず、Editorの対象一覧を見る。
+        text: 保存・選択・コミットは別の段階だよ。「保存のコミット」で記録する項目を選ぶのが、Gitのステージにあたる操作なんだ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -861,7 +861,7 @@ scenes:
         styles:
           - pura
         stableId: git-branch__feature-3
-        text: Gitのブランチは、あるコミットを指す名前として考えるとよいよ。新しいコミットで、その指す先が進む。
+        text: Gitのブランチは、あるコミットを指す名前として考えるとよいよ。今いるブランチで新しいコミットをすると、そのブランチの指す先が進む。
         waitFor: advance
     - Moko.say:
         styles:
@@ -944,19 +944,19 @@ scenes:
         styles:
           - moko
         stableId: git-branch__practice-1
-        text: 「PRを作成」のローカルブランチから、練習用に「practice/star-spacing」のような枝を作るね。作成元の枝とコミットを控える。
+        text: 「PRを作成」の「ローカルブランチ」で、新しいブランチの名前に「practice/star-spacing」のような名前を入れて作るね。PRはまだ作らないよ。どの枝のどのコミットから作ったかもメモしておく。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-branch__practice-2
-        text: 講座用スプライトの間隔60を50に変え、Gのかたまりを実行してコードで指定した5個の星が並ぶか確認しよう。差分を読んで、この枝に記録する。
+        text: 講座用スプライトの間隔60を50に変え、Gのかたまりを実行してコードで指定した6個の星が並ぶか確認しよう。差分を読んで、この枝に記録する。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: git-branch__practice-3
-        text: 枝を切り替える前に未保存・未コミットの変更を調べるね。切り替え後は、枝名だけでなく読み込まれた作品の間隔も確認する。
+        text: 枝を切り替える前に、保存やコミットをしていない変更がないか調べるね。mainに切り替えて間隔が60に戻ること、試作の枝に戻すと50になることを、Gのかたまりを実行して確かめる。
         waitFor: advance
     - goto: git-branch__more
   git-branch__more:
@@ -988,7 +988,7 @@ scenes:
         text: |-
           ブランチを切り替える前の習慣は？
           A：現在の枝と未記録の変更を確認
-          B：ファイルは必ず全部コピーされると考える
+          B：未記録の変更があっても気にせずすぐ切り替える
           自分の答えを考えてから、ステージをクリックして説明を読もう。
         waitFor: advance
     - Pura.say:
@@ -1001,7 +1001,7 @@ scenes:
         styles:
           - pura
         stableId: git-branch__caution-0
-        text: ブランチを作っても、通常は別フォルダが丸ごと作られるわけではない。作業ツリーの状態と履歴を区別する。
+        text: ブランチを作っても、ふつうは別のフォルダが丸ごと作られるわけではないよ。今開いている作品のファイルと、記録した履歴は別物なんだ。
         waitFor: advance
     - Moko.say:
         styles:
@@ -1189,19 +1189,19 @@ scenes:
         styles:
           - pura
         stableId: git-merge__practice-0
-        text: 取り込み先の枝と、取り込み元の枝の差分を読むところから始めよう。個数と間隔など、期待する統合後の値を先に書く。
+        text: エディターでは、マージはPRを通して行うよ。統合後に期待する値（6個・間隔50）を先にメモしてから、単元4の試作の枝を共有先へ送り、「PRを作成」でmainへのPRを作ろう。送る操作は単元6でくわしく学ぶよ。GitHubに接続できないときは、手順を読んで流れをつかもう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: git-merge__practice-1
-        text: 競合が出たら、両方の変更の目的を読んで解決するね。どちらかを丸ごと採用するだけで正しいとは決めない。
+        text: 「マージ」でPRを選んで、差分とCIの結果を確かめてから「スカッシュしてマージ」を押すね。競合が出たら、両方の変更の目的を読んで、残す値を決める。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-merge__practice-2
-        text: 統合できたら作品を再読み込みし、実際に開いた枝とコミットを確認しよう。講座用スプライトのGのかたまりを実行し、期待する数と間隔を照合する。
+        text: マージできたら、メニューバーのブランチ名からmainに切り替えて、pullで取り込み、「作品を再読込」で開き直そう。Gのかたまりを実行して、6個・間隔50になるか確かめる。
         waitFor: advance
     - Moko.say:
         styles:
@@ -1369,13 +1369,13 @@ scenes:
         styles:
           - moko
         stableId: git-remote__feature-4
-        text: pushすれば、自分のコミットが共有先へ送られる。コミット前のファイル全部が送られるわけじゃないね。
+        text: pushすれば、自分のコミットが共有先へ送られる。送られるのはコミットだけで、コミットしていない変更は送られないんだね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-remote__feature-5
-        text: 送信先と枝を確かめよう。共有前に差分を読み、必要な動作確認を行い、チームならレビューを依頼する。
+        text: 送信先と枝を確かめよう。送る前に差分を読んで動作を確かめるんだ。チームなら、作業用の枝を送ったあと、mainへ取り込む前にPRでレビューを頼もう。
         waitFor: advance
     - Moko.say:
         styles:
@@ -1387,7 +1387,7 @@ scenes:
         styles:
           - pura
         stableId: git-remote__feature-7
-        text: それは記録しない。秘密情報を履歴へ入れると、後でファイルを消しただけでは過去の記録に残る場合がある。
+        text: それは記録しない。一度コミットした秘密は、ファイルを消しても過去の記録に残るよ。共有した後なら、相手の手元にも残る。
         waitFor: advance
     - Moko.say:
         styles:
@@ -1446,7 +1446,7 @@ scenes:
         styles:
           - pura
         stableId: git-remote__practice-0
-        text: GitHub接続を使えるWeb版やDesktop版で、選択中のアカウントと名前・メールを確認しよう。読み取り用の接続と、pushを許可した接続を区別する。
+        text: GitHub接続を使えるWeb版やDesktop版で、選択中のアカウントと、コミットに記録される名前・メールを確認しよう。公開すると名前とメールは誰でも見られるから、本名や個人のメールではなく、GitHubのnoreplyアドレスを使おう。GitHubを使ってよいかは、学校や家庭のルールも確かめてね。
         waitFor: advance
     - Moko.say:
         styles:
@@ -1503,7 +1503,7 @@ scenes:
         styles:
           - pura
         stableId: git-remote__explanation
-        text: A。共有する対象を確認しよう。履歴に入れた秘密は、ignoreや現在のファイル削除だけでは消えない場合があるよ。
+        text: A。共有する対象を確認しよう。履歴に入れた秘密は、ignoreや今のファイルの削除だけでは消えないよ。
         waitFor: advance
     - Pura.say:
         styles:

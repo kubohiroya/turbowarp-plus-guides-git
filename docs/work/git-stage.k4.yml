@@ -121,7 +121,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: practice-0
-        text: 講座用スプライトの個数を5から6へ変更し、実行結果を確認して保存しよう。
+        text: 講座用スプライトの個数を5から6へ変更し、実行結果を確認しよう。それとは別に、背景にも小さな線を描き足して「途中の別の作業」を作ってから保存しよう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -131,7 +131,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: practice-2
-        text: 今回の変更に必要な項目を選び、関係のない作業中の項目は外そう。選択件数だけでなく、選ばれた差分を読む。
+        text: 個数を変えたコードの項目を選び、描きかけの背景の項目は外そう。選んだ件数だけでなく、選ばれた差分も読もう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -168,7 +168,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: caution-1
-        text: 保存・選択・コミットは別の段階。ボタン名だけでGit一般のステージ操作と完全に同じだと決めつけず、Editorの対象一覧を見る。
+        text: 保存・選択・コミットは別の段階だよ。「保存のコミット」で記録する項目を選ぶのが、Gitのステージにあたる操作なんだ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
