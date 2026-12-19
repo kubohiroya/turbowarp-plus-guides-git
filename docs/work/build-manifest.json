@@ -28,7 +28,7 @@
     "scripts/build-dsl-lessons.ts": "eb00764ec5869b5ace44d5dba29153c8c2d9d6d0b6c7a980097f99be70ee844f",
     "scripts/lesson-dsl.ts": "671e0f67540e128c14a9c039c5f9fda0f4b2a05fd2dcb2d7788cc6d17b5d4591",
     "story/course.json": "7630762e2250e838ceec8836250a1775c7b718a23bdc23eb11eb239e800dc7c2",
-    "story/lessons/git-history-intro.k4.yml": "5ad42c0a7e09107ee80479d47d2dacf2fafd8460da3e3d61c059fbd618b989d7",
+    "story/lessons/git-history-intro.k4.yml": "1368f3148cde801cb1270706e1819a153150419511920a7a932ad982d42782ef",
     "story/lessons/git-repository.k4.yml": "09412f158e6498eafccdd4116055bf9536abe44ecccdc7d61bc38d6a2449210f",
     "story/lessons/git-snapshot.k4.yml": "01ed0a43902b34b5c7c8718011560e0af1a32bd4c00753180b2957e8b78f0bbe",
     "story/lessons/git-diff.k4.yml": "ffa2ddfff827175f18b9503a5aa4e9957da1e1eee312f99ddf52db5c95fcce73",
@@ -43,16 +43,16 @@
     "story/lessons/git-pr-review.k4.yml": "4b56662a7fdaf67f7016bc0c9fe8c7c8fceddaecf7ddf022d36a114c34f89aba",
     "story/lessons/git-pr-merge.k4.yml": "5af72237d3e2864d4e548617fa00275b5114d4f02328434e27a7d7476211f511",
     "story/lessons/git-publish-safely.k4.yml": "2dc0ec108515eef698cd62f7764f44dc475ef70546e74b5ae2ab76649e9b91bd",
-    "story/git.k4.yml": "f8daff9c2505ec2dc47cf14714b2d3a2be398d13b7c486340d9943b14f231d19"
+    "story/git.k4.yml": "232971cfd8babb9d7c66b5ae6fde1e169780d5aefdcc03079b639ea0d2e8c709"
   },
   "artifact": {
     "filename": "git-4.0.sb3",
-    "bytes": 1951115,
-    "sha256": "8e5037cf77d4093bd9ca514da9c0b432b18255f5799eb38e028ffb62d9f2a4ef",
+    "bytes": 1952996,
+    "sha256": "1ce0440c0a61ac42d27803e8023cf4e5e0e62e904885a3c80a0d37e2b9342b78",
     "source": "story/git.k4.yml",
-    "sourceSha256": "f8daff9c2505ec2dc47cf14714b2d3a2be398d13b7c486340d9943b14f231d19",
+    "sourceSha256": "232971cfd8babb9d7c66b5ae6fde1e169780d5aefdcc03079b639ea0d2e8c709",
     "sections": 60,
-    "speeches": 285,
+    "speeches": 291,
     "targets": [
       "Stage",
       "講座：昨日の作品を取り戻したい！",
@@ -79,12 +79,12 @@
   "artifacts": [
     {
       "filename": "git-history-intro-4.0.sb3",
-      "bytes": 1855335,
-      "sha256": "2dffeed001ead9fd7032b77687106c491e23de62c3dd0542316984996aa82367",
+      "bytes": 1857092,
+      "sha256": "0a06b5fbf7c131c61ee13992d4e8abe6ce14cc9798f2e182be345fb74b50fbf8",
       "source": "story/lessons/git-history-intro.k4.yml",
-      "sourceSha256": "5ad42c0a7e09107ee80479d47d2dacf2fafd8460da3e3d61c059fbd618b989d7",
+      "sourceSha256": "1368f3148cde801cb1270706e1819a153150419511920a7a932ad982d42782ef",
       "sections": 4,
-      "speeches": 19,
+      "speeches": 25,
       "targets": [
         "Stage",
         "講座：昨日の作品を取り戻したい！",
@@ -334,12 +334,12 @@
     },
     {
       "filename": "git-4.0.sb3",
-      "bytes": 1951115,
-      "sha256": "8e5037cf77d4093bd9ca514da9c0b432b18255f5799eb38e028ffb62d9f2a4ef",
+      "bytes": 1952996,
+      "sha256": "1ce0440c0a61ac42d27803e8023cf4e5e0e62e904885a3c80a0d37e2b9342b78",
       "source": "story/git.k4.yml",
-      "sourceSha256": "f8daff9c2505ec2dc47cf14714b2d3a2be398d13b7c486340d9943b14f231d19",
+      "sourceSha256": "232971cfd8babb9d7c66b5ae6fde1e169780d5aefdcc03079b639ea0d2e8c709",
       "sections": 60,
-      "speeches": 285,
+      "speeches": 291,
       "targets": [
         "Stage",
         "講座：昨日の作品を取り戻したい！",

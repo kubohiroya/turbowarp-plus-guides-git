@@ -46,13 +46,16 @@ function commit(dir:string,msg:string) {git(dir,'add','.');git(dir,'commit','-m'
 async function ab(name:string) {const dir=await init(name);commit(dir,'A: 星5個・間隔60');await writeProject(dir,6,60);commit(dir,'B: 星6個・間隔60');return dir;}
 async function abc(name:string){const dir=await ab(name);await writeProject(dir,6,50);commit(dir,'C: 星6個・間隔50');return dir;}
 try {
-    await init('02-03-start');
-    await ab('01-04-history');
-    const stage=await ab('05-select');await writeProject(stage,6,50);await writeFile(path.join(stage,'background-note.txt'),'描きかけの背景の説明\n');
-    await abc('06-07-history');
+    const empty=path.join(temp,'02-uninitialized');await mkdir(empty);await writeProject(empty,5,60);
+    await init('03-start');
+    await ab('01-history');
+    await ab('04-history');
+    const stage=await ab('05-select');await writeProject(stage,6,50);await writeFile(path.join(stage,'background-draft.svg'),'<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360"><rect width="480" height="360" fill="#ffe8c0"/></svg>\n');
+    await abc('06-history');
+    await abc('07-recovery');
     await ab('08-branch');
     const ff=await ab('09-fast-forward');git(ff,'switch','-c','experiment');await writeProject(ff,6,50);commit(ff,'D: 間隔50');git(ff,'switch','main');
-    const merge=await ab('09-merge');git(merge,'switch','-c','experiment');await writeProject(merge,6,50);commit(merge,'D: 間隔50');git(merge,'switch','main');await writeFile(path.join(merge,'background-note.txt'),'背景の説明\n');commit(merge,'E: 背景の説明');
+    const merge=await ab('09-merge');git(merge,'switch','-c','experiment');await writeProject(merge,6,50);commit(merge,'D: 間隔50');git(merge,'switch','main');await writeFile(path.join(merge,'background-note.txt'),'背景案：夕方の空\n');commit(merge,'E: 背景案の説明');
     const conflict=await ab('10-conflict');git(conflict,'switch','-c','experiment');await writeProject(conflict,8,60);commit(conflict,'D: 星8個');git(conflict,'switch','main');await writeProject(conflict,7,60);commit(conflict,'E: 星7個');
     const origin=await ab('11-12-shared');const bare=path.join(temp,'shared.git');git(temp,'clone','--bare','--no-hardlinks',origin,bare);
     for(const name of ['pura','moko']){git(temp,'clone','--no-hardlinks',bare,name);const dir=path.join(temp,name);git(dir,'remote','set-url','origin','../shared.git');git(dir,'config','user.name',name);git(dir,'config','user.email',name+'@example.invalid');}

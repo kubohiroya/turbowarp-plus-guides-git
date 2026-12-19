@@ -52,6 +52,10 @@
       },
       "links": [
         {
+          "label": "練習用ZIPをダウンロード",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-git/examples/practice-repositories.zip"
+        },
+        {
           "label": "この単元の詳しい操作と確認事項",
           "url": "index.html#chapter-01"
         },
@@ -119,7 +123,13 @@
           "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#after-merge"
         }
       ]
-    }
+    },
+    "what-is-git": {},
+    "git-definition": {},
+    "git-why": {},
+    "git-local": {},
+    "prediction": {},
+    "feature-restore": {}
   },
   "operationWaits": {}
 }

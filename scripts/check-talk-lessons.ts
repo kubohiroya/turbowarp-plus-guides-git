@@ -40,7 +40,15 @@ for (const item of index.lessons) {
     assert.ok(lesson.summary.length > 15 && !lesson.summary.includes('\n'));
     assert.deepEqual(lesson.sections.map((section: any) => section.id), ['motivation', 'feature', 'practice', 'more']);
     assert.deepEqual(lesson.sections.map((section: any) => section.title), ['動機', '機能', '使い方', '補足']);
-    assert.deepEqual(lesson.sections[0].steps.map((step: any) => step.actor), ['moko', 'pura', 'moko']);
+    const motivation = lesson.sections[0].steps;
+    assert.equal(motivation[0].actor, 'moko');
+    assert.equal(motivation.at(-1).actor, 'moko');
+    assert.ok(motivation.some((step: any) => step.actor === 'pura'));
+    if (lesson.id === 'git-history-intro') {
+        const dialog = motivation.map((step: any) => step.text).join('\n');
+        assert.match(dialog, /Git（ギット）/); assert.match(dialog, /Gitって何/);
+        assert.match(dialog, /バージョン管理/); assert.match(dialog, /GitHub（ギットハブ）/);
+    }
     assert.equal(lesson.sections[1].steps.at(-1).actor, 'moko');
     assert.ok(lesson.sections[2].steps.length >= 5);
     const stepIds = new Set();

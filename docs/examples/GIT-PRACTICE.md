@@ -22,10 +22,13 @@
 
 | 単元 | フォルダ | 開始状態 |
 |---|---|---|
-| 1, 4 | 01-04-history | A: 5/60 → B: 6/60 |
-| 2, 3 | 02-03-start | 初期化済み、コミットなし（初期化自体は別の空フォルダで体験） |
-| 5 | 05-select | Bの後に間隔50と背景メモが未コミット |
-| 6, 7 | 06-07-history | A → B → C: 6/50 |
+| 1 | 01-history | A: 5/60 → B: 6/60 |
+| 4 | 04-history | A: 5/60 → B: 6/60 |
+| 2 | 02-uninitialized | 未初期化の作品フォルダ |
+| 3 | 03-start | 初期化済み、コミットなし |
+| 5 | 05-select | Bの後に間隔50と未使用の背景案SVG（background-draft.svg）が未コミット |
+| 6 | 06-history | A → B → C: 6/50 |
+| 7 | 07-recovery | A → B → C: 6/50 |
 | 8 | 08-branch | main=B |
 | 9 | 09-fast-forward / 09-merge | fast-forward可能 / 分岐した履歴 |
 | 10 | 10-conflict | main=7個、experiment=8個、共通祖先は6個 |
