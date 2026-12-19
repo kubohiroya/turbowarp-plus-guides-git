@@ -44,7 +44,82 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "まず操作した後にどんな状態になってほしいか、予想してみよう。",
+          "text": "そういうときは Git（ギット）という道具を使うといいよ！",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "what-is-git",
+          "actor": "moko",
+          "text": "Gitって何？ 新しい作品ファイルを作るのとは違うの？",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "git-definition",
+          "actor": "pura",
+          "text": "Gitは、作品の変更を記録して、前の状態と比べたり取り戻したりできる道具だよ。こういう仕組みをバージョン管理というんだ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "git-why",
+          "actor": "moko",
+          "text": "それならファイル名を何回も変えなくても、昨日の作品と今日の作品を見比べられるんだね！",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "git-local",
+          "actor": "pura",
+          "text": "うん。Gitは自分の端末だけでも使えるよ。GitHub（ギットハブ）は、仲間と記録を共有できるサービスなんだ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "prediction",
+          "actor": "pura",
+          "text": "さっそく試そう。昨日の作品を開いたら、今日の作品は消えてしまうと思う？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,7 +134,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "予想をメモして、操作した結果と比べてみるね。",
+          "text": "うーん。今日の作品も残るといいな。予想してから確かめてみよう！",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,7 +155,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "過去の作品を実行し、今の作品を残しながら以前の内容を復元できます。",
+          "text": "Gitで記録した一つ一つの状態を「版」と呼ぶよ。昨日の版と今日の版、どちらも履歴から調べられるんだ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -95,7 +170,7 @@
         {
           "id": "feature-0",
           "actor": "pura",
-          "text": "コミットは作品のある時点の状態を記録するもの。履歴のAは5個、Bは6個だよ。",
+          "text": "作品の状態をGitに記録することを「コミット」と呼ぶよ。昨日の記録をA、今日の記録をBとしてみよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -110,7 +185,7 @@
         {
           "id": "feature-1",
           "actor": "moko",
-          "text": "過去の版を開いたら、今のBまで5個に変わるの？",
+          "text": "Aでは星が5個、Bでは6個だね。Aを開いたら、今のBまで5個に変わるの？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -125,7 +200,22 @@
         {
           "id": "feature-2",
           "actor": "pura",
-          "text": "履歴の「この版を開く」は別のプレイヤーで見るだけ。「この版に戻す…」は選んだ版の内容を今のブランチに新しいコミットとして記録するよ。",
+          "text": "「この版を開く」なら、別のプレイヤーで見るだけ。今の作品は変わらないよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-restore",
+          "actor": "pura",
+          "text": "「この版に戻す…」なら、昔の内容に戻したことを新しいコミットとして記録するよ。昨日と今日の記録も残るんだ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -174,6 +264,10 @@
           },
           "links": [
             {
+              "label": "練習用ZIPをダウンロード",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-git/examples/practice-repositories.zip"
+            },
+            {
               "label": "この単元の詳しい操作と確認事項",
               "url": "index.html#chapter-01"
             },
@@ -198,7 +292,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "履歴を持つ練習作品を複製して開こう。まだ履歴がなければ単元2・3でAとBを作ってから戻ってね。",
+          "text": "練習用ZIPを展開し、01-history フォルダをPlus Editorで開こう。フォルダを扱えない端末なら図解を使って観察しよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",

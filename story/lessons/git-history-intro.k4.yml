@@ -46,13 +46,43 @@ scenes:
       styles:
       - pura
       stableId: clarify
-      text: まず操作した後にどんな状態になってほしいか、予想してみよう。
+      text: そういうときは Git（ギット）という道具を使うといいよ！
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: what-is-git
+      text: Gitって何？ 新しい作品ファイルを作るのとは違うの？
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: git-definition
+      text: Gitは、作品の変更を記録して、前の状態と比べたり取り戻したりできる道具だよ。こういう仕組みをバージョン管理というんだ。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: git-why
+      text: それならファイル名を何回も変えなくても、昨日の作品と今日の作品を見比べられるんだね！
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: git-local
+      text: うん。Gitは自分の端末だけでも使えるよ。GitHub（ギットハブ）は、仲間と記録を共有できるサービスなんだ。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: prediction
+      text: さっそく試そう。昨日の作品を開いたら、今日の作品は消えてしまうと思う？
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       stableId: answer
-      text: 予想をメモして、操作した結果と比べてみるね。
+      text: うーん。今日の作品も残るといいな。予想してから確かめてみよう！
       waitFor: advance
   - goto: feature
   feature:
@@ -87,25 +117,31 @@ scenes:
       styles:
       - pura
       stableId: capability
-      text: 過去の作品を実行し、今の作品を残しながら以前の内容を復元できます。
+      text: Gitで記録した一つ一つの状態を「版」と呼ぶよ。昨日の版と今日の版、どちらも履歴から調べられるんだ。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       stableId: feature-0
-      text: コミットは作品のある時点の状態を記録するもの。履歴のAは5個、Bは6個だよ。
+      text: 作品の状態をGitに記録することを「コミット」と呼ぶよ。昨日の記録をA、今日の記録をBとしてみよう。
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       stableId: feature-1
-      text: 過去の版を開いたら、今のBまで5個に変わるの？
+      text: Aでは星が5個、Bでは6個だね。Aを開いたら、今のBまで5個に変わるの？
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       stableId: feature-2
-      text: 履歴の「この版を開く」は別のプレイヤーで見るだけ。「この版に戻す…」は選んだ版の内容を今のブランチに新しいコミットとして記録するよ。
+      text: 「この版を開く」なら、別のプレイヤーで見るだけ。今の作品は変わらないよ。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: feature-restore
+      text: 「この版に戻す…」なら、昔の内容に戻したことを新しいコミットとして記録するよ。昨日と今日の記録も残るんだ。
       waitFor: advance
   - Moko.say:
       styles:
@@ -152,7 +188,7 @@ scenes:
       styles:
       - pura
       stableId: practice-0
-      text: 履歴を持つ練習作品を複製して開こう。まだ履歴がなければ単元2・3でAとBを作ってから戻ってね。
+      text: 練習用ZIPを展開し、01-history フォルダをPlus Editorで開こう。フォルダを扱えない端末なら図解を使って観察しよう。
       waitFor: advance
   - Moko.say:
       styles:

@@ -10,12 +10,12 @@
   "artifacts": [
     {
       "filename": "git-history-intro-4.0.sb3",
-      "bytes": 1855335,
-      "sha256": "2dffeed001ead9fd7032b77687106c491e23de62c3dd0542316984996aa82367",
+      "bytes": 1857092,
+      "sha256": "0a06b5fbf7c131c61ee13992d4e8abe6ce14cc9798f2e182be345fb74b50fbf8",
       "source": "story/lessons/git-history-intro.k4.yml",
-      "sourceSha256": "5ad42c0a7e09107ee80479d47d2dacf2fafd8460da3e3d61c059fbd618b989d7",
+      "sourceSha256": "1368f3148cde801cb1270706e1819a153150419511920a7a932ad982d42782ef",
       "sections": 4,
-      "speeches": 19,
+      "speeches": 25,
       "targets": [
         "Stage",
         "講座：昨日の作品を取り戻したい！",
@@ -265,12 +265,12 @@
     },
     {
       "filename": "git-4.0.sb3",
-      "bytes": 1951115,
-      "sha256": "8e5037cf77d4093bd9ca514da9c0b432b18255f5799eb38e028ffb62d9f2a4ef",
+      "bytes": 1952996,
+      "sha256": "1ce0440c0a61ac42d27803e8023cf4e5e0e62e904885a3c80a0d37e2b9342b78",
       "source": "story/git.k4.yml",
-      "sourceSha256": "f8daff9c2505ec2dc47cf14714b2d3a2be398d13b7c486340d9943b14f231d19",
+      "sourceSha256": "232971cfd8babb9d7c66b5ae6fde1e169780d5aefdcc03079b639ea0d2e8c709",
       "sections": 60,
-      "speeches": 285,
+      "speeches": 291,
       "targets": [
         "Stage",
         "講座：昨日の作品を取り戻したい！",
