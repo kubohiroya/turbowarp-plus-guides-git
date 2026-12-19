@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "まず操作した後にどんな状態になってほしいか、予想してみよう。",
+          "text": "待って。CI（シーアイ）という自動検査が失敗しているんだね。まず何が失敗したか読もう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "予想をメモして、操作した結果と比べてみるね。",
+          "text": "レビューと自動検査の両方を見る必要があるの？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,7 +80,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "レビュー・検査を確認してから統合し、手元に反映した版を検証できます。",
+          "text": "うん。CIは変更のたびに決められた検査を実行する仕組み。レビューとは違う視点で問題を見つけるよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -95,7 +95,7 @@
         {
           "id": "feature-0",
           "actor": "pura",
-          "text": "CIは自動検査。失敗の理由を読み、必要な検査とレビューを確認する。成功しても作品の意味や動作まで全部は保証しない。",
+          "text": "失敗の理由を読んで修正し、最新のコミットに対する検査とレビューを確認する。緑でも実際の遊びやすさまでは保証しない。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -125,7 +125,37 @@
         {
           "id": "feature-2",
           "actor": "pura",
-          "text": "変更をまとめてmainに新しい一つのコミットとして入れる方式だよ。利用可能な方式はリポジトリの設定による。",
+          "text": "スカッシュマージは提案の変更を一つの新しいコミットにまとめてmainへ入れる方法。通常のマージとは履歴の形が違うよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "ci-missing",
+          "actor": "moko",
+          "text": "検査が表示されないのは、検査に合格したということ？",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "ci-missing-answer",
+          "actor": "pura",
+          "text": "違うよ。検査が設定されていない場合もある。必要な検査とルールを確かめよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -140,7 +170,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "自分でも試して、予想と同じか確かめたい！",
+          "text": "マージが済んでも、二人の手元にはまだ古い版があるかもしれないね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -161,7 +191,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "練習の開始状態：レビュー済みの練習PRとmain、成功・失敗・検査なしの例。作品は必ず複製し、会話と実際の操作を区別しよう。",
+          "text": "練習ガイドの模擬PRの続きで、検査失敗、未設定、成功の違いを確認しよう。",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -173,6 +203,10 @@
             }
           },
           "links": [
+            {
+              "label": "練習用ZIPとフォルダ対応表",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-git/practice-guide.html"
+            },
             {
               "label": "この単元の詳しい操作と確認事項",
               "url": "index.html#chapter-14"
@@ -198,7 +232,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "練習PRの取り込み先と提案元、最新の差分・レビュー・CIを確認する。",
+          "text": "最新の差分・取り込み先・レビュー・検査結果を読み、マージできる条件を挙げる。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -213,7 +247,7 @@
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "検査が失敗したら修正と再レビューを選ぶ。許可された練習PRでだけマージを実行。",
+          "text": "検査が失敗している版は見送り、修正版の検査と再レビューを確認する。",
           "placement": {
             "pura": {
               "target": "editor.fileMenu",
@@ -228,7 +262,7 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "「マージ」で対象PRを選び、利用できる方式で統合。スカッシュのときはmainの新しいコミットを確認。",
+          "text": "許可された練習PRでのみマージ。スカッシュならmainに新しい一つのコミットができる。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -243,7 +277,7 @@
         {
           "id": "practice-3",
           "actor": "moko",
-          "text": "二人がmainへ切り替え、fetch・pullして作品を再読込する。",
+          "text": "二人がmainへ切り替え、fetch・pullして新しい版を取得し、作品を再読込する。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -258,7 +292,7 @@
         {
           "id": "practice-4",
           "actor": "pura",
-          "text": "個数、間隔、背景や関連素材を動作確認。不要な作業ブランチは確認してから片づけるね。",
+          "text": "個数・間隔・背景を確認してから、不要な作業ブランチを片づける。模擬は実PR未実施と記録しよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",

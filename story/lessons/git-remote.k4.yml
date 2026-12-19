@@ -58,13 +58,13 @@ scenes:
       styles:
       - pura
       stableId: clarify
-      text: まず操作した後にどんな状態になってほしいか、予想してみよう。
+      text: "送る操作と受け取る操作は別なんだ。手元の記録と共有先の記録を見分けよう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       stableId: answer
-      text: 予想をメモして、操作した結果と比べてみるね。
+      text: "プラが送った記録を、モコは自分で取りに行く必要があるの？"
       waitFor: advance
   - goto: feature
   feature:
@@ -99,13 +99,13 @@ scenes:
       styles:
       - pura
       stableId: capability
-      text: fetch・pull・pushの違いと、手元と共有先の状態を見分けられます。
+      text: "うん。コミットを共有先に送るのがpush（プッシュ）。共有先の情報を取りに行くのがfetch（フェッチ）だよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       stableId: feature-0
-      text: fetchでリモートの履歴と参照を取得する。origin/mainなどは最後に取得した情報を示すよ。
+      text: "fetchするとorigin/mainという目印が更新される。これは最後に取得した共有先mainの位置を表すんだ。"
       waitFor: advance
   - Moko.say:
       styles:
@@ -117,13 +117,25 @@ scenes:
       styles:
       - pura
       stableId: feature-2
-      text: ならない。pullは取得して取り込む。方法は設定によって異なり、EditorはFast-forward可能な場合だけの制約がある。pushでコミットを送る。
+      text: "fetchだけでは手元のmainや作品は変わらない。pull（プル）は取得した変更を手元へ取り込む操作だよ。"
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: remote-diverged
+      text: "モコも違う変更をコミットしていたら、そのまま取り込める？"
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: remote-diverged-answer
+      text: "履歴が分かれていたら早送りできないね。Plus Editorのpullは早送り可能な場合に限る。外部Gitでも --ff-only を指定して止まることを確認できるよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       stableId: how
-      text: 自分でも試して、予想と同じか確かめたい！
+      text: "送る、情報を取る、作品に取り込む。三つを分けて確かめるね。"
       waitFor: advance
   - goto: practice
   practice:
@@ -158,37 +170,37 @@ scenes:
       styles:
       - pura
       stableId: prepare
-      text: 練習の開始状態：二つの別コピーと練習共有先、同じコミットB。作品は必ず複製し、会話と実際の操作を区別しよう。
+      text: "ZIPを新しく展開してpura・moko・shared.gitを使おう。両コピーはBから始まるよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       stableId: practice-0
-      text: 練習共有先・アカウント・作業ブランチを確認し、プラ側で記録してpush。
+      text: "puraで間隔を50へ変更して保存・コミットし、git push origin main でローカル共有先へ送る。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       stableId: practice-1
-      text: モコ側でfetch。リモート追跡ブランチと手元の差、作品がまだ古いことを確認。
+      text: "mokoで git fetch origin。git log --graph --all --oneline でorigin/mainだけが進んだことを確認。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       stableId: practice-2
-      text: 対象ブランチと未保存・未コミットを調べ、Fast-forward可能ならpull。
+      text: "mokoの作業状態を確認し、git pull --ff-only origin main で取り込む。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       stableId: practice-3
-      text: 作品を再読込してプラの版の実行結果を確認する。
+      text: "Plus Editorで作品を開き直し、Gキーで6個・50を確認する。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       stableId: practice-4
-      text: 送信失敗や履歴分岐を見たら理由を調べる。強制送信せず、別の安全な操作を選ぶね。
+      text: "両方が別々の変更をコミットした場合は安全に止まるか確かめよう。強制pushは行わない。"
       waitFor: advance
   - goto: more
   more:

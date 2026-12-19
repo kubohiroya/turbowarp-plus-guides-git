@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "まず操作した後にどんな状態になってほしいか、予想してみよう。",
+          "text": "共同制作では、mainに取り込む前に変更を提案し、仲間に見てもらうと安心だよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "予想をメモして、操作した結果と比べてみるね。",
+          "text": "その提案はGitHubではどうやって出すの？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,7 +80,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "PRの目的、差分、素材と動作を確認し、根拠のあるレビューができます。",
+          "text": "Pull Request（プルリクエスト）、略してPRを使うよ。変更を取り込んでほしいという提案なんだ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -95,7 +95,7 @@
         {
           "id": "feature-0",
           "actor": "pura",
-          "text": "PRは変更を取り込む提案。Issueは解決したい課題。baseは取り込み先、headは提案元。",
+          "text": "Issueは取り組む課題の記録。PRはそのために作った変更の提案。baseは取り込み先、headは提案元だよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -125,7 +125,37 @@
         {
           "id": "feature-2",
           "actor": "pura",
-          "text": "小さくても意図・コード・素材・実行結果を確かめる。AIの変更も同じ。分からないことは質問にしよう。",
+          "text": "変更の目的と差分を読み、実際に動かして確かめよう。レビューは単に賛成することではないよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review-example",
+          "actor": "moko",
+          "text": "「よさそう！」より「星6個を確認したけど、50の間隔で遊べるか試した？」の方が役に立つね。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review-ai",
+          "actor": "pura",
+          "text": "その通り。AIが作った変更でも、何を確かめたかと分からない点を伝えるのが大事だよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -140,7 +170,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "自分でも試して、予想と同じか確かめたい！",
+          "text": "作者とレビュアーの役を交代して、具体的な質問を出す練習をしよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -161,7 +191,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "練習の開始状態：main=B、作業ブランチを練習先に送信済み。作品は必ず複製し、会話と実際の操作を区別しよう。",
+          "text": "練習ガイドの模擬PRを開こう。許可済みGitHub練習先がなくてもレビューの練習はできるよ。",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -173,6 +203,10 @@
             }
           },
           "links": [
+            {
+              "label": "練習用ZIPとフォルダ対応表",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-git/practice-guide.html"
+            },
             {
               "label": "この単元の詳しい操作と確認事項",
               "url": "index.html#chapter-13"
@@ -198,7 +232,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "許可された練習リポジトリで作業ブランチからmainへのPRを作る。",
+          "text": "模擬PRの課題、base=main、head=experiment、目的を読む。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -213,7 +247,7 @@
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "何を・なぜ変更したか、確認方法・結果、必要ならIssueを説明に書く。",
+          "text": "作者役は何をなぜ変えたか、確認した結果とまだ確認していないことを書く。",
           "placement": {
             "pura": {
               "target": "editor.fileMenu",
@@ -228,7 +262,7 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "相手のPRでbase/headとブロック差分、素材、動作を確かめる。",
+          "text": "レビュアー役は差分と実行の観察結果を比べ、目的に合っているか判断する。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -243,7 +277,7 @@
         {
           "id": "practice-3",
           "actor": "moko",
-          "text": "具体的な疑問を一つレビューコメントにする。作者は回答するか変更を追加してコミット・push。",
+          "text": "具体的な疑問を一つ書く。作者が改善案を返し、更新した差分を読む。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -258,7 +292,7 @@
         {
           "id": "practice-4",
           "actor": "pura",
-          "text": "更新後の差分をもう一度確認する。接続がなければ用意した差分で模擬レビューを行うね。",
+          "text": "許可済み練習先がある場合だけ実PRを作成し、修正をコミット・pushして再レビューする。",
           "placement": {
             "pura": {
               "target": "code.workspace",

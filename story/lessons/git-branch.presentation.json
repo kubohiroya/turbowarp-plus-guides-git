@@ -52,6 +52,10 @@
       },
       "links": [
         {
+          "label": "練習用ZIPとフォルダ対応表",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-git/practice-guide.html"
+        },
+        {
           "label": "この単元の詳しい操作と確認事項",
           "url": "index.html#chapter-08"
         },
@@ -108,7 +112,9 @@
           "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#after-merge"
         }
       ]
-    }
+    },
+    "branch-head-question": {},
+    "branch-head-answer": {}
   },
   "operationWaits": {}
 }

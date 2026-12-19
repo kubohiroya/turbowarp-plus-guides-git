@@ -1,6 +1,6 @@
 # Gitの手元練習
 
-教材を見終わった後、普段の作品とは別の空のフォルダーで試すための操作例です。ここに書いたコマンドを教材が自動実行することはありません。リモートの設定やpushは含みません。Gitをインストールし、コミットで使う名前・メールを自分の方針に合わせて設定しておきます。
+教材を見終わった後、普段の作品とは別の空のフォルダーで試すための操作例です。ここに書いたコマンドを教材が自動実行することはありません。最初の操作例ではリモートの設定やpushは行いません。後半にはローカル共有先だけを使う同期練習があります。Gitをインストールし、コミットで使う名前・メールを自分の方針に合わせて設定しておきます。
 
 1. 空の練習フォルダーへ移動し、`git init -b main` でリポジトリを作る。
 2. テキストエディタで `lesson.txt` を作り、`spacing=60` と保存する。
@@ -39,3 +39,14 @@
 単元10は外部Gitの場合、mainで `git merge experiment` して競合を観察します。JSONの意味を理解して変更するか、`git merge --abort` で中止します。安全な使い捨てコピー以外では実行しません。単元11・12のローカル練習は外部Gitで行い、共有先へ操作を行うのはこの展開フォルダ内だけです。実際のGitHubへの送信は行いません。
 
 開発者は `node scripts/create-practice-repos.ts <出力ZIP>` でデータを再生成できます。Gitのインデックスやオブジェクト等のメタデータによりZIPのバイト単位の一致は保証しません。
+
+
+## 第8〜15単元の補助実習
+
+- 08-branch: `git switch -c experiment`、間隔50として記録、`git switch main` で60に戻ることを確認。main側では背景の説明を書いて記録し、再度experimentへ切り替える。
+- 09-fast-forward: mainで `git merge --ff-only experiment`。09-merge: mainで `git merge experiment`、`git log --graph --all --oneline` で二親の記録、背景説明ファイルと作品の両方を確認。
+- 10-conflict: `git merge experiment`。この練習では7個を採用する合意の例として `git restore --source=HEAD -- project.source.json`、`git add project.source.json`、`git commit -m "7個で合意"`。一般の競合解消でファイル全体を採用すると有用な変更も失われ得るため、この独立した練習例に限定する。
+- 11: ZIP展開先で `git clone shared.git practice-clone`。履歴を確認。
+- 12: 新しく展開したpuraで間隔50を記録して `git push origin main`、mokoで `git fetch origin`、古い作品を確認後に `git pull --ff-only origin main`。先に `git remote -v` で origin が ../shared.git であることを必ず確認する。
+- 13・14: [模擬PR・CI演習](../practice-guide.html#mock-pr)。実際のGitHub操作とは区別して記録する。
+- 15: .gitignoreに未追跡ファイル名と追跡済みダミー名を書き、`git status`、`git ls-files`、`git show HEAD:tracked-dummy.txt` で違いを確認。本物の秘密を使用しない。
