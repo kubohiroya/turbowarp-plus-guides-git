@@ -499,5 +499,51 @@
         }
       ]
     }
+  ],
+  "diagrams": [
+    {
+      "category": "Gitの機能",
+      "title": "GitHub と共有する",
+      "description": "手元のコミットを送信すると、仲間がその版を GitHub から取得できます。",
+      "src": "assets/git-send.gif",
+      "captions": [
+        "手元にだけ新しい版 B",
+        "B を GitHub に送信",
+        "仲間が B を取り込む"
+      ]
+    },
+    {
+      "category": "Git・GitHubの用語",
+      "title": "fetch・pull・push",
+      "description": "fetch は相手の履歴を取得。pull は取得して統合、push は手元の履歴を送信します。",
+      "src": "assets/git-sync.gif",
+      "captions": [
+        "fetch で B の情報を取得",
+        "pull で B を手元の枝へ",
+        "新しい版 C を push"
+      ]
+    },
+    {
+      "category": "Plus Editorの機能",
+      "title": "GitHub へ送る",
+      "description": "Git パネルで送信先のリポジトリと枝を確かめ、未送信の版を送ります。",
+      "src": "assets/git-publish.gif",
+      "captions": [
+        "送信する版 B を確認",
+        "送り先の枝を確認",
+        "両方の枝先が B に揃う"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "仲間の画面が古いのはなぜ？",
+      "description": "送信後も仲間の手元の枝はそのままです。同じ枝を選び、新しい版を取り込みます。",
+      "src": "assets/git-old.gif",
+      "captions": [
+        "GitHub は B、仲間は A",
+        "fetch で B を見つける",
+        "pull で B を取り込む"
+      ]
+    }
   ]
 }

@@ -469,5 +469,51 @@
         }
       ]
     }
+  ],
+  "diagrams": [
+    {
+      "category": "Gitの機能",
+      "title": "枝を分けて試す",
+      "description": "作業用の枝で新しい版を作ると、元の枝を保ったまま試せます。",
+      "src": "assets/git-branch.gif",
+      "captions": [
+        "main は B を指す",
+        "B から作業用の枝を作る",
+        "作業用の枝だけ C へ進む"
+      ]
+    },
+    {
+      "category": "Git・GitHubの用語",
+      "title": "ブランチと main",
+      "description": "ブランチは版を指す名前です。main は主な作業の枝によく使う名前です。",
+      "src": "assets/git-ref.gif",
+      "captions": [
+        "main という名前が A を指す",
+        "次の版 B を記録",
+        "main の指す先が B に移る"
+      ]
+    },
+    {
+      "category": "Plus Editorの機能",
+      "title": "作業ブランチの切り替え",
+      "description": "変更を保存・記録してから枝を切り替え、現在の枝と星の間隔を確かめます。",
+      "src": "assets/git-switch.gif",
+      "captions": [
+        "main では間隔60",
+        "試作用の枝を選ぶ",
+        "試作の版では間隔50"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "元の版に戻れる？",
+      "description": "試作用の枝に変更を記録した後に main へ切り替えると、元の版を開けます。",
+      "src": "assets/git-safe.gif",
+      "captions": [
+        "元の版 B は5個",
+        "試作の版 C は6個",
+        "main に戻ると5個"
+      ]
+    }
   ]
 }

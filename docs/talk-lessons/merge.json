@@ -469,5 +469,51 @@
         }
       ]
     }
+  ],
+  "diagrams": [
+    {
+      "category": "Gitの機能",
+      "title": "変更を合わせる",
+      "description": "マージでは、別の枝で進めた変更を、選んだ枝に取り込みます。",
+      "src": "assets/git-merge.gif",
+      "captions": [
+        "同じ版から作業を分ける",
+        "個数と間隔を別々に編集",
+        "両方を含む版 M ができる"
+      ]
+    },
+    {
+      "category": "Git・GitHubの用語",
+      "title": "プルリクエストとマージ",
+      "description": "プルリクエストは変更を取り込む提案です。相談してからマージします。",
+      "src": "assets/git-pr.gif",
+      "captions": [
+        "作業用の枝に変更を記録",
+        "PR で差分を相談",
+        "マージで main に反映"
+      ]
+    },
+    {
+      "category": "Plus Editorの機能",
+      "title": "マージ前後の確認",
+      "description": "取り込み先と取り込み元を確認し、統合後に作品を動かして結果を確かめます。",
+      "src": "assets/git-inspect.gif",
+      "captions": [
+        "取り込み先は6個、間隔60",
+        "取り込み元では間隔50",
+        "統合後は6個、間隔50"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "変更がぶつかったら？",
+      "description": "同じ箇所の変更が競合したら、二人で残す値を決め、動作を確かめます。",
+      "src": "assets/git-conflict.gif",
+      "captions": [
+        "同じ個数を6と7に変更",
+        "必要な会場数を相談",
+        "6会場に合わせて6を採用"
+      ]
+    }
   ]
 }
