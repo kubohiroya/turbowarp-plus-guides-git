@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "SB3を開いたのに、Git履歴が空っぽだ。どこに記録するの？",
+          "text": "前の単元では昨日の作品を開けたね。今度は自分の作品でも履歴を作りたい！ でもSB3を開いてもGitの履歴がないよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "まず操作した後にどんな状態になってほしいか、予想してみよう。",
+          "text": "SB3は作品をひとまとめにして持ち運ぶファイルだね。Gitで履歴を管理するには、作品を置く場所を準備しよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "予想をメモして、操作した結果と比べてみるね。",
+          "text": "作品を置く場所？ どんな仕組みになっているの？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,7 +80,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "作品フォルダを用意し、Gitで履歴を管理できるように設定できます。",
+          "text": "その場所をリポジトリ（repository）と呼ぶよ。作品のファイルだけでなく、変更の記録も管理する場所なんだ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -95,7 +95,37 @@
         {
           "id": "feature-0",
           "actor": "pura",
-          "text": "リポジトリは作品の履歴を管理する場所。SB3はひとまとめの作品ファイル。作品フォルダではコードと素材を分けられる。",
+          "text": "Plus Editorでは作品をフォルダに保存すると、コードと画像・音などの素材を別々のファイルとして扱えるよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "what-init",
+          "actor": "moko",
+          "text": "フォルダに置けば自動で記録が始まるの？",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "init-definition",
+          "actor": "pura",
+          "text": "初期化という準備が必要だよ。Gitは .git という管理領域に履歴を保管する。初期化しただけではまだ作品の版は記録されないんだ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -110,7 +140,7 @@
         {
           "id": "feature-1",
           "actor": "moko",
-          "text": "GitHubのアカウントも今すぐ必要なの？",
+          "text": "GitHubのアカウントがないとリポジトリは作れないの？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -125,7 +155,7 @@
         {
           "id": "feature-2",
           "actor": "pura",
-          "text": "Gitは手元だけでも使える。GitHubはリポジトリを共有するサービスの一つ。初期化とコミットも別だよ。",
+          "text": "自分の端末だけで作れるよ。これをローカルリポジトリと呼ぶんだ。GitHubへの共有は後の単元で試そう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -140,7 +170,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "自分でも試して、予想と同じか確かめたい！",
+          "text": "なるほど。まずは自分だけの記録場所を作るんだね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -161,7 +191,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "練習の開始状態：星5個・間隔60の練習SB3と空のフォルダ。作品は必ず複製し、会話と実際の操作を区別しよう。",
+          "text": "練習用ZIPを展開して、02-uninitialized を選ぼう。これは星5個・間隔60の作品フォルダだけで、まだGitの履歴がない練習用コピーだよ。",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -173,6 +203,10 @@
             }
           },
           "links": [
+            {
+              "label": "練習用ZIPとフォルダ対応表",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-git/practice-guide.html"
+            },
             {
               "label": "この単元の詳しい操作と確認事項",
               "url": "index.html#chapter-02"
@@ -198,7 +232,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "別の練習用タブで講座用スプライトを含む作品を開き、空のフォルダに保存する。",
+          "text": "別のPlus Editorタブで「ファイル」から別の場所を開き、「フォルダを開く…」でこのフォルダを選ぼう。自分の作品フォルダは使わないでね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -213,7 +247,7 @@
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "Git履歴の設定で新規リポジトリを準備。対応する外部Gitを使う場合は、練習フォルダで git init -b main を実行する。",
+          "text": "ローカルGitの設定でリポジトリを初期化する。対応する外部Gitなら練習フォルダだけで git init -b main を実行できるよ。",
           "placement": {
             "pura": {
               "target": "editor.fileMenu",
@@ -228,7 +262,37 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "リポジトリのルート、main、まだ履歴がないことを確認。既存の.gitを持つ作品は初期化し直さずに開いてね。",
+          "text": "Gitの管理場所ができたか、対象のフォルダと履歴がまだ空であることを確認しよう。すでにGitの履歴があるフォルダは初期化し直さないよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "main-definition",
+          "actor": "moko",
+          "text": "mainという名前も出てくるけど何？",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "main-explain",
+          "actor": "pura",
+          "text": "mainは最初の記録の流れにつける名前だよ。最初のコミットを作るとそこから履歴が始まる。流れを分ける話は第8単元で学ぼう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -243,7 +307,7 @@
         {
           "id": "practice-3",
           "actor": "moko",
-          "text": "コミットの作者として練習用の名前とメールを設定する。公開するならnoreplyなど個人情報が露出しない設定を選ぼう。",
+          "text": "作者名とメールには練習用の架空名と example.invalid のアドレスを設定しよう。公開時の作者情報は別途確認してね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -258,7 +322,7 @@
         {
           "id": "practice-4",
           "actor": "pura",
-          "text": "作者とGitHubへの接続アカウントは別だね。次は最初のコミットを作るよ。",
+          "text": "Gitに記録する作者名は、GitHubのログイン名とは別だね。最初のコミットは次の単元で作ろう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -339,7 +403,7 @@
         {
           "id": "takeaway",
           "actor": "moko",
-          "text": "終了時に確かめること：mainの空のリポジトリ、作者設定済み。\n操作できなかった部分は未実施として記録するね。",
+          "text": "履歴を管理する場所と作者設定ができたよ。まだコミットはない。実際にできなかったら未実施と記録しよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",

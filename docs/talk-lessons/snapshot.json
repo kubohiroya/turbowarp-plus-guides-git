@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "星の個数を6に直して保存した。これでもう履歴に残ったよね？",
+          "text": "星の個数を5から6に直して保存したよ。これでGitの履歴にも6個が残ったのかな？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "まず操作した後にどんな状態になってほしいか、予想してみよう。",
+          "text": "保存とGitの記録は別の操作なんだ。保存しただけでは、履歴の版は増えないよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "予想をメモして、操作した結果と比べてみるね。",
+          "text": "えっ、じゃあ保存とコミットは何が違うの？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,7 +80,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "未保存の編集、保存済みのファイル、コミット、共有を区別できます。",
+          "text": "保存は今編集中の作品をファイルに書く操作。コミットは保存された内容をGitの履歴に新しい版として記録する操作だよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -95,7 +95,7 @@
         {
           "id": "feature-0",
           "actor": "pura",
-          "text": "編集内容はまずエディターの中にある。保存すると作業ツリーのファイルになる。",
+          "text": "ファイルに保存した今の作品を作業ツリーと呼ぶんだ。エディターでまだ保存していない編集は、作業ツリーにも反映されていないよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -110,7 +110,7 @@
         {
           "id": "feature-1",
           "actor": "moko",
-          "text": "じゃあコミットは差分だけを保存するの？",
+          "text": "コミットは変更したところだけを記録するのかな？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -125,7 +125,52 @@
         {
           "id": "feature-2",
           "actor": "pura",
-          "text": "コミットは追跡対象の版を表す。差分は二つの状態を比べた結果。次に入れる内容を準備する領域がGitのindexで、Editorのコミット対象選択とは操作上の仕組みが異なる場合がある。",
+          "text": "コミットはその時点の記録対象の作品全体の状態を表すよ。前の版と比べた違いは差分。その読み方は次の単元で試そう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "what-index",
+          "actor": "moko",
+          "text": "コミットする前に、どのファイルを記録するか選べるの？",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "index-definition",
+          "actor": "pura",
+          "text": "選べるよ。コマンドラインのGitでは次のコミットに入れる内容を置く領域をindex（インデックス）と呼ぶんだ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "selection-distinction",
+          "actor": "pura",
+          "text": "Plus Editorの「保存のコミット」は記録するファイルを選ぶ画面だよ。チェックしただけでGitのindexが変わるとは限らない。次に実際の差分を確かめよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -140,7 +185,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "自分でも試して、予想と同じか確かめたい！",
+          "text": "5個の版を残してから6個の版を作れば、両方とも調べられるね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -161,7 +206,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "練習の開始状態：初期化済みの星5個・間隔60、コミットなし。作品は必ず複製し、会話と実際の操作を区別しよう。",
+          "text": "練習用ZIPの03-startを別タブで開こう。星5個・間隔60、Gitは初期化済みでコミットはまだないよ。",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -173,6 +218,10 @@
             }
           },
           "links": [
+            {
+              "label": "練習用ZIPとフォルダ対応表",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-git/practice-guide.html"
+            },
             {
               "label": "この単元の詳しい操作と確認事項",
               "url": "index.html#chapter-03"
@@ -198,7 +247,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "5個・60のコードを実行して確認し、ファイルを保存する。",
+          "text": "Gキーのコードを実行して個数5・間隔60を確認し、停止して保存しよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -213,7 +262,7 @@
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "「保存のコミット」で基準版Aを記録。次に個数を6へ変更するが、まだ保存しない。",
+          "text": "ローカルGitの「保存のコミット」で必要な作品ファイルを選び、A: 星5個・間隔60と記録。個数を6に直して、まだ保存せず変更を見てね。",
           "placement": {
             "pura": {
               "target": "editor.fileMenu",
@@ -228,7 +277,7 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "未保存の表示を見てから「ファイルの保存」。保存後の変更一覧と差分を調べる。",
+          "text": "「ファイルの保存」で未保存の差分を見てから保存する。保存後もAのコミットは5個のままか確認しよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -243,7 +292,7 @@
         {
           "id": "practice-3",
           "actor": "moko",
-          "text": "変更を選択してBをコミット。履歴でAとBを確認し、出力が6個か実行する。",
+          "text": "「保存のコミット」で変更した作品ファイルを選び、B: 星6個・間隔60と記録。AとBが履歴に並ぶはずだよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -258,7 +307,22 @@
         {
           "id": "practice-4",
           "actor": "pura",
-          "text": "GitHubへの送信はしていない。編集・保存・選択・コミット・pushの行き先を図で指してみるね。",
+          "text": "Gキーのコードで6個を確認しよう。まだGitHubには送っていない。ここまでの記録は自分の端末だけにあるよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "push-definition",
+          "actor": "pura",
+          "text": "GitHubなどへコミットを送る操作はpush（プッシュ）と呼ぶよ。共有の詳しい手順は第12単元で扱うね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -294,7 +358,7 @@
         {
           "id": "explanation",
           "actor": "pura",
-          "text": "6個。作業ツリーは7個、コミットは6個。pushしても未コミットの7個は送られない。",
+          "text": "コミットは6個、今の保存済み作品は7個だね。記録を追加するまでは履歴の版は変わらないよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -339,7 +403,7 @@
         {
           "id": "takeaway",
           "actor": "moko",
-          "text": "終了時に確かめること：A=5/60、B=6/60、未送信。\n操作できなかった部分は未実施として記録するね。",
+          "text": "Aは5個、Bは6個。保存と記録を区別できたね。実際にできなかった部分は未実施と記録するよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",

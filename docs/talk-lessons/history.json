@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "いつ星の間隔が変わったか覚えてない。誰がどうして変えたのかな？",
+          "text": "星の間隔をいつ50にしたのか忘れちゃった。記録はたくさんあるけど、どうやって探すの？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "まず操作した後にどんな状態になってほしいか、予想してみよう。",
+          "text": "Gitの履歴を開いて、それぞれのコミットの説明や差分を調べよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "予想をメモして、操作した結果と比べてみるね。",
+          "text": "記録を調べるだけなら、今の作品を変更しなくてもいいんだよね？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,7 +80,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "履歴から変更の理由を調べ、現在の作品を変えずに過去版を開けます。",
+          "text": "そう。履歴には一つひとつのコミットが並び、誰が何を記録したかを調べられるよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -95,7 +95,7 @@
         {
           "id": "feature-0",
           "actor": "pura",
-          "text": "履歴にはコミットID、親、作者、説明などがある。IDは版を特定するための手掛かり。",
+          "text": "コミットには作者、メッセージ、コミットIDという版を区別する目印がある。IDは同じタイトルのコミットでも識別できるよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -110,7 +110,7 @@
         {
           "id": "feature-1",
           "actor": "moko",
-          "text": "メッセージが『直した』だけだと、何を直したか分からないね。",
+          "text": "メッセージが「直した」だけだったら、何を直したか分からないな。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -125,7 +125,37 @@
         {
           "id": "feature-2",
           "actor": "pura",
-          "text": "説明と親との差分、実行結果を組み合わせよう。コミットの状態とその親からの変更は違うよ。",
+          "text": "親コミットとの差分を読もう。親はその記録の元になった直前のコミットだよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "parent-question",
+          "actor": "moko",
+          "text": "AからB、BからCへつながっているから、Cの親がBなんだね。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "parent-answer",
+          "actor": "pura",
+          "text": "そうだね。Cそのものは6個・50の状態、BとCとの差分は間隔60から50への変更だよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -140,7 +170,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "自分でも試して、予想と同じか確かめたい！",
+          "text": "説明、差分、実行結果を合わせれば、いつ何が変わったか説明できるね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -161,7 +191,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "練習の開始状態：A=5/60→B=6/60→C=6/50のクリーンな練習履歴。作品は必ず複製し、会話と実際の操作を区別しよう。",
+          "text": "練習用ZIPの06-historyを別タブで開こう。A=5個・60、B=6個・60、C=6個・50の履歴があるよ。",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -173,6 +203,10 @@
             }
           },
           "links": [
+            {
+              "label": "練習用ZIPとフォルダ対応表",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-git/practice-guide.html"
+            },
             {
               "label": "この単元の詳しい操作と確認事項",
               "url": "index.html#chapter-06"
@@ -198,7 +232,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "Git履歴を開き、A・B・Cの順序を確認。",
+          "text": "Git履歴を開き、A・B・Cの順序を見よう。最新版はCだね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -213,7 +247,7 @@
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "BとCを選び、コミットIDとメッセージ、作者を読む。",
+          "text": "BとCを選び、それぞれのID・メッセージ・作者を読む。",
           "placement": {
             "pura": {
               "target": "editor.fileMenu",
@@ -228,7 +262,7 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "それぞれの差分で個数または間隔の変化を特定する。",
+          "text": "BはAとの差分、CはBとの差分を調べる。どちらが個数の変更で、どちらが間隔の変更かな？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -243,7 +277,7 @@
         {
           "id": "practice-3",
           "actor": "moko",
-          "text": "「この版を開く」でB=6/60、C=6/50を実行して比較。プレイヤーを閉じる。",
+          "text": "「この版を開く」でBとCを別プレイヤーに開き、Gキーのコードを実行して6個・60と6個・50を比べよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -258,7 +292,7 @@
         {
           "id": "practice-4",
           "actor": "pura",
-          "text": "現在のブランチ・先端のコミット・作業ツリーが変わらないことを確認するね。",
+          "text": "プレイヤーを閉じたら、元の作品はCのままで、履歴の先端も変わっていないか確かめる。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -309,7 +343,7 @@
         {
           "id": "caution-0",
           "actor": "pura",
-          "text": "履歴の閲覧、そこからブランチを作る、復元してコミットする、は別操作。",
+          "text": "昔の版を見る操作と復元は別だよ。履歴から調べるだけなら記録を増やさない。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -339,7 +373,7 @@
         {
           "id": "takeaway",
           "actor": "moko",
-          "text": "終了時に確かめること：HEADと作業ツリーを変えずにB/Cを比較。\n操作できなかった部分は未実施として記録するね。",
+          "text": "BとCを比較したけど、今の作品と履歴は変えなかったよ。できなければ実技は未実施と記録するね。",
           "placement": {
             "pura": {
               "target": "code.workspace",

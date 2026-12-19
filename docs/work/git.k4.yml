@@ -277,19 +277,19 @@ scenes:
         styles:
           - moko
         stableId: git-repository__want
-        text: SB3を開いたのに、Git履歴が空っぽだ。どこに記録するの？
+        text: 前の単元では昨日の作品を開けたね。今度は自分の作品でも履歴を作りたい！ でもSB3を開いてもGitの履歴がないよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-repository__clarify
-        text: まず操作した後にどんな状態になってほしいか、予想してみよう。
+        text: SB3は作品をひとまとめにして持ち運ぶファイルだね。Gitで履歴を管理するには、作品を置く場所を準備しよう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: git-repository__answer
-        text: 予想をメモして、操作した結果と比べてみるね。
+        text: 作品を置く場所？ どんな仕組みになっているの？
         waitFor: advance
     - goto: git-repository__feature
   git-repository__feature:
@@ -318,31 +318,43 @@ scenes:
         styles:
           - pura
         stableId: git-repository__capability
-        text: 作品フォルダを用意し、Gitで履歴を管理できるように設定できます。
+        text: その場所をリポジトリ（repository）と呼ぶよ。作品のファイルだけでなく、変更の記録も管理する場所なんだ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-repository__feature-0
-        text: リポジトリは作品の履歴を管理する場所。SB3はひとまとめの作品ファイル。作品フォルダではコードと素材を分けられる。
+        text: Plus Editorでは作品をフォルダに保存すると、コードと画像・音などの素材を別々のファイルとして扱えるよ。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        stableId: git-repository__what-init
+        text: フォルダに置けば自動で記録が始まるの？
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        stableId: git-repository__init-definition
+        text: 初期化という準備が必要だよ。Gitは .git という管理領域に履歴を保管する。初期化しただけではまだ作品の版は記録されないんだ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: git-repository__feature-1
-        text: GitHubのアカウントも今すぐ必要なの？
+        text: GitHubのアカウントがないとリポジトリは作れないの？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-repository__feature-2
-        text: Gitは手元だけでも使える。GitHubはリポジトリを共有するサービスの一つ。初期化とコミットも別だよ。
+        text: 自分の端末だけで作れるよ。これをローカルリポジトリと呼ぶんだ。GitHubへの共有は後の単元で試そう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: git-repository__how
-        text: 自分でも試して、予想と同じか確かめたい！
+        text: なるほど。まずは自分だけの記録場所を作るんだね。
         waitFor: advance
     - goto: git-repository__practice
   git-repository__practice:
@@ -371,37 +383,49 @@ scenes:
         styles:
           - pura
         stableId: git-repository__prepare
-        text: 練習の開始状態：星5個・間隔60の練習SB3と空のフォルダ。作品は必ず複製し、会話と実際の操作を区別しよう。
+        text: 練習用ZIPを展開して、02-uninitialized を選ぼう。これは星5個・間隔60の作品フォルダだけで、まだGitの履歴がない練習用コピーだよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-repository__practice-0
-        text: 別の練習用タブで講座用スプライトを含む作品を開き、空のフォルダに保存する。
+        text: 別のPlus Editorタブで「ファイル」から別の場所を開き、「フォルダを開く…」でこのフォルダを選ぼう。自分の作品フォルダは使わないでね。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: git-repository__practice-1
-        text: Git履歴の設定で新規リポジトリを準備。対応する外部Gitを使う場合は、練習フォルダで git init -b main を実行する。
+        text: ローカルGitの設定でリポジトリを初期化する。対応する外部Gitなら練習フォルダだけで git init -b main を実行できるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-repository__practice-2
-        text: リポジトリのルート、main、まだ履歴がないことを確認。既存の.gitを持つ作品は初期化し直さずに開いてね。
+        text: Gitの管理場所ができたか、対象のフォルダと履歴がまだ空であることを確認しよう。すでにGitの履歴があるフォルダは初期化し直さないよ。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        stableId: git-repository__main-definition
+        text: mainという名前も出てくるけど何？
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        stableId: git-repository__main-explain
+        text: mainは最初の記録の流れにつける名前だよ。最初のコミットを作るとそこから履歴が始まる。流れを分ける話は第8単元で学ぼう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: git-repository__practice-3
-        text: コミットの作者として練習用の名前とメールを設定する。公開するならnoreplyなど個人情報が露出しない設定を選ぼう。
+        text: 作者名とメールには練習用の架空名と example.invalid のアドレスを設定しよう。公開時の作者情報は別途確認してね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-repository__practice-4
-        text: 作者とGitHubへの接続アカウントは別だね。次は最初のコミットを作るよ。
+        text: Gitに記録する作者名は、GitHubのログイン名とは別だね。最初のコミットは次の単元で作ろう。
         waitFor: advance
     - goto: git-repository__more
   git-repository__more:
@@ -457,9 +481,7 @@ scenes:
         styles:
           - moko
         stableId: git-repository__takeaway
-        text: |-
-          終了時に確かめること：mainの空のリポジトリ、作者設定済み。
-          操作できなかった部分は未実施として記録するね。
+        text: 履歴を管理する場所と作者設定ができたよ。まだコミットはない。実際にできなかったら未実施と記録しよう。
         waitFor: advance
     - goto: git-snapshot__motivation
   git-snapshot__motivation:
@@ -488,19 +510,19 @@ scenes:
         styles:
           - moko
         stableId: git-snapshot__want
-        text: 星の個数を6に直して保存した。これでもう履歴に残ったよね？
+        text: 星の個数を5から6に直して保存したよ。これでGitの履歴にも6個が残ったのかな？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-snapshot__clarify
-        text: まず操作した後にどんな状態になってほしいか、予想してみよう。
+        text: 保存とGitの記録は別の操作なんだ。保存しただけでは、履歴の版は増えないよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: git-snapshot__answer
-        text: 予想をメモして、操作した結果と比べてみるね。
+        text: えっ、じゃあ保存とコミットは何が違うの？
         waitFor: advance
     - goto: git-snapshot__feature
   git-snapshot__feature:
@@ -529,31 +551,49 @@ scenes:
         styles:
           - pura
         stableId: git-snapshot__capability
-        text: 未保存の編集、保存済みのファイル、コミット、共有を区別できます。
+        text: 保存は今編集中の作品をファイルに書く操作。コミットは保存された内容をGitの履歴に新しい版として記録する操作だよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-snapshot__feature-0
-        text: 編集内容はまずエディターの中にある。保存すると作業ツリーのファイルになる。
+        text: ファイルに保存した今の作品を作業ツリーと呼ぶんだ。エディターでまだ保存していない編集は、作業ツリーにも反映されていないよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: git-snapshot__feature-1
-        text: じゃあコミットは差分だけを保存するの？
+        text: コミットは変更したところだけを記録するのかな？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-snapshot__feature-2
-        text: コミットは追跡対象の版を表す。差分は二つの状態を比べた結果。次に入れる内容を準備する領域がGitのindexで、Editorのコミット対象選択とは操作上の仕組みが異なる場合がある。
+        text: コミットはその時点の記録対象の作品全体の状態を表すよ。前の版と比べた違いは差分。その読み方は次の単元で試そう。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        stableId: git-snapshot__what-index
+        text: コミットする前に、どのファイルを記録するか選べるの？
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        stableId: git-snapshot__index-definition
+        text: 選べるよ。コマンドラインのGitでは次のコミットに入れる内容を置く領域をindex（インデックス）と呼ぶんだ。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        stableId: git-snapshot__selection-distinction
+        text: Plus Editorの「保存のコミット」は記録するファイルを選ぶ画面だよ。チェックしただけでGitのindexが変わるとは限らない。次に実際の差分を確かめよう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: git-snapshot__how
-        text: 自分でも試して、予想と同じか確かめたい！
+        text: 5個の版を残してから6個の版を作れば、両方とも調べられるね。
         waitFor: advance
     - goto: git-snapshot__practice
   git-snapshot__practice:
@@ -582,37 +622,43 @@ scenes:
         styles:
           - pura
         stableId: git-snapshot__prepare
-        text: 練習の開始状態：初期化済みの星5個・間隔60、コミットなし。作品は必ず複製し、会話と実際の操作を区別しよう。
+        text: 練習用ZIPの03-startを別タブで開こう。星5個・間隔60、Gitは初期化済みでコミットはまだないよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-snapshot__practice-0
-        text: 5個・60のコードを実行して確認し、ファイルを保存する。
+        text: Gキーのコードを実行して個数5・間隔60を確認し、停止して保存しよう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: git-snapshot__practice-1
-        text: 「保存のコミット」で基準版Aを記録。次に個数を6へ変更するが、まだ保存しない。
+        text: "ローカルGitの「保存のコミット」で必要な作品ファイルを選び、A: 星5個・間隔60と記録。個数を6に直して、まだ保存せず変更を見てね。"
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-snapshot__practice-2
-        text: 未保存の表示を見てから「ファイルの保存」。保存後の変更一覧と差分を調べる。
+        text: 「ファイルの保存」で未保存の差分を見てから保存する。保存後もAのコミットは5個のままか確認しよう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: git-snapshot__practice-3
-        text: 変更を選択してBをコミット。履歴でAとBを確認し、出力が6個か実行する。
+        text: "「保存のコミット」で変更した作品ファイルを選び、B: 星6個・間隔60と記録。AとBが履歴に並ぶはずだよ。"
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-snapshot__practice-4
-        text: GitHubへの送信はしていない。編集・保存・選択・コミット・pushの行き先を図で指してみるね。
+        text: Gキーのコードで6個を確認しよう。まだGitHubには送っていない。ここまでの記録は自分の端末だけにあるよ。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        stableId: git-snapshot__push-definition
+        text: GitHubなどへコミットを送る操作はpush（プッシュ）と呼ぶよ。共有の詳しい手順は第12単元で扱うね。
         waitFor: advance
     - goto: git-snapshot__more
   git-snapshot__more:
@@ -649,7 +695,7 @@ scenes:
         styles:
           - pura
         stableId: git-snapshot__explanation
-        text: 6個。作業ツリーは7個、コミットは6個。pushしても未コミットの7個は送られない。
+        text: コミットは6個、今の保存済み作品は7個だね。記録を追加するまでは履歴の版は変わらないよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -668,9 +714,7 @@ scenes:
         styles:
           - moko
         stableId: git-snapshot__takeaway
-        text: |-
-          終了時に確かめること：A=5/60、B=6/60、未送信。
-          操作できなかった部分は未実施として記録するね。
+        text: Aは5個、Bは6個。保存と記録を区別できたね。実際にできなかった部分は未実施と記録するよ。
         waitFor: advance
     - goto: git-diff__motivation
   git-diff__motivation:
@@ -699,19 +743,19 @@ scenes:
         styles:
           - moko
         stableId: git-diff__want
-        text: 星の間隔だけを変えたつもりなのに、背景にも変更があるみたい。
+        text: 星の間隔を60から50にしたよ。でも背景にも何か変化があったかもしれない。全部覚えていられないな。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-diff__clarify
-        text: まず操作した後にどんな状態になってほしいか、予想してみよう。
+        text: 前のコミットと今の作品を比較してみよう。何が変わったかを差分と呼ぶんだ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: git-diff__answer
-        text: 予想をメモして、操作した結果と比べてみるね。
+        text: 差分を見れば変更した場所が分かるんだね。どうやって読むの？
         waitFor: advance
     - goto: git-diff__feature
   git-diff__feature:
@@ -740,31 +784,55 @@ scenes:
         styles:
           - pura
         stableId: git-diff__capability
-        text: 状態一覧と差分、実行結果から意図した変更と余計な変更を見分けられます。
+        text: Gitには差分を調べるdiff（ディフ）という機能があるよ。Plus EditorのローカルGitではブロックや素材の変更も調べられる。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-diff__feature-0
-        text: 状態一覧は変更のある対象、diffは具体的な違い。まず比較元がHEADなのか保存前なのか確かめよう。
+        text: 状態一覧は変更されたファイルの名前や種類、差分は具体的にどこが変わったかを示すよ。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        stableId: git-diff__diff-symbol
+        text: テキストの差分にプラスとマイナスがあるのは？
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        stableId: git-diff__diff-symbol-explain
+        text: 追加された行と削除された行の印だよ。ブロックなら追加・削除・引数の変化、素材ならプレビューなどで違いを確かめる。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: git-diff__feature-1
-        text: プラスとマイナスの行だけでなく、ブロックや素材でも見比べられる？
+        text: 何と何を比べているかはどこで分かるの？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-diff__feature-2
-        text: できるよ。ブロックの引数、追加や削除、画像・音のプレビューを読もう。差分が小さくても動作は別に確かめる。
+        text: 最後の記録を指すHEADと、未保存の編集や保存済みのファイルを比べる場合がある。比較元と比較先を画面で確かめよう。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        stableId: git-diff__head-question
+        text: HEAD（ヘッド）って、最新の記録の目印なの？
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        stableId: git-diff__head-explain
+        text: 普段は今の作業の流れを指す目印で、その先のコミットが比較元になるよ。ブランチを学ぶ第8単元でもう一度出てくるよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: git-diff__how
-        text: 自分でも試して、予想と同じか確かめたい！
+        text: 数値だけでなく画像や音の変更も、作品を動かすことと合わせて確認しよう。
         waitFor: advance
     - goto: git-diff__practice
   git-diff__practice:
@@ -793,37 +861,37 @@ scenes:
         styles:
           - pura
         stableId: git-diff__prepare
-        text: 練習の開始状態：B=6個・60のクリーンな練習作品。作品は必ず複製し、会話と実際の操作を区別しよう。
+        text: 練習用ZIPの04-historyを別タブで開こう。B=6個・間隔60が最新版で、まだ変更はないよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-diff__practice-0
-        text: 講座用スプライトのGのかたまりで、個数6・間隔60を確認する。
+        text: Gキーのコードで6個・間隔60を確かめ、停止する。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: git-diff__practice-1
-        text: 間隔だけ50へ変更し、背景に別の小さな線を追加。保存前に状態一覧を見る。
+        text: 間隔の引数を50に変更する。背景も小さく編集してみよう。まだ保存しないよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-diff__practice-2
-        text: Gitパネルの「ファイルの保存」でブロック差分を表示し、保存する。
+        text: ローカルGitの「ファイルの保存」で、未保存のブロックや背景の差分を見てから保存する。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: git-diff__practice-3
-        text: 「保存のコミット」の差分で引数の60→50と背景の変更を別々に確認する。
+        text: 「保存のコミット」の差分で60から50になった引数と背景の変更を読む。まだコミットしないよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-diff__practice-4
-        text: 6個・50で動くか確かめ、間隔変更と別作業を記録用に分けるね。
+        text: 6個・50の動作を確認。間隔を変える目的と背景を変える目的が別であることをメモしよう。
         waitFor: advance
     - goto: git-diff__more
   git-diff__more:
@@ -866,22 +934,20 @@ scenes:
         styles:
           - pura
         stableId: git-diff__caution-0
-        text: 外部変更を読み込む前に未保存の編集との比較を行う。どちらかを捨てる選択は内容を確認してから。
+        text: 外部ファイルの変更を読み込む前にも、未保存の編集を失わないか確かめよう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: git-diff__caution-1
-        text: 意図、実際の差分、実行結果を一言ずつ説明しよう。
+        text: 二つの変更が同じ作品ファイルに入ることもあるね。ファイル単位の選択では分けられない場合があるんだ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: git-diff__takeaway
-        text: |-
-          終了時に確かめること：間隔50と背景変更を未コミットで残す。
-          操作できなかった部分は未実施として記録するね。
+        text: 狙った変更とそれ以外を見分けたよ。ここでは未コミットのまま。次は独立した練習コピーを使うね。
         waitFor: advance
     - goto: git-stage__motivation
   git-stage__motivation:
@@ -910,19 +976,19 @@ scenes:
         styles:
           - moko
         stableId: git-stage__want
-        text: 間隔の変更と描きかけの背景を一緒にコミットしちゃいそう。
+        text: 星の間隔を変える作業と、まだ使っていない背景案を作る作業があるよ。まとめてコミットしちゃってもいい？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-stage__clarify
-        text: まず操作した後にどんな状態になってほしいか、予想してみよう。
+        text: 後から変更の理由が分かるように、目的ごとに記録を分けると便利なんだ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: git-stage__answer
-        text: 予想をメモして、操作した結果と比べてみるね。
+        text: でも、どの変更をコミットに入れるかどうやって決めるの？
         waitFor: advance
     - goto: git-stage__feature
   git-stage__feature:
@@ -951,31 +1017,43 @@ scenes:
         styles:
           - pura
         stableId: git-stage__capability
-        text: 必要な変更を選び、一つの目的として説明・検証できる記録を作れます。
+        text: コミットするファイルを選ぶことができるよ。ひとつの目的として説明できて、動作も確かめられるまとまりにしよう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-stage__feature-0
-        text: コミットは行数競争ではない。ひとつの目的として理解して動作を確かめられる範囲を選ぼう。
+        text: 例えば星の間隔を調整する記録と、別の背景を考える記録は分けられるね。小さければ何でもいいというわけじゃないよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: git-stage__feature-1
-        text: コードだけ選べばいつもいいの？
+        text: だったらコードだけ選べばいつもいいの？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-stage__feature-2
-        text: 必要な画像などの関連素材は含める。CLIのindexとEditorの選択画面は区別し、実際に入る差分をコミット直前に読もう。
+        text: コードが使う新しい画像や音など、動作に必要な素材は一緒に入れよう。実際に含まれる差分を読むのが大切だよ。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        stableId: git-stage__what-stage
+        text: Gitのステージって何なの？
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        stableId: git-stage__stage-definition
+        text: コマンドラインで次のコミットに入れる内容をindexに準備することをステージと呼ぶよ。Plus Editorの記録対象チェックはUI上の選択で、チェックだけでindexが変わるわけではないよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: git-stage__how
-        text: 自分でも試して、予想と同じか確かめたい！
+        text: 使っていない背景案なら、今回は記録せず手元に残せそうだね。
         waitFor: advance
     - goto: git-stage__practice
   git-stage__practice:
@@ -1004,37 +1082,43 @@ scenes:
         styles:
           - pura
         stableId: git-stage__prepare
-        text: 練習の開始状態：B=6/60、間隔50と無関係な背景変更が保存済み。作品は必ず複製し、会話と実際の操作を区別しよう。
+        text: 練習用ZIPの05-selectを別タブで開こう。Bの後の間隔50のコードと、まだ作品で使わない別ファイル background-draft.svg が保存済みだよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-stage__practice-0
-        text: 保存済みのコードと背景の差分を確認する。
+        text: 「保存のコミット」を開き、ファイル単位の一覧と各差分を確認する。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: git-stage__practice-1
-        text: 「保存のコミット」で間隔変更を選び、描きかけの背景は選択から外す。
+        text: 間隔50の変更が入った project.source.json を選び、背景案の background-draft.svg は選ばない。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-stage__practice-2
-        text: ファイル単位一覧で依存する素材がないか読む。選んだ差分をもう一度確認する。
+        text: 必要な素材が他にも変更されていないか読み、選んだファイルと差分を確認する。今のチェックがindexそのものとは限らないよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: git-stage__practice-3
-        text: 何のために50にしたか、確認したことを説明に書き、Cとしてコミットする。
+        text: 星が重ならないよう間隔を50に変更、というメッセージを入力してコミットしよう。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        stableId: git-stage__commit-message
+        text: このメッセージは、後で履歴を読む人への説明なんだね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-stage__practice-4
-        text: 履歴のCの差分を読み、背景変更が手元に残っているか確認。別コピーで必要素材の選択も試すね。
+        text: 新しいCの内容が6個・50か調べ、背景案がコミットされず手元に残っているか確認しよう。
         waitFor: advance
     - goto: git-stage__more
   git-stage__more:
@@ -1077,7 +1161,7 @@ scenes:
         styles:
           - pura
         stableId: git-stage__caution-0
-        text: CLIではステージ後の追加編集は未ステージになり得る。Editorでも記録直前に選択した差分を確認。背景は別コミットか別コピーで保管してね。
+        text: ファイル単位の選択では同じファイルに混ざった変更を分けられないことがある。無理に選ばず別作業として整理してから記録しよう。
         waitFor: advance
     - Moko.say:
         styles:
@@ -1090,9 +1174,7 @@ scenes:
         styles:
           - moko
         stableId: git-stage__takeaway
-        text: |-
-          終了時に確かめること：C=6/50、背景変更は未コミット。
-          操作できなかった部分は未実施として記録するね。
+        text: Cには間隔の変更だけが入り、未使用の背景案は手元に残る。実際にできなければ未実施と記録するよ。
         waitFor: advance
     - goto: git-history__motivation
   git-history__motivation:
@@ -1121,19 +1203,19 @@ scenes:
         styles:
           - moko
         stableId: git-history__want
-        text: いつ星の間隔が変わったか覚えてない。誰がどうして変えたのかな？
+        text: 星の間隔をいつ50にしたのか忘れちゃった。記録はたくさんあるけど、どうやって探すの？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-history__clarify
-        text: まず操作した後にどんな状態になってほしいか、予想してみよう。
+        text: Gitの履歴を開いて、それぞれのコミットの説明や差分を調べよう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: git-history__answer
-        text: 予想をメモして、操作した結果と比べてみるね。
+        text: 記録を調べるだけなら、今の作品を変更しなくてもいいんだよね？
         waitFor: advance
     - goto: git-history__feature
   git-history__feature:
@@ -1162,31 +1244,43 @@ scenes:
         styles:
           - pura
         stableId: git-history__capability
-        text: 履歴から変更の理由を調べ、現在の作品を変えずに過去版を開けます。
+        text: そう。履歴には一つひとつのコミットが並び、誰が何を記録したかを調べられるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-history__feature-0
-        text: 履歴にはコミットID、親、作者、説明などがある。IDは版を特定するための手掛かり。
+        text: コミットには作者、メッセージ、コミットIDという版を区別する目印がある。IDは同じタイトルのコミットでも識別できるよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: git-history__feature-1
-        text: メッセージが『直した』だけだと、何を直したか分からないね。
+        text: メッセージが「直した」だけだったら、何を直したか分からないな。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-history__feature-2
-        text: 説明と親との差分、実行結果を組み合わせよう。コミットの状態とその親からの変更は違うよ。
+        text: 親コミットとの差分を読もう。親はその記録の元になった直前のコミットだよ。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        stableId: git-history__parent-question
+        text: AからB、BからCへつながっているから、Cの親がBなんだね。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        stableId: git-history__parent-answer
+        text: そうだね。Cそのものは6個・50の状態、BとCとの差分は間隔60から50への変更だよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: git-history__how
-        text: 自分でも試して、予想と同じか確かめたい！
+        text: 説明、差分、実行結果を合わせれば、いつ何が変わったか説明できるね。
         waitFor: advance
     - goto: git-history__practice
   git-history__practice:
@@ -1215,37 +1309,37 @@ scenes:
         styles:
           - pura
         stableId: git-history__prepare
-        text: 練習の開始状態：A=5/60→B=6/60→C=6/50のクリーンな練習履歴。作品は必ず複製し、会話と実際の操作を区別しよう。
+        text: 練習用ZIPの06-historyを別タブで開こう。A=5個・60、B=6個・60、C=6個・50の履歴があるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-history__practice-0
-        text: Git履歴を開き、A・B・Cの順序を確認。
+        text: Git履歴を開き、A・B・Cの順序を見よう。最新版はCだね。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: git-history__practice-1
-        text: BとCを選び、コミットIDとメッセージ、作者を読む。
+        text: BとCを選び、それぞれのID・メッセージ・作者を読む。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-history__practice-2
-        text: それぞれの差分で個数または間隔の変化を特定する。
+        text: BはAとの差分、CはBとの差分を調べる。どちらが個数の変更で、どちらが間隔の変更かな？
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: git-history__practice-3
-        text: 「この版を開く」でB=6/60、C=6/50を実行して比較。プレイヤーを閉じる。
+        text: 「この版を開く」でBとCを別プレイヤーに開き、Gキーのコードを実行して6個・60と6個・50を比べよう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-history__practice-4
-        text: 現在のブランチ・先端のコミット・作業ツリーが変わらないことを確認するね。
+        text: プレイヤーを閉じたら、元の作品はCのままで、履歴の先端も変わっていないか確かめる。
         waitFor: advance
     - goto: git-history__more
   git-history__more:
@@ -1288,7 +1382,7 @@ scenes:
         styles:
           - pura
         stableId: git-history__caution-0
-        text: 履歴の閲覧、そこからブランチを作る、復元してコミットする、は別操作。
+        text: 昔の版を見る操作と復元は別だよ。履歴から調べるだけなら記録を増やさない。
         waitFor: advance
     - Moko.say:
         styles:
@@ -1301,9 +1395,7 @@ scenes:
         styles:
           - moko
         stableId: git-history__takeaway
-        text: |-
-          終了時に確かめること：HEADと作業ツリーを変えずにB/Cを比較。
-          操作できなかった部分は未実施として記録するね。
+        text: BとCを比較したけど、今の作品と履歴は変えなかったよ。できなければ実技は未実施と記録するね。
         waitFor: advance
     - goto: git-recovery__motivation
   git-recovery__motivation:
@@ -1332,19 +1424,19 @@ scenes:
         styles:
           - moko
         stableId: git-recovery__want
-        text: 星を7個にしたけど間違いだった。とにかく『戻す』ボタンを押せばいい？
+        text: 試しに星を7個にしたけど、やっぱり戻したい。どの「戻す」操作でも同じなのかな？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-recovery__clarify
-        text: まず操作した後にどんな状態になってほしいか、予想してみよう。
+        text: どこまで記録したかによって戻し方が違うよ。まず今の変更が未保存なのか、保存済みなのか、コミット済みなのかを調べよう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: git-recovery__answer
-        text: 予想をメモして、操作した結果と比べてみるね。
+        text: 未保存なら取り消し、記録済みなら昔の版を選ぶということ？
         waitFor: advance
     - goto: git-recovery__feature
   git-recovery__feature:
@@ -1373,31 +1465,43 @@ scenes:
         styles:
           - pura
         stableId: git-recovery__capability
-        text: 変更の状態を調べ、履歴を消さずに適切な回復操作を選べます。
+        text: そう。まだ保存していない編集は通常の取り消しで戻せることがある。保存済みなら差分を読んで、直したい内容を編集して保存しよう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-recovery__feature-0
-        text: 何をどこまで戻すのかを先に確認。未保存ならUndo、保存済みなら差分を読んで直す。選択対象の解除とファイルの削除は別。
+        text: コミットする対象を選び間違えただけなら選択を外す。作品のファイルを削除することとは違うよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: git-recovery__feature-1
-        text: 前のコミットに戻るのと、特定の変更だけ打ち消すのも別？
+        text: 昔の版に戻すことと、ひとつの変更だけを打ち消すことは違うの？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-recovery__feature-2
-        text: 復元は選んだ作品の状態を新しいコミットに記録する。revertは指定コミットの変更を打ち消す新しいコミット。競合することもある。
+        text: 昔の版の復元はその作品の内容を新しいコミットに記録する操作。昔の履歴は消さないよ。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        stableId: git-recovery__revert-definition
+        text: 外部Gitにはrevert（リバート）という、指定したコミットの変更を打ち消す新しいコミットを作る方法もあるよ。元の版全体を復元するのとは違うんだ。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        stableId: git-recovery__revert-warning
+        text: 変更の打ち消しが他の変更とぶつかることもあるから、いきなり共有先では試さないよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: git-recovery__how
-        text: 自分でも試して、予想と同じか確かめたい！
+        text: どの段階の変更を戻すのか、予想してから操作しよう。
         waitFor: advance
     - goto: git-recovery__practice
   git-recovery__practice:
@@ -1426,37 +1530,37 @@ scenes:
         styles:
           - pura
         stableId: git-recovery__prepare
-        text: 練習の開始状態：A→B→Cの練習コピー、未保存・保存済みのケース。作品は必ず複製し、会話と実際の操作を区別しよう。
+        text: 練習用ZIPの07-recoveryを別タブで開こう。A→B→C（6個・50）まで記録され、ほかの作業がない使い捨てコピーだよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-recovery__practice-0
-        text: 使い捨てコピーで7個へ変更、保存前にUndo。次に保存後の差分を確認し、値を直して保存する。
+        text: 7個へ編集して、保存前に取り消す。次に保存した場合は差分を確認して6個へ直し、保存する。作業状態に余計な変更が残ったら復元を中断し、最初のZIPから新しいコピーを準備しよう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: git-recovery__practice-1
-        text: コミット対象を選び間違えたら選択解除して確認。未コミットの別作業は退避または意味のある一時記録にする。
+        text: コミット対象を選び間違えたらチェックだけ外そう。別作業があれば別のコピーに保管して、復元を進めない。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-recovery__practice-2
-        text: Cの履歴からBの「この版に戻す…」を開いて対象の追加・変更・削除を読む。一度キャンセルして状態が変わらないか確認。
+        text: 最新Cの状態で履歴のBの操作メニューから「この版に戻す…」を選ぶ。変更対象を読み、一度キャンセルしてCのままか確かめよう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: git-recovery__practice-3
-        text: 未保存・未コミットがない練習コピーで「復元してコミット」し、再読込。再び6個・60を確認する。
+        text: 保存されていない編集や未コミットの変更がないことを確かめ、復元を確定する。必要に応じて再読込し、Gキーのコードが6個・60になったことを実行して確認しよう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-recovery__practice-4
-        text: Cの履歴が残り新しいRが作られたか調べる。共有先には送っていないね。
+        text: 履歴を開いてCが残り、その後に新しいRができたかを見る。共有先へは自動で送られないよ。
         waitFor: advance
     - goto: git-recovery__more
   git-recovery__more:
@@ -1499,7 +1603,7 @@ scenes:
         styles:
           - pura
         stableId: git-recovery__caution-0
-        text: 未保存や未コミットの作業を失う危険がある操作は中止。漏えいした秘密は復元やrevertだけでは消えないので失効・再発行が必要。
+        text: 未保存・未コミットの別作業があるなら中止して保護しよう。復元やrevertは秘密が記録された過去の履歴そのものを消す操作ではないよ。
         waitFor: advance
     - Moko.say:
         styles:
@@ -1512,9 +1616,7 @@ scenes:
         styles:
           - moko
         stableId: git-recovery__takeaway
-        text: |-
-          終了時に確かめること：Cの後にR=6/60を作成、過去履歴保持。
-          操作できなかった部分は未実施として記録するね。
+        text: Cの後にR=6個・60ができ、過去の履歴が残る。再読込・動作まで確認できなければ未実施と記録するね。
         waitFor: advance
     - goto: git-branch__motivation
   git-branch__motivation:

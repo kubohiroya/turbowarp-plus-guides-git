@@ -40,19 +40,19 @@ scenes:
       styles:
       - moko
       stableId: want
-      text: 星の間隔だけを変えたつもりなのに、背景にも変更があるみたい。
+      text: "星の間隔を60から50にしたよ。でも背景にも何か変化があったかもしれない。全部覚えていられないな。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       stableId: clarify
-      text: まず操作した後にどんな状態になってほしいか、予想してみよう。
+      text: "前のコミットと今の作品を比較してみよう。何が変わったかを差分と呼ぶんだ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       stableId: answer
-      text: 予想をメモして、操作した結果と比べてみるね。
+      text: "差分を見れば変更した場所が分かるんだね。どうやって読むの？"
       waitFor: advance
   - goto: feature
   feature:
@@ -87,31 +87,55 @@ scenes:
       styles:
       - pura
       stableId: capability
-      text: 状態一覧と差分、実行結果から意図した変更と余計な変更を見分けられます。
+      text: "Gitには差分を調べるdiff（ディフ）という機能があるよ。Plus EditorのローカルGitではブロックや素材の変更も調べられる。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       stableId: feature-0
-      text: 状態一覧は変更のある対象、diffは具体的な違い。まず比較元がHEADなのか保存前なのか確かめよう。
+      text: "状態一覧は変更されたファイルの名前や種類、差分は具体的にどこが変わったかを示すよ。"
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: diff-symbol
+      text: "テキストの差分にプラスとマイナスがあるのは？"
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: diff-symbol-explain
+      text: "追加された行と削除された行の印だよ。ブロックなら追加・削除・引数の変化、素材ならプレビューなどで違いを確かめる。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       stableId: feature-1
-      text: プラスとマイナスの行だけでなく、ブロックや素材でも見比べられる？
+      text: "何と何を比べているかはどこで分かるの？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       stableId: feature-2
-      text: できるよ。ブロックの引数、追加や削除、画像・音のプレビューを読もう。差分が小さくても動作は別に確かめる。
+      text: "最後の記録を指すHEADと、未保存の編集や保存済みのファイルを比べる場合がある。比較元と比較先を画面で確かめよう。"
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: head-question
+      text: "HEAD（ヘッド）って、最新の記録の目印なの？"
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: head-explain
+      text: "普段は今の作業の流れを指す目印で、その先のコミットが比較元になるよ。ブランチを学ぶ第8単元でもう一度出てくるよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       stableId: how
-      text: 自分でも試して、予想と同じか確かめたい！
+      text: "数値だけでなく画像や音の変更も、作品を動かすことと合わせて確認しよう。"
       waitFor: advance
   - goto: practice
   practice:
@@ -146,37 +170,37 @@ scenes:
       styles:
       - pura
       stableId: prepare
-      text: 練習の開始状態：B=6個・60のクリーンな練習作品。作品は必ず複製し、会話と実際の操作を区別しよう。
+      text: "練習用ZIPの04-historyを別タブで開こう。B=6個・間隔60が最新版で、まだ変更はないよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       stableId: practice-0
-      text: 講座用スプライトのGのかたまりで、個数6・間隔60を確認する。
+      text: "Gキーのコードで6個・間隔60を確かめ、停止する。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       stableId: practice-1
-      text: 間隔だけ50へ変更し、背景に別の小さな線を追加。保存前に状態一覧を見る。
+      text: "間隔の引数を50に変更する。背景も小さく編集してみよう。まだ保存しないよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       stableId: practice-2
-      text: Gitパネルの「ファイルの保存」でブロック差分を表示し、保存する。
+      text: "ローカルGitの「ファイルの保存」で、未保存のブロックや背景の差分を見てから保存する。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       stableId: practice-3
-      text: 「保存のコミット」の差分で引数の60→50と背景の変更を別々に確認する。
+      text: "「保存のコミット」の差分で60から50になった引数と背景の変更を読む。まだコミットしないよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       stableId: practice-4
-      text: 6個・50で動くか確かめ、間隔変更と別作業を記録用に分けるね。
+      text: "6個・50の動作を確認。間隔を変える目的と背景を変える目的が別であることをメモしよう。"
       waitFor: advance
   - goto: more
   more:
@@ -225,22 +249,20 @@ scenes:
       styles:
       - pura
       stableId: caution-0
-      text: 外部変更を読み込む前に未保存の編集との比較を行う。どちらかを捨てる選択は内容を確認してから。
+      text: "外部ファイルの変更を読み込む前にも、未保存の編集を失わないか確かめよう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       stableId: caution-1
-      text: 意図、実際の差分、実行結果を一言ずつ説明しよう。
+      text: "二つの変更が同じ作品ファイルに入ることもあるね。ファイル単位の選択では分けられない場合があるんだ。"
       waitFor: advance
   - Moko.setSkin: MokoCelebrate
   - Moko.say:
       styles:
       - moko
       stableId: takeaway
-      text: '終了時に確かめること：間隔50と背景変更を未コミットで残す。
-
-        操作できなかった部分は未実施として記録するね。'
+      text: "狙った変更とそれ以外を見分けたよ。ここでは未コミットのまま。次は独立した練習コピーを使うね。"
       waitFor: advance
 bubbleStyles:
   pura:
