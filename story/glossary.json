@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "note": "索引の正本。course は講座の中でその用語を説明するセリフ（単元IDとstableId）、guide は機能ガイドの節です。match は本文から用語を見つける正規表現で、先頭から順に試します。",
+  "scope": {
+    "units": ["git-history-intro", "git-repository", "git-snapshot"]
+  },
+  "guideBase": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/",
+  "terms": [
+    {
+      "id": "git", "term": "Git", "reading": "ぎっと", "match": ["Git(?!Hub)"],
+      "definition": "作品の変更を記録し、前の状態と比べたり取り戻したりできる道具。自分の端末だけでも使えます。",
+      "course": {"unit": "git-history-intro", "line": "git-definition"},
+      "guide": [{"page": "git", "anchor": "local-git", "label": "11.3 ローカルGitで変更と履歴を確かめる"}]
+    },
+    {
+      "id": "version-control", "term": "バージョン管理", "reading": "ばーじょんかんり", "match": ["バージョン管理"],
+      "definition": "変更を記録して、前の状態と比べたり取り戻したりできるようにする仕組み。Gitはそのための道具です。",
+      "course": {"unit": "git-history-intro", "line": "git-definition"}
+    },
+    {
+      "id": "github", "term": "GitHub", "reading": "ぎっとはぶ", "match": ["GitHub"],
+      "definition": "Gitの記録を仲間と共有できるインターネット上のサービス。Gitそのものとは別のものです。",
+      "course": {"unit": "git-history-intro", "line": "git-local"},
+      "guide": [{"page": "github", "anchor": "", "label": "12. GitHubで共同作業する"}]
+    },
+    {
+      "id": "version", "term": "版", "reading": "はん", "match": ["(?<![最終過去])版(?!権)"],
+      "definition": "Gitで記録した一つ一つの作品の状態。",
+      "course": {"unit": "git-history-intro", "line": "capability"}
+    },
+    {
+      "id": "history", "term": "履歴", "reading": "りれき", "match": ["履歴"],
+      "definition": "記録した版を古い順に並べたもの。Plus Editorでは左の「Git 履歴」で一覧できます。",
+      "course": {"unit": "git-history-intro", "line": "capability"},
+      "guide": [{"page": "git", "anchor": "local-git", "label": "11.3 ローカルGitで変更と履歴を確かめる"}]
+    },
+    {
+      "id": "commit", "term": "コミット", "reading": "こみっと", "match": ["コミット"],
+      "definition": "保存した作品の状態を、Gitの履歴に新しい版として記録すること。記録された版そのものもコミットと呼びます。",
+      "course": {"unit": "git-history-intro", "line": "feature-0"},
+      "guide": [{"page": "git", "anchor": "local-git", "label": "11.3 ローカルGitで変更と履歴を確かめる（保存のコミット）"}]
+    },
+    {
+      "id": "player", "term": "プレイヤー", "reading": "ぷれいやー", "match": ["プレイヤー"],
+      "definition": "作品を編集せずに動かして見るための画面。「この版を開く」は選んだ版をプレイヤーで開き、編集中の作品は変えません。",
+      "course": {"unit": "git-history-intro", "line": "feature-2"},
+      "guide": [{"page": "git", "anchor": "local-git", "label": "11.3 ローカルGitで変更と履歴を確かめる（この版を開く）"}]
+    },
+    {
+      "id": "restore", "term": "復元（この版に戻す）", "reading": "ふくげん", "match": ["復元", "この版に戻す"],
+      "definition": "過去の版の内容を、今の作品に新しいコミットとして記録し直すこと。過去の版も今までの版も消えません。",
+      "course": {"unit": "git-history-intro", "line": "feature-restore"},
+      "guide": [{"page": "git", "anchor": "local-git", "label": "11.3 ローカルGitで変更と履歴を確かめる（この版に戻す…）"}]
+    },
+    {
+      "id": "sb3", "term": "SB3", "reading": "えすびーすりー", "match": ["SB3"],
+      "definition": "作品のコード・画像・音などを一つにまとめて持ち運ぶファイル。Gitの履歴は入っていません。",
+      "course": {"unit": "git-repository", "line": "clarify"},
+      "guide": [{"page": "open", "anchor": "", "label": "1. 作品を開き、拡張を準備する"}]
+    },
+    {
+      "id": "repository", "term": "リポジトリ", "reading": "りぽじとり", "match": ["リポジトリ"],
+      "definition": "作品のファイルと、その変更の記録（履歴）をまとめて管理する場所。",
+      "course": {"unit": "git-repository", "line": "capability"},
+      "guide": [{"page": "git", "anchor": "local-git", "label": "11.3 ローカルGitで変更と履歴を確かめる（リポジトリの構成）"}]
+    },
+    {
+      "id": "project-folder", "term": "作品フォルダ", "reading": "さくひんふぉるだ", "match": ["作品フォルダ"],
+      "definition": "作品をSB3にまとめずに、コードと素材を別々のファイルとして置いたフォルダ。Gitで管理できます。",
+      "course": {"unit": "git-repository", "line": "feature-0"},
+      "guide": [{"page": "git", "anchor": "project-folder", "label": "11.2 作品フォルダを開いて保存する"}]
+    },
+    {
+      "id": "init", "term": "初期化", "reading": "しょきか", "match": ["(?<!未)初期化"],
+      "definition": "フォルダにGitの管理領域（.git）を作り、履歴を記録できる状態にする準備。初期化しただけでは版はまだ記録されません。",
+      "course": {"unit": "git-repository", "line": "init-definition"}
+    },
+    {
+      "id": "local-repository", "term": "ローカルリポジトリ", "reading": "ろーかるりぽじとり", "match": ["ローカルリポジトリ"],
+      "definition": "自分の端末の中にあるリポジトリ。GitHubのアカウントがなくても作れます。",
+      "course": {"unit": "git-repository", "line": "feature-2"},
+      "guide": [{"page": "git", "anchor": "local-git", "label": "11.3 ローカルGitで変更と履歴を確かめる"}]
+    },
+    {
+      "id": "external-git", "term": "外部Git", "reading": "がいぶぎっと", "match": ["外部Git"],
+      "definition": "Plus Editorの外で、git コマンドなどで操作するGit。エディターの中の「ローカル Git」と同じリポジトリを扱えます。",
+      "course": {"unit": "git-repository", "line": "practice-1"},
+      "guide": [{"page": "git", "anchor": "external-changes", "label": "フォルダが外で変わったとき"}]
+    },
+    {
+      "id": "main", "term": "main", "reading": "めいん", "match": ["main"],
+      "definition": "最初の記録の流れ（ブランチ）に付ける名前。",
+      "course": {"unit": "git-repository", "line": "main-explain"},
+      "guide": [{"page": "git", "anchor": "local-git", "label": "11.3 ローカルGitで変更と履歴を確かめる（ブランチ名のボタン）"}]
+    },
+    {
+      "id": "author", "term": "作者名とメール", "reading": "さくしゃめいとめーる", "match": ["作者名", "作者設定", "作者情報"],
+      "definition": "Gitがコミットごとに記録する「誰が記録したか」の情報。GitHubのログイン名とは別に設定します。",
+      "course": {"unit": "git-repository", "line": "practice-3"}
+    },
+    {
+      "id": "published-editor", "term": "公開版とGitHub接続付きのエディター", "reading": "こうかいばん", "match": ["公開版", "GitHub接続付きのエディター"],
+      "definition": "GitHub Pagesで公開しているWeb版のPlus Editorを「公開版」、GitHubへの接続を設定したWeb版や対応するDesktop版を「GitHub接続付きのエディター」と呼びます。使える機能が違います。",
+      "course": {"unit": "git-repository", "line": "caution-0"},
+      "guide": [{"page": "", "anchor": "", "label": "機能ガイドの冒頭（用語の約束）"}]
+    },
+    {
+      "id": "working-tree", "term": "作業ツリー", "reading": "さぎょうつりー", "match": ["作業ツリー"],
+      "definition": "ファイルに保存した今の作品。エディターでまだ保存していない編集は含まれません。",
+      "course": {"unit": "git-snapshot", "line": "feature-0"}
+    },
+    {
+      "id": "diff", "term": "差分", "reading": "さぶん", "match": ["差分"],
+      "definition": "二つの版（または保存前と保存後）を比べたときの違い。",
+      "course": {"unit": "git-snapshot", "line": "feature-2"},
+      "guide": [{"page": "git", "anchor": "block-diff", "label": "11.4 作品の変更をブロックで比べる"}]
+    },
+    {
+      "id": "index", "term": "index（インデックス）", "reading": "いんでっくす", "match": ["index(?!\\.)", "インデックス"],
+      "definition": "外部Gitで、次のコミットに入れる内容を置いておく領域。Plus Editorの「保存のコミット」でファイルを選ぶ操作とは別のものです。",
+      "course": {"unit": "git-snapshot", "line": "index-definition"}
+    },
+    {
+      "id": "push", "term": "push（プッシュ）", "reading": "ぷっしゅ", "match": ["push", "プッシュ"],
+      "definition": "自分の端末のコミットをGitHubなどの共有先へ送る操作。",
+      "course": {"unit": "git-snapshot", "line": "push-definition"},
+      "guide": [{"page": "git", "anchor": "github-sync", "label": "11.5 GitHubと同期する（fetch・pull・push）"}]
+    }
+  ]
+}

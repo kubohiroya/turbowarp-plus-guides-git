@@ -28,6 +28,10 @@ npm run check:dsl
 
 最初のコマンドはChromiumを準備するときだけ必要です。生成した60本の `docs/talk-lessons/assets/git-*.gif` と、各場面の開始位置を記録した `scripts/git-gifs.json` を目次と一緒に更新します。通常の教材ビルドは保存済みのGIFを検証して使うため、ブラウザーを起動しません。
 
+## 用語索引（試行版）
+
+[用語索引](docs/glossary.html)は、用語から「講座でその用語を説明しているセリフ」「作品の台本でそのセリフを表示するアクション」「機能ガイドの節」へ移動できます。正本は [story/glossary.json](story/glossary.json) で、各用語の説明のセリフ（単元IDと `stableId`）と機能ガイドのアンカーを書きます。`npm run build:talk` で索引、台本ページ（`docs/talk-lessons/scripts/<単元ID>.html#<stableId>`）、会話ページの用語リンク（場面ごとに最初の出現）を生成します。`npm run check:glossary` は、順に読んだとき用語が説明のセリフより前に使われていないか（同じ場面の直前2セリフまでの問いかけは導入として許可）と、リンク先の存在を検査します。隣に `turbowarp-plus-guides-intro` をチェックアウトしていれば、機能ガイドのアンカーも照合します。現在は第1〜3単元と機能ガイド11章が対象です。
+
 ## 他の教材と組み合わせて学ぶ
 
 [Gitを学ぶための道しるべ](docs/learning-path.html)では、プラとモコの特色、Pro Git・Software Carpentry・Missing Semester・GitHub Docs・Learn Git Branchingとの比較、発展的な学習経路を紹介します。
