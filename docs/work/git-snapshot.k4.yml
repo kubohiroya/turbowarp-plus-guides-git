@@ -1,201 +1,284 @@
 # この単元の正本。会話・場面・操作の順序をここで編集します。
-# ステージをクリックして進みます。Space で一時停止・再生します。操作の指示が出たら、その操作を行ってください。
-
-kamishibai: "4.0"
+kamishibai: '4.0'
 variables:
-  title: Git：Gitって何だろう？
-  summary: 編集内容、保存したファイル、コミットに記録した版を区別できます。
+  title: Git：保存と記録は違う？
+  summary: 未保存の編集、保存済みのファイル、コミット、共有を区別できます。
   motivation_title: 動機
   feature_title: 機能
   practice_title: 使い方
   more_title: 補足
 scenes:
   motivation:
-    # 1 動機
-    - stage: board
-    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
-    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
-    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
-    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
-    - Moko.say:
-        styles: [moko]
-        stableId: want
-        text: 星集めゲームで、一度に並べる星を5個から6個に増やしたい。うまくいかなかったら、今の版に戻れるかな？
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        stableId: clarify
-        text: ゲーム中に増える「点数」と、コードで決めた星の個数は別のものだよ。モコが変えたいのはどっちかな？
-        waitFor: advance
-    - Moko.say:
-        styles: [moko]
-        stableId: answer
-        text: コードで決めた星の個数のほうだよ。5を6に直したい。直す前のコードも残しておきたいな。
-        waitFor: advance
-    - goto: feature
+  - stage: board
+  - Pura.show:
+      skin: PuraExplain
+      x: -85
+      y: -95
+      scale: 22
+  - Moko.show:
+      skin: MokoThink
+      x: 85
+      y: -95
+      scale: 22
+  - Heading.show:
+      skin: Heading
+      x: 0
+      y: 146
+      scale: 100
+  - Heading.setText:
+      style: heading
+      text:
+        interpolate:
+          join:
+          - variable: title
+          - join:
+            - '
+
+              1 '
+            - variable: motivation_title
+  - Moko.say:
+      styles:
+      - moko
+      stableId: want
+      text: 星の個数を6に直して保存した。これでもう履歴に残ったよね？
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: clarify
+      text: まず操作した後にどんな状態になってほしいか、予想してみよう。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: answer
+      text: 予想をメモして、操作した結果と比べてみるね。
+      waitFor: advance
+  - goto: feature
   feature:
-    # 2 機能
-    - stage: board
-    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
-    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
-    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
-    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
-    - Pura.say:
-        styles: [pura]
-        stableId: capability
-        text: 編集内容と保存したファイル、それにコミットに記録した版を区別できるよ。
-        waitFor: advance
-    - Moko.say:
-        styles: [moko]
-        stableId: feature-0
-        text: また「最終版の最終版3.sb3」が増えた！ 最終版の大家族だよ。
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        stableId: feature-1
-        text: Gitは変更の履歴を扱う道具なんだ。いつ、どんな意図で変えたかを、コミットとして残せるよ。
-        waitFor: advance
-    - Moko.say:
-        styles: [moko]
-        stableId: feature-2
-        text: 保存したら、世界中に作品が公開されるの？
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        stableId: feature-3
-        text: 保存、コミット、共有は別の操作だよ。ローカルにコミットしても、それだけで外へは送られない。
-        waitFor: advance
-    - Moko.say:
-        styles: [moko]
-        stableId: feature-4
-        text: 保存は今の作品をファイルに書き込むことで、コミットは説明を添えて履歴に残す区切りなんだね。
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        stableId: feature-5
-        text: そう。Gitの履歴は、記録した内容を取り出したり、変更の理由を調べたりする手がかりになる。
-        waitFor: advance
-    - Moko.say:
-        styles: [moko]
-        stableId: feature-6
-        text: Gitがあれば、バックアップは全部いらない？
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        stableId: feature-7
-        text: いらなくはならないよ。手元の履歴は同じパソコンの中にあるから、パソコンが壊れたら一緒に消えてしまう。まだ記録していない変更も守れない。GitHubなど別の場所にも置いておこう。
-        waitFor: advance
-    - Moko.say:
-        styles: [moko]
-        stableId: feature-8
-        text: SB3はひとまとめのファイルだから、中身の差分を行として読めるとは限らないんだね。
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        stableId: feature-9
-        text: TurboWarp Plusのフォルダ形式なら、ソースや素材を分けて扱えるよ。形式と対応環境を確かめて、まず複製した練習作品で試そう。
-        waitFor: advance
-    - Moko.say:
-        styles: [moko]
-        stableId: feature-10
-        text: 共有先へ送る操作は「プッシュ（push）」っていうんだよね。この講座が勝手にコミットやプッシュをすることはないんだよね？
-        waitFor: advance
-    - Moko.say:
-        styles: [moko]
-        stableId: how
-        text: 「Gitって何だろう？」を自分でも試したいな。どこを操作して、何を確かめればいいの？
-        waitFor: advance
-    - goto: practice
+  - stage: board
+  - Pura.show:
+      skin: PuraExplain
+      x: -85
+      y: -95
+      scale: 22
+  - Moko.show:
+      skin: MokoThink
+      x: 85
+      y: -95
+      scale: 22
+  - Heading.show:
+      skin: Heading
+      x: 0
+      y: 146
+      scale: 100
+  - Heading.setText:
+      style: heading
+      text:
+        interpolate:
+          join:
+          - variable: title
+          - join:
+            - '
+
+              2 '
+            - variable: feature_title
+  - Pura.say:
+      styles:
+      - pura
+      stableId: capability
+      text: 未保存の編集、保存済みのファイル、コミット、共有を区別できます。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: feature-0
+      text: 編集内容はまずエディターの中にある。保存すると作業ツリーのファイルになる。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: feature-1
+      text: じゃあコミットは差分だけを保存するの？
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: feature-2
+      text: コミットは追跡対象の版を表す。差分は二つの状態を比べた結果。次に入れる内容を準備する領域がGitのindexで、Editorのコミット対象選択とは操作上の仕組みが異なる場合がある。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: how
+      text: 自分でも試して、予想と同じか確かめたい！
+      waitFor: advance
+  - goto: practice
   practice:
-    # 3 使い方
-    - stage: board
-    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
-    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
-    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
-    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
-    - Pura.say:
-        styles: [pura]
-        stableId: prepare
-        text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。コードの練習は認証なしでできる。Gitを操作するには、複製した作品をフォルダ形式で開いて、Gitを使える状態にしておこう。SB3を開いただけでは、Gitの履歴や差分を使えるとは限らないんだ。
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        stableId: practice-0
-        text: 講座用スプライトのGのかたまりをクリックして、変数「表示した数」が5になることを確認しよう。
-        waitFor: advance
-    - Moko.say:
-        styles: [moko]
-        stableId: practice-1
-        text: この教材を開いたまま、別のタブで練習用の作品を用意してみる。左端の「プロジェクトフォルダ」から「フォルダを選んで保存…」を押して、空のフォルダに作品を保存するね。会話を読むタブと操作するタブは分けておく。
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        stableId: practice-2
-        text: Gitパネルの「ファイルの保存」と「保存のコミット」を見比べよう。保存はファイルへの書き込み、コミットは選んだ保存内容を履歴に記録する操作だよ。
-        waitFor: advance
-    - Moko.say:
-        styles: [moko]
-        stableId: practice-3
-        text: まず今の状態（星5個）を「星を5個並べる基準版」としてコミットするね。あとで6個に変えても、ここへ戻れるんだよね。コミットしただけでは、まだ共有先へ送られていないことも確かめてみる。
-        waitFor: advance
-    - goto: more
+  - stage: board
+  - Pura.show:
+      skin: PuraExplain
+      x: -85
+      y: -95
+      scale: 22
+  - Moko.show:
+      skin: MokoThink
+      x: 85
+      y: -95
+      scale: 22
+  - Heading.show:
+      skin: Heading
+      x: 0
+      y: 146
+      scale: 100
+  - Heading.setText:
+      style: heading
+      text:
+        interpolate:
+          join:
+          - variable: title
+          - join:
+            - '
+
+              3 '
+            - variable: practice_title
+  - Pura.say:
+      styles:
+      - pura
+      stableId: prepare
+      text: 練習の開始状態：初期化済みの星5個・間隔60、コミットなし。作品は必ず複製し、会話と実際の操作を区別しよう。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: practice-0
+      text: 5個・60のコードを実行して確認し、ファイルを保存する。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: practice-1
+      text: 「保存のコミット」で基準版Aを記録。次に個数を6へ変更するが、まだ保存しない。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: practice-2
+      text: 未保存の表示を見てから「ファイルの保存」。保存後の変更一覧と差分を調べる。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: practice-3
+      text: 変更を選択してBをコミット。履歴でAとBを確認し、出力が6個か実行する。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: practice-4
+      text: GitHubへの送信はしていない。編集・保存・選択・コミット・pushの行き先を図で指してみるね。
+      waitFor: advance
+  - goto: more
   more:
-    # 4 補足
-    - stage: board
-    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
-    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
-    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
-    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
-    - Pura.say:
-        styles: [pura]
-        stableId: question
-        text: |-
-          ローカルのコミットだけで起きることは？
-          A：選んだ状態が手元の履歴に残る
-          B：必ずインターネットへ公開される
-          自分の答えを考えてから、ステージをクリックして説明を読もう。
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        stableId: explanation
-        text: A。ローカルの履歴に記録されるよ。共有先へ送るプッシュは別の操作なんだ。保存とも区別して覚えよう。
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        stableId: caution-0
-        text: Gitが記録するのは、選んでコミットした内容だけなんだ。保存していない編集や、追跡していない素材は記録されないよ。パスワードなどの秘密は、そもそも記録しないでね。
-        waitFor: advance
-    - Moko.say:
-        styles: [moko]
-        stableId: caution-1
-        text: 会話を先へ進めても、コミットは作られないんだね。Gitを試せない環境なら、未実施として手順を読んで、コードの比較だけやってみる。
-        waitFor: advance
-    - Moko.setSkin: MokoCelebrate
-    - Moko.say:
-        styles: [moko]
-        stableId: takeaway
-        text: |-
-          操作した場所と結果を、自分で確かめてみるね。
-          保存・コミット・プッシュは別の操作
-          履歴は、記録した状態と意図を残す
-          未記録の作業や素材の扱いも確認する
-        waitFor: advance
+  - stage: board
+  - Pura.show:
+      skin: PuraExplain
+      x: -85
+      y: -95
+      scale: 22
+  - Moko.show:
+      skin: MokoThink
+      x: 85
+      y: -95
+      scale: 22
+  - Heading.show:
+      skin: Heading
+      x: 0
+      y: 146
+      scale: 100
+  - Heading.setText:
+      style: heading
+      text:
+        interpolate:
+          join:
+          - variable: title
+          - join:
+            - '
+
+              4 '
+            - variable: more_title
+  - Pura.say:
+      styles:
+      - pura
+      stableId: question
+      text: '6個をコミットした後、7個へ編集し保存しただけなら最新コミットは何個？
+
+        答えを考えてから次へ進もう。'
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: explanation
+      text: 6個。作業ツリーは7個、コミットは6個。pushしても未コミットの7個は送られない。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: caution-0
+      text: 実行時の変数値や配置も保存対象になる場合がある。点数とコードで指定する最大数を区別し、状態一覧と差分を確認する。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: caution-1
+      text: 練習の7個変更は別コピーで試すか、差分を確かめて6個に戻そう。
+      waitFor: advance
+  - Moko.setSkin: MokoCelebrate
+  - Moko.say:
+      styles:
+      - moko
+      stableId: takeaway
+      text: '終了時に確かめること：A=5/60、B=6/60、未送信。
+
+        操作できなかった部分は未実施として記録するね。'
+      waitFor: advance
 bubbleStyles:
-  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
-  pura: { fillColor: '#cfe2ff' }
-  moko: { fillColor: '#d3f1c8' }
+  pura:
+    fillColor: '#cfe2ff'
+  moko:
+    fillColor: '#d3f1c8'
 textStyles:
-  # 上部の見出し。単元名と場面名は variables から表示します。
-  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
+  heading:
+    background: '#343c78'
+    color: '#ffffff'
+    size: 115
+    align: center
 assets:
-  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
-  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
-  MokoThink: { kind: costume, target: Moko, name: MokoThink }
-  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
-  board: { kind: backdrop, name: board }
-  Heading: { kind: costume, target: Heading, name: Heading }
-actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
-cover: { backdrop: board }
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
 controls:
   keymaps:
     tutorial:

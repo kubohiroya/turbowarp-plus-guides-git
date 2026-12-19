@@ -15,8 +15,8 @@
       "sprite": "assets/moko.sprite3"
     }
   },
-  "title": "Git：合わせる・直す",
-  "summary": "取り込み元と取り込み先を確認し、統合後の作品を実行して確かめられます。",
+  "title": "Git：二つの未来を一つにしよう",
+  "summary": "マージの向きと統合の結果をコミットグラフから説明できます。",
   "sections": [
     {
       "id": "motivation",
@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "2つのブランチの変更を合わせたら、競合がなくても動きが変わりそう。",
+          "text": "星の間隔と背景の説明、両方の改良を一つの作品にしたい。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "文字上の競合だけでなく、コードで指定した星の最大数や間隔の組み合わせも確認したいのかな？",
+          "text": "まず操作した後にどんな状態になってほしいか、予想してみよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "そう。どの版へ何を取り込んだかと、取り込んだ後の動きを確かめたい。",
+          "text": "予想をメモして、操作した結果と比べてみるね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,7 +80,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "取り込み元と取り込み先を確認して、統合した後の作品を実行して確かめられるよ。",
+          "text": "マージの向きと統合の結果をコミットグラフから説明できます。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -94,8 +94,8 @@
         },
         {
           "id": "feature-0",
-          "actor": "moko",
-          "text": "別のブランチを合わせてみたい。Gitがあるから、作品の意味も全部理解してくれるよね？",
+          "actor": "pura",
+          "text": "取り込み先と取り込み元を決める。共通祖先は両方が分かれた版Bだね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -109,8 +109,8 @@
         },
         {
           "id": "feature-1",
-          "actor": "pura",
-          "text": "文字として合わせられても、意図や動作まで保証しないよ。統合後には差分と動作を確認しよう。",
+          "actor": "moko",
+          "text": "マージすると必ず新しいコミットが作られるの？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -124,113 +124,8 @@
         },
         {
           "id": "feature-2",
-          "actor": "moko",
-          "text": "同じ場所を違う内容に変えると、競合になることがあるんだね。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "feature-3",
           "actor": "pura",
-          "text": "両方の目的を読んで、最終的にどんな状態にするか決めよう。片方を機械的に選べば正解、とは限らないんだ。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "feature-4",
-          "actor": "moko",
-          "text": "競合の印を消しただけで、仕事が終わった気になりそう！",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "feature-5",
-          "actor": "pura",
-          "text": "必要な内容が残っているか確かめ、関連する処理も試そう。解消と動作確認はセットだよ。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "feature-6",
-          "actor": "moko",
-          "text": "公開したコミットに間違いを見つけたら、過去を消せばよい？",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "feature-7",
-          "actor": "pura",
-          "text": "共有済みの履歴を勝手に書き換えると、他の人に影響するよ。打ち消す変更を新たに記録するrevertも、選択肢の1つなんだ。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "feature-8",
-          "actor": "moko",
-          "text": "履歴を消すのと、変更を打ち消して履歴を残すのは、違う操作だね。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "feature-9",
-          "actor": "pura",
-          "text": "修正方法は状況とチームの方針に合わせよう。分からない状態で破壊的な操作を連打せず、差分を確かめるんだ。",
+          "text": "mainがBのままならFast-forwardでDへ進められる。両方進んだ場合は二つの親を持つマージコミットができる場合がある。スカッシュは変更をまとめて別コミットにする。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -245,7 +140,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "「合わせる・直す」を自分でも試したいな。どこを操作して、何を確かめればいいの？",
+          "text": "自分でも試して、予想と同じか確かめたい！",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -266,7 +161,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。コードの練習は認証なしでできる。Gitを操作するには、複製した作品をフォルダ形式で開いて、Gitを使える状態にしておこう。SB3を開いただけでは、Gitの履歴や差分を使えるとは限らないんだ。",
+          "text": "練習の開始状態：FF用main=B, experiment=D／分岐用main=E, experiment=D。作品は必ず複製し、会話と実際の操作を区別しよう。",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -280,7 +175,7 @@
           "links": [
             {
               "label": "この単元の詳しい操作と確認事項",
-              "url": "index.html#chapter-05"
+              "url": "index.html#chapter-09"
             },
             {
               "label": "機能ガイド：作品フォルダとGit",
@@ -303,7 +198,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "エディターでは、マージはPRを通して行うよ。統合後に期待する値（6個・間隔50）を先にメモしてから、単元4の試作のブランチを共有先へ送って、「PRを作成」でmainへのPRを作ろう。送る操作は単元6でくわしく学ぶんだ。GitHubに接続できないときは、手順を読んで流れをつかんでね。",
+          "text": "図解または外部Git練習用フォルダのFFケースでmain=B、experiment=Dを確認。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -318,7 +213,7 @@
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "「マージ」でPRを選んで、差分とCIの結果を確かめてから「スカッシュしてマージ」を押すね。競合が出たら、両方の変更の目的を読んで、残す値を決めてみる。",
+          "text": "mainにexperimentをマージした場合の参照を予想。外部Gitなら git switch main と git merge experiment。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -333,7 +228,7 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "マージできたら、メニューバーのブランチ名からmainに切り替えて、プル（pull）で取り込み、「作品を再読込」で開き直そう。Gのかたまりを実行して、6個・間隔50になるか確かめてね。",
+          "text": "分岐ケースはmain=E、experiment=Dで同じ操作。統合Mの親を履歴で確認。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -348,7 +243,22 @@
         {
           "id": "practice-3",
           "actor": "moko",
-          "text": "GitHubのPRを使う場合は、マージ済み表示と取り込み先のコミットを確認するね。手元でも取り込み先へ切り替えて更新して、エディターが表示している版で同じ確認をしてみる。",
+          "text": "両方の変更を含む作品で6個・50と新しい説明を確認しよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-4",
+          "actor": "pura",
+          "text": "Plus EditorのPR経由マージは単元14で学ぶよ。ローカルマージのUIがない場合は外部Gitか図解で試そう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -369,7 +279,7 @@
         {
           "id": "question",
           "actor": "pura",
-          "text": "競合を解消した後に必要なのは？\nA：印が消えたら、動作は必ず正しい\nB：意図した内容と動作を確認する\n自分の答えを考えてから、ステージをクリックして説明を読もう。",
+          "text": "マージする向きを逆にするとどちらのブランチが進む？\n答えを考えてから次へ進もう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -384,7 +294,7 @@
         {
           "id": "explanation",
           "actor": "pura",
-          "text": "B。競合の印を消すだけでは十分ではないね。統合した結果が、両方の目的を満たすか確かめよう。",
+          "text": "取り込み先としている現在のブランチが進む。取り込み元が自動で同じ版になるとは限らない。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -399,7 +309,7 @@
         {
           "id": "caution-0",
           "actor": "pura",
-          "text": "マージ済みでも、開いたままのエディターが自動的にその版を表示するとは限らないよ。ブランチ・コミット・読み込んだ作品をそろえよう。",
+          "text": "競合がなくても、二つの変更を合わせたあと意図どおり動くとは限らない。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -414,7 +324,7 @@
         {
           "id": "caution-1",
           "actor": "moko",
-          "text": "この講座が、共有先へのマージを自動で実行することはないんだよね？ 共同作業の公開操作は、対象と差分を相手と確認してからにする。",
+          "text": "FFと二親のマージ、スカッシュのグラフを見分けよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -429,7 +339,7 @@
         {
           "id": "takeaway",
           "actor": "moko",
-          "text": "操作した場所と結果を、自分で確かめてみるね。\n自動マージでも、統合結果を確認する\n競合は意図を読んで解消する\n共有済み履歴の修正方法を慎重に選ぶ",
+          "text": "終了時に確かめること：mainがDまたは統合Mを指す。\n操作できなかった部分は未実施として記録するね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -447,7 +357,7 @@
           "links": [
             {
               "label": "この単元の詳しい操作と確認事項",
-              "url": "index.html#chapter-05"
+              "url": "index.html#chapter-09"
             },
             {
               "label": "機能ガイド：作品フォルダとGit",
@@ -484,13 +394,13 @@
     },
     {
       "category": "Git・GitHubの用語",
-      "title": "プルリクエストとマージ",
-      "description": "プルリクエストは変更を取り込む提案です。相談してからマージします。",
-      "src": "assets/git-pr.gif",
+      "title": "マージの種類",
+      "description": "Fast-forwardと二親のマージ、スカッシュの違いを理解します。",
+      "src": "assets/git-merge-kinds.gif",
       "captions": [
-        "作業用のブランチに変更を記録",
-        "PR で差分を相談",
-        "マージで main に反映"
+        "参照を進める",
+        "二親の記録を作る",
+        "変更を一つにまとめる"
       ]
     },
     {
@@ -506,13 +416,13 @@
     },
     {
       "category": "FAQ",
-      "title": "変更がぶつかったら？",
-      "description": "同じ箇所の変更が競合したら、二人で残す値を決め、動作を確かめます。",
-      "src": "assets/git-conflict.gif",
+      "title": "取り込み先はどちら？",
+      "description": "取り込み先のブランチが進むことを確認します。",
+      "src": "assets/git-merge-direction.gif",
       "captions": [
-        "同じ個数を6と7に変更",
-        "どちらの値にするか相談",
-        "相談して6を採用"
+        "mainとexperiment",
+        "mainに取り込む",
+        "mainが進む"
       ]
     }
   ]

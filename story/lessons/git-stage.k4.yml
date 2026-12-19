@@ -1,201 +1,284 @@
 # この単元の正本。会話・場面・操作の順序をここで編集します。
-# ステージをクリックして進みます。Space で一時停止・再生します。操作の指示が出たら、その操作を行ってください。
-
-kamishibai: "4.0"
+kamishibai: '4.0'
 variables:
-  title: Git：記録する範囲
-  summary: コミットに含める変更を選び、関連する素材や説明の不足を確認できます。
+  title: Git：意味のある記録を残そう
+  summary: 必要な変更を選び、一つの目的として説明・検証できる記録を作れます。
   motivation_title: 動機
   feature_title: 機能
   practice_title: 使い方
   more_title: 補足
 scenes:
   motivation:
-    # 1 動機
-    - stage: board
-    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
-    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
-    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
-    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
-    - Moko.say:
-        styles: [moko]
-        stableId: want
-        text: 並べる星の個数を変えたコードと、まだ途中の別の修正を同じ記録に入れそうになった。
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        stableId: clarify
-        text: 今回の目的に必要な変更だけを、1つのコミットとして取り出したいのかな？
-        waitFor: advance
-    - Moko.say:
-        styles: [moko]
-        stableId: answer
-        text: そう。必要なコードや素材は落とさず、途中の作業とは分けたい。
-        waitFor: advance
-    - goto: feature
+  - stage: board
+  - Pura.show:
+      skin: PuraExplain
+      x: -85
+      y: -95
+      scale: 22
+  - Moko.show:
+      skin: MokoThink
+      x: 85
+      y: -95
+      scale: 22
+  - Heading.show:
+      skin: Heading
+      x: 0
+      y: 146
+      scale: 100
+  - Heading.setText:
+      style: heading
+      text:
+        interpolate:
+          join:
+          - variable: title
+          - join:
+            - '
+
+              1 '
+            - variable: motivation_title
+  - Moko.say:
+      styles:
+      - moko
+      stableId: want
+      text: 間隔の変更と描きかけの背景を一緒にコミットしちゃいそう。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: clarify
+      text: まず操作した後にどんな状態になってほしいか、予想してみよう。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: answer
+      text: 予想をメモして、操作した結果と比べてみるね。
+      waitFor: advance
+  - goto: feature
   feature:
-    # 2 機能
-    - stage: board
-    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
-    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
-    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
-    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
-    - Pura.say:
-        styles: [pura]
-        stableId: capability
-        text: コミットに含める変更を選んで、関連する素材や説明が足りているかも確かめられるよ。
-        waitFor: advance
-    - Moko.say:
-        styles: [moko]
-        stableId: feature-0
-        text: Gitにもステージ？ スプライトが漫才をする場所？
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        stableId: feature-1
-        text: 同じ言葉でも別物なんだ！ Gitのステージは、次のコミットへ入れる内容を準備する場所だよ。
-        waitFor: advance
-    - Moko.say:
-        styles: [moko]
-        stableId: feature-2
-        text: ファイルを編集しただけでは、まだコミットに入れる準備ができたとは限らないんだね。
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        stableId: feature-3
-        text: 対象の変更を選んで、ステージした内容を確かめてから、意味のある区切りでコミットしよう。
-        waitFor: advance
-    - Moko.say:
-        styles: [moko]
-        stableId: feature-4
-        text: ステージした後、さらに数値を変えた。その変更も勝手に入る？
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        stableId: feature-5
-        text: 通常は、後の編集は別の未ステージ変更になるんだ。コミットの直前には、ステージ側の差分を見よう。
-        waitFor: advance
-    - Moko.say:
-        styles: [moko]
-        stableId: feature-6
-        text: メッセージは「変更しました」で毎回よい？
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        stableId: feature-7
-        text: 何を、なぜ変えたかが分かると役に立つよ。「ゲームを少し難しくするため、星を6個に増やす」なら意図が伝わるね。
-        waitFor: advance
-    - Moko.say:
-        styles: [moko]
-        stableId: feature-8
-        text: 1行につき1コミットにすれば、最高に小さい！
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        stableId: feature-9
-        text: 行数競争じゃないよ。1つの目的として理解して確かめられる単位を考えよう。必要な関連変更は一緒に含めるんだ。
-        waitFor: advance
-    - Moko.say:
-        styles: [moko]
-        stableId: feature-10
-        text: 記録できたら履歴を見て、入れたつもりの変更が入ったか確かめてみる！
-        waitFor: advance
-    - Moko.say:
-        styles: [moko]
-        stableId: how
-        text: 「記録する範囲」を自分でも試したいな。どこを操作して、何を確かめればいいの？
-        waitFor: advance
-    - goto: practice
+  - stage: board
+  - Pura.show:
+      skin: PuraExplain
+      x: -85
+      y: -95
+      scale: 22
+  - Moko.show:
+      skin: MokoThink
+      x: 85
+      y: -95
+      scale: 22
+  - Heading.show:
+      skin: Heading
+      x: 0
+      y: 146
+      scale: 100
+  - Heading.setText:
+      style: heading
+      text:
+        interpolate:
+          join:
+          - variable: title
+          - join:
+            - '
+
+              2 '
+            - variable: feature_title
+  - Pura.say:
+      styles:
+      - pura
+      stableId: capability
+      text: 必要な変更を選び、一つの目的として説明・検証できる記録を作れます。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: feature-0
+      text: コミットは行数競争ではない。ひとつの目的として理解して動作を確かめられる範囲を選ぼう。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: feature-1
+      text: コードだけ選べばいつもいいの？
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: feature-2
+      text: 必要な画像などの関連素材は含める。CLIのindexとEditorの選択画面は区別し、実際に入る差分をコミット直前に読もう。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: how
+      text: 自分でも試して、予想と同じか確かめたい！
+      waitFor: advance
+  - goto: practice
   practice:
-    # 3 使い方
-    - stage: board
-    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
-    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
-    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
-    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
-    - Pura.say:
-        styles: [pura]
-        stableId: prepare
-        text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。コードの練習は認証なしでできる。Gitを操作するには、複製した作品をフォルダ形式で開いて、Gitを使える状態にしておこう。SB3を開いただけでは、Gitの履歴や差分を使えるとは限らないんだ。
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        stableId: practice-0
-        text: 講座用スプライトの個数を5から6へ変更し、実行結果を確認しよう。それとは別に、背景にも小さな線を描き足して「途中の別の作業」を作ってから保存しよう。
-        waitFor: advance
-    - Moko.say:
-        styles: [moko]
-        stableId: practice-1
-        text: 「保存のコミット」で講座用スプライトの差分を選ぶね。ファイル単位の一覧でも、関連する素材や設定を確認してみる。
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        stableId: practice-2
-        text: 個数を変えたコードの項目を選び、描きかけの背景の項目は外そう。選んだ件数だけでなく、選ばれた差分も読んでね。
-        waitFor: advance
-    - Moko.say:
-        styles: [moko]
-        stableId: practice-3
-        text: コミットの説明に目的と確認結果を書いて記録するね。記録後の履歴と残った変更の一覧を読んで、意図した範囲になったか確かめてみる。
-        waitFor: advance
-    - goto: more
+  - stage: board
+  - Pura.show:
+      skin: PuraExplain
+      x: -85
+      y: -95
+      scale: 22
+  - Moko.show:
+      skin: MokoThink
+      x: 85
+      y: -95
+      scale: 22
+  - Heading.show:
+      skin: Heading
+      x: 0
+      y: 146
+      scale: 100
+  - Heading.setText:
+      style: heading
+      text:
+        interpolate:
+          join:
+          - variable: title
+          - join:
+            - '
+
+              3 '
+            - variable: practice_title
+  - Pura.say:
+      styles:
+      - pura
+      stableId: prepare
+      text: 練習の開始状態：B=6/60、間隔50と無関係な背景変更が保存済み。作品は必ず複製し、会話と実際の操作を区別しよう。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: practice-0
+      text: 保存済みのコードと背景の差分を確認する。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: practice-1
+      text: 「保存のコミット」で間隔変更を選び、描きかけの背景は選択から外す。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: practice-2
+      text: ファイル単位一覧で依存する素材がないか読む。選んだ差分をもう一度確認する。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: practice-3
+      text: 何のために50にしたか、確認したことを説明に書き、Cとしてコミットする。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: practice-4
+      text: 履歴のCの差分を読み、背景変更が手元に残っているか確認。別コピーで必要素材の選択も試すね。
+      waitFor: advance
+  - goto: more
   more:
-    # 4 補足
-    - stage: board
-    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
-    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
-    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
-    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
-    - Pura.say:
-        styles: [pura]
-        stableId: question
-        text: |-
-          ステージ後に追加で編集したら？
-          A：ステージ側の差分をもう一度確認する
-          B：追加編集は必ずそのままコミットに入る
-          自分の答えを考えてから、ステージをクリックして説明を読もう。
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        stableId: explanation
-        text: A。コミットに入るのは、準備した内容なんだ。未ステージの変更と分けて、直前の対象を確認しよう。
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        stableId: caution-0
-        text: 部分的に選ぶと、コードと必要な素材が別々になって、動かない版を作ってしまうことがあるよ。依存する変更も一緒に確認しよう。
-        waitFor: advance
-    - Moko.say:
-        styles: [moko]
-        stableId: caution-1
-        text: 保存・選択・コミットは別の段階なんだね。「保存のコミット」で記録する項目を選ぶのが、Gitのステージにあたる操作なんだよね？
-        waitFor: advance
-    - Moko.setSkin: MokoCelebrate
-    - Moko.say:
-        styles: [moko]
-        stableId: takeaway
-        text: |-
-          操作した場所と結果を、自分で確かめてみるね。
-          次のコミットへ入れる内容を選ぶ
-          ステージ側の差分を確認する
-          1つの目的と、その理由を記録する
-        waitFor: advance
+  - stage: board
+  - Pura.show:
+      skin: PuraExplain
+      x: -85
+      y: -95
+      scale: 22
+  - Moko.show:
+      skin: MokoThink
+      x: 85
+      y: -95
+      scale: 22
+  - Heading.show:
+      skin: Heading
+      x: 0
+      y: 146
+      scale: 100
+  - Heading.setText:
+      style: heading
+      text:
+        interpolate:
+          join:
+          - variable: title
+          - join:
+            - '
+
+              4 '
+            - variable: more_title
+  - Pura.say:
+      styles:
+      - pura
+      stableId: question
+      text: '『変更しました』という記録は、未来の自分にどんな情報が足りない？
+
+        答えを考えてから次へ進もう。'
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: explanation
+      text: 何を、なぜ変更したか。例えば『星が重ならないよう間隔を50に変更』と動作確認を添える。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: caution-0
+      text: CLIではステージ後の追加編集は未ステージになり得る。Editorでも記録直前に選択した差分を確認。背景は別コミットか別コピーで保管してね。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: caution-1
+      text: 目的の異なる変更を二つのコミットに分け、それぞれのメッセージを考えよう。
+      waitFor: advance
+  - Moko.setSkin: MokoCelebrate
+  - Moko.say:
+      styles:
+      - moko
+      stableId: takeaway
+      text: '終了時に確かめること：C=6/50、背景変更は未コミット。
+
+        操作できなかった部分は未実施として記録するね。'
+      waitFor: advance
 bubbleStyles:
-  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
-  pura: { fillColor: '#cfe2ff' }
-  moko: { fillColor: '#d3f1c8' }
+  pura:
+    fillColor: '#cfe2ff'
+  moko:
+    fillColor: '#d3f1c8'
 textStyles:
-  # 上部の見出し。単元名と場面名は variables から表示します。
-  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
+  heading:
+    background: '#343c78'
+    color: '#ffffff'
+    size: 115
+    align: center
 assets:
-  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
-  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
-  MokoThink: { kind: costume, target: Moko, name: MokoThink }
-  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
-  board: { kind: backdrop, name: board }
-  Heading: { kind: costume, target: Heading, name: Heading }
-actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
-cover: { backdrop: board }
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
 controls:
   keymaps:
     tutorial:

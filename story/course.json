@@ -2,51 +2,174 @@
   "version": 1,
   "id": "git",
   "title": "プラとモコのGit講座",
-  "summary": "編集・保存・コミット・共有の違いを、星を並べる個数をコードで5から6に変える練習で学びます。",
+  "summary": "星集めゲームを題材に、15単元で履歴の記録・復元、変更の比較、分岐と統合、仲間との共同制作を学びます。",
   "legacyName": "git",
   "extraSources": [],
   "lessons": [
+    {
+      "id": "git-history-intro",
+      "unit": "history-intro",
+      "file": "history-intro.json",
+      "source": "lessons/git-history-intro.k4.yml",
+      "presentation": "lessons/git-history-intro.presentation.json",
+      "part": 1,
+      "minutes": 10,
+      "start": "A=5個・間隔60、B=6個・間隔60の練習作品の履歴",
+      "end": "新しいコミットRで5個。AとBは残る。"
+    },
+    {
+      "id": "git-repository",
+      "unit": "repository",
+      "file": "repository.json",
+      "source": "lessons/git-repository.k4.yml",
+      "presentation": "lessons/git-repository.presentation.json",
+      "part": 1,
+      "minutes": 12,
+      "start": "星5個・間隔60の練習SB3と空のフォルダ",
+      "end": "mainの空のリポジトリ、作者設定済み。"
+    },
     {
       "id": "git-snapshot",
       "unit": "snapshot",
       "file": "snapshot.json",
       "source": "lessons/git-snapshot.k4.yml",
-      "presentation": "lessons/git-snapshot.presentation.json"
+      "presentation": "lessons/git-snapshot.presentation.json",
+      "part": 1,
+      "minutes": 12,
+      "start": "初期化済みの星5個・間隔60、コミットなし",
+      "end": "A=5/60、B=6/60、未送信。"
     },
     {
       "id": "git-diff",
       "unit": "diff",
       "file": "diff.json",
       "source": "lessons/git-diff.k4.yml",
-      "presentation": "lessons/git-diff.presentation.json"
+      "presentation": "lessons/git-diff.presentation.json",
+      "part": 1,
+      "minutes": 12,
+      "start": "B=6個・60のクリーンな練習作品",
+      "end": "間隔50と背景変更を未コミットで残す。"
     },
     {
       "id": "git-stage",
       "unit": "stage",
       "file": "stage.json",
       "source": "lessons/git-stage.k4.yml",
-      "presentation": "lessons/git-stage.presentation.json"
+      "presentation": "lessons/git-stage.presentation.json",
+      "part": 1,
+      "minutes": 12,
+      "start": "B=6/60、間隔50と無関係な背景変更が保存済み",
+      "end": "C=6/50、背景変更は未コミット。"
+    },
+    {
+      "id": "git-history",
+      "unit": "history",
+      "file": "history.json",
+      "source": "lessons/git-history.k4.yml",
+      "presentation": "lessons/git-history.presentation.json",
+      "part": 1,
+      "minutes": 12,
+      "start": "A=5/60→B=6/60→C=6/50のクリーンな練習履歴",
+      "end": "HEADと作業ツリーを変えずにB/Cを比較。"
+    },
+    {
+      "id": "git-recovery",
+      "unit": "recovery",
+      "file": "recovery.json",
+      "source": "lessons/git-recovery.k4.yml",
+      "presentation": "lessons/git-recovery.presentation.json",
+      "part": 1,
+      "minutes": 15,
+      "start": "A→B→Cの練習コピー、未保存・保存済みのケース",
+      "end": "Cの後にR=6/60を作成、過去履歴保持。"
     },
     {
       "id": "git-branch",
       "unit": "branch",
       "file": "branch.json",
       "source": "lessons/git-branch.k4.yml",
-      "presentation": "lessons/git-branch.presentation.json"
+      "presentation": "lessons/git-branch.presentation.json",
+      "part": 2,
+      "minutes": 12,
+      "start": "main=B=6/60のクリーンなコピー",
+      "end": "main=E（説明変更）、experiment=D（6/50）。"
     },
     {
       "id": "git-merge",
       "unit": "merge",
       "file": "merge.json",
       "source": "lessons/git-merge.k4.yml",
-      "presentation": "lessons/git-merge.presentation.json"
+      "presentation": "lessons/git-merge.presentation.json",
+      "part": 2,
+      "minutes": 15,
+      "start": "FF用main=B, experiment=D／分岐用main=E, experiment=D",
+      "end": "mainがDまたは統合Mを指す。"
+    },
+    {
+      "id": "git-conflict",
+      "unit": "conflict",
+      "file": "conflict.json",
+      "source": "lessons/git-conflict.k4.yml",
+      "presentation": "lessons/git-conflict.presentation.json",
+      "part": 2,
+      "minutes": 15,
+      "start": "共通B=6/60、片方7個・もう片方8個の競合ケース",
+      "end": "合意した7個で解消、または安全に中止。"
+    },
+    {
+      "id": "git-clone",
+      "unit": "clone",
+      "file": "clone.json",
+      "source": "lessons/git-clone.k4.yml",
+      "presentation": "lessons/git-clone.presentation.json",
+      "part": 3,
+      "minutes": 12,
+      "start": "練習共有側main=B=6/60",
+      "end": "プラ・モコの別々のコピーがBを持つ。"
     },
     {
       "id": "git-remote",
       "unit": "remote",
       "file": "remote.json",
       "source": "lessons/git-remote.k4.yml",
-      "presentation": "lessons/git-remote.presentation.json"
+      "presentation": "lessons/git-remote.presentation.json",
+      "part": 3,
+      "minutes": 15,
+      "start": "二つの別コピーと練習共有先、同じコミットB",
+      "end": "送信・取得・取り込み後の版を各コピーで確認。"
+    },
+    {
+      "id": "git-pr-review",
+      "unit": "pr-review",
+      "file": "pr-review.json",
+      "source": "lessons/git-pr-review.k4.yml",
+      "presentation": "lessons/git-pr-review.presentation.json",
+      "part": 3,
+      "minutes": 20,
+      "start": "main=B、作業ブランチを練習先に送信済み",
+      "end": "レビューコメントと修正・再レビューの記録。"
+    },
+    {
+      "id": "git-pr-merge",
+      "unit": "pr-merge",
+      "file": "pr-merge.json",
+      "source": "lessons/git-pr-merge.k4.yml",
+      "presentation": "lessons/git-pr-merge.presentation.json",
+      "part": 3,
+      "minutes": 18,
+      "start": "レビュー済みの練習PRとmain、成功・失敗・検査なしの例",
+      "end": "マージ済み、両コピーのmainと作品が一致。"
+    },
+    {
+      "id": "git-publish-safely",
+      "unit": "publish-safely",
+      "file": "publish-safely.json",
+      "source": "lessons/git-publish-safely.k4.yml",
+      "presentation": "lessons/git-publish-safely.presentation.json",
+      "part": 3,
+      "minutes": 18,
+      "start": "許可された練習コピー、ダミー秘密・未追跡メモ・素材",
+      "end": "公開可否を理由付きで判断。実公開は任意。"
     }
   ]
 }

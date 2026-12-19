@@ -1,0 +1,429 @@
+{
+  "version": 1,
+  "id": "git-repository",
+  "sprite": "assets/repository.sprite3",
+  "isolateBroadcasts": true,
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.png",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.png",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Git：作品の履歴を作ろう",
+  "summary": "作品フォルダを用意し、Gitで履歴を管理できるように設定できます。",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "SB3を開いたのに、Git履歴が空っぽだ。どこに記録するの？",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.png",
+            "alt": "やりたいことを考えるモコ"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "まず操作した後にどんな状態になってほしいか、予想してみよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "予想をメモして、操作した結果と比べてみるね。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "作品フォルダを用意し、Gitで履歴を管理できるように設定できます。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-0",
+          "actor": "pura",
+          "text": "リポジトリは作品の履歴を管理する場所。SB3はひとまとめの作品ファイル。作品フォルダではコードと素材を分けられる。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-1",
+          "actor": "moko",
+          "text": "GitHubのアカウントも今すぐ必要なの？",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-2",
+          "actor": "pura",
+          "text": "Gitは手元だけでも使える。GitHubはリポジトリを共有するサービスの一つ。初期化とコミットも別だよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "自分でも試して、予想と同じか確かめたい！",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "使い方",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "練習の開始状態：星5個・間隔60の練習SB3と空のフォルダ。作品は必ず複製し、会話と実際の操作を区別しよう。",
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "この単元の詳しい操作と確認事項",
+              "url": "index.html#chapter-02"
+            },
+            {
+              "label": "機能ガイド：作品フォルダとGit",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#local-git"
+            },
+            {
+              "label": "機能ガイド：GitHubで共同作業",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit"
+            },
+            {
+              "label": "外部変更を読み込む",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#external-changes"
+            },
+            {
+              "label": "マージ後の確認",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#after-merge"
+            }
+          ]
+        },
+        {
+          "id": "practice-0",
+          "actor": "pura",
+          "text": "別の練習用タブで講座用スプライトを含む作品を開き、空のフォルダに保存する。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-1",
+          "actor": "moko",
+          "text": "Git履歴の設定で新規リポジトリを準備。対応する外部Gitを使う場合は、練習フォルダで git init -b main を実行する。",
+          "placement": {
+            "pura": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-2",
+          "actor": "pura",
+          "text": "リポジトリのルート、main、まだ履歴がないことを確認。既存の.gitを持つ作品は初期化し直さずに開いてね。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-3",
+          "actor": "moko",
+          "text": "コミットの作者として練習用の名前とメールを設定する。公開するならnoreplyなど個人情報が露出しない設定を選ぼう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-4",
+          "actor": "pura",
+          "text": "作者とGitHubへの接続アカウントは別だね。次は最初のコミットを作るよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "補足",
+      "steps": [
+        {
+          "id": "question",
+          "actor": "pura",
+          "text": "空のリポジトリを初期化したら、作品はすでにコミットされた？\n答えを考えてから次へ進もう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "explanation",
+          "actor": "pura",
+          "text": "いいえ。履歴の管理を始められる状態になっただけ。次に保存済みの内容を選んでコミットする。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution-0",
+          "actor": "pura",
+          "text": "公開Pages版と接続付きWeb版やDesktop版では使える機能が違う。手元フォルダを選べない場合は対応する保存方式や外部Gitを使う。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution-1",
+          "actor": "moko",
+          "text": "既存の履歴を持つ作品と未初期化の作品を状態表示から見分けよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "takeaway",
+          "actor": "moko",
+          "text": "終了時に確かめること：mainの空のリポジトリ、作者設定済み。\n操作できなかった部分は未実施として記録するね。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.png",
+            "alt": "確認するポイントを整理したモコ"
+          },
+          "links": [
+            {
+              "label": "この単元の詳しい操作と確認事項",
+              "url": "index.html#chapter-02"
+            },
+            {
+              "label": "機能ガイド：作品フォルダとGit",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#local-git"
+            },
+            {
+              "label": "機能ガイド：GitHubで共同作業",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit"
+            },
+            {
+              "label": "外部変更を読み込む",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#external-changes"
+            },
+            {
+              "label": "マージ後の確認",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#after-merge"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "Gitの機能",
+      "title": "履歴管理を始める",
+      "description": "作品フォルダを用意してGitを初期化します。",
+      "src": "assets/git-repository-0.gif",
+      "captions": [
+        "練習SB3",
+        "作品フォルダ",
+        "Git初期化"
+      ]
+    },
+    {
+      "category": "Git・GitHubの用語",
+      "title": "リポジトリ",
+      "description": "初期化した時点では、まだ作品のコミットはありません。",
+      "src": "assets/git-repository-1.gif",
+      "captions": [
+        "作品データ",
+        "履歴の保管場所",
+        "まだコミットなし"
+      ]
+    },
+    {
+      "category": "Plus Editorの機能",
+      "title": "フォルダとGit設定",
+      "description": "空の練習フォルダを開き、履歴管理を設定します。",
+      "src": "assets/git-repository-2.gif",
+      "captions": [
+        "空フォルダ",
+        "作品を保存",
+        "Git履歴設定"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "GitHubは必須？",
+      "description": "Gitはネット接続やGitHubのアカウントなしでも学べます。",
+      "src": "assets/git-repository-3.gif",
+      "captions": [
+        "端末内の作品",
+        "ローカルGit",
+        "接続なしで学習"
+      ]
+    }
+  ]
+}

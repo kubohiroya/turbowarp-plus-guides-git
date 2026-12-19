@@ -1,0 +1,429 @@
+{
+  "version": 1,
+  "id": "git-recovery",
+  "sprite": "assets/recovery.sprite3",
+  "isolateBroadcasts": true,
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.png",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.png",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Git：間違えたらどうしよう？",
+  "summary": "変更の状態を調べ、履歴を消さずに適切な回復操作を選べます。",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "星を7個にしたけど間違いだった。とにかく『戻す』ボタンを押せばいい？",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.png",
+            "alt": "やりたいことを考えるモコ"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "まず操作した後にどんな状態になってほしいか、予想してみよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "予想をメモして、操作した結果と比べてみるね。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "変更の状態を調べ、履歴を消さずに適切な回復操作を選べます。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-0",
+          "actor": "pura",
+          "text": "何をどこまで戻すのかを先に確認。未保存ならUndo、保存済みなら差分を読んで直す。選択対象の解除とファイルの削除は別。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-1",
+          "actor": "moko",
+          "text": "前のコミットに戻るのと、特定の変更だけ打ち消すのも別？",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-2",
+          "actor": "pura",
+          "text": "復元は選んだ作品の状態を新しいコミットに記録する。revertは指定コミットの変更を打ち消す新しいコミット。競合することもある。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "自分でも試して、予想と同じか確かめたい！",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "使い方",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "練習の開始状態：A→B→Cの練習コピー、未保存・保存済みのケース。作品は必ず複製し、会話と実際の操作を区別しよう。",
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "この単元の詳しい操作と確認事項",
+              "url": "index.html#chapter-07"
+            },
+            {
+              "label": "機能ガイド：作品フォルダとGit",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#local-git"
+            },
+            {
+              "label": "機能ガイド：GitHubで共同作業",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit"
+            },
+            {
+              "label": "外部変更を読み込む",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#external-changes"
+            },
+            {
+              "label": "マージ後の確認",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#after-merge"
+            }
+          ]
+        },
+        {
+          "id": "practice-0",
+          "actor": "pura",
+          "text": "使い捨てコピーで7個へ変更、保存前にUndo。次に保存後の差分を確認し、値を直して保存する。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-1",
+          "actor": "moko",
+          "text": "コミット対象を選び間違えたら選択解除して確認。未コミットの別作業は退避または意味のある一時記録にする。",
+          "placement": {
+            "pura": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-2",
+          "actor": "pura",
+          "text": "Cの履歴からBの「この版に戻す…」を開いて対象の追加・変更・削除を読む。一度キャンセルして状態が変わらないか確認。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-3",
+          "actor": "moko",
+          "text": "未保存・未コミットがない練習コピーで「復元してコミット」し、再読込。再び6個・60を確認する。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-4",
+          "actor": "pura",
+          "text": "Cの履歴が残り新しいRが作られたか調べる。共有先には送っていないね。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "補足",
+      "steps": [
+        {
+          "id": "question",
+          "actor": "pura",
+          "text": "共有済みの変更を間違えたら、履歴を強制的に消した方がいい？\n答えを考えてから次へ進もう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "explanation",
+          "actor": "pura",
+          "text": "いいえ。他の人にも影響する。変更を修正するコミットやrevertを検討して相談する。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution-0",
+          "actor": "pura",
+          "text": "未保存や未コミットの作業を失う危険がある操作は中止。漏えいした秘密は復元やrevertだけでは消えないので失効・再発行が必要。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution-1",
+          "actor": "moko",
+          "text": "過去を見たい、内容を戻したい、ひとつの変更を打ち消したい、をそれぞれ説明しよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "takeaway",
+          "actor": "moko",
+          "text": "終了時に確かめること：Cの後にR=6/60を作成、過去履歴保持。\n操作できなかった部分は未実施として記録するね。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.png",
+            "alt": "確認するポイントを整理したモコ"
+          },
+          "links": [
+            {
+              "label": "この単元の詳しい操作と確認事項",
+              "url": "index.html#chapter-07"
+            },
+            {
+              "label": "機能ガイド：作品フォルダとGit",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#local-git"
+            },
+            {
+              "label": "機能ガイド：GitHubで共同作業",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit"
+            },
+            {
+              "label": "外部変更を読み込む",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#external-changes"
+            },
+            {
+              "label": "マージ後の確認",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#after-merge"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "Gitの機能",
+      "title": "状況に合う回復",
+      "description": "変更の保存・記録状態を確かめて回復方法を選びます。",
+      "src": "assets/git-recovery-0.gif",
+      "captions": [
+        "未保存：Undo",
+        "保存済み：差分",
+        "記録済み：復元"
+      ]
+    },
+    {
+      "category": "Git・GitHubの用語",
+      "title": "復元とrevert",
+      "description": "復元は今のブランチに過去版の内容を記録します。",
+      "src": "assets/git-recovery-1.gif",
+      "captions": [
+        "Cまで記録",
+        "復元先Bを選ぶ",
+        "新しいRを記録"
+      ]
+    },
+    {
+      "category": "Plus Editorの機能",
+      "title": "この版に戻す…",
+      "description": "復元対象を確認して新しいローカルコミットを作ります。",
+      "src": "assets/git-recovery-2.gif",
+      "captions": [
+        "対象差分を読む",
+        "復元してコミット",
+        "Rを再読込"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "昔の履歴を消さない",
+      "description": "復元してもこれまでのコミットは履歴に残ります。",
+      "src": "assets/git-recovery-3.gif",
+      "captions": [
+        "A→B→C",
+        "Bと同じ内容へ",
+        "A→B→C→R"
+      ]
+    }
+  ]
+}

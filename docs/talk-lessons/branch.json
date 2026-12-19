@@ -15,8 +15,8 @@
       "sprite": "assets/moko.sprite3"
     }
   },
-  "title": "Git：ブランチを分けて試す",
-  "summary": "作業前の変更を整理してからブランチを作り、現在のブランチと比較元を確認できます。",
+  "title": "Git：作品の未来を枝分かれさせよう",
+  "summary": "ブランチとHEADの位置を理解し、元の版を保ちながら試作できます。",
   "sections": [
     {
       "id": "motivation",
@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "間隔を変える案を試しながら、元の版も残したい。",
+          "text": "星の間隔を50で試したいけど、元の60も残しておきたい。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "同時に別の作品を開くことより、試した履歴を別のブランチで管理したいのかな？",
+          "text": "まず操作した後にどんな状態になってほしいか、予想してみよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "そう。今どのブランチを編集しているかも分かるようにしたい。",
+          "text": "予想をメモして、操作した結果と比べてみるね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,7 +80,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "作業前の変更を整理してからブランチを作って、現在のブランチと比較元を確かめられるよ。",
+          "text": "ブランチとHEADの位置を理解し、元の版を保ちながら試作できます。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -94,8 +94,8 @@
         },
         {
           "id": "feature-0",
-          "actor": "moko",
-          "text": "新しい演出を試したい。でも、元の作品も見失いたくない！",
+          "actor": "pura",
+          "text": "ブランチはコミットを指す動く名前。mainとexperimentが同じBを指すところから始めよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -109,8 +109,8 @@
         },
         {
           "id": "feature-1",
-          "actor": "pura",
-          "text": "ブランチを使うと、作業の流れを分けられるよ。共通の履歴から別の変更を重ねて、あとで統合を考えよう。",
+          "actor": "moko",
+          "text": "ブランチを作ったらフォルダが丸ごとコピーされるの？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -124,113 +124,8 @@
         },
         {
           "id": "feature-2",
-          "actor": "moko",
-          "text": "ブランチを作ると、全ファイルが別の箱に丸ごとコピーされるの？",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "feature-3",
           "actor": "pura",
-          "text": "Gitのブランチは、あるコミットを指す名前として考えるとよいよ。今いるブランチで新しいコミットをすると、そのブランチの指す先が進む。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "feature-4",
-          "actor": "moko",
-          "text": "名前は「星の改良」みたいに目的を示すと分かりやすいね。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "feature-5",
-          "actor": "pura",
-          "text": "実際の命名規則はチームに合わせよう。作業を始める前に、今いるブランチを確認する習慣も大切だよ。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "feature-6",
-          "actor": "moko",
-          "text": "未コミットの変更があるけど、とにかく切り替えれば大丈夫？",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "feature-7",
-          "actor": "pura",
-          "text": "切り替えが止められる場合も、変更が持ち越される場合もあるんだ。先に状態を確認して、保存や記録の方針を決めよう。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "feature-8",
-          "actor": "moko",
-          "text": "履歴と作業中のファイルは、いつも同じ話ではないんだね。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "feature-9",
-          "actor": "pura",
-          "text": "うん。どのブランチで、どの変更を作っているかを意識すると、後から追いやすくなるよ。",
+          "text": "普通は違うよ。HEADは今どの版・ブランチで作業しているかを示す。新規コミットで現在のブランチだけが進む。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -245,7 +140,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "「ブランチを分けて試す」を自分でも試したいな。どこを操作して、何を確かめればいいの？",
+          "text": "自分でも試して、予想と同じか確かめたい！",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -266,7 +161,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。コードの練習は認証なしでできる。Gitを操作するには、複製した作品をフォルダ形式で開いて、Gitを使える状態にしておこう。SB3を開いただけでは、Gitの履歴や差分を使えるとは限らないんだ。",
+          "text": "練習の開始状態：main=B=6/60のクリーンなコピー。作品は必ず複製し、会話と実際の操作を区別しよう。",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -280,7 +175,7 @@
           "links": [
             {
               "label": "この単元の詳しい操作と確認事項",
-              "url": "index.html#chapter-04"
+              "url": "index.html#chapter-08"
             },
             {
               "label": "機能ガイド：作品フォルダとGit",
@@ -303,7 +198,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "現在の変更を保存・記録して、Gitパネルで現在のブランチ名と最新コミットを確認しよう。",
+          "text": "現在のブランチmainとB、未保存・未コミットがないことを確認。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -318,7 +213,7 @@
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "「PRを作成」の「ローカルブランチ」で、新しいブランチの名前に「practice/star-spacing」のような名前を入れて作るね。PRはまだ作らないでおく。どのブランチのどのコミットから作ったかもメモしておく。",
+          "text": "ローカルブランチの作成でexperimentを作り切り替える。PRはまだ作らない。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -333,7 +228,7 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "講座用スプライトの間隔60を50に変え、Gのかたまりを実行してコードで指定した6個の星が並ぶか確認しよう。差分を読んでから、このブランチに記録してね。",
+          "text": "間隔50へ変更して実行し、差分を読んでDとして記録。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -348,7 +243,22 @@
         {
           "id": "practice-3",
           "actor": "moko",
-          "text": "ブランチを切り替える前に、保存やコミットをしていない変更がないか調べるね。mainに切り替えて間隔が60に戻ること、試作のブランチに戻すと50になることを、Gのかたまりを実行して確かめてみる。",
+          "text": "mainへ切替、再読込が必要なら行って6/60を確認。説明の変更をEとして記録。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-4",
+          "actor": "pura",
+          "text": "experimentに戻って6/50、履歴でDとEがBから分岐しているか見るね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -369,7 +279,7 @@
         {
           "id": "question",
           "actor": "pura",
-          "text": "ブランチを切り替える前の習慣は？\nA：現在のブランチと未記録の変更を確認\nB：未記録の変更があっても気にせずすぐ切り替える\n自分の答えを考えてから、ステージをクリックして説明を読もう。",
+          "text": "experimentでコミットするとmainの指す先もDに動く？\n答えを考えてから次へ進もう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -384,7 +294,7 @@
         {
           "id": "explanation",
           "actor": "pura",
-          "text": "A。現在地と作業状態を確認しよう。ブランチの履歴と、未コミットの作業を混同しないことが大切だよ。",
+          "text": "mainは変わらない。experimentだけDに進む。HEADは作業先を示す。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -399,7 +309,7 @@
         {
           "id": "caution-0",
           "actor": "pura",
-          "text": "ブランチを作っても、ふつうは別のフォルダが丸ごと作られるわけではないよ。今開いている作品のファイルと、記録した履歴は別物なんだ。",
+          "text": "未コミットの変更は切替時に持ち越されたり拒否されたりする。無理に切り替えず状態を調べよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -414,7 +324,7 @@
         {
           "id": "caution-1",
           "actor": "moko",
-          "text": "未記録の作業を残したまま切り替えると、拒否されたり変更を持ち越したりすることがあるんだね。削除や強制操作で解決しようとせずに、保存先を確かめるようにする。",
+          "text": "Bから別ブランチを作るならどのコミットを選ぶか考えてね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -429,7 +339,7 @@
         {
           "id": "takeaway",
           "actor": "moko",
-          "text": "操作した場所と結果を、自分で確かめてみるね。\n共通の履歴から、作業の流れを分ける\n今いるブランチを確認する\n未コミットの変更を把握して切り替える",
+          "text": "終了時に確かめること：main=E（説明変更）、experiment=D（6/50）。\n操作できなかった部分は未実施として記録するね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -447,7 +357,7 @@
           "links": [
             {
               "label": "この単元の詳しい操作と確認事項",
-              "url": "index.html#chapter-04"
+              "url": "index.html#chapter-08"
             },
             {
               "label": "機能ガイド：作品フォルダとGit",

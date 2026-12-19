@@ -182,125 +182,305 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
             <span class="git-key">図の A や B は、作品を記録した版です。</span>
         </div>
         <fieldset class="git-routes" aria-label="どこから学ぶ？"><label><input type="radio" name="git-route" aria-controls="git-panel-0" checked><svg class="git-icon branch" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="6" cy="19" r="2.6"/><path d="M6 8v8m0-1c0-5 12-1 12-6"/></svg>Gitの機能</label><label><input type="radio" name="git-route" aria-controls="git-panel-1" ><svg class="git-icon book" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Git・GitHubの用語</label><label><input type="radio" name="git-route" aria-controls="git-panel-2" ><svg class="git-icon panel" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M9 9v11m4-7h5m-5 3h3"/></svg>Plus Editorの機能</label><label><input type="radio" name="git-route" aria-controls="git-panel-3" ><svg class="git-icon question" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9 9c0-4 6-4 6 0 0 2.7-3 2-3 5m0 3h.01"/></svg>FAQ</label></fieldset>
-        <ul id="git-panel-0" class="git-grid" aria-label="Gitの機能"><li class="git-card" data-scene="record">
-        <h3><a href="talk-lessons/index.html#chapter-01"><span class="git-number">01</span>履歴に残す<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <ul id="git-panel-0" class="git-grid" aria-label="Gitの機能"><li class="git-card" data-scene="history-intro-0">
+        <h3><a href="talk-lessons/index.html#chapter-01"><span class="git-number">01</span>過去版を実行して復元<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <p>コミットAとBを比較し、Aの内容を新しいRとして復元します。</p>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-01" title="単元を開く"><img src="talk-lessons/assets/git-history-intro-0.gif" width="640" height="328" loading="lazy" decoding="async" alt="過去版を実行して復元の図解：A：星5個→B：星6個→R：星5個（クリックで単元を開く）"></a>
+    </li>
+<li class="git-card" data-scene="repository-0">
+        <h3><a href="talk-lessons/index.html#chapter-02"><span class="git-number">02</span>履歴管理を始める<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <p>作品フォルダを用意してGitを初期化します。</p>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-02" title="単元を開く"><img src="talk-lessons/assets/git-repository-0.gif" width="640" height="328" loading="lazy" decoding="async" alt="履歴管理を始めるの図解：練習SB3→作品フォルダ→Git初期化（クリックで単元を開く）"></a>
+    </li>
+<li class="git-card" data-scene="record">
+        <h3><a href="talk-lessons/index.html#chapter-03"><span class="git-number">03</span>履歴に残す<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
         <p>作品の状態と変更の理由を、コミットという単位で履歴に残します。</p>
-        <a class="git-gif" href="talk-lessons/index.html#chapter-01" title="単元を開く"><img src="talk-lessons/assets/git-record.gif" width="640" height="328" loading="lazy" decoding="async" alt="履歴に残すの図解：A は星を5個並べる版→個数を6に変えて保存→新しい版 B を記録（クリックで単元を開く）"></a>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-03" title="単元を開く"><img src="talk-lessons/assets/git-record.gif" width="640" height="328" loading="lazy" decoding="async" alt="履歴に残すの図解：A は星を5個並べる版→個数を6に変えて保存→新しい版 B を記録（クリックで単元を開く）"></a>
     </li>
 <li class="git-card" data-scene="diff">
-        <h3><a href="talk-lessons/index.html#chapter-02"><span class="git-number">02</span>変更を比べる<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <h3><a href="talk-lessons/index.html#chapter-04"><span class="git-number">04</span>変更を比べる<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
         <p>変更前と変更後を比べると、書き換えた数や残した値を見分けられます。</p>
-        <a class="git-gif" href="talk-lessons/index.html#chapter-02" title="単元を開く"><img src="talk-lessons/assets/git-diff.gif" width="640" height="328" loading="lazy" decoding="async" alt="変更を比べるの図解：変更前は5個、間隔は60→個数だけを6に変更→間隔は60のまま（クリックで単元を開く）"></a>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-04" title="単元を開く"><img src="talk-lessons/assets/git-diff.gif" width="640" height="328" loading="lazy" decoding="async" alt="変更を比べるの図解：変更前は5個、間隔は60→個数だけを6に変更→間隔は60のまま（クリックで単元を開く）"></a>
     </li>
 <li class="git-card" data-scene="stage">
-        <h3><a href="talk-lessons/index.html#chapter-03"><span class="git-number">03</span>記録する範囲を選ぶ<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <h3><a href="talk-lessons/index.html#chapter-05"><span class="git-number">05</span>記録する範囲を選ぶ<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
         <p>今回の作業に必要な変更だけを選んで、ひとつのコミットにまとめます。</p>
-        <a class="git-gif" href="talk-lessons/index.html#chapter-03" title="単元を開く"><img src="talk-lessons/assets/git-stage.gif" width="640" height="328" loading="lazy" decoding="async" alt="記録する範囲を選ぶの図解：コードと背景を編集中→コードだけを選ぶ→背景の変更は手元に残る（クリックで単元を開く）"></a>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-05" title="単元を開く"><img src="talk-lessons/assets/git-stage.gif" width="640" height="328" loading="lazy" decoding="async" alt="記録する範囲を選ぶの図解：コードと背景を編集中→コードだけを選ぶ→背景の変更は手元に残る（クリックで単元を開く）"></a>
+    </li>
+<li class="git-card" data-scene="history-0">
+        <h3><a href="talk-lessons/index.html#chapter-06"><span class="git-number">06</span>履歴から理由を探す<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <p>履歴の各版を比べると、いつ値が変わったか分かります。</p>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-06" title="単元を開く"><img src="talk-lessons/assets/git-history-0.gif" width="640" height="328" loading="lazy" decoding="async" alt="履歴から理由を探すの図解：A：5個・60→B：6個・60→C：6個・50（クリックで単元を開く）"></a>
+    </li>
+<li class="git-card" data-scene="recovery-0">
+        <h3><a href="talk-lessons/index.html#chapter-07"><span class="git-number">07</span>状況に合う回復<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <p>変更の保存・記録状態を確かめて回復方法を選びます。</p>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-07" title="単元を開く"><img src="talk-lessons/assets/git-recovery-0.gif" width="640" height="328" loading="lazy" decoding="async" alt="状況に合う回復の図解：未保存：Undo→保存済み：差分→記録済み：復元（クリックで単元を開く）"></a>
     </li>
 <li class="git-card" data-scene="branch">
-        <h3><a href="talk-lessons/index.html#chapter-04"><span class="git-number">04</span>ブランチを分けて試す<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <h3><a href="talk-lessons/index.html#chapter-08"><span class="git-number">08</span>ブランチを分けて試す<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
         <p>作業用のブランチで新しい版を作ると、元のブランチを保ったまま試せます。</p>
-        <a class="git-gif" href="talk-lessons/index.html#chapter-04" title="単元を開く"><img src="talk-lessons/assets/git-branch.gif" width="640" height="328" loading="lazy" decoding="async" alt="ブランチを分けて試すの図解：main は B を指す→B から作業用のブランチを作る→作業用のブランチだけ C へ進む（クリックで単元を開く）"></a>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-08" title="単元を開く"><img src="talk-lessons/assets/git-branch.gif" width="640" height="328" loading="lazy" decoding="async" alt="ブランチを分けて試すの図解：main は B を指す→B から作業用のブランチを作る→作業用のブランチだけ C へ進む（クリックで単元を開く）"></a>
     </li>
 <li class="git-card" data-scene="merge">
-        <h3><a href="talk-lessons/index.html#chapter-05"><span class="git-number">05</span>変更を合わせる<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <h3><a href="talk-lessons/index.html#chapter-09"><span class="git-number">09</span>変更を合わせる<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
         <p>マージでは、別のブランチで進めた変更を、選んだブランチに取り込みます。</p>
-        <a class="git-gif" href="talk-lessons/index.html#chapter-05" title="単元を開く"><img src="talk-lessons/assets/git-merge.gif" width="640" height="328" loading="lazy" decoding="async" alt="変更を合わせるの図解：同じ版から作業を分ける→個数と間隔を別々に編集→両方を含む版 M ができる（クリックで単元を開く）"></a>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-09" title="単元を開く"><img src="talk-lessons/assets/git-merge.gif" width="640" height="328" loading="lazy" decoding="async" alt="変更を合わせるの図解：同じ版から作業を分ける→個数と間隔を別々に編集→両方を含む版 M ができる（クリックで単元を開く）"></a>
+    </li>
+<li class="git-card" data-scene="conflict-0">
+        <h3><a href="talk-lessons/index.html#chapter-10"><span class="git-number">10</span>競合を解消する<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <p>二人の変更の意図を読み、合意した結果を記録します。</p>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-10" title="単元を開く"><img src="talk-lessons/assets/git-conflict-0.gif" width="640" height="328" loading="lazy" decoding="async" alt="競合を解消するの図解：共通B：6個→提案：7個／8個→合意：7個（クリックで単元を開く）"></a>
+    </li>
+<li class="git-card" data-scene="clone-0">
+        <h3><a href="talk-lessons/index.html#chapter-11"><span class="git-number">11</span>別々の作業コピー<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <p>二人が共有リポジトリから独立した作業コピーを取得します。</p>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-11" title="単元を開く"><img src="talk-lessons/assets/git-clone-0.gif" width="640" height="328" loading="lazy" decoding="async" alt="別々の作業コピーの図解：共有先B→プラがclone→モコもclone（クリックで単元を開く）"></a>
     </li>
 <li class="git-card" data-scene="send">
-        <h3><a href="talk-lessons/index.html#chapter-06"><span class="git-number">06</span>GitHub と共有する<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <h3><a href="talk-lessons/index.html#chapter-12"><span class="git-number">12</span>GitHub と共有する<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
         <p>手元のコミットを送信すると、仲間がその版を GitHub から取得できます。</p>
-        <a class="git-gif" href="talk-lessons/index.html#chapter-06" title="単元を開く"><img src="talk-lessons/assets/git-send.gif" width="640" height="328" loading="lazy" decoding="async" alt="GitHub と共有するの図解：手元にだけ新しい版 B→B を GitHub に送信→仲間が B を取り込む（クリックで単元を開く）"></a>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-12" title="単元を開く"><img src="talk-lessons/assets/git-send.gif" width="640" height="328" loading="lazy" decoding="async" alt="GitHub と共有するの図解：手元にだけ新しい版 B→B を GitHub に送信→仲間が B を取り込む（クリックで単元を開く）"></a>
+    </li>
+<li class="git-card" data-scene="pr-review-0">
+        <h3><a href="talk-lessons/index.html#chapter-13"><span class="git-number">13</span>変更を提案して相談<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <p>取り込みを提案し、相手が差分や動作を確認します。</p>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-13" title="単元を開く"><img src="talk-lessons/assets/git-pr-review-0.gif" width="640" height="328" loading="lazy" decoding="async" alt="変更を提案して相談の図解：作業ブランチ→PRで提案→相手がレビュー（クリックで単元を開く）"></a>
+    </li>
+<li class="git-card" data-scene="pr-merge-0">
+        <h3><a href="talk-lessons/index.html#chapter-14"><span class="git-number">14</span>確認して変更を統合<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <p>レビューと検査結果を確かめ、統合後の版を取り込みます。</p>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-14" title="単元を開く"><img src="talk-lessons/assets/git-pr-merge-0.gif" width="640" height="328" loading="lazy" decoding="async" alt="確認して変更を統合の図解：レビュー完了→必要なCIを確認→マージ・同期（クリックで単元を開く）"></a>
+    </li>
+<li class="git-card" data-scene="publish-safely-0">
+        <h3><a href="talk-lessons/index.html#chapter-15"><span class="git-number">15</span>安全な公開<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <p>送信先、公開範囲、秘密や素材の条件を公開前に確かめます。</p>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-15" title="単元を開く"><img src="talk-lessons/assets/git-publish-safely-0.gif" width="640" height="328" loading="lazy" decoding="async" alt="安全な公開の図解：対象・権限→履歴と素材を検査→許可時のみ公開（クリックで単元を開く）"></a>
     </li></ul>
-<ul id="git-panel-1" class="git-grid" aria-label="Git・GitHubの用語"><li class="git-card" data-scene="repo">
-        <h3><a href="talk-lessons/index.html#chapter-01"><span class="git-number">01</span>リポジトリとコミット<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+<ul id="git-panel-1" class="git-grid" aria-label="Git・GitHubの用語"><li class="git-card" data-scene="history-intro-1">
+        <h3><a href="talk-lessons/index.html#chapter-01"><span class="git-number">01</span>閲覧と復元<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <p>閲覧は今の作品を変えず、復元では新しいコミットを記録します。</p>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-01" title="単元を開く"><img src="talk-lessons/assets/git-history-intro-1.gif" width="640" height="328" loading="lazy" decoding="async" alt="閲覧と復元の図解：Aを選択→閲覧はBのまま→復元はRを追加（クリックで単元を開く）"></a>
+    </li>
+<li class="git-card" data-scene="repository-1">
+        <h3><a href="talk-lessons/index.html#chapter-02"><span class="git-number">02</span>リポジトリ<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <p>初期化した時点では、まだ作品のコミットはありません。</p>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-02" title="単元を開く"><img src="talk-lessons/assets/git-repository-1.gif" width="640" height="328" loading="lazy" decoding="async" alt="リポジトリの図解：作品データ→履歴の保管場所→まだコミットなし（クリックで単元を開く）"></a>
+    </li>
+<li class="git-card" data-scene="repo">
+        <h3><a href="talk-lessons/index.html#chapter-03"><span class="git-number">03</span>リポジトリとコミット<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
         <p>リポジトリは履歴の保管場所。図の丸1つが、作品を記録したコミットです。</p>
-        <a class="git-gif" href="talk-lessons/index.html#chapter-01" title="単元を開く"><img src="talk-lessons/assets/git-repo.gif" width="640" height="328" loading="lazy" decoding="async" alt="リポジトリとコミットの図解：リポジトリを用意→最初の版 A を記録→B は1つ前の A に続く（クリックで単元を開く）"></a>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-03" title="単元を開く"><img src="talk-lessons/assets/git-repo.gif" width="640" height="328" loading="lazy" decoding="async" alt="リポジトリとコミットの図解：リポジトリを用意→最初の版 A を記録→B は1つ前の A に続く（クリックで単元を開く）"></a>
     </li>
 <li class="git-card" data-scene="patch">
-        <h3><a href="talk-lessons/index.html#chapter-02"><span class="git-number">02</span>diff（差分）<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <h3><a href="talk-lessons/index.html#chapter-04"><span class="git-number">04</span>diff（差分）<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
         <p>マイナスは取り除いた行、プラスは加えた行を表します。</p>
-        <a class="git-gif" href="talk-lessons/index.html#chapter-02" title="単元を開く"><img src="talk-lessons/assets/git-patch.gif" width="640" height="328" loading="lazy" decoding="async" alt="diff（差分）の図解：元の行は「個数 5」→古い行をマイナスで示す→新しい行をプラスで示す（クリックで単元を開く）"></a>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-04" title="単元を開く"><img src="talk-lessons/assets/git-patch.gif" width="640" height="328" loading="lazy" decoding="async" alt="diff（差分）の図解：元の行は「個数 5」→古い行をマイナスで示す→新しい行をプラスで示す（クリックで単元を開く）"></a>
     </li>
 <li class="git-card" data-scene="index">
-        <h3><a href="talk-lessons/index.html#chapter-03"><span class="git-number">03</span>ステージとコミット<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <h3><a href="talk-lessons/index.html#chapter-05"><span class="git-number">05</span>ステージとコミット<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
         <p>ステージは次の版に入れる内容を準備する場所。コミットで履歴に残します。</p>
-        <a class="git-gif" href="talk-lessons/index.html#chapter-03" title="単元を開く"><img src="talk-lessons/assets/git-index.gif" width="640" height="328" loading="lazy" decoding="async" alt="ステージとコミットの図解：変更はまだ作業中→ステージに内容を用意→用意した内容を記録（クリックで単元を開く）"></a>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-05" title="単元を開く"><img src="talk-lessons/assets/git-index.gif" width="640" height="328" loading="lazy" decoding="async" alt="ステージとコミットの図解：変更はまだ作業中→ステージに内容を用意→用意した内容を記録（クリックで単元を開く）"></a>
+    </li>
+<li class="git-card" data-scene="history-1">
+        <h3><a href="talk-lessons/index.html#chapter-06"><span class="git-number">06</span>コミットIDと親<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <p>コミットIDと親の関係から履歴のつながりを調べます。</p>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-06" title="単元を開く"><img src="talk-lessons/assets/git-history-1.gif" width="640" height="328" loading="lazy" decoding="async" alt="コミットIDと親の図解：AのID→Bの親はA→Cの親はB（クリックで単元を開く）"></a>
+    </li>
+<li class="git-card" data-scene="recovery-1">
+        <h3><a href="talk-lessons/index.html#chapter-07"><span class="git-number">07</span>復元とrevert<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <p>復元は今のブランチに過去版の内容を記録します。</p>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-07" title="単元を開く"><img src="talk-lessons/assets/git-recovery-1.gif" width="640" height="328" loading="lazy" decoding="async" alt="復元とrevertの図解：Cまで記録→復元先Bを選ぶ→新しいRを記録（クリックで単元を開く）"></a>
     </li>
 <li class="git-card" data-scene="ref">
-        <h3><a href="talk-lessons/index.html#chapter-04"><span class="git-number">04</span>ブランチと main<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <h3><a href="talk-lessons/index.html#chapter-08"><span class="git-number">08</span>ブランチと main<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
         <p>ブランチは版を指す名前です。main は主な作業のブランチによく使う名前です。</p>
-        <a class="git-gif" href="talk-lessons/index.html#chapter-04" title="単元を開く"><img src="talk-lessons/assets/git-ref.gif" width="640" height="328" loading="lazy" decoding="async" alt="ブランチと mainの図解：main という名前が A を指す→次の版 B を記録→main の指す先が B に移る（クリックで単元を開く）"></a>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-08" title="単元を開く"><img src="talk-lessons/assets/git-ref.gif" width="640" height="328" loading="lazy" decoding="async" alt="ブランチと mainの図解：main という名前が A を指す→次の版 B を記録→main の指す先が B に移る（クリックで単元を開く）"></a>
     </li>
-<li class="git-card" data-scene="pr">
-        <h3><a href="talk-lessons/index.html#chapter-05"><span class="git-number">05</span>プルリクエストとマージ<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
-        <p>プルリクエストは変更を取り込む提案です。相談してからマージします。</p>
-        <a class="git-gif" href="talk-lessons/index.html#chapter-05" title="単元を開く"><img src="talk-lessons/assets/git-pr.gif" width="640" height="328" loading="lazy" decoding="async" alt="プルリクエストとマージの図解：作業用のブランチに変更を記録→PR で差分を相談→マージで main に反映（クリックで単元を開く）"></a>
+<li class="git-card" data-scene="merge-kinds">
+        <h3><a href="talk-lessons/index.html#chapter-09"><span class="git-number">09</span>マージの種類<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <p>Fast-forwardと二親のマージ、スカッシュの違いを理解します。</p>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-09" title="単元を開く"><img src="talk-lessons/assets/git-merge-kinds.gif" width="640" height="328" loading="lazy" decoding="async" alt="マージの種類の図解：参照を進める→二親の記録を作る→変更を一つにまとめる（クリックで単元を開く）"></a>
+    </li>
+<li class="git-card" data-scene="conflict-1">
+        <h3><a href="talk-lessons/index.html#chapter-10"><span class="git-number">10</span>共通祖先と両方の案<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <p>共通祖先と変更された二つの案を比較します。</p>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-10" title="単元を開く"><img src="talk-lessons/assets/git-conflict-1.gif" width="640" height="328" loading="lazy" decoding="async" alt="共通祖先と両方の案の図解：共通の6個→異なる二案→解消結果7個（クリックで単元を開く）"></a>
+    </li>
+<li class="git-card" data-scene="clone-1">
+        <h3><a href="talk-lessons/index.html#chapter-11"><span class="git-number">11</span>remoteとorigin<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <p>originは共有先を表すリモート名の慣例です。</p>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-11" title="単元を開く"><img src="talk-lessons/assets/git-clone-1.gif" width="640" height="328" loading="lazy" decoding="async" alt="remoteとoriginの図解：共有先URL→originと命名→別の手元の履歴（クリックで単元を開く）"></a>
     </li>
 <li class="git-card" data-scene="sync">
-        <h3><a href="talk-lessons/index.html#chapter-06"><span class="git-number">06</span>fetch・pull・push<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <h3><a href="talk-lessons/index.html#chapter-12"><span class="git-number">12</span>fetch・pull・push<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
         <p>fetch は相手の履歴を取得。pull は取得して統合、push は手元の履歴を送信します。</p>
-        <a class="git-gif" href="talk-lessons/index.html#chapter-06" title="単元を開く"><img src="talk-lessons/assets/git-sync.gif" width="640" height="328" loading="lazy" decoding="async" alt="fetch・pull・pushの図解：fetch で B の情報を取得→pull で B を手元のブランチへ→新しい版 C を push（クリックで単元を開く）"></a>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-12" title="単元を開く"><img src="talk-lessons/assets/git-sync.gif" width="640" height="328" loading="lazy" decoding="async" alt="fetch・pull・pushの図解：fetch で B の情報を取得→pull で B を手元のブランチへ→新しい版 C を push（クリックで単元を開く）"></a>
+    </li>
+<li class="git-card" data-scene="pr-review-1">
+        <h3><a href="talk-lessons/index.html#chapter-13"><span class="git-number">13</span>Issue・PR・base/head<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <p>PRでは提案元と取り込み先を区別して確認します。</p>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-13" title="単元を開く"><img src="talk-lessons/assets/git-pr-review-1.gif" width="640" height="328" loading="lazy" decoding="async" alt="Issue・PR・base/headの図解：Issueで課題→headからbaseへ→差分をレビュー（クリックで単元を開く）"></a>
+    </li>
+<li class="git-card" data-scene="pr-merge-1">
+        <h3><a href="talk-lessons/index.html#chapter-14"><span class="git-number">14</span>スカッシュマージ<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <p>スカッシュでは変更を一つの新しいコミットにまとめます。</p>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-14" title="単元を開く"><img src="talk-lessons/assets/git-pr-merge-1.gif" width="640" height="328" loading="lazy" decoding="async" alt="スカッシュマージの図解：作業に複数記録→変更をまとめる→mainに新しい記録（クリックで単元を開く）"></a>
+    </li>
+<li class="git-card" data-scene="publish-safely-1">
+        <h3><a href="talk-lessons/index.html#chapter-15"><span class="git-number">15</span>追跡とgitignore<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <p>gitignoreだけでは既追跡ファイルや過去の記録は消えません。</p>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-15" title="単元を開く"><img src="talk-lessons/assets/git-publish-safely-1.gif" width="640" height="328" loading="lazy" decoding="async" alt="追跡とgitignoreの図解：未追跡メモ→ignoreで除外→既追跡は残る（クリックで単元を開く）"></a>
     </li></ul>
-<ul id="git-panel-2" class="git-grid" aria-label="Plus Editorの機能"><li class="git-card" data-scene="save">
-        <h3><a href="talk-lessons/index.html#chapter-01"><span class="git-number">01</span>ファイルの保存<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+<ul id="git-panel-2" class="git-grid" aria-label="Plus Editorの機能"><li class="git-card" data-scene="history-intro-2">
+        <h3><a href="talk-lessons/index.html#chapter-01"><span class="git-number">01</span>この版を開く・戻す<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <p>過去の版を確認してから、対象の変更を読み、復元します。</p>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-01" title="単元を開く"><img src="talk-lessons/assets/git-history-intro-2.gif" width="640" height="328" loading="lazy" decoding="async" alt="この版を開く・戻すの図解：Aを別画面で開く→復元対象を確認→Rを記録・再読込（クリックで単元を開く）"></a>
+    </li>
+<li class="git-card" data-scene="repository-2">
+        <h3><a href="talk-lessons/index.html#chapter-02"><span class="git-number">02</span>フォルダとGit設定<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <p>空の練習フォルダを開き、履歴管理を設定します。</p>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-02" title="単元を開く"><img src="talk-lessons/assets/git-repository-2.gif" width="640" height="328" loading="lazy" decoding="async" alt="フォルダとGit設定の図解：空フォルダ→作品を保存→Git履歴設定（クリックで単元を開く）"></a>
+    </li>
+<li class="git-card" data-scene="save">
+        <h3><a href="talk-lessons/index.html#chapter-03"><span class="git-number">03</span>ファイルの保存<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
         <p>Git パネルでは作品の保存と、保存した内容のコミットを別々に行えます。</p>
-        <a class="git-gif" href="talk-lessons/index.html#chapter-01" title="単元を開く"><img src="talk-lessons/assets/git-save.gif" width="640" height="328" loading="lazy" decoding="async" alt="ファイルの保存の図解：ブロックの数値を編集→変更をファイルに書き込む→「保存のコミット」で記録（クリックで単元を開く）"></a>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-03" title="単元を開く"><img src="talk-lessons/assets/git-save.gif" width="640" height="328" loading="lazy" decoding="async" alt="ファイルの保存の図解：ブロックの数値を編集→変更をファイルに書き込む→「保存のコミット」で記録（クリックで単元を開く）"></a>
     </li>
 <li class="git-card" data-scene="compare">
-        <h3><a href="talk-lessons/index.html#chapter-02"><span class="git-number">02</span>ブロックの差分<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <h3><a href="talk-lessons/index.html#chapter-04"><span class="git-number">04</span>ブロックの差分<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
         <p>星を並べるブロックを見比べ、変更した引数が個数だけか確かめます。</p>
-        <a class="git-gif" href="talk-lessons/index.html#chapter-02" title="単元を開く"><img src="talk-lessons/assets/git-compare.gif" width="640" height="328" loading="lazy" decoding="async" alt="ブロックの差分の図解：1番目の引数は個数→5 を 6 に変更→2番目の間隔は変えない（クリックで単元を開く）"></a>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-04" title="単元を開く"><img src="talk-lessons/assets/git-compare.gif" width="640" height="328" loading="lazy" decoding="async" alt="ブロックの差分の図解：1番目の引数は個数→5 を 6 に変更→2番目の間隔は変えない（クリックで単元を開く）"></a>
     </li>
 <li class="git-card" data-scene="select">
-        <h3><a href="talk-lessons/index.html#chapter-03"><span class="git-number">03</span>コミットの対象<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <h3><a href="talk-lessons/index.html#chapter-05"><span class="git-number">05</span>コミットの対象<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
         <p>変更の一覧でコードと必要な素材を照らし合わせてから、記録する項目を選びます。</p>
-        <a class="git-gif" href="talk-lessons/index.html#chapter-03" title="単元を開く"><img src="talk-lessons/assets/git-select.gif" width="640" height="328" loading="lazy" decoding="async" alt="コミットの対象の図解：変更の一覧を開く→コードと素材を選ぶ→選んだ2件を記録（クリックで単元を開く）"></a>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-05" title="単元を開く"><img src="talk-lessons/assets/git-select.gif" width="640" height="328" loading="lazy" decoding="async" alt="コミットの対象の図解：変更の一覧を開く→コードと素材を選ぶ→選んだ2件を記録（クリックで単元を開く）"></a>
+    </li>
+<li class="git-card" data-scene="history-2">
+        <h3><a href="talk-lessons/index.html#chapter-06"><span class="git-number">06</span>過去版を開く<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <p>別画面で過去版を実行し、現在の作品を保持します。</p>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-06" title="単元を開く"><img src="talk-lessons/assets/git-history-2.gif" width="640" height="328" loading="lazy" decoding="async" alt="過去版を開くの図解：履歴でBを選ぶ→Bを別画面で実行→作業中のCは維持（クリックで単元を開く）"></a>
+    </li>
+<li class="git-card" data-scene="recovery-2">
+        <h3><a href="talk-lessons/index.html#chapter-07"><span class="git-number">07</span>この版に戻す…<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <p>復元対象を確認して新しいローカルコミットを作ります。</p>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-07" title="単元を開く"><img src="talk-lessons/assets/git-recovery-2.gif" width="640" height="328" loading="lazy" decoding="async" alt="この版に戻す…の図解：対象差分を読む→復元してコミット→Rを再読込（クリックで単元を開く）"></a>
     </li>
 <li class="git-card" data-scene="switch">
-        <h3><a href="talk-lessons/index.html#chapter-04"><span class="git-number">04</span>作業ブランチの切り替え<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <h3><a href="talk-lessons/index.html#chapter-08"><span class="git-number">08</span>作業ブランチの切り替え<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
         <p>変更を保存・記録してからブランチを切り替え、現在のブランチと星の間隔を確かめます。</p>
-        <a class="git-gif" href="talk-lessons/index.html#chapter-04" title="単元を開く"><img src="talk-lessons/assets/git-switch.gif" width="640" height="328" loading="lazy" decoding="async" alt="作業ブランチの切り替えの図解：main では間隔60→試作用のブランチを選ぶ→試作の版では間隔50（クリックで単元を開く）"></a>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-08" title="単元を開く"><img src="talk-lessons/assets/git-switch.gif" width="640" height="328" loading="lazy" decoding="async" alt="作業ブランチの切り替えの図解：main では間隔60→試作用のブランチを選ぶ→試作の版では間隔50（クリックで単元を開く）"></a>
     </li>
 <li class="git-card" data-scene="inspect">
-        <h3><a href="talk-lessons/index.html#chapter-05"><span class="git-number">05</span>マージ前後の確認<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <h3><a href="talk-lessons/index.html#chapter-09"><span class="git-number">09</span>マージ前後の確認<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
         <p>取り込み先と取り込み元を確認し、統合後に作品を動かして結果を確かめます。</p>
-        <a class="git-gif" href="talk-lessons/index.html#chapter-05" title="単元を開く"><img src="talk-lessons/assets/git-inspect.gif" width="640" height="328" loading="lazy" decoding="async" alt="マージ前後の確認の図解：取り込み先は6個、間隔60→取り込み元では間隔50→統合後は6個、間隔50（クリックで単元を開く）"></a>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-09" title="単元を開く"><img src="talk-lessons/assets/git-inspect.gif" width="640" height="328" loading="lazy" decoding="async" alt="マージ前後の確認の図解：取り込み先は6個、間隔60→取り込み元では間隔50→統合後は6個、間隔50（クリックで単元を開く）"></a>
+    </li>
+<li class="git-card" data-scene="conflict-2">
+        <h3><a href="talk-lessons/index.html#chapter-10"><span class="git-number">10</span>統合結果を確認<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <p>競合の解消内容と統合後の動作を確かめます。</p>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-10" title="単元を開く"><img src="talk-lessons/assets/git-conflict-2.gif" width="640" height="328" loading="lazy" decoding="async" alt="統合結果を確認の図解：競合状態を読む→内容を相談・修正→保存・記録・実行（クリックで単元を開く）"></a>
+    </li>
+<li class="git-card" data-scene="clone-2">
+        <h3><a href="talk-lessons/index.html#chapter-11"><span class="git-number">11</span>リモートを開く<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <p>接続可能な環境で練習用リポジトリを開きます。</p>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-11" title="単元を開く"><img src="talk-lessons/assets/git-clone-2.gif" width="640" height="328" loading="lazy" decoding="async" alt="リモートを開くの図解：練習用URL→保存先を選択→履歴と作品を確認（クリックで単元を開く）"></a>
     </li>
 <li class="git-card" data-scene="publish">
-        <h3><a href="talk-lessons/index.html#chapter-06"><span class="git-number">06</span>GitHub へ送る<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <h3><a href="talk-lessons/index.html#chapter-12"><span class="git-number">12</span>GitHub へ送る<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
         <p>Git パネルで送信先のリポジトリとブランチを確かめ、未送信の版を送ります。</p>
-        <a class="git-gif" href="talk-lessons/index.html#chapter-06" title="単元を開く"><img src="talk-lessons/assets/git-publish.gif" width="640" height="328" loading="lazy" decoding="async" alt="GitHub へ送るの図解：送信する版 B を確認→送り先のブランチを確認→両方のブランチが B を指す（クリックで単元を開く）"></a>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-12" title="単元を開く"><img src="talk-lessons/assets/git-publish.gif" width="640" height="328" loading="lazy" decoding="async" alt="GitHub へ送るの図解：送信する版 B を確認→送り先のブランチを確認→両方のブランチが B を指す（クリックで単元を開く）"></a>
+    </li>
+<li class="git-card" data-scene="pr-review-2">
+        <h3><a href="talk-lessons/index.html#chapter-13"><span class="git-number">13</span>PRの変更を読む<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <p>コードだけでなく素材・動作も確認してコメントします。</p>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-13" title="単元を開く"><img src="talk-lessons/assets/git-pr-review-2.gif" width="640" height="328" loading="lazy" decoding="async" alt="PRの変更を読むの図解：ブロックの差分→素材と実行結果→コメント・再確認（クリックで単元を開く）"></a>
+    </li>
+<li class="git-card" data-scene="pr-merge-2">
+        <h3><a href="talk-lessons/index.html#chapter-14"><span class="git-number">14</span>マージ後の再読込<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <p>統合後は手元を同期して、作品を読み直します。</p>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-14" title="単元を開く"><img src="talk-lessons/assets/git-pr-merge-2.gif" width="640" height="328" loading="lazy" decoding="async" alt="マージ後の再読込の図解：GitHub main更新→手元mainをpull→作品を再読込（クリックで単元を開く）"></a>
+    </li>
+<li class="git-card" data-scene="publish-safely-2">
+        <h3><a href="talk-lessons/index.html#chapter-15"><span class="git-number">15</span>公開前に確認<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <p>作者と接続先、共有する内容を確認して判断します。</p>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-15" title="単元を開く"><img src="talk-lessons/assets/git-publish-safely-2.gif" width="640" height="328" loading="lazy" decoding="async" alt="公開前に確認の図解：送信先と作者→秘密・素材・履歴→接続と公開を判断（クリックで単元を開く）"></a>
     </li></ul>
-<ul id="git-panel-3" class="git-grid" aria-label="FAQ"><li class="git-card" data-scene="alone">
-        <h3><a href="talk-lessons/index.html#chapter-01"><span class="git-number">01</span>保存したら共有される？<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+<ul id="git-panel-3" class="git-grid" aria-label="FAQ"><li class="git-card" data-scene="history-intro-3">
+        <h3><a href="talk-lessons/index.html#chapter-01"><span class="git-number">01</span>以前の履歴は消える？<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <p>元の履歴を消さずに新しい復元コミットを作ります。</p>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-01" title="単元を開く"><img src="talk-lessons/assets/git-history-intro-3.gif" width="640" height="328" loading="lazy" decoding="async" alt="以前の履歴は消える？の図解：A→B→Aを復元→A→B→R（クリックで単元を開く）"></a>
+    </li>
+<li class="git-card" data-scene="repository-3">
+        <h3><a href="talk-lessons/index.html#chapter-02"><span class="git-number">02</span>GitHubは必須？<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <p>Gitはネット接続やGitHubのアカウントなしでも学べます。</p>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-02" title="単元を開く"><img src="talk-lessons/assets/git-repository-3.gif" width="640" height="328" loading="lazy" decoding="async" alt="GitHubは必須？の図解：端末内の作品→ローカルGit→接続なしで学習（クリックで単元を開く）"></a>
+    </li>
+<li class="git-card" data-scene="alone">
+        <h3><a href="talk-lessons/index.html#chapter-03"><span class="git-number">03</span>保存したら共有される？<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
         <p>保存だけでは仲間に届きません。手元でコミットし、GitHub に送信します。</p>
-        <a class="git-gif" href="talk-lessons/index.html#chapter-01" title="単元を開く"><img src="talk-lessons/assets/git-alone.gif" width="640" height="328" loading="lazy" decoding="async" alt="保存したら共有される？の図解：保存したファイルは手元だけ→コミットもまだ手元だけ→push で初めて共有（クリックで単元を開く）"></a>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-03" title="単元を開く"><img src="talk-lessons/assets/git-alone.gif" width="640" height="328" loading="lazy" decoding="async" alt="保存したら共有される？の図解：保存したファイルは手元だけ→コミットもまだ手元だけ→push で初めて共有（クリックで単元を開く）"></a>
     </li>
 <li class="git-card" data-scene="score">
-        <h3><a href="talk-lessons/index.html#chapter-02"><span class="git-number">02</span>星を集めると、コードも変わる？<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <h3><a href="talk-lessons/index.html#chapter-04"><span class="git-number">04</span>星を集めると、コードも変わる？<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
         <p>ゲーム中に集めた数は実行中の状態です。コードを直すのは、星の最大数を変えるときです。</p>
-        <a class="git-gif" href="talk-lessons/index.html#chapter-02" title="単元を開く"><img src="talk-lessons/assets/git-score.gif" width="640" height="328" loading="lazy" decoding="async" alt="星を集めると、コードも変わる？の図解：星を2個集めた→もう1つ集めて 3/5→最大数を6にして 3/6（クリックで単元を開く）"></a>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-04" title="単元を開く"><img src="talk-lessons/assets/git-score.gif" width="640" height="328" loading="lazy" decoding="async" alt="星を集めると、コードも変わる？の図解：星を2個集めた→もう1つ集めて 3/5→最大数を6にして 3/6（クリックで単元を開く）"></a>
     </li>
 <li class="git-card" data-scene="omit">
-        <h3><a href="talk-lessons/index.html#chapter-03"><span class="git-number">03</span>途中の作業も記録される？<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <h3><a href="talk-lessons/index.html#chapter-05"><span class="git-number">05</span>途中の作業も記録される？<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
         <p>ステージに入れなかった変更はそのまま手元に残り、次の作業を続けられます。</p>
-        <a class="git-gif" href="talk-lessons/index.html#chapter-03" title="単元を開く"><img src="talk-lessons/assets/git-omit.gif" width="640" height="328" loading="lazy" decoding="async" alt="途中の作業も記録される？の図解：背景はまだ描きかけ→背景を選ばずに記録→背景の編集を続けられる（クリックで単元を開く）"></a>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-05" title="単元を開く"><img src="talk-lessons/assets/git-omit.gif" width="640" height="328" loading="lazy" decoding="async" alt="途中の作業も記録される？の図解：背景はまだ描きかけ→背景を選ばずに記録→背景の編集を続けられる（クリックで単元を開く）"></a>
+    </li>
+<li class="git-card" data-scene="history-3">
+        <h3><a href="talk-lessons/index.html#chapter-06"><span class="git-number">06</span>閲覧は履歴を変える？<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <p>過去版の閲覧だけでは現在のコミットは変わりません。</p>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-06" title="単元を開く"><img src="talk-lessons/assets/git-history-3.gif" width="640" height="328" loading="lazy" decoding="async" alt="閲覧は履歴を変える？の図解：現在のC→過去のBを閲覧→現在はCのまま（クリックで単元を開く）"></a>
+    </li>
+<li class="git-card" data-scene="recovery-3">
+        <h3><a href="talk-lessons/index.html#chapter-07"><span class="git-number">07</span>昔の履歴を消さない<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <p>復元してもこれまでのコミットは履歴に残ります。</p>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-07" title="単元を開く"><img src="talk-lessons/assets/git-recovery-3.gif" width="640" height="328" loading="lazy" decoding="async" alt="昔の履歴を消さないの図解：A→B→C→Bと同じ内容へ→A→B→C→R（クリックで単元を開く）"></a>
     </li>
 <li class="git-card" data-scene="safe">
-        <h3><a href="talk-lessons/index.html#chapter-04"><span class="git-number">04</span>元の版に戻れる？<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <h3><a href="talk-lessons/index.html#chapter-08"><span class="git-number">08</span>元の版に戻れる？<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
         <p>試作用のブランチに変更を記録した後に main へ切り替えると、元の版を開けます。</p>
-        <a class="git-gif" href="talk-lessons/index.html#chapter-04" title="単元を開く"><img src="talk-lessons/assets/git-safe.gif" width="640" height="328" loading="lazy" decoding="async" alt="元の版に戻れる？の図解：元の版 B は5個→試作の版 C は6個→main に戻ると5個（クリックで単元を開く）"></a>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-08" title="単元を開く"><img src="talk-lessons/assets/git-safe.gif" width="640" height="328" loading="lazy" decoding="async" alt="元の版に戻れる？の図解：元の版 B は5個→試作の版 C は6個→main に戻ると5個（クリックで単元を開く）"></a>
     </li>
-<li class="git-card" data-scene="conflict">
-        <h3><a href="talk-lessons/index.html#chapter-05"><span class="git-number">05</span>変更がぶつかったら？<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
-        <p>同じ箇所の変更が競合したら、二人で残す値を決め、動作を確かめます。</p>
-        <a class="git-gif" href="talk-lessons/index.html#chapter-05" title="単元を開く"><img src="talk-lessons/assets/git-conflict.gif" width="640" height="328" loading="lazy" decoding="async" alt="変更がぶつかったら？の図解：同じ個数を6と7に変更→どちらの値にするか相談→相談して6を採用（クリックで単元を開く）"></a>
+<li class="git-card" data-scene="merge-direction">
+        <h3><a href="talk-lessons/index.html#chapter-09"><span class="git-number">09</span>取り込み先はどちら？<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <p>取り込み先のブランチが進むことを確認します。</p>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-09" title="単元を開く"><img src="talk-lessons/assets/git-merge-direction.gif" width="640" height="328" loading="lazy" decoding="async" alt="取り込み先はどちら？の図解：mainとexperiment→mainに取り込む→mainが進む（クリックで単元を開く）"></a>
+    </li>
+<li class="git-card" data-scene="conflict-3">
+        <h3><a href="talk-lessons/index.html#chapter-10"><span class="git-number">10</span>印が消えれば正解？<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <p>競合マーカーの解消だけでなく実行して確認します。</p>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-10" title="単元を開く"><img src="talk-lessons/assets/git-conflict-3.gif" width="640" height="328" loading="lazy" decoding="async" alt="印が消えれば正解？の図解：競合の印→印を解消→動作も確認（クリックで単元を開く）"></a>
+    </li>
+<li class="git-card" data-scene="clone-3">
+        <h3><a href="talk-lessons/index.html#chapter-11"><span class="git-number">11</span>SB3取得とclone<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <p>cloneでは作品の履歴も取得できます。</p>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-11" title="単元を開く"><img src="talk-lessons/assets/git-clone-3.gif" width="640" height="328" loading="lazy" decoding="async" alt="SB3取得とcloneの図解：SB3だけ取得→cloneは履歴も→別々に作業できる（クリックで単元を開く）"></a>
     </li>
 <li class="git-card" data-scene="old">
-        <h3><a href="talk-lessons/index.html#chapter-06"><span class="git-number">06</span>仲間の画面が古いのはなぜ？<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <h3><a href="talk-lessons/index.html#chapter-12"><span class="git-number">12</span>仲間の画面が古いのはなぜ？<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
         <p>送信後も仲間の手元のブランチはそのままです。同じブランチを選び、新しい版を取り込みます。</p>
-        <a class="git-gif" href="talk-lessons/index.html#chapter-06" title="単元を開く"><img src="talk-lessons/assets/git-old.gif" width="640" height="328" loading="lazy" decoding="async" alt="仲間の画面が古いのはなぜ？の図解：GitHub は B、仲間は A→fetch で B を見つける→pull で B を取り込む（クリックで単元を開く）"></a>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-12" title="単元を開く"><img src="talk-lessons/assets/git-old.gif" width="640" height="328" loading="lazy" decoding="async" alt="仲間の画面が古いのはなぜ？の図解：GitHub は B、仲間は A→fetch で B を見つける→pull で B を取り込む（クリックで単元を開く）"></a>
+    </li>
+<li class="git-card" data-scene="pr-review-3">
+        <h3><a href="talk-lessons/index.html#chapter-13"><span class="git-number">13</span>AIの変更もレビュー？<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <p>AIが作成した変更も人が確認します。</p>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-13" title="単元を開く"><img src="talk-lessons/assets/git-pr-review-3.gif" width="640" height="328" loading="lazy" decoding="async" alt="AIの変更もレビュー？の図解：AIが変更→意図と差分を読む→動作を確認（クリックで単元を開く）"></a>
+    </li>
+<li class="git-card" data-scene="pr-merge-3">
+        <h3><a href="talk-lessons/index.html#chapter-14"><span class="git-number">14</span>マージ済みなのに古い？<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <p>共有先と手元、表示中の版は別々の状態です。</p>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-14" title="単元を開く"><img src="talk-lessons/assets/git-pr-merge-3.gif" width="640" height="328" loading="lazy" decoding="async" alt="マージ済みなのに古い？の図解：共有先は新しい→手元は古い→同期・実行確認（クリックで単元を開く）"></a>
+    </li>
+<li class="git-card" data-scene="publish-safely-3">
+        <h3><a href="talk-lessons/index.html#chapter-15"><span class="git-number">15</span>秘密を消したら安全？<span class="git-open">単元へ<svg class="git-icon arrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></a></h3>
+        <p>現在のファイルを消しても過去の秘密は残ります。</p>
+        <a class="git-gif" href="talk-lessons/index.html#chapter-15" title="単元を開く"><img src="talk-lessons/assets/git-publish-safely-3.gif" width="640" height="328" loading="lazy" decoding="async" alt="秘密を消したら安全？の図解：履歴に秘密→今のファイルを削除→履歴には残る（クリックで単元を開く）"></a>
     </li></ul>
     </section>
     <script>(() => {
@@ -316,7 +496,8 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
     root.classList.add('ready');
     route();
 })();</script><!-- talk-index:end -->
-<!-- talk-toc:start --><section id="contents" aria-labelledby="contents-heading"><h2 id="contents-heading">目次</h2><p>作品はエディターで開くと自動で始まります。ステージをクリックすると次のセリフへ進み、ステージにポインターを置いて Space キーを押すと一時停止と再生を切り替えます。</p><ol class="toc"><li id="snapshot"><span id="talk-snapshot"></span><h3><a href="talk-lessons/#chapter-01">Gitって何だろう？</a></h3><p>編集内容、保存したファイル、コミットに記録した版を区別できます。</p><p><a data-tutorial-project="work/git-snapshot-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-snapshot-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/#chapter-01">会話と解説</a></p></li><li id="diff"><span id="talk-diff"></span><h3><a href="talk-lessons/#chapter-02">変更を読む</a></h3><p>1つの数値を変えた前後を、実行結果と保存前後の差分で照合できます。</p><p><a data-tutorial-project="work/git-diff-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-diff-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/#chapter-02">会話と解説</a></p></li><li id="stage"><span id="talk-stage"></span><h3><a href="talk-lessons/#chapter-03">記録する範囲</a></h3><p>コミットに含める変更を選び、関連する素材や説明の不足を確認できます。</p><p><a data-tutorial-project="work/git-stage-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-stage-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/#chapter-03">会話と解説</a></p></li><li id="branch"><span id="talk-branch"></span><h3><a href="talk-lessons/#chapter-04">ブランチを分けて試す</a></h3><p>作業前の変更を整理してからブランチを作り、現在のブランチと比較元を確認できます。</p><p><a data-tutorial-project="work/git-branch-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-branch-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/#chapter-04">会話と解説</a></p></li><li id="merge"><span id="talk-merge"></span><h3><a href="talk-lessons/#chapter-05">合わせる・直す</a></h3><p>取り込み元と取り込み先を確認し、統合後の作品を実行して確かめられます。</p><p><a data-tutorial-project="work/git-merge-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-merge-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/#chapter-05">会話と解説</a></p></li><li id="remote"><span id="talk-remote"></span><h3><a href="talk-lessons/#chapter-06">安全に共有する</a></h3><p>取得・取り込み・送信を区別し、共有先と送信者を確認して作業できます。</p><p><a data-tutorial-project="work/git-remote-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-remote-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/#chapter-06">会話と解説</a></p></li></ol><p>全単元を続けて見る：<a data-tutorial-project="work/git-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-4.0.sb3">エディターで開く</a></p></section><section id="appendix"><h2>付録</h2><h3>図解　星を6個に増やした変更を、GitHubを通して届ける</h3><p>講座と同じ星集めゲームを例にした図解です。「3/5」の3は集めた星の数、5はコードで決めた最大数です。最大数を6にして「3/6」にすると、どの変更がGitHubを通って仲間に届くのかを、プラとモコが説明します。</p><a data-project="work/git-rally-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-rally-4.0.sb3">図解を再生</a><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="work/git-rally-4.0.sb3" download>作品を保存</a></li><li><a href="work/git-rally-dsl4.zip" download>編集用の台本と素材</a></li></ul></details><p><a href="examples/GIT-PRACTICE.html">空のフォルダーで試すGitの手順</a></p></section><!-- talk-toc:end -->
+<section id="learning-path"><h2>さらにGitを学ぶ</h2><p><a href="learning-path.html">この教材の特色と、他の教材を組み合わせた学習の道しるべ</a></p></section>
+<!-- talk-toc:start --><section id="contents" aria-labelledby="contents-heading"><h2 id="contents-heading">目次</h2><p>作品はエディターで開くと自動で始まります。ステージをクリックすると次のセリフへ進み、ステージにポインターを置いて Space キーを押すと一時停止と再生を切り替えます。</p><ol class="toc"><li id="history-intro"><span id="talk-history-intro"></span><h3><a href="talk-lessons/#chapter-01">Git：昨日の作品を取り戻したい！</a></h3><p>過去の作品を実行し、今の作品を残しながら以前の内容を復元できます。</p><p><a data-tutorial-project="work/git-history-intro-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-history-intro-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/#chapter-01">会話と解説</a></p></li><li id="repository"><span id="talk-repository"></span><h3><a href="talk-lessons/#chapter-02">Git：作品の履歴を作ろう</a></h3><p>作品フォルダを用意し、Gitで履歴を管理できるように設定できます。</p><p><a data-tutorial-project="work/git-repository-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-repository-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/#chapter-02">会話と解説</a></p></li><li id="snapshot"><span id="talk-snapshot"></span><h3><a href="talk-lessons/#chapter-03">Git：保存と記録は違う？</a></h3><p>未保存の編集、保存済みのファイル、コミット、共有を区別できます。</p><p><a data-tutorial-project="work/git-snapshot-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-snapshot-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/#chapter-03">会話と解説</a></p></li><li id="diff"><span id="talk-diff"></span><h3><a href="talk-lessons/#chapter-04">Git：何が変わったのかな？</a></h3><p>状態一覧と差分、実行結果から意図した変更と余計な変更を見分けられます。</p><p><a data-tutorial-project="work/git-diff-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-diff-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/#chapter-04">会話と解説</a></p></li><li id="stage"><span id="talk-stage"></span><h3><a href="talk-lessons/#chapter-05">Git：意味のある記録を残そう</a></h3><p>必要な変更を選び、一つの目的として説明・検証できる記録を作れます。</p><p><a data-tutorial-project="work/git-stage-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-stage-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/#chapter-05">会話と解説</a></p></li><li id="history"><span id="talk-history"></span><h3><a href="talk-lessons/#chapter-06">Git：昨日のコードを読んでみよう</a></h3><p>履歴から変更の理由を調べ、現在の作品を変えずに過去版を開けます。</p><p><a data-tutorial-project="work/git-history-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-history-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/#chapter-06">会話と解説</a></p></li><li id="recovery"><span id="talk-recovery"></span><h3><a href="talk-lessons/#chapter-07">Git：間違えたらどうしよう？</a></h3><p>変更の状態を調べ、履歴を消さずに適切な回復操作を選べます。</p><p><a data-tutorial-project="work/git-recovery-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-recovery-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/#chapter-07">会話と解説</a></p></li><li id="branch"><span id="talk-branch"></span><h3><a href="talk-lessons/#chapter-08">Git：作品の未来を枝分かれさせよう</a></h3><p>ブランチとHEADの位置を理解し、元の版を保ちながら試作できます。</p><p><a data-tutorial-project="work/git-branch-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-branch-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/#chapter-08">会話と解説</a></p></li><li id="merge"><span id="talk-merge"></span><h3><a href="talk-lessons/#chapter-09">Git：二つの未来を一つにしよう</a></h3><p>マージの向きと統合の結果をコミットグラフから説明できます。</p><p><a data-tutorial-project="work/git-merge-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-merge-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/#chapter-09">会話と解説</a></p></li><li id="conflict"><span id="talk-conflict"></span><h3><a href="talk-lessons/#chapter-10">Git：二つの変更がぶつかった！</a></h3><p>競合した両方の変更を比較し、意図を確認して解消できます。</p><p><a data-tutorial-project="work/git-conflict-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-conflict-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/#chapter-10">会話と解説</a></p></li><li id="clone"><span id="talk-clone"></span><h3><a href="talk-lessons/#chapter-11">Git：離れていても同じ作品を作る</a></h3><p>別々の作業コピーと共有リポジトリの関係を説明できます。</p><p><a data-tutorial-project="work/git-clone-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-clone-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/#chapter-11">会話と解説</a></p></li><li id="remote"><span id="talk-remote"></span><h3><a href="talk-lessons/#chapter-12">Git：仲間に変更を届けよう</a></h3><p>fetch・pull・pushの違いと、手元と共有先の状態を見分けられます。</p><p><a data-tutorial-project="work/git-remote-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-remote-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/#chapter-12">会話と解説</a></p></li><li id="pr-review"><span id="talk-pr-review"></span><h3><a href="talk-lessons/#chapter-13">Git：変更を提案して相談しよう</a></h3><p>PRの目的、差分、素材と動作を確認し、根拠のあるレビューができます。</p><p><a data-tutorial-project="work/git-pr-review-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-pr-review-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/#chapter-13">会話と解説</a></p></li><li id="pr-merge"><span id="talk-pr-merge"></span><h3><a href="talk-lessons/#chapter-14">Git：完成した変更を取り込もう</a></h3><p>レビュー・検査を確認してから統合し、手元に反映した版を検証できます。</p><p><a data-tutorial-project="work/git-pr-merge-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-pr-merge-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/#chapter-14">会話と解説</a></p></li><li id="publish-safely"><span id="talk-publish-safely"></span><h3><a href="talk-lessons/#chapter-15">Git：作品を安全に公開しよう</a></h3><p>共有先・権限・追跡対象・秘密・素材のライセンスを確認できます。</p><p><a data-tutorial-project="work/git-publish-safely-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-publish-safely-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/#chapter-15">会話と解説</a></p></li></ol><p>全単元を続けて見る：<a data-tutorial-project="work/git-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-4.0.sb3">エディターで開く</a></p></section><section id="appendix"><h2>付録</h2><h3>図解　星を6個に増やした変更を、GitHubを通して届ける</h3><p>講座と同じ星集めゲームを例にした図解です。「3/5」の3は集めた星の数、5はコードで決めた最大数です。最大数を6にして「3/6」にすると、どの変更がGitHubを通って仲間に届くのかを、プラとモコが説明します。</p><a data-project="work/git-rally-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-rally-4.0.sb3">図解を再生</a><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="work/git-rally-4.0.sb3" download>作品を保存</a></li><li><a href="work/git-rally-dsl4.zip" download>編集用の台本と素材</a></li></ul></details><p><a href="examples/GIT-PRACTICE.html">空のフォルダーで試すGitの手順</a></p></section><!-- talk-toc:end -->
 <section id="references"><h2>参考資料</h2><ul><li><a href="https://git-scm.com/book/ja/v2">Pro Git 日本語版</a></li>
 <li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/features/git/">TurboWarp Plus Editorの作品フォルダとGit</a></li></ul></section>
 <footer><p>Hiroya Kubo · Kamishibai App 4.0.106</p></footer>

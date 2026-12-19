@@ -1,196 +1,284 @@
 # この単元の正本。会話・場面・操作の順序をここで編集します。
-# ステージをクリックして進みます。Space で一時停止・再生します。操作の指示が出たら、その操作を行ってください。
-
-kamishibai: "4.0"
+kamishibai: '4.0'
 variables:
-  title: Git：合わせる・直す
-  summary: 取り込み元と取り込み先を確認し、統合後の作品を実行して確かめられます。
+  title: Git：二つの未来を一つにしよう
+  summary: マージの向きと統合の結果をコミットグラフから説明できます。
   motivation_title: 動機
   feature_title: 機能
   practice_title: 使い方
   more_title: 補足
 scenes:
   motivation:
-    # 1 動機
-    - stage: board
-    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
-    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
-    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
-    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n1 ", { variable: motivation_title }] }] } } }
-    - Moko.say:
-        styles: [moko]
-        stableId: want
-        text: 2つのブランチの変更を合わせたら、競合がなくても動きが変わりそう。
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        stableId: clarify
-        text: 文字上の競合だけでなく、コードで指定した星の最大数や間隔の組み合わせも確認したいのかな？
-        waitFor: advance
-    - Moko.say:
-        styles: [moko]
-        stableId: answer
-        text: そう。どの版へ何を取り込んだかと、取り込んだ後の動きを確かめたい。
-        waitFor: advance
-    - goto: feature
+  - stage: board
+  - Pura.show:
+      skin: PuraExplain
+      x: -85
+      y: -95
+      scale: 22
+  - Moko.show:
+      skin: MokoThink
+      x: 85
+      y: -95
+      scale: 22
+  - Heading.show:
+      skin: Heading
+      x: 0
+      y: 146
+      scale: 100
+  - Heading.setText:
+      style: heading
+      text:
+        interpolate:
+          join:
+          - variable: title
+          - join:
+            - '
+
+              1 '
+            - variable: motivation_title
+  - Moko.say:
+      styles:
+      - moko
+      stableId: want
+      text: 星の間隔と背景の説明、両方の改良を一つの作品にしたい。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: clarify
+      text: まず操作した後にどんな状態になってほしいか、予想してみよう。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: answer
+      text: 予想をメモして、操作した結果と比べてみるね。
+      waitFor: advance
+  - goto: feature
   feature:
-    # 2 機能
-    - stage: board
-    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
-    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
-    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
-    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n2 ", { variable: feature_title }] }] } } }
-    - Pura.say:
-        styles: [pura]
-        stableId: capability
-        text: 取り込み元と取り込み先を確認して、統合した後の作品を実行して確かめられるよ。
-        waitFor: advance
-    - Moko.say:
-        styles: [moko]
-        stableId: feature-0
-        text: 別のブランチを合わせてみたい。Gitがあるから、作品の意味も全部理解してくれるよね？
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        stableId: feature-1
-        text: 文字として合わせられても、意図や動作まで保証しないよ。統合後には差分と動作を確認しよう。
-        waitFor: advance
-    - Moko.say:
-        styles: [moko]
-        stableId: feature-2
-        text: 同じ場所を違う内容に変えると、競合になることがあるんだね。
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        stableId: feature-3
-        text: 両方の目的を読んで、最終的にどんな状態にするか決めよう。片方を機械的に選べば正解、とは限らないんだ。
-        waitFor: advance
-    - Moko.say:
-        styles: [moko]
-        stableId: feature-4
-        text: 競合の印を消しただけで、仕事が終わった気になりそう！
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        stableId: feature-5
-        text: 必要な内容が残っているか確かめ、関連する処理も試そう。解消と動作確認はセットだよ。
-        waitFor: advance
-    - Moko.say:
-        styles: [moko]
-        stableId: feature-6
-        text: 公開したコミットに間違いを見つけたら、過去を消せばよい？
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        stableId: feature-7
-        text: 共有済みの履歴を勝手に書き換えると、他の人に影響するよ。打ち消す変更を新たに記録するrevertも、選択肢の1つなんだ。
-        waitFor: advance
-    - Moko.say:
-        styles: [moko]
-        stableId: feature-8
-        text: 履歴を消すのと、変更を打ち消して履歴を残すのは、違う操作だね。
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        stableId: feature-9
-        text: 修正方法は状況とチームの方針に合わせよう。分からない状態で破壊的な操作を連打せず、差分を確かめるんだ。
-        waitFor: advance
-    - Moko.say:
-        styles: [moko]
-        stableId: how
-        text: 「合わせる・直す」を自分でも試したいな。どこを操作して、何を確かめればいいの？
-        waitFor: advance
-    - goto: practice
+  - stage: board
+  - Pura.show:
+      skin: PuraExplain
+      x: -85
+      y: -95
+      scale: 22
+  - Moko.show:
+      skin: MokoThink
+      x: 85
+      y: -95
+      scale: 22
+  - Heading.show:
+      skin: Heading
+      x: 0
+      y: 146
+      scale: 100
+  - Heading.setText:
+      style: heading
+      text:
+        interpolate:
+          join:
+          - variable: title
+          - join:
+            - '
+
+              2 '
+            - variable: feature_title
+  - Pura.say:
+      styles:
+      - pura
+      stableId: capability
+      text: マージの向きと統合の結果をコミットグラフから説明できます。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: feature-0
+      text: 取り込み先と取り込み元を決める。共通祖先は両方が分かれた版Bだね。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: feature-1
+      text: マージすると必ず新しいコミットが作られるの？
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: feature-2
+      text: mainがBのままならFast-forwardでDへ進められる。両方進んだ場合は二つの親を持つマージコミットができる場合がある。スカッシュは変更をまとめて別コミットにする。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: how
+      text: 自分でも試して、予想と同じか確かめたい！
+      waitFor: advance
+  - goto: practice
   practice:
-    # 3 使い方
-    - stage: board
-    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
-    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
-    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
-    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n3 ", { variable: practice_title }] }] } } }
-    - Pura.say:
-        styles: [pura]
-        stableId: prepare
-        text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。コードの練習は認証なしでできる。Gitを操作するには、複製した作品をフォルダ形式で開いて、Gitを使える状態にしておこう。SB3を開いただけでは、Gitの履歴や差分を使えるとは限らないんだ。
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        stableId: practice-0
-        text: エディターでは、マージはPRを通して行うよ。統合後に期待する値（6個・間隔50）を先にメモしてから、単元4の試作のブランチを共有先へ送って、「PRを作成」でmainへのPRを作ろう。送る操作は単元6でくわしく学ぶんだ。GitHubに接続できないときは、手順を読んで流れをつかんでね。
-        waitFor: advance
-    - Moko.say:
-        styles: [moko]
-        stableId: practice-1
-        text: 「マージ」でPRを選んで、差分とCIの結果を確かめてから「スカッシュしてマージ」を押すね。競合が出たら、両方の変更の目的を読んで、残す値を決めてみる。
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        stableId: practice-2
-        text: マージできたら、メニューバーのブランチ名からmainに切り替えて、プル（pull）で取り込み、「作品を再読込」で開き直そう。Gのかたまりを実行して、6個・間隔50になるか確かめてね。
-        waitFor: advance
-    - Moko.say:
-        styles: [moko]
-        stableId: practice-3
-        text: GitHubのPRを使う場合は、マージ済み表示と取り込み先のコミットを確認するね。手元でも取り込み先へ切り替えて更新して、エディターが表示している版で同じ確認をしてみる。
-        waitFor: advance
-    - goto: more
+  - stage: board
+  - Pura.show:
+      skin: PuraExplain
+      x: -85
+      y: -95
+      scale: 22
+  - Moko.show:
+      skin: MokoThink
+      x: 85
+      y: -95
+      scale: 22
+  - Heading.show:
+      skin: Heading
+      x: 0
+      y: 146
+      scale: 100
+  - Heading.setText:
+      style: heading
+      text:
+        interpolate:
+          join:
+          - variable: title
+          - join:
+            - '
+
+              3 '
+            - variable: practice_title
+  - Pura.say:
+      styles:
+      - pura
+      stableId: prepare
+      text: 練習の開始状態：FF用main=B, experiment=D／分岐用main=E, experiment=D。作品は必ず複製し、会話と実際の操作を区別しよう。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: practice-0
+      text: 図解または外部Git練習用フォルダのFFケースでmain=B、experiment=Dを確認。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: practice-1
+      text: mainにexperimentをマージした場合の参照を予想。外部Gitなら git switch main と git merge experiment。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: practice-2
+      text: 分岐ケースはmain=E、experiment=Dで同じ操作。統合Mの親を履歴で確認。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: practice-3
+      text: 両方の変更を含む作品で6個・50と新しい説明を確認しよう。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: practice-4
+      text: Plus EditorのPR経由マージは単元14で学ぶよ。ローカルマージのUIがない場合は外部Gitか図解で試そう。
+      waitFor: advance
+  - goto: more
   more:
-    # 4 補足
-    - stage: board
-    - Pura.show: { skin: PuraExplain, x: -85, y: -95, scale: 22 }
-    - Moko.show: { skin: MokoThink, x: 85, y: -95, scale: 22 }
-    - Heading.show: { skin: Heading, x: 0, y: 146, scale: 100 }
-    - Heading.setText: { style: heading, text: { interpolate: { join: [{ variable: title }, { join: ["\n4 ", { variable: more_title }] }] } } }
-    - Pura.say:
-        styles: [pura]
-        stableId: question
-        text: |-
-          競合を解消した後に必要なのは？
-          A：印が消えたら、動作は必ず正しい
-          B：意図した内容と動作を確認する
-          自分の答えを考えてから、ステージをクリックして説明を読もう。
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        stableId: explanation
-        text: B。競合の印を消すだけでは十分ではないね。統合した結果が、両方の目的を満たすか確かめよう。
-        waitFor: advance
-    - Pura.say:
-        styles: [pura]
-        stableId: caution-0
-        text: マージ済みでも、開いたままのエディターが自動的にその版を表示するとは限らないよ。ブランチ・コミット・読み込んだ作品をそろえよう。
-        waitFor: advance
-    - Moko.say:
-        styles: [moko]
-        stableId: caution-1
-        text: この講座が、共有先へのマージを自動で実行することはないんだよね？ 共同作業の公開操作は、対象と差分を相手と確認してからにする。
-        waitFor: advance
-    - Moko.setSkin: MokoCelebrate
-    - Moko.say:
-        styles: [moko]
-        stableId: takeaway
-        text: |-
-          操作した場所と結果を、自分で確かめてみるね。
-          自動マージでも、統合結果を確認する
-          競合は意図を読んで解消する
-          共有済み履歴の修正方法を慎重に選ぶ
-        waitFor: advance
+  - stage: board
+  - Pura.show:
+      skin: PuraExplain
+      x: -85
+      y: -95
+      scale: 22
+  - Moko.show:
+      skin: MokoThink
+      x: 85
+      y: -95
+      scale: 22
+  - Heading.show:
+      skin: Heading
+      x: 0
+      y: 146
+      scale: 100
+  - Heading.setText:
+      style: heading
+      text:
+        interpolate:
+          join:
+          - variable: title
+          - join:
+            - '
+
+              4 '
+            - variable: more_title
+  - Pura.say:
+      styles:
+      - pura
+      stableId: question
+      text: 'マージする向きを逆にするとどちらのブランチが進む？
+
+        答えを考えてから次へ進もう。'
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: explanation
+      text: 取り込み先としている現在のブランチが進む。取り込み元が自動で同じ版になるとは限らない。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: caution-0
+      text: 競合がなくても、二つの変更を合わせたあと意図どおり動くとは限らない。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: caution-1
+      text: FFと二親のマージ、スカッシュのグラフを見分けよう。
+      waitFor: advance
+  - Moko.setSkin: MokoCelebrate
+  - Moko.say:
+      styles:
+      - moko
+      stableId: takeaway
+      text: '終了時に確かめること：mainがDまたは統合Mを指す。
+
+        操作できなかった部分は未実施として記録するね。'
+      waitFor: advance
 bubbleStyles:
-  # 話者ごとの吹き出しの色。プラは薄い青、モコは薄い緑です。
-  pura: { fillColor: '#cfe2ff' }
-  moko: { fillColor: '#d3f1c8' }
+  pura:
+    fillColor: '#cfe2ff'
+  moko:
+    fillColor: '#d3f1c8'
 textStyles:
-  # 上部の見出し。単元名と場面名は variables から表示します。
-  heading: { background: '#343c78', color: '#ffffff', size: 115, align: center }
+  heading:
+    background: '#343c78'
+    color: '#ffffff'
+    size: 115
+    align: center
 assets:
-  # 出演者と背景の設定。プラとモコは同じ位置に並びます。
-  PuraExplain: { kind: costume, target: Pura, name: PuraExplain }
-  MokoThink: { kind: costume, target: Moko, name: MokoThink }
-  MokoCelebrate: { kind: costume, target: Moko, name: MokoCelebrate }
-  board: { kind: backdrop, name: board }
-  Heading: { kind: costume, target: Heading, name: Heading }
-actors: { Pura: PuraExplain, Moko: MokoThink, Heading: Heading }
-cover: { backdrop: board }
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
 controls:
   keymaps:
     tutorial:

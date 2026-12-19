@@ -22,7 +22,7 @@ const sha = (bytes: Uint8Array | string) => createHash('sha256').update(bytes).d
 const readJSON = async (file: string) => JSON.parse(await readFile(path.join(root, file), 'utf8'));
 
 test('all unit conversations are generated from the editable DSL', async () => {
-    assert.equal(lessons.length, course.id === 'intro' ? 56 : 6);
+    assert.equal(lessons.length, course.id === 'intro' ? 56 : 15);
     const page = await readFile(path.join(root, 'docs/talk-lessons/index.html'), 'utf8');
     assert.doesNotMatch(page, /twPlusStandardLayout/);
     assert.equal(page.match(/name="git-route"/g)?.length, 4);
@@ -58,7 +58,7 @@ test('both Git indexes explain each unit from four angles with three selectable 
         const diagrams = new Set<string>();
         for (const [category, [, name, panel]] of panels.entries()) {
             const cards = [...panel.matchAll(/<li class="git-card" data-scene="([^"]+)"[^>]*>([\s\S]*?)<\/li>/g)];
-            assert.equal(cards.length, 6);
+            assert.equal(cards.length, lessons.length);
             for (const [i, [, scene, card]] of cards.entries()) {
                 const id = 'chapter-' + String(i+1).padStart(2, '0');
                 scenes.add(scene);
@@ -78,15 +78,15 @@ test('both Git indexes explain each unit from four angles with three selectable 
                 assert.doesNotMatch(card, /<button|download|data-frame/, scene);
             }
         }
-        assert.equal(scenes.size, 24);
-        assert.equal(diagrams.size, 24);
+        assert.equal(scenes.size, lessons.length * 4);
+        assert.equal(diagrams.size, lessons.length * 4);
     }
 });
 
 test('each captioned GIF loops, changes the plot and can resume at each of its three steps', async () => {
     const {source, files} = await readJSON('scripts/git-gifs.json');
     assert.equal(source, await gifDigest());
-    assert.equal(Object.keys(files).length, 24);
+    assert.equal(Object.keys(files).length, lessons.length * 4);
     const unique = new Set<string>();
     for (const scene of Object.keys(files)) {
         const data = await readFile(path.join(root, 'docs/talk-lessons/assets', `git-${scene}.gif`));
@@ -118,7 +118,7 @@ test('each captioned GIF loops, changes the plot and can resume at each of its t
         assert.equal(plots.size, 3, scene);
         assert.equal(captions.size, 3, scene);
     }
-    assert.equal(unique.size, 24);
+    assert.equal(unique.size, lessons.length * 4);
 });
 
 test('authors can insert and edit a speech without a duplicate conversation source', () => {

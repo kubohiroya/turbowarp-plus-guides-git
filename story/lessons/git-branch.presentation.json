@@ -38,13 +38,6 @@
     "feature-0": {},
     "feature-1": {},
     "feature-2": {},
-    "feature-3": {},
-    "feature-4": {},
-    "feature-5": {},
-    "feature-6": {},
-    "feature-7": {},
-    "feature-8": {},
-    "feature-9": {},
     "how": {},
     "prepare": {
       "placement": {
@@ -60,7 +53,7 @@
       "links": [
         {
           "label": "この単元の詳しい操作と確認事項",
-          "url": "index.html#chapter-04"
+          "url": "index.html#chapter-08"
         },
         {
           "label": "機能ガイド：作品フォルダとGit",
@@ -96,7 +89,7 @@
       "links": [
         {
           "label": "この単元の詳しい操作と確認事項",
-          "url": "index.html#chapter-04"
+          "url": "index.html#chapter-08"
         },
         {
           "label": "機能ガイド：作品フォルダとGit",
