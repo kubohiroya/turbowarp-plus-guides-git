@@ -20,7 +20,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: want
-        text: 手元の変更をGitHubへ送りたいけれど、別のアカウントや枝に送りそうで不安。
+        text: 手元の変更をGitHubへ送りたいけれど、別のアカウントやブランチに送りそうで不安。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -43,7 +43,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 取得・取り込み・送信を区別し、共有先と送信者を確認して作業できます。
+        text: 取得・取り込み・送信を区別して、共有先と送信者を確かめながら作業できるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -53,27 +53,27 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: feature-1
-        text: それはリモコン。Gitでは共有先のリポジトリ。GitHubはその置き場所を提供するサービスの一つだよ。
+        text: それはリモコンだね。Gitのリモートは、共有先のリポジトリのことなんだ。GitHubは、その置き場所を提供するサービスの1つだよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: feature-2
-        text: fetchで履歴を取り寄せて、相手の変更を調べる。pullは統合も行うんだね。
+        text: フェッチ（fetch）は履歴を取り寄せて相手の変更を調べるためのもので、プル（pull）は統合もするんだね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: feature-3
-        text: そう。pullでどう統合するかは設定や指定による。実行前に現在の枝と作業状態を確認しよう。
+        text: そう。プルでどう統合するかは、設定や指定によって変わるよ。実行する前に、今いるブランチと作業状態を確認しよう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: feature-4
-        text: pushすれば、自分のコミットが共有先へ送られる。送られるのはコミットだけで、コミットしていない変更は送られないんだね。
+        text: プッシュ（push）すれば、自分のコミットが共有先へ送られるんだね。送られるのはコミットだけで、コミットしていない変更は送られないんだ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: feature-5
-        text: 送信先と枝を確かめよう。送る前に差分を読んで動作を確かめるんだ。チームなら、作業用の枝を送ったあと、mainへ取り込む前にPRでレビューを頼もう。
+        text: 送信先とブランチを確かめよう。送る前に差分を読んで動作を確かめるんだ。チームなら、作業用のブランチを送ったあと、mainへ取り込む前にPRでレビューを頼もう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -83,7 +83,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: feature-7
-        text: それは記録しない。一度コミットした秘密は、ファイルを消しても過去の記録に残るよ。共有した後なら、相手の手元にも残る。
+        text: それは記録しないよ。一度コミットした秘密は、ファイルを消しても過去の記録に残るんだ。共有した後なら、相手の手元にも残ってしまう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -93,12 +93,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: feature-9
-        text: 消えないよ。ignoreは主に未追跡ファイルを扱う設定。漏えいした秘密は失効・再発行など、別の対応も必要になる。
+        text: 消えないよ。.gitignoreは、主に未追跡のファイルを扱う設定なんだ。漏えいした秘密には、失効・再発行など別の対応も必要になる。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: feature-10
-        text: まず手元で、小さく記録して、変更を読めるようにする。Gitは制作の相談相手になりそう！
+        text: まず手元で小さく記録して、変更を読めるようにしてみる。Gitは制作の相談相手になりそう！
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -116,7 +116,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。コードの練習は認証なしでできる。Git操作には、複製した作品をフォルダ形式で開き、Gitを使える状態にしておこう。SB3を開いただけでは、Gitの履歴や差分を使えるとは限らない。
+        text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。コードの練習は認証なしでできる。Gitを操作するには、複製した作品をフォルダ形式で開いて、Gitを使える状態にしておこう。SB3を開いただけでは、Gitの履歴や差分を使えるとは限らないんだ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -126,17 +126,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: practice-1
-        text: Gitパネルで共有先のowner/repository、現在の枝、送信先の枝を読むね。送るコミットに秘密情報や不要な素材がないか差分も確認する。
+        text: Gitパネルで共有先のowner/repository、現在のブランチ、送信先のブランチを読むね。送るコミットに秘密情報や不要な素材がないか、差分も確認してみる。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: practice-2
-        text: まずfetchで共有先の情報を取得しよう。pullはその内容を手元へ取り込む操作なので、未保存の変更と履歴の分岐を確認してから行う。
+        text: まずフェッチで共有先の情報を取得しよう。プルはその内容を手元へ取り込む操作だから、未保存の変更と履歴の分岐を確認してからにしてね。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: practice-3
-        text: 送信する場合は対象と内容を確認してpushするね。結果の履歴やPRで届いたコミットを確認し、失敗時は原因を読んでから再試行する。接続済み表示だけを成功の証拠にしない。
+        text: 送るときは、対象と内容を確認してからプッシュするね。結果の履歴やPRで届いたコミットを確かめて、失敗したら原因を読んでから再試行する。接続済みの表示だけで、成功したと思わないようにする。
         waitFor: advance
     - goto: more
   more:
@@ -158,31 +158,31 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: explanation
-        text: A。共有する対象を確認しよう。履歴に入れた秘密は、ignoreや今のファイルの削除だけでは消えないよ。
+        text: A。共有する対象を確認しよう。履歴に入れた秘密は、.gitignoreや今のファイルの削除だけでは消えないよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: caution-0
-        text: アカウントを切り替えても過去のコミットの作者は変わらない。ペア作業中の代表者・ドライバー・送信するアカウントも区別する。
+        text: アカウントを切り替えても、過去のコミットの作者は変わらないんだ。ペア作業中の代表者・ドライバー・送信するアカウントも区別しよう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: caution-1
-        text: サインアウトは保存済みの作品や過去のコミットの削除ではない。Editorの接続解除とGitHub側の認可・トークンの失効も別の操作。
+        text: サインアウトしても、保存済みの作品や過去のコミットが消えるわけではないんだね。エディターの接続解除と、GitHub側の認可・トークンの失効も別の操作だって分かった。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: caution-2
-        text: AIに変更を頼む場合も、対象ファイルと受け入れ条件を指定し、差分・保存・再実行を確認する。pushや公開を依頼したかどうかは別に判断する。
+        text: AIに変更を頼むときも、対象ファイルと受け入れ条件を指定して、差分・保存・再実行を確認しよう。プッシュや公開まで頼んだかどうかは、別に判断してね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         stableId: takeaway
         text: |-
-          操作した場所と結果を自分で確かめるね。
-          fetch・pull・pushの役割を区別する
-          送信先と枝、差分を確認して共有
+          操作した場所と結果を、自分で確かめてみるね。
+          フェッチ・プル・プッシュの役割を区別する
+          送信先とブランチ、差分を確認して共有する
           秘密を履歴へ入れない
         waitFor: advance
 bubbleStyles:

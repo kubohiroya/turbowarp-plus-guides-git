@@ -43,7 +43,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 編集内容、保存したファイル、コミットに記録した版を区別できます。
+        text: 編集内容と保存したファイル、それにコミットに記録した版を区別できるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -53,7 +53,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: feature-1
-        text: Gitは変更の履歴を扱う道具。いつ、どんな意図で変えたかを、コミットとして残せるんだ。
+        text: Gitは変更の履歴を扱う道具なんだ。いつ、どんな意図で変えたかを、コミットとして残せるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -68,7 +68,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: feature-4
-        text: 保存は、今の作品をファイルに書き込むこと。コミットは、説明を添えて履歴に残す区切りだね。
+        text: 保存は今の作品をファイルに書き込むことで、コミットは説明を添えて履歴に残す区切りなんだね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -88,17 +88,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: feature-8
-        text: SB3はひとまとめのファイル。中身の差分を、行として読めるとは限らないね。
+        text: SB3はひとまとめのファイルだから、中身の差分を行として読めるとは限らないんだね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: feature-9
-        text: Plusのフォルダー形式なら、ソースや素材を分けて扱える。形式と対応環境を確認し、まず複製した練習作品で試そう。
+        text: TurboWarp Plusのフォルダ形式なら、ソースや素材を分けて扱えるよ。形式と対応環境を確かめて、まず複製した練習作品で試そう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: feature-10
-        text: 共有先へ送る操作は「プッシュ」っていうんだよね。この講座が勝手にコミットやプッシュをすることはないんだ。
+        text: 共有先へ送る操作は「プッシュ（push）」っていうんだよね。この講座が勝手にコミットやプッシュをすることはないんだよね？
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -116,7 +116,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。コードの練習は認証なしでできる。Git操作には、複製した作品をフォルダ形式で開き、Gitを使える状態にしておこう。SB3を開いただけでは、Gitの履歴や差分を使えるとは限らない。
+        text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。コードの練習は認証なしでできる。Gitを操作するには、複製した作品をフォルダ形式で開いて、Gitを使える状態にしておこう。SB3を開いただけでは、Gitの履歴や差分を使えるとは限らないんだ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -126,7 +126,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: practice-1
-        text: この教材を開いたまま、別のタブで練習用の作品を用意するね。左端の「プロジェクトフォルダ」から「フォルダを選んで保存…」を押して、空のフォルダーに作品を保存する。会話を読むタブと操作するタブは分けておこう。
+        text: この教材を開いたまま、別のタブで練習用の作品を用意してみる。左端の「プロジェクトフォルダ」から「フォルダを選んで保存…」を押して、空のフォルダに作品を保存するね。会話を読むタブと操作するタブは分けておく。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -136,7 +136,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: practice-3
-        text: まず今の状態（星5個）を「星を5個並べる基準版」としてコミットするね。あとで6個に変えても、ここへ戻れる。コミットしただけでは、まだ共有先へ送られていないことも確かめる。
+        text: まず今の状態（星5個）を「星を5個並べる基準版」としてコミットするね。あとで6個に変えても、ここへ戻れるんだよね。コミットしただけでは、まだ共有先へ送られていないことも確かめてみる。
         waitFor: advance
     - goto: more
   more:
@@ -158,25 +158,25 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: explanation
-        text: A。ローカルの履歴に記録されるよ。共有先へ送るpushは別の操作。保存とも区別して覚えよう。
+        text: A。ローカルの履歴に記録されるよ。共有先へ送るプッシュは別の操作なんだ。保存とも区別して覚えよう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: caution-0
-        text: Gitが記録するのは、選んでコミットした内容だけ。保存していない編集や、追跡していない素材は記録されないよ。パスワードなどの秘密は、そもそも記録しないものだよ。
+        text: Gitが記録するのは、選んでコミットした内容だけなんだ。保存していない編集や、追跡していない素材は記録されないよ。パスワードなどの秘密は、そもそも記録しないでね。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: caution-1
-        text: 会話を先へ進めてもコミットは作られない。Git操作を試せない環境では、未実施として手順を読み、コードの比較だけ行う。
+        text: 会話を先へ進めても、コミットは作られないんだね。Gitを試せない環境なら、未実施として手順を読んで、コードの比較だけやってみる。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         stableId: takeaway
         text: |-
-          操作した場所と結果を自分で確かめるね。
-          保存・commit・pushは別の操作
+          操作した場所と結果を、自分で確かめてみるね。
+          保存・コミット・プッシュは別の操作
           履歴は、記録した状態と意図を残す
           未記録の作業や素材の扱いも確認する
         waitFor: advance
