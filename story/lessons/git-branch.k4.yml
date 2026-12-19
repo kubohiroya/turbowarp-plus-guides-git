@@ -25,12 +25,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: clarify
-        text: 同時に別の作品を開くことより、試した履歴を別の枝で管理したいのかな？
+        text: 同時に別の作品を開くことより、試した履歴を別のブランチで管理したいのかな？
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: answer
-        text: そう。今どの枝を編集しているかも分かるようにしたい。
+        text: そう。今どのブランチを編集しているかも分かるようにしたい。
         waitFor: advance
     - goto: feature
   feature:
@@ -43,7 +43,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 作業前の変更を整理してから枝を作り、現在の枝と比較元を確認できます。
+        text: 作業前の変更を整理してからブランチを作って、現在のブランチと比較元を確かめられるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -53,12 +53,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: feature-1
-        text: ブランチで作業の流れを分けられる。共通の履歴から別の変更を重ね、あとで統合を考えよう。
+        text: ブランチを使うと、作業の流れを分けられるよ。共通の履歴から別の変更を重ねて、あとで統合を考えよう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: feature-2
-        text: 枝を作ると、全ファイルが別の箱に丸ごとコピーされるの？
+        text: ブランチを作ると、全ファイルが別の箱に丸ごとコピーされるの？
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -73,7 +73,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: feature-5
-        text: 実際の命名規則はチームに合わせよう。作業を始める前に、今いるブランチを確認する習慣も大切だ。
+        text: 実際の命名規則はチームに合わせよう。作業を始める前に、今いるブランチを確認する習慣も大切だよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -83,7 +83,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: feature-7
-        text: 切り替えが止められる場合も、変更が持ち越される場合もある。先に状態を確認し、保存や記録の方針を決めよう。
+        text: 切り替えが止められる場合も、変更が持ち越される場合もあるんだ。先に状態を確認して、保存や記録の方針を決めよう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -93,7 +93,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: feature-9
-        text: うん。どの枝で、どの変更を作っているかを意識すると、後から追いやすくなるよ。
+        text: うん。どのブランチで、どの変更を作っているかを意識すると、後から追いやすくなるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -111,27 +111,27 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。コードの練習は認証なしでできる。Git操作には、複製した作品をフォルダ形式で開き、Gitを使える状態にしておこう。SB3を開いただけでは、Gitの履歴や差分を使えるとは限らない。
+        text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。コードの練習は認証なしでできる。Gitを操作するには、複製した作品をフォルダ形式で開いて、Gitを使える状態にしておこう。SB3を開いただけでは、Gitの履歴や差分を使えるとは限らないんだ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: practice-0
-        text: 現在の変更を保存・記録し、Gitパネルで現在のブランチ名と最新コミットを確認しよう。
+        text: 現在の変更を保存・記録して、Gitパネルで現在のブランチ名と最新コミットを確認しよう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: practice-1
-        text: 「PRを作成」の「ローカルブランチ」で、新しいブランチの名前に「practice/star-spacing」のような名前を入れて作るね。PRはまだ作らないよ。どの枝のどのコミットから作ったかもメモしておく。
+        text: 「PRを作成」の「ローカルブランチ」で、新しいブランチの名前に「practice/star-spacing」のような名前を入れて作るね。PRはまだ作らないでおく。どのブランチのどのコミットから作ったかもメモしておく。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: practice-2
-        text: 講座用スプライトの間隔60を50に変え、Gのかたまりを実行してコードで指定した6個の星が並ぶか確認しよう。差分を読んで、この枝に記録する。
+        text: 講座用スプライトの間隔60を50に変え、Gのかたまりを実行してコードで指定した6個の星が並ぶか確認しよう。差分を読んでから、このブランチに記録してね。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: practice-3
-        text: 枝を切り替える前に、保存やコミットをしていない変更がないか調べるね。mainに切り替えて間隔が60に戻ること、試作の枝に戻すと50になることを、Gのかたまりを実行して確かめる。
+        text: ブランチを切り替える前に、保存やコミットをしていない変更がないか調べるね。mainに切り替えて間隔が60に戻ること、試作のブランチに戻すと50になることを、Gのかたまりを実行して確かめてみる。
         waitFor: advance
     - goto: more
   more:
@@ -163,14 +163,14 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: caution-1
-        text: 未記録の作業を残したままの切り替えは、拒否されたり変更を持ち越したりする場合がある。削除や強制操作で解決せず、保存先を確かめる。
+        text: 未記録の作業を残したまま切り替えると、拒否されたり変更を持ち越したりすることがあるんだね。削除や強制操作で解決しようとせずに、保存先を確かめるようにする。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         stableId: takeaway
         text: |-
-          操作した場所と結果を自分で確かめるね。
+          操作した場所と結果を、自分で確かめてみるね。
           共通の履歴から、作業の流れを分ける
           今いるブランチを確認する
           未コミットの変更を把握して切り替える

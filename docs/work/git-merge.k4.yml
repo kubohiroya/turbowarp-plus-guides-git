@@ -20,7 +20,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: want
-        text: 二つの枝の変更を合わせたら、競合がなくても動きが変わりそう。
+        text: 2つのブランチの変更を合わせたら、競合がなくても動きが変わりそう。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -43,12 +43,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 取り込み元と取り込み先を確認し、統合後の作品を実行して確かめられます。
+        text: 取り込み元と取り込み先を確認して、統合した後の作品を実行して確かめられるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: feature-0
-        text: 別の枝を合わせよう。Gitがあるから、作品の意味も全部理解してくれるよね？
+        text: 別のブランチを合わせてみたい。Gitがあるから、作品の意味も全部理解してくれるよね？
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -63,7 +63,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: feature-3
-        text: 両方の目的を読み、最終的にどんな状態にするか決める。片方を機械的に選べば正解とは限らない。
+        text: 両方の目的を読んで、最終的にどんな状態にするか決めよう。片方を機械的に選べば正解、とは限らないんだ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -83,7 +83,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: feature-7
-        text: 共有済みの履歴を勝手に書き換えると、他の人に影響する。打ち消す変更を新たに記録するrevertも選択肢になる。
+        text: 共有済みの履歴を勝手に書き換えると、他の人に影響するよ。打ち消す変更を新たに記録するrevertも、選択肢の1つなんだ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -111,27 +111,27 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。コードの練習は認証なしでできる。Git操作には、複製した作品をフォルダ形式で開き、Gitを使える状態にしておこう。SB3を開いただけでは、Gitの履歴や差分を使えるとは限らない。
+        text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。コードの練習は認証なしでできる。Gitを操作するには、複製した作品をフォルダ形式で開いて、Gitを使える状態にしておこう。SB3を開いただけでは、Gitの履歴や差分を使えるとは限らないんだ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: practice-0
-        text: エディターでは、マージはPRを通して行うよ。統合後に期待する値（6個・間隔50）を先にメモしてから、単元4の試作の枝を共有先へ送り、「PRを作成」でmainへのPRを作ろう。送る操作は単元6でくわしく学ぶよ。GitHubに接続できないときは、手順を読んで流れをつかもう。
+        text: エディターでは、マージはPRを通して行うよ。統合後に期待する値（6個・間隔50）を先にメモしてから、単元4の試作のブランチを共有先へ送って、「PRを作成」でmainへのPRを作ろう。送る操作は単元6でくわしく学ぶんだ。GitHubに接続できないときは、手順を読んで流れをつかんでね。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: practice-1
-        text: 「マージ」でPRを選んで、差分とCIの結果を確かめてから「スカッシュしてマージ」を押すね。競合が出たら、両方の変更の目的を読んで、残す値を決める。
+        text: 「マージ」でPRを選んで、差分とCIの結果を確かめてから「スカッシュしてマージ」を押すね。競合が出たら、両方の変更の目的を読んで、残す値を決めてみる。
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: practice-2
-        text: マージできたら、メニューバーのブランチ名からmainに切り替えて、pullで取り込み、「作品を再読込」で開き直そう。Gのかたまりを実行して、6個・間隔50になるか確かめる。
+        text: マージできたら、メニューバーのブランチ名からmainに切り替えて、プル（pull）で取り込み、「作品を再読込」で開き直そう。Gのかたまりを実行して、6個・間隔50になるか確かめてね。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: practice-3
-        text: GitHubのPRを使う場合は、マージ済み表示と取り込み先のコミットを確認するね。手元でも取り込み先へ切り替えて更新し、Editorが表示している版で同じ確認を行う。
+        text: GitHubのPRを使う場合は、マージ済み表示と取り込み先のコミットを確認するね。手元でも取り込み先へ切り替えて更新して、エディターが表示している版で同じ確認をしてみる。
         waitFor: advance
     - goto: more
   more:
@@ -158,20 +158,20 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: caution-0
-        text: マージ済みでも、開いたままのEditorが自動的にその版を表示するとは限らない。ブランチ・コミット・読み込んだ作品を揃える。
+        text: マージ済みでも、開いたままのエディターが自動的にその版を表示するとは限らないよ。ブランチ・コミット・読み込んだ作品をそろえよう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: caution-1
-        text: この講座は共有先へのマージを自動実行しない。共同作業の公開操作は、対象と差分を相手と確認してから行う。
+        text: この講座が、共有先へのマージを自動で実行することはないんだよね？ 共同作業の公開操作は、対象と差分を相手と確認してからにする。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         stableId: takeaway
         text: |-
-          操作した場所と結果を自分で確かめるね。
-          自動mergeでも、統合結果を確認する
+          操作した場所と結果を、自分で確かめてみるね。
+          自動マージでも、統合結果を確認する
           競合は意図を読んで解消する
           共有済み履歴の修正方法を慎重に選ぶ
         waitFor: advance

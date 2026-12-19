@@ -43,7 +43,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: capability
-        text: 一つの数値を変えた前後を、実行結果と保存前後の差分で照合できます。
+        text: 1つの数値を変えた前後を、実行結果と保存前後の差分で照らし合わせられるよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -58,7 +58,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: feature-2
-        text: 上の図は、間隔を60から70に変えた例。マイナス行が前、プラス行が後だね。練習では個数を5から6に変えるよ。
+        text: 上の図は、間隔を60から70に変えた例なんだね。マイナス行が前で、プラス行が後かな。練習では個数を5から6に変えてみるね。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -73,7 +73,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: feature-5
-        text: 意図した変更か調べよう。関連のない変更は混ぜず、必要な作業を別の区切りにすると説明しやすい。
+        text: 意図した変更か調べよう。関連のない変更は混ぜずに、必要な作業を別の区切りにすると説明しやすいよ。
         waitFor: advance
     - Moko.say:
         styles: [moko]
@@ -88,7 +88,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: feature-8
-        text: じゃあ実際のコードで、数値を一つ変えるところから試そう。
+        text: じゃあ実際のコードで、数値を1つ変えるところから試してみたい。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -111,7 +111,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: prepare
-        text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。コードの練習は認証なしでできる。Git操作には、複製した作品をフォルダ形式で開き、Gitを使える状態にしておこう。SB3を開いただけでは、Gitの履歴や差分を使えるとは限らない。
+        text: この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。コードの練習は認証なしでできる。Gitを操作するには、複製した作品をフォルダ形式で開いて、Gitを使える状態にしておこう。SB3を開いただけでは、Gitの履歴や差分を使えるとは限らないんだ。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -126,12 +126,12 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: practice-2
-        text: Gitパネルの「ファイルの保存」で、変更したスプライトのブロック差分を開こう。数値以外の位置・変数値・画面配置の変化がある場合も区別する。
+        text: Gitパネルの「ファイルの保存」で、変更したスプライトのブロック差分を開こう。数値以外に、位置・変数値・画面配置の変化があったら、それも区別してね。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: practice-3
-        text: 保存後に「保存のコミット」の差分をもう一度読むね。AIや外部エディターが変更した場合は「外部変更あり」の内容を確認し、読み込んだ版で再実行する。
+        text: 保存後に「保存のコミット」の差分をもう一度読むね。AIや外部エディターが変更したときは、「外部変更あり」の内容を確かめて、読み込んだ版で再実行してみる。
         waitFor: advance
     - broadcastMessageAndWait: 講座の操作を確かめる
     - goto: more
@@ -159,20 +159,20 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: caution-0
-        text: 差分を表示できたことは動作確認の代わりにならない。スプライトを実行して6個の星が並ぶかも確かめよう。
+        text: 差分を表示できたことは、動作確認の代わりにならないんだ。スプライトを実行して6個の星が並ぶかも確かめよう。
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: caution-1
-        text: 外部変更と未保存の編集が重なったら、どちらを残すか確かめよう。確かめずに外部変更を読み込むと、保存していない編集が消えることがあるよ。
+        text: 外部変更と未保存の編集が重なったら、どちらを残すか確かめないといけないね。確かめずに外部変更を読み込むと、保存していない編集が消えることがあるんだ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles: [moko]
         stableId: takeaway
         text: |-
-          操作した場所と結果を自分で確かめるね。
-          状態と差分で、何が変わったか確認
+          操作した場所と結果を、自分で確かめてみるね。
+          状態と差分で、何が変わったか確認する
           無関係な変更を混ぜない
           差分レビューと動作確認を組み合わせる
         waitFor: advance
