@@ -18,6 +18,9 @@ const block = (opcode: string, next: string | null, parent: string | null, input
 const escape = (text: string) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
 export function lessonWorkspace(project: any, providerId: string, documentId: string, practiceName: string) {
+    // The illustrated rally opens an actor without any practice blocks.
+    const practice = project.targets.find((target: any) => !target.isStage && target.name === practiceName);
+    const hasCode = practice && Object.keys(practice.blocks).length > 0;
     const signature = JSON.stringify(project.targets.map((target: any) =>
         JSON.stringify([target.isStage, target.isStage ? 'Stage' : target.name, target.costumes[0]?.assetId ?? ''])).sort());
     return {version: 1, savedAt: Date.UTC(2026, 11, 13), slices: {workspace: {
@@ -28,7 +31,11 @@ export function lessonWorkspace(project: any, providerId: string, documentId: st
             activeView: 'tw-plus-stage-display'}, size: 340}], size: 700}, width: 1000, height: 700, orientation: 'HORIZONTAL'},
         activeGroup: 'lesson-group', editingView: 'lesson-practice',
         panels: {'lesson-source': {kind: 'document', providerId, documentId},
-            'lesson-practice': {kind: 'sprite', name: practiceName, stage: false, section: 0},
+            'lesson-practice': {
+                kind: 'sprite', name: practiceName, stage: false, section: 0,
+                // Keep the first stack below the category bar and fit the practice area on a laptop.
+                ...(hasCode ? {pane: {code: {scale: 0.625, x: 0, y: 50}}} : {})
+            },
             'tw-plus-stage-display': {kind: 'stage'}},
         stageDrawer: {open: false, selected: false, pinned: false, width: 490}
     }}};
