@@ -21,7 +21,7 @@
       "source": "lessons/git-diff.k4.yml",
       "presentation": "lessons/git-diff.presentation.json",
       "title": "Git：変更を読む",
-      "summary": "一つの数値を変えた前後を、実行結果と保存前後の差分で照合できます。",
+      "summary": "1つの数値を変えた前後を、実行結果と保存前後の差分で照合できます。",
       "project": "../work/git-diff-4.0.sb3",
       "script": "../work/git-diff.k4.yml"
     },
@@ -42,8 +42,8 @@
       "file": "branch.json",
       "source": "lessons/git-branch.k4.yml",
       "presentation": "lessons/git-branch.presentation.json",
-      "title": "Git：枝を分けて試す",
-      "summary": "作業前の変更を整理してから枝を作り、現在の枝と比較元を確認できます。",
+      "title": "Git：ブランチを分けて試す",
+      "summary": "作業前の変更を整理してからブランチを作り、現在のブランチと比較元を確認できます。",
       "project": "../work/git-branch-4.0.sb3",
       "script": "../work/git-branch.k4.yml"
     },

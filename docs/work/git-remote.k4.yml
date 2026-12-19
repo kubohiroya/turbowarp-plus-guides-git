@@ -151,8 +151,8 @@ scenes:
         stableId: question
         text: |-
           共有前の確認として正しいのは？
-          A：送信先・枝・差分・秘密の混入を確認
-          B：追跡中の秘密もignoreだけで完全に消える
+          A：送信先・ブランチ・差分・秘密の混入を確認
+          B：追跡中の秘密も.gitignoreだけで完全に消える
           自分の答えを考えてから、ステージをクリックして説明を読もう。
         waitFor: advance
     - Pura.say:
