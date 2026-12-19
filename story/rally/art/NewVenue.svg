@@ -2,171 +2,39 @@
 <rect width="480" height="360" fill="#fffcf2"/>
 <g transform="translate(0 70) scale(0.6956522)" font-family="sans-serif">
 <g stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-<text x="288" y="39" text-anchor="middle" fill="#225fa6" stroke="none" font-size="13" font-weight="650">獲得数</text>
+<text x="288" y="39" text-anchor="middle" fill="#225fa6" stroke="none" font-size="13" font-weight="650">集めた数</text>
 <text x="331" y="41" text-anchor="middle" fill="#225fa6" stroke="none" font-size="23" font-weight="740">3</text>
 <text x="345" y="40" text-anchor="middle" fill="#506174" stroke="none" font-size="17" font-weight="550">/</text>
 <text x="360" y="41" text-anchor="middle" fill="#0c705a" stroke="none" font-size="23" font-weight="740">5</text>
 <text x="402" y="39" text-anchor="middle" fill="#0c705a" stroke="none" font-size="13" font-weight="650">最大数</text>
-<path d="M248 19q-120 22 -240 -4" fill="none" stroke="#9eafbf" stroke-width="1.15">
-</path>
-<path d="M228.666 21.296h12l-6 11Z" fill="#dcf6eb" stroke="#0c705a" stroke-width="1.1">
-</path>
-<path d="M202 25h12l-6 11Z" fill="#ffca49" stroke="#a6650d" stroke-width="1.1">
-</path>
-<path d="M175.333 27.518h12l-6 11Z" fill="#e7f1ff" stroke="#225fa6" stroke-width="1.1">
-</path>
-<path d="M148.666 28.851h12l-6 11Z" fill="#dcf6eb" stroke="#0c705a" stroke-width="1.1">
-</path>
-<path d="M122 29h12l-6 11Z" fill="#ffca49" stroke="#a6650d" stroke-width="1.1">
-</path>
-<path d="M95.333 27.962h12l-6 11Z" fill="#e7f1ff" stroke="#225fa6" stroke-width="1.1">
-</path>
-<path d="M68.666 25.740h12l-6 11Z" fill="#dcf6eb" stroke="#0c705a" stroke-width="1.1">
-</path>
-<path d="M42 22.333h12l-6 11Z" fill="#ffca49" stroke="#a6650d" stroke-width="1.1">
-</path>
-<path d="M15.333 17.740h12l-6 11Z" fill="#e7f1ff" stroke="#225fa6" stroke-width="1.1">
-</path>
-<path d="M442 19q120 22 240 -4" fill="none" stroke="#9eafbf" stroke-width="1.15">
-</path>
-<path d="M449.333 21.296h12l-6 11Z" fill="#dcf6eb" stroke="#0c705a" stroke-width="1.1">
-</path>
-<path d="M476 25h12l-6 11Z" fill="#ffca49" stroke="#a6650d" stroke-width="1.1">
-</path>
-<path d="M502.666 27.518h12l-6 11Z" fill="#e7f1ff" stroke="#225fa6" stroke-width="1.1">
-</path>
-<path d="M529.333 28.851h12l-6 11Z" fill="#dcf6eb" stroke="#0c705a" stroke-width="1.1">
-</path>
-<path d="M556 29h12l-6 11Z" fill="#ffca49" stroke="#a6650d" stroke-width="1.1">
-</path>
-<path d="M582.666 27.962h12l-6 11Z" fill="#e7f1ff" stroke="#225fa6" stroke-width="1.1">
-</path>
-<path d="M609.333 25.740h12l-6 11Z" fill="#dcf6eb" stroke="#0c705a" stroke-width="1.1">
-</path>
-<path d="M636 22.333h12l-6 11Z" fill="#ffca49" stroke="#a6650d" stroke-width="1.1">
-</path>
-<path d="M662.666 17.740h12l-6 11Z" fill="#e7f1ff" stroke="#225fa6" stroke-width="1.1">
-</path>
-<g transform="translate(156.916 91) scale(1.05)" stroke-width="1.9">
-<g>
-<path d="M-21 0V-10L0-20L21-10V15H-21Z" fill="#e7f1ff" stroke="#225fa6">
-</path>
-<path d="M-24-10L0-22L24-10M-11 15V0H11V15M0 2V15" fill="none" stroke="#225fa6">
-</path>
-<circle cx="0" cy="-8" r="5" fill="#ffca49" stroke="#a6650d">
-</circle>
-<path d="M-5-8H5M0-13V-3" fill="none" stroke="#a6650d">
-</path>
-</g>
-</g>
-<text x="156.916" y="130" text-anchor="middle" fill="#20354a" stroke="none" font-size="13" font-weight="650">体育館</text>
-<path d="M156.916 137V144" fill="none" stroke="#9eafbf" stroke-width="1.4">
-</path>
+<text x="156.916" y="140" text-anchor="middle" fill="#506174" stroke="none" font-size="13" font-weight="650">1</text>
 <g>
 <path d="M156.9 151.0L161.2 160.1L171.2 161.4L163.9 168.3L165.7 178.1L156.9 173.3L148.1 178.1L149.9 168.3L142.7 161.4L152.6 160.1Z" fill="#ffca49" stroke="#a6650d" stroke-width="1.5">
 </path>
 </g>
-<g transform="translate(232.15 91) scale(1.05)" stroke-width="1.9">
-<g>
-<path d="M-22 1H22V17H-22Z" fill="#fffefb" stroke="#225fa6">
-</path>
-<path d="M-15 1V17M-8 1V17M-1 1V17M6 1V17M13 1V17" fill="none" stroke="#225fa6">
-</path>
-<path d="M-17 1V10H-13V1M-10 1V10H-6V1M4 1V10H8V1M11 1V10H15V1" fill="#225fa6" stroke="#225fa6">
-</path>
-<path d="M-5-6V-18L12-22V-10M-5-14L12-18" fill="none" stroke="#0c705a">
-</path>
-<circle cx="-8" cy="-6" r="3.6" fill="#0c705a" stroke="#0c705a">
-</circle>
-<circle cx="9" cy="-10" r="3.6" fill="#0c705a" stroke="#0c705a">
-</circle>
-</g>
-</g>
-<text x="232.15" y="130" text-anchor="middle" fill="#20354a" stroke="none" font-size="13" font-weight="650">音楽室</text>
-<path d="M232.15 137V144" fill="none" stroke="#9eafbf" stroke-width="1.4">
-</path>
+<text x="232.15" y="140" text-anchor="middle" fill="#506174" stroke="none" font-size="13" font-weight="650">2</text>
 <g>
 <path d="M232.2 151.0L236.5 160.1L246.4 161.4L239.1 168.3L241.0 178.1L232.2 173.3L223.3 178.1L225.2 168.3L217.9 161.4L227.8 160.1Z" fill="#ffca49" stroke="#a6650d" stroke-width="1.5">
 </path>
 </g>
-<g transform="translate(307.383 91) scale(1.05)" stroke-width="1.9">
-<g>
-<path d="M-23-12Q-10-17 0-9Q10-17 23-12V17Q10 13 0 20Q-11 13-23 17Z" fill="#dcf6eb" stroke="#0c705a">
-</path>
-<path d="M-20-17Q-9-20 0-13Q9-20 20-17V12Q10 9 0 16Q-9 9-20 12ZM0-13V16" fill="#fffefb" stroke="#0c705a">
-</path>
-<path d="M-15-10L-5-7M-15-3L-5 0M-15 4L-5 7M6 0L15-3M6 7L15 4" fill="none" stroke="#0c705a">
-</path>
-<path d="M8-16V-7L11-10L14-8V-17Z" fill="#ffca49" stroke="#a6650d">
-</path>
-</g>
-</g>
-<text x="307.383" y="130" text-anchor="middle" fill="#20354a" stroke="none" font-size="13" font-weight="650">図書室</text>
-<path d="M307.383 137V144" fill="none" stroke="#9eafbf" stroke-width="1.4">
-</path>
+<text x="307.383" y="140" text-anchor="middle" fill="#506174" stroke="none" font-size="13" font-weight="650">3</text>
 <g>
 <path d="M307.4 151.0L311.7 160.1L321.6 161.4L314.4 168.3L316.2 178.1L307.4 173.3L298.6 178.1L300.4 168.3L293.1 161.4L303.1 160.1Z" fill="#ffca49" stroke="#a6650d" stroke-width="1.5">
 </path>
 </g>
-<g transform="translate(382.616 91) scale(1.05)" stroke-width="1.9">
-<g>
-<path d="M-9-20H9M-6-20V-4L-17 13Q-20 19-13 19H13Q20 19 17 13L6-4V-20" fill="#e7f1ff" stroke="#225fa6">
-</path>
-<path d="M-10 5Q-6 1 1 5T10 5L16 14Q17 17 12 17H-12Q-17 17-16 14Z" fill="#dcf6eb" stroke="#0c705a">
-</path>
-<circle cx="-3" cy="10" r="2" fill="#fffefb" stroke="#0c705a">
-</circle>
-<circle cx="6" cy="13" r="1.5" fill="#fffefb" stroke="#0c705a">
-</circle>
-<circle cx="15" cy="-8" r="2.5" fill="#fffefb" stroke="#225fa6">
-</circle>
-<circle cx="21" cy="-16" r="3.5" fill="#fffefb" stroke="#225fa6">
-</circle>
-</g>
-</g>
-<text x="382.616" y="130" text-anchor="middle" fill="#20354a" stroke="none" font-size="13" font-weight="650">理科室</text>
-<path d="M382.616 137V144" fill="none" stroke="#9eafbf" stroke-width="1.4">
-</path>
+<text x="382.616" y="140" text-anchor="middle" fill="#506174" stroke="none" font-size="13" font-weight="650">4</text>
 <g>
 <path d="M382.6 151.0L386.9 160.1L396.9 161.4L389.6 168.3L391.4 178.1L382.6 173.3L373.8 178.1L375.6 168.3L368.4 161.4L378.3 160.1Z" fill="#fffefb" stroke="#506174" stroke-width="1.5">
 </path>
 </g>
-<g transform="translate(457.85 91) scale(1.05)" stroke-width="1.9">
-<g>
-<path d="M-13 0H13C28 0 28 19 13 19H-13C-28 19-28 0-13 0Z" fill="#dcf6eb" stroke="#0c705a">
-</path>
-<path d="M-12 5H12C20 5 20 14 12 14H-12C-20 14-20 5-12 5ZM-8-19V8" fill="none" stroke="#0c705a">
-</path>
-<path d="M-7-19L12-13L-7-7Z" fill="#ffca49" stroke="#a6650d">
-</path>
-</g>
-</g>
-<text x="457.85" y="130" text-anchor="middle" fill="#20354a" stroke="none" font-size="13" font-weight="650">校庭</text>
-<path d="M457.85 137V144" fill="none" stroke="#9eafbf" stroke-width="1.4">
-</path>
+<text x="457.85" y="140" text-anchor="middle" fill="#506174" stroke="none" font-size="13" font-weight="650">5</text>
 <g>
 <path d="M457.9 151.0L462.2 160.1L472.1 161.4L464.8 168.3L466.7 178.1L457.9 173.3L449.0 178.1L450.9 168.3L443.6 161.4L453.5 160.1Z" fill="#fffefb" stroke="#506174" stroke-width="1.5">
 </path>
 </g>
-<g transform="translate(533.083 91) scale(1.05)" stroke-width="1.9">
-<g>
-<path d="M-19 12Q-29-4-14-15Q3-28 16-12Q24-1 10 0Q-1 1 4 10Q8 19-3 20Q-14 20-19 12Z" fill="#fffefb" stroke="#a6650d">
-</path>
-<circle cx="-11" cy="-6" r="4" fill="#dcf6eb" stroke="#0c705a">
-</circle>
-<circle cx="0" cy="-12" r="3.6" fill="#e7f1ff" stroke="#225fa6">
-</circle>
-<circle cx="-13" cy="6" r="3" fill="#ffca49" stroke="#a6650d">
-</circle>
-<path d="M9 11L20-16L24-14L13 13Z" fill="#e7f1ff" stroke="#225fa6">
-</path>
-<path d="M9 10Q4 12 5 19Q13 19 13 12Z" fill="#225fa6" stroke="#225fa6">
-</path>
-</g>
-</g>
-<text x="533.083" y="130" text-anchor="middle" fill="#0c705a" stroke="none" font-size="13" font-weight="650">美術室</text>
+<text x="533.083" y="140" text-anchor="middle" fill="#0c705a" stroke="none" font-size="13" font-weight="650">6</text>
 <text x="533.083" y="173" text-anchor="middle" fill="#506174" stroke="none" font-size="20" font-weight="700">？</text>
-<text x="330" y="236" text-anchor="middle" fill="#0c705a" stroke="none" font-size="14" font-weight="660">枠が足りない</text>
+<text x="330" y="236" text-anchor="middle" fill="#0c705a" stroke="none" font-size="14" font-weight="660">6個目の枠がない</text>
 <g transform="translate(529.909 237.371) rotate(-90)">
 </g>
 </g>
