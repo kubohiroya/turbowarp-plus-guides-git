@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "間隔の変更と描きかけの背景を一緒にコミットしちゃいそう。",
+          "text": "星の間隔を変える作業と、まだ使っていない背景案を作る作業があるよ。まとめてコミットしちゃってもいい？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "まず操作した後にどんな状態になってほしいか、予想してみよう。",
+          "text": "後から変更の理由が分かるように、目的ごとに記録を分けると便利なんだ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "予想をメモして、操作した結果と比べてみるね。",
+          "text": "でも、どの変更をコミットに入れるかどうやって決めるの？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,7 +80,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "必要な変更を選び、一つの目的として説明・検証できる記録を作れます。",
+          "text": "コミットするファイルを選ぶことができるよ。ひとつの目的として説明できて、動作も確かめられるまとまりにしよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -95,7 +95,7 @@
         {
           "id": "feature-0",
           "actor": "pura",
-          "text": "コミットは行数競争ではない。ひとつの目的として理解して動作を確かめられる範囲を選ぼう。",
+          "text": "例えば星の間隔を調整する記録と、別の背景を考える記録は分けられるね。小さければ何でもいいというわけじゃないよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -110,7 +110,7 @@
         {
           "id": "feature-1",
           "actor": "moko",
-          "text": "コードだけ選べばいつもいいの？",
+          "text": "だったらコードだけ選べばいつもいいの？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -125,7 +125,37 @@
         {
           "id": "feature-2",
           "actor": "pura",
-          "text": "必要な画像などの関連素材は含める。CLIのindexとEditorの選択画面は区別し、実際に入る差分をコミット直前に読もう。",
+          "text": "コードが使う新しい画像や音など、動作に必要な素材は一緒に入れよう。実際に含まれる差分を読むのが大切だよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "what-stage",
+          "actor": "moko",
+          "text": "Gitのステージって何なの？",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "stage-definition",
+          "actor": "pura",
+          "text": "コマンドラインで次のコミットに入れる内容をindexに準備することをステージと呼ぶよ。Plus Editorの記録対象チェックはUI上の選択で、チェックだけでindexが変わるわけではないよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -140,7 +170,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "自分でも試して、予想と同じか確かめたい！",
+          "text": "使っていない背景案なら、今回は記録せず手元に残せそうだね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -161,7 +191,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "練習の開始状態：B=6/60、間隔50と無関係な背景変更が保存済み。作品は必ず複製し、会話と実際の操作を区別しよう。",
+          "text": "練習用ZIPの05-selectを別タブで開こう。Bの後の間隔50のコードと、まだ作品で使わない別ファイル background-draft.svg が保存済みだよ。",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -173,6 +203,10 @@
             }
           },
           "links": [
+            {
+              "label": "練習用ZIPとフォルダ対応表",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-git/practice-guide.html"
+            },
             {
               "label": "この単元の詳しい操作と確認事項",
               "url": "index.html#chapter-05"
@@ -198,7 +232,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "保存済みのコードと背景の差分を確認する。",
+          "text": "「保存のコミット」を開き、ファイル単位の一覧と各差分を確認する。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -213,7 +247,7 @@
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "「保存のコミット」で間隔変更を選び、描きかけの背景は選択から外す。",
+          "text": "間隔50の変更が入った project.source.json を選び、背景案の background-draft.svg は選ばない。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -228,7 +262,7 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "ファイル単位一覧で依存する素材がないか読む。選んだ差分をもう一度確認する。",
+          "text": "必要な素材が他にも変更されていないか読み、選んだファイルと差分を確認する。今のチェックがindexそのものとは限らないよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -243,7 +277,22 @@
         {
           "id": "practice-3",
           "actor": "moko",
-          "text": "何のために50にしたか、確認したことを説明に書き、Cとしてコミットする。",
+          "text": "星が重ならないよう間隔を50に変更、というメッセージを入力してコミットしよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "commit-message",
+          "actor": "moko",
+          "text": "このメッセージは、後で履歴を読む人への説明なんだね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -258,7 +307,7 @@
         {
           "id": "practice-4",
           "actor": "pura",
-          "text": "履歴のCの差分を読み、背景変更が手元に残っているか確認。別コピーで必要素材の選択も試すね。",
+          "text": "新しいCの内容が6個・50か調べ、背景案がコミットされず手元に残っているか確認しよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -309,7 +358,7 @@
         {
           "id": "caution-0",
           "actor": "pura",
-          "text": "CLIではステージ後の追加編集は未ステージになり得る。Editorでも記録直前に選択した差分を確認。背景は別コミットか別コピーで保管してね。",
+          "text": "ファイル単位の選択では同じファイルに混ざった変更を分けられないことがある。無理に選ばず別作業として整理してから記録しよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -339,7 +388,7 @@
         {
           "id": "takeaway",
           "actor": "moko",
-          "text": "終了時に確かめること：C=6/50、背景変更は未コミット。\n操作できなかった部分は未実施として記録するね。",
+          "text": "Cには間隔の変更だけが入り、未使用の背景案は手元に残る。実際にできなければ未実施と記録するよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",

@@ -40,19 +40,19 @@ scenes:
       styles:
       - moko
       stableId: want
-      text: 星を7個にしたけど間違いだった。とにかく『戻す』ボタンを押せばいい？
+      text: "試しに星を7個にしたけど、やっぱり戻したい。どの「戻す」操作でも同じなのかな？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       stableId: clarify
-      text: まず操作した後にどんな状態になってほしいか、予想してみよう。
+      text: "どこまで記録したかによって戻し方が違うよ。まず今の変更が未保存なのか、保存済みなのか、コミット済みなのかを調べよう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       stableId: answer
-      text: 予想をメモして、操作した結果と比べてみるね。
+      text: "未保存なら取り消し、記録済みなら昔の版を選ぶということ？"
       waitFor: advance
   - goto: feature
   feature:
@@ -87,31 +87,43 @@ scenes:
       styles:
       - pura
       stableId: capability
-      text: 変更の状態を調べ、履歴を消さずに適切な回復操作を選べます。
+      text: "そう。まだ保存していない編集は通常の取り消しで戻せることがある。保存済みなら差分を読んで、直したい内容を編集して保存しよう。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       stableId: feature-0
-      text: 何をどこまで戻すのかを先に確認。未保存ならUndo、保存済みなら差分を読んで直す。選択対象の解除とファイルの削除は別。
+      text: "コミットする対象を選び間違えただけなら選択を外す。作品のファイルを削除することとは違うよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       stableId: feature-1
-      text: 前のコミットに戻るのと、特定の変更だけ打ち消すのも別？
+      text: "昔の版に戻すことと、ひとつの変更だけを打ち消すことは違うの？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       stableId: feature-2
-      text: 復元は選んだ作品の状態を新しいコミットに記録する。revertは指定コミットの変更を打ち消す新しいコミット。競合することもある。
+      text: "昔の版の復元はその作品の内容を新しいコミットに記録する操作。昔の履歴は消さないよ。"
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: revert-definition
+      text: "外部Gitにはrevert（リバート）という、指定したコミットの変更を打ち消す新しいコミットを作る方法もあるよ。元の版全体を復元するのとは違うんだ。"
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: revert-warning
+      text: "変更の打ち消しが他の変更とぶつかることもあるから、いきなり共有先では試さないよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       stableId: how
-      text: 自分でも試して、予想と同じか確かめたい！
+      text: "どの段階の変更を戻すのか、予想してから操作しよう。"
       waitFor: advance
   - goto: practice
   practice:
@@ -146,37 +158,37 @@ scenes:
       styles:
       - pura
       stableId: prepare
-      text: 練習の開始状態：A→B→Cの練習コピー、未保存・保存済みのケース。作品は必ず複製し、会話と実際の操作を区別しよう。
+      text: "練習用ZIPの07-recoveryを別タブで開こう。A→B→C（6個・50）まで記録され、ほかの作業がない使い捨てコピーだよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       stableId: practice-0
-      text: 使い捨てコピーで7個へ変更、保存前にUndo。次に保存後の差分を確認し、値を直して保存する。
+      text: "7個へ編集して、保存前に取り消す。次に保存した場合は差分を確認して6個へ直し、保存する。作業状態に余計な変更が残ったら復元を中断し、最初のZIPから新しいコピーを準備しよう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       stableId: practice-1
-      text: コミット対象を選び間違えたら選択解除して確認。未コミットの別作業は退避または意味のある一時記録にする。
+      text: "コミット対象を選び間違えたらチェックだけ外そう。別作業があれば別のコピーに保管して、復元を進めない。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       stableId: practice-2
-      text: Cの履歴からBの「この版に戻す…」を開いて対象の追加・変更・削除を読む。一度キャンセルして状態が変わらないか確認。
+      text: "最新Cの状態で履歴のBの操作メニューから「この版に戻す…」を選ぶ。変更対象を読み、一度キャンセルしてCのままか確かめよう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       stableId: practice-3
-      text: 未保存・未コミットがない練習コピーで「復元してコミット」し、再読込。再び6個・60を確認する。
+      text: "保存されていない編集や未コミットの変更がないことを確かめ、復元を確定する。必要に応じて再読込し、Gキーのコードが6個・60になったことを実行して確認しよう。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       stableId: practice-4
-      text: Cの履歴が残り新しいRが作られたか調べる。共有先には送っていないね。
+      text: "履歴を開いてCが残り、その後に新しいRができたかを見る。共有先へは自動で送られないよ。"
       waitFor: advance
   - goto: more
   more:
@@ -225,7 +237,7 @@ scenes:
       styles:
       - pura
       stableId: caution-0
-      text: 未保存や未コミットの作業を失う危険がある操作は中止。漏えいした秘密は復元やrevertだけでは消えないので失効・再発行が必要。
+      text: "未保存・未コミットの別作業があるなら中止して保護しよう。復元やrevertは秘密が記録された過去の履歴そのものを消す操作ではないよ。"
       waitFor: advance
   - Moko.say:
       styles:
@@ -238,9 +250,7 @@ scenes:
       styles:
       - moko
       stableId: takeaway
-      text: '終了時に確かめること：Cの後にR=6/60を作成、過去履歴保持。
-
-        操作できなかった部分は未実施として記録するね。'
+      text: "Cの後にR=6個・60ができ、過去の履歴が残る。再読込・動作まで確認できなければ未実施と記録するね。"
       waitFor: advance
 bubbleStyles:
   pura:

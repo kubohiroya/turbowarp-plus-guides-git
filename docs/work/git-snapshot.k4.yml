@@ -40,19 +40,19 @@ scenes:
       styles:
       - moko
       stableId: want
-      text: 星の個数を6に直して保存した。これでもう履歴に残ったよね？
+      text: "星の個数を5から6に直して保存したよ。これでGitの履歴にも6個が残ったのかな？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       stableId: clarify
-      text: まず操作した後にどんな状態になってほしいか、予想してみよう。
+      text: "保存とGitの記録は別の操作なんだ。保存しただけでは、履歴の版は増えないよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       stableId: answer
-      text: 予想をメモして、操作した結果と比べてみるね。
+      text: "えっ、じゃあ保存とコミットは何が違うの？"
       waitFor: advance
   - goto: feature
   feature:
@@ -87,31 +87,49 @@ scenes:
       styles:
       - pura
       stableId: capability
-      text: 未保存の編集、保存済みのファイル、コミット、共有を区別できます。
+      text: "保存は今編集中の作品をファイルに書く操作。コミットは保存された内容をGitの履歴に新しい版として記録する操作だよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       stableId: feature-0
-      text: 編集内容はまずエディターの中にある。保存すると作業ツリーのファイルになる。
+      text: "ファイルに保存した今の作品を作業ツリーと呼ぶんだ。エディターでまだ保存していない編集は、作業ツリーにも反映されていないよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       stableId: feature-1
-      text: じゃあコミットは差分だけを保存するの？
+      text: "コミットは変更したところだけを記録するのかな？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       stableId: feature-2
-      text: コミットは追跡対象の版を表す。差分は二つの状態を比べた結果。次に入れる内容を準備する領域がGitのindexで、Editorのコミット対象選択とは操作上の仕組みが異なる場合がある。
+      text: "コミットはその時点の記録対象の作品全体の状態を表すよ。前の版と比べた違いは差分。その読み方は次の単元で試そう。"
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      stableId: what-index
+      text: "コミットする前に、どのファイルを記録するか選べるの？"
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: index-definition
+      text: "選べるよ。コマンドラインのGitでは次のコミットに入れる内容を置く領域をindex（インデックス）と呼ぶんだ。"
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: selection-distinction
+      text: "Plus Editorの「保存のコミット」は記録するファイルを選ぶ画面だよ。チェックしただけでGitのindexが変わるとは限らない。次に実際の差分を確かめよう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       stableId: how
-      text: 自分でも試して、予想と同じか確かめたい！
+      text: "5個の版を残してから6個の版を作れば、両方とも調べられるね。"
       waitFor: advance
   - goto: practice
   practice:
@@ -146,37 +164,43 @@ scenes:
       styles:
       - pura
       stableId: prepare
-      text: 練習の開始状態：初期化済みの星5個・間隔60、コミットなし。作品は必ず複製し、会話と実際の操作を区別しよう。
+      text: "練習用ZIPの03-startを別タブで開こう。星5個・間隔60、Gitは初期化済みでコミットはまだないよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       stableId: practice-0
-      text: 5個・60のコードを実行して確認し、ファイルを保存する。
+      text: "Gキーのコードを実行して個数5・間隔60を確認し、停止して保存しよう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       stableId: practice-1
-      text: 「保存のコミット」で基準版Aを記録。次に個数を6へ変更するが、まだ保存しない。
+      text: "ローカルGitの「保存のコミット」で必要な作品ファイルを選び、A: 星5個・間隔60と記録。個数を6に直して、まだ保存せず変更を見てね。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       stableId: practice-2
-      text: 未保存の表示を見てから「ファイルの保存」。保存後の変更一覧と差分を調べる。
+      text: "「ファイルの保存」で未保存の差分を見てから保存する。保存後もAのコミットは5個のままか確認しよう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       stableId: practice-3
-      text: 変更を選択してBをコミット。履歴でAとBを確認し、出力が6個か実行する。
+      text: "「保存のコミット」で変更した作品ファイルを選び、B: 星6個・間隔60と記録。AとBが履歴に並ぶはずだよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       stableId: practice-4
-      text: GitHubへの送信はしていない。編集・保存・選択・コミット・pushの行き先を図で指してみるね。
+      text: "Gキーのコードで6個を確認しよう。まだGitHubには送っていない。ここまでの記録は自分の端末だけにあるよ。"
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: push-definition
+      text: "GitHubなどへコミットを送る操作はpush（プッシュ）と呼ぶよ。共有の詳しい手順は第12単元で扱うね。"
       waitFor: advance
   - goto: more
   more:
@@ -219,7 +243,7 @@ scenes:
       styles:
       - pura
       stableId: explanation
-      text: 6個。作業ツリーは7個、コミットは6個。pushしても未コミットの7個は送られない。
+      text: "コミットは6個、今の保存済み作品は7個だね。記録を追加するまでは履歴の版は変わらないよ。"
       waitFor: advance
   - Pura.say:
       styles:
@@ -238,9 +262,7 @@ scenes:
       styles:
       - moko
       stableId: takeaway
-      text: '終了時に確かめること：A=5/60、B=6/60、未送信。
-
-        操作できなかった部分は未実施として記録するね。'
+      text: "Aは5個、Bは6個。保存と記録を区別できたね。実際にできなかった部分は未実施と記録するよ。"
       waitFor: advance
 bubbleStyles:
   pura:
