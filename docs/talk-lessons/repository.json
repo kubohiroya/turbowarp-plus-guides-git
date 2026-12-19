@@ -212,20 +212,12 @@
               "url": "index.html#chapter-02"
             },
             {
-              "label": "機能ガイド：作品フォルダとGit",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#local-git"
+              "label": "機能ガイド：11.2 作品フォルダを開いて保存する",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#project-folder"
             },
             {
-              "label": "機能ガイド：GitHubで共同作業",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit"
-            },
-            {
-              "label": "外部変更を読み込む",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#external-changes"
-            },
-            {
-              "label": "マージ後の確認",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#after-merge"
+              "label": "機能ガイド：12. コミットの作者を設定する",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit-author"
             }
           ]
         },
@@ -424,20 +416,12 @@
               "url": "index.html#chapter-02"
             },
             {
-              "label": "機能ガイド：作品フォルダとGit",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#local-git"
+              "label": "機能ガイド：11.2 作品フォルダを開いて保存する",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#project-folder"
             },
             {
-              "label": "機能ガイド：GitHubで共同作業",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit"
-            },
-            {
-              "label": "外部変更を読み込む",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#external-changes"
-            },
-            {
-              "label": "マージ後の確認",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#after-merge"
+              "label": "機能ガイド：12. コミットの作者を設定する",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit-author"
             }
           ]
         }

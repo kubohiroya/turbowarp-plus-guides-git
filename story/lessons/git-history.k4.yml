@@ -200,7 +200,7 @@ scenes:
       styles:
       - pura
       stableId: practice-4
-      text: "プレイヤーを閉じたら、元の作品はCのままで、履歴の先端も変わっていないか確かめる。"
+      text: "プレイヤーを閉じたら、元の作品はCのままで、履歴の最新のコミットも変わっていないか確かめる。"
       waitFor: advance
   - goto: more
   more:
@@ -255,7 +255,7 @@ scenes:
       styles:
       - moko
       stableId: caution-1
-      text: CLIなら git log --oneline --graph --all と git show で同じ履歴を調べられるよ。
+      text: "外部Gitなら git log --oneline --graph --all と git show で同じ履歴を調べられるよ。"
       waitFor: advance
   - Moko.setSkin: MokoCelebrate
   - Moko.say:

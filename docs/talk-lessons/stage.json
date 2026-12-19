@@ -155,7 +155,7 @@
         {
           "id": "stage-definition",
           "actor": "pura",
-          "text": "コマンドラインで次のコミットに入れる内容をindexに準備することをステージと呼ぶよ。Plus Editorの記録対象チェックはUI上の選択で、チェックだけでindexが変わるわけではないよ。",
+          "text": "外部Gitで、次のコミットに入れる内容をindexに準備することをステージと呼ぶよ。Plus Editorの記録対象のチェックは画面上の選択で、チェックだけでindexが変わるわけではないよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -212,20 +212,12 @@
               "url": "index.html#chapter-05"
             },
             {
-              "label": "機能ガイド：作品フォルダとGit",
+              "label": "機能ガイド：11.3 ローカルGitで変更と履歴を確かめる",
               "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#local-git"
             },
             {
-              "label": "機能ガイド：GitHubで共同作業",
+              "label": "機能ガイド：12. 変更をコミットする",
               "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit"
-            },
-            {
-              "label": "外部変更を読み込む",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#external-changes"
-            },
-            {
-              "label": "マージ後の確認",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#after-merge"
             }
           ]
         },
@@ -247,7 +239,7 @@
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "間隔50の変更が入った project.source.json を選び、背景案の background-draft.svg は選ばない。",
+          "text": "間隔50の変更が入った作品データのファイル project.source.json を選び、背景案の background-draft.svg は選ばない。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -307,7 +299,7 @@
         {
           "id": "practice-4",
           "actor": "pura",
-          "text": "新しいCの内容が6個・50か調べ、背景案がコミットされず手元に残っているか確認しよう。",
+          "text": "このコミットをCと呼ぶね。Cの内容が6個・50か調べ、背景案がコミットされず手元に残っているか確認しよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -409,20 +401,12 @@
               "url": "index.html#chapter-05"
             },
             {
-              "label": "機能ガイド：作品フォルダとGit",
+              "label": "機能ガイド：11.3 ローカルGitで変更と履歴を確かめる",
               "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#local-git"
             },
             {
-              "label": "機能ガイド：GitHubで共同作業",
+              "label": "機能ガイド：12. 変更をコミットする",
               "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit"
-            },
-            {
-              "label": "外部変更を読み込む",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#external-changes"
-            },
-            {
-              "label": "マージ後の確認",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#after-merge"
             }
           ]
         }

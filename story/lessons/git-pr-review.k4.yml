@@ -58,7 +58,7 @@ scenes:
       styles:
       - pura
       stableId: clarify
-      text: "共同制作では、mainに取り込む前に変更を提案し、仲間に見てもらうと安心だよ。"
+      text: "共同制作では、mainに取り込む前に変更を提案し、仲間に見て確かめてもらうと安心だよ。これをレビューと呼ぶんだ。"
       waitFor: advance
   - Moko.say:
       styles:
@@ -135,7 +135,7 @@ scenes:
       styles:
       - moko
       stableId: how
-      text: "作者とレビュアーの役を交代して、具体的な質問を出す練習をしよう。"
+      text: "作者とレビューする人（レビュアー）の役を交代して、具体的な質問を出す練習をしよう。"
       waitFor: advance
   - goto: practice
   practice:

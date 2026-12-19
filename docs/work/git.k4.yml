@@ -603,7 +603,7 @@ scenes:
         styles:
           - pura
         stableId: git-snapshot__selection-distinction
-        text: Plus Editorの「保存のコミット」は記録するファイルを選ぶ画面だよ。チェックしただけでGitのindexが変わるとは限らない。次に実際の差分を確かめよう。
+        text: Plus EditorでGitを操作する「ローカル Git」画面の「保存のコミット」は、記録するファイルを選ぶ画面だよ。チェックしただけでGitのindexが変わるとは限らない。次に実際の差分を確かめよう。
         waitFor: advance
     - Moko.say:
         styles:
@@ -818,7 +818,7 @@ scenes:
         styles:
           - pura
         stableId: git-diff__diff-symbol-explain
-        text: 追加された行と削除された行の印だよ。ブロックなら追加・削除・引数の変化、素材ならプレビューなどで違いを確かめる。
+        text: 追加された行と削除された行の印だよ。ブロックなら追加・削除・入力値の変化、素材ならプレビューなどで違いを確かめる。
         waitFor: advance
     - Moko.say:
         styles:
@@ -842,7 +842,7 @@ scenes:
         styles:
           - pura
         stableId: git-diff__head-explain
-        text: 普段は今の作業の流れを指す目印で、その先のコミットが比較元になるよ。ブランチを学ぶ第8単元でもう一度出てくるよ。
+        text: HEADは普段、今の作業の流れを指す目印で、その先のコミットが比較元になるよ。記録の流れを分ける第8単元でもう一度出てくるよ。
         waitFor: advance
     - Moko.say:
         styles:
@@ -889,7 +889,7 @@ scenes:
         styles:
           - moko
         stableId: git-diff__practice-1
-        text: 間隔の引数を50に変更する。背景も小さく編集してみよう。まだ保存しないよ。
+        text: 間隔の入力値を50に変更する。背景も小さく編集してみよう。まだ保存しないよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -901,7 +901,7 @@ scenes:
         styles:
           - moko
         stableId: git-diff__practice-3
-        text: 「保存のコミット」の差分で60から50になった引数と背景の変更を読む。まだコミットしないよ。
+        text: 「保存のコミット」の差分で、60から50になった入力値と背景の変更を読む。まだコミットしないよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -950,7 +950,7 @@ scenes:
         styles:
           - pura
         stableId: git-diff__caution-0
-        text: 外部ファイルの変更を読み込む前にも、未保存の編集を失わないか確かめよう。
+        text: エディターの外でファイルが変わったときも、その変更を読み込む前に、未保存の編集を失わないか確かめよう。
         waitFor: advance
     - Moko.say:
         styles:
@@ -1063,7 +1063,7 @@ scenes:
         styles:
           - pura
         stableId: git-stage__stage-definition
-        text: コマンドラインで次のコミットに入れる内容をindexに準備することをステージと呼ぶよ。Plus Editorの記録対象チェックはUI上の選択で、チェックだけでindexが変わるわけではないよ。
+        text: 外部Gitで、次のコミットに入れる内容をindexに準備することをステージと呼ぶよ。Plus Editorの記録対象のチェックは画面上の選択で、チェックだけでindexが変わるわけではないよ。
         waitFor: advance
     - Moko.say:
         styles:
@@ -1110,7 +1110,7 @@ scenes:
         styles:
           - moko
         stableId: git-stage__practice-1
-        text: 間隔50の変更が入った project.source.json を選び、背景案の background-draft.svg は選ばない。
+        text: 間隔50の変更が入った作品データのファイル project.source.json を選び、背景案の background-draft.svg は選ばない。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1134,7 +1134,7 @@ scenes:
         styles:
           - pura
         stableId: git-stage__practice-4
-        text: 新しいCの内容が6個・50か調べ、背景案がコミットされず手元に残っているか確認しよう。
+        text: このコミットをCと呼ぶね。Cの内容が6個・50か調べ、背景案がコミットされず手元に残っているか確認しよう。
         waitFor: advance
     - goto: git-stage__more
   git-stage__more:
@@ -1355,7 +1355,7 @@ scenes:
         styles:
           - pura
         stableId: git-history__practice-4
-        text: プレイヤーを閉じたら、元の作品はCのままで、履歴の先端も変わっていないか確かめる。
+        text: プレイヤーを閉じたら、元の作品はCのままで、履歴の最新のコミットも変わっていないか確かめる。
         waitFor: advance
     - goto: git-history__more
   git-history__more:
@@ -1404,7 +1404,7 @@ scenes:
         styles:
           - moko
         stableId: git-history__caution-1
-        text: CLIなら git log --oneline --graph --all と git show で同じ履歴を調べられるよ。
+        text: 外部Gitなら git log --oneline --graph --all と git show で同じ履歴を調べられるよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -1552,7 +1552,7 @@ scenes:
         styles:
           - pura
         stableId: git-recovery__practice-0
-        text: 7個へ編集して、保存前に取り消す。次に保存した場合は差分を確認して6個へ直し、保存する。作業状態に余計な変更が残ったら復元を中断し、最初のZIPから新しいコピーを準備しよう。
+        text: 7個へ編集して、保存前に取り消す。次に保存した場合は差分を確認して6個へ直し、保存する。作品に余計な変更が残ったら復元を中断し、最初のZIPから新しいコピーを準備しよう。
         waitFor: advance
     - Moko.say:
         styles:
@@ -1619,7 +1619,7 @@ scenes:
         styles:
           - pura
         stableId: git-recovery__caution-0
-        text: 未保存・未コミットの別作業があるなら中止して保護しよう。復元やrevertは秘密が記録された過去の履歴そのものを消す操作ではないよ。
+        text: 未保存・未コミットの別作業があるなら中止して保護しよう。復元もrevertも、過去の履歴そのものを消す操作ではないよ。
         waitFor: advance
     - Moko.say:
         styles:
@@ -1732,7 +1732,7 @@ scenes:
         styles:
           - pura
         stableId: git-branch__branch-head-answer
-        text: Dはexperimentの先端として残るよ。枝の切替と、過去の版を復元して新しく記録する操作は別なんだ。
+        text: Dはexperimentが指すコミットとして残るよ。枝の切替と、過去の版を復元して新しく記録する操作は別なんだ。
         waitFor: advance
     - Moko.say:
         styles:
@@ -2008,7 +2008,7 @@ scenes:
         styles:
           - pura
         stableId: git-merge__practice-0
-        text: 外部Gitで09-fast-forwardの main と experiment を git log --graph --all --oneline で確認。
+        text: 外部Gitで09-fast-forwardを開き、git log --graph --all --oneline で、コミットのつながりを線で描いた図（コミットグラフ）を表示して main と experiment を確認。
         waitFor: advance
     - Moko.say:
         styles:
@@ -2032,7 +2032,7 @@ scenes:
         styles:
           - pura
         stableId: git-merge__practice-4
-        text: Plus EditorのPR経由のマージは第14単元で学ぶよ。ローカルマージは外部Gitで練習しよう。
+        text: GitHubで変更を提案して取り込む方法は第13・14単元で学ぶよ。ローカルマージは外部Gitで練習しよう。
         waitFor: advance
     - goto: git-merge__more
   git-merge__more:
@@ -2075,13 +2075,13 @@ scenes:
         styles:
           - pura
         stableId: git-merge__caution-0
-        text: 競合がなくても、二つの変更を合わせたあと意図どおり動くとは限らない。
+        text: Gitが自動で合わせられても、二つの変更を合わせたあと意図どおり動くとは限らない。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: git-merge__caution-1
-        text: FFと二親のマージ、スカッシュのグラフを見分けよう。
+        text: 早送り、二つの親を持つマージ、スカッシュのコミットグラフを見分けよう。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -2190,7 +2190,7 @@ scenes:
         styles:
           - pura
         stableId: git-conflict__conflict-abort-answer
-        text: マージを中止して開始前に戻せるよ。無理に競合の印だけを消したり、理由もなく片方を捨てたりしないでね。
+        text: マージを中止して開始前に戻せるよ。ファイルに書き込まれる競合の印（<<<<<<< など）だけを無理に消したり、理由もなく片方を捨てたりしないでね。
         waitFor: advance
     - Moko.say:
         styles:
@@ -2298,13 +2298,13 @@ scenes:
         styles:
           - pura
         stableId: git-conflict__caution-0
-        text: 競合を中止しやり直す選択もある。ours/theirsは操作によって意味が異なるので、名前だけで決めない。
+        text: 競合を中止しやり直す選択もある。ours（自分の側）とtheirs（相手の側）は、操作によって指す側が変わるので、名前だけで決めない。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: git-conflict__caution-1
-        text: 星の間隔が広がって画面からはみ出すような、文字上非競合の問題も考えよう。
+        text: 星の間隔が広がって画面からはみ出すような、Gitが競合と判断しなくても起きる問題も考えよう。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -2389,7 +2389,7 @@ scenes:
         styles:
           - pura
         stableId: git-clone__feature-0
-        text: 二人が同じ共有リポジトリをクローンすれば、同じBから別々に作業できるよ。
+        text: 仲間と記録をやりとりするために置くリポジトリを共有リポジトリと呼ぶよ。二人が同じ共有リポジトリをクローンすれば、同じBから別々に作業できるよ。
         waitFor: advance
     - Moko.say:
         styles:
@@ -2515,7 +2515,7 @@ scenes:
         styles:
           - pura
         stableId: git-clone__explanation
-        text: 違う。cloneはGit履歴と参照も取得し、別のローカルリポジトリで作業できる。
+        text: 違う。cloneはGit履歴とブランチも取得し、別のローカルリポジトリで作業できる。
         waitFor: advance
     - Pura.say:
         styles:
@@ -2527,7 +2527,7 @@ scenes:
         styles:
           - moko
         stableId: git-clone__caution-1
-        text: プラとモコの作業コピーがそれぞれ独立していることを説明しよう。
+        text: プラとモコのコピーがそれぞれ独立していることを説明しよう。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -2701,7 +2701,7 @@ scenes:
         styles:
           - pura
         stableId: git-remote__practice-4
-        text: 両方が別々の変更をコミットした場合は安全に止まるか確かめよう。強制pushは行わない。
+        text: 両方が別々の変更をコミットした場合は安全に止まるか確かめよう。共有先の履歴を上書きする強制pushは行わない。
         waitFor: advance
     - goto: git-remote__more
   git-remote__more:
@@ -2744,13 +2744,13 @@ scenes:
         styles:
           - pura
         stableId: git-remote__caution-0
-        text: 接続済みは送信成功と同じではない。共用の練習先だけで実操作し、公開Pages版では外部Gitか模擬演習。
+        text: 接続済みは送信成功と同じではない。共用の練習先だけで実操作し、公開版では外部Gitか模擬演習。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: git-remote__caution-1
-        text: ahead、behind、分岐の三つの図を見てどの操作が可能か説明しよう。
+        text: 手元が進んでいる（ahead）、共有先が進んでいる（behind）、両方が進んで分かれている（分岐）の三つの図を見て、どの操作が可能か説明しよう。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -2794,7 +2794,7 @@ scenes:
         styles:
           - pura
         stableId: git-pr-review__clarify
-        text: 共同制作では、mainに取り込む前に変更を提案し、仲間に見てもらうと安心だよ。
+        text: 共同制作では、mainに取り込む前に変更を提案し、仲間に見て確かめてもらうと安心だよ。これをレビューと呼ぶんだ。
         waitFor: advance
     - Moko.say:
         styles:
@@ -2865,7 +2865,7 @@ scenes:
         styles:
           - moko
         stableId: git-pr-review__how
-        text: 作者とレビュアーの役を交代して、具体的な質問を出す練習をしよう。
+        text: 作者とレビューする人（レビュアー）の役を交代して、具体的な質問を出す練習をしよう。
         waitFor: advance
     - goto: git-pr-review__practice
   git-pr-review__practice:
@@ -3293,7 +3293,7 @@ scenes:
         styles:
           - pura
         stableId: git-publish-safely__feature-2
-        text: .gitignore（ギットイグノア）は主にまだ追跡していないファイルを記録候補から外す設定。すでに追跡しているファイルや過去の記録は消さないよ。
+        text: .gitignore（ギットイグノア）は、まだGitが記録の対象にしていない（追跡していない）ファイルを記録候補から外す設定。すでに追跡しているファイルや過去の記録は消さないよ。
         waitFor: advance
     - Moko.say:
         styles:

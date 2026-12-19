@@ -117,7 +117,7 @@ scenes:
       styles:
       - pura
       stableId: diff-symbol-explain
-      text: "追加された行と削除された行の印だよ。ブロックなら追加・削除・引数の変化、素材ならプレビューなどで違いを確かめる。"
+      text: "追加された行と削除された行の印だよ。ブロックなら追加・削除・入力値の変化、素材ならプレビューなどで違いを確かめる。"
       waitFor: advance
   - Moko.say:
       styles:
@@ -141,7 +141,7 @@ scenes:
       styles:
       - pura
       stableId: head-explain
-      text: "普段は今の作業の流れを指す目印で、その先のコミットが比較元になるよ。ブランチを学ぶ第8単元でもう一度出てくるよ。"
+      text: "HEADは普段、今の作業の流れを指す目印で、その先のコミットが比較元になるよ。記録の流れを分ける第8単元でもう一度出てくるよ。"
       waitFor: advance
   - Moko.say:
       styles:
@@ -194,7 +194,7 @@ scenes:
       styles:
       - moko
       stableId: practice-1
-      text: "間隔の引数を50に変更する。背景も小さく編集してみよう。まだ保存しないよ。"
+      text: "間隔の入力値を50に変更する。背景も小さく編集してみよう。まだ保存しないよ。"
       waitFor: advance
   - Pura.say:
       styles:
@@ -206,7 +206,7 @@ scenes:
       styles:
       - moko
       stableId: practice-3
-      text: "「保存のコミット」の差分で60から50になった引数と背景の変更を読む。まだコミットしないよ。"
+      text: "「保存のコミット」の差分で、60から50になった入力値と背景の変更を読む。まだコミットしないよ。"
       waitFor: advance
   - Pura.say:
       styles:
@@ -261,7 +261,7 @@ scenes:
       styles:
       - pura
       stableId: caution-0
-      text: "外部ファイルの変更を読み込む前にも、未保存の編集を失わないか確かめよう。"
+      text: "エディターの外でファイルが変わったときも、その変更を読み込む前に、未保存の編集を失わないか確かめよう。"
       waitFor: advance
   - Moko.say:
       styles:

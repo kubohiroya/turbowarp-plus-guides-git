@@ -176,7 +176,7 @@ scenes:
       styles:
       - pura
       stableId: practice-0
-      text: "7個へ編集して、保存前に取り消す。次に保存した場合は差分を確認して6個へ直し、保存する。作業状態に余計な変更が残ったら復元を中断し、最初のZIPから新しいコピーを準備しよう。"
+      text: "7個へ編集して、保存前に取り消す。次に保存した場合は差分を確認して6個へ直し、保存する。作品に余計な変更が残ったら復元を中断し、最初のZIPから新しいコピーを準備しよう。"
       waitFor: advance
   - Moko.say:
       styles:
@@ -249,7 +249,7 @@ scenes:
       styles:
       - pura
       stableId: caution-0
-      text: "未保存・未コミットの別作業があるなら中止して保護しよう。復元やrevertは秘密が記録された過去の履歴そのものを消す操作ではないよ。"
+      text: "未保存・未コミットの別作業があるなら中止して保護しよう。復元もrevertも、過去の履歴そのものを消す操作ではないよ。"
       waitFor: advance
   - Moko.say:
       styles:

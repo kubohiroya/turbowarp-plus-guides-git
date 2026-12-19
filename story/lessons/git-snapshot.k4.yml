@@ -135,7 +135,7 @@ scenes:
       styles:
       - pura
       stableId: selection-distinction
-      text: "Plus Editorの「保存のコミット」は記録するファイルを選ぶ画面だよ。チェックしただけでGitのindexが変わるとは限らない。次に実際の差分を確かめよう。"
+      text: "Plus EditorでGitを操作する「ローカル Git」画面の「保存のコミット」は、記録するファイルを選ぶ画面だよ。チェックしただけでGitのindexが変わるとは限らない。次に実際の差分を確かめよう。"
       waitFor: advance
   - Moko.say:
       styles:

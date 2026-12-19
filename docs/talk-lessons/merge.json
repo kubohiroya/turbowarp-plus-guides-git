@@ -242,27 +242,15 @@
               "url": "index.html#chapter-09"
             },
             {
-              "label": "機能ガイド：作品フォルダとGit",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#local-git"
-            },
-            {
-              "label": "機能ガイド：GitHubで共同作業",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit"
-            },
-            {
-              "label": "外部変更を読み込む",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#external-changes"
-            },
-            {
-              "label": "マージ後の確認",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#after-merge"
+              "label": "機能ガイド：12. マージする",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#merge"
             }
           ]
         },
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "外部Gitで09-fast-forwardの main と experiment を git log --graph --all --oneline で確認。",
+          "text": "外部Gitで09-fast-forwardを開き、git log --graph --all --oneline で、コミットのつながりを線で描いた図（コミットグラフ）を表示して main と experiment を確認。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -322,7 +310,7 @@
         {
           "id": "practice-4",
           "actor": "pura",
-          "text": "Plus EditorのPR経由のマージは第14単元で学ぶよ。ローカルマージは外部Gitで練習しよう。",
+          "text": "GitHubで変更を提案して取り込む方法は第13・14単元で学ぶよ。ローカルマージは外部Gitで練習しよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -373,7 +361,7 @@
         {
           "id": "caution-0",
           "actor": "pura",
-          "text": "競合がなくても、二つの変更を合わせたあと意図どおり動くとは限らない。",
+          "text": "Gitが自動で合わせられても、二つの変更を合わせたあと意図どおり動くとは限らない。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -388,7 +376,7 @@
         {
           "id": "caution-1",
           "actor": "moko",
-          "text": "FFと二親のマージ、スカッシュのグラフを見分けよう。",
+          "text": "早送り、二つの親を持つマージ、スカッシュのコミットグラフを見分けよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -424,20 +412,8 @@
               "url": "index.html#chapter-09"
             },
             {
-              "label": "機能ガイド：作品フォルダとGit",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#local-git"
-            },
-            {
-              "label": "機能ガイド：GitHubで共同作業",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit"
-            },
-            {
-              "label": "外部変更を読み込む",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#external-changes"
-            },
-            {
-              "label": "マージ後の確認",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#after-merge"
+              "label": "機能ガイド：12. マージする",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#merge"
             }
           ]
         }

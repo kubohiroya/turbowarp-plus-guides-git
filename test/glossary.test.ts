@@ -30,6 +30,8 @@ test('長い用語を優先し、別の語の一部には反応しない', async
     const glossary = await readGlossary(root);
     assert.deepEqual(findTerms('GitHubとローカルリポジトリ', glossary.terms).map(h => h.term.id), ['github', 'local-repository']);
     assert.deepEqual(findTerms('最終版の最終版.sb3', glossary.terms), []);
+    assert.deepEqual(findTerms('09-merge と practice-clone と Web版', glossary.terms), []);
+    assert.deepEqual(findTerms('git merge と origin/main', glossary.terms).map(h => h.term.id), ['merge', 'origin-main']);
 });
 
 test('索引のリンク先が会話・台本のページにある', async () => {
@@ -64,7 +66,7 @@ test('正本YAMLの書き間違いを読み込み時に止める', async () => {
     await assert.rejects(broken(source.replace('    reading: ぎっと\n', '    reading: ギット\n')), /reading: ひらがな/);
     await assert.rejects(broken(source.replace('      - Git(?!Hub)\n', '      - Git(?!Hub\n')), /match\[0\]: 正規表現/);
     await assert.rejects(broken(source.replace('    term: Git\n', '    term: Git\n    tern: Git\n')), /知らない項目 tern/);
-    await assert.rejects(broken(source.replace('      - unit: git-history-intro\n        line: git-definition\n', '      - unit: git-merge\n        line: git-definition\n')), /scope.units にない単元/);
+    await assert.rejects(broken(source.replace('      - unit: git-history-intro\n        line: git-definition\n', '      - unit: git-nope\n        line: git-definition\n')), /scope.units にない単元/);
     await assert.rejects(broken(source.replace('        note: 保存との違い\n', '        note: 保存との違い\n    except:\n      - unit: git-snapshot\n        line: capability\n        reason: 試験\n')), /explained にもあります/);
 });
 

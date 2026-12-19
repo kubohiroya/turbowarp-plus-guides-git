@@ -129,7 +129,7 @@ scenes:
       styles:
       - pura
       stableId: conflict-abort-answer
-      text: "マージを中止して開始前に戻せるよ。無理に競合の印だけを消したり、理由もなく片方を捨てたりしないでね。"
+      text: "マージを中止して開始前に戻せるよ。ファイルに書き込まれる競合の印（<<<<<<< など）だけを無理に消したり、理由もなく片方を捨てたりしないでね。"
       waitFor: advance
   - Moko.say:
       styles:
@@ -249,13 +249,13 @@ scenes:
       styles:
       - pura
       stableId: caution-0
-      text: 競合を中止しやり直す選択もある。ours/theirsは操作によって意味が異なるので、名前だけで決めない。
+      text: "競合を中止しやり直す選択もある。ours（自分の側）とtheirs（相手の側）は、操作によって指す側が変わるので、名前だけで決めない。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       stableId: caution-1
-      text: 星の間隔が広がって画面からはみ出すような、文字上非競合の問題も考えよう。
+      text: "星の間隔が広がって画面からはみ出すような、Gitが競合と判断しなくても起きる問題も考えよう。"
       waitFor: advance
   - Moko.setSkin: MokoCelebrate
   - Moko.say:

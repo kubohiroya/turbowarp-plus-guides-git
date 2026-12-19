@@ -117,7 +117,7 @@ scenes:
       styles:
       - pura
       stableId: feature-2
-      text: ".gitignore（ギットイグノア）は主にまだ追跡していないファイルを記録候補から外す設定。すでに追跡しているファイルや過去の記録は消さないよ。"
+      text: ".gitignore（ギットイグノア）は、まだGitが記録の対象にしていない（追跡していない）ファイルを記録候補から外す設定。すでに追跡しているファイルや過去の記録は消さないよ。"
       waitFor: advance
   - Moko.say:
       styles:

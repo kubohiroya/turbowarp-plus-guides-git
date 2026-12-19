@@ -188,7 +188,7 @@ scenes:
       styles:
       - pura
       stableId: practice-0
-      text: "外部Gitで09-fast-forwardの main と experiment を git log --graph --all --oneline で確認。"
+      text: "外部Gitで09-fast-forwardを開き、git log --graph --all --oneline で、コミットのつながりを線で描いた図（コミットグラフ）を表示して main と experiment を確認。"
       waitFor: advance
   - Moko.say:
       styles:
@@ -212,7 +212,7 @@ scenes:
       styles:
       - pura
       stableId: practice-4
-      text: "Plus EditorのPR経由のマージは第14単元で学ぶよ。ローカルマージは外部Gitで練習しよう。"
+      text: "GitHubで変更を提案して取り込む方法は第13・14単元で学ぶよ。ローカルマージは外部Gitで練習しよう。"
       waitFor: advance
   - goto: more
   more:
@@ -261,13 +261,13 @@ scenes:
       styles:
       - pura
       stableId: caution-0
-      text: 競合がなくても、二つの変更を合わせたあと意図どおり動くとは限らない。
+      text: "Gitが自動で合わせられても、二つの変更を合わせたあと意図どおり動くとは限らない。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       stableId: caution-1
-      text: FFと二親のマージ、スカッシュのグラフを見分けよう。
+      text: "早送り、二つの親を持つマージ、スカッシュのコミットグラフを見分けよう。"
       waitFor: advance
   - Moko.setSkin: MokoCelebrate
   - Moko.say:

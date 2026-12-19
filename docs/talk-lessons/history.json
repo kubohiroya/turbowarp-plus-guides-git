@@ -212,20 +212,8 @@
               "url": "index.html#chapter-06"
             },
             {
-              "label": "機能ガイド：作品フォルダとGit",
+              "label": "機能ガイド：11.3 ローカルGitで変更と履歴を確かめる",
               "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#local-git"
-            },
-            {
-              "label": "機能ガイド：GitHubで共同作業",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit"
-            },
-            {
-              "label": "外部変更を読み込む",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#external-changes"
-            },
-            {
-              "label": "マージ後の確認",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#after-merge"
             }
           ]
         },
@@ -292,7 +280,7 @@
         {
           "id": "practice-4",
           "actor": "pura",
-          "text": "プレイヤーを閉じたら、元の作品はCのままで、履歴の先端も変わっていないか確かめる。",
+          "text": "プレイヤーを閉じたら、元の作品はCのままで、履歴の最新のコミットも変わっていないか確かめる。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -358,7 +346,7 @@
         {
           "id": "caution-1",
           "actor": "moko",
-          "text": "CLIなら git log --oneline --graph --all と git show で同じ履歴を調べられるよ。",
+          "text": "外部Gitなら git log --oneline --graph --all と git show で同じ履歴を調べられるよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -394,20 +382,8 @@
               "url": "index.html#chapter-06"
             },
             {
-              "label": "機能ガイド：作品フォルダとGit",
+              "label": "機能ガイド：11.3 ローカルGitで変更と履歴を確かめる",
               "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#local-git"
-            },
-            {
-              "label": "機能ガイド：GitHubで共同作業",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit"
-            },
-            {
-              "label": "外部変更を読み込む",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#external-changes"
-            },
-            {
-              "label": "マージ後の確認",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#after-merge"
             }
           ]
         }

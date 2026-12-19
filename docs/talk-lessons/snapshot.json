@@ -170,7 +170,7 @@
         {
           "id": "selection-distinction",
           "actor": "pura",
-          "text": "Plus Editorの「保存のコミット」は記録するファイルを選ぶ画面だよ。チェックしただけでGitのindexが変わるとは限らない。次に実際の差分を確かめよう。",
+          "text": "Plus EditorでGitを操作する「ローカル Git」画面の「保存のコミット」は、記録するファイルを選ぶ画面だよ。チェックしただけでGitのindexが変わるとは限らない。次に実際の差分を確かめよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -227,20 +227,8 @@
               "url": "index.html#chapter-03"
             },
             {
-              "label": "機能ガイド：作品フォルダとGit",
+              "label": "機能ガイド：11.3 ローカルGitで変更と履歴を確かめる",
               "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#local-git"
-            },
-            {
-              "label": "機能ガイド：GitHubで共同作業",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit"
-            },
-            {
-              "label": "外部変更を読み込む",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#external-changes"
-            },
-            {
-              "label": "マージ後の確認",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#after-merge"
             }
           ]
         },
@@ -424,20 +412,8 @@
               "url": "index.html#chapter-03"
             },
             {
-              "label": "機能ガイド：作品フォルダとGit",
+              "label": "機能ガイド：11.3 ローカルGitで変更と履歴を確かめる",
               "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#local-git"
-            },
-            {
-              "label": "機能ガイド：GitHubで共同作業",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit"
-            },
-            {
-              "label": "外部変更を読み込む",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#external-changes"
-            },
-            {
-              "label": "マージ後の確認",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#after-merge"
             }
           ]
         }

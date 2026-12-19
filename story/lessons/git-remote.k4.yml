@@ -200,7 +200,7 @@ scenes:
       styles:
       - pura
       stableId: practice-4
-      text: "両方が別々の変更をコミットした場合は安全に止まるか確かめよう。強制pushは行わない。"
+      text: "両方が別々の変更をコミットした場合は安全に止まるか確かめよう。共有先の履歴を上書きする強制pushは行わない。"
       waitFor: advance
   - goto: more
   more:
@@ -249,13 +249,13 @@ scenes:
       styles:
       - pura
       stableId: caution-0
-      text: 接続済みは送信成功と同じではない。共用の練習先だけで実操作し、公開Pages版では外部Gitか模擬演習。
+      text: "接続済みは送信成功と同じではない。共用の練習先だけで実操作し、公開版では外部Gitか模擬演習。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       stableId: caution-1
-      text: ahead、behind、分岐の三つの図を見てどの操作が可能か説明しよう。
+      text: "手元が進んでいる（ahead）、共有先が進んでいる（behind）、両方が進んで分かれている（分岐）の三つの図を見て、どの操作が可能か説明しよう。"
       waitFor: advance
   - Moko.setSkin: MokoCelebrate
   - Moko.say:

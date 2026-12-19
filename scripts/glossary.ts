@@ -278,12 +278,11 @@ export function glossaryPage(glossary: Glossary, analysis: Analysis, lessons: an
             `<dt>出てくるところ（${count}か所）</dt><dd><ul class="uses">${uses}</ul></dd></dl></article>`;
     };
     const nav = order.map(r => `<a href="#row-${r}">${r}</a>`).join(' ');
-    const units = glossary.scope.units.map(u => `第${chapterOf(u)}単元`).join('・');
     return `<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>用語索引｜プラとモコのGit講座</title>` +
         `<style>${style}article:target{outline:3px solid #f0c24b}blockquote{margin:6px 0;padding:6px 12px;border-left:4px solid #b9a7e6;background:#f7f5fc}dt{font-weight:bold;margin-top:8px}dd{margin-left:1em}nav.rows a{display:inline-block;padding:2px 10px;margin:2px;border:1px solid #d8dce7;border-radius:6px;background:white}h2{margin-top:28px}</style>` +
         `<main><nav><a href="index.html">講座の目次</a> · <a href="talk-lessons/index.html">単元ごとの会話と解説</a></nav><h1>用語索引</h1>` +
         `<p>講座と機能ガイドに出てくる用語を、五十音順に並べています。「会話で読む」はその用語を説明しているセリフ、「出てくるところ」の場面名と番号（会話ページの番号と同じ）はその用語が出てくるセリフ、「台本のアクションを見る」は作品の台本の中でそのセリフを表示するアクションへ移動します。会話のページでは、まだ説明していない用語に点線の下線が付き、この索引へ移動できます。</p>` +
-        `<p>（試行版：${units}と機能ガイド「11. 作品フォルダとGitで管理する」の用語のみを収録しています。）</p>` +
+        `<p>（Git講座の全${glossary.scope.units.length}単元の会話から用語を探しています。機能ガイドの節は、各用語の「機能ガイド」から開けます。）</p>` +
         `<nav class="rows" aria-label="五十音">${nav}</nav>` +
         order.map(r => `<section id="row-${r}"><h2>${r}</h2>${groups.get(r)!.map(entries).join('')}</section>`).join('') + `</main></html>\n`;
 }

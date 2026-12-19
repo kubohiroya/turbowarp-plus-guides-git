@@ -60,20 +60,12 @@
           "url": "index.html#chapter-13"
         },
         {
-          "label": "機能ガイド：作品フォルダとGit",
-          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#local-git"
+          "label": "機能ガイド：12. プルリクエストを作る",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#pull-request"
         },
         {
-          "label": "機能ガイド：GitHubで共同作業",
-          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit"
-        },
-        {
-          "label": "外部変更を読み込む",
-          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#external-changes"
-        },
-        {
-          "label": "マージ後の確認",
-          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#after-merge"
+          "label": "機能ガイド：11.6 プルリクエストをスクリプト単位でレビューする",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#pull-request-review"
         }
       ]
     },
@@ -107,20 +99,12 @@
           "url": "index.html#chapter-13"
         },
         {
-          "label": "機能ガイド：作品フォルダとGit",
-          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#local-git"
+          "label": "機能ガイド：12. プルリクエストを作る",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#pull-request"
         },
         {
-          "label": "機能ガイド：GitHubで共同作業",
-          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit"
-        },
-        {
-          "label": "外部変更を読み込む",
-          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#external-changes"
-        },
-        {
-          "label": "マージ後の確認",
-          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#after-merge"
+          "label": "機能ガイド：11.6 プルリクエストをスクリプト単位でレビューする",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#pull-request-review"
         }
       ]
     },
