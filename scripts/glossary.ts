@@ -78,7 +78,7 @@ export async function readGlossary(root: string): Promise<Glossary> {
             const w = `${where}[${j}]`;
             const pair = ref && typeof ref === 'object' && 'page' in ref ? ['page', 'anchor'] : ['unit', 'line'];
             keys(ref, w, [...pair, ...extra], optional);
-            for (const key of [...pair, ...extra, ...optional.filter(k => k in ref)]) text(ref[key], `${w}.${key}`, key === 'anchor');
+            for (const key of [...pair, ...extra, ...optional.filter(k => k in ref)]) text(ref[key], `${w}.${key}`, key === 'anchor' || key === 'page');
             if (pair[0] === 'unit' && data.scope.units && !data.scope.units.includes(ref.unit)) fail(w + '.unit', `scope.units にない単元 ${ref.unit} です`);
             if (pair[0] === 'page' && !data.scope.guidePages?.includes(ref.page)) fail(w + '.page', `scope.guidePages にないページ「${ref.page}」です`);
         });
@@ -148,9 +148,9 @@ const glossaryMarkup = /<a class="term" data-glossary href="[^"]*" title="[^"]*"
 export const stripGlossaryMarkup = (html: string) => { let prev; do { prev = html; html = html.replace(glossaryMarkup, (_m, a, b) => a ?? b); } while (html !== prev); return html; };
 const decode = (s: string) => s.replace(/&(amp|lt|gt|quot|#39|nbsp);/g, (_m, e) => ({amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", nbsp: ' '} as any)[e]);
 const voidTags = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
-/** 読まない部分（目次・パンくず・講座への入口など）。 */
+/** 読まない部分（目次・分野別の目次の要約・パンくず・講座への入口、data-glossary-skip を付けた一覧表など）。 */
 const hidden = (tag: string, attrs: string) => ['script', 'style', 'nav', 'template', 'svg', 'title', 'head'].includes(tag)
-    || /\bclass="[^"]*\b(breadcrumb|eyebrow|guide-lesson|guide-lesson-link|pager)\b/.test(attrs);
+    || /\bclass="[^"]*\b(breadcrumb|eyebrow|guide-lesson|guide-lesson-link|pager|topic-card)\b/.test(attrs) || /\sdata-glossary-skip\b/.test(attrs);
 /** 読むがリンクを付けない部分。 */
 const unlinkable = (tag: string) => ['a', 'code', 'pre', 'kbd', 'samp', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'button', 'summary', 'label', 'option', 'figcaption', 'dfn'].includes(tag);
 
@@ -375,9 +375,10 @@ export function scriptPage(entry: any, manifest: any, source: string, editorHref
         if (/^\S/.test(lines[i])) inScenes = lines[i].startsWith('scenes:');
         const scene = inScenes && /^  ([\w-]+):\s*$/.exec(lines[i]);
         if (scene) scenes.set(i, scene[1]);
-        if (!/^  - (Pura|Moko)\.say:/.test(lines[i])) continue;
+        const say = /^( +)- (Pura|Moko)\.say:/.exec(lines[i]);
+        if (!say) continue;
         let end = i + 1;
-        while (end < lines.length && /^ {4,}\S/.test(lines[end])) end++;
+        while (end < lines.length && /^ +\S/.test(lines[end]) && lines[end].search(/\S/) > say[1].length) end++;
         const id = lines.slice(i, end).map(l => /^\s+stableId:\s*(\S+)/.exec(l)?.[1]).find(Boolean);
         if (id) blocks.push({start: i, end, id});
     }
