@@ -97,11 +97,12 @@ function encode(frames: Frame[]) {
 
 await mkdir(assets, {recursive: true});
 const manifest = {source: await gifDigest(), files: {} as Record<string, unknown>};
-const browser = await chromium.launch({headless: true, args: ['--disable-background-networking']});
+const browser = await chromium.launch({headless: true, ...(process.env.CHROMIUM_PATH ? {executablePath: process.env.CHROMIUM_PATH} : {}), args: ['--disable-background-networking']});
 try {
     const page = await browser.newPage({viewport: {width: 960, height: 328}, deviceScaleFactor: 2,
         locale: 'ja-JP', colorScheme: 'light', reducedMotion: 'no-preference'});
-    for (const {items} of topics) {
+    for (const topic of topics) for (let start = 0; start < topic.items.length; start += 6) {
+        const items = topic.items.slice(start, start + 6);
         const groups = await capture(page, items);
         for (const [i, frames] of groups.entries()) {
             const scene = items[i][1];

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gitを学ぶための道しるべ｜プラとモコのGit教室</title>
+<link rel="stylesheet" href="guide.css">
+<style>
+main{max-width:900px} article section{margin:2rem 0} .scroll-table{overflow-x:auto} table{width:100%;border-collapse:collapse;min-width:600px} th,td{padding:.65rem;vertical-align:top;border:1px solid #bcc7d4;text-align:left} th{background:#e9eef7;color:#263044} .route{border-left:4px solid #6242c6;padding:0 1rem;margin:1.2rem 0} .route h3{margin-bottom:.3rem} .route p{margin:.4rem 0} a{overflow-wrap:anywhere} 
+</style>
+</head>
+<body><main><header>
+<p class="series">プラとモコのGit教室</p>
+<h1>Gitを学ぶための道しるべ</h1>
+<p>この講座の特色と、オープンな教材を組み合わせて学びを深める方法</p>
+<p><a href="index.html">講座の目次へ戻る</a></p>
+</header>
+<article>
+<section><h2>「変更を理解する」ことから始めよう</h2>
+<p>Gitはコマンドを覚えるためだけの道具ではありません。自分や仲間の作品がどのように変わったかを読み、変更する理由を説明し、正しく動くかを検証して、納得した変更を取り込むための仕組みです。</p>
+<p>プラとモコのGit講座は、星集めゲームの制作を題材に、Scratch・TurboWarp Plus Editorでこの活動を体験する入門教材です。テキストのコードをまだ読み書きできない人も、ブロックの数値や画像・音声の変更から履歴を理解できます。</p>
+<ul>
+<li><strong>身近な作品で学ぶ：</strong> 星の個数、間隔、背景を一つずつ変えるので、プログラムの内容を毎回学び直さなくてよい。</li>
+<li><strong>差分と動作を結びつける：</strong> ブロックの前後、素材の変更、実際の動きを比較し、変更が意図どおりかを考える。</li>
+<li><strong>履歴を体験する：</strong> 過去の版を別プレイヤーで開くことと、過去の内容を新しいコミットで復元することを区別する。</li>
+<li><strong>共同制作・レビュー：</strong> プラとモコの会話を通して、変更を意味のある単位で記録し、根拠を持って仲間の変更を評価する。</li>
+<li><strong>AI時代にも役立つ：</strong> AIが生成した変更も、差分・素材・実行結果を確認して初めて受け入れる。変更の責任は人が持つ。</li>
+<li><strong>教材自体を編集できる：</strong> 紙芝居DSL 4の台本を公開し、SB3の練習用スプライトと会話ガイドを利用できる。</li>
+</ul>
+<p>これらは教材設計上の特色であり、他教材より学習効果が高いことを比較実験で実証したものではありません。初学者のつまずきや理解度を継続して評価します。</p>
+</section>
+<section><h2>他のオンライン教材との違い</h2>
+<div class="scroll-table"><table>
+<thead><tr><th scope="col">教材</th><th scope="col">学び方・得意な点</th><th scope="col">組み合わせる理由</th></tr></thead><tbody>
+<tr><th scope="row">プラとモコのGit講座</th><td>会話と作品操作、ブロック・素材の差分、過去版の実行、共同制作</td><td>最初の概念理解と、変更を読む・判断する体験から始める。</td></tr>
+<tr><th scope="row"><a href="https://git-scm.com/book/ja/v2">Pro Git 第2版（日本語）</a><br>CC BY-NC-SA 3.0</th><td>基礎から内部構造までの体系的な教科書</td><td>コマンド、履歴操作、タグ、rebase、複雑なマージなどを調べる参照書にする。</td></tr>
+<tr><th scope="row"><a href="https://swcarpentry.github.io/git-novice/">Software Carpentry: Version Control with Git</a><br>CC BY 4.0</th><td>共通のプロジェクトを進める実習。研究活動、履歴、共同作業、ライセンス</td><td>ターミナルで実際のGitを使い、テキスト、研究資料にも応用する。</td></tr>
+<tr><th scope="row"><a href="https://missing.csail.mit.edu/2020/version-control/">MIT Missing Semester: Version Control (Git)</a><br>CC BY-NC-SA 4.0</th><td>スナップショット、オブジェクト、参照、HEAD、履歴グラフを土台に説明</td><td>画面の操作を覚えただけで終わらず、なぜその結果になるかを理解する。</td></tr>
+<tr><th scope="row"><a href="https://docs.github.com/ja/get-started/using-github/github-flow">GitHub Docs: GitHub Flow</a><br>CC BY 4.0（文書）</th><td>ブランチ、PR、レビュー、修正、マージの実務フロー</td><td>実際のGitHub上で共同開発するために必要な設定や運用を学ぶ。</td></tr>
+<tr><th scope="row"><a href="https://learngitbranching.js.org/?locale=ja">Learn Git Branching</a><br>MITライセンス</th><td>ブラウザー上でコミットグラフを操作して結果を観察</td><td>作品や実際の履歴を壊さず、分岐・統合・rebaseなどを何度も試せる。</td></tr>
+</tbody></table></div>
+</section>
+<section><h2>講座を出発点にした学習経路</h2>
+<div class="route"><h3>1. はじめてGitに触れる人</h3><p>講座の個人制作の単元から、保存・コミット・差分・履歴を体験。過去の版を開き、現在の版とは何が違うかを説明してみましょう。</p><p>次は<a href="https://swcarpentry.github.io/git-novice/">Software Carpentry</a>のリポジトリ作成・変更記録・履歴探索。<code>git status</code>、<code>git diff</code>、<code>git log</code>で、Editorで見た状態をターミナルでも確認します。</p></div>
+<div class="route"><h3>2. 分岐やマージを深く理解したい人</h3><p>講座のブランチ・統合・競合から、<a href="https://learngitbranching.js.org/?locale=ja">Learn Git Branching</a>へ。mainと作業ブランチを動かして、同じ操作でも履歴が異なる結果を予測しましょう。</p><p>その後、<a href="https://missing.csail.mit.edu/2020/version-control/">Missing Semester</a>のデータモデルと、<a href="https://git-scm.com/book/ja/v2">Pro Git</a>第3章を読み、参照と親コミットの関係を説明できるか確認します。</p></div>
+<div class="route"><h3>3. 仲間と作品・ソフトウェアを開発したい人</h3><p>講座で同期とレビューの仕組みを理解したら、<a href="https://docs.github.com/ja/get-started/using-github/github-flow">GitHub Flow</a>を使い、許可された練習用リポジトリで課題→分岐→変更→PR→レビュー→統合を一巡。レビューコメントには変更の根拠と確認方法を含めます。</p><p>アカウントの年齢要件や学校・家庭の方針に従い、アカウントを使わない模擬演習やローカルGitでも学習できます。</p></div>
+<div class="route"><h3>4. 研究・文書制作やAI支援開発に応用したい人</h3><p>Software Carpentryの共同作業・オープンサイエンス・ライセンスの単元を組み合わせ、テキストや研究用スクリプトの変更を記録します。個人情報や秘密、権利上公開できないデータはリポジトリに入れません。</p><p>AIに作らせたコードは、作業ブランチで受け取り、意図に合っている差分と余計な差分を選別。テスト、レビュー、受入条件を説明できることを学習成果とします。</p></div>
+</section>
+<section><h2>基本講座の範囲外・発展的なテーマ</h2>
+<p>すべてを初回から習得する必要はありません。以下の操作は通常の入門範囲に詰め込まず、概念理解と安全な練習の後に学びましょう。Editorがすべてを直接操作できるわけではないため、外部Gitやシミュレーターも利用します。</p>
+<div class="scroll-table"><table><thead><tr><th scope="col">テーマ</th><th scope="col">補完教材</th><th scope="col">到達目標</th></tr></thead><tbody>
+<tr><td>GitのCLI、設定、コマンドのヘルプ</td><td>Software Carpentryの初期設定と記録、Pro Git第1・2章</td><td>GUIの操作をCLIで再現し、状態を説明する。</td></tr>
+<tr><td>stash、amend、reset、restore、reflog</td><td>Pro Git第2・7章、Missing SemesterのUndo</td><td>状態に合う回復方法を選ぶ。実際のデータではなく使い捨てリポジトリで練習。</td></tr>
+<tr><td>rebase、cherry-pick、複雑な履歴</td><td>Learn Git Branching、Pro Git第3・7章</td><td>操作の前後でコミットIDと親がどう変わるか説明し、共有済み履歴の書換えリスクを理解。</td></tr>
+<tr><td>タグ・リリース・自動化</td><td>Pro Git第2章のタグ、<a href="https://docs.github.com/ja/repositories/releasing-projects-on-github">GitHubのリリース</a>、<a href="https://docs.github.com/ja/actions">GitHub Actions</a></td><td>完成版のコミットを特定し、検査・配布の流れを設計する。</td></tr>
+<tr><td>fork・保護ブランチ・チーム権限</td><td>Pro Git第5・6章、GitHub Docs</td><td>他者のプロジェクトへ安全に提案し、承認・検査ルールを守る。</td></tr>
+<tr><td>Gitの内部構造、オブジェクト、ハッシュ</td><td>Missing Semester、Pro Git第10章</td><td>スナップショットと参照が保存・取得・統合とどう結びつくか説明する。</td></tr>
+<tr><td>大きな画像・音声・動画、Git LFS</td><td><a href="https://docs.github.com/ja/repositories/working-with-files/managing-large-files">GitHub Docs: 大きなファイルの管理</a></td><td>素材の保存方式・配布制約を判断する。Plus Editorの対応状況は個別に確認。</td></tr>
+</tbody></table></div>
+</section>
+<section><h2>理解できたかを確かめる</h2>
+<p>次の操作ができることだけでなく、なぜその結果になるのかを説明してみましょう。</p>
+<ol><li>保存・コミット・pushの違いを説明する。</li><li>差分から変更の意図を読み、動作確認の計画を立てる。</li><li>過去の版を閲覧・復元する操作の違いをコミットグラフで説明する。</li><li>分岐・統合・同期後の結果を予測する。</li><li>他者またはAIのPRを読み、根拠を持った質問やレビューコメントを書く。</li></ol>
+</section>
+<section><h2>参考教材とライセンス</h2>
+<p>比較では、各教材の公開内容・構成・ライセンスを参照しました。本ページの説明・学習経路は独自に作成し、参考教材の文章や図版は転載していません。翻訳・翻案・再配布する場合は、各教材のライセンスと第三者素材の条件を確認してください。</p>
+<ul>
+<li><a href="https://git-scm.com/book/ja/v2">Pro Git</a>（CC BY-NC-SA 3.0）</li>
+<li><a href="https://swcarpentry.github.io/git-novice/">Software Carpentry</a>（CC BY 4.0）</li>
+<li><a href="https://missing.csail.mit.edu/license/">MIT Missing Semester ライセンス</a>（CC BY-NC-SA 4.0）</li>
+<li><a href="https://github.com/github/docs/blob/main/LICENSE">GitHub Docs ライセンス</a>（CC BY 4.0）</li>
+<li><a href="https://github.com/pcottle/learnGitBranching/blob/main/LICENSE.md">Learn Git Branching ライセンス</a>（MIT）</li>
+</ul>
+<p>講座側の素材・ライセンスは<a href="https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/main/NOTICE.md">NOTICE</a>を参照してください。</p>
+</section>
+</article></main></body></html>

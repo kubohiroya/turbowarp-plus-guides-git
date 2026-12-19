@@ -15,8 +15,8 @@
       "sprite": "assets/moko.sprite3"
     }
   },
-  "title": "Git：安全に共有する",
-  "summary": "取得・取り込み・送信を区別し、共有先と送信者を確認して作業できます。",
+  "title": "Git：仲間に変更を届けよう",
+  "summary": "fetch・pull・pushの違いと、手元と共有先の状態を見分けられます。",
   "sections": [
     {
       "id": "motivation",
@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "手元の変更をGitHubへ送りたいけれど、別のアカウントやブランチに送りそうで不安。",
+          "text": "プラが変更を送ったのに、モコの画面は古いままだ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "送る内容・相手先・実行するアカウントを、送る前に確かめたいのかな？",
+          "text": "まず操作した後にどんな状態になってほしいか、予想してみよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "うん。接続できたことと、送信が完了したことも分けて確認したい。",
+          "text": "予想をメモして、操作した結果と比べてみるね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,7 +80,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "取得・取り込み・送信を区別して、共有先と送信者を確かめながら作業できるよ。",
+          "text": "fetch・pull・pushの違いと、手元と共有先の状態を見分けられます。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -94,8 +94,8 @@
         },
         {
           "id": "feature-0",
-          "actor": "moko",
-          "text": "リモートって、遠くからエアコンを操作するやつ？",
+          "actor": "pura",
+          "text": "fetchでリモートの履歴と参照を取得する。origin/mainなどは最後に取得した情報を示すよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -109,8 +109,8 @@
         },
         {
           "id": "feature-1",
-          "actor": "pura",
-          "text": "それはリモコンだね。Gitのリモートは、共有先のリポジトリのことなんだ。GitHubは、その置き場所を提供するサービスの1つだよ。",
+          "actor": "moko",
+          "text": "fetchしたら、手元の作品もすぐ新しくなる？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -124,128 +124,8 @@
         },
         {
           "id": "feature-2",
-          "actor": "moko",
-          "text": "フェッチ（fetch）は履歴を取り寄せて相手の変更を調べるためのもので、プル（pull）は統合もするんだね。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "feature-3",
           "actor": "pura",
-          "text": "そう。プルでどう統合するかは、設定や指定によって変わるよ。実行する前に、今いるブランチと作業状態を確認しよう。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "feature-4",
-          "actor": "moko",
-          "text": "プッシュ（push）すれば、自分のコミットが共有先へ送られるんだね。送られるのはコミットだけで、コミットしていない変更は送られないんだ。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "feature-5",
-          "actor": "pura",
-          "text": "送信先とブランチを確かめよう。送る前に差分を読んで動作を確かめるんだ。チームなら、作業用のブランチを送ったあと、mainへ取り込む前にPRでレビューを頼もう。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "feature-6",
-          "actor": "moko",
-          "text": "パスワードも作品の素材と一緒に記録しておけば、便利そう！",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "feature-7",
-          "actor": "pura",
-          "text": "それは記録しないよ。一度コミットした秘密は、ファイルを消しても過去の記録に残るんだ。共有した後なら、相手の手元にも残ってしまう。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "feature-8",
-          "actor": "moko",
-          "text": ".gitignoreに書けば、すでに追跡中の秘密まで自動で消える？",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "feature-9",
-          "actor": "pura",
-          "text": "消えないよ。.gitignoreは、主に未追跡のファイルを扱う設定なんだ。漏えいした秘密には、失効・再発行など別の対応も必要になる。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "feature-10",
-          "actor": "moko",
-          "text": "まず手元で小さく記録して、変更を読めるようにしてみる。Gitは制作の相談相手になりそう！",
+          "text": "ならない。pullは取得して取り込む。方法は設定によって異なり、EditorはFast-forward可能な場合だけの制約がある。pushでコミットを送る。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -260,7 +140,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "「安全に共有する」を自分でも試したいな。どこを操作して、何を確かめればいいの？",
+          "text": "自分でも試して、予想と同じか確かめたい！",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -281,7 +161,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。コードの練習は認証なしでできる。Gitを操作するには、複製した作品をフォルダ形式で開いて、Gitを使える状態にしておこう。SB3を開いただけでは、Gitの履歴や差分を使えるとは限らないんだ。",
+          "text": "練習の開始状態：二つの別コピーと練習共有先、同じコミットB。作品は必ず複製し、会話と実際の操作を区別しよう。",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -295,7 +175,7 @@
           "links": [
             {
               "label": "この単元の詳しい操作と確認事項",
-              "url": "index.html#chapter-06"
+              "url": "index.html#chapter-12"
             },
             {
               "label": "機能ガイド：作品フォルダとGit",
@@ -318,7 +198,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "GitHub接続を使えるWeb版やDesktop版で、選択中のアカウントと、コミットに記録される名前・メールを確認しよう。公開すると名前とメールは誰でも見られるから、本名や個人のメールではなく、GitHubのnoreplyアドレスを使おう。GitHubを使ってよいかは、学校や家庭のルールも確かめてね。",
+          "text": "練習共有先・アカウント・作業ブランチを確認し、プラ側で記録してpush。",
           "placement": {
             "pura": {
               "target": "editor.account",
@@ -333,7 +213,7 @@
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "Gitパネルで共有先のowner/repository、現在のブランチ、送信先のブランチを読むね。送るコミットに秘密情報や不要な素材がないか、差分も確認してみる。",
+          "text": "モコ側でfetch。リモート追跡ブランチと手元の差、作品がまだ古いことを確認。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -348,7 +228,7 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "まずフェッチで共有先の情報を取得しよう。プルはその内容を手元へ取り込む操作だから、未保存の変更と履歴の分岐を確認してからにしてね。",
+          "text": "対象ブランチと未保存・未コミットを調べ、Fast-forward可能ならpull。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -363,7 +243,22 @@
         {
           "id": "practice-3",
           "actor": "moko",
-          "text": "送るときは、対象と内容を確認してからプッシュするね。結果の履歴やPRで届いたコミットを確かめて、失敗したら原因を読んでから再試行する。接続済みの表示だけで、成功したと思わないようにする。",
+          "text": "作品を再読込してプラの版の実行結果を確認する。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-4",
+          "actor": "pura",
+          "text": "送信失敗や履歴分岐を見たら理由を調べる。強制送信せず、別の安全な操作を選ぶね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -384,7 +279,7 @@
         {
           "id": "question",
           "actor": "pura",
-          "text": "共有前の確認として正しいのは？\nA：送信先・ブランチ・差分・秘密の混入を確認\nB：追跡中の秘密も.gitignoreだけで完全に消える\n自分の答えを考えてから、ステージをクリックして説明を読もう。",
+          "text": "GitHubが5個、手元のコミットが6個、保存しただけの作品が7個なら、正常なpushで何個送られる？\n答えを考えてから次へ進もう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -399,7 +294,7 @@
         {
           "id": "explanation",
           "actor": "pura",
-          "text": "A。共有する対象を確認しよう。履歴に入れた秘密は、.gitignoreや今のファイルの削除だけでは消えないよ。",
+          "text": "6個。保存済みでも未コミットの7個は送られない。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -414,7 +309,7 @@
         {
           "id": "caution-0",
           "actor": "pura",
-          "text": "アカウントを切り替えても、過去のコミットの作者は変わらないんだ。ペア作業中の代表者・ドライバー・送信するアカウントも区別しよう。",
+          "text": "接続済みは送信成功と同じではない。共用の練習先だけで実操作し、公開Pages版では外部Gitか模擬演習。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -429,22 +324,7 @@
         {
           "id": "caution-1",
           "actor": "moko",
-          "text": "サインアウトしても、保存済みの作品や過去のコミットが消えるわけではないんだね。エディターの接続解除と、GitHub側の認可・トークンの失効も別の操作だって分かった。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "caution-2",
-          "actor": "pura",
-          "text": "AIに変更を頼むときも、対象ファイルと受け入れ条件を指定して、差分・保存・再実行を確認しよう。プッシュや公開まで頼んだかどうかは、別に判断してね。",
+          "text": "ahead、behind、分岐の三つの図を見てどの操作が可能か説明しよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -459,7 +339,7 @@
         {
           "id": "takeaway",
           "actor": "moko",
-          "text": "操作した場所と結果を、自分で確かめてみるね。\nフェッチ・プル・プッシュの役割を区別する\n送信先とブランチ、差分を確認して共有する\n秘密を履歴へ入れない",
+          "text": "終了時に確かめること：送信・取得・取り込み後の版を各コピーで確認。\n操作できなかった部分は未実施として記録するね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -477,7 +357,7 @@
           "links": [
             {
               "label": "この単元の詳しい操作と確認事項",
-              "url": "index.html#chapter-06"
+              "url": "index.html#chapter-12"
             },
             {
               "label": "機能ガイド：作品フォルダとGit",

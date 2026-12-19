@@ -1,0 +1,429 @@
+{
+  "version": 1,
+  "id": "git-history-intro",
+  "sprite": "assets/history-intro.sprite3",
+  "isolateBroadcasts": true,
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.png",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.png",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Git：昨日の作品を取り戻したい！",
+  "summary": "過去の作品を実行し、今の作品を残しながら以前の内容を復元できます。",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "星を6個に増やしたら、昨日の5個の作品も見せたくなった。最終版の最終版.sb3が増えちゃう！",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.png",
+            "alt": "やりたいことを考えるモコ"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "まず操作した後にどんな状態になってほしいか、予想してみよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "予想をメモして、操作した結果と比べてみるね。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "過去の作品を実行し、今の作品を残しながら以前の内容を復元できます。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-0",
+          "actor": "pura",
+          "text": "コミットは作品のある時点の状態を記録するもの。履歴のAは5個、Bは6個だよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-1",
+          "actor": "moko",
+          "text": "過去の版を開いたら、今のBまで5個に変わるの？",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-2",
+          "actor": "pura",
+          "text": "履歴の「この版を開く」は別のプレイヤーで見るだけ。「この版に戻す…」は選んだ版の内容を今のブランチに新しいコミットとして記録するよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "自分でも試して、予想と同じか確かめたい！",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "使い方",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "練習の開始状態：A=5個・間隔60、B=6個・間隔60の練習作品の履歴。作品は必ず複製し、会話と実際の操作を区別しよう。",
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "この単元の詳しい操作と確認事項",
+              "url": "index.html#chapter-01"
+            },
+            {
+              "label": "機能ガイド：作品フォルダとGit",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#local-git"
+            },
+            {
+              "label": "機能ガイド：GitHubで共同作業",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit"
+            },
+            {
+              "label": "外部変更を読み込む",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#external-changes"
+            },
+            {
+              "label": "マージ後の確認",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#after-merge"
+            }
+          ]
+        },
+        {
+          "id": "practice-0",
+          "actor": "pura",
+          "text": "履歴を持つ練習作品を複製して開こう。まだ履歴がなければ単元2・3でAとBを作ってから戻ってね。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-1",
+          "actor": "moko",
+          "text": "Git履歴でAを選び「この版を開く」。5個を確認し、閉じてBの6個が残っているか確かめよう。",
+          "placement": {
+            "pura": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-2",
+          "actor": "pura",
+          "text": "練習コピーでAの「この版に戻す…」を開こう。対象の追加・変更・削除を読み、今の作業を失わないか確認して、一度キャンセルしよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-3",
+          "actor": "moko",
+          "text": "問題がなければ再度開き「復元してコミット」。作品を再読込して5個に戻ったか見よう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-4",
+          "actor": "pura",
+          "text": "履歴がA→B→Rになり、Bも開けるか確かめるね。復元は通常起動で使える。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "補足",
+      "steps": [
+        {
+          "id": "question",
+          "actor": "pura",
+          "text": "Aを閲覧しただけのときと、復元した後では、現在の作品と履歴はどう違う？\n答えを考えてから次へ進もう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "explanation",
+          "actor": "pura",
+          "text": "閲覧ではBのまま。復元では新しいRができ、AとBは消えない。共有先へも自動送信しない。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution-0",
+          "actor": "pura",
+          "text": "実際の復元は本人の確認が必要。対応しない環境なら図解を読み、実技は未実施としておこう。Gitはバックアップの代わりにはならない。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution-1",
+          "actor": "moko",
+          "text": "RからBを閲覧し、どちらの版が現在の作業先か説明してね。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "takeaway",
+          "actor": "moko",
+          "text": "終了時に確かめること：新しいコミットRで5個。AとBは残る。\n操作できなかった部分は未実施として記録するね。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.png",
+            "alt": "確認するポイントを整理したモコ"
+          },
+          "links": [
+            {
+              "label": "この単元の詳しい操作と確認事項",
+              "url": "index.html#chapter-01"
+            },
+            {
+              "label": "機能ガイド：作品フォルダとGit",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#local-git"
+            },
+            {
+              "label": "機能ガイド：GitHubで共同作業",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit"
+            },
+            {
+              "label": "外部変更を読み込む",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#external-changes"
+            },
+            {
+              "label": "マージ後の確認",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#after-merge"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "Gitの機能",
+      "title": "過去版を実行して復元",
+      "description": "コミットAとBを比較し、Aの内容を新しいRとして復元します。",
+      "src": "assets/git-history-intro-0.gif",
+      "captions": [
+        "A：星5個",
+        "B：星6個",
+        "R：星5個"
+      ]
+    },
+    {
+      "category": "Git・GitHubの用語",
+      "title": "閲覧と復元",
+      "description": "閲覧は今の作品を変えず、復元では新しいコミットを記録します。",
+      "src": "assets/git-history-intro-1.gif",
+      "captions": [
+        "Aを選択",
+        "閲覧はBのまま",
+        "復元はRを追加"
+      ]
+    },
+    {
+      "category": "Plus Editorの機能",
+      "title": "この版を開く・戻す",
+      "description": "過去の版を確認してから、対象の変更を読み、復元します。",
+      "src": "assets/git-history-intro-2.gif",
+      "captions": [
+        "Aを別画面で開く",
+        "復元対象を確認",
+        "Rを記録・再読込"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "以前の履歴は消える？",
+      "description": "元の履歴を消さずに新しい復元コミットを作ります。",
+      "src": "assets/git-history-intro-3.gif",
+      "captions": [
+        "A→B",
+        "Aを復元",
+        "A→B→R"
+      ]
+    }
+  ]
+}

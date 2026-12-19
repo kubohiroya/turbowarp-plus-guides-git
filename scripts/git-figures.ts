@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-import type {topics} from './git-topics.ts';
+import {topics} from './git-topics.ts';
 
 type Scene = typeof topics[number]['items'][number][1];
 const ink = '#263452', violet = '#6242c6', green = '#007868', red = '#c33946', amber = '#965210';
@@ -222,7 +222,7 @@ function sync(old: boolean) {
             arrow(130, 66, 82, amber) + tag(160, 109, 132, 'push で送信', sand, amber)));
 }
 
-const figures: Record<Scene, () => string> = {
+const figures: Record<string, () => string> = {
     record, diff, stage: () => changes('stage'), branch, merge: () => merge(false), send,
     repo: repository, patch, index: prepare, ref, pr: () => merge(true), sync: () => sync(false),
     save, compare: block, select: () => changes('select'), switch: () => switchBranch(false), inspect,
@@ -230,6 +230,24 @@ const figures: Record<Scene, () => string> = {
     safe: () => switchBranch(true), conflict, old: () => sync(true)
 };
 
+// Three-state diagrams use labeled state boxes, highlighting the active state.
+function stateSequence(scene: string) {
+    const item = topics.flatMap(t => t.items).find(item => item[1] === scene);
+    if (!item) throw new Error('Unknown diagram: ' + scene);
+    const labels = item.slice(4);
+    const esc = (v: string) => v.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
+    return labels.map((label, i) => {
+        const x = 58 + i * 102;
+        const pieces = Array.from(label);
+        const lines = [pieces.slice(0, 7).join(''), pieces.slice(7, 14).join(''), pieces.slice(14).join('')].filter(Boolean);
+        return rect(x-45, 32, 90, 85, paper, '#d9dfef') +
+            node(x, 23, String(i+1), violet) +
+            lines.map((line, j) => text(x, 54+j*17, esc(line), ink, 11)).join('') +
+            at(String(i), mark(x-45, 31, 90, 86)) +
+            (i < 2 ? arrow(x+46, 85, x+56) : '');
+    }).join('');
+}
+
 export function diagram(scene: Scene) {
-    return `<svg class="git-diagram" viewBox="0 0 320 132" aria-hidden="true" text-anchor="middle">${figures[scene]()}</svg>`;
+    return `<svg class="git-diagram" viewBox="0 0 320 132" aria-hidden="true" text-anchor="middle">${figures[scene] ? figures[scene]() : stateSequence(scene)}</svg>`;
 }

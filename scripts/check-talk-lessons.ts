@@ -13,7 +13,7 @@ const index = await readJSON(path.join(out, 'index.json'));
 const build = await readJSON(path.join(out, 'build-manifest.json'));
 const checks = await readJSON(path.join(out, 'practice-checks.json'));
 const hash = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
-assert.equal(index.lessons.length, 6); assert.equal(checks.length, 6);
+assert.equal(index.lessons.length, 15); assert.equal(checks.length, index.lessons.length);
 for (const [base, entries] of [[root, build.sources], [out, build.files]] as const) {
     for (const [file, expected] of Object.entries(entries)) assert.equal(hash(await readFile(path.join(base, file))), expected, file + ' must be rebuilt');
 }
@@ -89,4 +89,4 @@ for (const item of index.lessons) {
     assert.ok(check?.key); assert.equal(check.fixture, lesson.sprite);
     for (const name of Object.keys(check.variables || {})) assert.ok(Object.values(sprite.variables).some((variable: any) => variable[0] === name));
 }
-console.log(JSON.stringify({course: index.course, lessons: 6, sections: 24, steps, references, blocks, status: 'passed'}));
+console.log(JSON.stringify({course: index.course, lessons: index.lessons.length, sections: index.lessons.length * 4, steps, references, blocks, status: 'passed'}));

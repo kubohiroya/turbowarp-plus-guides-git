@@ -1,5 +1,25 @@
 [
   {
+    "id": "git-history-intro",
+    "fixture": "assets/history-intro.sprite3",
+    "key": "g",
+    "variables": {
+      "表示した数": 5,
+      "最後の個数": 5,
+      "最後の間隔": 60
+    }
+  },
+  {
+    "id": "git-repository",
+    "fixture": "assets/repository.sprite3",
+    "key": "g",
+    "variables": {
+      "表示した数": 5,
+      "最後の個数": 5,
+      "最後の間隔": 60
+    }
+  },
+  {
     "id": "git-snapshot",
     "fixture": "assets/snapshot.sprite3",
     "key": "g",
@@ -14,8 +34,8 @@
     "fixture": "assets/diff.sprite3",
     "key": "g",
     "variables": {
-      "表示した数": 5,
-      "最後の個数": 5,
+      "表示した数": 6,
+      "最後の個数": 6,
       "最後の間隔": 60
     }
   },
@@ -24,8 +44,28 @@
     "fixture": "assets/stage.sprite3",
     "key": "g",
     "variables": {
-      "表示した数": 5,
-      "最後の個数": 5,
+      "表示した数": 6,
+      "最後の個数": 6,
+      "最後の間隔": 60
+    }
+  },
+  {
+    "id": "git-history",
+    "fixture": "assets/history.sprite3",
+    "key": "g",
+    "variables": {
+      "表示した数": 6,
+      "最後の個数": 6,
+      "最後の間隔": 60
+    }
+  },
+  {
+    "id": "git-recovery",
+    "fixture": "assets/recovery.sprite3",
+    "key": "g",
+    "variables": {
+      "表示した数": 6,
+      "最後の個数": 6,
       "最後の間隔": 60
     }
   },
@@ -34,8 +74,8 @@
     "fixture": "assets/branch.sprite3",
     "key": "g",
     "variables": {
-      "表示した数": 5,
-      "最後の個数": 5,
+      "表示した数": 6,
+      "最後の個数": 6,
       "最後の間隔": 60
     }
   },
@@ -44,8 +84,28 @@
     "fixture": "assets/merge.sprite3",
     "key": "g",
     "variables": {
-      "表示した数": 5,
-      "最後の個数": 5,
+      "表示した数": 6,
+      "最後の個数": 6,
+      "最後の間隔": 60
+    }
+  },
+  {
+    "id": "git-conflict",
+    "fixture": "assets/conflict.sprite3",
+    "key": "g",
+    "variables": {
+      "表示した数": 6,
+      "最後の個数": 6,
+      "最後の間隔": 60
+    }
+  },
+  {
+    "id": "git-clone",
+    "fixture": "assets/clone.sprite3",
+    "key": "g",
+    "variables": {
+      "表示した数": 6,
+      "最後の個数": 6,
       "最後の間隔": 60
     }
   },
@@ -54,8 +114,38 @@
     "fixture": "assets/remote.sprite3",
     "key": "g",
     "variables": {
-      "表示した数": 5,
-      "最後の個数": 5,
+      "表示した数": 6,
+      "最後の個数": 6,
+      "最後の間隔": 60
+    }
+  },
+  {
+    "id": "git-pr-review",
+    "fixture": "assets/pr-review.sprite3",
+    "key": "g",
+    "variables": {
+      "表示した数": 6,
+      "最後の個数": 6,
+      "最後の間隔": 60
+    }
+  },
+  {
+    "id": "git-pr-merge",
+    "fixture": "assets/pr-merge.sprite3",
+    "key": "g",
+    "variables": {
+      "表示した数": 6,
+      "最後の個数": 6,
+      "最後の間隔": 60
+    }
+  },
+  {
+    "id": "git-publish-safely",
+    "fixture": "assets/publish-safely.sprite3",
+    "key": "g",
+    "variables": {
+      "表示した数": 6,
+      "最後の個数": 6,
       "最後の間隔": 60
     }
   }

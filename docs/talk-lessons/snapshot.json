@@ -15,8 +15,8 @@
       "sprite": "assets/moko.sprite3"
     }
   },
-  "title": "Git：Gitって何だろう？",
-  "summary": "編集内容、保存したファイル、コミットに記録した版を区別できます。",
+  "title": "Git：保存と記録は違う？",
+  "summary": "未保存の編集、保存済みのファイル、コミット、共有を区別できます。",
   "sections": [
     {
       "id": "motivation",
@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "星集めゲームで、一度に並べる星を5個から6個に増やしたい。うまくいかなかったら、今の版に戻れるかな？",
+          "text": "星の個数を6に直して保存した。これでもう履歴に残ったよね？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "ゲーム中に増える「点数」と、コードで決めた星の個数は別のものだよ。モコが変えたいのはどっちかな？",
+          "text": "まず操作した後にどんな状態になってほしいか、予想してみよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "コードで決めた星の個数のほうだよ。5を6に直したい。直す前のコードも残しておきたいな。",
+          "text": "予想をメモして、操作した結果と比べてみるね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,7 +80,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "編集内容と保存したファイル、それにコミットに記録した版を区別できるよ。",
+          "text": "未保存の編集、保存済みのファイル、コミット、共有を区別できます。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -94,8 +94,8 @@
         },
         {
           "id": "feature-0",
-          "actor": "moko",
-          "text": "また「最終版の最終版3.sb3」が増えた！ 最終版の大家族だよ。",
+          "actor": "pura",
+          "text": "編集内容はまずエディターの中にある。保存すると作業ツリーのファイルになる。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -109,8 +109,8 @@
         },
         {
           "id": "feature-1",
-          "actor": "pura",
-          "text": "Gitは変更の履歴を扱う道具なんだ。いつ、どんな意図で変えたかを、コミットとして残せるよ。",
+          "actor": "moko",
+          "text": "じゃあコミットは差分だけを保存するの？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -124,128 +124,8 @@
         },
         {
           "id": "feature-2",
-          "actor": "moko",
-          "text": "保存したら、世界中に作品が公開されるの？",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "feature-3",
           "actor": "pura",
-          "text": "保存、コミット、共有は別の操作だよ。ローカルにコミットしても、それだけで外へは送られない。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "feature-4",
-          "actor": "moko",
-          "text": "保存は今の作品をファイルに書き込むことで、コミットは説明を添えて履歴に残す区切りなんだね。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "feature-5",
-          "actor": "pura",
-          "text": "そう。Gitの履歴は、記録した内容を取り出したり、変更の理由を調べたりする手がかりになる。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "feature-6",
-          "actor": "moko",
-          "text": "Gitがあれば、バックアップは全部いらない？",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "feature-7",
-          "actor": "pura",
-          "text": "いらなくはならないよ。手元の履歴は同じパソコンの中にあるから、パソコンが壊れたら一緒に消えてしまう。まだ記録していない変更も守れない。GitHubなど別の場所にも置いておこう。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "feature-8",
-          "actor": "moko",
-          "text": "SB3はひとまとめのファイルだから、中身の差分を行として読めるとは限らないんだね。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "feature-9",
-          "actor": "pura",
-          "text": "TurboWarp Plusのフォルダ形式なら、ソースや素材を分けて扱えるよ。形式と対応環境を確かめて、まず複製した練習作品で試そう。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "feature-10",
-          "actor": "moko",
-          "text": "共有先へ送る操作は「プッシュ（push）」っていうんだよね。この講座が勝手にコミットやプッシュをすることはないんだよね？",
+          "text": "コミットは追跡対象の版を表す。差分は二つの状態を比べた結果。次に入れる内容を準備する領域がGitのindexで、Editorのコミット対象選択とは操作上の仕組みが異なる場合がある。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -260,7 +140,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "「Gitって何だろう？」を自分でも試したいな。どこを操作して、何を確かめればいいの？",
+          "text": "自分でも試して、予想と同じか確かめたい！",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -281,7 +161,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。コードの練習は認証なしでできる。Gitを操作するには、複製した作品をフォルダ形式で開いて、Gitを使える状態にしておこう。SB3を開いただけでは、Gitの履歴や差分を使えるとは限らないんだ。",
+          "text": "練習の開始状態：初期化済みの星5個・間隔60、コミットなし。作品は必ず複製し、会話と実際の操作を区別しよう。",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -295,7 +175,7 @@
           "links": [
             {
               "label": "この単元の詳しい操作と確認事項",
-              "url": "index.html#chapter-01"
+              "url": "index.html#chapter-03"
             },
             {
               "label": "機能ガイド：作品フォルダとGit",
@@ -318,7 +198,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "講座用スプライトのGのかたまりをクリックして、変数「表示した数」が5になることを確認しよう。",
+          "text": "5個・60のコードを実行して確認し、ファイルを保存する。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -333,7 +213,7 @@
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "この教材を開いたまま、別のタブで練習用の作品を用意してみる。左端の「プロジェクトフォルダ」から「フォルダを選んで保存…」を押して、空のフォルダに作品を保存するね。会話を読むタブと操作するタブは分けておく。",
+          "text": "「保存のコミット」で基準版Aを記録。次に個数を6へ変更するが、まだ保存しない。",
           "placement": {
             "pura": {
               "target": "editor.fileMenu",
@@ -348,7 +228,7 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "Gitパネルの「ファイルの保存」と「保存のコミット」を見比べよう。保存はファイルへの書き込み、コミットは選んだ保存内容を履歴に記録する操作だよ。",
+          "text": "未保存の表示を見てから「ファイルの保存」。保存後の変更一覧と差分を調べる。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -363,7 +243,22 @@
         {
           "id": "practice-3",
           "actor": "moko",
-          "text": "まず今の状態（星5個）を「星を5個並べる基準版」としてコミットするね。あとで6個に変えても、ここへ戻れるんだよね。コミットしただけでは、まだ共有先へ送られていないことも確かめてみる。",
+          "text": "変更を選択してBをコミット。履歴でAとBを確認し、出力が6個か実行する。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-4",
+          "actor": "pura",
+          "text": "GitHubへの送信はしていない。編集・保存・選択・コミット・pushの行き先を図で指してみるね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -384,7 +279,7 @@
         {
           "id": "question",
           "actor": "pura",
-          "text": "ローカルのコミットだけで起きることは？\nA：選んだ状態が手元の履歴に残る\nB：必ずインターネットへ公開される\n自分の答えを考えてから、ステージをクリックして説明を読もう。",
+          "text": "6個をコミットした後、7個へ編集し保存しただけなら最新コミットは何個？\n答えを考えてから次へ進もう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -399,7 +294,7 @@
         {
           "id": "explanation",
           "actor": "pura",
-          "text": "A。ローカルの履歴に記録されるよ。共有先へ送るプッシュは別の操作なんだ。保存とも区別して覚えよう。",
+          "text": "6個。作業ツリーは7個、コミットは6個。pushしても未コミットの7個は送られない。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -414,7 +309,7 @@
         {
           "id": "caution-0",
           "actor": "pura",
-          "text": "Gitが記録するのは、選んでコミットした内容だけなんだ。保存していない編集や、追跡していない素材は記録されないよ。パスワードなどの秘密は、そもそも記録しないでね。",
+          "text": "実行時の変数値や配置も保存対象になる場合がある。点数とコードで指定する最大数を区別し、状態一覧と差分を確認する。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -429,7 +324,7 @@
         {
           "id": "caution-1",
           "actor": "moko",
-          "text": "会話を先へ進めても、コミットは作られないんだね。Gitを試せない環境なら、未実施として手順を読んで、コードの比較だけやってみる。",
+          "text": "練習の7個変更は別コピーで試すか、差分を確かめて6個に戻そう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -444,7 +339,7 @@
         {
           "id": "takeaway",
           "actor": "moko",
-          "text": "操作した場所と結果を、自分で確かめてみるね。\n保存・コミット・プッシュは別の操作\n履歴は、記録した状態と意図を残す\n未記録の作業や素材の扱いも確認する",
+          "text": "終了時に確かめること：A=5/60、B=6/60、未送信。\n操作できなかった部分は未実施として記録するね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -462,7 +357,7 @@
           "links": [
             {
               "label": "この単元の詳しい操作と確認事項",
-              "url": "index.html#chapter-01"
+              "url": "index.html#chapter-03"
             },
             {
               "label": "機能ガイド：作品フォルダとGit",

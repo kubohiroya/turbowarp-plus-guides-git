@@ -15,8 +15,8 @@
       "sprite": "assets/moko.sprite3"
     }
   },
-  "title": "Git：変更を読む",
-  "summary": "1つの数値を変えた前後を、実行結果と保存前後の差分で照合できます。",
+  "title": "Git：何が変わったのかな？",
+  "summary": "状態一覧と差分、実行結果から意図した変更と余計な変更を見分けられます。",
   "sections": [
     {
       "id": "motivation",
@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "並べる星の個数をコードで5個から6個に変えたら、ほかの変更も差分に出てきたよ。",
+          "text": "星の間隔だけを変えたつもりなのに、背景にも変更があるみたい。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "自分が意図した変更と、実行や画面配置で変わった項目を分けたいのかな？",
+          "text": "まず操作した後にどんな状態になってほしいか、予想してみよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "うん。個数5から6への変更を見つけて、余分な変更を説明したい。",
+          "text": "予想をメモして、操作した結果と比べてみるね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,7 +80,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "1つの数値を変えた前後を、実行結果と保存前後の差分で照らし合わせられるよ。",
+          "text": "状態一覧と差分、実行結果から意図した変更と余計な変更を見分けられます。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -94,8 +94,8 @@
         },
         {
           "id": "feature-0",
-          "actor": "moko",
-          "text": "コミットの前に、目を閉じて「きっとうまくいった」と念じます！",
+          "actor": "pura",
+          "text": "状態一覧は変更のある対象、diffは具体的な違い。まず比較元がHEADなのか保存前なのか確かめよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -109,8 +109,8 @@
         },
         {
           "id": "feature-1",
-          "actor": "pura",
-          "text": "目を開けて。まず何が変わったかを見よう。状態と差分は、作業を理解する入口だよ。",
+          "actor": "moko",
+          "text": "プラスとマイナスの行だけでなく、ブロックや素材でも見比べられる？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -124,113 +124,8 @@
         },
         {
           "id": "feature-2",
-          "actor": "moko",
-          "text": "上の図は、間隔を60から70に変えた例なんだね。マイナス行が前で、プラス行が後かな。練習では個数を5から6に変えてみるね。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "feature-3",
           "actor": "pura",
-          "text": "そう。これは説明用の図で、今のGitの状態を読み取った表示ではないよ。実際の差分はGit画面で確認しよう。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "feature-4",
-          "actor": "moko",
-          "text": "間隔だけを変えたつもりなのに、音の素材も変わっていたら？",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "feature-5",
-          "actor": "pura",
-          "text": "意図した変更か調べよう。関連のない変更は混ぜずに、必要な作業を別の区切りにすると説明しやすいよ。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "feature-6",
-          "actor": "moko",
-          "text": "自動で生成されるファイルが大量にあると、読みたい変更が埋もれそう。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "feature-7",
-          "actor": "pura",
-          "text": "何を追跡するかはプロジェクトの方針に合わせよう。素材や生成物を、全部同じ扱いにはしないんだ。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "feature-8",
-          "actor": "moko",
-          "text": "じゃあ実際のコードで、数値を1つ変えるところから試してみたい。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "feature-9",
-          "actor": "pura",
-          "text": "講座用スプライトの個数だけを5から6へ変え、実行と差分で確かめよう。この会話は変更やコミットの完了を自動判定しないよ。",
+          "text": "できるよ。ブロックの引数、追加や削除、画像・音のプレビューを読もう。差分が小さくても動作は別に確かめる。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -245,7 +140,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "「変更を読む」を自分でも試したいな。どこを操作して、何を確かめればいいの？",
+          "text": "自分でも試して、予想と同じか確かめたい！",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -266,7 +161,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "この教材に入っている講座用スプライトを台本の隣にあるスプライトのタブで確認しよう。別の作品で試すときは、その作品を先に保存してね。コードの練習は認証なしでできる。Gitを操作するには、複製した作品をフォルダ形式で開いて、Gitを使える状態にしておこう。SB3を開いただけでは、Gitの履歴や差分を使えるとは限らないんだ。",
+          "text": "練習の開始状態：B=6個・60のクリーンな練習作品。作品は必ず複製し、会話と実際の操作を区別しよう。",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -280,7 +175,7 @@
           "links": [
             {
               "label": "この単元の詳しい操作と確認事項",
-              "url": "index.html#chapter-02"
+              "url": "index.html#chapter-04"
             },
             {
               "label": "機能ガイド：作品フォルダとGit",
@@ -303,7 +198,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "Gの呼び出し「星を並べる 5 60」の最初の5だけを6へ変更しよう。",
+          "text": "講座用スプライトのGのかたまりで、個数6・間隔60を確認する。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -318,7 +213,7 @@
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "Gのかたまりをクリックし、「表示した数」が6になることと、間隔60が同じことを確認するね。",
+          "text": "間隔だけ50へ変更し、背景に別の小さな線を追加。保存前に状態一覧を見る。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -333,7 +228,7 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "Gitパネルの「ファイルの保存」で、変更したスプライトのブロック差分を開こう。数値以外に、位置・変数値・画面配置の変化があったら、それも区別してね。",
+          "text": "Gitパネルの「ファイルの保存」でブロック差分を表示し、保存する。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -348,7 +243,22 @@
         {
           "id": "practice-3",
           "actor": "moko",
-          "text": "保存後に「保存のコミット」の差分をもう一度読むね。AIや外部エディターが変更したときは、「外部変更あり」の内容を確かめて、読み込んだ版で再実行してみる。",
+          "text": "「保存のコミット」の差分で引数の60→50と背景の変更を別々に確認する。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-4",
+          "actor": "pura",
+          "text": "6個・50で動くか確かめ、間隔変更と別作業を記録用に分けるね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -369,7 +279,7 @@
         {
           "id": "question",
           "actor": "pura",
-          "text": "コミットの前に確認したいのは？\nA：変更内容を見ずに全部まとめる\nB：意図した変更か、状態と差分を見る\n自分の答えを考えてから、ステージをクリックして説明を読もう。",
+          "text": "間隔を変えたのに音素材が削除されていたら、そのまま記録していい？\n答えを考えてから次へ進もう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -384,7 +294,7 @@
         {
           "id": "explanation",
           "actor": "pura",
-          "text": "B。差分から対象と意図を確かめよう。動作確認も必要で、差分が小さいだけで正しいとは限らないよ。",
+          "text": "なぜ変わったか調べ、目的と無関係なら分ける。関連する素材が必要なら一緒に扱う。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -399,7 +309,7 @@
         {
           "id": "caution-0",
           "actor": "pura",
-          "text": "差分を表示できたことは、動作確認の代わりにならないんだ。スプライトを実行して6個の星が並ぶかも確かめよう。",
+          "text": "外部変更を読み込む前に未保存の編集との比較を行う。どちらかを捨てる選択は内容を確認してから。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -414,7 +324,7 @@
         {
           "id": "caution-1",
           "actor": "moko",
-          "text": "外部変更と未保存の編集が重なったら、どちらを残すか確かめないといけないね。確かめずに外部変更を読み込むと、保存していない編集が消えることがあるんだ。",
+          "text": "意図、実際の差分、実行結果を一言ずつ説明しよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -429,7 +339,7 @@
         {
           "id": "takeaway",
           "actor": "moko",
-          "text": "操作した場所と結果を、自分で確かめてみるね。\n状態と差分で、何が変わったか確認する\n無関係な変更を混ぜない\n差分レビューと動作確認を組み合わせる",
+          "text": "終了時に確かめること：間隔50と背景変更を未コミットで残す。\n操作できなかった部分は未実施として記録するね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -447,7 +357,7 @@
           "links": [
             {
               "label": "この単元の詳しい操作と確認事項",
-              "url": "index.html#chapter-02"
+              "url": "index.html#chapter-04"
             },
             {
               "label": "機能ガイド：作品フォルダとGit",
