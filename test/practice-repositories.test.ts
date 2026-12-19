@@ -18,6 +18,12 @@ test('配布ZIPの独立した開始状態・復元相当の記録・統合・�
  assert.throws(()=>git('02-uninitialized','rev-parse','--git-dir'));
  assert.throws(()=>git('03-start','rev-parse','--verify','HEAD'));
  assert.deepEqual(await value('02-uninitialized'),[5,60]);assert.deepEqual(await value('03-start'),[5,60]);
+ git('02-uninitialized','init','-b','main');git('02-uninitialized','config','user.name','Pura and Moko Practice');git('02-uninitialized','config','user.email','practice@example.invalid');
+ assert.equal(git('02-uninitialized','symbolic-ref','--short','HEAD'),'main');assert.equal(git('02-uninitialized','config','user.email'),'practice@example.invalid');assert.throws(()=>git('02-uninitialized','rev-parse','--verify','HEAD'));assert.deepEqual(await value('02-uninitialized'),[5,60]);
+ git('03-start','add','.');git('03-start','commit','-m','A: 5 stars');const first=git('03-start','rev-parse','HEAD');assert.deepEqual(state('03-start','HEAD'),[5,60]);
+ await writeFile(path.join(root,'03-start','project.source.json'),git('04-history','show','HEAD:project.source.json'));
+ assert.deepEqual(await value('03-start'),[6,60]);assert.deepEqual(state('03-start','HEAD'),[5,60]);assert.match(git('03-start','status','--short'),/M project.source.json/);assert.equal(git('03-start','rev-parse','HEAD'),first);
+ git('03-start','add','project.source.json');git('03-start','commit','-m','B: 6 stars');assert.equal(git('03-start','rev-parse','HEAD^'),first);assert.deepEqual(state('03-start','HEAD'),[6,60]);assert.equal(git('03-start','status','--short'),'');
  const dir='01-history', b=git(dir,'rev-parse','HEAD'),a=git(dir,'rev-parse','HEAD^');
  assert.deepEqual(state(dir,a),[5,60]);assert.deepEqual(await value(dir),[6,60]);assert.equal(git(dir,'rev-parse','HEAD'),b);
  // CLI-equivalent restoration, not evidence of the Editor UI's restoration implementation.
@@ -40,7 +46,13 @@ test('配布ZIPの独立した開始状態・復元相当の記録・統合・�
  assert.throws(()=>git('10-conflict','merge','experiment'));const other=git('10-conflict','rev-parse','experiment');git('10-conflict','restore','--source=HEAD','--','project.source.json');git('10-conflict','add','project.source.json');git('10-conflict','commit','-m','Agree on 7 stars');
  assert.deepEqual(await value('10-conflict'),[7,60]);assert.equal(git('10-conflict','rev-parse','HEAD^1'),before);assert.equal(git('10-conflict','rev-parse','HEAD^2'),other);assert.equal(git('10-conflict','status','--short'),'');
  git('.','clone','shared.git','practice-clone');assert.deepEqual(await value('practice-clone'),[6,60]);
- const old=git('moko','rev-parse','HEAD');await writeFile(path.join(root,'pura','project.source.json'),git('09-fast-forward','show','experiment:project.source.json'));git('pura','add','project.source.json');git('pura','commit','-m','sync interval 50');git('pura','push','origin','main');git('moko','fetch','origin');assert.equal(git('moko','rev-parse','HEAD'),old);assert.notEqual(git('moko','rev-parse','origin/main'),old);assert.deepEqual(await value('moko'),[6,60]);git('moko','pull','--ff-only','origin','main');assert.deepEqual(await value('moko'),[6,50]);assert.equal(git('moko','rev-parse','HEAD'),git('pura','rev-parse','HEAD'));
+ const old=git('moko','rev-parse','HEAD');await writeFile(path.join(root,'pura','project.source.json'),git('09-fast-forward','show','experiment:project.source.json'));git('pura','add','project.source.json');git('pura','commit','-m','sync interval 50');
+ assert.equal(git('pura','remote','get-url','origin'),'../shared.git');
+ assert.equal(git('shared.git','rev-parse','main'),old);assert.equal(git('moko','rev-parse','HEAD'),old);assert.deepEqual(await value('moko'),[6,60]);assert.deepEqual(await value('practice-clone'),[6,60]);
+ git('pura','push','origin','main');assert.equal(git('shared.git','rev-parse','main'),git('pura','rev-parse','HEAD'));git('moko','fetch','origin');assert.equal(git('moko','rev-parse','HEAD'),old);assert.notEqual(git('moko','rev-parse','origin/main'),old);assert.deepEqual(await value('moko'),[6,60]);git('moko','pull','--ff-only','origin','main');assert.deepEqual(await value('moko'),[6,50]);assert.equal(git('moko','rev-parse','HEAD'),git('pura','rev-parse','HEAD'));
  git('pura','commit','--allow-empty','-m','pura new');git('moko','commit','--allow-empty','-m','moko new');git('pura','push','origin','main');const mokoHead=git('moko','rev-parse','HEAD');assert.throws(()=>git('moko','push','origin','main'));assert.throws(()=>git('moko','pull','--ff-only','origin','main'));assert.equal(git('moko','rev-parse','HEAD'),mokoHead);
  await writeFile(path.join(root,'15-safety','.gitignore'),'tracked-dummy.txt\nuntracked-dummy.txt\n');assert.match(git('15-safety','ls-files'),/tracked-dummy.txt/);assert.equal(git('15-safety','check-ignore','untracked-dummy.txt'),'untracked-dummy.txt');
+ assert.equal(git('15-safety','show','HEAD:tracked-dummy.txt'),'DUMMY_NOT_A_SECRET');assert.doesNotMatch(git('15-safety','status','--short'),/untracked-dummy.txt/);
+ // A tracked file remains in history even after deleting it and recording the deletion.
+ await rm(path.join(root,'15-safety','tracked-dummy.txt'));git('15-safety','add','-u');git('15-safety','commit','-m','Remove dummy');assert.equal(git('15-safety','show','HEAD^:tracked-dummy.txt'),'DUMMY_NOT_A_SECRET');
 });

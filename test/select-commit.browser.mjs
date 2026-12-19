@@ -56,5 +56,15 @@ for(let i=0;i<60&&git('rev-parse','HEAD')===current;i++)await editor.waitForTime
 assert.equal(git('rev-parse','HEAD^'),current);assert.equal(git('diff-tree','--no-commit-id','--name-only','-r','HEAD'),'project.source.json');
 assert.match(git('status','--porcelain'),/\?\? background-draft.svg/);
 console.log('SELECT COMMIT PASS',git('log','--oneline','-3'),git('status','--short'));
+// The committed source references only already-tracked assets, not the unused draft.
+const project=JSON.parse(git('show','HEAD:project.source.json'));
+const tracked=git('ls-tree','-r','--name-only','HEAD').split('\n');
+for(const t of project.targets)for(const asset of [...t.costumes,...t.sounds])assert.ok(tracked.includes('assets/'+asset.md5ext));
+assert.ok(!tracked.includes('background-draft.svg'));
+const codeCommit=git('rev-parse','HEAD');
+await draft.waitFor({timeout:30000});await draft.check();
+await pane.getByLabel('Commit message').fill('Separate background draft');await pane.getByRole('button',{name:'Run commit',exact:true}).click();
+for(let i=0;i<60&&git('rev-parse','HEAD')===codeCommit;i++)await editor.waitForTimeout(500);
+assert.equal(git('rev-parse','HEAD^'),codeCommit);assert.equal(git('diff-tree','--no-commit-id','--name-only','-r','HEAD'),'background-draft.svg');assert.equal(git('status','--short'),'');console.log('SEPARATE DRAFT COMMIT PASS');
 }catch(e){if(editor){console.log('FAIL BODY',await editor.evaluate(()=>document.body.innerText.slice(0,3500)).catch(()=>''));if(process.env.E2E_SCREENSHOT)await editor.screenshot({path:process.env.E2E_SCREENSHOT}).catch(()=>{});}throw e;}
 finally{await browser.close();await rm(root,{recursive:true,force:true});}
