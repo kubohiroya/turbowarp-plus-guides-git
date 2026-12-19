@@ -247,7 +247,7 @@
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "ローカルGitの設定でリポジトリを初期化する。対応する外部Gitなら練習フォルダだけで git init -b main を実行できるよ。",
+          "text": "既存の練習フォルダは外部Gitで git init -b main として初期化しよう。Plus Editorで新しく保存するなら「デバイス内のプロジェクトフォルダ（Git 有効化）」を選べるよ。",
           "placement": {
             "pura": {
               "target": "editor.fileMenu",

@@ -41,6 +41,10 @@
 開発者は `node scripts/create-practice-repos.ts <出力ZIP>` でデータを再生成できます。Gitのインデックスやオブジェクト等のメタデータによりZIPのバイト単位の一致は保証しません。
 
 
+## 第2・3単元の補助実習
+
+既存の `02-uninitialized` の初期化は外部Gitの `git init -b main` を使います。練習用の作者設定を `git config user.name "Pura and Moko Practice"`、`git config user.email practice@example.invalid` で記録し、まだコミットがないことを確認します。Plus Editorの新規・別の場所への保存でGit有効化のフォルダを選ぶ経路とは区別します。03-startからA・Bを記録する際には元の作品フォルダではなく別のコピーを使います。
+
 ## 第8〜15単元の補助実習
 
 - 08-branch: `git switch -c experiment`、間隔50として記録、`git switch main` で60に戻ることを確認。main側では背景の説明を書いて記録し、再度experimentへ切り替える。

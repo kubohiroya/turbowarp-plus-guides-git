@@ -10,9 +10,11 @@ import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import {unzipSync} from 'fflate';
 const root=await mkdtemp(path.join(tmpdir(),'git-branch-e2e-'));
+const create=process.env.E2E_CREATE_BRANCH==='1';
+const fixture=create?'08-branch':'09-fast-forward';
 const archive=unzipSync(await readFile(new URL('../docs/examples/practice-repositories.zip',import.meta.url)));
-for(const [name,data] of Object.entries(archive)){if(!name.startsWith('09-fast-forward/'))continue;const filename=path.join(root,name);if(name.endsWith('/'))await mkdir(filename,{recursive:true});else{await mkdir(path.dirname(filename),{recursive:true});await writeFile(filename,data);}}
-const dir=path.join(root,'09-fast-forward');
+for(const [name,data] of Object.entries(archive)){if(!name.startsWith(fixture+'/'))continue;const filename=path.join(root,name);if(name.endsWith('/'))await mkdir(filename,{recursive:true});else{await mkdir(path.dirname(filename),{recursive:true});await writeFile(filename,data);}}
+const dir=path.join(root,fixture);
 const git=(...args)=>execFileSync('git',['--no-optional-locks','-C',dir,...args],{encoding:'utf8'}).trim();
 const current=git('rev-parse','HEAD'),past=git('rev-parse','HEAD^');
 const launch={...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--enable-unsafe-swiftshader','--enable-experimental-web-platform-features'],...(process.env.E2E_PROXY?{proxy:{server:process.env.E2E_PROXY}}:{})};
@@ -47,7 +49,15 @@ async function select(from,to,expected){
  assert.deepEqual(await editor.evaluate(vmCount),expected);
  await run(editor,expected);await editor.evaluate(()=>window.vm.stopAll());
 }
-await select('main','experiment',[6,50]);await select('experiment','main',[6,60]);
+if(create){
+ const views=editor.getByRole('toolbar',{name:'Drawer views'});await views.getByRole('button',{name:'Git history',exact:true}).click();
+ const history=editor.locator('.twgit-history-view');const actions=history.getByRole('button',{name:/^Actions: B: 星6個/});await actions.click();
+ await history.getByRole('menuitem',{name:'Create branch here…'}).click();const dialog=history.getByRole('dialog',{name:'Create branch here…'});
+ await dialog.getByLabel('New branch name').fill('experiment');await dialog.getByRole('checkbox').check();
+ await dialog.getByRole('button',{name:'Create Branch',exact:true}).click();await branch('experiment').waitFor({timeout:30000});
+ assert.equal(git('rev-parse','experiment'),current);assert.equal(git('rev-parse','main'),current);assert.equal(git('branch','--show-current'),'experiment');
+ await select('experiment','main',[6,60]);console.log('CREATE BRANCH FROM HISTORY PASS');
+}else{await select('main','experiment',[6,50]);await select('experiment','main',[6,60]);}
 assert.equal(git('rev-parse','HEAD'),current);assert.equal(git('status','--short'),'');console.log('BRANCH SWITCH PASS');
 }catch(e){if(editor){console.log('FAIL BODY',await editor.evaluate(()=>document.body.innerText.slice(0,3500)).catch(()=>''));if(process.env.E2E_SCREENSHOT)await editor.screenshot({path:process.env.E2E_SCREENSHOT}).catch(()=>{});}throw e;}
 finally{await browser.close();await rm(root,{recursive:true,force:true});}
