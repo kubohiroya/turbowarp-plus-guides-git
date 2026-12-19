@@ -20,7 +20,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: want
-        text: 台紙に並べる星の最大数を変えたコードと、まだ途中の別の修正を同じ記録に入れそうになった。
+        text: 並べる星の個数を変えたコードと、まだ途中の別の修正を同じ記録に入れそうになった。
         waitFor: advance
     - Pura.say:
         styles: [pura]
@@ -83,7 +83,7 @@ scenes:
     - Pura.say:
         styles: [pura]
         stableId: feature-7
-        text: 何を、なぜ変えたかが分かると役に立つよ。「美術室の分を加え、星の枠を6個に増やす」なら意図が伝わるね。
+        text: 何を、なぜ変えたかが分かると役に立つよ。「ゲームを少し難しくするため、星を6個に増やす」なら意図が伝わるね。
         waitFor: advance
     - Moko.say:
         styles: [moko]

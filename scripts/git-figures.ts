@@ -184,8 +184,8 @@ function conflict() {
     return tag(70, 37, 112, '個数  6') + tag(70, 95, 112, '個数  7', mint, green) +
         path('M130 37L160 66 130 95', '#949bb0') +
         at('0', tag(234, 66, 119, '競合', peach, red)) +
-        at('1', tag(235, 66, 129, '会場はいくつ？', sand, amber)) +
-        at('2', text(235, 39, '会場は6つ', green) + stars(183, 75, 6) + mark(9, 19, 122, 36));
+        at('1', tag(235, 66, 129, 'どちらにする？', sand, amber)) +
+        at('2', text(235, 39, '6に決定', green) + stars(183, 75, 6) + mark(9, 19, 122, 36));
 }
 
 function device(x: number, title: string) {

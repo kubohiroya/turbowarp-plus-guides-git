@@ -20,7 +20,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: want
-        text: 台紙に並べる星の枠をコードで5個から6個に変えたら、ほかの変更も差分に出てきたよ。
+        text: 並べる星の個数をコードで5個から6個に変えたら、ほかの変更も差分に出てきたよ。
         waitFor: advance
     - Pura.say:
         styles: [pura]

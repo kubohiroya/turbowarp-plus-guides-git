@@ -24,25 +24,25 @@ scenes:
     - Heading.setText:
         style: heading
         text: |-
-          Git：Gitの正体
+          Git：Gitって何だろう？
           1 動機
     - Moko.say:
         styles:
           - moko
         stableId: git-snapshot__want
-        text: 学園祭に美術室が加わったから、台紙の星の枠を5個から6個に増やしたい。あとで元の台紙にも戻れるかな？
+        text: 星集めゲームで、一度に並べる星を5個から6個に増やしたい。うまくいかなかったら、今の版に戻れるかな？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-snapshot__clarify
-        text: 台紙の「3/5」の3は、参加者が集めた星の数だね。モコが変えたい数はどっちかな？
+        text: ゲーム中に増える「点数」と、コードで決めた星の個数は別のものだよ。モコが変えたいのはどっちかな？
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: git-snapshot__answer
-        text: 5のほうだよ。コードで決めた枠の最大数を6に直したい。直す前のコードも残しておきたいな。
+        text: コードで決めた星の個数のほうだよ。5を6に直したい。直す前のコードも残しておきたいな。
         waitFor: advance
     - goto: git-snapshot__feature
   git-snapshot__feature:
@@ -65,7 +65,7 @@ scenes:
     - Heading.setText:
         style: heading
         text: |-
-          Git：Gitの正体
+          Git：Gitって何だろう？
           2 機能
     - Pura.say:
         styles:
@@ -143,7 +143,7 @@ scenes:
         styles:
           - moko
         stableId: git-snapshot__how
-        text: 「Gitの正体」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        text: 「Gitって何だろう？」を自分でも試したいな。どこを操作して、何を確かめればいいの？
         waitFor: advance
     - goto: git-snapshot__practice
   git-snapshot__practice:
@@ -166,7 +166,7 @@ scenes:
     - Heading.setText:
         style: heading
         text: |-
-          Git：Gitの正体
+          Git：Gitって何だろう？
           3 使い方
     - Pura.say:
         styles:
@@ -219,7 +219,7 @@ scenes:
     - Heading.setText:
         style: heading
         text: |-
-          Git：Gitの正体
+          Git：Gitって何だろう？
           4 補足
     - Pura.say:
         styles:
@@ -287,7 +287,7 @@ scenes:
         styles:
           - moko
         stableId: git-diff__want
-        text: 台紙に並べる星の枠をコードで5個から6個に変えたら、ほかの変更も差分に出てきたよ。
+        text: 並べる星の個数をコードで5個から6個に変えたら、ほかの変更も差分に出てきたよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -539,7 +539,7 @@ scenes:
         styles:
           - moko
         stableId: git-stage__want
-        text: 台紙に並べる星の最大数を変えたコードと、まだ途中の別の修正を同じ記録に入れそうになった。
+        text: 並べる星の個数を変えたコードと、まだ途中の別の修正を同じ記録に入れそうになった。
         waitFor: advance
     - Pura.say:
         styles:
@@ -628,7 +628,7 @@ scenes:
         styles:
           - pura
         stableId: git-stage__feature-7
-        text: 何を、なぜ変えたかが分かると役に立つよ。「美術室の分を加え、星の枠を6個に増やす」なら意図が伝わるね。
+        text: 何を、なぜ変えたかが分かると役に立つよ。「ゲームを少し難しくするため、星を6個に増やす」なら意図が伝わるね。
         waitFor: advance
     - Moko.say:
         styles:

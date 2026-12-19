@@ -3,7 +3,7 @@
 
 kamishibai: "4.0"
 variables:
-  title: Git：Gitの正体
+  title: Git：Gitって何だろう？
   summary: 編集内容、保存したファイル、コミットに記録した版を区別できます。
   motivation_title: 動機
   feature_title: 機能
@@ -20,17 +20,17 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: want
-        text: 学園祭に美術室が加わったから、台紙の星の枠を5個から6個に増やしたい。あとで元の台紙にも戻れるかな？
+        text: 星集めゲームで、一度に並べる星を5個から6個に増やしたい。うまくいかなかったら、今の版に戻れるかな？
         waitFor: advance
     - Pura.say:
         styles: [pura]
         stableId: clarify
-        text: 台紙の「3/5」の3は、参加者が集めた星の数だね。モコが変えたい数はどっちかな？
+        text: ゲーム中に増える「点数」と、コードで決めた星の個数は別のものだよ。モコが変えたいのはどっちかな？
         waitFor: advance
     - Moko.say:
         styles: [moko]
         stableId: answer
-        text: 5のほうだよ。コードで決めた枠の最大数を6に直したい。直す前のコードも残しておきたいな。
+        text: コードで決めた星の個数のほうだよ。5を6に直したい。直す前のコードも残しておきたいな。
         waitFor: advance
     - goto: feature
   feature:
@@ -103,7 +103,7 @@ scenes:
     - Moko.say:
         styles: [moko]
         stableId: how
-        text: 「Gitの正体」を自分でも試したいな。どこを操作して、何を確かめればいいの？
+        text: 「Gitって何だろう？」を自分でも試したいな。どこを操作して、何を確かめればいいの？
         waitFor: advance
     - goto: practice
   practice:
