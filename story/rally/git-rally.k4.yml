@@ -2,8 +2,8 @@ kamishibai: '4.0'
 include: [common.k4.yml, artwork.k4.yml]
 cover: {backdrop: Card}
 variables:
-  title: 美術室の枠を、プラの台紙にも届けよう
-  summary: 台紙の最大数を変えたコードがどこまで届いたかを追います。
+  title: 星を6個に増やした変更を、プラにも届けよう
+  summary: 星集めゲームで星の最大数を変えたコードが、どこまで届いたかを追います。
   motivation_title: 動機
   feature_title: 機能
   practice_title: 使い方
@@ -13,30 +13,30 @@ scenes:
   motivation:
     - include: {macro: 登場}
 
-    - include: {macro: 図, args: {絵: Card, 見出し: '1 動機　台紙の「2/5」って、何の数？', 要点: '学園祭の台紙。モコは体育館と音楽室を回りました。'}}
-    - Moko.say: {stableId: count-1, text: '星が二つついたよ！　あといくつ集められるのかな？', styles: [moko], waitFor: advance}
-    - Pura.say: {stableId: count-2, text: '台紙の2と5を見てみよう。どちらが、もう集めた星の数かな？', styles: [pura], waitFor: advance}
+    - include: {macro: 図, args: {絵: Card, 見出し: '1 動機　画面の「2/5」って、何の数？', 要点: '星集めゲーム。モコは星を2個集めました。'}}
+    - Moko.say: {stableId: count-1, text: '星を2個集めたよ！　あといくつ集められるのかな？', styles: [moko], waitFor: advance}
+    - Pura.say: {stableId: count-2, text: '画面の2と5を見てみよう。どちらが、もう集めた星の数かな？', styles: [pura], waitFor: advance}
 
-    - include: {macro: 図, args: {絵: Visit, 見出し: '1 動機　図書室を回ると、どちらが変わる？', 要点: '獲得数は2から3に。最大数は5のままです。'}}
+    - include: {macro: 図, args: {絵: Visit, 見出し: '1 動機　もう1個集めると、どちらが変わる？', 要点: '集めた数は2から3に。最大数は5のままです。'}}
     - include: {macro: モコが指す, args: {枠: MarkVisit, x: 5, y: -56}}
-    - Moko.say: {stableId: visit-1, text: '図書室にも行ったら、3番目の星に色がついたよ。', styles: [moko], waitFor: advance}
+    - Moko.say: {stableId: visit-1, text: 'もう1個集めたら、3番目の星に色がついたよ。', styles: [moko], waitFor: advance}
     - Pura.say: {stableId: visit-2, text: '今、コードを直したかな？', styles: [pura], waitFor: advance}
-    - Moko.say: {stableId: visit-3, text: 'ううん。私が遊んで、星を一つもらっただけだよ。', styles: [moko], waitFor: advance}
+    - Moko.say: {stableId: visit-3, text: 'ううん。私が遊んで、星を1個集めただけだよ。', styles: [moko], waitFor: advance}
     - include: {macro: モコが戻る}
 
-    - include: {macro: 図, args: {絵: NewVenue, 見出し: '1 動機　今年は美術室も参加するよ', 要点: '会場は6か所。去年のアプリには5枠しかありません。'}}
+    - include: {macro: 図, args: {絵: NewVenue, 見出し: '1 動機　星を6個に増やしたい', 要点: '今の作品には、星の枠が5個しかありません。'}}
     - include: {macro: プラが指す, args: {枠: MarkNewVenue, x: 99, y: -56}}
-    - Pura.say: {stableId: extra-1, text: '美術室のスタンプを押す場所は、どこかな？', styles: [pura], waitFor: advance}
-    - Moko.say: {stableId: extra-2, text: 'あっ、6番目の枠がない！　私が台紙を直すよ。', styles: [moko], waitFor: advance}
+    - Pura.say: {stableId: extra-1, text: '星を6個に増やしたら、6個目の星はどこに並ぶかな？', styles: [pura], waitFor: advance}
+    - Moko.say: {stableId: extra-2, text: 'あっ、6番目の枠がない！　私がコードを直すよ。', styles: [moko], waitFor: advance}
 
-    - include: {macro: 図, args: {絵: Capacity, 見出し: '1 動機　増やすのは、獲得数？　最大数？', 要点: 'コードの最大数を5から6へ。空の枠が一つ増えます。'}}
-    - Pura.say: {stableId: slots-1, text: '美術室が加わったら、モコが回った会場も増えるかな？', styles: [pura], waitFor: advance}
-    - Moko.say: {stableId: slots-2, text: '私はまだ3か所だよ。最大数を6にすれば、空の枠が一つ増えるね！', styles: [moko], waitFor: advance}
+    - include: {macro: 図, args: {絵: Capacity, 見出し: '1 動機　増やすのは、集めた数？　最大数？', 要点: 'コードの最大数を5から6へ。空の枠が一つ増えます。'}}
+    - Pura.say: {stableId: slots-1, text: '最大数を6にしたら、モコが集めた星の数も増えるかな？', styles: [pura], waitFor: advance}
+    - Moko.say: {stableId: slots-2, text: '集めたのはまだ3個だよ。最大数を6にすれば、空の枠が1つ増えるね！', styles: [moko], waitFor: advance}
     - include: {macro: プラが戻る}
 
-    - include: {macro: 図, args: {絵: Compare, 見出し: '1 動機　6番目の空枠は、プラにも見える？', 要点: '同じ3会場を回った条件で、二人の台紙を比べます。'}}
+    - include: {macro: 図, args: {絵: Compare, 見出し: '1 動機　6番目の空枠は、プラにも見える？', 要点: '同じように3個集めた条件で、二人の作品を比べます。'}}
     - include: {macro: モコが指す, args: {枠: MarkCompare, x: 101, y: -61}}
-    - Moko.say: {stableId: compare-1, text: '二人とも獲得した星は3個だね。でも私の台紙には、美術室の枠があるよ。', styles: [moko], waitFor: advance}
+    - Moko.say: {stableId: compare-1, text: '二人とも集めた星は3個だね。でも私の画面には、6番目の枠があるよ。', styles: [moko], waitFor: advance}
     - Pura.say: {stableId: compare-2, text: 'その空枠を目印にすれば、モコが直したコードがどこまで届いたか追えるね。', styles: [pura], waitFor: advance}
     - include: {macro: モコが戻る}
     - goto: feature
@@ -47,13 +47,13 @@ scenes:
     - include: {macro: 図, args: {絵: Record, 見出し: '2 機能　Gitの履歴には、何を残そう？', 要点: '一つの丸が、記録した一つの版（コミット）です。'}}
     - include: {macro: プラが指す, args: {枠: MarkRecord, x: -128, y: -60}}
     - Pura.say: {stableId: history-1, text: 'モコが残したいのは、どんな変更かな？', styles: [pura], waitFor: advance}
-    - Moko.say: {stableId: history-2, text: '美術室の分も入るように、最大数を6にした変更だよ。', styles: [moko], waitFor: advance}
+    - Moko.say: {stableId: history-2, text: '星を6個まで集められるように、最大数を6にした変更だよ。', styles: [moko], waitFor: advance}
     - Pura.say: {stableId: history-3, text: 'そうだね。その変更を記録した点がBだよ。', styles: [pura], waitFor: advance}
     - include: {macro: プラが戻る}
 
     - include: {macro: 図, args: {絵: OpenFolder, 見出し: '2 機能　最初の5枠の版からやってみよう', 要点: 'GitHubで共有する練習作品を手元で開きます。'}}
     - Pura.say: {stableId: open-1, text: '最初の版をAと呼ぼう。手元のGitとGitHub、どちらにも同じAがあるよ。', styles: [pura], waitFor: advance}
-    - Moko.say: {stableId: open-2, text: 'じゃあ、どちらの作品でも台紙は5枠だね。元の版を残して試したいな。', styles: [moko], waitFor: advance}
+    - Moko.say: {stableId: open-2, text: 'じゃあ、どちらの作品でも枠は5個だね。元の版を残して試したいな。', styles: [moko], waitFor: advance}
 
     - include: {macro: 図, args: {絵: Branch, 見出し: '2 機能　元の版を残して試すには？', 要点: '作業用の枝star-sixとmainは、最初は同じ版です。'}}
     - include: {macro: モコが指す, args: {枠: MarkBranch, x: 1, y: 31}}
@@ -64,14 +64,14 @@ scenes:
   practice:
     - include: {macro: 登場}
 
-    - include: {macro: 図, args: {絵: Save, 見出し: '3 使い方　台紙の最大数だけを変えて保存する', 要点: '保存したコードは6枠。履歴はまだAです。'}}
+    - include: {macro: 図, args: {絵: Save, 見出し: '3 使い方　星の最大数だけを変えて保存する', 要点: '保存したコードは6枠。履歴はまだAです。'}}
     - include: {macro: モコが指す, args: {枠: MarkSave, x: 120, y: 78}}
-    - Pura.say: {stableId: save-1, text: '「星の枠を並べる 5 60」の5を6に変えて、同じ3会場を回ってみよう。', styles: [pura], waitFor: advance}
+    - Pura.say: {stableId: save-1, text: '「星の枠を並べる 5 60」の5を6に変えて、同じように星を3個集めてみよう。', styles: [pura], waitFor: advance}
     - Moko.say: {stableId: save-2, text: '3/6になったよ！　間隔は60のまま。ブロックの差分を見て保存するね。', styles: [moko], waitFor: advance}
 
     - include: {macro: 図, args: {絵: Commit, 見出し: '3 使い方　手元の履歴に点Bを加える', 要点: '手元の作業ブランチstar-sixがBを指します。'}}
     - include: {macro: モコが指す, args: {枠: MarkCommit, x: 98, y: 25}}
-    - Moko.say: {stableId: commit-1, text: '対象のファイルを確かめて、「美術室の追加に合わせて台紙を6枠にする」と記録したよ。', styles: [moko], waitFor: advance}
+    - Moko.say: {stableId: commit-1, text: '対象のファイルを確かめて、「ゲームを少し長く遊べるよう、星を6個に増やす」と記録したよ。', styles: [moko], waitFor: advance}
     - Pura.say: {stableId: commit-2, text: 'これなら後で読んでも理由が分かるね。手元はBに進んだよ。GitHubはどうかな？', styles: [pura], waitFor: advance}
 
     - include: {macro: 図, args: {絵: Fetch, 見出し: '3 使い方　送る前に、二つの枝先を比べる', 要点: '取得した情報では手元はB、GitHubはA。未送信は1件です。'}}
@@ -82,7 +82,7 @@ scenes:
     - include: {macro: 図, args: {絵: Push, 見出し: '3 使い方　GitHubの同じ枝に届ける', 要点: '送信後、両方のstar-sixがBを指します。mainはAです。'}}
     - include: {macro: モコが指す, args: {枠: MarkPush, x: 106, y: -48}}
     - Moko.say: {stableId: push-1, text: '宛先と内容を確認して「GitHubへ送る（push）」で送ったよ。', styles: [moko], waitFor: advance}
-    - Pura.say: {stableId: push-2, text: 'GitHubでも同じIDのBを確認できたよ。こっちにも美術室の枠が届いたね！', styles: [pura], waitFor: advance}
+    - Pura.say: {stableId: push-2, text: 'GitHubでも同じIDのBを確認できたよ。こっちにも6番目の枠が届いたね！', styles: [pura], waitFor: advance}
     - goto: more
 
   more:
@@ -96,12 +96,12 @@ scenes:
     - include: {macro: 図, args: {絵: Merge, 見出し: '4 補足　相談した変更をmainに取り込む', 要点: '合流点Cを作る例です。手元のmainはまだAです。'}}
     - include: {macro: モコが指す, args: {枠: MarkMerge, x: 169, y: -17}}
     - Pura.say: {stableId: merge-1, text: '二人で差分と動作を確かめて、GitHubでマージしたよ。合流した点がCだね。', styles: [pura], waitFor: advance}
-    - Moko.say: {stableId: merge-2, text: '手元のmainに切り替えたら、台紙は5枠。こちらにも取り込みたいな。', styles: [moko], waitFor: advance}
+    - Moko.say: {stableId: merge-2, text: '手元のmainに切り替えたら、枠は5個。こちらにも取り込みたいな。', styles: [moko], waitFor: advance}
 
-    - include: {macro: 図, args: {絵: Pull, 見出し: '4 補足　手元のmainでも台紙を6枠にする', 要点: '取り込みと再読込のあと、両方のmainがCを指します。'}}
+    - include: {macro: 図, args: {絵: Pull, 見出し: '4 補足　手元のmainでも星を6個にする', 要点: '取り込みと再読込のあと、両方のmainがCを指します。'}}
     - include: {macro: モコが指す, args: {枠: MarkPull, x: 169, y: 57}}
     - Pura.say: {stableId: reload-1, text: '実行を止めて、未保存の編集や未コミットの変更がないか確かめてからpullしよう。', styles: [pura], waitFor: advance}
-    - Moko.say: {stableId: reload-2, text: '読み直して同じ3会場を回ったら3/6だよ。美術室を含めて全部回ると、ちゃんと6/6になったよ！', styles: [moko], waitFor: advance}
+    - Moko.say: {stableId: reload-2, text: '読み直して同じように3個集めたら3/6だよ。全部集めると、ちゃんと6/6になったよ！', styles: [moko], waitFor: advance}
     - include: {macro: モコが戻る}
 
     - include: {macro: 図, args: {絵: Spacing, 見出し: '4 補足　どちらも3/6。同じ版かな？', 要点: '同じ最大数で、枠の間隔だけを60から50へ変えます。'}}
