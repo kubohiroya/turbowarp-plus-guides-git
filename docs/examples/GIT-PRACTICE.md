@@ -52,5 +52,5 @@
 - 10-conflict: `git merge experiment`。この練習では7個を採用する合意の例として `git restore --source=HEAD -- project.source.json`、`git add project.source.json`、`git commit -m "7個で合意"`。一般の競合解消でファイル全体を採用すると有用な変更も失われ得るため、この独立した練習例に限定する。
 - 11: ZIP展開先で `git clone shared.git practice-clone`。履歴を確認。
 - 12: 新しく展開したpuraで間隔50を記録して `git push origin main`、mokoで `git fetch origin`、古い作品を確認後に `git pull --ff-only origin main`。先に `git remote -v` で origin が ../shared.git であることを必ず確認する。
-- 13・14: [模擬PR・CI演習](../practice-guide.html#mock-pr)。実際のGitHub操作とは区別して記録する。
+- 13・14: [模擬PR・CI演習](../practice-guide.html#mock-pr) と [公開された実PR・CIの読解例](../practice-guide.html#real-pr)。実例の閲覧、認証付きの実操作、第三者レビューを区別して記録する。公開例には管理者の許可なく書き込まない。
 - 15: .gitignoreに未追跡ファイル名と追跡済みダミー名を書き、`git status`、`git ls-files`、`git show HEAD:tracked-dummy.txt` で違いを確認。本物の秘密を使用しない。
