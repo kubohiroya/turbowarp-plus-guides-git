@@ -10,3 +10,7 @@
   - 5c06db0 A: 星5個・間隔60
 - 再現用任意ブラウザーテスト: `node test/recovery.browser.mjs`（Chromium導入済みの環境）。配布ZIPを毎回新しい一時フォルダに解凍し、そのフォルダ以外は変更しない。公開版のUI・配信状態に依存するため通常CIとは分離。
 - 別プレイヤーの実行は、VMの引数確認までは成功したがGイベントの実行結果確認がタイムアウトした（同一作品の別タブ編集警告と緑旗待ちが表示された）。独立閲覧と復元後の実行とは別の残件。実端末、認証付きGitHub操作、初学者試用は未実施。
+
+## 第5単元：選択コミット
+
+公開版Plus Editorで05-selectを開き、ローカルGitの保存のコミットでファイル単位の一覧から project.source.json のみ選択、background-draft.svg は選択解除。選択の前後で実 .git/index のバイトが一致。確定後の新規コミット d3f0669 の変更ファイルは project.source.json のみ、親はB、背景案は未追跡のまま手元に残ることを確認した。任意再現テスト: `node test/select-commit.browser.mjs`。
