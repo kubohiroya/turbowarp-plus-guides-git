@@ -28,10 +28,11 @@
 <li><a href="talk-lessons/#chapter-12">仲間に変更を届けよう（旧 remote）</a>／前提：11、PRは13・14、安全な公開は15</li></ol><p>旧6単元のSB3・会話JSONのURLは現在も同じIDで利用できます。旧番号付き章アンカーは新しい順番です。</p></section>
 <section><h2>実技と理解の確認票</h2><p>単元ごとに記入・印刷して使用します。会話を最後まで読んだだけでは実技完了としません。記録はこのページに送信されません。</p>
 <label>単元番号・所要時間<br><textarea rows="2" aria-label="単元番号・所要時間"></textarea></label>
+<label>実施環境（Web／Desktop／外部Git／図解・模擬）、途中開始・連続受講、ヒント回数<br><textarea rows="2"></textarea></label>
 <label>操作前の予想（作品の値、履歴、現在の位置）<br><textarea rows="3"></textarea></label>
 <p>実技結果： <label><input type="radio" name="result">成功</label> <label><input type="radio" name="result">失敗・中断</label> <label><input type="radio" name="result">未実施（図解・模擬のみ）</label></p>
 <label>観察した証拠（値、コミット・親、作業状態、エラーなど。個人情報や秘密を書かない）<br><textarea rows="4"></textarea></label>
 <label>予想と違った点、理由、次の応用<br><textarea rows="4"></textarea></label>
-<h3>採点基準（各0～2点、計8点）</h3><ul><li>予想：0 不明、1 一部正しい、2 操作後の状態を具体的に予測。</li><li>実技：0 未実施・失敗、1 一部成功、2 期待状態を証拠で確認。</li><li>説明：0 不明、1 結果のみ、2 仕組みと理由を説明。</li><li>応用：0 不明、1 ヒント付き、2 別の状態でも自分で判断。</li></ul><button type="button" onclick="window.print()">確認票を印刷</button></section>
+<h3>採点基準（各0～2点、全項目を評価した場合は計8点）</h3><ul><li>予想：0 不明、1 一部正しい、2 操作後の状態を具体的に予測。</li><li>実技：0 実施したが失敗、1 一部成功、2 期待状態を証拠で確認。未実施は「―」（評価なし）として記録し、失敗と区別。</li><li>説明：0 不明、1 結果のみ、2 仕組みと理由を説明。</li><li>応用：0 不明、1 ヒント付き、2 別の状態でも自分で判断。</li></ul><p>未評価の項目があれば合計点を算出せず、各項目の評価と実技結果を記録します。</p><button type="button" onclick="window.print()">確認票を印刷</button></section>
 <section><h2>操作の対応</h2><div class="table"><table><tr><th>Plus Editorで学ぶ概念</th><th>外部Gitで状態を確認</th></tr><tr><td>保存後の変更・履歴</td><td><code>git status</code>、<code>git diff</code>、<code>git log --graph --all --oneline</code></td></tr><tr><td>次のコミットに含むファイル</td><td><code>git add</code>、<code>git diff --staged</code>、<code>git restore --staged</code>（CLIのindex）</td></tr><tr><td>過去版の閲覧</td><td><code>git show</code>（読む操作）、別コピーで実行</td></tr><tr><td>過去版の復元</td><td>対象ファイルを過去の版から取り出し、新しいコミットにする。公開済み履歴の書換えとは別。</td></tr><tr><td>ブランチ・統合</td><td><code>git branch</code>、<code>git switch</code>、<code>git merge</code>（外部Gitで実習）</td></tr></table></div></section>
 </main></body></html>
