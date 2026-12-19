@@ -56,9 +56,7 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
     outline-offset: 3px;
 }
 .git-icon { display: block; width: 20px; height: 20px; flex: none; }
-.git-index .pause, .git-index .playing > .play { display: none; }
-.git-index .playing > .pause { display: block; }
-.git-toolbar, .git-open, .git-controls, .git-card h3 a, .git-routes label, .git-index button {
+.git-toolbar, .git-open, .git-card h3 a, .git-routes label {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -66,15 +64,6 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
 .git-key { color: var(--second); font-size: 13px; margin-left: 6px; }
 .git-toolbar { flex-wrap: wrap; margin-bottom: 12px; }
 .git-toolbar h2 { font-size: 20px; margin: 0; letter-spacing: .025em; }
-.git-index .git-cycle {
-    background: var(--surface);
-    font-size: 14px;
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    margin-left: auto;
-    padding: 7px 15px;
-    gap: 6px;
-}
 .git-routes {
     display: grid;
     grid-template-columns: repeat(4, minmax(0,1fr));
@@ -97,8 +86,8 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
     color: var(--second);
 }
 .git-routes input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.git-routes label:hover, .git-index .git-cycle:hover, .git-index .git-toggle:hover { background: var(--soft); }
-.git-routes label:has(:checked), .git-toggle.playing, .git-index .git-toggle.playing:hover {
+.git-routes label:hover { background: var(--soft); }
+.git-routes label:has(:checked) {
     background: var(--purple);
     color: var(--surface);
 }
@@ -110,7 +99,7 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
     padding: 0;
     list-style: none;
 }
-.git-grid[hidden], .git-index:not(.ready) :is(.git-routes, button, .git-counter) { display: none; }
+.git-grid[hidden], .git-index:not(.ready) .git-routes { display: none; }
 .git-index:not(.ready) .git-grid::before { content: attr(aria-label); grid-column: 1 / -1; font-weight: bold; margin-top: 12px; }
 .git-card {
     display: flex;
@@ -123,7 +112,6 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
     border-radius: 17px;
     box-shadow: 0 3px 8px #26345207;
 }
-.git-card.playing { border-color: var(--purple); box-shadow: 0 0 0 1px var(--purple), 0 4px 15px #442b8310; }
 .git-card h3 { font-size: 17px; margin: 0; line-height: 1.4; text-wrap: balance; }
 .git-card h3 a { text-decoration: none; color: inherit; border-radius: 6px; }
 .git-card h3 a:hover { color: var(--purple); }
@@ -138,46 +126,9 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
     background: var(--soft);
 }
 .git-card p { margin: 9px 0 12px; color: var(--second); font-size: 14px; line-height: 1.65; }
-/* Clip the standalone GIF's caption strip. The HTML caption remains selectable. */
-.git-plot { position: relative; overflow: hidden; }
-.git-motion {
-    position: absolute;
-    inset: 0;
-    margin: auto;
-    width: 100%;
-    max-width: 410px;
-    height: 100%;
-    object-fit: cover;
-    object-position: center top;
-    visibility: hidden;
-}
-.git-motion.loaded { visibility: visible; }
-.git-controls { gap: 10px; padding: 10px 0 4px; }
-.git-index .git-toggle { flex: none; width: 36px; height: 36px; border-radius: 50%; justify-content: center; }
-.git-toggle:not(.playing) { background: var(--soft); }
-.git-index .git-toggle:not(.playing):hover { box-shadow: inset 0 0 0 2px var(--purple); }
-.git-timeline { flex: 1; min-width: 0; }
-.git-caption { font-size: 13px; font-weight: 600; }
-.git-caption span { display: none; }
-[data-step="0"] .git-caption .s0, [data-step="1"] .git-caption .s1, [data-step="2"] .git-caption .s2 { display: block; }
-.git-steps { display: flex; gap: 4px; margin: -3px 0 -5px; }
-.git-steps button { flex: 1; height: 24px; }
-.git-steps button::after { content: ""; width: 100%; height: 4px; border-radius: 5px; background: var(--border); }
-.git-steps button:is([aria-current="step"], :hover)::after { background: var(--purple); }
-.git-file { display: grid; justify-items: center; gap: 1px; }
-.git-index .git-download {
-    display: flex;
-    align-items: center;
-    gap: 2px;
-    padding: 3px 5px;
-    border-radius: 6px;
-    color: var(--purple);
-    font: 700 12px/1.5 system-ui, sans-serif;
-    text-decoration: none;
-}
-.git-download .git-icon { width: 14px; height: 14px; }
-.git-download:hover { background: var(--soft); }
-.git-counter { color: var(--second); font-size: 12px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.git-gif { display: block; margin: 0 0 11px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+.git-gif img { display: block; width: 100%; height: auto; }
+.git-gif:hover { border-color: var(--purple); box-shadow: 0 0 0 1px var(--purple); }
 
 @media (max-width: 1060px) {
     .git-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
