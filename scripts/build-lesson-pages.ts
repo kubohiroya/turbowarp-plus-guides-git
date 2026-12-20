@@ -24,7 +24,9 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
     }
     const instructions = '<p>作品を開くと、練習用スプライトのコードと実行画面が並び、プラとモコの会話が始まります。ステージをクリックして次のセリフへ進みます。ステージにポインターを置いて Space キーを押すと、一時停止と再生を切り替えられます。会話の指示に沿って、練習用スプライトのコードで操作を試してください。プラとモコはPlus Editorの新レイアウトで案内します。旧レイアウトで開いたときは「切り替えて続ける」を選びます。初回から、左右の矢印キーで説明を、上下の矢印キーで場面を行き来できます。コードの編集中は、ステージをクリックして会話を進めてください。説明を飛ばしても、練習の操作は完了になりません。</p>';
     const native = (item: any) => `<a data-project="${escape(item.project)}" href="${editorHref(publicRoot + '/work/' + item.id + '-4.0.sb3')}">${escape(item.title)}を開いて始める</a>`;
-    const contents = await gitIndex(root, index.map(item => item.id));
+    const contents = await gitIndex(root, index.map(item => ({
+        id: item.id, project: item.project, href: editorHref(publicRoot + '/work/' + item.id + '-4.0.sb3')
+    })));
     const cards = index.map((item: any, i: number) => `<article id="chapter-${String(i + 1).padStart(2, '0')}"><h2>${i + 1}　${escape(item.title)}</h2><p>${escape(item.summary)}</p>${native(item)}<details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="${escape(item.script)}">DSL台本</a></li><li><a href="${escape(item.project)}" download>作品を保存</a></li><li><a data-lesson="${escape(item.file)}" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=${encodeURIComponent(publicRoot + '/talk-lessons/' + item.file)}">今の作品で会話ガイドを開く</a></li></ul></details><dl><dt>所要時間の目安</dt><dd>${item.minutes}分</dd><dt>開始条件</dt><dd>${escape(item.start)}</dd><dt>終了条件</dt><dd>${escape(item.end)}</dd></dl><p><a href="../practice-guide.html">練習用の履歴を準備する</a>（<a href="../examples/practice-repositories.zip" download>練習フォルダZIP</a>）。実操作ができない場合は図解で予測し、実技は未実施として記録してください。</p><details><summary>会話と操作手順を読む</summary>${transcript(lessons[i].manifest.sections)}</details><a href="#git-index">図解目次に戻る</a></article>`).join('\n');
     const rally = '<section><h2>図解　星を6個に増やした変更を、GitHubを通して届ける</h2>' +
         '<p>講座と同じ星集めゲームを例にした図解です。「3/5」の3は集めた星の数、5はコードで決めた最大数です。最大数を6にして「3/6」にすると、どの変更がGitHubを通って仲間に届くのかを、プラとモコが説明します。</p>' +
@@ -43,6 +45,7 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
         const file = path.join(root, 'docs/index.html');
         let doc = (await readFile(file, 'utf8')).replace(/<!-- talk-(?:toc|index):start -->[\s\S]*?<!-- talk-(?:toc|index):end -->\s*/g, '');
         const homeIndex = contents.replaceAll('href="#chapter-', 'href="talk-lessons/index.html#chapter-')
+            .replaceAll('data-project="../work/', 'data-tutorial-project="work/')
             .replaceAll('href="assets/', 'href="talk-lessons/assets/')
             .replaceAll('src="assets/', 'src="talk-lessons/assets/')
             .replaceAll('url("assets/', 'url("talk-lessons/assets/');

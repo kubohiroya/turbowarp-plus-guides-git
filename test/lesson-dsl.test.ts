@@ -41,9 +41,9 @@ test('all unit conversations are generated from the editable DSL', async () => {
     assert.doesNotMatch(page, /twPlusStandardLayout/);
     assert.equal(page.match(/name="git-route"/g)?.length, 4);
     for (let i = 1; i <= lessons.length; i++) {
-        assert.equal(page.split('href="#chapter-' + String(i).padStart(2, '0') + '"').length - 1, 8); // heading and GIF of each of the 4 cards
+        assert.equal(page.split('href="#chapter-' + String(i).padStart(2, '0') + '"').length - 1, 4); // One optional reading link per category
     }
-    assert.equal(page.match(/autoplay=1&amp;screen=editor&amp;project_url=/g)?.length, lessons.length + 1);
+    assert.equal(page.match(/autoplay=1&amp;screen=editor&amp;project_url=/g)?.length, lessons.length * 9 + 1);
     for (const {entry, document, manifest} of lessons) {
         assert.deepEqual(await readJSON('docs/talk-lessons/' + entry.file), {...manifest, diagrams: unitDiagrams(entry.unit)});
         assert.deepEqual(document.controls.keymaps.tutorial, navigation);
@@ -71,7 +71,7 @@ test('both Git indexes explain each unit from four angles with three selectable 
         const scenes = new Set<string>();
         const diagrams = new Set<string>();
         for (const [category, [, name, panel]] of panels.entries()) {
-            const cards = [...panel.matchAll(/<li class="git-card" data-scene="([^"]+)"[^>]*>([\s\S]*?<\/ol>\s*)<\/li>/g)];
+            const cards = [...panel.matchAll(/<li class="git-card" data-scene="([^"]+)"[^>]*>([\s\S]*?<\/div>\s*)<\/li>/g)];
             assert.equal(cards.length, lessons.length);
             for (const [i, [, scene, card]] of cards.entries()) {
                 const id = 'chapter-' + String(i+1).padStart(2, '0');
@@ -86,8 +86,15 @@ test('both Git indexes explain each unit from four angles with three selectable 
                 for (const text of [item.title, item.description, ...item.captions]) assert.ok(card.includes(text), text);
                 assert.equal(item.captions.length, 3);
                 // The image links to its unit, with a static alternative for reduced motion.
-                const gif = `<a class="git-gif" href="${prefix}#${id}" title="単元を開く" aria-label="${item.title}の単元を開く"><img src="${prefix ? 'talk-lessons/' : ''}assets/${file}"`;
-                assert.ok(card.includes(gif), scene);
+                const launches = [...card.matchAll(/class="git-(?:gif|open)" href="([^"]+)"/g)];
+                assert.equal(launches.length, 2);
+                for (const [, href] of launches) {
+                    const url = new URL(href.replaceAll('&amp;', '&'));
+                    assert.equal(url.pathname, '/turbowarp-plus-editor/editor.html');
+                    assert.equal(url.searchParams.get('project_url'),
+                        'https://kubohiroya.github.io/turbowarp-plus-guides-git/work/' + lessons[i].entry.id + '-4.0.sb3');
+                }
+                assert.ok(card.includes(`<img src="${prefix ? 'talk-lessons/' : ''}assets/${file}"`), scene);
                 diagrams.add(file);
                 assert.doesNotMatch(card, /<button|data-frame=|download|git-controls/, scene);
                 assert.match(card, /<canvas width="640" height="328"/, scene);
@@ -197,7 +204,7 @@ test('shared practice blocks and broadcast receivers retain matching references 
 
 test('every SB3 starts on practice blocks beside the stage and keeps its editable source', async () => {
     const build = await readJSON('docs/work/dsl-build-manifest.json');
-    assert.equal(build.artifacts.length, lessons.length + 1);
+    assert.equal(build.artifacts.length, lessons.length * 9 + 1);
     for (const artifact of build.artifacts) {
         const source = await readFile(path.join(root, artifact.source), 'utf8');
         const bytes = await readFile(path.join(root, 'docs/work', artifact.filename));

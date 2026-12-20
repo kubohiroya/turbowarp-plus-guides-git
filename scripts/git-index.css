@@ -1,44 +1,61 @@
 /* SPDX-License-Identifier: MPL-2.0 */
-main { max-width: 1160px; padding: 20px clamp(12px, 3.2vw, 32px) 44px; }
-main > header {
-    display: grid;
-    grid-template-columns: clamp(58px, 9vw, 98px) minmax(0,auto) clamp(58px, 9vw, 98px);
-    align-items: center;
-    justify-content: center;
-    column-gap: 18px;
-    margin: 0 auto 18px;
-    border: 0;
-    padding: 0;
-    background: transparent;
+/* Use the same frame on the course home and the conversation index. */
+body:has(main > #git-index) {
+    background: var(--page, #edf3fb);
+    color: var(--ink, #242e49);
+    font: 16px/1.8 system-ui, sans-serif;
+}
+main:has(> #git-index) {
+    box-sizing: content-box;
+    max-width: 850px;
+    margin: auto;
+    padding: clamp(16px, 4vw, 40px);
+}
+main:has(> #git-index) > [data-guide-up] a {
+    color: var(--link, #3f399e);
+    text-underline-offset: .2em;
+}
+main:has(> #git-index) > header {
     text-align: center;
+    text-wrap: balance;
+    background: url("assets/pura-explain.png") left center no-repeat,
+        url("assets/moko-think.png") right center no-repeat;
+    background-size: clamp(60px,10vw,100px) auto;
+    padding: .65rem clamp(62px,10vw,112px);
+    box-sizing: border-box;
+    margin: 0;
+    border: none;
+    border-radius: 0;
 }
-main > header::before, main > header::after {
-    content: "";
-    grid-row: 1 / 3;
-    height: 100%;
-    min-height: 90px;
-    background: url("assets/pura-explain.png") no-repeat center / contain;
+main:has(> #git-index) > header .series { display: none }
+main:has(> #git-index) > header h1 { margin: .2em 0; font-size: clamp(1.16rem,3vw,1.75rem); line-height: 1.4 }
+main:has(> #git-index) > header p,
+main:has(> #git-index) > header + nav { margin: .35rem 0; text-align: center; font-size: .96rem }
+@media (max-width: 620px) {
+    main:has(> #git-index) > header {
+        background-size: 42px auto;
+        background-position: left 10px, right 10px;
+        padding: .55rem 46px;
+    }
+    main:has(> #git-index) > header p { margin: .8em -46px 0 }
 }
-main > header::after { grid-column: 3; background-image: url("assets/moko-think.png"); }
-main > header .series { display: none; }
-main > header h1 { margin: 0; font-size: clamp(21px, 3vw, 31px); line-height: 1.35; align-self: end; }
-main > header p { margin: 5px 0 0; line-height: 1.6; font-size: 15px; align-self: start; }
+
 article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12px; }
 
 .git-index {
-    --purple: #6040c5;
-    --soft: #ede9fc;
-    --border: #d9dfef;
-    --text: #232d49;
+    --purple: #5937a6;
+    --soft: #efeaff;
+    --border: #d2daea;
+    --text: #233753;
     --second: #535e78;
     --surface: #fff;
     --plot: #f6f7fd;
     border: 0;
     background: transparent;
-    margin: 0 0 32px;
+    margin: 1.2rem auto 2rem;
     padding: 0;
     color: var(--text);
-    line-height: 1.5;
+    line-height: 1.55;
     scroll-margin-top: 12px;
 }
 .git-index *, .git-index *::before, .git-index *::after { box-sizing: border-box; }
@@ -56,30 +73,30 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
     outline-offset: 3px;
 }
 .git-icon { display: block; width: 20px; height: 20px; flex: none; }
-.git-toolbar, .git-open, .git-card h3 a, .git-routes label {
+.git-toolbar, .git-sub, .git-links, .git-routes label {
     display: flex;
     align-items: center;
     gap: 8px;
 }
 .git-key { color: var(--second); font-size: 13px; margin-left: 6px; }
 .git-toolbar { flex-wrap: wrap; margin-bottom: 12px; }
-.git-toolbar h2 { font-size: 20px; margin: 0; letter-spacing: .025em; }
+.git-toolbar h2 { font-size: 1.4rem; margin: 0; line-height: 1.35; }
 .git-routes {
     display: grid;
     grid-template-columns: repeat(4, minmax(0,1fr));
     gap: 6px;
-    padding: 5px;
+    padding: 0;
     margin: 0 0 18px;
-    background: var(--surface);
-    border-radius: 15px;
-    border: 1px solid var(--border);
+    border: 0;
     min-width: 0;
 }
 .git-routes label {
     position: relative;
     cursor: pointer;
     border-radius: 10px;
-    padding: 11px 5px;
+    padding: .48rem .3rem;
+    border: 1px solid var(--border);
+    background: var(--surface);
     justify-content: center;
     font-size: 15px;
     font-weight: 700;
@@ -93,7 +110,7 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
 }
 .git-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0,1fr));
+    grid-template-columns: repeat(auto-fit,minmax(min(100%,345px),1fr));
     gap: 16px;
     margin: 0;
     padding: 0;
@@ -104,66 +121,45 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
 .git-card {
     display: flex;
     flex-direction: column;
-    padding: 16px 16px 5px;
+    padding: clamp(10px,2vw,18px);
     min-width: 0;
     margin: 0;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 17px;
+    border-radius: 16px;
     box-shadow: 0 3px 8px #26345207;
 }
-.git-card h3 { font-size: 17px; margin: 0; line-height: 1.4; text-wrap: balance; }
-.git-card h3 a { text-decoration: none; color: inherit; border-radius: 6px; }
-.git-card h3 a:hover { color: var(--purple); }
-.git-open { margin-left: auto; font-size: 13px; gap: 3px; color: var(--purple); white-space: nowrap; }
-.git-open .git-icon { width: 17px; }
-.git-number {
-    font-size: 13px;
-    font-variant-numeric: tabular-nums;
-    padding: 4px 7px;
-    border-radius: 7px;
-    color: var(--purple);
-    background: var(--soft);
-}
-.git-card p { margin: 9px 0 12px; color: var(--second); font-size: 14px; line-height: 1.65; }
-.git-gif { display: block; margin: 0 0 11px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+.git-sub { font-size: .82rem; font-weight: 650; color: var(--second); }
+.git-number { font-variant-numeric: tabular-nums; padding: .15em .55em; border-radius: 7px; color: var(--purple); background: var(--soft); }
+.git-card h3 { font-size: 1.11rem; margin: .4rem 0 .75rem; line-height: 1.4; }
+.git-card p { margin: .75em 0 1em; font-size: .96rem; }
+.git-links { margin-top: auto; padding-top: .8rem; border-top: 1px solid var(--border); flex-wrap: wrap; justify-content: space-between; }
+.git-index .git-card a { margin: 0; padding: 0; background: transparent; }
+.git-index .git-card .git-open { color: var(--purple); text-decoration: none; font-weight: 700; font-size: .95rem; }
+.git-details { color: var(--second); font-size: .9rem; text-underline-offset: .2em; }
+.git-index .git-card a:hover { text-decoration: underline; }
+.git-card .git-gif { display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
 .git-gif img { display: block; width: 100%; height: auto; }
 .git-gif:hover { border-color: var(--purple); box-shadow: 0 0 0 1px var(--purple); }
-
-@media (max-width: 1060px) {
-    .git-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
-}
 @media (max-width: 790px) {
     .git-routes { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 4px; }
     .git-routes label { padding: 10px 2px; font-size: 14px; gap: 5px; }
-    main > header { column-gap: 8px; }
-    main > header p { font-size: 14px; }
-}
-@media (max-width: 685px) {
     .git-key { order: 1; flex-basis: 100%; margin: 0; }
-    main > header { grid-template-columns: 48px minmax(0,auto) 48px; }
-    main > header::before, main > header::after { grid-row: 1; min-height: 50px; }
-    main > header h1 { align-self: center; }
-    main > header p { grid-column: 1 / -1; }
-    .git-grid { grid-template-columns: minmax(0,1fr); gap: 14px; }
-    .git-card { padding: 14px 14px 6px; }
 }
 @media (max-width: 415px) {
-    main > header { column-gap: 2px; grid-template-columns: 40px minmax(0,auto) 40px; }
-    main > header h1 { font-size: clamp(17px, 5.25vw, 21px); }
     .git-routes label { font-size: clamp(12px, 3.45vw, 14px); }
     .git-routes .git-icon { width: 16px; }
-    .git-card h3 { font-size: 16px; }
 }
 @media (prefers-color-scheme: dark) {
-    body { background: #172037; color: #edf2ff; }
+    body:has(main > #git-index) { background: #172037; color: #edf2ff; }
     main { --card: #222e47; --line: #435371; --link: #cabaff; }
     main article, main a[data-project] { background: #222e47; border-color: #435371; }
     main a { color: #cabaff; }
+    .git-routes label:has(:checked) { color: #222e47; }
     .git-index { --text: #f4f6ff; --second: #ccd3eb; --border: #465676; --purple: #c4afff; --surface: #222e47; --soft: #3e386b; }
 }
 
-.git-gif[hidden], .git-gif canvas { display: none; }
+.git-card .git-gif[hidden], .git-gif canvas { display: none; }
 .git-card ol { margin: 0 0 12px; padding-left: 1.6em; font-size: .9rem; }
 @media (prefers-reduced-motion: reduce) {
     .git-gif { position: relative; }
