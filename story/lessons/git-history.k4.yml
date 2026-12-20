@@ -12,6 +12,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: Git：昨日のコードを読んでみよう
   summary: 履歴から変更の理由を調べ、現在の作品を変えずに過去版を開けます。
@@ -105,7 +108,18 @@ scenes:
       styles:
       - pura
       stableId: feature-0
-      text: "コミットには作者、メッセージ、コミットIDという版を区別する目印がある。IDは同じタイトルのコミットでも識別できるよ。"
+      text:
+        - "コミットには"
+        - span: {text: "作者", style: keyword}
+        - "、"
+        - span: {text: "メッセージ", style: keyword}
+        - "、"
+        - span: {text: "コミットID", style: keyword}
+        - "という版を区別する目印がある。IDは同じタイトルのコミットでも識別できるよ。"
+      figure:
+        asset: figure_git_history
+        alt: "昨日のコードを読んでみようの説明図"
+        caption: "昨日のコードを読んでみよう"
       waitFor: advance
   - Moko.say:
       styles:
@@ -276,6 +290,12 @@ textStyles:
     size: 115
     align: center
 assets:
+  figure_git_history:
+    kind: image
+    file: figures/history.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   PuraExplain:
     kind: costume
     target: Pura

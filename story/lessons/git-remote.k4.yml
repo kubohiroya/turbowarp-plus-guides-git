@@ -12,6 +12,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: Git：仲間に変更を届けよう
   summary: fetch・pull・pushの違いと、手元と共有先の状態を見分けられます。
@@ -99,7 +102,16 @@ scenes:
       styles:
       - pura
       stableId: capability
-      text: "うん。コミットを共有先に送るのがpush（プッシュ）。共有先の情報を取りに行くのがfetch（フェッチ）だよ。"
+      text:
+        - "うん。コミットを共有先に送るのが"
+        - span: {text: "push（プッシュ）", style: keyword}
+        - "。共有先の情報を取りに行くのが"
+        - span: {text: "fetch（フェッチ）", style: keyword}
+        - "だよ。"
+      figure:
+        asset: figure_git_remote
+        alt: "仲間に変更を届けようの説明図"
+        caption: "仲間に変更を届けよう"
       waitFor: advance
   - Pura.say:
       styles:
@@ -278,6 +290,12 @@ textStyles:
     size: 115
     align: center
 assets:
+  figure_git_remote:
+    kind: image
+    file: figures/remote.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   PuraExplain:
     kind: costume
     target: Pura

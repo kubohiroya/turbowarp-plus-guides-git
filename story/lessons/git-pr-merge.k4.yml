@@ -12,6 +12,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: Git：完成した変更を取り込もう
   summary: レビュー・検査を確認してから統合し、手元に反映した版を検証できます。
@@ -117,7 +120,15 @@ scenes:
       styles:
       - pura
       stableId: feature-2
-      text: "スカッシュマージは提案の変更を一つの新しいコミットにまとめてmainへ入れる方法。通常のマージとは履歴の形が違うよ。"
+      text:
+        - span: {text: "スカッシュマージ", style: keyword}
+        - "は提案の変更を"
+        - span: {text: "一つの新しいコミット", style: keyword}
+        - "にまとめてmainへ入れる方法。通常のマージとは履歴の形が違うよ。"
+      figure:
+        asset: figure_git_pr_merge
+        alt: "完成した変更を取り込もうの説明図"
+        caption: "完成した変更を取り込もう"
       waitFor: advance
   - Moko.say:
       styles:
@@ -278,6 +289,12 @@ textStyles:
     size: 115
     align: center
 assets:
+  figure_git_pr_merge:
+    kind: image
+    file: figures/pr-merge.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   PuraExplain:
     kind: costume
     target: Pura

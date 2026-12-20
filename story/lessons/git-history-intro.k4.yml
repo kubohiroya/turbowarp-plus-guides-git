@@ -12,6 +12,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: Git：昨日の作品を取り戻したい！
   summary: 過去の作品を実行し、今の作品を残しながら以前の内容を復元できます。
@@ -135,7 +138,18 @@ scenes:
       styles:
       - pura
       stableId: feature-0
-      text: 作品の状態をGitに記録することを「コミット」と呼ぶよ。昨日の記録をA、今日の記録をBとしてみよう。
+      text:
+        - "作品の状態をGitに記録することを「"
+        - span: {text: "コミット", style: keyword}
+        - "」と呼ぶよ。"
+        - span: {text: "昨日の記録をA", style: keyword}
+        - "、"
+        - span: {text: "今日の記録をB", style: keyword}
+        - "としてみよう。"
+      figure:
+        asset: figure_git_history_intro
+        alt: "昨日の作品を取り戻したい！の説明図"
+        caption: "昨日の作品を取り戻したい！"
       waitFor: advance
   - Moko.say:
       styles:
@@ -302,6 +316,12 @@ textStyles:
     size: 115
     align: center
 assets:
+  figure_git_history_intro:
+    kind: image
+    file: figures/history-intro.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   PuraExplain:
     kind: costume
     target: Pura

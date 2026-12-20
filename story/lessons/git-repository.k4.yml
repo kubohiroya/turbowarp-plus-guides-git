@@ -12,6 +12,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: Git：作品の履歴を作ろう
   summary: 作品フォルダを用意し、Gitで履歴を管理できるように設定できます。
@@ -99,7 +102,16 @@ scenes:
       styles:
       - pura
       stableId: capability
-      text: "その場所をリポジトリ（repository）と呼ぶよ。作品のファイルだけでなく、変更の記録も管理する場所なんだ。"
+      text:
+        - "その場所を"
+        - span: {text: "リポジトリ（repository）", style: keyword}
+        - "と呼ぶよ。作品のファイルだけでなく、"
+        - span: {text: "変更の記録", style: keyword}
+        - "も管理する場所なんだ。"
+      figure:
+        asset: figure_git_repository
+        alt: "作品の履歴を作ろうの説明図"
+        caption: "作品の履歴を作ろう"
       waitFor: advance
   - Pura.say:
       styles:
@@ -288,6 +300,12 @@ textStyles:
     size: 115
     align: center
 assets:
+  figure_git_repository:
+    kind: image
+    file: figures/repository.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   PuraExplain:
     kind: costume
     target: Pura
