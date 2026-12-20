@@ -5,7 +5,9 @@ import {mkdtemp, readFile, readdir, rm, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {strToU8, strFromU8, unzipSync, zipSync} from 'fflate';
-import {projectRoot} from './app-dependency.ts';
+import {bindRuntime, runtimeReference} from './kamishibai-loader.ts';
+import {createHash} from 'node:crypto';
+import {projectRoot, readAppRelease} from './app-dependency.ts';
 import {lessonWorkspace} from './build-dsl-lessons.ts';
 
 const zip = (files: Record<string, Uint8Array>) => zipSync(files, {mtime: new Date(1980, 0, 1)});
@@ -23,6 +25,11 @@ export async function buildGitRally() {
             '--channel', 'bundled', '--sprites', path.join(story, 'sprites'), '--output', file]);
         const files = unzipSync(await readFile(file));
         const project = JSON.parse(strFromU8(files['project.json']));
+        const release = await readAppRelease(projectRoot);
+        assert.equal(JSON.parse(await readFile(path.join(app, 'package.json'), 'utf8')).version, release.version);
+        const runtime = await readFile(path.join(app, 'dist/builder/generated/dsl4-playback-runtime-extension.js'));
+        assert.equal(project.extensionURLs.kubohiroyakamishibai4, 'data:text/javascript;base64,' + runtime.toString('base64'));
+        bindRuntime(project, runtimeReference(release.version, 'playback', createHash('sha256').update(runtime).digest('hex')));
         const component = project.extensionStorage.kubohiroyakamishibai4.components.kubohiroyakamishibairuntime4;
         component.application.startup = 'story';
         project.targets[0].blocks.titleFlagShow.opcode = 'kubohiroyakamishibai4_kubohiroyakamishibairuntime4__startStory';
