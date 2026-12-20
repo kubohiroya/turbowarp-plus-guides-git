@@ -4,6 +4,7 @@
   "course": "git",
   "lessons": 15,
   "sources": {
+    "scripts/guide-navigation.mjs": "be2490102128d4be70ecb305ce4119b892103891ba6bad480d0a768472956080",
     "scripts/git-index.ts": "9860efee6f438dc0ac6d6f40aa8b8eb9ac3987d1f8a2fdaff95d399e382588d4",
     "scripts/git-topics.ts": "3e77dc3996b6c753005ed2faa9e731fbe84cf195cbb6e95b79e5e3ddc67a678c",
     "scripts/git-figures.ts": "9af94c64c87c97549d5e3ec4afd0b991bf0e236a225225ad21d48c057fa52885",
@@ -52,7 +53,7 @@
     "story/lessons/git-publish-safely.presentation.json": "f956781cb3ce09e013045738d30d783a15acdccaacf8634b817a72bc484a804a",
     "scripts/build-talk-lessons.ts": "8fe6fce25d095761f0bf4f9f681bf8cb272cb1de84c377ad8b1dae7ff2b95c4e",
     "scripts/build-talk-assets.ts": "5dc575a1fe790eeb380a013124b092877fd728348b319a95bf6895e514ba642b",
-    "scripts/build-lesson-pages.ts": "cce0e4b5ba0b61f35aad2aa929f5ecfd6b017f416d21e9057c83ef94f5307fcf",
+    "scripts/build-lesson-pages.ts": "aeab1b8956aac13f62170cde551462309ab0d4de636c7c691838815e1c992532",
     "scripts/lesson-dsl.ts": "3fa63da96b8fc97692d6978891d200fde74a38b34f1b038faa642dc425a24f1b",
     "story/assets/pura-explain.png": "dba18c3e6a36ad4878ea00ef523facffec7242d4a045935d491852ccd17068c4",
     "story/assets/moko-think.png": "e63c011190b84cdc3acd0edc1737cde517c068e94cebe772e905f81203306831",
@@ -63,8 +64,8 @@
   },
   "files": {
     "index.json": "3f8869b591923e7be5f1af39c852b648f5350e6770bd1ed1f0d8ac448731320c",
-    "index.html": "3e036700d93a23cb4d0f134972cea8333e142b36dbaf477c87eb2e6953fbed98",
-    "../index.html": "5874c7443e1f464280074a86201e5d698a57282879a17cbdbc4dc31784931686",
+    "index.html": "21513596c2420a34cdbf6e95a3275baaae2c056f37f76fca1720cb271590d609",
+    "../index.html": "a1595da81cb86d755fb0718472c0afbfa8bed2e038e40807200a04a0fabd406c",
     "practice-checks.json": "550a0e5e57f31030b5a36648c8c36ff1f43ced8ca93a5421e981c3a9bc6be4dc",
     "history-intro.json": "9615a391315dcb643af59f1d3ba854fac75e8b7deeb2be01cb98b4497bdc44e0",
     "repository.json": "177591a9bc180bffb263b178ac53157a30dc19043c3297ec5e26f4be24b80bd3",
