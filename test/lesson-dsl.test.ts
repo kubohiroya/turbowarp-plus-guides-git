@@ -204,7 +204,10 @@ test('shared practice blocks and broadcast receivers retain matching references 
 
 test('every SB3 starts on practice blocks beside the stage and keeps its editable source', async () => {
     const build = await readJSON('docs/work/dsl-build-manifest.json');
-    assert.equal(build.artifacts.length, lessons.length + 1);
+    // All four diagram categories launch the same project for a lesson.
+    const projects = [...lessons.map(lesson => lesson.entry.id), course.legacyName];
+    assert.deepEqual(build.artifacts.map(({filename}) => filename).sort(),
+        projects.map(id => id + '-4.0.sb3').sort());
     for (const artifact of build.artifacts) {
         const source = await readFile(path.join(root, artifact.source), 'utf8');
         const bytes = await readFile(path.join(root, 'docs/work', artifact.filename));
