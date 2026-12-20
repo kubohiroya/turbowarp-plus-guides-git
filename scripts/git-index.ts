@@ -12,8 +12,7 @@ const icons = {
     branch: '<circle cx="6" cy="5" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="6" cy="19" r="2.6"/><path d="M6 8v8m0-1c0-5 12-1 12-6"/>',
     book: '<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>',
     panel: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M9 9v11m4-7h5m-5 3h3"/>',
-    question: '<circle cx="12" cy="12" r="9.5"/><path d="M9 9c0-4 6-4 6 0 0 2.7-3 2-3 5m0 3h.01"/>',
-    arrow: '<path d="M4 12h16m-6-6 6 6-6 6"/>'
+    question: '<circle cx="12" cy="12" r="9.5"/><path d="M9 9c0-4 6-4 6 0 0 2.7-3 2-3 5m0 3h.01"/>'
 };
 const icon = (name: keyof typeof icons) =>
     `<svg class="git-icon ${name}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icons[name]}</svg>`;
@@ -46,7 +45,7 @@ const tabScript = `(() => {
     }
     const editor = new URL(location.href).searchParams.get('editor');
     if (editor && ['localhost','127.0.0.1'].includes(location.hostname)) {
-        for (const link of root.querySelectorAll('a[href]')) {
+        for (const link of root.querySelectorAll('.git-details')) {
             const url = new URL(link.href);
             url.searchParams.set('editor',editor);
             link.href = url.href;
@@ -71,21 +70,29 @@ export function unitDiagrams(unit: string) {
     });
 }
 
-function card(ids: string[], item: typeof topics[number]['items'][number]) {
+type LessonLink = {id: string; project: string; href: string};
+
+function card(links: LessonLink[], item: typeof topics[number]['items'][number]) {
     const [unit, scene, title, description, ...captions] = item;
-    const index = ids.indexOf('git-' + unit);
+    const index = links.findIndex(link => link.id === 'git-' + unit);
     if (index < 0) throw new Error('Unknown Git unit ' + unit);
     const number = String(index + 1).padStart(2, '0');
-    // The GIF itself is the figure: it loops with its captions, and clicking it opens the unit.
+    const {project, href} = links[index]!;
+    const launch = `href="${href}" data-project="${escape(project)}" target="_blank" rel="noopener"`;
     return `<li class="git-card" data-scene="${scene}">
-        <h3><a href="#chapter-${number}"><span class="git-number">${number}</span>${escape(title)}<span class="git-open">単元へ${icon('arrow')}</span></a></h3>
+        <div class="git-sub"><span class="git-number">${number}</span>Git</div>
+        <h3>${escape(title)}</h3>
+        <a class="git-gif" ${launch} title="単元を開く" aria-label="${escape(title)}の単元を開く"><img src="${gifPath(scene)}" width="640" height="328" loading="lazy" decoding="async" alt="${escape(title)}の図解：${captions.map(escape).join('→')}"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
         <p>${escape(description)}</p>
-        <a class="git-gif" href="#chapter-${number}" title="単元を開く" aria-label="${escape(title)}の単元を開く"><img src="${gifPath(scene)}" width="640" height="328" loading="lazy" decoding="async" alt="${escape(title)}の図解：${captions.map(escape).join('→')}"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
         <ol hidden>${captions.map(line => `<li>${escape(line)}</li>`).join('')}</ol>
+        <div class="git-links">
+            <a class="git-open" ${launch}>単元${number}を開く ↗</a>
+            <a class="git-details" href="#chapter-${number}" aria-label="単元${number}の説明を読む">説明を読む</a>
+        </div>
     </li>`;
 }
 
-export async function gitIndex(root: string, ids: string[]) {
+export async function gitIndex(root: string, links: LessonLink[]) {
     const gifs = JSON.parse(await readFile(path.join(root, 'scripts/git-gifs.json'), 'utf8'));
     if (gifs.source !== await gifDigest()) throw new Error('図解の変更後は npm run build:git-gifs を実行してください。');
     for (const {items} of topics) {
@@ -95,7 +102,7 @@ export async function gitIndex(root: string, ids: string[]) {
         }
     }
     const panels = topics.map(({name, items}, i) =>
-        `<ul id="git-panel-${i}" class="git-grid" aria-label="${name}">${items.map(item => card(ids, item)).join('\n')}</ul>`);
+        `<ul id="git-panel-${i}" class="git-grid" aria-label="${name}">${items.map(item => card(links, item)).join('\n')}</ul>`);
     const tabs = topics.map(({name, icon: glyph}, i) =>
         `<label><input type="radio" name="git-route" aria-controls="git-panel-${i}" ${i === 0 ? 'checked' : ''}>${icon(glyph)}${name}</label>`);
     for (const file of indexAssets) await copyFile(path.join(root, 'story', file),
