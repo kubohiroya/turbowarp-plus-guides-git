@@ -285,3 +285,18 @@ test('the rally opens directly and its editable sources accompany the complete i
         ...YAML.parse(strFromU8(sources['artwork.k4.yml'])).assets}) as any[]) assert.ok(sources[asset.file], asset.file);
     assert.ok(sources['NOTICE.md'] && sources['LICENSE.MPL-2.0']);
 });
+
+test('snapshot explanation preserves text, named styles and figure when combining units', () => {
+    const lesson = lessons.find(({entry}) => entry.id === 'git-snapshot');
+    assert.ok(lesson);
+    const action = lesson.document.scenes.feature.find(a => a['Pura.say']?.stableId === 'capability')['Pura.say'];
+    assert.equal(action.text.filter(run => run.span).length, 2);
+    assert.equal(action.figure.asset, 'git_snapshot');
+    assert.equal(lesson.manifest.sections[1].steps.find(step => step.id === 'capability').text,
+        '保存は今編集中の作品をファイルに書く操作。コミットは保存された内容をGitの履歴に新しい版として記録する操作だよ。');
+    const {document} = combineCourse(course, lessons);
+    assert.deepEqual(document.inlineStyles, lesson.document.inlineStyles);
+    assert.equal(document.assets.git_snapshot.file, 'lessons/figures/snapshot.svg');
+    const combined = document.scenes['git-snapshot__feature'].find(a => a['Pura.say']?.stableId === 'git-snapshot__capability')['Pura.say'];
+    assert.deepEqual(combined.figure, action.figure);
+});
