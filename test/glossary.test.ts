@@ -46,7 +46,7 @@ test('索引のリンク先が会話・台本のページにある', async () =>
             const action = new RegExp(`<div class="action" id="${ref.line}">[\\s\\S]*?</div>`).exec(script);
             assert.ok(action, `${term.id}: 台本にセリフのアクションがない`);
             assert.match(action[0], /(Pura|Moko)\.say:/);
-            assert.match(action[0], new RegExp(`stableId: ${ref.line}\\n`));
+            assert.match(action[0], new RegExp(`anchor: ${ref.line}\\n`));
         }
     }
     for (const href of index.matchAll(/href="talk-lessons\/index\.html#([\w-]+)"/g)) assert.ok(talk.includes(`id="${href[1]}"`), href[1]);

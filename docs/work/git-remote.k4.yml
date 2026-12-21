@@ -54,19 +54,19 @@ scenes:
   - Moko.say:
       styles:
       - moko
-      stableId: want
+      anchor: want
       text: プラが変更を送ったのに、モコの画面は古いままだ。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: clarify
+      anchor: clarify
       text: "送る操作と受け取る操作は別なんだ。手元の記録と共有先の記録を見分けよう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: answer
+      anchor: answer
       text: "プラが送った記録を、モコは自分で取りに行く必要があるの？"
       waitFor: advance
   - goto: feature
@@ -101,7 +101,7 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: capability
+      anchor: capability
       text:
         - "うん。コミットを共有先に送るのが"
         - span: {text: "push（プッシュ）", style: keyword}
@@ -116,37 +116,37 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: feature-0
+      anchor: feature-0
       text: "fetchするとorigin/mainという目印が更新される。これは最後に取得した共有先mainの位置を表すんだ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: feature-1
+      anchor: feature-1
       text: fetchしたら、手元の作品もすぐ新しくなる？
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: feature-2
+      anchor: feature-2
       text: "fetchだけでは手元のmainや作品は変わらない。pull（プル）は取得した変更を手元へ取り込む操作だよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: remote-diverged
+      anchor: remote-diverged
       text: "モコも違う変更をコミットしていたら、そのまま取り込める？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: remote-diverged-answer
+      anchor: remote-diverged-answer
       text: "履歴が分かれていたら早送りできないね。Plus Editorのpullは早送り可能な場合に限る。外部Gitでも --ff-only を指定して止まることを確認できるよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: how
+      anchor: how
       text: "送る、情報を取る、作品に取り込む。三つを分けて確かめるね。"
       waitFor: advance
   - goto: practice
@@ -181,37 +181,37 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: prepare
+      anchor: prepare
       text: "ZIPを新しく展開してpura・moko・shared.gitを使おう。両コピーはBから始まるよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: practice-0
+      anchor: practice-0
       text: "puraで間隔を50へ変更して保存・コミットし、git push origin main でローカル共有先へ送る。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: practice-1
+      anchor: practice-1
       text: "mokoで git fetch origin。git log --graph --all --oneline でorigin/mainだけが進んだことを確認。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: practice-2
+      anchor: practice-2
       text: "mokoの作業状態を確認し、git pull --ff-only origin main で取り込む。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: practice-3
+      anchor: practice-3
       text: "Plus Editorで作品を開き直し、Gキーで6個・50を確認する。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: practice-4
+      anchor: practice-4
       text: "両方が別々の変更をコミットした場合は安全に止まるか確かめよう。共有先の履歴を上書きする強制pushは行わない。"
       waitFor: advance
   - goto: more
@@ -246,7 +246,7 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: question
+      anchor: question
       text: 'GitHubが5個、手元のコミットが6個、保存しただけの作品が7個なら、正常なpushで何個送られる？
 
         答えを考えてから次へ進もう。'
@@ -254,26 +254,26 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: explanation
+      anchor: explanation
       text: 6個。保存済みでも未コミットの7個は送られない。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: caution-0
+      anchor: caution-0
       text: "接続済みは送信成功と同じではない。共用の練習先だけで実操作し、公開版では外部Gitか模擬演習。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: caution-1
+      anchor: caution-1
       text: "手元が進んでいる（ahead）、共有先が進んでいる（behind）、両方が進んで分かれている（分岐）の三つの図を見て、どの操作が可能か説明しよう。"
       waitFor: advance
   - Moko.setSkin: MokoCelebrate
   - Moko.say:
       styles:
       - moko
-      stableId: takeaway
+      anchor: takeaway
       text: '終了時に確かめること：送信・取得・取り込み後の版を各コピーで確認。
 
         操作できなかった部分は未実施として記録するね。'

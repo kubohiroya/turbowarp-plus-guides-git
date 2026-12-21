@@ -54,19 +54,19 @@
 <div class="action" id="want"><a class="say" href="../index.html#git-history--want">会話で読む</a><span class="ln" id="L54">54</span>  - Moko.say:
 <span class="ln" id="L55">55</span>      styles:
 <span class="ln" id="L56">56</span>      - moko
-<span class="ln" id="L57">57</span>      stableId: want
+<span class="ln" id="L57">57</span>      anchor: want
 <span class="ln" id="L58">58</span>      text: &quot;星の間隔をいつ50にしたのか忘れちゃった。記録はたくさんあるけど、どうやって探すの？&quot;
 <span class="ln" id="L59">59</span>      waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../index.html#git-history--clarify">会話で読む</a><span class="ln" id="L60">60</span>  - Pura.say:
 <span class="ln" id="L61">61</span>      styles:
 <span class="ln" id="L62">62</span>      - pura
-<span class="ln" id="L63">63</span>      stableId: clarify
+<span class="ln" id="L63">63</span>      anchor: clarify
 <span class="ln" id="L64">64</span>      text: &quot;Gitの履歴を開いて、それぞれのコミットの説明や差分を調べよう。&quot;
 <span class="ln" id="L65">65</span>      waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../index.html#git-history--answer">会話で読む</a><span class="ln" id="L66">66</span>  - Moko.say:
 <span class="ln" id="L67">67</span>      styles:
 <span class="ln" id="L68">68</span>      - moko
-<span class="ln" id="L69">69</span>      stableId: answer
+<span class="ln" id="L69">69</span>      anchor: answer
 <span class="ln" id="L70">70</span>      text: &quot;記録を調べるだけなら、今の作品を変更しなくてもいいんだよね？&quot;
 <span class="ln" id="L71">71</span>      waitFor: advance
 </div><span class="ln" id="L72">72</span>  - goto: feature
@@ -101,13 +101,13 @@
 <div class="action" id="capability"><a class="say" href="../index.html#git-history--capability">会話で読む</a><span class="ln" id="L101">101</span>  - Pura.say:
 <span class="ln" id="L102">102</span>      styles:
 <span class="ln" id="L103">103</span>      - pura
-<span class="ln" id="L104">104</span>      stableId: capability
+<span class="ln" id="L104">104</span>      anchor: capability
 <span class="ln" id="L105">105</span>      text: &quot;そう。履歴には一つひとつのコミットが並び、誰が何を記録したかを調べられるよ。&quot;
 <span class="ln" id="L106">106</span>      waitFor: advance
 </div><div class="action" id="feature-0"><a class="say" href="../index.html#git-history--feature-0">会話で読む</a><span class="ln" id="L107">107</span>  - Pura.say:
 <span class="ln" id="L108">108</span>      styles:
 <span class="ln" id="L109">109</span>      - pura
-<span class="ln" id="L110">110</span>      stableId: feature-0
+<span class="ln" id="L110">110</span>      anchor: feature-0
 <span class="ln" id="L111">111</span>      text:
 <span class="ln" id="L112">112</span>        - &quot;コミットには&quot;
 <span class="ln" id="L113">113</span>        - span: {text: &quot;作者&quot;, style: keyword}
@@ -124,31 +124,31 @@
 </div><div class="action" id="feature-1"><a class="say" href="../index.html#git-history--feature-1">会話で読む</a><span class="ln" id="L124">124</span>  - Moko.say:
 <span class="ln" id="L125">125</span>      styles:
 <span class="ln" id="L126">126</span>      - moko
-<span class="ln" id="L127">127</span>      stableId: feature-1
+<span class="ln" id="L127">127</span>      anchor: feature-1
 <span class="ln" id="L128">128</span>      text: &quot;メッセージが「直した」だけだったら、何を直したか分からないな。&quot;
 <span class="ln" id="L129">129</span>      waitFor: advance
 </div><div class="action" id="feature-2"><a class="say" href="../index.html#git-history--feature-2">会話で読む</a><span class="ln" id="L130">130</span>  - Pura.say:
 <span class="ln" id="L131">131</span>      styles:
 <span class="ln" id="L132">132</span>      - pura
-<span class="ln" id="L133">133</span>      stableId: feature-2
+<span class="ln" id="L133">133</span>      anchor: feature-2
 <span class="ln" id="L134">134</span>      text: &quot;親コミットとの差分を読もう。親はその記録の元になった直前のコミットだよ。&quot;
 <span class="ln" id="L135">135</span>      waitFor: advance
 </div><div class="action" id="parent-question"><a class="say" href="../index.html#git-history--parent-question">会話で読む</a><span class="ln" id="L136">136</span>  - Moko.say:
 <span class="ln" id="L137">137</span>      styles:
 <span class="ln" id="L138">138</span>      - moko
-<span class="ln" id="L139">139</span>      stableId: parent-question
+<span class="ln" id="L139">139</span>      anchor: parent-question
 <span class="ln" id="L140">140</span>      text: &quot;AからB、BからCへつながっているから、Cの親がBなんだね。&quot;
 <span class="ln" id="L141">141</span>      waitFor: advance
 </div><div class="action" id="parent-answer"><a class="say" href="../index.html#git-history--parent-answer">会話で読む</a><span class="ln" id="L142">142</span>  - Pura.say:
 <span class="ln" id="L143">143</span>      styles:
 <span class="ln" id="L144">144</span>      - pura
-<span class="ln" id="L145">145</span>      stableId: parent-answer
+<span class="ln" id="L145">145</span>      anchor: parent-answer
 <span class="ln" id="L146">146</span>      text: &quot;そうだね。Cそのものは6個・50の状態、BとCとの差分は間隔60から50への変更だよ。&quot;
 <span class="ln" id="L147">147</span>      waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../index.html#git-history--how">会話で読む</a><span class="ln" id="L148">148</span>  - Moko.say:
 <span class="ln" id="L149">149</span>      styles:
 <span class="ln" id="L150">150</span>      - moko
-<span class="ln" id="L151">151</span>      stableId: how
+<span class="ln" id="L151">151</span>      anchor: how
 <span class="ln" id="L152">152</span>      text: &quot;説明、差分、実行結果を合わせれば、いつ何が変わったか説明できるね。&quot;
 <span class="ln" id="L153">153</span>      waitFor: advance
 </div><span class="ln" id="L154">154</span>  - goto: practice
@@ -183,37 +183,37 @@
 <div class="action" id="prepare"><a class="say" href="../index.html#git-history--prepare">会話で読む</a><span class="ln" id="L183">183</span>  - Pura.say:
 <span class="ln" id="L184">184</span>      styles:
 <span class="ln" id="L185">185</span>      - pura
-<span class="ln" id="L186">186</span>      stableId: prepare
+<span class="ln" id="L186">186</span>      anchor: prepare
 <span class="ln" id="L187">187</span>      text: &quot;第4単元で作ったCまでの履歴を、余計な作業のない練習コピーで開こう。途中からなら練習ZIPの06-historyを使う。A=5個・60、B=6個・60、C=6個・50だよ。&quot;
 <span class="ln" id="L188">188</span>      waitFor: advance
 </div><div class="action" id="practice-0"><a class="say" href="../index.html#git-history--practice-0">会話で読む</a><span class="ln" id="L189">189</span>  - Pura.say:
 <span class="ln" id="L190">190</span>      styles:
 <span class="ln" id="L191">191</span>      - pura
-<span class="ln" id="L192">192</span>      stableId: practice-0
+<span class="ln" id="L192">192</span>      anchor: practice-0
 <span class="ln" id="L193">193</span>      text: &quot;Git履歴を開き、A・B・Cの順序を見よう。最新版はCだね。&quot;
 <span class="ln" id="L194">194</span>      waitFor: advance
 </div><div class="action" id="practice-1"><a class="say" href="../index.html#git-history--practice-1">会話で読む</a><span class="ln" id="L195">195</span>  - Moko.say:
 <span class="ln" id="L196">196</span>      styles:
 <span class="ln" id="L197">197</span>      - moko
-<span class="ln" id="L198">198</span>      stableId: practice-1
+<span class="ln" id="L198">198</span>      anchor: practice-1
 <span class="ln" id="L199">199</span>      text: &quot;BとCを選び、それぞれのID・メッセージ・作者を読む。&quot;
 <span class="ln" id="L200">200</span>      waitFor: advance
 </div><div class="action" id="practice-2"><a class="say" href="../index.html#git-history--practice-2">会話で読む</a><span class="ln" id="L201">201</span>  - Pura.say:
 <span class="ln" id="L202">202</span>      styles:
 <span class="ln" id="L203">203</span>      - pura
-<span class="ln" id="L204">204</span>      stableId: practice-2
+<span class="ln" id="L204">204</span>      anchor: practice-2
 <span class="ln" id="L205">205</span>      text: &quot;BはAとの差分、CはBとの差分を調べる。どちらが個数の変更で、どちらが間隔の変更かな？&quot;
 <span class="ln" id="L206">206</span>      waitFor: advance
 </div><div class="action" id="practice-3"><a class="say" href="../index.html#git-history--practice-3">会話で読む</a><span class="ln" id="L207">207</span>  - Moko.say:
 <span class="ln" id="L208">208</span>      styles:
 <span class="ln" id="L209">209</span>      - moko
-<span class="ln" id="L210">210</span>      stableId: practice-3
+<span class="ln" id="L210">210</span>      anchor: practice-3
 <span class="ln" id="L211">211</span>      text: &quot;「この版を開く」でBとCを別プレイヤー（編集せずに動かして見る画面）に開き、Gキーのコードを実行して6個・60と6個・50を比べよう。&quot;
 <span class="ln" id="L212">212</span>      waitFor: advance
 </div><div class="action" id="practice-4"><a class="say" href="../index.html#git-history--practice-4">会話で読む</a><span class="ln" id="L213">213</span>  - Pura.say:
 <span class="ln" id="L214">214</span>      styles:
 <span class="ln" id="L215">215</span>      - pura
-<span class="ln" id="L216">216</span>      stableId: practice-4
+<span class="ln" id="L216">216</span>      anchor: practice-4
 <span class="ln" id="L217">217</span>      text: &quot;プレイヤーを閉じたら、元の作品はCのままで、履歴の最新のコミットも変わっていないか確かめる。&quot;
 <span class="ln" id="L218">218</span>      waitFor: advance
 </div><span class="ln" id="L219">219</span>  - goto: more
@@ -248,7 +248,7 @@
 <div class="action" id="question"><a class="say" href="../index.html#git-history--question">会話で読む</a><span class="ln" id="L248">248</span>  - Pura.say:
 <span class="ln" id="L249">249</span>      styles:
 <span class="ln" id="L250">250</span>      - pura
-<span class="ln" id="L251">251</span>      stableId: question
+<span class="ln" id="L251">251</span>      anchor: question
 <span class="ln" id="L252">252</span>      text: '間隔を変えたのはA、B、Cのどれ？根拠を二つ示して。
 </div><span class="ln" id="L253">253</span>
 <span class="ln" id="L254">254</span>        答えを考えてから次へ進もう。'
@@ -256,26 +256,26 @@
 <div class="action" id="explanation"><a class="say" href="../index.html#git-history--explanation">会話で読む</a><span class="ln" id="L256">256</span>  - Pura.say:
 <span class="ln" id="L257">257</span>      styles:
 <span class="ln" id="L258">258</span>      - pura
-<span class="ln" id="L259">259</span>      stableId: explanation
+<span class="ln" id="L259">259</span>      anchor: explanation
 <span class="ln" id="L260">260</span>      text: C。親Bからの差分で60→50を確認でき、Cを実行した結果も50になる。
 <span class="ln" id="L261">261</span>      waitFor: advance
 </div><div class="action" id="caution-0"><a class="say" href="../index.html#git-history--caution-0">会話で読む</a><span class="ln" id="L262">262</span>  - Pura.say:
 <span class="ln" id="L263">263</span>      styles:
 <span class="ln" id="L264">264</span>      - pura
-<span class="ln" id="L265">265</span>      stableId: caution-0
+<span class="ln" id="L265">265</span>      anchor: caution-0
 <span class="ln" id="L266">266</span>      text: &quot;昔の版を見るだけなら記録を増やさない。復元とは昔の内容を新しいコミットとして記録する操作で、次の単元で試すよ。&quot;
 <span class="ln" id="L267">267</span>      waitFor: advance
 </div><div class="action" id="caution-1"><a class="say" href="../index.html#git-history--caution-1">会話で読む</a><span class="ln" id="L268">268</span>  - Moko.say:
 <span class="ln" id="L269">269</span>      styles:
 <span class="ln" id="L270">270</span>      - moko
-<span class="ln" id="L271">271</span>      stableId: caution-1
+<span class="ln" id="L271">271</span>      anchor: caution-1
 <span class="ln" id="L272">272</span>      text: &quot;外部Gitなら git log --oneline --graph --all と git show で同じ履歴を調べられるよ。&quot;
 <span class="ln" id="L273">273</span>      waitFor: advance
 </div><span class="ln" id="L274">274</span>  - Moko.setSkin: MokoCelebrate
 <div class="action" id="takeaway"><a class="say" href="../index.html#git-history--takeaway">会話で読む</a><span class="ln" id="L275">275</span>  - Moko.say:
 <span class="ln" id="L276">276</span>      styles:
 <span class="ln" id="L277">277</span>      - moko
-<span class="ln" id="L278">278</span>      stableId: takeaway
+<span class="ln" id="L278">278</span>      anchor: takeaway
 <span class="ln" id="L279">279</span>      text: &quot;BとCを比較したけど、今の作品と履歴は変えなかったよ。できなければ実技は未実施と記録するね。&quot;
 <span class="ln" id="L280">280</span>      waitFor: advance
 </div><span class="ln" id="L281">281</span>bubbleStyles:

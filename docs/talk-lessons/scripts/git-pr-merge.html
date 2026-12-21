@@ -54,19 +54,19 @@
 <div class="action" id="want"><a class="say" href="../index.html#git-pr-merge--want">会話で読む</a><span class="ln" id="L54">54</span>  - Moko.say:
 <span class="ln" id="L55">55</span>      styles:
 <span class="ln" id="L56">56</span>      - moko
-<span class="ln" id="L57">57</span>      stableId: want
+<span class="ln" id="L57">57</span>      anchor: want
 <span class="ln" id="L58">58</span>      text: レビューはOKだったけど、自動検査の結果が赤だ。マージしていいかな？
 <span class="ln" id="L59">59</span>      waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../index.html#git-pr-merge--clarify">会話で読む</a><span class="ln" id="L60">60</span>  - Pura.say:
 <span class="ln" id="L61">61</span>      styles:
 <span class="ln" id="L62">62</span>      - pura
-<span class="ln" id="L63">63</span>      stableId: clarify
+<span class="ln" id="L63">63</span>      anchor: clarify
 <span class="ln" id="L64">64</span>      text: &quot;待って。CI（シーアイ）という自動検査が失敗しているんだね。まず何が失敗したか読もう。&quot;
 <span class="ln" id="L65">65</span>      waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../index.html#git-pr-merge--answer">会話で読む</a><span class="ln" id="L66">66</span>  - Moko.say:
 <span class="ln" id="L67">67</span>      styles:
 <span class="ln" id="L68">68</span>      - moko
-<span class="ln" id="L69">69</span>      stableId: answer
+<span class="ln" id="L69">69</span>      anchor: answer
 <span class="ln" id="L70">70</span>      text: &quot;レビューと自動検査の両方を見る必要があるの？&quot;
 <span class="ln" id="L71">71</span>      waitFor: advance
 </div><span class="ln" id="L72">72</span>  - goto: feature
@@ -101,25 +101,25 @@
 <div class="action" id="capability"><a class="say" href="../index.html#git-pr-merge--capability">会話で読む</a><span class="ln" id="L101">101</span>  - Pura.say:
 <span class="ln" id="L102">102</span>      styles:
 <span class="ln" id="L103">103</span>      - pura
-<span class="ln" id="L104">104</span>      stableId: capability
+<span class="ln" id="L104">104</span>      anchor: capability
 <span class="ln" id="L105">105</span>      text: &quot;うん。CIは変更のたびに決められた検査を実行する仕組み。レビューとは違う視点で問題を見つけるよ。&quot;
 <span class="ln" id="L106">106</span>      waitFor: advance
 </div><div class="action" id="feature-0"><a class="say" href="../index.html#git-pr-merge--feature-0">会話で読む</a><span class="ln" id="L107">107</span>  - Pura.say:
 <span class="ln" id="L108">108</span>      styles:
 <span class="ln" id="L109">109</span>      - pura
-<span class="ln" id="L110">110</span>      stableId: feature-0
+<span class="ln" id="L110">110</span>      anchor: feature-0
 <span class="ln" id="L111">111</span>      text: &quot;失敗の理由を読んで修正し、最新のコミットに対する検査とレビューを確認する。緑でも実際の遊びやすさまでは保証しない。&quot;
 <span class="ln" id="L112">112</span>      waitFor: advance
 </div><div class="action" id="feature-1"><a class="say" href="../index.html#git-pr-merge--feature-1">会話で読む</a><span class="ln" id="L113">113</span>  - Moko.say:
 <span class="ln" id="L114">114</span>      styles:
 <span class="ln" id="L115">115</span>      - moko
-<span class="ln" id="L116">116</span>      stableId: feature-1
+<span class="ln" id="L116">116</span>      anchor: feature-1
 <span class="ln" id="L117">117</span>      text: スカッシュしてマージは普通のマージと同じなの？
 <span class="ln" id="L118">118</span>      waitFor: advance
 </div><div class="action" id="feature-2"><a class="say" href="../index.html#git-pr-merge--feature-2">会話で読む</a><span class="ln" id="L119">119</span>  - Pura.say:
 <span class="ln" id="L120">120</span>      styles:
 <span class="ln" id="L121">121</span>      - pura
-<span class="ln" id="L122">122</span>      stableId: feature-2
+<span class="ln" id="L122">122</span>      anchor: feature-2
 <span class="ln" id="L123">123</span>      text:
 <span class="ln" id="L124">124</span>        - span: {text: &quot;スカッシュマージ&quot;, style: keyword}
 <span class="ln" id="L125">125</span>        - &quot;は提案の変更を&quot;
@@ -133,19 +133,19 @@
 </div><div class="action" id="ci-missing"><a class="say" href="../index.html#git-pr-merge--ci-missing">会話で読む</a><span class="ln" id="L133">133</span>  - Moko.say:
 <span class="ln" id="L134">134</span>      styles:
 <span class="ln" id="L135">135</span>      - moko
-<span class="ln" id="L136">136</span>      stableId: ci-missing
+<span class="ln" id="L136">136</span>      anchor: ci-missing
 <span class="ln" id="L137">137</span>      text: &quot;検査が表示されないのは、検査に合格したということ？&quot;
 <span class="ln" id="L138">138</span>      waitFor: advance
 </div><div class="action" id="ci-missing-answer"><a class="say" href="../index.html#git-pr-merge--ci-missing-answer">会話で読む</a><span class="ln" id="L139">139</span>  - Pura.say:
 <span class="ln" id="L140">140</span>      styles:
 <span class="ln" id="L141">141</span>      - pura
-<span class="ln" id="L142">142</span>      stableId: ci-missing-answer
+<span class="ln" id="L142">142</span>      anchor: ci-missing-answer
 <span class="ln" id="L143">143</span>      text: &quot;違うよ。検査が設定されていない場合もある。必要な検査とルールを確かめよう。&quot;
 <span class="ln" id="L144">144</span>      waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../index.html#git-pr-merge--how">会話で読む</a><span class="ln" id="L145">145</span>  - Moko.say:
 <span class="ln" id="L146">146</span>      styles:
 <span class="ln" id="L147">147</span>      - moko
-<span class="ln" id="L148">148</span>      stableId: how
+<span class="ln" id="L148">148</span>      anchor: how
 <span class="ln" id="L149">149</span>      text: &quot;マージが済んでも、二人の手元にはまだ古い版があるかもしれないね。&quot;
 <span class="ln" id="L150">150</span>      waitFor: advance
 </div><span class="ln" id="L151">151</span>  - goto: practice
@@ -180,37 +180,37 @@
 <div class="action" id="prepare"><a class="say" href="../index.html#git-pr-merge--prepare">会話で読む</a><span class="ln" id="L180">180</span>  - Pura.say:
 <span class="ln" id="L181">181</span>      styles:
 <span class="ln" id="L182">182</span>      - pura
-<span class="ln" id="L183">183</span>      stableId: prepare
+<span class="ln" id="L183">183</span>      anchor: prepare
 <span class="ln" id="L184">184</span>      text: &quot;練習ガイドの模擬PRの続きで、検査失敗、未設定、成功の違いを確認しよう。&quot;
 <span class="ln" id="L185">185</span>      waitFor: advance
 </div><div class="action" id="practice-0"><a class="say" href="../index.html#git-pr-merge--practice-0">会話で読む</a><span class="ln" id="L186">186</span>  - Pura.say:
 <span class="ln" id="L187">187</span>      styles:
 <span class="ln" id="L188">188</span>      - pura
-<span class="ln" id="L189">189</span>      stableId: practice-0
+<span class="ln" id="L189">189</span>      anchor: practice-0
 <span class="ln" id="L190">190</span>      text: &quot;最新の差分・取り込み先・レビュー・検査結果を読み、マージできる条件を挙げる。&quot;
 <span class="ln" id="L191">191</span>      waitFor: advance
 </div><div class="action" id="practice-1"><a class="say" href="../index.html#git-pr-merge--practice-1">会話で読む</a><span class="ln" id="L192">192</span>  - Moko.say:
 <span class="ln" id="L193">193</span>      styles:
 <span class="ln" id="L194">194</span>      - moko
-<span class="ln" id="L195">195</span>      stableId: practice-1
+<span class="ln" id="L195">195</span>      anchor: practice-1
 <span class="ln" id="L196">196</span>      text: &quot;検査が失敗している版は見送り、修正版の検査と再レビューを確認する。&quot;
 <span class="ln" id="L197">197</span>      waitFor: advance
 </div><div class="action" id="practice-2"><a class="say" href="../index.html#git-pr-merge--practice-2">会話で読む</a><span class="ln" id="L198">198</span>  - Pura.say:
 <span class="ln" id="L199">199</span>      styles:
 <span class="ln" id="L200">200</span>      - pura
-<span class="ln" id="L201">201</span>      stableId: practice-2
+<span class="ln" id="L201">201</span>      anchor: practice-2
 <span class="ln" id="L202">202</span>      text: &quot;許可された練習PRでのみマージ。スカッシュならmainに新しい一つのコミットができる。&quot;
 <span class="ln" id="L203">203</span>      waitFor: advance
 </div><div class="action" id="practice-3"><a class="say" href="../index.html#git-pr-merge--practice-3">会話で読む</a><span class="ln" id="L204">204</span>  - Moko.say:
 <span class="ln" id="L205">205</span>      styles:
 <span class="ln" id="L206">206</span>      - moko
-<span class="ln" id="L207">207</span>      stableId: practice-3
+<span class="ln" id="L207">207</span>      anchor: practice-3
 <span class="ln" id="L208">208</span>      text: &quot;二人がmainへ切り替え、fetch・pullして新しい版を取得し、作品を再読込する。&quot;
 <span class="ln" id="L209">209</span>      waitFor: advance
 </div><div class="action" id="practice-4"><a class="say" href="../index.html#git-pr-merge--practice-4">会話で読む</a><span class="ln" id="L210">210</span>  - Pura.say:
 <span class="ln" id="L211">211</span>      styles:
 <span class="ln" id="L212">212</span>      - pura
-<span class="ln" id="L213">213</span>      stableId: practice-4
+<span class="ln" id="L213">213</span>      anchor: practice-4
 <span class="ln" id="L214">214</span>      text: &quot;個数・間隔・背景を確認してから、不要な作業ブランチを片づける。模擬は実PR未実施と記録しよう。&quot;
 <span class="ln" id="L215">215</span>      waitFor: advance
 </div><span class="ln" id="L216">216</span>  - goto: more
@@ -245,7 +245,7 @@
 <div class="action" id="question"><a class="say" href="../index.html#git-pr-merge--question">会話で読む</a><span class="ln" id="L245">245</span>  - Pura.say:
 <span class="ln" id="L246">246</span>      styles:
 <span class="ln" id="L247">247</span>      - pura
-<span class="ln" id="L248">248</span>      stableId: question
+<span class="ln" id="L248">248</span>      anchor: question
 <span class="ln" id="L249">249</span>      text: 'GitHubでマージ済みと表示されたのに手元の画面は古い。何を確かめる？
 </div><span class="ln" id="L250">250</span>
 <span class="ln" id="L251">251</span>        答えを考えてから次へ進もう。'
@@ -253,26 +253,26 @@
 <div class="action" id="explanation"><a class="say" href="../index.html#git-pr-merge--explanation">会話で読む</a><span class="ln" id="L253">253</span>  - Pura.say:
 <span class="ln" id="L254">254</span>      styles:
 <span class="ln" id="L255">255</span>      - pura
-<span class="ln" id="L256">256</span>      stableId: explanation
+<span class="ln" id="L256">256</span>      anchor: explanation
 <span class="ln" id="L257">257</span>      text: 共有先main、手元main、エディターが開いている版を区別して同期・再読込する。
 <span class="ln" id="L258">258</span>      waitFor: advance
 </div><div class="action" id="caution-0"><a class="say" href="../index.html#git-pr-merge--caution-0">会話で読む</a><span class="ln" id="L259">259</span>  - Pura.say:
 <span class="ln" id="L260">260</span>      styles:
 <span class="ln" id="L261">261</span>      - pura
-<span class="ln" id="L262">262</span>      stableId: caution-0
+<span class="ln" id="L262">262</span>      anchor: caution-0
 <span class="ln" id="L263">263</span>      text: 競合や必要な検査の失敗があればマージしない。実際に操作できない場合は図で確認して未実施を記録する。
 <span class="ln" id="L264">264</span>      waitFor: advance
 </div><div class="action" id="caution-1"><a class="say" href="../index.html#git-pr-merge--caution-1">会話で読む</a><span class="ln" id="L265">265</span>  - Moko.say:
 <span class="ln" id="L266">266</span>      styles:
 <span class="ln" id="L267">267</span>      - moko
-<span class="ln" id="L268">268</span>      stableId: caution-1
+<span class="ln" id="L268">268</span>      anchor: caution-1
 <span class="ln" id="L269">269</span>      text: 統合したコミットIDと期待した動作を相手に説明しよう。
 <span class="ln" id="L270">270</span>      waitFor: advance
 </div><span class="ln" id="L271">271</span>  - Moko.setSkin: MokoCelebrate
 <div class="action" id="takeaway"><a class="say" href="../index.html#git-pr-merge--takeaway">会話で読む</a><span class="ln" id="L272">272</span>  - Moko.say:
 <span class="ln" id="L273">273</span>      styles:
 <span class="ln" id="L274">274</span>      - moko
-<span class="ln" id="L275">275</span>      stableId: takeaway
+<span class="ln" id="L275">275</span>      anchor: takeaway
 <span class="ln" id="L276">276</span>      text: '終了時に確かめること：マージ済み、両コピーのmainと作品が一致。
 </div><span class="ln" id="L277">277</span>
 <span class="ln" id="L278">278</span>        操作できなかった部分は未実施として記録するね。'

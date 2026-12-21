@@ -54,19 +54,19 @@
 <div class="action" id="want"><a class="say" href="../index.html#git-history-intro--want">会話で読む</a><span class="ln" id="L54">54</span>  - Moko.say:
 <span class="ln" id="L55">55</span>      styles:
 <span class="ln" id="L56">56</span>      - moko
-<span class="ln" id="L57">57</span>      stableId: want
+<span class="ln" id="L57">57</span>      anchor: want
 <span class="ln" id="L58">58</span>      text: &quot;自分でA、B、Cの履歴を作ったね。昨日の星5個の作品を動かして、もう一度その内容に戻したい！&quot;
 <span class="ln" id="L59">59</span>      waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../index.html#git-history-intro--clarify">会話で読む</a><span class="ln" id="L60">60</span>  - Pura.say:
 <span class="ln" id="L61">61</span>      styles:
 <span class="ln" id="L62">62</span>      - pura
-<span class="ln" id="L63">63</span>      stableId: clarify
+<span class="ln" id="L63">63</span>      anchor: clarify
 <span class="ln" id="L64">64</span>      text: &quot;第5単元で履歴を調べたよね。今度は過去版を実行してから、その内容を新しい記録として復元しよう。&quot;
 <span class="ln" id="L65">65</span>      waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../index.html#git-history-intro--answer">会話で読む</a><span class="ln" id="L66">66</span>  - Moko.say:
 <span class="ln" id="L67">67</span>      styles:
 <span class="ln" id="L68">68</span>      - moko
-<span class="ln" id="L69">69</span>      stableId: answer
+<span class="ln" id="L69">69</span>      anchor: answer
 <span class="ln" id="L70">70</span>      text: &quot;昨日の版を開くだけと、本当に戻すのとではどう違うのかな？&quot;
 <span class="ln" id="L71">71</span>      waitFor: advance
 </div><span class="ln" id="L72">72</span>  - goto: feature
@@ -101,13 +101,13 @@
 <div class="action" id="capability"><a class="say" href="../index.html#git-history-intro--capability">会話で読む</a><span class="ln" id="L101">101</span>  - Pura.say:
 <span class="ln" id="L102">102</span>      styles:
 <span class="ln" id="L103">103</span>      - pura
-<span class="ln" id="L104">104</span>      stableId: capability
+<span class="ln" id="L104">104</span>      anchor: capability
 <span class="ln" id="L105">105</span>      text: A・B・Cの履歴があるね。今の作品はCで、星は6個・間隔50だよ。まず昔のAを別の画面で見てみよう。
 <span class="ln" id="L106">106</span>      waitFor: advance
 </div><div class="action" id="feature-0"><a class="say" href="../index.html#git-history-intro--feature-0">会話で読む</a><span class="ln" id="L107">107</span>  - Pura.say:
 <span class="ln" id="L108">108</span>      styles:
 <span class="ln" id="L109">109</span>      - pura
-<span class="ln" id="L110">110</span>      stableId: feature-0
+<span class="ln" id="L110">110</span>      anchor: feature-0
 <span class="ln" id="L111">111</span>      text:
 <span class="ln" id="L112">112</span>        - &quot;過去の版を開いても&quot;
 <span class="ln" id="L113">113</span>        - span: {text: &quot;現在のコミットC&quot;, style: keyword}
@@ -122,25 +122,25 @@
 </div><div class="action" id="feature-1"><a class="say" href="../index.html#git-history-intro--feature-1">会話で読む</a><span class="ln" id="L122">122</span>  - Moko.say:
 <span class="ln" id="L123">123</span>      styles:
 <span class="ln" id="L124">124</span>      - moko
-<span class="ln" id="L125">125</span>      stableId: feature-1
+<span class="ln" id="L125">125</span>      anchor: feature-1
 <span class="ln" id="L126">126</span>      text: Aでは星が5個、Cでは6個だね。Aを開いたら今のCまで5個に変わるの？
 <span class="ln" id="L127">127</span>      waitFor: advance
 </div><div class="action" id="feature-2"><a class="say" href="../index.html#git-history-intro--feature-2">会話で読む</a><span class="ln" id="L128">128</span>  - Pura.say:
 <span class="ln" id="L129">129</span>      styles:
 <span class="ln" id="L130">130</span>      - pura
-<span class="ln" id="L131">131</span>      stableId: feature-2
+<span class="ln" id="L131">131</span>      anchor: feature-2
 <span class="ln" id="L132">132</span>      text: 「この版を開く」なら、作品を動かして見るための別の画面（プレイヤー）で開くだけ。今の作品は変わらないよ。
 <span class="ln" id="L133">133</span>      waitFor: advance
 </div><div class="action" id="feature-restore"><a class="say" href="../index.html#git-history-intro--feature-restore">会話で読む</a><span class="ln" id="L134">134</span>  - Pura.say:
 <span class="ln" id="L135">135</span>      styles:
 <span class="ln" id="L136">136</span>      - pura
-<span class="ln" id="L137">137</span>      stableId: feature-restore
+<span class="ln" id="L137">137</span>      anchor: feature-restore
 <span class="ln" id="L138">138</span>      text: 「この版に戻す…」なら、昔の内容に戻したことを新しいコミットとして記録するよ。昨日と今日の記録も残るんだ。
 <span class="ln" id="L139">139</span>      waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../index.html#git-history-intro--how">会話で読む</a><span class="ln" id="L140">140</span>  - Moko.say:
 <span class="ln" id="L141">141</span>      styles:
 <span class="ln" id="L142">142</span>      - moko
-<span class="ln" id="L143">143</span>      stableId: how
+<span class="ln" id="L143">143</span>      anchor: how
 <span class="ln" id="L144">144</span>      text: 自分でも試して、予想と同じか確かめたい！
 <span class="ln" id="L145">145</span>      waitFor: advance
 </div><span class="ln" id="L146">146</span>  - goto: practice
@@ -175,37 +175,37 @@
 <div class="action" id="prepare"><a class="say" href="../index.html#git-history-intro--prepare">会話で読む</a><span class="ln" id="L175">175</span>  - Pura.say:
 <span class="ln" id="L176">176</span>      styles:
 <span class="ln" id="L177">177</span>      - pura
-<span class="ln" id="L178">178</span>      stableId: prepare
+<span class="ln" id="L178">178</span>      anchor: prepare
 <span class="ln" id="L179">179</span>      text: 練習の開始状態：A=5個・60、B=6個・60、C=6個・50の練習履歴。作品は必ず複製し、会話と実際の操作を区別しよう。
 <span class="ln" id="L180">180</span>      waitFor: advance
 </div><div class="action" id="practice-0"><a class="say" href="../index.html#git-history-intro--practice-0">会話で読む</a><span class="ln" id="L181">181</span>  - Pura.say:
 <span class="ln" id="L182">182</span>      styles:
 <span class="ln" id="L183">183</span>      - pura
-<span class="ln" id="L184">184</span>      stableId: practice-0
+<span class="ln" id="L184">184</span>      anchor: practice-0
 <span class="ln" id="L185">185</span>      text: 自分で作ったA・B・Cの練習履歴を使おう。途中から始めるなら練習ZIPの06-historyを新しく展開して開く。余計な編集が残っていないことを確かめてね。
 <span class="ln" id="L186">186</span>      waitFor: advance
 </div><div class="action" id="practice-1"><a class="say" href="../index.html#git-history-intro--practice-1">会話で読む</a><span class="ln" id="L187">187</span>  - Moko.say:
 <span class="ln" id="L188">188</span>      styles:
 <span class="ln" id="L189">189</span>      - moko
-<span class="ln" id="L190">190</span>      stableId: practice-1
+<span class="ln" id="L190">190</span>      anchor: practice-1
 <span class="ln" id="L191">191</span>      text: Git履歴でAを選び「この版を開く」。Gキーで5個・間隔60を確認し、停止して閉じ、Cの6個・間隔50が残っているか確かめよう。
 <span class="ln" id="L192">192</span>      waitFor: advance
 </div><div class="action" id="practice-2"><a class="say" href="../index.html#git-history-intro--practice-2">会話で読む</a><span class="ln" id="L193">193</span>  - Pura.say:
 <span class="ln" id="L194">194</span>      styles:
 <span class="ln" id="L195">195</span>      - pura
-<span class="ln" id="L196">196</span>      stableId: practice-2
+<span class="ln" id="L196">196</span>      anchor: practice-2
 <span class="ln" id="L197">197</span>      text: 練習コピーでAの「この版に戻す…」を開こう。対象の追加・変更・削除を読み、今の作業を失わないか確認して、一度キャンセルしよう。
 <span class="ln" id="L198">198</span>      waitFor: advance
 </div><div class="action" id="practice-3"><a class="say" href="../index.html#git-history-intro--practice-3">会話で読む</a><span class="ln" id="L199">199</span>  - Moko.say:
 <span class="ln" id="L200">200</span>      styles:
 <span class="ln" id="L201">201</span>      - moko
-<span class="ln" id="L202">202</span>      stableId: practice-3
+<span class="ln" id="L202">202</span>      anchor: practice-3
 <span class="ln" id="L203">203</span>      text: 問題がなければ再度開き「復元してコミット」。作品を再読込して5個に戻ったか見よう。
 <span class="ln" id="L204">204</span>      waitFor: advance
 </div><div class="action" id="practice-4"><a class="say" href="../index.html#git-history-intro--practice-4">会話で読む</a><span class="ln" id="L205">205</span>  - Pura.say:
 <span class="ln" id="L206">206</span>      styles:
 <span class="ln" id="L207">207</span>      - pura
-<span class="ln" id="L208">208</span>      stableId: practice-4
+<span class="ln" id="L208">208</span>      anchor: practice-4
 <span class="ln" id="L209">209</span>      text: 履歴がA→B→C→Rになり、Cも開けるか確かめるね。復元は通常起動で使える。
 <span class="ln" id="L210">210</span>      waitFor: advance
 </div><span class="ln" id="L211">211</span>  - goto: more
@@ -240,7 +240,7 @@
 <div class="action" id="question"><a class="say" href="../index.html#git-history-intro--question">会話で読む</a><span class="ln" id="L240">240</span>  - Pura.say:
 <span class="ln" id="L241">241</span>      styles:
 <span class="ln" id="L242">242</span>      - pura
-<span class="ln" id="L243">243</span>      stableId: question
+<span class="ln" id="L243">243</span>      anchor: question
 <span class="ln" id="L244">244</span>      text: 'Aを閲覧しただけのときと、復元した後では、現在の作品と履歴はどう違う？
 </div><span class="ln" id="L245">245</span>
 <span class="ln" id="L246">246</span>        答えを考えてから次へ進もう。'
@@ -248,26 +248,26 @@
 <div class="action" id="explanation"><a class="say" href="../index.html#git-history-intro--explanation">会話で読む</a><span class="ln" id="L248">248</span>  - Pura.say:
 <span class="ln" id="L249">249</span>      styles:
 <span class="ln" id="L250">250</span>      - pura
-<span class="ln" id="L251">251</span>      stableId: explanation
+<span class="ln" id="L251">251</span>      anchor: explanation
 <span class="ln" id="L252">252</span>      text: 閲覧ではCのまま。復元では新しいRができ、A・B・Cは消えない。共有先へも自動送信しない。
 <span class="ln" id="L253">253</span>      waitFor: advance
 </div><div class="action" id="caution-0"><a class="say" href="../index.html#git-history-intro--caution-0">会話で読む</a><span class="ln" id="L254">254</span>  - Pura.say:
 <span class="ln" id="L255">255</span>      styles:
 <span class="ln" id="L256">256</span>      - pura
-<span class="ln" id="L257">257</span>      stableId: caution-0
+<span class="ln" id="L257">257</span>      anchor: caution-0
 <span class="ln" id="L258">258</span>      text: 実際の復元は本人の確認が必要。対応しない環境なら図解を読み、実技は未実施としておこう。Gitの履歴は作品と同じ端末にあるから、端末が壊れると一緒に失われる。バックアップの代わりにはならないよ。
 <span class="ln" id="L259">259</span>      waitFor: advance
 </div><div class="action" id="caution-1"><a class="say" href="../index.html#git-history-intro--caution-1">会話で読む</a><span class="ln" id="L260">260</span>  - Moko.say:
 <span class="ln" id="L261">261</span>      styles:
 <span class="ln" id="L262">262</span>      - moko
-<span class="ln" id="L263">263</span>      stableId: caution-1
+<span class="ln" id="L263">263</span>      anchor: caution-1
 <span class="ln" id="L264">264</span>      text: RからCを閲覧し、どちらの版が現在の作業先か説明してね。次は未保存などの場合も含め、安全な戻し方を学ぼう。
 <span class="ln" id="L265">265</span>      waitFor: advance
 </div><span class="ln" id="L266">266</span>  - Moko.setSkin: MokoCelebrate
 <div class="action" id="takeaway"><a class="say" href="../index.html#git-history-intro--takeaway">会話で読む</a><span class="ln" id="L267">267</span>  - Moko.say:
 <span class="ln" id="L268">268</span>      styles:
 <span class="ln" id="L269">269</span>      - moko
-<span class="ln" id="L270">270</span>      stableId: takeaway
+<span class="ln" id="L270">270</span>      anchor: takeaway
 <span class="ln" id="L271">271</span>      text: '終了時に確かめること：Cの後に新しいコミットRで5個・間隔60。A・B・Cは残る。
 </div><span class="ln" id="L272">272</span>
 <span class="ln" id="L273">273</span>        操作できなかった部分は未実施として記録するね。'

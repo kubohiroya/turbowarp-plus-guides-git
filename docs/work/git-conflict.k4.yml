@@ -54,19 +54,19 @@ scenes:
   - Moko.say:
       styles:
       - moko
-      stableId: want
+      anchor: want
       text: プラは星を7個に、モコは8個にした。二人とも同じ数値を変えちゃった。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: clarify
+      anchor: clarify
       text: "同じ個数の設定を別々の値に変えると、Gitはどちらが正しいか判断できないね。これが競合（conflict）だよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: answer
+      anchor: answer
       text: "Gitに答えを決めてもらうのではなく、二人で相談するの？"
       waitFor: advance
   - goto: feature
@@ -101,13 +101,13 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: capability
+      anchor: capability
       text: "うん。競合は失敗というより、人間が判断する必要があるという合図なんだ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: feature-0
+      anchor: feature-0
       text:
         - span: {text: "共通のB", style: keyword}
         - "では6個。"
@@ -123,31 +123,31 @@ scenes:
   - Moko.say:
       styles:
       - moko
-      stableId: feature-1
+      anchor: feature-1
       text: 片方の値を選ぶだけで終わりにしていい？
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: feature-2
+      anchor: feature-2
       text: "プラは難しくしすぎないために7個、モコは長く遊べるよう8個にしたとしよう。両方の意図を確かめてから合意しよう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: conflict-abort
+      anchor: conflict-abort
       text: "相談がまとまらなかったら？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: conflict-abort-answer
+      anchor: conflict-abort-answer
       text: "マージを中止して開始前に戻せるよ。ファイルに書き込まれる競合の印（<<<<<<< など）だけを無理に消したり、理由もなく片方を捨てたりしないでね。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: how
+      anchor: how
       text: "7個で試してみよう。でもうまくいかなかったら、マージを中止できるんだね。"
       waitFor: advance
   - goto: practice
@@ -182,37 +182,37 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: prepare
+      anchor: prepare
       text: "ZIPの10-conflictを使い捨てコピーとして開く。ここは外部Gitで実習するよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: practice-0
+      anchor: practice-0
       text: "mainで git merge experiment を実行。git status で競合中の project.source.json を確認。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: practice-1
+      anchor: practice-1
       text: "共通B・main・experimentの個数を比べ、どの理由で7個または8個にしたか話す。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: practice-2
+      anchor: practice-2
       text: "今回は7個に合意したとする。練習限定で git restore --source=HEAD -- project.source.json としてmainの内容を採用。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: practice-3
+      anchor: practice-3
       text: "git add project.source.json、git commit で記録。中止を試すなら解消前に git merge --abort を使う。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: practice-4
+      anchor: practice-4
       text: "7個・60、二つの親、競合が残っていないことを確認。Plus Editorで開いてGキーでも試そう。"
       waitFor: advance
   - goto: more
@@ -247,7 +247,7 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: question
+      anchor: question
       text: '競合の印が消えたら、作品は必ず正しい？
 
         答えを考えてから次へ進もう。'
@@ -255,26 +255,26 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: explanation
+      anchor: explanation
       text: いいえ。両方の目的を満たし、実際に動くかまで確認する。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: caution-0
+      anchor: caution-0
       text: "競合を中止しやり直す選択もある。ours（自分の側）とtheirs（相手の側）は、操作によって指す側が変わるので、名前だけで決めない。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: caution-1
+      anchor: caution-1
       text: "星の間隔が広がって画面からはみ出すような、Gitが競合と判断しなくても起きる問題も考えよう。"
       waitFor: advance
   - Moko.setSkin: MokoCelebrate
   - Moko.say:
       styles:
       - moko
-      stableId: takeaway
+      anchor: takeaway
       text: '終了時に確かめること：合意した7個で解消、または安全に中止。
 
         操作できなかった部分は未実施として記録するね。'

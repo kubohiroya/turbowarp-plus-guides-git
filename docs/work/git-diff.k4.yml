@@ -54,19 +54,19 @@ scenes:
   - Moko.say:
       styles:
       - moko
-      stableId: want
+      anchor: want
       text: "星の間隔を60から50にしたよ。でも背景にも何か変化があったかもしれない。全部覚えていられないな。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: clarify
+      anchor: clarify
       text: "前のコミットと今の作品を比較してみよう。何が変わったかを差分と呼ぶんだ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: answer
+      anchor: answer
       text: "差分を見れば変更した場所が分かるんだね。どうやって読むの？"
       waitFor: advance
   - goto: feature
@@ -101,7 +101,7 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: capability
+      anchor: capability
       text:
         - "Gitには"
         - span: {text: "差分", style: keyword}
@@ -116,49 +116,49 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: feature-0
+      anchor: feature-0
       text: "状態一覧は変更されたファイルの名前や種類、差分は具体的にどこが変わったかを示すよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: diff-symbol
+      anchor: diff-symbol
       text: "テキストの差分にプラスとマイナスがあるのは？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: diff-symbol-explain
+      anchor: diff-symbol-explain
       text: "追加された行と削除された行の印だよ。ブロックなら追加・削除・入力値の変化、素材ならプレビューなどで違いを確かめる。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: feature-1
+      anchor: feature-1
       text: "何と何を比べているかはどこで分かるの？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: feature-2
+      anchor: feature-2
       text: "最後の記録を指すHEADと、未保存の編集や保存済みのファイルを比べる場合がある。比較元と比較先を画面で確かめよう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: head-question
+      anchor: head-question
       text: "HEAD（ヘッド）って、最新の記録の目印なの？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: head-explain
+      anchor: head-explain
       text: "HEADは普段、今の作業の流れを指す目印で、その先のコミットが比較元になるよ。記録の流れを分ける第8単元でもう一度出てくるよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: how
+      anchor: how
       text: "数値だけでなく画像や音の変更も、作品を動かすことと合わせて確認しよう。"
       waitFor: advance
   - goto: practice
@@ -193,37 +193,37 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: prepare
+      anchor: prepare
       text: "第2単元の練習フォルダを使おう。途中からなら練習ZIPの04-historyを開く。B=6個・間隔60が最新版で、まだ変更はないよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: practice-0
+      anchor: practice-0
       text: "Gキーのコードで6個・間隔60を確かめ、停止する。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: practice-1
+      anchor: practice-1
       text: "間隔の入力値を50に変更する。背景も小さく編集してみよう。まだ保存しないよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: practice-2
+      anchor: practice-2
       text: "ローカルGitの「ファイルの保存」で、未保存のブロックや背景の差分を見てから保存する。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: practice-3
+      anchor: practice-3
       text: "「保存のコミット」の差分で、60から50になった入力値と背景の変更を読む。まだコミットしないよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: practice-4
+      anchor: practice-4
       text: "6個・50の動作を確認。間隔を変える目的と背景を変える目的が別であることをメモしよう。"
       waitFor: advance
   - goto: more
@@ -258,7 +258,7 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: question
+      anchor: question
       text: '間隔を変えたのに音素材が削除されていたら、そのまま記録していい？
 
         答えを考えてから次へ進もう。'
@@ -266,26 +266,26 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: explanation
+      anchor: explanation
       text: なぜ変わったか調べ、目的と無関係なら分ける。関連する素材が必要なら一緒に扱う。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: caution-0
+      anchor: caution-0
       text: "エディターの外でファイルが変わったときも、その変更を読み込む前に、未保存の編集を失わないか確かめよう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: caution-1
+      anchor: caution-1
       text: "二つの変更が同じ作品ファイルに入ることもあるね。ファイル単位の選択では分けられない場合があるんだ。"
       waitFor: advance
   - Moko.setSkin: MokoCelebrate
   - Moko.say:
       styles:
       - moko
-      stableId: takeaway
+      anchor: takeaway
       text: "狙った変更とそれ以外を見分けよう。ここでは未コミットのまま。実際に操作できなければ未実施と記録し、次は間隔の変更だけを記録するよ。"
       waitFor: advance
 bubbleStyles:

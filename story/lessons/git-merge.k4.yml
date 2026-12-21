@@ -54,19 +54,19 @@ scenes:
   - Moko.say:
       styles:
       - moko
-      stableId: want
+      anchor: want
       text: 星の間隔と背景の説明、両方の改良を一つの作品にしたい。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: clarify
+      anchor: clarify
       text: "第8単元で作った二つの枝の変更を、一つに取り込もう。これをマージ（merge）と呼ぶよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: answer
+      anchor: answer
       text: "どちらかの作品を上書きするのではなく、両方を生かせるの？"
       waitFor: advance
   - goto: feature
@@ -101,13 +101,13 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: capability
+      anchor: capability
       text: "そう。まず取り込み先をmainに決め、そこへexperimentの変更をマージしよう。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: feature-0
+      anchor: feature-0
       text:
         - "両方の枝の出発点Bを"
         - span: {text: "共通祖先", style: keyword}
@@ -120,43 +120,43 @@ scenes:
   - Moko.say:
       styles:
       - moko
-      stableId: feature-1
+      anchor: feature-1
       text: マージすると必ず新しいコミットが作られるの？
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: feature-2
+      anchor: feature-2
       text: "mainがBのままなら、mainの目印をDまで進めるだけで済む。これがFast-forward（早送り）だよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: merge-diverged
+      anchor: merge-diverged
       text: "mainもEへ進んでいたら？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: merge-two-parents
+      anchor: merge-two-parents
       text: "変更が両立するなら、EとDを親に持つ新しいマージコミットMを作れるよ。両方の変更が入るかは必ず確認しよう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: merge-squash
+      anchor: merge-squash
       text: "別の方法もあるの？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: merge-squash-answer
+      anchor: merge-squash-answer
       text: "スカッシュ（squash）は変更をまとめて一つの新しいコミットにする方法。第14単元で違いを確かめよう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: how
+      anchor: how
       text: "早送りと二つの枝の統合は、履歴を見れば見分けられそう！"
       waitFor: advance
   - goto: practice
@@ -191,37 +191,37 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: prepare
+      anchor: prepare
       text: "ZIPの09-fast-forwardと09-mergeを別々に開こう。前者はmain=B、後者はmain=E。experimentは両方ともDだよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: practice-0
+      anchor: practice-0
       text: "外部Gitで09-fast-forwardを開き、git log --graph --all --oneline で、コミットのつながりを線で描いた図（コミットグラフ）を表示して main と experiment を確認。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: practice-1
+      anchor: practice-1
       text: "mainで git merge --ff-only experiment。mainとexperimentが同じDを指すか確認。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: practice-2
+      anchor: practice-2
       text: "09-mergeのmainで git merge experiment。新しい統合コミットMの二つの親を履歴で確認。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: practice-3
+      anchor: practice-3
       text: "6個・50の作品と、新しい説明ファイル background-note.txt が両方残ったことを確認しよう。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: practice-4
+      anchor: practice-4
       text: "GitHubで変更を提案して取り込む方法は第13・14単元で学ぶよ。ローカルマージは外部Gitで練習しよう。"
       waitFor: advance
   - goto: more
@@ -256,7 +256,7 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: question
+      anchor: question
       text: 'マージする向きを逆にするとどちらのブランチが進む？
 
         答えを考えてから次へ進もう。'
@@ -264,26 +264,26 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: explanation
+      anchor: explanation
       text: 取り込み先としている現在のブランチが進む。取り込み元が自動で同じ版になるとは限らない。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: caution-0
+      anchor: caution-0
       text: "Gitが自動で合わせられても、二つの変更を合わせたあと意図どおり動くとは限らない。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: caution-1
+      anchor: caution-1
       text: "早送り、二つの親を持つマージ、スカッシュのコミットグラフを見分けよう。"
       waitFor: advance
   - Moko.setSkin: MokoCelebrate
   - Moko.say:
       styles:
       - moko
-      stableId: takeaway
+      anchor: takeaway
       text: '終了時に確かめること：mainがDまたは統合Mを指す。
 
         操作できなかった部分は未実施として記録するね。'
