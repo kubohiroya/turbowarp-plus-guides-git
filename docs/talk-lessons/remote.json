@@ -212,20 +212,12 @@
               "url": "index.html#chapter-12"
             },
             {
-              "label": "機能ガイド：作品フォルダとGit",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#local-git"
+              "label": "機能ガイド：11.5 GitHubと同期する（fetch・pull・push）",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#github-sync"
             },
             {
-              "label": "機能ガイド：GitHubで共同作業",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit"
-            },
-            {
-              "label": "外部変更を読み込む",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#external-changes"
-            },
-            {
-              "label": "マージ後の確認",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#after-merge"
+              "label": "機能ガイド：12. GitHubへ送る（push）",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#push"
             }
           ]
         },
@@ -292,7 +284,7 @@
         {
           "id": "practice-4",
           "actor": "pura",
-          "text": "両方が別々の変更をコミットした場合は安全に止まるか確かめよう。強制pushは行わない。",
+          "text": "両方が別々の変更をコミットした場合は安全に止まるか確かめよう。共有先の履歴を上書きする強制pushは行わない。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -343,7 +335,7 @@
         {
           "id": "caution-0",
           "actor": "pura",
-          "text": "接続済みは送信成功と同じではない。共用の練習先だけで実操作し、公開Pages版では外部Gitか模擬演習。",
+          "text": "接続済みは送信成功と同じではない。共用の練習先だけで実操作し、公開版では外部Gitか模擬演習。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -358,7 +350,7 @@
         {
           "id": "caution-1",
           "actor": "moko",
-          "text": "ahead、behind、分岐の三つの図を見てどの操作が可能か説明しよう。",
+          "text": "手元が進んでいる（ahead）、共有先が進んでいる（behind）、両方が進んで分かれている（分岐）の三つの図を見て、どの操作が可能か説明しよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -394,20 +386,12 @@
               "url": "index.html#chapter-12"
             },
             {
-              "label": "機能ガイド：作品フォルダとGit",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#local-git"
+              "label": "機能ガイド：11.5 GitHubと同期する（fetch・pull・push）",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#github-sync"
             },
             {
-              "label": "機能ガイド：GitHubで共同作業",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit"
-            },
-            {
-              "label": "外部変更を読み込む",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#external-changes"
-            },
-            {
-              "label": "マージ後の確認",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#after-merge"
+              "label": "機能ガイド：12. GitHubへ送る（push）",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#push"
             }
           ]
         }

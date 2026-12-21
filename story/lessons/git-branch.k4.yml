@@ -140,7 +140,7 @@ scenes:
       styles:
       - pura
       stableId: branch-head-answer
-      text: "Dはexperimentの先端として残るよ。枝の切替と、過去の版を復元して新しく記録する操作は別なんだ。"
+      text: "Dはexperimentが指すコミットとして残るよ。枝の切替と、過去の版を復元して新しく記録する操作は別なんだ。"
       waitFor: advance
   - Moko.say:
       styles:

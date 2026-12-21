@@ -60,20 +60,12 @@
           "url": "index.html#chapter-04"
         },
         {
-          "label": "機能ガイド：作品フォルダとGit",
-          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#local-git"
+          "label": "機能ガイド：11.4 作品の変更をブロックで比べる",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#block-diff"
         },
         {
-          "label": "機能ガイド：GitHubで共同作業",
-          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit"
-        },
-        {
-          "label": "外部変更を読み込む",
+          "label": "機能ガイド：11.2 フォルダが外で変わったとき",
           "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#external-changes"
-        },
-        {
-          "label": "マージ後の確認",
-          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#after-merge"
         }
       ]
     },
@@ -96,20 +88,12 @@
           "url": "index.html#chapter-04"
         },
         {
-          "label": "機能ガイド：作品フォルダとGit",
-          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#local-git"
+          "label": "機能ガイド：11.4 作品の変更をブロックで比べる",
+          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#block-diff"
         },
         {
-          "label": "機能ガイド：GitHubで共同作業",
-          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit"
-        },
-        {
-          "label": "外部変更を読み込む",
+          "label": "機能ガイド：11.2 フォルダが外で変わったとき",
           "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#external-changes"
-        },
-        {
-          "label": "マージ後の確認",
-          "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#after-merge"
         }
       ]
     },

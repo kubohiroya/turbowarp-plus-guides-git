@@ -125,7 +125,7 @@
         {
           "id": "diff-symbol-explain",
           "actor": "pura",
-          "text": "追加された行と削除された行の印だよ。ブロックなら追加・削除・引数の変化、素材ならプレビューなどで違いを確かめる。",
+          "text": "追加された行と削除された行の印だよ。ブロックなら追加・削除・入力値の変化、素材ならプレビューなどで違いを確かめる。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -185,7 +185,7 @@
         {
           "id": "head-explain",
           "actor": "pura",
-          "text": "普段は今の作業の流れを指す目印で、その先のコミットが比較元になるよ。ブランチを学ぶ第8単元でもう一度出てくるよ。",
+          "text": "HEADは普段、今の作業の流れを指す目印で、その先のコミットが比較元になるよ。記録の流れを分ける第8単元でもう一度出てくるよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -242,20 +242,12 @@
               "url": "index.html#chapter-04"
             },
             {
-              "label": "機能ガイド：作品フォルダとGit",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#local-git"
+              "label": "機能ガイド：11.4 作品の変更をブロックで比べる",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#block-diff"
             },
             {
-              "label": "機能ガイド：GitHubで共同作業",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit"
-            },
-            {
-              "label": "外部変更を読み込む",
+              "label": "機能ガイド：11.2 フォルダが外で変わったとき",
               "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#external-changes"
-            },
-            {
-              "label": "マージ後の確認",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#after-merge"
             }
           ]
         },
@@ -277,7 +269,7 @@
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "間隔の引数を50に変更する。背景も小さく編集してみよう。まだ保存しないよ。",
+          "text": "間隔の入力値を50に変更する。背景も小さく編集してみよう。まだ保存しないよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -307,7 +299,7 @@
         {
           "id": "practice-3",
           "actor": "moko",
-          "text": "「保存のコミット」の差分で60から50になった引数と背景の変更を読む。まだコミットしないよ。",
+          "text": "「保存のコミット」の差分で、60から50になった入力値と背景の変更を読む。まだコミットしないよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -373,7 +365,7 @@
         {
           "id": "caution-0",
           "actor": "pura",
-          "text": "外部ファイルの変更を読み込む前にも、未保存の編集を失わないか確かめよう。",
+          "text": "エディターの外でファイルが変わったときも、その変更を読み込む前に、未保存の編集を失わないか確かめよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -424,20 +416,12 @@
               "url": "index.html#chapter-04"
             },
             {
-              "label": "機能ガイド：作品フォルダとGit",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#local-git"
+              "label": "機能ガイド：11.4 作品の変更をブロックで比べる",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#block-diff"
             },
             {
-              "label": "機能ガイド：GitHubで共同作業",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit"
-            },
-            {
-              "label": "外部変更を読み込む",
+              "label": "機能ガイド：11.2 フォルダが外で変わったとき",
               "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#external-changes"
-            },
-            {
-              "label": "マージ後の確認",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#after-merge"
             }
           ]
         }

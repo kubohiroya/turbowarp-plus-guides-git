@@ -155,7 +155,7 @@
         {
           "id": "conflict-abort-answer",
           "actor": "pura",
-          "text": "マージを中止して開始前に戻せるよ。無理に競合の印だけを消したり、理由もなく片方を捨てたりしないでね。",
+          "text": "マージを中止して開始前に戻せるよ。ファイルに書き込まれる競合の印（<<<<<<< など）だけを無理に消したり、理由もなく片方を捨てたりしないでね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -212,20 +212,8 @@
               "url": "index.html#chapter-10"
             },
             {
-              "label": "機能ガイド：作品フォルダとGit",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#local-git"
-            },
-            {
-              "label": "機能ガイド：GitHubで共同作業",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit"
-            },
-            {
-              "label": "外部変更を読み込む",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#external-changes"
-            },
-            {
-              "label": "マージ後の確認",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#after-merge"
+              "label": "機能ガイド：12. マージする",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#merge"
             }
           ]
         },
@@ -343,7 +331,7 @@
         {
           "id": "caution-0",
           "actor": "pura",
-          "text": "競合を中止しやり直す選択もある。ours/theirsは操作によって意味が異なるので、名前だけで決めない。",
+          "text": "競合を中止しやり直す選択もある。ours（自分の側）とtheirs（相手の側）は、操作によって指す側が変わるので、名前だけで決めない。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -358,7 +346,7 @@
         {
           "id": "caution-1",
           "actor": "moko",
-          "text": "星の間隔が広がって画面からはみ出すような、文字上非競合の問題も考えよう。",
+          "text": "星の間隔が広がって画面からはみ出すような、Gitが競合と判断しなくても起きる問題も考えよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -394,20 +382,8 @@
               "url": "index.html#chapter-10"
             },
             {
-              "label": "機能ガイド：作品フォルダとGit",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#local-git"
-            },
-            {
-              "label": "機能ガイド：GitHubで共同作業",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit"
-            },
-            {
-              "label": "外部変更を読み込む",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#external-changes"
-            },
-            {
-              "label": "マージ後の確認",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#after-merge"
+              "label": "機能ガイド：12. マージする",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#merge"
             }
           ]
         }

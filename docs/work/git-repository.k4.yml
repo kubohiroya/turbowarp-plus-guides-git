@@ -117,7 +117,7 @@ scenes:
       styles:
       - pura
       stableId: feature-0
-      text: "Plus Editorでは作品をフォルダに保存すると、コードと画像・音などの素材を別々のファイルとして扱えるよ。"
+      text: Plus Editorでは作品をフォルダに保存すると、コードと画像・音などの素材を別々のファイルとして扱えるよ。このフォルダを作品フォルダと呼ぶんだ。
       waitFor: advance
   - Moko.say:
       styles:
@@ -193,20 +193,8 @@ scenes:
   - Moko.say:
       styles:
       - moko
-      stableId: practice-1
-      text: "既存の練習フォルダは外部Gitで git init -b main として初期化しよう。Plus Editorで新しく保存するなら「デバイス内のプロジェクトフォルダ（Git 有効化）」を選べるよ。"
-      waitFor: advance
-  - Pura.say:
-      styles:
-      - pura
-      stableId: practice-2
-      text: "Gitの管理場所ができたか、対象のフォルダと履歴がまだ空であることを確認しよう。すでにGitの履歴があるフォルダは初期化し直さないよ。"
-      waitFor: advance
-  - Moko.say:
-      styles:
-      - moko
       stableId: main-definition
-      text: "mainという名前も出てくるけど何？"
+      text: 初期化のときに付ける main という名前は何？
       waitFor: advance
   - Pura.say:
       styles:
@@ -217,8 +205,20 @@ scenes:
   - Moko.say:
       styles:
       - moko
+      stableId: practice-1
+      text: 既存の練習フォルダは、エディターの外でコマンドを入力して使うGit（外部Git）で git init -b main と入力して初期化しよう。Plus Editorで新しく保存するなら「デバイス内のプロジェクトフォルダ（Git 有効化）」を選べるよ。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      stableId: practice-2
+      text: "Gitの管理場所ができたか、対象のフォルダと履歴がまだ空であることを確認しよう。すでにGitの履歴があるフォルダは初期化し直さないよ。"
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
       stableId: practice-3
-      text: "作者名とメールには練習用の架空名と example.invalid のアドレスを設定しよう。公開時の作者情報は別途確認してね。"
+      text: Gitはコミットごとに、誰が記録したかを作者名とメールで残すよ。練習では外部Gitの git config user.name と git config user.email で、架空の名前と example.invalid のアドレスを設定しよう。公開するときの作者情報は別に確認してね。
       waitFor: advance
   - Pura.say:
       styles:
@@ -273,13 +273,13 @@ scenes:
       styles:
       - pura
       stableId: caution-0
-      text: 公開Pages版と接続付きWeb版やDesktop版では使える機能が違う。手元フォルダを選べない場合は対応する保存方式や外部Gitを使う。
+      text: Plus Editorには、GitHub Pagesで公開しているWeb版（公開版）と、GitHubへの接続を設定したWeb版やDesktop版（GitHub接続付きのエディター）があり、使える機能が違う。手元のフォルダを選べない場合は対応する保存方式や外部Gitを使う。
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       stableId: caution-1
-      text: 既存の履歴を持つ作品と未初期化の作品を状態表示から見分けよう。
+      text: 既存の履歴を持つ作品と未初期化の作品を、「Git 履歴」の表示から見分けよう。
       waitFor: advance
   - Moko.setSkin: MokoCelebrate
   - Moko.say:

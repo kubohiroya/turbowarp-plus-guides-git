@@ -124,7 +124,7 @@ scenes:
         - span: {text: ".gitignore（ギットイグノア）", style: keyword}
         - "は主に"
         - span: {text: "まだ追跡していないファイル", style: keyword}
-        - "を記録候補から外す設定。すでに追跡しているファイルや"
+        - "（Gitがまだ記録の対象にしていないファイル）を記録候補から外す設定。すでに追跡しているファイルや"
         - span: {text: "過去の記録は消さない", style: keyword}
         - "よ。"
       figure:

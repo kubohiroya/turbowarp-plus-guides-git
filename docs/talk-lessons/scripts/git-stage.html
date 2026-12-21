@@ -1,0 +1,339 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>台本：Git：意味のある記録を残そう</title><style>body{font:16px/1.8 system-ui,sans-serif;background:#f3f5fa;color:#263044;margin:0}main{max-width:960px;margin:auto;padding:24px}article{background:white;border:1px solid #d8dce7;border-radius:12px;padding:20px;margin:18px 0}h1{font-size:26px}h2{font-size:20px}a{color:#584087}a:focus-visible{outline:3px solid #7051b5}img{max-width:100%;height:auto}nav,a[data-project]{display:block;margin:12px 0}a[data-project]{padding:8px 12px;background:#eee8ff;border-radius:6px}details{margin-top:12px}li{margin:6px 0}pre{background:white;border:1px solid #d8dce7;border-radius:12px;padding:12px 0;overflow-x:auto;font:13px/1.6 ui-monospace,monospace}span.ln{display:inline-block;width:4em;padding-right:1em;text-align:right;color:#8a91a5;user-select:none}div.action{position:relative}a.say{position:absolute;right:12px;font:12px system-ui,sans-serif}li:target,div.action:target{background:#fff3c4;outline:3px solid #f0c24b;border-radius:6px}a.term{color:inherit;text-decoration:underline dotted #7051b5 2px;text-underline-offset:3px}dfn{font-style:normal;font-weight:bold}</style><main><div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a data-catalog href="../../index.html">↑ 講座トップ</a><a href="https://kubohiroya.github.io/turbowarp-plus-guides-intro/talk-lessons/specialists.html">専門講座一覧</a><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a><a href="https://kubohiroya.github.io/turbowarp-plus-packages/">TurboWarp Plus プロジェクト</a></div><nav><a href="../../glossary.html">用語索引</a> · <a href="../index.html">講座一覧</a> · <a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&autoplay=1&screen=editor&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-stage-4.0.sb3">作品をエディターで開く</a></nav><h1>台本：Git：意味のある記録を残そう</h1><p>作品に入っている紙芝居の台本（<code>git-stage.k4.yml</code>）です。黄色の枠は、索引から選んだセリフを表示するシーンのアクションです。場面：<a href="#scene-motivation">動機</a> · <a href="#scene-feature">機能</a> · <a href="#scene-practice">使い方</a> · <a href="#scene-more">補足</a></p><pre><span class="ln" id="L1">1</span># この単元の正本。会話・場面・操作の順序をここで編集します。
+<span class="ln" id="L2">2</span>kamishibai: '4.0'
+<span class="ln" id="L3">3</span>stage:
+<span class="ln" id="L4">4</span>  width: 480
+<span class="ln" id="L5">5</span>  height: 360
+<span class="ln" id="L6">6</span>  mode: short
+<span class="ln" id="L7">7</span>  fit: contain
+<span class="ln" id="L8">8</span>presentation:
+<span class="ln" id="L9">9</span>  layout: chat
+<span class="ln" id="L10">10</span>  history: true
+<span class="ln" id="L11">11</span>  chatTitle: プラとモコ
+<span class="ln" id="L12">12</span>  speakers:
+<span class="ln" id="L13">13</span>    Pura: {name: プラ, side: left}
+<span class="ln" id="L14">14</span>    Moko: {name: モコ, side: right}
+<span class="ln" id="L15">15</span>inlineStyles:
+<span class="ln" id="L16">16</span>  keyword: {color: &quot;#1d4ed8&quot;, fontWeight: bold}
+<span class="ln" id="L17">17</span>  important: {fontWeight: bold}
+<span class="ln" id="L18">18</span>variables:
+<span class="ln" id="L19">19</span>  title: Git：意味のある記録を残そう
+<span class="ln" id="L20">20</span>  summary: 必要な変更を選び、一つの目的として説明・検証できる記録を作れます。
+<span class="ln" id="L21">21</span>  motivation_title: 動機
+<span class="ln" id="L22">22</span>  feature_title: 機能
+<span class="ln" id="L23">23</span>  practice_title: 使い方
+<span class="ln" id="L24">24</span>  more_title: 補足
+<span class="ln" id="L25">25</span>scenes:
+<span class="ln" id="L26">26</span><span id="scene-motivation"></span>  motivation:
+<span class="ln" id="L27">27</span>  - stage: board
+<span class="ln" id="L28">28</span>  - Pura.show:
+<span class="ln" id="L29">29</span>      skin: PuraExplain
+<span class="ln" id="L30">30</span>      x: -85
+<span class="ln" id="L31">31</span>      y: -95
+<span class="ln" id="L32">32</span>      scale: 22
+<span class="ln" id="L33">33</span>  - Moko.show:
+<span class="ln" id="L34">34</span>      skin: MokoThink
+<span class="ln" id="L35">35</span>      x: 85
+<span class="ln" id="L36">36</span>      y: -95
+<span class="ln" id="L37">37</span>      scale: 22
+<span class="ln" id="L38">38</span>  - Heading.show:
+<span class="ln" id="L39">39</span>      skin: Heading
+<span class="ln" id="L40">40</span>      x: 0
+<span class="ln" id="L41">41</span>      y: 146
+<span class="ln" id="L42">42</span>      scale: 100
+<span class="ln" id="L43">43</span>  - Heading.setText:
+<span class="ln" id="L44">44</span>      style: heading
+<span class="ln" id="L45">45</span>      text:
+<span class="ln" id="L46">46</span>        interpolate:
+<span class="ln" id="L47">47</span>          join:
+<span class="ln" id="L48">48</span>          - variable: title
+<span class="ln" id="L49">49</span>          - join:
+<span class="ln" id="L50">50</span>            - '
+<span class="ln" id="L51">51</span>
+<span class="ln" id="L52">52</span>              1 '
+<span class="ln" id="L53">53</span>            - variable: motivation_title
+<div class="action" id="want"><a class="say" href="../index.html#git-stage--want">会話で読む</a><span class="ln" id="L54">54</span>  - Moko.say:
+<span class="ln" id="L55">55</span>      styles:
+<span class="ln" id="L56">56</span>      - moko
+<span class="ln" id="L57">57</span>      stableId: want
+<span class="ln" id="L58">58</span>      text: &quot;星の間隔を変える作業と、まだ使っていない背景案を作る作業があるよ。まとめてコミットしちゃってもいい？&quot;
+<span class="ln" id="L59">59</span>      waitFor: advance
+</div><div class="action" id="clarify"><a class="say" href="../index.html#git-stage--clarify">会話で読む</a><span class="ln" id="L60">60</span>  - Pura.say:
+<span class="ln" id="L61">61</span>      styles:
+<span class="ln" id="L62">62</span>      - pura
+<span class="ln" id="L63">63</span>      stableId: clarify
+<span class="ln" id="L64">64</span>      text: &quot;後から変更の理由が分かるように、目的ごとに記録を分けると便利なんだ。&quot;
+<span class="ln" id="L65">65</span>      waitFor: advance
+</div><div class="action" id="answer"><a class="say" href="../index.html#git-stage--answer">会話で読む</a><span class="ln" id="L66">66</span>  - Moko.say:
+<span class="ln" id="L67">67</span>      styles:
+<span class="ln" id="L68">68</span>      - moko
+<span class="ln" id="L69">69</span>      stableId: answer
+<span class="ln" id="L70">70</span>      text: &quot;でも、どの変更をコミットに入れるかどうやって決めるの？&quot;
+<span class="ln" id="L71">71</span>      waitFor: advance
+</div><span class="ln" id="L72">72</span>  - goto: feature
+<span class="ln" id="L73">73</span><span id="scene-feature"></span>  feature:
+<span class="ln" id="L74">74</span>  - stage: board
+<span class="ln" id="L75">75</span>  - Pura.show:
+<span class="ln" id="L76">76</span>      skin: PuraExplain
+<span class="ln" id="L77">77</span>      x: -85
+<span class="ln" id="L78">78</span>      y: -95
+<span class="ln" id="L79">79</span>      scale: 22
+<span class="ln" id="L80">80</span>  - Moko.show:
+<span class="ln" id="L81">81</span>      skin: MokoThink
+<span class="ln" id="L82">82</span>      x: 85
+<span class="ln" id="L83">83</span>      y: -95
+<span class="ln" id="L84">84</span>      scale: 22
+<span class="ln" id="L85">85</span>  - Heading.show:
+<span class="ln" id="L86">86</span>      skin: Heading
+<span class="ln" id="L87">87</span>      x: 0
+<span class="ln" id="L88">88</span>      y: 146
+<span class="ln" id="L89">89</span>      scale: 100
+<span class="ln" id="L90">90</span>  - Heading.setText:
+<span class="ln" id="L91">91</span>      style: heading
+<span class="ln" id="L92">92</span>      text:
+<span class="ln" id="L93">93</span>        interpolate:
+<span class="ln" id="L94">94</span>          join:
+<span class="ln" id="L95">95</span>          - variable: title
+<span class="ln" id="L96">96</span>          - join:
+<span class="ln" id="L97">97</span>            - '
+<span class="ln" id="L98">98</span>
+<span class="ln" id="L99">99</span>              2 '
+<span class="ln" id="L100">100</span>            - variable: feature_title
+<div class="action" id="capability"><a class="say" href="../index.html#git-stage--capability">会話で読む</a><span class="ln" id="L101">101</span>  - Pura.say:
+<span class="ln" id="L102">102</span>      styles:
+<span class="ln" id="L103">103</span>      - pura
+<span class="ln" id="L104">104</span>      stableId: capability
+<span class="ln" id="L105">105</span>      text: &quot;コミットするファイルを選ぶことができるよ。ひとつの目的として説明できて、動作も確かめられるまとまりにしよう。&quot;
+<span class="ln" id="L106">106</span>      waitFor: advance
+</div><div class="action" id="feature-0"><a class="say" href="../index.html#git-stage--feature-0">会話で読む</a><span class="ln" id="L107">107</span>  - Pura.say:
+<span class="ln" id="L108">108</span>      styles:
+<span class="ln" id="L109">109</span>      - pura
+<span class="ln" id="L110">110</span>      stableId: feature-0
+<span class="ln" id="L111">111</span>      text: &quot;例えば星の間隔を調整する記録と、別の背景を考える記録は分けられるね。小さければ何でもいいというわけじゃないよ。&quot;
+<span class="ln" id="L112">112</span>      waitFor: advance
+</div><div class="action" id="feature-1"><a class="say" href="../index.html#git-stage--feature-1">会話で読む</a><span class="ln" id="L113">113</span>  - Moko.say:
+<span class="ln" id="L114">114</span>      styles:
+<span class="ln" id="L115">115</span>      - moko
+<span class="ln" id="L116">116</span>      stableId: feature-1
+<span class="ln" id="L117">117</span>      text: &quot;だったらコードだけ選べばいつもいいの？&quot;
+<span class="ln" id="L118">118</span>      waitFor: advance
+</div><div class="action" id="feature-2"><a class="say" href="../index.html#git-stage--feature-2">会話で読む</a><span class="ln" id="L119">119</span>  - Pura.say:
+<span class="ln" id="L120">120</span>      styles:
+<span class="ln" id="L121">121</span>      - pura
+<span class="ln" id="L122">122</span>      stableId: feature-2
+<span class="ln" id="L123">123</span>      text: &quot;コードが使う新しい画像や音など、動作に必要な素材は一緒に入れよう。実際に含まれる差分を読むのが大切だよ。&quot;
+<span class="ln" id="L124">124</span>      waitFor: advance
+</div><div class="action" id="what-stage"><a class="say" href="../index.html#git-stage--what-stage">会話で読む</a><span class="ln" id="L125">125</span>  - Moko.say:
+<span class="ln" id="L126">126</span>      styles:
+<span class="ln" id="L127">127</span>      - moko
+<span class="ln" id="L128">128</span>      stableId: what-stage
+<span class="ln" id="L129">129</span>      text: &quot;Gitのステージって何なの？&quot;
+<span class="ln" id="L130">130</span>      waitFor: advance
+</div><div class="action" id="stage-definition"><a class="say" href="../index.html#git-stage--stage-definition">会話で読む</a><span class="ln" id="L131">131</span>  - Pura.say:
+<span class="ln" id="L132">132</span>      styles:
+<span class="ln" id="L133">133</span>      - pura
+<span class="ln" id="L134">134</span>      stableId: stage-definition
+<span class="ln" id="L135">135</span>      text:
+<span class="ln" id="L136">136</span>        - &quot;外部Gitで、次のコミットに入れる内容を&quot;
+<span class="ln" id="L137">137</span>        - span: {text: &quot;index&quot;, style: keyword}
+<span class="ln" id="L138">138</span>        - &quot;に準備することを&quot;
+<span class="ln" id="L139">139</span>        - span: {text: &quot;ステージ&quot;, style: keyword}
+<span class="ln" id="L140">140</span>        - &quot;と呼ぶよ。Plus Editorの記録対象のチェックは&quot;
+<span class="ln" id="L141">141</span>        - span: {text: &quot;画面上の選択&quot;, style: keyword}
+<span class="ln" id="L142">142</span>        - &quot;で、チェックだけで&quot;
+<span class="ln" id="L143">143</span>        - span: {text: &quot;index&quot;, style: keyword}
+<span class="ln" id="L144">144</span>        - &quot;が変わるわけではないよ。&quot;
+<span class="ln" id="L145">145</span>      figure:
+<span class="ln" id="L146">146</span>        asset: figure_git_stage
+<span class="ln" id="L147">147</span>        alt: &quot;記録する範囲。記録に入れる範囲：変更したファイル＝コードと素材、ステージ＝コードだけ選ぶ、コミット＝選んだコードの記録&quot;
+<span class="ln" id="L148">148</span>        caption: &quot;意味のある記録を残そう&quot;
+<span class="ln" id="L149">149</span>      waitFor: advance
+</div><div class="action" id="how"><a class="say" href="../index.html#git-stage--how">会話で読む</a><span class="ln" id="L150">150</span>  - Moko.say:
+<span class="ln" id="L151">151</span>      styles:
+<span class="ln" id="L152">152</span>      - moko
+<span class="ln" id="L153">153</span>      stableId: how
+<span class="ln" id="L154">154</span>      text: &quot;使っていない背景案なら、今回は記録せず手元に残せそうだね。&quot;
+<span class="ln" id="L155">155</span>      waitFor: advance
+</div><span class="ln" id="L156">156</span>  - goto: practice
+<span class="ln" id="L157">157</span><span id="scene-practice"></span>  practice:
+<span class="ln" id="L158">158</span>  - stage: board
+<span class="ln" id="L159">159</span>  - Pura.show:
+<span class="ln" id="L160">160</span>      skin: PuraExplain
+<span class="ln" id="L161">161</span>      x: -85
+<span class="ln" id="L162">162</span>      y: -95
+<span class="ln" id="L163">163</span>      scale: 22
+<span class="ln" id="L164">164</span>  - Moko.show:
+<span class="ln" id="L165">165</span>      skin: MokoThink
+<span class="ln" id="L166">166</span>      x: 85
+<span class="ln" id="L167">167</span>      y: -95
+<span class="ln" id="L168">168</span>      scale: 22
+<span class="ln" id="L169">169</span>  - Heading.show:
+<span class="ln" id="L170">170</span>      skin: Heading
+<span class="ln" id="L171">171</span>      x: 0
+<span class="ln" id="L172">172</span>      y: 146
+<span class="ln" id="L173">173</span>      scale: 100
+<span class="ln" id="L174">174</span>  - Heading.setText:
+<span class="ln" id="L175">175</span>      style: heading
+<span class="ln" id="L176">176</span>      text:
+<span class="ln" id="L177">177</span>        interpolate:
+<span class="ln" id="L178">178</span>          join:
+<span class="ln" id="L179">179</span>          - variable: title
+<span class="ln" id="L180">180</span>          - join:
+<span class="ln" id="L181">181</span>            - '
+<span class="ln" id="L182">182</span>
+<span class="ln" id="L183">183</span>              3 '
+<span class="ln" id="L184">184</span>            - variable: practice_title
+<div class="action" id="prepare"><a class="say" href="../index.html#git-stage--prepare">会話で読む</a><span class="ln" id="L185">185</span>  - Pura.say:
+<span class="ln" id="L186">186</span>      styles:
+<span class="ln" id="L187">187</span>      - pura
+<span class="ln" id="L188">188</span>      stableId: prepare
+<span class="ln" id="L189">189</span>      text: &quot;練習用ZIPの05-selectを別タブで開こう。Bの後の間隔50のコードと、まだ作品で使わない別ファイル background-draft.svg が保存済みだよ。&quot;
+<span class="ln" id="L190">190</span>      waitFor: advance
+</div><div class="action" id="practice-0"><a class="say" href="../index.html#git-stage--practice-0">会話で読む</a><span class="ln" id="L191">191</span>  - Pura.say:
+<span class="ln" id="L192">192</span>      styles:
+<span class="ln" id="L193">193</span>      - pura
+<span class="ln" id="L194">194</span>      stableId: practice-0
+<span class="ln" id="L195">195</span>      text: &quot;「保存のコミット」を開き、ファイル単位の一覧と各差分を確認する。&quot;
+<span class="ln" id="L196">196</span>      waitFor: advance
+</div><div class="action" id="practice-1"><a class="say" href="../index.html#git-stage--practice-1">会話で読む</a><span class="ln" id="L197">197</span>  - Moko.say:
+<span class="ln" id="L198">198</span>      styles:
+<span class="ln" id="L199">199</span>      - moko
+<span class="ln" id="L200">200</span>      stableId: practice-1
+<span class="ln" id="L201">201</span>      text: &quot;間隔50の変更が入った作品データのファイル project.source.json を選び、背景案の background-draft.svg は選ばない。&quot;
+<span class="ln" id="L202">202</span>      waitFor: advance
+</div><div class="action" id="practice-2"><a class="say" href="../index.html#git-stage--practice-2">会話で読む</a><span class="ln" id="L203">203</span>  - Pura.say:
+<span class="ln" id="L204">204</span>      styles:
+<span class="ln" id="L205">205</span>      - pura
+<span class="ln" id="L206">206</span>      stableId: practice-2
+<span class="ln" id="L207">207</span>      text: &quot;必要な素材が他にも変更されていないか読み、選んだファイルと差分を確認する。今のチェックがindexそのものとは限らないよ。&quot;
+<span class="ln" id="L208">208</span>      waitFor: advance
+</div><div class="action" id="practice-3"><a class="say" href="../index.html#git-stage--practice-3">会話で読む</a><span class="ln" id="L209">209</span>  - Moko.say:
+<span class="ln" id="L210">210</span>      styles:
+<span class="ln" id="L211">211</span>      - moko
+<span class="ln" id="L212">212</span>      stableId: practice-3
+<span class="ln" id="L213">213</span>      text: &quot;星が重ならないよう間隔を50に変更、というメッセージを入力してコミットしよう。&quot;
+<span class="ln" id="L214">214</span>      waitFor: advance
+</div><div class="action" id="commit-message"><a class="say" href="../index.html#git-stage--commit-message">会話で読む</a><span class="ln" id="L215">215</span>  - Moko.say:
+<span class="ln" id="L216">216</span>      styles:
+<span class="ln" id="L217">217</span>      - moko
+<span class="ln" id="L218">218</span>      stableId: commit-message
+<span class="ln" id="L219">219</span>      text: &quot;このメッセージは、後で履歴を読む人への説明なんだね。&quot;
+<span class="ln" id="L220">220</span>      waitFor: advance
+</div><div class="action" id="practice-4"><a class="say" href="../index.html#git-stage--practice-4">会話で読む</a><span class="ln" id="L221">221</span>  - Pura.say:
+<span class="ln" id="L222">222</span>      styles:
+<span class="ln" id="L223">223</span>      - pura
+<span class="ln" id="L224">224</span>      stableId: practice-4
+<span class="ln" id="L225">225</span>      text: &quot;このコミットをCと呼ぶね。Cの内容が6個・50か調べ、背景案がコミットされず手元に残っているか確認しよう。&quot;
+<span class="ln" id="L226">226</span>      waitFor: advance
+</div><span class="ln" id="L227">227</span>  - goto: more
+<span class="ln" id="L228">228</span><span id="scene-more"></span>  more:
+<span class="ln" id="L229">229</span>  - stage: board
+<span class="ln" id="L230">230</span>  - Pura.show:
+<span class="ln" id="L231">231</span>      skin: PuraExplain
+<span class="ln" id="L232">232</span>      x: -85
+<span class="ln" id="L233">233</span>      y: -95
+<span class="ln" id="L234">234</span>      scale: 22
+<span class="ln" id="L235">235</span>  - Moko.show:
+<span class="ln" id="L236">236</span>      skin: MokoThink
+<span class="ln" id="L237">237</span>      x: 85
+<span class="ln" id="L238">238</span>      y: -95
+<span class="ln" id="L239">239</span>      scale: 22
+<span class="ln" id="L240">240</span>  - Heading.show:
+<span class="ln" id="L241">241</span>      skin: Heading
+<span class="ln" id="L242">242</span>      x: 0
+<span class="ln" id="L243">243</span>      y: 146
+<span class="ln" id="L244">244</span>      scale: 100
+<span class="ln" id="L245">245</span>  - Heading.setText:
+<span class="ln" id="L246">246</span>      style: heading
+<span class="ln" id="L247">247</span>      text:
+<span class="ln" id="L248">248</span>        interpolate:
+<span class="ln" id="L249">249</span>          join:
+<span class="ln" id="L250">250</span>          - variable: title
+<span class="ln" id="L251">251</span>          - join:
+<span class="ln" id="L252">252</span>            - '
+<span class="ln" id="L253">253</span>
+<span class="ln" id="L254">254</span>              4 '
+<span class="ln" id="L255">255</span>            - variable: more_title
+<div class="action" id="question"><a class="say" href="../index.html#git-stage--question">会話で読む</a><span class="ln" id="L256">256</span>  - Pura.say:
+<span class="ln" id="L257">257</span>      styles:
+<span class="ln" id="L258">258</span>      - pura
+<span class="ln" id="L259">259</span>      stableId: question
+<span class="ln" id="L260">260</span>      text: '『変更しました』という記録は、未来の自分にどんな情報が足りない？
+</div><span class="ln" id="L261">261</span>
+<span class="ln" id="L262">262</span>        答えを考えてから次へ進もう。'
+<span class="ln" id="L263">263</span>      waitFor: advance
+<div class="action" id="explanation"><a class="say" href="../index.html#git-stage--explanation">会話で読む</a><span class="ln" id="L264">264</span>  - Pura.say:
+<span class="ln" id="L265">265</span>      styles:
+<span class="ln" id="L266">266</span>      - pura
+<span class="ln" id="L267">267</span>      stableId: explanation
+<span class="ln" id="L268">268</span>      text: 何を、なぜ変更したか。例えば『星が重ならないよう間隔を50に変更』と動作確認を添える。
+<span class="ln" id="L269">269</span>      waitFor: advance
+</div><div class="action" id="caution-0"><a class="say" href="../index.html#git-stage--caution-0">会話で読む</a><span class="ln" id="L270">270</span>  - Pura.say:
+<span class="ln" id="L271">271</span>      styles:
+<span class="ln" id="L272">272</span>      - pura
+<span class="ln" id="L273">273</span>      stableId: caution-0
+<span class="ln" id="L274">274</span>      text: &quot;ファイル単位の選択では同じファイルに混ざった変更を分けられないことがある。無理に選ばず別作業として整理してから記録しよう。&quot;
+<span class="ln" id="L275">275</span>      waitFor: advance
+</div><div class="action" id="caution-1"><a class="say" href="../index.html#git-stage--caution-1">会話で読む</a><span class="ln" id="L276">276</span>  - Moko.say:
+<span class="ln" id="L277">277</span>      styles:
+<span class="ln" id="L278">278</span>      - moko
+<span class="ln" id="L279">279</span>      stableId: caution-1
+<span class="ln" id="L280">280</span>      text: 目的の異なる変更を二つのコミットに分け、それぞれのメッセージを考えよう。
+<span class="ln" id="L281">281</span>      waitFor: advance
+</div><span class="ln" id="L282">282</span>  - Moko.setSkin: MokoCelebrate
+<div class="action" id="takeaway"><a class="say" href="../index.html#git-stage--takeaway">会話で読む</a><span class="ln" id="L283">283</span>  - Moko.say:
+<span class="ln" id="L284">284</span>      styles:
+<span class="ln" id="L285">285</span>      - moko
+<span class="ln" id="L286">286</span>      stableId: takeaway
+<span class="ln" id="L287">287</span>      text: &quot;Cには間隔の変更だけが入り、未使用の背景案は手元に残る。実際にできなければ未実施と記録するよ。&quot;
+<span class="ln" id="L288">288</span>      waitFor: advance
+</div><span class="ln" id="L289">289</span>bubbleStyles:
+<span class="ln" id="L290">290</span>  pura:
+<span class="ln" id="L291">291</span>    fillColor: '#cfe2ff'
+<span class="ln" id="L292">292</span>  moko:
+<span class="ln" id="L293">293</span>    fillColor: '#d3f1c8'
+<span class="ln" id="L294">294</span>textStyles:
+<span class="ln" id="L295">295</span>  heading:
+<span class="ln" id="L296">296</span>    background: '#343c78'
+<span class="ln" id="L297">297</span>    color: '#ffffff'
+<span class="ln" id="L298">298</span>    size: 115
+<span class="ln" id="L299">299</span>    align: center
+<span class="ln" id="L300">300</span>assets:
+<span class="ln" id="L301">301</span>  figure_git_stage:
+<span class="ln" id="L302">302</span>    kind: image
+<span class="ln" id="L303">303</span>    file: figures/stage.svg
+<span class="ln" id="L304">304</span>    delivery: embedded
+<span class="ln" id="L305">305</span>    loading: eager
+<span class="ln" id="L306">306</span>    retention: story
+<span class="ln" id="L307">307</span>  PuraExplain:
+<span class="ln" id="L308">308</span>    kind: costume
+<span class="ln" id="L309">309</span>    target: Pura
+<span class="ln" id="L310">310</span>    name: PuraExplain
+<span class="ln" id="L311">311</span>  MokoThink:
+<span class="ln" id="L312">312</span>    kind: costume
+<span class="ln" id="L313">313</span>    target: Moko
+<span class="ln" id="L314">314</span>    name: MokoThink
+<span class="ln" id="L315">315</span>  MokoCelebrate:
+<span class="ln" id="L316">316</span>    kind: costume
+<span class="ln" id="L317">317</span>    target: Moko
+<span class="ln" id="L318">318</span>    name: MokoCelebrate
+<span class="ln" id="L319">319</span>  board:
+<span class="ln" id="L320">320</span>    kind: backdrop
+<span class="ln" id="L321">321</span>    name: board
+<span class="ln" id="L322">322</span>  Heading:
+<span class="ln" id="L323">323</span>    kind: costume
+<span class="ln" id="L324">324</span>    target: Heading
+<span class="ln" id="L325">325</span>    name: Heading
+<span class="ln" id="L326">326</span>actors:
+<span class="ln" id="L327">327</span>  Pura: PuraExplain
+<span class="ln" id="L328">328</span>  Moko: MokoThink
+<span class="ln" id="L329">329</span>  Heading: Heading
+<span class="ln" id="L330">330</span>cover:
+<span class="ln" id="L331">331</span>  backdrop: board
+<span class="ln" id="L332">332</span>controls:
+<span class="ln" id="L333">333</span>  keymaps:
+<span class="ln" id="L334">334</span>    tutorial:
+<span class="ln" id="L335">335</span>      ArrowLeft: history.previousAction
+<span class="ln" id="L336">336</span>      ArrowRight: navigation.nextAction
+<span class="ln" id="L337">337</span>      ArrowUp: history.previousScene
+<span class="ln" id="L338">338</span>      ArrowDown: navigation.nextScene
+</pre><script>const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView({block:"center"});</script></main></html>

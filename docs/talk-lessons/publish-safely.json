@@ -125,7 +125,7 @@
         {
           "id": "feature-2",
           "actor": "pura",
-          "text": ".gitignore（ギットイグノア）は主にまだ追跡していないファイルを記録候補から外す設定。すでに追跡しているファイルや過去の記録は消さないよ。",
+          "text": ".gitignore（ギットイグノア）は主にまだ追跡していないファイル（Gitがまだ記録の対象にしていないファイル）を記録候補から外す設定。すでに追跡しているファイルや過去の記録は消さないよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -212,20 +212,12 @@
               "url": "index.html#chapter-15"
             },
             {
-              "label": "機能ガイド：作品フォルダとGit",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#local-git"
+              "label": "機能ガイド：12. リリースして配る",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#release"
             },
             {
-              "label": "機能ガイド：GitHubで共同作業",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit"
-            },
-            {
-              "label": "外部変更を読み込む",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#external-changes"
-            },
-            {
-              "label": "マージ後の確認",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#after-merge"
+              "label": "機能ガイド：12. コミットの作者を設定する",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit-author"
             }
           ]
         },
@@ -394,20 +386,12 @@
               "url": "index.html#chapter-15"
             },
             {
-              "label": "機能ガイド：作品フォルダとGit",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#local-git"
+              "label": "機能ガイド：12. リリースして配る",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#release"
             },
             {
-              "label": "機能ガイド：GitHubで共同作業",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit"
-            },
-            {
-              "label": "外部変更を読み込む",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#external-changes"
-            },
-            {
-              "label": "マージ後の確認",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#after-merge"
+              "label": "機能ガイド：12. コミットの作者を設定する",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit-author"
             }
           ]
         }

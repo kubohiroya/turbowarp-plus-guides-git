@@ -109,7 +109,7 @@ scenes:
       - pura
       stableId: feature-0
       text:
-        - "二人が同じ共有リポジトリを"
+        - "仲間と記録をやりとりするために置くリポジトリを共有リポジトリと呼ぶよ。二人が同じ共有リポジトリを"
         - span: {text: "クローン", style: keyword}
         - "すれば、同じBから"
         - span: {text: "別々に作業", style: keyword}
@@ -255,7 +255,7 @@ scenes:
       styles:
       - pura
       stableId: explanation
-      text: 違う。cloneはGit履歴と参照も取得し、別のローカルリポジトリで作業できる。
+      text: "違う。cloneはGit履歴とブランチも取得し、別のローカルリポジトリで作業できる。"
       waitFor: advance
   - Pura.say:
       styles:
@@ -267,7 +267,7 @@ scenes:
       styles:
       - moko
       stableId: caution-1
-      text: プラとモコの作業コピーがそれぞれ独立していることを説明しよう。
+      text: "プラとモコのコピーがそれぞれ独立していることを説明しよう。"
       waitFor: advance
   - Moko.setSkin: MokoCelebrate
   - Moko.say:

@@ -133,12 +133,12 @@ scenes:
       - pura
       stableId: stage-definition
       text:
-        - "コマンドラインで次のコミットに入れる内容を"
+        - "外部Gitで、次のコミットに入れる内容を"
         - span: {text: "index", style: keyword}
         - "に準備することを"
         - span: {text: "ステージ", style: keyword}
-        - "と呼ぶよ。Plus Editorの記録対象チェックは"
-        - span: {text: "UI上の選択", style: keyword}
+        - "と呼ぶよ。Plus Editorの記録対象のチェックは"
+        - span: {text: "画面上の選択", style: keyword}
         - "で、チェックだけで"
         - span: {text: "index", style: keyword}
         - "が変わるわけではないよ。"
@@ -198,7 +198,7 @@ scenes:
       styles:
       - moko
       stableId: practice-1
-      text: "間隔50の変更が入った project.source.json を選び、背景案の background-draft.svg は選ばない。"
+      text: "間隔50の変更が入った作品データのファイル project.source.json を選び、背景案の background-draft.svg は選ばない。"
       waitFor: advance
   - Pura.say:
       styles:
@@ -222,7 +222,7 @@ scenes:
       styles:
       - pura
       stableId: practice-4
-      text: "新しいCの内容が6個・50か調べ、背景案がコミットされず手元に残っているか確認しよう。"
+      text: "このコミットをCと呼ぶね。Cの内容が6個・50か調べ、背景案がコミットされず手元に残っているか確認しよう。"
       waitFor: advance
   - goto: more
   more:

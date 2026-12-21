@@ -1,0 +1,775 @@
+# 用語索引の正本。npm run build:talk で docs/glossary.html（索引）、
+# docs/talk-lessons/scripts/<単元ID>.html（台本ページ）、会話ページの用語リンクに変換します。
+#
+# 最上位の項目：
+#   title       索引ページの題に使う講座名。
+#   related     索引ページの先頭に並べる、関連する索引へのリンク（省略可）。
+#   scope       units：探す講座の単元（省略すると全単元）。guidePages：探す機能ガイドのページ（同じリポジトリに機能ガイドがあるときだけ）。
+#   guideBase   別のリポジトリにある機能ガイドのURL（guide のリンクに使う）。
+#
+# 各用語（terms）の項目：
+#   id          索引のアンカー（docs/glossary.html#term-<id>）。英小文字・数字・ハイフン。
+#   term        見出しに出す用語。
+#   reading     五十音順に並べるための読み（ひらがな）。
+#   match       本文から用語を見つける正規表現（JavaScript）。長く一致したものを優先します。
+#               一致したセリフはすべて、索引の「出てくるところ」に自動で並びます。
+#   definition  索引に載せる短い説明。
+#   explained   この用語を説明している箇所（複数可）。講座のセリフは unit（単元ID）と line（stableId）、
+#               機能ガイドの節は page（ページのフォルダ名）と anchor（節のid）で書きます。
+#               講座・機能ガイドそれぞれで読む順に書き、最初が「初めての説明」、2つ目以降が「詳しい説明」です。
+#               note に、その箇所で何を説明しているかを書けます（省略可）。
+#               初めての説明より前でこの用語を使うと npm run check:glossary が失敗します
+#               （同じ場面の直前2セリフまでの問いかけは導入として許可）。
+#   except      本文が一致しても、この用語の意味ではない箇所（省略可）。explained と同じ書き方に reason（理由）を添えます。
+#               同じ文字列が二つの用語に一致するセリフでは、意味が違う方の except に書かないと検査が失敗します。
+#   guide       別のリポジトリにある機能ガイドの、案内したい節（省略可、複数可）。page は features/ の下のフォルダ名（空なら目次）、anchor は節のid、label は表示名。
+
+title: プラとモコのGit講座
+related:
+  - label: Plus Editor講座と機能ガイドの用語索引
+    url: https://kubohiroya.github.io/turbowarp-plus-guides-intro/glossary.html
+scope:
+  units:
+    - git-history-intro
+    - git-repository
+    - git-snapshot
+    - git-diff
+    - git-stage
+    - git-history
+    - git-recovery
+    - git-branch
+    - git-merge
+    - git-conflict
+    - git-clone
+    - git-remote
+    - git-pr-review
+    - git-pr-merge
+    - git-publish-safely
+guideBase: https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/
+
+terms:
+
+  - id: git
+    term: Git
+    reading: ぎっと
+    match:
+      - Git(?!Hub)
+    definition: 作品の変更を記録し、前の状態と比べたり取り戻したりできる道具。自分の端末だけでも使えます。
+    explained:
+      - unit: git-history-intro
+        line: git-definition
+    guide:
+      - page: git
+        anchor: local-git
+        label: 11.3 ローカルGitで変更と履歴を確かめる
+
+  - id: version-control
+    term: バージョン管理
+    reading: ばーじょんかんり
+    match:
+      - バージョン管理
+    definition: 変更を記録して、前の状態と比べたり取り戻したりできるようにする仕組み。Gitはそのための道具です。
+    explained:
+      - unit: git-history-intro
+        line: git-definition
+
+  - id: github
+    term: GitHub
+    reading: ぎっとはぶ
+    match:
+      - GitHub
+    definition: Gitの記録を仲間と共有できるインターネット上のサービス。Gitそのものとは別のものです。
+    explained:
+      - unit: git-history-intro
+        line: git-local
+    guide:
+      - page: github
+        anchor: ""
+        label: 12. GitHubで共同作業する
+
+  - id: version
+    term: 版
+    reading: はん
+    match:
+      - (?<![最終過去A-Za-z])版(?!権)
+    definition: Gitで記録した一つ一つの作品の状態。
+    explained:
+      - unit: git-history-intro
+        line: capability
+
+  - id: history
+    term: 履歴
+    reading: りれき
+    match:
+      - 履歴
+    definition: 記録した版を古い順に並べたもの。Plus Editorでは左の「Git 履歴」で一覧できます。
+    explained:
+      - unit: git-history-intro
+        line: capability
+    guide:
+      - page: git
+        anchor: local-git
+        label: 11.3 ローカルGitで変更と履歴を確かめる
+
+  - id: commit
+    term: コミット
+    reading: こみっと
+    match:
+      - コミット
+    definition: 保存した作品の状態を、Gitの履歴に新しい版として記録すること。記録された版そのものもコミットと呼びます。
+    explained:
+      - unit: git-history-intro
+        line: feature-0
+      - unit: git-snapshot
+        line: capability
+        note: 保存との違い
+    guide:
+      - page: git
+        anchor: local-git
+        label: 11.3 ローカルGitで変更と履歴を確かめる（保存のコミット）
+
+  - id: player
+    term: プレイヤー
+    reading: ぷれいやー
+    match:
+      - プレイヤー
+    definition: 作品を編集せずに動かして見るための画面。「この版を開く」は選んだ版をプレイヤーで開き、編集中の作品は変えません。
+    explained:
+      - unit: git-history-intro
+        line: feature-2
+    guide:
+      - page: git
+        anchor: local-git
+        label: 11.3 ローカルGitで変更と履歴を確かめる（この版を開く）
+
+  - id: restore
+    term: 復元（この版に戻す）
+    reading: ふくげん
+    match:
+      - 復元
+      - この版に戻す
+    definition: 過去の版の内容を、今の作品に新しいコミットとして記録し直すこと。過去の版も今までの版も消えません。
+    explained:
+      - unit: git-history-intro
+        line: feature-restore
+    guide:
+      - page: git
+        anchor: local-git
+        label: 11.3 ローカルGitで変更と履歴を確かめる（この版に戻す…）
+
+  - id: sb3
+    term: SB3
+    reading: えすびーすりー
+    match:
+      - SB3
+    definition: 作品のコード・画像・音などを一つにまとめて持ち運ぶファイル。Gitの履歴は入っていません。
+    explained:
+      - unit: git-repository
+        line: clarify
+    guide:
+      - page: open
+        anchor: ""
+        label: 1. 作品を開き、拡張を準備する
+
+  - id: repository
+    term: リポジトリ
+    reading: りぽじとり
+    match:
+      - リポジトリ
+    definition: 作品のファイルと、その変更の記録（履歴）をまとめて管理する場所。
+    explained:
+      - unit: git-repository
+        line: capability
+    guide:
+      - page: git
+        anchor: local-git
+        label: 11.3 ローカルGitで変更と履歴を確かめる（リポジトリの構成）
+
+  - id: project-folder
+    term: 作品フォルダ
+    reading: さくひんふぉるだ
+    match:
+      - 作品フォルダ
+    definition: 作品をSB3にまとめずに、コードと素材を別々のファイルとして置いたフォルダ。Gitで管理できます。
+    explained:
+      - unit: git-repository
+        line: feature-0
+    guide:
+      - page: git
+        anchor: project-folder
+        label: 11.2 作品フォルダを開いて保存する
+
+  - id: init
+    term: 初期化
+    reading: しょきか
+    match:
+      - (?<!未)初期化
+    definition: フォルダにGitの管理領域（.git）を作り、履歴を記録できる状態にする準備。初期化しただけでは版はまだ記録されません。
+    explained:
+      - unit: git-repository
+        line: init-definition
+
+  - id: local-repository
+    term: ローカルリポジトリ
+    reading: ろーかるりぽじとり
+    match:
+      - ローカルリポジトリ
+    definition: 自分の端末の中にあるリポジトリ。GitHubのアカウントがなくても作れます。
+    explained:
+      - unit: git-repository
+        line: feature-2
+    guide:
+      - page: git
+        anchor: local-git
+        label: 11.3 ローカルGitで変更と履歴を確かめる
+
+  - id: external-git
+    term: 外部Git
+    reading: がいぶぎっと
+    match:
+      - 外部Git
+    definition: Plus Editorの外で、git コマンドなどで操作するGit。エディターの中の「ローカル Git」と同じリポジトリを扱えます。
+    explained:
+      - unit: git-repository
+        line: practice-1
+    guide:
+      - page: git
+        anchor: external-changes
+        label: フォルダが外で変わったとき
+
+  - id: main
+    term: main
+    reading: めいん
+    match:
+      - (?<![\w.-])main(?![\w-])
+    definition: 最初の記録の流れ（ブランチ）に付ける名前。
+    explained:
+      - unit: git-repository
+        line: main-explain
+    guide:
+      - page: git
+        anchor: local-git
+        label: 11.3 ローカルGitで変更と履歴を確かめる（ブランチ名のボタン）
+
+  - id: author
+    term: 作者名とメール
+    reading: さくしゃめいとめーる
+    match:
+      - 作者名
+      - 作者設定
+      - 作者情報
+    definition: Gitがコミットごとに記録する「誰が記録したか」の情報。GitHubのログイン名とは別に設定します。
+    explained:
+      - unit: git-repository
+        line: practice-3
+    guide:
+      - page: github
+        anchor: commit-author
+        label: 12. コミットの作者を設定する
+
+  - id: published-editor
+    term: 公開版とGitHub接続付きのエディター
+    reading: こうかいばん
+    match:
+      - 公開版
+      - GitHub接続付きのエディター
+    definition: GitHub Pagesで公開しているWeb版のPlus Editorを「公開版」、GitHubへの接続を設定したWeb版や対応するDesktop版を「GitHub接続付きのエディター」と呼びます。使える機能が違います。
+    explained:
+      - unit: git-repository
+        line: caution-0
+    guide:
+      - page: ""
+        anchor: ""
+        label: 機能ガイドの冒頭（用語の約束）
+
+  - id: working-tree
+    term: 作業ツリー
+    reading: さぎょうつりー
+    match:
+      - 作業ツリー
+    definition: ファイルに保存した今の作品。エディターでまだ保存していない編集は含まれません。
+    explained:
+      - unit: git-snapshot
+        line: feature-0
+
+  - id: diff
+    term: 差分
+    reading: さぶん
+    match:
+      - 差分
+      - (?<![\w.-])diff(?![\w-])
+    definition: 二つの版（または保存前と保存後）を比べたときの違い。
+    explained:
+      - unit: git-snapshot
+        line: feature-2
+      - unit: git-diff
+        line: clarify
+        note: 前のコミットと今の作品を比べる
+    guide:
+      - page: git
+        anchor: block-diff
+        label: 11.4 作品の変更をブロックで比べる
+
+  - id: index
+    term: index（インデックス）
+    reading: いんでっくす
+    match:
+      - (?<![\w.-])index(?![\w-])(?!\.)
+      - インデックス
+    definition: 外部Gitで、次のコミットに入れる内容を置いておく領域。Plus Editorの「保存のコミット」でファイルを選ぶ操作とは別のものです。
+    explained:
+      - unit: git-snapshot
+        line: index-definition
+
+  - id: push
+    term: push（プッシュ）
+    reading: ぷっしゅ
+    match:
+      - (?<![\w.-])push(?![\w-])
+      - プッシュ
+    definition: 自分の端末のコミットをGitHubなどの共有先へ送る操作。
+    explained:
+      - unit: git-snapshot
+        line: push-definition
+      - unit: git-remote
+        line: capability
+        note: fetch・pullとの違い
+    guide:
+      - page: git
+        anchor: github-sync
+        label: 11.5 GitHubと同期する（fetch・pull・push）
+
+  - id: shared-destination
+    term: 共有先
+    reading: きょうゆうさき
+    match:
+      - 共有先
+    definition: 自分の端末の外にあって、仲間とコミットをやりとりする場所。GitHubのリポジトリがその例です。
+    explained:
+      - unit: git-history-intro
+        line: explanation
+
+  - id: local-git
+    term: ローカル Git（画面）
+    reading: ろーかるぎっと
+    match:
+      - ローカル ?Git
+    definition: Plus EditorでGitを操作する画面。「ファイルの保存」「保存のコミット」「PRを作成」「マージ」を切り替えて使います。
+    explained:
+      - unit: git-snapshot
+        line: selection-distinction
+    guide:
+      - page: git
+        anchor: local-git
+        label: 11.3 ローカルGitで変更と履歴を確かめる
+
+  - id: status-list
+    term: 状態一覧
+    reading: じょうたいいちらん
+    match:
+      - 状態一覧
+    definition: 変更されたファイルの名前と、追加・変更・削除などの種類を並べたもの。どこが変わったかの中身は差分で見ます。
+    explained:
+      - unit: git-diff
+        line: feature-0
+
+  - id: head
+    term: HEAD（ヘッド）
+    reading: へっど
+    match:
+      - HEAD
+    definition: 今作業している位置を示す目印。普段は今のブランチを指し、その先のコミットが比較の元になります。
+    explained:
+      - unit: git-diff
+        line: feature-2
+      - unit: git-diff
+        line: head-explain
+        note: 作業の流れを指す目印
+      - unit: git-branch
+        line: feature-2
+        note: ブランチを切り替えたとき
+    guide:
+      - page: git
+        anchor: local-git
+        label: 11.3 ローカルGitで変更と履歴を確かめる（ファイルの保存）
+
+  - id: stage
+    term: ステージ（Git）
+    reading: すてーじ
+    match:
+      - ステージ
+    definition: 外部Gitで、次のコミットに入れる内容をindexに準備すること。Scratchの「ステージ（実行画面）」とは別の意味です。
+    explained:
+      - unit: git-stage
+        line: stage-definition
+
+  - id: commit-message
+    term: コミットメッセージ
+    reading: こみっとめっせーじ
+    match:
+      - メッセージ
+    definition: コミットに付ける説明文。何を、なぜ変えたかを、後で履歴を読む人に伝えます。
+    explained:
+      - unit: git-stage
+        line: commit-message
+    guide:
+      - page: github
+        anchor: commit
+        label: 12. 変更をコミットする
+
+  - id: project-source
+    term: project.source.json
+    reading: ぷろじぇくとそーすじぇいそん
+    match:
+      - project\.source\.json
+    definition: 作品フォルダの中で、作品のコードや設定を記録しているファイル。画像や音は別のファイルです。
+    explained:
+      - unit: git-stage
+        line: practice-1
+    guide:
+      - page: git
+        anchor: project-folder
+        label: 11.2 作品フォルダを開いて保存する
+
+  - id: commit-id
+    term: コミットID
+    reading: こみっとあいでぃー
+    match:
+      - コミットID
+      - (?<=[A-Z]の)ID
+    definition: コミットを区別する目印の文字列。同じメッセージのコミットでも区別できます。
+    explained:
+      - unit: git-history
+        line: feature-0
+
+  - id: parent
+    term: 親コミット
+    reading: おやこみっと
+    match:
+      - 親コミット
+      - 親
+    definition: あるコミットの元になった直前のコミット。マージコミットは親を二つ持ちます。
+    explained:
+      - unit: git-history
+        line: feature-2
+
+  - id: revert
+    term: revert（リバート）
+    reading: りばーと
+    match:
+      - (?<![\w.-])revert(?![\w-])
+      - リバート
+    definition: 指定したコミットの変更を打ち消す新しいコミットを作る外部Gitの方法。版全体を戻す復元とは違います。
+    explained:
+      - unit: git-recovery
+        line: revert-definition
+
+  - id: branch
+    term: ブランチ
+    reading: ぶらんち
+    match:
+      - ブランチ
+    definition: 記録の流れに付けた名前で、コミットを指します。今の版を残したまま、別の流れで試作できます。
+    explained:
+      - unit: git-branch
+        line: clarify
+      - unit: git-branch
+        line: feature-0
+        note: コミットを指す名前
+    guide:
+      - page: github
+        anchor: branch
+        label: 12. ブランチを作る
+
+  - id: merge
+    term: マージ
+    reading: まーじ
+    match:
+      - マージ
+      - (?<![\w.-])merge(?![\w-])
+    definition: 別のブランチの変更を、今のブランチに取り込むこと。
+    explained:
+      - unit: git-merge
+        line: clarify
+    guide:
+      - page: github
+        anchor: merge
+        label: 12. マージする
+
+  - id: common-ancestor
+    term: 共通祖先
+    reading: きょうつうそせん
+    match:
+      - 共通祖先
+    definition: 二つのブランチが分かれる前の、両方の出発点になったコミット。
+    explained:
+      - unit: git-merge
+        line: feature-0
+
+  - id: fast-forward
+    term: 早送り（Fast-forward）
+    reading: はやおくり
+    match:
+      - 早送り
+      - Fast-forward
+    definition: 取り込み先のブランチが進んでいないとき、新しいコミットを作らずに目印を先へ進めるだけで済むマージ。
+    explained:
+      - unit: git-merge
+        line: feature-2
+
+  - id: merge-commit
+    term: マージコミット
+    reading: まーじこみっと
+    match:
+      - マージコミット
+    definition: 二つのブランチを親に持つ、統合した結果のコミット。
+    explained:
+      - unit: git-merge
+        line: merge-two-parents
+
+  - id: squash
+    term: スカッシュ
+    reading: すかっしゅ
+    match:
+      - スカッシュ
+      - (?<![\w.-])squash(?![\w-])
+    definition: 複数のコミットの変更をまとめて、一つの新しいコミットにする方法。
+    explained:
+      - unit: git-merge
+        line: merge-squash-answer
+      - unit: git-pr-merge
+        line: feature-2
+        note: PRをスカッシュしてマージする
+    guide:
+      - page: github
+        anchor: merge
+        label: 12. マージする
+
+  - id: commit-graph
+    term: コミットグラフ
+    reading: こみっとぐらふ
+    match:
+      - コミットグラフ
+    definition: コミットのつながりを線で描いた図。ブランチの分かれ方やマージの形が分かります。
+    explained:
+      - unit: git-merge
+        line: practice-0
+
+  - id: conflict
+    term: 競合（conflict）
+    reading: きょうごう
+    match:
+      - 競合
+      - (?<![\w.-])conflict(?![\w-])
+    definition: 二つの変更が同じところを別々に変えていて、Gitがどちらを採るか決められない状態。人が相談して解消します。
+    explained:
+      - unit: git-conflict
+        line: clarify
+
+  - id: clone
+    term: clone（クローン）
+    reading: くろーん
+    match:
+      - クローン
+      - (?<![\w.-])clone(?![\w-])
+    definition: リポジトリを履歴ごとコピーして、別のローカルリポジトリを作る操作。
+    explained:
+      - unit: git-clone
+        line: clarify
+    guide:
+      - page: git
+        anchor: open-remote
+        label: Gitのリモートリポジトリを開く
+
+  - id: shared-repository
+    term: 共有リポジトリ
+    reading: きょうゆうりぽじとり
+    match:
+      - 共有(用の?)?リポジトリ
+    definition: 仲間と記録をやりとりするために置くリポジトリ。直接は編集せず、各自のコピーから送ったり受け取ったりします。
+    explained:
+      - unit: git-clone
+        line: feature-0
+
+  - id: origin
+    term: origin
+    reading: おりじん
+    match:
+      - (?<![\w.-])origin(?![\w-])(?!/)
+    definition: クローンした取得元のリモートに付ける、慣例の名前。
+    explained:
+      - unit: git-clone
+        line: feature-2
+
+  - id: remote
+    term: リモート
+    reading: りもーと
+    match:
+      - リモート
+    definition: 手元とは別の場所にあるリポジトリ。GitHubのリポジトリはその一例です。
+    explained:
+      - unit: git-clone
+        line: feature-2
+    guide:
+      - page: git
+        anchor: github-sync
+        label: 11.5 GitHubと同期する（fetch・pull・push）
+
+  - id: fetch
+    term: fetch（フェッチ）
+    reading: ふぇっち
+    match:
+      - (?<![\w.-])fetch(?![\w-])
+      - フェッチ
+    definition: 共有先の新しい記録の情報を取りに行く操作。手元のブランチや作品はまだ変わりません。
+    explained:
+      - unit: git-remote
+        line: capability
+    guide:
+      - page: git
+        anchor: github-sync
+        label: 11.5 GitHubと同期する（fetch・pull・push）
+
+  - id: origin-main
+    term: origin/main
+    reading: おりじんめいん
+    match:
+      - origin/main
+    definition: 最後にfetchしたときの、共有先のmainの位置を表す目印。
+    explained:
+      - unit: git-remote
+        line: feature-0
+
+  - id: pull
+    term: pull（プル）
+    reading: ぷる
+    match:
+      - (?<![\w.-])pull(?![\w-])
+      - プル(?!リクエスト)
+    definition: 共有先の変更を取得して、手元のブランチと作品に取り込む操作。
+    explained:
+      - unit: git-remote
+        line: feature-2
+    guide:
+      - page: git
+        anchor: github-sync
+        label: 11.5 GitHubと同期する（fetch・pull・push）
+
+  - id: pull-request
+    term: PR（プルリクエスト）
+    reading: ぷるりくえすと
+    match:
+      - Pull Request
+      - プルリクエスト
+      - PR
+    definition: 自分の変更を取り込んでほしいと提案するGitHubの仕組み。差分を見ながら相談し、レビューを受けてからマージします。
+    explained:
+      - unit: git-pr-review
+        line: capability
+    guide:
+      - page: github
+        anchor: pull-request
+        label: 12. プルリクエストを作る
+      - page: git
+        anchor: pull-request-review
+        label: 11.6 プルリクエストをスクリプト単位でレビューする
+
+  - id: issue
+    term: Issue
+    reading: いしゅー
+    match:
+      - Issue
+    definition: 取り組む課題を記録するGitHubの仕組み。PRは、その課題のために作った変更の提案です。
+    explained:
+      - unit: git-pr-review
+        line: feature-0
+    guide:
+      - page: github
+        anchor: issue
+        label: 12. Issueで課題を決める
+
+  - id: base-head
+    term: baseとhead
+    reading: べーすとへっど
+    match:
+      - (?<![A-Za-z])base(?![A-Za-z])
+      - (?<![A-Za-z])head(?![A-Za-z])
+    definition: PRで、変更を取り込む先のブランチがbase、提案する変更のあるブランチがhead。HEAD（今の作業位置）とは別のものです。
+    explained:
+      - unit: git-pr-review
+        line: feature-0
+
+  - id: review
+    term: レビュー
+    reading: れびゅー
+    match:
+      - (?<!プ)レビュー
+    definition: 取り込む前に、変更の目的と差分を読み、実際に動かして確かめてもらうこと。
+    explained:
+      - unit: git-pr-review
+        line: clarify
+    guide:
+      - page: git
+        anchor: pull-request-review
+        label: 11.6 プルリクエストをスクリプト単位でレビューする
+
+  - id: reviewer
+    term: レビュアー
+    reading: れびゅあー
+    match:
+      - レビュアー
+    definition: レビューする人。
+    explained:
+      - unit: git-pr-review
+        line: how
+
+  - id: ci
+    term: CI（シーアイ）
+    reading: しーあい
+    match:
+      - CI
+    definition: 変更のたびに、決められた検査を自動で実行する仕組み。合格（緑）でも、遊びやすさまでは保証しません。
+    explained:
+      - unit: git-pr-merge
+        line: clarify
+      - unit: git-pr-merge
+        line: capability
+        note: レビューとの違い
+    guide:
+      - page: github
+        anchor: check-project
+        label: 12. 検査結果とSB3を確認する
+
+  - id: gitignore
+    term: .gitignore（ギットイグノア）
+    reading: ぎっといぐのあ
+    match:
+      - \.gitignore
+    definition: まだ追跡していないファイルを、記録の候補から外す設定ファイル。すでに記録したファイルや過去の履歴は消しません。
+    explained:
+      - unit: git-publish-safely
+        line: feature-2
+
+  - id: tracking
+    term: 追跡
+    reading: ついせき
+    match:
+      - 追跡
+    definition: Gitがファイルを記録の対象にしていること。追跡していないファイルはコミットに入りません。
+    explained:
+      - unit: git-publish-safely
+        line: feature-2
+
+  - id: tag
+    term: タグ
+    reading: たぐ
+    match:
+      - タグ
+    definition: 完成した版などのコミットに付ける名前。
+    explained:
+      - unit: git-publish-safely
+        line: practice-3
+    guide:
+      - page: github
+        anchor: release
+        label: 12. リリースして配る

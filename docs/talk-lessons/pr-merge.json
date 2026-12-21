@@ -212,19 +212,15 @@
               "url": "index.html#chapter-14"
             },
             {
-              "label": "機能ガイド：作品フォルダとGit",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#local-git"
+              "label": "機能ガイド：12. 検査結果とSB3を確認する",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#check-project"
             },
             {
-              "label": "機能ガイド：GitHubで共同作業",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit"
+              "label": "機能ガイド：12. マージする",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#merge"
             },
             {
-              "label": "外部変更を読み込む",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#external-changes"
-            },
-            {
-              "label": "マージ後の確認",
+              "label": "機能ガイド：12. マージ後の版をEditorで開き直す",
               "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#after-merge"
             }
           ]
@@ -394,19 +390,15 @@
               "url": "index.html#chapter-14"
             },
             {
-              "label": "機能ガイド：作品フォルダとGit",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#local-git"
+              "label": "機能ガイド：12. 検査結果とSB3を確認する",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#check-project"
             },
             {
-              "label": "機能ガイド：GitHubで共同作業",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit"
+              "label": "機能ガイド：12. マージする",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#merge"
             },
             {
-              "label": "外部変更を読み込む",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#external-changes"
-            },
-            {
-              "label": "マージ後の確認",
+              "label": "機能ガイド：12. マージ後の版をEditorで開き直す",
               "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#after-merge"
             }
           ]

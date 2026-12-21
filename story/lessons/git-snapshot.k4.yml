@@ -140,13 +140,13 @@ scenes:
       styles:
       - pura
       stableId: index-definition
-      text: "選べるよ。コマンドラインのGitでは次のコミットに入れる内容を置く領域をindex（インデックス）と呼ぶんだ。"
+      text: 選べるよ。外部Gitでは、次のコミットに入れる内容を置く領域をindex（インデックス）と呼ぶんだ。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       stableId: selection-distinction
-      text: "Plus Editorの「保存のコミット」は記録するファイルを選ぶ画面だよ。チェックしただけでGitのindexが変わるとは限らない。次に実際の差分を確かめよう。"
+      text: "Plus EditorでGitを操作する「ローカル Git」画面の「保存のコミット」は、記録するファイルを選ぶ画面だよ。チェックしただけでGitのindexが変わるとは限らない。次に実際の差分を確かめよう。"
       waitFor: advance
   - Moko.say:
       styles:
@@ -272,7 +272,7 @@ scenes:
       styles:
       - pura
       stableId: caution-0
-      text: 実行時の変数値や配置も保存対象になる場合がある。点数とコードで指定する最大数を区別し、状態一覧と差分を確認する。
+      text: 実行時の変数値や配置も保存対象になる場合がある。点数とコードで指定する最大数を区別し、「保存のコミット」の一覧と差分で確認しよう。
       waitFor: advance
   - Moko.say:
       styles:

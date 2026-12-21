@@ -212,27 +212,15 @@
               "url": "index.html#chapter-07"
             },
             {
-              "label": "機能ガイド：作品フォルダとGit",
+              "label": "機能ガイド：11.3 ローカルGitで変更と履歴を確かめる",
               "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#local-git"
-            },
-            {
-              "label": "機能ガイド：GitHubで共同作業",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit"
-            },
-            {
-              "label": "外部変更を読み込む",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#external-changes"
-            },
-            {
-              "label": "マージ後の確認",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#after-merge"
             }
           ]
         },
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "7個へ編集して、保存前に取り消す。次に保存した場合は差分を確認して6個へ直し、保存する。作業状態に余計な変更が残ったら復元を中断し、最初のZIPから新しいコピーを準備しよう。",
+          "text": "7個へ編集して、保存前に取り消す。次に保存した場合は差分を確認して6個へ直し、保存する。作品に余計な変更が残ったら復元を中断し、最初のZIPから新しいコピーを準備しよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -343,7 +331,7 @@
         {
           "id": "caution-0",
           "actor": "pura",
-          "text": "未保存・未コミットの別作業があるなら中止して保護しよう。復元やrevertは秘密が記録された過去の履歴そのものを消す操作ではないよ。",
+          "text": "未保存・未コミットの別作業があるなら中止して保護しよう。復元もrevertも、過去の履歴そのものを消す操作ではないよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -394,20 +382,8 @@
               "url": "index.html#chapter-07"
             },
             {
-              "label": "機能ガイド：作品フォルダとGit",
+              "label": "機能ガイド：11.3 ローカルGitで変更と履歴を確かめる",
               "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#local-git"
-            },
-            {
-              "label": "機能ガイド：GitHubで共同作業",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit"
-            },
-            {
-              "label": "外部変更を読み込む",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#external-changes"
-            },
-            {
-              "label": "マージ後の確認",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#after-merge"
             }
           ]
         }
