@@ -136,7 +136,7 @@ scenes:
       styles:
       - moko
       anchor: review-example
-      text: "「よさそう！」より「星6個を確認したけど、50の間隔で遊べるか試した？」の方が役に立つね。"
+      text: "「よさそう！」より「星6個を確認したけど、50の間隔で遊べるか試した？」の方が役に立つね。ぼくが今まで書いた『よさそう！』、全部書き直したくなってきた。"
       waitFor: advance
   - Pura.say:
       styles:

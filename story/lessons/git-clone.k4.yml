@@ -147,7 +147,7 @@ scenes:
       styles:
       - moko
       anchor: how
-      text: "まずはアカウントなしで、二つのコピーが独立しているか見てみたい！"
+      text: "まずはアカウントなしで、二つのコピーが独立しているか見てみたい！コピーのぼくが代わりに宿題をやってくれたらいいのに……独立してるから無理か。"
       waitFor: advance
   - goto: practice
   practice:

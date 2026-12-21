@@ -55,7 +55,7 @@ scenes:
       styles:
       - moko
       anchor: want
-      text: プラが変更を送ったのに、モコの画面は古いままだ。
+      text: "プラが変更を送ったのに、モコの画面は古いままだ。ぼくの画面だけ、まだ昨日を生きてる。"
       waitFor: advance
   - Pura.say:
       styles:

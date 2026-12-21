@@ -147,7 +147,7 @@ scenes:
       styles:
       - moko
       anchor: how
-      text: "どの段階の変更を戻すのか、予想してから操作しよう。"
+      text: "どの段階の変更を戻すのか、予想してから操作しよう。あわてて全部戻して、朝ごはんまで戻っちゃったら困るし。"
       waitFor: advance
   - goto: practice
   practice:

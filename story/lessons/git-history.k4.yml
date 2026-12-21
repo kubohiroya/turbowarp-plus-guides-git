@@ -125,7 +125,7 @@ scenes:
       styles:
       - moko
       anchor: feature-1
-      text: "メッセージが「直した」だけだったら、何を直したか分からないな。"
+      text: "メッセージが「直した」だけだったら、何を直したか分からないな。ぼくの『直した』だけのコミット、たぶん十個はある。"
       waitFor: advance
   - Pura.say:
       styles:
