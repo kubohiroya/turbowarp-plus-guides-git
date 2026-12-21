@@ -54,19 +54,19 @@ scenes:
   - Moko.say:
       styles:
       - moko
-      stableId: want
+      anchor: want
       text: 星の間隔を50で試したいけど、元の60も残しておきたい。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: clarify
+      anchor: clarify
       text: "今の版を残したまま、別の流れで試作できるよ。Gitではブランチ（branch）と呼ぶんだ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: answer
+      anchor: answer
       text: "ブランチって木の枝のこと？ 作品の未来を分けられるの？"
       waitFor: advance
   - goto: feature
@@ -101,13 +101,13 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: capability
+      anchor: capability
       text: "そう。今のBから、mainとexperimentという二つの記録の流れを作ろう。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: feature-0
+      anchor: feature-0
       text:
         - span: {text: "ブランチ", style: keyword}
         - "は"
@@ -121,31 +121,31 @@ scenes:
   - Moko.say:
       styles:
       - moko
-      stableId: feature-1
+      anchor: feature-1
       text: ブランチを作ったらフォルダが丸ごとコピーされるの？
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: feature-2
+      anchor: feature-2
       text: "作品を丸ごと複製するわけではないよ。HEADは現在作業している位置を示す。experimentでコミットすると、experimentだけが進む。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: branch-head-question
+      anchor: branch-head-question
       text: "mainに戻れば、試作Dがなくなるわけではないの？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: branch-head-answer
+      anchor: branch-head-answer
       text: "Dはexperimentが指すコミットとして残るよ。枝の切替と、過去の版を復元して新しく記録する操作は別なんだ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: how
+      anchor: how
       text: "枝を切り替えれば、元の60と試作の50を比べられるんだね。"
       waitFor: advance
   - goto: practice
@@ -180,37 +180,37 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: prepare
+      anchor: prepare
       text: "練習用ZIPの08-branchを開こう。mainはB（6個・60）、まだ別の枝はないよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: practice-0
+      anchor: practice-0
       text: 現在のブランチmainとB、未保存・未コミットがないことを確認。
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: practice-1
+      anchor: practice-1
       text: "Bの履歴からexperimentというブランチを作り、作業先をexperimentに切り替える。外部Gitなら git switch -c experiment。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: practice-2
+      anchor: practice-2
       text: "間隔を50へ変更してGキーで実行。保存して差分を読み、Dとしてコミットする。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: practice-3
+      anchor: practice-3
       text: "mainへ切り替え、再読込して6個・60を確認。説明の変更をEとしてコミットしよう。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: practice-4
+      anchor: practice-4
       text: "experimentに戻って6個・50、履歴でDとEがBから分かれていることを確認する。"
       waitFor: advance
   - goto: more
@@ -245,7 +245,7 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: question
+      anchor: question
       text: 'experimentでコミットするとmainの指す先もDに動く？
 
         答えを考えてから次へ進もう。'
@@ -253,26 +253,26 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: explanation
+      anchor: explanation
       text: mainは変わらない。experimentだけDに進む。HEADは作業先を示す。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: caution-0
+      anchor: caution-0
       text: 未コミットの変更は切替時に持ち越されたり拒否されたりする。無理に切り替えず状態を調べよう。
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: caution-1
+      anchor: caution-1
       text: Bから別ブランチを作るならどのコミットを選ぶか考えてね。
       waitFor: advance
   - Moko.setSkin: MokoCelebrate
   - Moko.say:
       styles:
       - moko
-      stableId: takeaway
+      anchor: takeaway
       text: '終了時に確かめること：main=E（説明変更）、experiment=D（6/50）。
 
         操作できなかった部分は未実施として記録するね。'

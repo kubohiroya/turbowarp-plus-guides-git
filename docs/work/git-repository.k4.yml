@@ -54,55 +54,55 @@ scenes:
   - Moko.say:
       styles:
       - moko
-      stableId: want
+      anchor: want
       text: "星を6個に増やしたら、昨日の5個の作品も見せたくなった。最終版の最終版.sb3が増えちゃう！"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: clarify
+      anchor: clarify
       text: "そういうときはGit（ギット）という道具を使うといいよ！"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: answer
+      anchor: answer
       text: "Gitって何？ 新しい作品ファイルを作るのとは違うの？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: git-definition
+      anchor: git-definition
       text: "Gitは作品の変更を記録して、前の状態と比べたり取り戻したりできる道具だよ。こういう仕組みをバージョン管理というんだ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: git-local
+      anchor: git-local
       text: "Gitは自分の端末だけでも使えるよ。GitHub（ギットハブ）は、仲間と記録を共有できるサービスなんだ。端末の外で記録をやりとりする場所を共有先と呼ぶよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: history-definition
+      anchor: history-definition
       text: "Gitで記録した一つ一つの状態を「版」、その記録を順に並べたものを「履歴」と呼ぶよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: sb3-definition
+      anchor: sb3-definition
       text: "SB3は作品のコードや素材を一つにまとめて持ち運ぶファイルだよ。履歴そのものは入っていないんだ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: commit-definition
+      anchor: commit-definition
       text: "保存した作品を履歴に記録する操作や、記録された版を「コミット」と呼ぶよ。次の単元で実際に記録しよう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: git-why
+      anchor: git-why
       text: "なるほど！ まずは自分の作品の履歴を管理する場所を作りたいな。"
       waitFor: advance
   - goto: feature
@@ -137,7 +137,7 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: capability
+      anchor: capability
       text:
         - "その場所を"
         - span: {text: "リポジトリ（repository）", style: keyword}
@@ -152,37 +152,37 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: feature-0
+      anchor: feature-0
       text: "Plus Editorでは作品フォルダに保存すると、コードと画像・音などの素材を別々のファイルとして扱えるよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: what-init
+      anchor: what-init
       text: "フォルダに置けば自動で記録が始まるの？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: init-definition
+      anchor: init-definition
       text: "初期化という準備が必要だよ。Gitは .git という管理領域に履歴を保管する。初期化しただけではまだ作品の版は記録されないんだ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: feature-1
+      anchor: feature-1
       text: "GitHubのアカウントがないとリポジトリは作れないの？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: feature-2
+      anchor: feature-2
       text: "自分の端末だけで作れるよ。これをローカルリポジトリと呼ぶんだ。GitHubへの共有は後の単元で試そう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: how
+      anchor: how
       text: "なるほど。まずは自分だけの記録場所を作るんだね。"
       waitFor: advance
   - goto: practice
@@ -217,49 +217,49 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: prepare
+      anchor: prepare
       text: "実習ガイドの「星集めの練習SB3」を別のPlus Editorタブで開こう。星5個・間隔60で、まだ履歴はないよ。講座そのものを保存しないでね。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: practice-0
+      anchor: practice-0
       text: "「ファイル」から「プロジェクトのコピーを保存…」を選び、Git有効化の新しい作品フォルダ（ブラウザー内、または対応端末のデバイス内）に練習作品を保存しよう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: practice-1
+      anchor: practice-1
       text: "コピーを保存したら、その新しい作品フォルダを開き直そう。コピー保存だけでは、元の作品の保存先は変わらないよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: practice-2
+      anchor: practice-2
       text: "Plus Editorの「ローカル Git」は手元の保存や記録を操作する画面だよ。「Git 履歴」でまだコミットがないことを確認しよう。自分で作った練習フォルダを次の単元でも使うよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: main-definition
+      anchor: main-definition
       text: "mainという名前も出てくるけど何？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: main-explain
+      anchor: main-explain
       text: "mainは最初の記録の流れにつける名前だよ。最初のコミットを作るとそこから履歴が始まる。流れを分ける話は第8単元で学ぼう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: practice-3
+      anchor: practice-3
       text: "コミットには誰が記録したかを作者名とメールで残すよ。設定する画面が出たら、練習用の架空名と practice@example.invalid を使おう。実際のコミットで必要になるよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: practice-4
+      anchor: practice-4
       text: "Gitに記録する作者名はGitHubのログイン名とは別だね。最初のコミットは次の単元で作ろう。"
       waitFor: advance
   - goto: more
@@ -294,7 +294,7 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: question
+      anchor: question
       text: '空のリポジトリを初期化したら、作品はすでにコミットされた？
 
         答えを考えてから次へ進もう。'
@@ -302,32 +302,32 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: explanation
+      anchor: explanation
       text: いいえ。履歴の管理を始められる状態になっただけ。次に保存済みの内容を選んでコミットする。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: caution-0
+      anchor: caution-0
       text: Plus Editorの公開版（Web版）と、GitHubに接続したWeb版やDesktop版では使える機能が違う。実技ができなければ未実施として記録しよう。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: external-git-definition
+      anchor: external-git-definition
       text: "外部GitとはPlus Editorの外でGitコマンドなどを操作する方法だよ。フォルダを作れない環境では、練習ZIPの02-uninitializedを外部Gitで初期化する補助経路もある。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: caution-1
+      anchor: caution-1
       text: 既存の履歴を持つ作品と未初期化の作品を状態表示から見分けよう。
       waitFor: advance
   - Moko.setSkin: MokoCelebrate
   - Moko.say:
       styles:
       - moko
-      stableId: takeaway
+      anchor: takeaway
       text: "履歴管理の準備ができたよ。まだコミットはない。次はこの練習作品に最初の記録を残そう！"
       waitFor: advance
 bubbleStyles:

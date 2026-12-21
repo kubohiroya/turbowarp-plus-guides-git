@@ -54,19 +54,19 @@ scenes:
   - Moko.say:
       styles:
       - moko
-      stableId: want
+      anchor: want
       text: "第6単元で昔の版を復元できたね。今度は試しに星を7個にしたけど、まだ記録していない。どの「戻す」操作でも同じなのかな？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: clarify
+      anchor: clarify
       text: "どこまで記録したかによって戻し方が違うよ。まず今の変更が未保存なのか、保存済みなのか、コミット済みなのかを調べよう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: answer
+      anchor: answer
       text: "未保存なら取り消し、記録済みなら昔の版を選ぶということ？"
       waitFor: advance
   - goto: feature
@@ -101,31 +101,31 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: capability
+      anchor: capability
       text: "そう。まだ保存していない編集は通常の取り消しで戻せることがある。保存済みなら差分を読んで、直したい内容を編集して保存しよう。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: feature-0
+      anchor: feature-0
       text: "コミットする対象を選び間違えただけなら選択を外す。作品のファイルを削除することとは違うよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: feature-1
+      anchor: feature-1
       text: "昔の版に戻すことと、ひとつの変更だけを打ち消すことは違うの？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: feature-2
+      anchor: feature-2
       text: "昔の版の復元はその作品の内容を新しいコミットに記録する操作。昔の履歴は消さないよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: revert-definition
+      anchor: revert-definition
       text:
         - "外部Gitには"
         - span: {text: "revert（リバート）", style: keyword}
@@ -140,13 +140,13 @@ scenes:
   - Moko.say:
       styles:
       - moko
-      stableId: revert-warning
+      anchor: revert-warning
       text: "変更の打ち消しが他の変更とぶつかることもあるから、いきなり共有先では試さないよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: how
+      anchor: how
       text: "どの段階の変更を戻すのか、予想してから操作しよう。"
       waitFor: advance
   - goto: practice
@@ -181,37 +181,37 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: prepare
+      anchor: prepare
       text: "練習用ZIPの07-recoveryを別タブで開こう。A→B→C（6個・50）まで記録され、ほかの作業がない使い捨てコピーだよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: practice-0
+      anchor: practice-0
       text: "7個へ編集して、保存前に取り消す。次に保存した場合は差分を確認して6個へ直し、保存する。作品に余計な変更が残ったら復元を中断し、最初のZIPから新しいコピーを準備しよう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: practice-1
+      anchor: practice-1
       text: "コミット対象を選び間違えたらチェックだけ外そう。別作業があれば別のコピーに保管して、復元を進めない。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: practice-2
+      anchor: practice-2
       text: "最新Cの状態で履歴のBの操作メニューから「この版に戻す…」を選ぶ。変更対象を読み、一度キャンセルしてCのままか確かめよう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: practice-3
+      anchor: practice-3
       text: "保存されていない編集や未コミットの変更がないことを確かめ、復元を確定する。必要に応じて再読込し、Gキーのコードが6個・60になったことを実行して確認しよう。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: practice-4
+      anchor: practice-4
       text: "履歴を開いてCが残り、その後に新しいRができたかを見る。共有先へは自動で送られないよ。"
       waitFor: advance
   - goto: more
@@ -246,7 +246,7 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: question
+      anchor: question
       text: '共有済みの変更を間違えたら、履歴を強制的に消した方がいい？
 
         答えを考えてから次へ進もう。'
@@ -254,26 +254,26 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: explanation
+      anchor: explanation
       text: いいえ。他の人にも影響する。変更を修正するコミットやrevertを検討して相談する。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: caution-0
+      anchor: caution-0
       text: "未保存・未コミットの別作業があるなら中止して保護しよう。復元もrevertも、過去の履歴そのものを消す操作ではないよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: caution-1
+      anchor: caution-1
       text: 過去を見たい、内容を戻したい、ひとつの変更を打ち消したい、をそれぞれ説明しよう。
       waitFor: advance
   - Moko.setSkin: MokoCelebrate
   - Moko.say:
       styles:
       - moko
-      stableId: takeaway
+      anchor: takeaway
       text: "Cの後にR=6個・60ができ、過去の履歴が残る。再読込・動作まで確認できなければ未実施と記録するね。"
       waitFor: advance
 bubbleStyles:

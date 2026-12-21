@@ -54,19 +54,19 @@ scenes:
   - Moko.say:
       styles:
       - moko
-      stableId: want
+      anchor: want
       text: レビューはOKだったけど、自動検査の結果が赤だ。マージしていいかな？
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: clarify
+      anchor: clarify
       text: "待って。CI（シーアイ）という自動検査が失敗しているんだね。まず何が失敗したか読もう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: answer
+      anchor: answer
       text: "レビューと自動検査の両方を見る必要があるの？"
       waitFor: advance
   - goto: feature
@@ -101,25 +101,25 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: capability
+      anchor: capability
       text: "うん。CIは変更のたびに決められた検査を実行する仕組み。レビューとは違う視点で問題を見つけるよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: feature-0
+      anchor: feature-0
       text: "失敗の理由を読んで修正し、最新のコミットに対する検査とレビューを確認する。緑でも実際の遊びやすさまでは保証しない。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: feature-1
+      anchor: feature-1
       text: スカッシュしてマージは普通のマージと同じなの？
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: feature-2
+      anchor: feature-2
       text:
         - span: {text: "スカッシュマージ", style: keyword}
         - "は提案の変更を"
@@ -133,19 +133,19 @@ scenes:
   - Moko.say:
       styles:
       - moko
-      stableId: ci-missing
+      anchor: ci-missing
       text: "検査が表示されないのは、検査に合格したということ？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: ci-missing-answer
+      anchor: ci-missing-answer
       text: "違うよ。検査が設定されていない場合もある。必要な検査とルールを確かめよう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: how
+      anchor: how
       text: "マージが済んでも、二人の手元にはまだ古い版があるかもしれないね。"
       waitFor: advance
   - goto: practice
@@ -180,37 +180,37 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: prepare
+      anchor: prepare
       text: "練習ガイドの模擬PRの続きで、検査失敗、未設定、成功の違いを確認しよう。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: practice-0
+      anchor: practice-0
       text: "最新の差分・取り込み先・レビュー・検査結果を読み、マージできる条件を挙げる。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: practice-1
+      anchor: practice-1
       text: "検査が失敗している版は見送り、修正版の検査と再レビューを確認する。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: practice-2
+      anchor: practice-2
       text: "許可された練習PRでのみマージ。スカッシュならmainに新しい一つのコミットができる。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: practice-3
+      anchor: practice-3
       text: "二人がmainへ切り替え、fetch・pullして新しい版を取得し、作品を再読込する。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: practice-4
+      anchor: practice-4
       text: "個数・間隔・背景を確認してから、不要な作業ブランチを片づける。模擬は実PR未実施と記録しよう。"
       waitFor: advance
   - goto: more
@@ -245,7 +245,7 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: question
+      anchor: question
       text: 'GitHubでマージ済みと表示されたのに手元の画面は古い。何を確かめる？
 
         答えを考えてから次へ進もう。'
@@ -253,26 +253,26 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: explanation
+      anchor: explanation
       text: 共有先main、手元main、エディターが開いている版を区別して同期・再読込する。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: caution-0
+      anchor: caution-0
       text: 競合や必要な検査の失敗があればマージしない。実際に操作できない場合は図で確認して未実施を記録する。
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: caution-1
+      anchor: caution-1
       text: 統合したコミットIDと期待した動作を相手に説明しよう。
       waitFor: advance
   - Moko.setSkin: MokoCelebrate
   - Moko.say:
       styles:
       - moko
-      stableId: takeaway
+      anchor: takeaway
       text: '終了時に確かめること：マージ済み、両コピーのmainと作品が一致。
 
         操作できなかった部分は未実施として記録するね。'

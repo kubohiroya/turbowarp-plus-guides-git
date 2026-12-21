@@ -54,19 +54,19 @@ scenes:
   - Moko.say:
       styles:
       - moko
-      stableId: want
+      anchor: want
       text: "星の間隔をいつ50にしたのか忘れちゃった。記録はたくさんあるけど、どうやって探すの？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: clarify
+      anchor: clarify
       text: "Gitの履歴を開いて、それぞれのコミットの説明や差分を調べよう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: answer
+      anchor: answer
       text: "記録を調べるだけなら、今の作品を変更しなくてもいいんだよね？"
       waitFor: advance
   - goto: feature
@@ -101,13 +101,13 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: capability
+      anchor: capability
       text: "そう。履歴には一つひとつのコミットが並び、誰が何を記録したかを調べられるよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: feature-0
+      anchor: feature-0
       text:
         - "コミットには"
         - span: {text: "作者", style: keyword}
@@ -124,31 +124,31 @@ scenes:
   - Moko.say:
       styles:
       - moko
-      stableId: feature-1
+      anchor: feature-1
       text: "メッセージが「直した」だけだったら、何を直したか分からないな。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: feature-2
+      anchor: feature-2
       text: "親コミットとの差分を読もう。親はその記録の元になった直前のコミットだよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: parent-question
+      anchor: parent-question
       text: "AからB、BからCへつながっているから、Cの親がBなんだね。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: parent-answer
+      anchor: parent-answer
       text: "そうだね。Cそのものは6個・50の状態、BとCとの差分は間隔60から50への変更だよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: how
+      anchor: how
       text: "説明、差分、実行結果を合わせれば、いつ何が変わったか説明できるね。"
       waitFor: advance
   - goto: practice
@@ -183,37 +183,37 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: prepare
+      anchor: prepare
       text: "第4単元で作ったCまでの履歴を、余計な作業のない練習コピーで開こう。途中からなら練習ZIPの06-historyを使う。A=5個・60、B=6個・60、C=6個・50だよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: practice-0
+      anchor: practice-0
       text: "Git履歴を開き、A・B・Cの順序を見よう。最新版はCだね。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: practice-1
+      anchor: practice-1
       text: "BとCを選び、それぞれのID・メッセージ・作者を読む。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: practice-2
+      anchor: practice-2
       text: "BはAとの差分、CはBとの差分を調べる。どちらが個数の変更で、どちらが間隔の変更かな？"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: practice-3
+      anchor: practice-3
       text: "「この版を開く」でBとCを別プレイヤー（編集せずに動かして見る画面）に開き、Gキーのコードを実行して6個・60と6個・50を比べよう。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: practice-4
+      anchor: practice-4
       text: "プレイヤーを閉じたら、元の作品はCのままで、履歴の最新のコミットも変わっていないか確かめる。"
       waitFor: advance
   - goto: more
@@ -248,7 +248,7 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: question
+      anchor: question
       text: '間隔を変えたのはA、B、Cのどれ？根拠を二つ示して。
 
         答えを考えてから次へ進もう。'
@@ -256,26 +256,26 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: explanation
+      anchor: explanation
       text: C。親Bからの差分で60→50を確認でき、Cを実行した結果も50になる。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: caution-0
+      anchor: caution-0
       text: "昔の版を見るだけなら記録を増やさない。復元とは昔の内容を新しいコミットとして記録する操作で、次の単元で試すよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: caution-1
+      anchor: caution-1
       text: "外部Gitなら git log --oneline --graph --all と git show で同じ履歴を調べられるよ。"
       waitFor: advance
   - Moko.setSkin: MokoCelebrate
   - Moko.say:
       styles:
       - moko
-      stableId: takeaway
+      anchor: takeaway
       text: "BとCを比較したけど、今の作品と履歴は変えなかったよ。できなければ実技は未実施と記録するね。"
       waitFor: advance
 bubbleStyles:

@@ -54,19 +54,19 @@ scenes:
   - Moko.say:
       styles:
       - moko
-      stableId: want
+      anchor: want
       text: プラの作品をモコも直したい。SB3をメールで送れば履歴も共有できるのかな？
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: clarify
+      anchor: clarify
       text: "SB3だけではGitの履歴を一緒に渡せないね。リポジトリのコピーを作るclone（クローン）を使おう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: answer
+      anchor: answer
       text: "クローンなら、モコも同じ履歴を調べられるの？"
       waitFor: advance
   - goto: feature
@@ -101,13 +101,13 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: capability
+      anchor: capability
       text: "そう。履歴を含む別のローカルリポジトリを作る操作だよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: feature-0
+      anchor: feature-0
       text:
         - "仲間と記録をやりとりするために置くリポジトリを共有リポジトリと呼ぶよ。二人が同じ共有リポジトリを"
         - span: {text: "クローン", style: keyword}
@@ -122,31 +122,31 @@ scenes:
   - Moko.say:
       styles:
       - moko
-      stableId: feature-1
+      anchor: feature-1
       text: originって誰の名前？
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: feature-2
+      anchor: feature-2
       text: "originは取得元につける名前の慣例。リモートは手元とは別のリポジトリで、GitHubは共有先の一例だよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: clone-rights
+      anchor: clone-rights
       text: "読める共有先なら、必ず変更も送れる？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: clone-rights-answer
+      anchor: clone-rights-answer
       text: "読む権限と書く権限は別だよ。取得できても、送信が許可されているとは限らないんだ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: how
+      anchor: how
       text: "まずはアカウントなしで、二つのコピーが独立しているか見てみたい！"
       waitFor: advance
   - goto: practice
@@ -181,37 +181,37 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: prepare
+      anchor: prepare
       text: "ZIPのpura、moko、shared.gitを同じ場所に展開しよう。shared.gitは作品を直接編集しない共有用リポジトリだよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: practice-0
+      anchor: practice-0
       text: "外部Gitで展開先へ移動し、git clone shared.git practice-clone で新しいコピーを作る。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: practice-1
+      anchor: practice-1
       text: "practice-cloneで git log と git remote -v を実行し、取得した履歴Bと共有先を確認。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: practice-2
+      anchor: practice-2
       text: "pura、moko、practice-cloneの三つのコピーがB（6個・60）を持つことを確かめよう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: practice-3
+      anchor: practice-3
       text: "一方のコピーで編集しても、他のコピーが自動で変わらないことを確かめる。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: practice-4
+      anchor: practice-4
       text: "利用許可のあるGitHub練習先がある場合は「Git のリモートリポジトリを開く…」も試せるよ。"
       waitFor: advance
   - goto: more
@@ -246,7 +246,7 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: question
+      anchor: question
       text: 'GitHubからSB3をダウンロードすることとcloneすることは同じ？
 
         答えを考えてから次へ進もう。'
@@ -254,26 +254,26 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: explanation
+      anchor: explanation
       text: "違う。cloneはGit履歴とブランチも取得し、別のローカルリポジトリで作業できる。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: caution-0
+      anchor: caution-0
       text: 勝手に他人の公開設定や書込権限を変更しない。アカウントは年齢条件・学校や家庭のルールを守る。
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: caution-1
+      anchor: caution-1
       text: "プラとモコのコピーがそれぞれ独立していることを説明しよう。"
       waitFor: advance
   - Moko.setSkin: MokoCelebrate
   - Moko.say:
       styles:
       - moko
-      stableId: takeaway
+      anchor: takeaway
       text: '終了時に確かめること：プラ・モコの別々のコピーがBを持つ。
 
         操作できなかった部分は未実施として記録するね。'

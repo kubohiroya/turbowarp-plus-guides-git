@@ -54,19 +54,19 @@ scenes:
   - Moko.say:
       styles:
       - moko
-      stableId: want
+      anchor: want
       text: 変更を送ったから、もうmainに入れていいよね？
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: clarify
+      anchor: clarify
       text: "共同制作では、mainに取り込む前に変更を提案し、仲間に見て確かめてもらうと安心だよ。これをレビューと呼ぶんだ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: answer
+      anchor: answer
       text: "その提案はGitHubではどうやって出すの？"
       waitFor: advance
   - goto: feature
@@ -101,7 +101,7 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: capability
+      anchor: capability
       text:
         - span: {text: "Pull Request（プルリクエスト）", style: keyword}
         - "、略して"
@@ -117,37 +117,37 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: feature-0
+      anchor: feature-0
       text: "Issueは取り組む課題の記録。PRはそのために作った変更の提案。baseは取り込み先、headは提案元だよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: feature-1
+      anchor: feature-1
       text: 変更行が一つなら、レビューはなくてもいい？
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: feature-2
+      anchor: feature-2
       text: "変更の目的と差分を読み、実際に動かして確かめよう。レビューは単に賛成することではないよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: review-example
+      anchor: review-example
       text: "「よさそう！」より「星6個を確認したけど、50の間隔で遊べるか試した？」の方が役に立つね。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: review-ai
+      anchor: review-ai
       text: "その通り。AIが作った変更でも、何を確かめたかと分からない点を伝えるのが大事だよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: how
+      anchor: how
       text: "作者とレビューする人（レビュアー）の役を交代して、具体的な質問を出す練習をしよう。"
       waitFor: advance
   - goto: practice
@@ -182,37 +182,37 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: prepare
+      anchor: prepare
       text: "練習ガイドの模擬PRを開こう。許可済みGitHub練習先がなくてもレビューの練習はできるよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: practice-0
+      anchor: practice-0
       text: "模擬PRの課題、base=main、head=experiment、目的を読む。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: practice-1
+      anchor: practice-1
       text: "作者役は何をなぜ変えたか、確認した結果とまだ確認していないことを書く。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: practice-2
+      anchor: practice-2
       text: "レビュアー役は差分と実行の観察結果を比べ、目的に合っているか判断する。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: practice-3
+      anchor: practice-3
       text: "具体的な疑問を一つ書く。作者が改善案を返し、更新した差分を読む。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: practice-4
+      anchor: practice-4
       text: "許可済み練習先がある場合だけ実PRを作成し、修正をコミット・pushして再レビューする。"
       waitFor: advance
   - goto: more
@@ -247,7 +247,7 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: question
+      anchor: question
       text: '『よさそう！』だけのレビューと、確認結果を書いたレビューの違いは？
 
         答えを考えてから次へ進もう。'
@@ -255,26 +255,26 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: explanation
+      anchor: explanation
       text: 後者はどこを見て何を試したか伝えられる。問題が残っていれば具体的に指摘できる。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: caution-0
+      anchor: caution-0
       text: 書込権限がない場合は公開PRの閲覧や模擬レビューを使う。承認される前に勝手にマージしない。
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: caution-1
+      anchor: caution-1
       text: 自分の変更について、相手が再現できる確認方法を書いてみよう。
       waitFor: advance
   - Moko.setSkin: MokoCelebrate
   - Moko.say:
       styles:
       - moko
-      stableId: takeaway
+      anchor: takeaway
       text: '終了時に確かめること：レビューコメントと修正・再レビューの記録。
 
         操作できなかった部分は未実施として記録するね。'

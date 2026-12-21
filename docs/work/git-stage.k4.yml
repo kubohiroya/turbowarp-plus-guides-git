@@ -54,19 +54,19 @@ scenes:
   - Moko.say:
       styles:
       - moko
-      stableId: want
+      anchor: want
       text: "星の間隔を変える作業と、まだ使っていない背景案を作る作業があるよ。まとめてコミットしちゃってもいい？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: clarify
+      anchor: clarify
       text: "後から変更の理由が分かるように、目的ごとに記録を分けると便利なんだ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: answer
+      anchor: answer
       text: "でも、どの変更をコミットに入れるかどうやって決めるの？"
       waitFor: advance
   - goto: feature
@@ -101,37 +101,37 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: capability
+      anchor: capability
       text: "コミットするファイルを選ぶことができるよ。ひとつの目的として説明できて、動作も確かめられるまとまりにしよう。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: feature-0
+      anchor: feature-0
       text: "例えば星の間隔を調整する記録と、別の背景を考える記録は分けられるね。小さければ何でもいいというわけじゃないよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: feature-1
+      anchor: feature-1
       text: "だったらコードだけ選べばいつもいいの？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: feature-2
+      anchor: feature-2
       text: "コードが使う新しい画像や音など、動作に必要な素材は一緒に入れよう。実際に含まれる差分を読むのが大切だよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: what-stage
+      anchor: what-stage
       text: "Gitのステージって何なの？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: stage-definition
+      anchor: stage-definition
       text:
         - "外部Gitで、次のコミットに入れる内容を"
         - span: {text: "index", style: keyword}
@@ -150,7 +150,7 @@ scenes:
   - Moko.say:
       styles:
       - moko
-      stableId: how
+      anchor: how
       text: "使っていない背景案なら、今回は記録せず手元に残せそうだね。"
       waitFor: advance
   - goto: practice
@@ -185,43 +185,43 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: prepare
+      anchor: prepare
       text: "第3単元の練習を使うなら、作品の背景を元に戻して間隔50だけを保存しよう。別の背景案ファイルが用意できない場合は、練習ZIPの05-selectを開こう。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: practice-0
+      anchor: practice-0
       text: "05-selectには間隔50のコードと、未使用の背景案 background-draft.svg があるよ。連続受講でもこの独立コピーで選択操作を練習できる。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: practice-1
+      anchor: practice-1
       text: "間隔50の変更が入った作品データのファイル project.source.json を選び、背景案の background-draft.svg があれば選ばない。自分の練習作品でも必要なファイルだけ記録しよう。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: practice-2
+      anchor: practice-2
       text: "必要な素材が他にも変更されていないか読み、選んだファイルと差分を確認する。今のチェックがindexそのものとは限らないよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: practice-3
+      anchor: practice-3
       text: "星が重ならないよう間隔を50に変更、というメッセージを入力してコミットしよう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: commit-message
+      anchor: commit-message
       text: "このメッセージは、後で履歴を読む人への説明なんだね。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: practice-4
+      anchor: practice-4
       text: "新しいCが6個・50か調べ、背景案が未記録か確認しよう。次の単元は背景案を別の場所に保管したクリーンな練習コピーで始めよう。"
       waitFor: advance
   - goto: more
@@ -256,7 +256,7 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: question
+      anchor: question
       text: '『変更しました』という記録は、未来の自分にどんな情報が足りない？
 
         答えを考えてから次へ進もう。'
@@ -264,26 +264,26 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: explanation
+      anchor: explanation
       text: 何を、なぜ変更したか。例えば『星が重ならないよう間隔を50に変更』と動作確認を添える。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: caution-0
+      anchor: caution-0
       text: "ファイル単位の選択では同じファイルに混ざった変更を分けられないことがある。無理に選ばず別作業として整理してから記録しよう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: caution-1
+      anchor: caution-1
       text: 目的の異なる変更を二つのコミットに分け、それぞれのメッセージを考えよう。
       waitFor: advance
   - Moko.setSkin: MokoCelebrate
   - Moko.say:
       styles:
       - moko
-      stableId: takeaway
+      anchor: takeaway
       text: "Cには間隔の変更だけが入り、未使用の背景案は手元に残る。実際にできなければ未実施と記録するよ。"
       waitFor: advance
 bubbleStyles:

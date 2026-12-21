@@ -54,19 +54,19 @@
 <div class="action" id="want"><a class="say" href="../index.html#git-remote--want">会話で読む</a><span class="ln" id="L54">54</span>  - Moko.say:
 <span class="ln" id="L55">55</span>      styles:
 <span class="ln" id="L56">56</span>      - moko
-<span class="ln" id="L57">57</span>      stableId: want
+<span class="ln" id="L57">57</span>      anchor: want
 <span class="ln" id="L58">58</span>      text: プラが変更を送ったのに、モコの画面は古いままだ。
 <span class="ln" id="L59">59</span>      waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../index.html#git-remote--clarify">会話で読む</a><span class="ln" id="L60">60</span>  - Pura.say:
 <span class="ln" id="L61">61</span>      styles:
 <span class="ln" id="L62">62</span>      - pura
-<span class="ln" id="L63">63</span>      stableId: clarify
+<span class="ln" id="L63">63</span>      anchor: clarify
 <span class="ln" id="L64">64</span>      text: &quot;送る操作と受け取る操作は別なんだ。手元の記録と共有先の記録を見分けよう。&quot;
 <span class="ln" id="L65">65</span>      waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../index.html#git-remote--answer">会話で読む</a><span class="ln" id="L66">66</span>  - Moko.say:
 <span class="ln" id="L67">67</span>      styles:
 <span class="ln" id="L68">68</span>      - moko
-<span class="ln" id="L69">69</span>      stableId: answer
+<span class="ln" id="L69">69</span>      anchor: answer
 <span class="ln" id="L70">70</span>      text: &quot;プラが送った記録を、モコは自分で取りに行く必要があるの？&quot;
 <span class="ln" id="L71">71</span>      waitFor: advance
 </div><span class="ln" id="L72">72</span>  - goto: feature
@@ -101,7 +101,7 @@
 <div class="action" id="capability"><a class="say" href="../index.html#git-remote--capability">会話で読む</a><span class="ln" id="L101">101</span>  - Pura.say:
 <span class="ln" id="L102">102</span>      styles:
 <span class="ln" id="L103">103</span>      - pura
-<span class="ln" id="L104">104</span>      stableId: capability
+<span class="ln" id="L104">104</span>      anchor: capability
 <span class="ln" id="L105">105</span>      text:
 <span class="ln" id="L106">106</span>        - &quot;うん。コミットを共有先に送るのが&quot;
 <span class="ln" id="L107">107</span>        - span: {text: &quot;push（プッシュ）&quot;, style: keyword}
@@ -116,37 +116,37 @@
 </div><div class="action" id="feature-0"><a class="say" href="../index.html#git-remote--feature-0">会話で読む</a><span class="ln" id="L116">116</span>  - Pura.say:
 <span class="ln" id="L117">117</span>      styles:
 <span class="ln" id="L118">118</span>      - pura
-<span class="ln" id="L119">119</span>      stableId: feature-0
+<span class="ln" id="L119">119</span>      anchor: feature-0
 <span class="ln" id="L120">120</span>      text: &quot;fetchするとorigin/mainという目印が更新される。これは最後に取得した共有先mainの位置を表すんだ。&quot;
 <span class="ln" id="L121">121</span>      waitFor: advance
 </div><div class="action" id="feature-1"><a class="say" href="../index.html#git-remote--feature-1">会話で読む</a><span class="ln" id="L122">122</span>  - Moko.say:
 <span class="ln" id="L123">123</span>      styles:
 <span class="ln" id="L124">124</span>      - moko
-<span class="ln" id="L125">125</span>      stableId: feature-1
+<span class="ln" id="L125">125</span>      anchor: feature-1
 <span class="ln" id="L126">126</span>      text: fetchしたら、手元の作品もすぐ新しくなる？
 <span class="ln" id="L127">127</span>      waitFor: advance
 </div><div class="action" id="feature-2"><a class="say" href="../index.html#git-remote--feature-2">会話で読む</a><span class="ln" id="L128">128</span>  - Pura.say:
 <span class="ln" id="L129">129</span>      styles:
 <span class="ln" id="L130">130</span>      - pura
-<span class="ln" id="L131">131</span>      stableId: feature-2
+<span class="ln" id="L131">131</span>      anchor: feature-2
 <span class="ln" id="L132">132</span>      text: &quot;fetchだけでは手元のmainや作品は変わらない。pull（プル）は取得した変更を手元へ取り込む操作だよ。&quot;
 <span class="ln" id="L133">133</span>      waitFor: advance
 </div><div class="action" id="remote-diverged"><a class="say" href="../index.html#git-remote--remote-diverged">会話で読む</a><span class="ln" id="L134">134</span>  - Moko.say:
 <span class="ln" id="L135">135</span>      styles:
 <span class="ln" id="L136">136</span>      - moko
-<span class="ln" id="L137">137</span>      stableId: remote-diverged
+<span class="ln" id="L137">137</span>      anchor: remote-diverged
 <span class="ln" id="L138">138</span>      text: &quot;モコも違う変更をコミットしていたら、そのまま取り込める？&quot;
 <span class="ln" id="L139">139</span>      waitFor: advance
 </div><div class="action" id="remote-diverged-answer"><a class="say" href="../index.html#git-remote--remote-diverged-answer">会話で読む</a><span class="ln" id="L140">140</span>  - Pura.say:
 <span class="ln" id="L141">141</span>      styles:
 <span class="ln" id="L142">142</span>      - pura
-<span class="ln" id="L143">143</span>      stableId: remote-diverged-answer
+<span class="ln" id="L143">143</span>      anchor: remote-diverged-answer
 <span class="ln" id="L144">144</span>      text: &quot;履歴が分かれていたら早送りできないね。Plus Editorのpullは早送り可能な場合に限る。外部Gitでも --ff-only を指定して止まることを確認できるよ。&quot;
 <span class="ln" id="L145">145</span>      waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../index.html#git-remote--how">会話で読む</a><span class="ln" id="L146">146</span>  - Moko.say:
 <span class="ln" id="L147">147</span>      styles:
 <span class="ln" id="L148">148</span>      - moko
-<span class="ln" id="L149">149</span>      stableId: how
+<span class="ln" id="L149">149</span>      anchor: how
 <span class="ln" id="L150">150</span>      text: &quot;送る、情報を取る、作品に取り込む。三つを分けて確かめるね。&quot;
 <span class="ln" id="L151">151</span>      waitFor: advance
 </div><span class="ln" id="L152">152</span>  - goto: practice
@@ -181,37 +181,37 @@
 <div class="action" id="prepare"><a class="say" href="../index.html#git-remote--prepare">会話で読む</a><span class="ln" id="L181">181</span>  - Pura.say:
 <span class="ln" id="L182">182</span>      styles:
 <span class="ln" id="L183">183</span>      - pura
-<span class="ln" id="L184">184</span>      stableId: prepare
+<span class="ln" id="L184">184</span>      anchor: prepare
 <span class="ln" id="L185">185</span>      text: &quot;ZIPを新しく展開してpura・moko・shared.gitを使おう。両コピーはBから始まるよ。&quot;
 <span class="ln" id="L186">186</span>      waitFor: advance
 </div><div class="action" id="practice-0"><a class="say" href="../index.html#git-remote--practice-0">会話で読む</a><span class="ln" id="L187">187</span>  - Pura.say:
 <span class="ln" id="L188">188</span>      styles:
 <span class="ln" id="L189">189</span>      - pura
-<span class="ln" id="L190">190</span>      stableId: practice-0
+<span class="ln" id="L190">190</span>      anchor: practice-0
 <span class="ln" id="L191">191</span>      text: &quot;puraで間隔を50へ変更して保存・コミットし、git push origin main でローカル共有先へ送る。&quot;
 <span class="ln" id="L192">192</span>      waitFor: advance
 </div><div class="action" id="practice-1"><a class="say" href="../index.html#git-remote--practice-1">会話で読む</a><span class="ln" id="L193">193</span>  - Moko.say:
 <span class="ln" id="L194">194</span>      styles:
 <span class="ln" id="L195">195</span>      - moko
-<span class="ln" id="L196">196</span>      stableId: practice-1
+<span class="ln" id="L196">196</span>      anchor: practice-1
 <span class="ln" id="L197">197</span>      text: &quot;mokoで git fetch origin。git log --graph --all --oneline でorigin/mainだけが進んだことを確認。&quot;
 <span class="ln" id="L198">198</span>      waitFor: advance
 </div><div class="action" id="practice-2"><a class="say" href="../index.html#git-remote--practice-2">会話で読む</a><span class="ln" id="L199">199</span>  - Pura.say:
 <span class="ln" id="L200">200</span>      styles:
 <span class="ln" id="L201">201</span>      - pura
-<span class="ln" id="L202">202</span>      stableId: practice-2
+<span class="ln" id="L202">202</span>      anchor: practice-2
 <span class="ln" id="L203">203</span>      text: &quot;mokoの作業状態を確認し、git pull --ff-only origin main で取り込む。&quot;
 <span class="ln" id="L204">204</span>      waitFor: advance
 </div><div class="action" id="practice-3"><a class="say" href="../index.html#git-remote--practice-3">会話で読む</a><span class="ln" id="L205">205</span>  - Moko.say:
 <span class="ln" id="L206">206</span>      styles:
 <span class="ln" id="L207">207</span>      - moko
-<span class="ln" id="L208">208</span>      stableId: practice-3
+<span class="ln" id="L208">208</span>      anchor: practice-3
 <span class="ln" id="L209">209</span>      text: &quot;Plus Editorで作品を開き直し、Gキーで6個・50を確認する。&quot;
 <span class="ln" id="L210">210</span>      waitFor: advance
 </div><div class="action" id="practice-4"><a class="say" href="../index.html#git-remote--practice-4">会話で読む</a><span class="ln" id="L211">211</span>  - Pura.say:
 <span class="ln" id="L212">212</span>      styles:
 <span class="ln" id="L213">213</span>      - pura
-<span class="ln" id="L214">214</span>      stableId: practice-4
+<span class="ln" id="L214">214</span>      anchor: practice-4
 <span class="ln" id="L215">215</span>      text: &quot;両方が別々の変更をコミットした場合は安全に止まるか確かめよう。共有先の履歴を上書きする強制pushは行わない。&quot;
 <span class="ln" id="L216">216</span>      waitFor: advance
 </div><span class="ln" id="L217">217</span>  - goto: more
@@ -246,7 +246,7 @@
 <div class="action" id="question"><a class="say" href="../index.html#git-remote--question">会話で読む</a><span class="ln" id="L246">246</span>  - Pura.say:
 <span class="ln" id="L247">247</span>      styles:
 <span class="ln" id="L248">248</span>      - pura
-<span class="ln" id="L249">249</span>      stableId: question
+<span class="ln" id="L249">249</span>      anchor: question
 <span class="ln" id="L250">250</span>      text: 'GitHubが5個、手元のコミットが6個、保存しただけの作品が7個なら、正常なpushで何個送られる？
 </div><span class="ln" id="L251">251</span>
 <span class="ln" id="L252">252</span>        答えを考えてから次へ進もう。'
@@ -254,26 +254,26 @@
 <div class="action" id="explanation"><a class="say" href="../index.html#git-remote--explanation">会話で読む</a><span class="ln" id="L254">254</span>  - Pura.say:
 <span class="ln" id="L255">255</span>      styles:
 <span class="ln" id="L256">256</span>      - pura
-<span class="ln" id="L257">257</span>      stableId: explanation
+<span class="ln" id="L257">257</span>      anchor: explanation
 <span class="ln" id="L258">258</span>      text: 6個。保存済みでも未コミットの7個は送られない。
 <span class="ln" id="L259">259</span>      waitFor: advance
 </div><div class="action" id="caution-0"><a class="say" href="../index.html#git-remote--caution-0">会話で読む</a><span class="ln" id="L260">260</span>  - Pura.say:
 <span class="ln" id="L261">261</span>      styles:
 <span class="ln" id="L262">262</span>      - pura
-<span class="ln" id="L263">263</span>      stableId: caution-0
+<span class="ln" id="L263">263</span>      anchor: caution-0
 <span class="ln" id="L264">264</span>      text: &quot;接続済みは送信成功と同じではない。共用の練習先だけで実操作し、公開版では外部Gitか模擬演習。&quot;
 <span class="ln" id="L265">265</span>      waitFor: advance
 </div><div class="action" id="caution-1"><a class="say" href="../index.html#git-remote--caution-1">会話で読む</a><span class="ln" id="L266">266</span>  - Moko.say:
 <span class="ln" id="L267">267</span>      styles:
 <span class="ln" id="L268">268</span>      - moko
-<span class="ln" id="L269">269</span>      stableId: caution-1
+<span class="ln" id="L269">269</span>      anchor: caution-1
 <span class="ln" id="L270">270</span>      text: &quot;手元が進んでいる（ahead）、共有先が進んでいる（behind）、両方が進んで分かれている（分岐）の三つの図を見て、どの操作が可能か説明しよう。&quot;
 <span class="ln" id="L271">271</span>      waitFor: advance
 </div><span class="ln" id="L272">272</span>  - Moko.setSkin: MokoCelebrate
 <div class="action" id="takeaway"><a class="say" href="../index.html#git-remote--takeaway">会話で読む</a><span class="ln" id="L273">273</span>  - Moko.say:
 <span class="ln" id="L274">274</span>      styles:
 <span class="ln" id="L275">275</span>      - moko
-<span class="ln" id="L276">276</span>      stableId: takeaway
+<span class="ln" id="L276">276</span>      anchor: takeaway
 <span class="ln" id="L277">277</span>      text: '終了時に確かめること：送信・取得・取り込み後の版を各コピーで確認。
 </div><span class="ln" id="L278">278</span>
 <span class="ln" id="L279">279</span>        操作できなかった部分は未実施として記録するね。'

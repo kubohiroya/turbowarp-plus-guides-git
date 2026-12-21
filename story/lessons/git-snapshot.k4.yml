@@ -54,19 +54,19 @@ scenes:
   - Moko.say:
       styles:
       - moko
-      stableId: want
+      anchor: want
       text: "星の個数を5から6に直して保存したよ。これでGitの履歴にも6個が残ったのかな？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: clarify
+      anchor: clarify
       text: "保存とGitの記録は別の操作なんだ。保存しただけでは、履歴の版は増えないよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: answer
+      anchor: answer
       text: "えっ、じゃあ保存とコミットは何が違うの？"
       waitFor: advance
   - goto: feature
@@ -101,7 +101,7 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: capability
+      anchor: capability
       text:
       - span: {text: 保存, style: keyword}
       - は今編集中の作品をファイルに書く操作。
@@ -115,43 +115,43 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: feature-0
+      anchor: feature-0
       text: "ファイルに保存した今の作品を作業ツリーと呼ぶんだ。エディターでまだ保存していない編集は、作業ツリーにも反映されていないよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: feature-1
+      anchor: feature-1
       text: "コミットは変更したところだけを記録するのかな？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: feature-2
+      anchor: feature-2
       text: "コミットはその時点の記録対象の作品全体の状態を表すよ。前の版と比べた違いは差分。その読み方は次の単元で試そう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: what-index
+      anchor: what-index
       text: "コミットする前に、どのファイルを記録するか選べるの？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: index-definition
+      anchor: index-definition
       text: 選べるよ。外部Gitでは、次のコミットに入れる内容を置く領域をindex（インデックス）と呼ぶんだ。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: selection-distinction
+      anchor: selection-distinction
       text: "Plus EditorでGitを操作する「ローカル Git」画面の「保存のコミット」は、記録するファイルを選ぶ画面だよ。チェックしただけでGitのindexが変わるとは限らない。次に実際の差分を確かめよう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: how
+      anchor: how
       text: "5個の版を残してから6個の版を作れば、両方とも調べられるね。"
       waitFor: advance
   - goto: practice
@@ -186,43 +186,43 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: prepare
+      anchor: prepare
       text: "第1単元で作った練習フォルダを開こう。途中から始めるなら練習ZIPの03-startを別タブで開く。星5個・間隔60、コミットはまだないよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: practice-0
+      anchor: practice-0
       text: "Gキーのコードを実行して個数5・間隔60を確認し、停止して保存しよう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: practice-1
+      anchor: practice-1
       text: "ローカルGitの「保存のコミット」で必要な作品ファイルを選び、A: 星5個・間隔60と記録。個数を6に直して、まだ保存せず変更を見てね。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: practice-2
+      anchor: practice-2
       text: "「ファイルの保存」で未保存の差分を見てから保存する。保存後もAのコミットは5個のままか確認しよう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: practice-3
+      anchor: practice-3
       text: "「保存のコミット」で変更した作品ファイルを選び、B: 星6個・間隔60と記録。AとBが履歴に並ぶはずだよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: practice-4
+      anchor: practice-4
       text: "Gキーのコードで6個を確認しよう。まだGitHubには送っていない。ここまでの記録は自分の端末だけにあるよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: push-definition
+      anchor: push-definition
       text: "GitHubなどへコミットを送る操作はpush（プッシュ）と呼ぶよ。共有の詳しい手順は第12単元で扱うね。"
       waitFor: advance
   - goto: more
@@ -257,7 +257,7 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: question
+      anchor: question
       text: '6個をコミットした後、7個へ編集し保存しただけなら最新コミットは何個？
 
         答えを考えてから次へ進もう。'
@@ -265,26 +265,26 @@ scenes:
   - Pura.say:
       styles:
       - pura
-      stableId: explanation
+      anchor: explanation
       text: "コミットは6個、今の保存済み作品は7個だね。記録を追加するまでは履歴の版は変わらないよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
-      stableId: caution-0
+      anchor: caution-0
       text: 実行時の変数値や配置も保存対象になる場合がある。点数とコードで指定する最大数を区別し、「保存のコミット」の一覧と差分で確認しよう。
       waitFor: advance
   - Moko.say:
       styles:
       - moko
-      stableId: caution-1
+      anchor: caution-1
       text: 練習の7個変更は別コピーで試すか、差分を確かめて6個に戻そう。
       waitFor: advance
   - Moko.setSkin: MokoCelebrate
   - Moko.say:
       styles:
       - moko
-      stableId: takeaway
+      anchor: takeaway
       text: "Aは5個、Bは6個。保存と記録を区別できたね。実際にできなかった部分は未実施と記録するよ。"
       waitFor: advance
 bubbleStyles:

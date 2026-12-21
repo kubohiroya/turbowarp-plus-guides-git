@@ -146,7 +146,7 @@ test('each captioned GIF loops, changes the plot and can resume at each of its t
 
 test('authors can insert and edit a speech without a duplicate conversation source', () => {
     const lesson = lessons[0], document = structuredClone(lesson.document);
-    document.scenes.motivation.splice(6, 0, {'Moko.say': {stableId: 'new-question', text: '別の方法も試せる？', styles: ['moko'], waitFor: 'advance'}});
+    document.scenes.motivation.splice(6, 0, {'Moko.say': {anchor: 'new-question', text: '別の方法も試せる？', styles: ['moko'], waitFor: 'advance'}});
     const manifest = lessonManifest(document, lesson.presentation);
     assert.equal(manifest.sections[0].steps[1].text, '別の方法も試せる？');
     assert.deepEqual(manifest.sections[0].steps[1].placement, lesson.presentation.placement);
@@ -159,7 +159,7 @@ test('each speaker keeps its own bubble colour', () => {
         assert.deepEqual(document.bubbleStyles, {pura: {fillColor: '#cfe2ff'}, moko: {fillColor: '#d3f1c8'}});
     }
     const lesson = lessons[0], document = structuredClone(lesson.document);
-    document.scenes.motivation.splice(6, 0, {'Pura.say': {stableId: 'uncoloured', text: '色がないよ。', waitFor: 'advance'}});
+    document.scenes.motivation.splice(6, 0, {'Pura.say': {anchor: 'uncoloured', text: '色がないよ。', waitFor: 'advance'}});
     assert.throws(() => lessonManifest(document, lesson.presentation), /needs styles: \[pura\]/);
 });
 
@@ -296,7 +296,7 @@ test('the rally opens directly and its editable sources accompany the complete i
 test('snapshot explanation preserves text, named styles and figure when combining units', () => {
     const lesson = lessons.find(({entry}) => entry.id === 'git-snapshot');
     assert.ok(lesson);
-    const action = lesson.document.scenes.feature.find(a => a['Pura.say']?.stableId === 'capability')['Pura.say'];
+    const action = lesson.document.scenes.feature.find(a => a['Pura.say']?.anchor === 'capability')['Pura.say'];
     assert.equal(action.text.filter(run => run.span).length, 2);
     assert.equal(action.figure.asset, 'git_snapshot');
     assert.equal(lesson.manifest.sections[1].steps.find(step => step.id === 'capability').text,
@@ -304,6 +304,6 @@ test('snapshot explanation preserves text, named styles and figure when combinin
     const {document} = combineCourse(course, lessons);
     assert.deepEqual(document.inlineStyles, lesson.document.inlineStyles);
     assert.equal(document.assets.git_snapshot.file, 'lessons/figures/snapshot.svg');
-    const combined = document.scenes['git-snapshot__feature'].find(a => a['Pura.say']?.stableId === 'git-snapshot__capability')['Pura.say'];
+    const combined = document.scenes['git-snapshot__feature'].find(a => a['Pura.say']?.anchor === 'git-snapshot__capability')['Pura.say'];
     assert.deepEqual(combined.figure, action.figure);
 });
