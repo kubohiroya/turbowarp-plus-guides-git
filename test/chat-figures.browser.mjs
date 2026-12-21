@@ -39,6 +39,7 @@ try {
                 page.locator('.plus-tutorial-chat:not([hidden])').waitFor({timeout:60000}),
             ]);
             await page.waitForFunction(()=>window.vm?.runtime?.kamishibaiChatPresentation?.getSnapshot(),{}, {timeout:60000});
+            assert.equal(await allow.isVisible(), false, 'Official course must start without extension authorization');
             const original = page.locator('.plus-tutorial-chat:not([hidden])');
             let chat = original;
             if (mode === 'native') {
@@ -73,14 +74,20 @@ try {
             const modal=page.locator('dialog[data-dsl4-figure-viewer][open]');
             await thumb.click();await modal.waitFor();
             await page.waitForFunction(()=>document.querySelector('dialog[data-dsl4-figure-viewer] img')?.naturalWidth>0);
+            const position = await modal.boundingBox();
+            const {width, height} = page.viewportSize();
+            assert.ok(position && Math.abs(position.x + position.width / 2 - width / 2) <= 3 &&
+                Math.abs(position.y + position.height / 2 - height / 2) <= 3, 'Figure dialog is centered');
             await page.keyboard.press('ArrowRight');
             await page.keyboard.press('Escape');
             await modal.waitFor({state:'hidden'});
             assert.equal(await current(),before);
+            assert.ok(await thumb.evaluate(el=>el === document.activeElement || el.contains(document.activeElement)), 'Escape restores thumbnail focus');
             await thumb.click();await modal.waitFor();
             await page.mouse.click(5,5);
             await modal.waitFor({state:'hidden'});
             assert.equal(await current(),before);
+            assert.ok(await thumb.evaluate(el=>el === document.activeElement || el.contains(document.activeElement)), 'Backdrop close restores thumbnail focus');
             await page.evaluate(()=>document.activeElement.blur());
             await page.keyboard.press('ArrowRight');
             await page.waitForFunction(before=>{const current=window.vm.runtime.kamishibaiChatPresentation.getSnapshot()?.path;return Boolean(current && current!==before)},before);
