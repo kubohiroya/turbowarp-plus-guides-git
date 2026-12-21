@@ -12,6 +12,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: Git：二つの未来を一つにしよう
   summary: マージの向きと統合の結果をコミットグラフから説明できます。
@@ -105,7 +108,14 @@ scenes:
       styles:
       - pura
       stableId: feature-0
-      text: "両方の枝の出発点Bを共通祖先と呼ぶよ。GitはBからそれぞれ何が変わったか調べる。"
+      text:
+        - "両方の枝の出発点Bを"
+        - span: {text: "共通祖先", style: keyword}
+        - "と呼ぶよ。GitはBからそれぞれ何が変わったか調べる。"
+      figure:
+        asset: figure_git_merge
+        alt: "合わせる・直す。二つの変更を合わせる：main の変更＝背景の説明、作業ブランチの変更＝星の個数、マージ結果＝両方を開いて動作確認"
+        caption: "二つの未来を一つにしよう"
       waitFor: advance
   - Moko.say:
       styles:
@@ -290,6 +300,12 @@ textStyles:
     size: 115
     align: center
 assets:
+  figure_git_merge:
+    kind: image
+    file: figures/merge.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   PuraExplain:
     kind: costume
     target: Pura

@@ -41,9 +41,9 @@ test('all unit conversations are generated from the editable DSL', async () => {
     assert.doesNotMatch(page, /twPlusStandardLayout/);
     assert.equal(page.match(/name="git-route"/g)?.length, 4);
     for (let i = 1; i <= lessons.length; i++) {
-        assert.equal(page.split('href="#chapter-' + String(i).padStart(2, '0') + '"').length - 1, 8); // heading and GIF of each of the 4 cards
+        assert.equal(page.split('href="#chapter-' + String(i).padStart(2, '0') + '"').length - 1, 4); // One optional reading link per category
     }
-    assert.equal(page.match(/autoplay=1&amp;screen=editor&amp;project_url=/g)?.length, lessons.length + 1);
+    assert.equal(page.match(/autoplay=1&amp;screen=editor&amp;project_url=/g)?.length, lessons.length * 9 + 1);
     for (const {entry, document, manifest} of lessons) {
         assert.deepEqual(await readJSON('docs/talk-lessons/' + entry.file), {...manifest, diagrams: unitDiagrams(entry.unit)});
         assert.deepEqual(document.controls.keymaps.tutorial, navigation);
@@ -71,7 +71,7 @@ test('both Git indexes explain each unit from four angles with three selectable 
         const scenes = new Set<string>();
         const diagrams = new Set<string>();
         for (const [category, [, name, panel]] of panels.entries()) {
-            const cards = [...panel.matchAll(/<li class="git-card" data-scene="([^"]+)"[^>]*>([\s\S]*?<\/ol>\s*)<\/li>/g)];
+            const cards = [...panel.matchAll(/<li class="git-card" data-scene="([^"]+)"[^>]*>([\s\S]*?<\/div>\s*)<\/li>/g)];
             assert.equal(cards.length, lessons.length);
             for (const [i, [, scene, card]] of cards.entries()) {
                 const id = 'chapter-' + String(i+1).padStart(2, '0');
@@ -86,8 +86,15 @@ test('both Git indexes explain each unit from four angles with three selectable 
                 for (const text of [item.title, item.description, ...item.captions]) assert.ok(card.includes(text), text);
                 assert.equal(item.captions.length, 3);
                 // The image links to its unit, with a static alternative for reduced motion.
-                const gif = `<a class="git-gif" href="${prefix}#${id}" title="単元を開く" aria-label="${item.title}の単元を開く"><img src="${prefix ? 'talk-lessons/' : ''}assets/${file}"`;
-                assert.ok(card.includes(gif), scene);
+                const launches = [...card.matchAll(/class="git-(?:gif|open)" href="([^"]+)"/g)];
+                assert.equal(launches.length, 2);
+                for (const [, href] of launches) {
+                    const url = new URL(href.replaceAll('&amp;', '&'));
+                    assert.equal(url.pathname, '/turbowarp-plus-editor/editor.html');
+                    assert.equal(url.searchParams.get('project_url'),
+                        'https://kubohiroya.github.io/turbowarp-plus-guides-git/work/' + lessons[i].entry.id + '-4.0.sb3');
+                }
+                assert.ok(card.includes(`<img src="${prefix ? 'talk-lessons/' : ''}assets/${file}"`), scene);
                 diagrams.add(file);
                 assert.doesNotMatch(card, /<button|data-frame=|download|git-controls/, scene);
                 assert.match(card, /<canvas width="640" height="328"/, scene);
@@ -197,7 +204,10 @@ test('shared practice blocks and broadcast receivers retain matching references 
 
 test('every SB3 starts on practice blocks beside the stage and keeps its editable source', async () => {
     const build = await readJSON('docs/work/dsl-build-manifest.json');
-    assert.equal(build.artifacts.length, lessons.length + 1);
+    // All four diagram categories launch the same project for a lesson.
+    const projects = [...lessons.map(lesson => lesson.entry.id), course.legacyName];
+    assert.deepEqual(build.artifacts.map(({filename}) => filename).sort(),
+        projects.map(id => id + '-4.0.sb3').sort());
     for (const artifact of build.artifacts) {
         const source = await readFile(path.join(root, artifact.source), 'utf8');
         const bytes = await readFile(path.join(root, 'docs/work', artifact.filename));
@@ -242,9 +252,11 @@ test('every SB3 starts on practice blocks beside the stage and keeps its editabl
         const waits = Object.values(stage.blocks).filter((b: any) => b.opcode === 'kubohiroyaeditorguide_showAndWait');
         assert.equal(waits.length, artifact.operationWaits);
         for (const wait of waits as any[]) assert.ok(['click', 'event:workspace.changed'].includes(wait.inputs.ACTION[1][1]));
-        const runtime = Buffer.from(project.extensionURLs.kubohiroyakamishibai4.split(',')[1], 'base64');
-        assert.equal(sha(runtime), build.app.runtimeSha256);
-        assert.match(runtime.toString(), /Kamishibai capabilities: direct-story-start-v1/);
+        assert.equal(project.extensionURLs?.kubohiroyakamishibai4, undefined);
+        const url = `https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-kamishibai-app@${build.app.version}/dist/builder/generated/dsl4-playback-runtime-extension.js`;
+        assert.equal(build.app.runtimeUrl, url);
+        assert.deepEqual(project.turboWarpPlus.extensions, [{id: 'kubohiroyakamishibai4',
+            source: {type: 'remote-cacheable', url}, execution: 'unsandboxed', sha256: build.app.runtimeSha256}]);
         for (const target of project.targets) for (const asset of [...target.costumes, ...target.sounds]) assert.ok(files[asset.md5ext]);
     }
 });
@@ -268,6 +280,8 @@ test('the rally opens directly and its editable sources accompany the complete i
     assert.deepEqual(component.artifact.resolvedKeymap, navigation);
     assert.deepEqual(YAML.parse(component.source.text).controls.keymaps.tutorial, navigation);
     assert.ok(project.targets[0].blocks.titleFlagShow.opcode.endsWith('__startStory'));
+    assert.equal(project.extensionURLs?.kubohiroyakamishibai4, undefined);
+    assert.equal(project.turboWarpPlus.extensions[0].source.type, 'remote-cacheable');
     assertPresentation(project, component.sourceDocuments.files['git-rally.k4.yml'].source, 'git-rally-4.0.sb3');
     const sources = unzipSync(await readFile('docs/work/git-rally-dsl4.zip'));
     for (const name of ['git-rally.k4.yml', 'common.k4.yml', 'artwork.k4.yml']) {
@@ -277,4 +291,19 @@ test('the rally opens directly and its editable sources accompany the complete i
     for (const asset of Object.values({...YAML.parse(strFromU8(sources['common.k4.yml'])).assets,
         ...YAML.parse(strFromU8(sources['artwork.k4.yml'])).assets}) as any[]) assert.ok(sources[asset.file], asset.file);
     assert.ok(sources['NOTICE.md'] && sources['LICENSE.MPL-2.0']);
+});
+
+test('snapshot explanation preserves text, named styles and figure when combining units', () => {
+    const lesson = lessons.find(({entry}) => entry.id === 'git-snapshot');
+    assert.ok(lesson);
+    const action = lesson.document.scenes.feature.find(a => a['Pura.say']?.stableId === 'capability')['Pura.say'];
+    assert.equal(action.text.filter(run => run.span).length, 2);
+    assert.equal(action.figure.asset, 'git_snapshot');
+    assert.equal(lesson.manifest.sections[1].steps.find(step => step.id === 'capability').text,
+        '保存は今編集中の作品をファイルに書く操作。コミットは保存された内容をGitの履歴に新しい版として記録する操作だよ。');
+    const {document} = combineCourse(course, lessons);
+    assert.deepEqual(document.inlineStyles, lesson.document.inlineStyles);
+    assert.equal(document.assets.git_snapshot.file, 'lessons/figures/snapshot.svg');
+    const combined = document.scenes['git-snapshot__feature'].find(a => a['Pura.say']?.stableId === 'git-snapshot__capability')['Pura.say'];
+    assert.deepEqual(combined.figure, action.figure);
 });

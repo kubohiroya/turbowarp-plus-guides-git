@@ -12,6 +12,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: Git：保存と記録は違う？
   summary: 未保存の編集、保存済みのファイル、コミット、共有を区別できます。
@@ -99,7 +102,15 @@ scenes:
       styles:
       - pura
       stableId: capability
-      text: "保存は今編集中の作品をファイルに書く操作。コミットは保存された内容をGitの履歴に新しい版として記録する操作だよ。"
+      text:
+      - span: {text: 保存, style: keyword}
+      - は今編集中の作品をファイルに書く操作。
+      - span: {text: コミット, style: keyword}
+      - は保存された内容をGitの履歴に新しい版として記録する操作だよ。
+      figure:
+        asset: git_snapshot
+        alt: 保存・コミット・プッシュの記録先の違い
+        caption: 記録の行き先
       waitFor: advance
   - Pura.say:
       styles:
@@ -288,6 +299,12 @@ textStyles:
     size: 115
     align: center
 assets:
+  git_snapshot:
+    kind: image
+    file: figures/snapshot.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   PuraExplain:
     kind: costume
     target: Pura

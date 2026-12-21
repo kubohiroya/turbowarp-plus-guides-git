@@ -12,6 +12,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: Git：何が変わったのかな？
   summary: 状態一覧と差分、実行結果から意図した変更と余計な変更を見分けられます。
@@ -99,7 +102,16 @@ scenes:
       styles:
       - pura
       stableId: capability
-      text: "Gitには差分を調べるdiff（ディフ）という機能があるよ。Plus EditorのローカルGitではブロックや素材の変更も調べられる。"
+      text:
+        - "Gitには"
+        - span: {text: "差分", style: keyword}
+        - "を調べる"
+        - span: {text: "diff（ディフ）", style: keyword}
+        - "という機能があるよ。Plus EditorのローカルGitではブロックや素材の変更も調べられる。"
+      figure:
+        asset: figure_git_diff
+        alt: "変更を読む。変更した引数を読む：変更前＝星を並べる (5) (60)、変更箇所＝2 番目の値だけ、変更後＝星を並べる (5) (70)"
+        caption: "何が変わったのかな？"
       waitFor: advance
   - Pura.say:
       styles:
@@ -288,6 +300,12 @@ textStyles:
     size: 115
     align: center
 assets:
+  figure_git_diff:
+    kind: image
+    file: figures/diff.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   PuraExplain:
     kind: costume
     target: Pura

@@ -12,6 +12,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: Git：間違えたらどうしよう？
   summary: 変更の状態を調べ、履歴を消さずに適切な回復操作を選べます。
@@ -123,7 +126,16 @@ scenes:
       styles:
       - pura
       stableId: revert-definition
-      text: "外部Gitにはrevert（リバート）という、指定したコミットの変更を打ち消す新しいコミットを作る方法もあるよ。元の版全体を復元するのとは違うんだ。"
+      text:
+        - "外部Gitには"
+        - span: {text: "revert（リバート）", style: keyword}
+        - "という、"
+        - span: {text: "指定したコミットの変更を打ち消す", style: keyword}
+        - "新しいコミットを作る方法もあるよ。元の版全体を復元するのとは違うんだ。"
+      figure:
+        asset: figure_git_recovery
+        alt: "間違えたらどうしよう？：A → B → C：履歴、Cの変更を打ち消す、A → B → C → R"
+        caption: "間違えたらどうしよう？"
       waitFor: advance
   - Moko.say:
       styles:
@@ -276,6 +288,12 @@ textStyles:
     size: 115
     align: center
 assets:
+  figure_git_recovery:
+    kind: image
+    file: figures/recovery.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   PuraExplain:
     kind: costume
     target: Pura

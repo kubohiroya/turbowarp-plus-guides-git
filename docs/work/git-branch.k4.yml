@@ -12,6 +12,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: Git：作品の未来を枝分かれさせよう
   summary: ブランチとHEADの位置を理解し、元の版を保ちながら試作できます。
@@ -105,7 +108,15 @@ scenes:
       styles:
       - pura
       stableId: feature-0
-      text: "ブランチはコミットを指す名前。最初はmainもexperimentも同じBを指すよ。"
+      text:
+        - span: {text: "ブランチ", style: keyword}
+        - "は"
+        - span: {text: "コミットを指す名前", style: keyword}
+        - "。最初はmainもexperimentも同じBを指すよ。"
+      figure:
+        asset: figure_git_branch
+        alt: "枝を分けて試す。例で見る分岐：基点 B＝作業前のコミット、main → C＝元の作品を続ける、star → D → E＝星の改良を試す"
+        caption: "作品の未来を枝分かれさせよう"
       waitFor: advance
   - Moko.say:
       styles:
@@ -278,6 +289,12 @@ textStyles:
     size: 115
     align: center
 assets:
+  figure_git_branch:
+    kind: image
+    file: figures/branch.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   PuraExplain:
     kind: costume
     target: Pura

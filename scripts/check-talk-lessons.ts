@@ -17,6 +17,14 @@ assert.equal(index.lessons.length, 15); assert.equal(checks.length, index.lesson
 for (const [base, entries] of [[root, build.sources], [out, build.files]] as const) {
     for (const [file, expected] of Object.entries(entries)) assert.equal(hash(await readFile(path.join(base, file))), expected, file + ' must be rebuilt');
 }
+for (const file of ['../index.html', 'index.html']) {
+    const page = await readFile(path.join(out, file), 'utf8');
+    const nav = page.match(/data-guide-up[^>]*>(.*?)<\/div>/s)?.[1];
+    assert.ok(nav, file);
+    const specialists = file === '../index.html' ? '↑ 専門講座一覧' : '専門講座一覧';
+    assert.ok(nav.includes('href="https://kubohiroya.github.io/turbowarp-plus-guides-intro/talk-lessons/specialists.html">' + specialists + '</a>'), file);
+    assert.ok(nav.includes('href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a>'), file);
+}
 const targets = new Set(['editor.greenFlag', 'sprite.list', 'project.search', 'code.find', 'code.workspace',
     'editor.fileMenu', 'editor.pair', 'editor.account']);
 let steps = 0, references = 0, blocks = 0;

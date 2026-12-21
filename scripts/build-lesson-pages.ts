@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
+import {addGuideNavigation} from './guide-navigation.mjs';
 import {readFile, writeFile, readdir} from 'node:fs/promises';
 import path from 'node:path';
 import {gitIndex, indexAssets, indexSources, unitDiagrams} from './git-index.ts';
@@ -30,7 +31,9 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
     }
     const instructions = '<p>作品を開くと、練習用スプライトのコードと実行画面が並び、プラとモコの会話が始まります。ステージをクリックして次のセリフへ進みます。ステージにポインターを置いて Space キーを押すと、一時停止と再生を切り替えられます。会話の指示に沿って、練習用スプライトのコードで操作を試してください。プラとモコはPlus Editorの新レイアウトで案内します。旧レイアウトで開いたときは「切り替えて続ける」を選びます。初回から、左右の矢印キーで説明を、上下の矢印キーで場面を行き来できます。コードの編集中は、ステージをクリックして会話を進めてください。説明を飛ばしても、練習の操作は完了になりません。</p>';
     const native = (item: any) => `<a data-project="${escape(item.project)}" href="${editorHref(publicRoot + '/work/' + item.id + '-4.0.sb3')}">${escape(item.title)}を開いて始める</a>`;
-    const contents = await gitIndex(root, index.map(item => item.id));
+    const contents = await gitIndex(root, index.map(item => ({
+        id: item.id, project: item.project, href: editorHref(publicRoot + '/work/' + item.id + '-4.0.sb3')
+    })));
     const glossary = await readGlossary(root);
     const analysis = analyse(glossary, lessons);
     if (analysis.problems.length) console.warn('用語索引の検査：\n  ' + analysis.problems.join('\n  '));
@@ -59,6 +62,7 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
         const file = path.join(root, 'docs/index.html');
         let doc = (await readFile(file, 'utf8')).replace(/<!-- talk-(?:toc|index):start -->[\s\S]*?<!-- talk-(?:toc|index):end -->\s*/g, '');
         const homeIndex = contents.replaceAll('href="#chapter-', 'href="talk-lessons/index.html#chapter-')
+            .replaceAll('data-project="../work/', 'data-tutorial-project="work/')
             .replaceAll('href="assets/', 'href="talk-lessons/assets/')
             .replaceAll('src="assets/', 'src="talk-lessons/assets/')
             .replaceAll('url("assets/', 'url("talk-lessons/assets/');
@@ -83,9 +87,10 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
 }
 
 export async function recordTalkBuild(root: string, course: any, lessons: any[]) {
+    await addGuideNavigation(root, course.id);
     const output = path.join(root, 'docs/talk-lessons');
     const sha = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
-    const sources = [...indexSources.map(file => 'scripts/' + file), ...indexAssets.map(file => 'story/' + file), 'story/course.json', 'story/glossary.yml', 'scripts/glossary.ts', ...(course.id === 'intro' ? [] : ['story/unit-notes.json']), ...lessons.flatMap(({entry}: any) => ['story/' + entry.source, 'story/' + entry.presentation]),
+    const sources = ['scripts/guide-navigation.mjs', ...indexSources.map(file => 'scripts/' + file), ...indexAssets.map(file => 'story/' + file), 'story/course.json', 'story/glossary.yml', 'scripts/glossary.ts', ...(course.id === 'intro' ? [] : ['story/unit-notes.json']), ...lessons.flatMap(({entry}: any) => ['story/' + entry.source, 'story/' + entry.presentation]),
         ...['build-talk-lessons.ts', 'build-talk-assets.ts', 'build-lesson-pages.ts', 'lesson-dsl.ts'].map(s => 'scripts/' + s),
         ...['pura-explain.png', 'moko-think.png', 'moko-celebrate.png'].map(s => 'story/assets/' + s),
         ...(course.id === 'intro' ? ['story/specialist-courses.json', 'exercises/talk/functions-practice.sprite3', 'exercises/talk/keyword-search.sprite3'] :
