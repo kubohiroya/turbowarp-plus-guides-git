@@ -55,7 +55,7 @@ scenes:
       styles:
       - moko
       anchor: want
-      text: レビューはOKだったけど、自動検査の結果が赤だ。マージしていいかな？
+      text: "赤は止まれって、横断歩道で習ったけど……。レビューはOKだったけど、自動検査の結果が赤だ。マージしていいかな？"
       waitFor: advance
   - Pura.say:
       styles:

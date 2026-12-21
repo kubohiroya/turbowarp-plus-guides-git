@@ -67,7 +67,7 @@ scenes:
       styles:
       - moko
       anchor: answer
-      text: "ブランチって木の枝のこと？ 作品の未来を分けられるの？"
+      text: "ブランチって木の枝のこと？ 作品の未来を分けられるの？ パラレルワールドのモコに会えたりして。"
       waitFor: advance
   - goto: feature
   feature:

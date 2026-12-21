@@ -46,7 +46,7 @@ scenes:
         styles:
           - moko
         anchor: git-repository__want
-        text: 星を6個に増やしたら、昨日の5個の作品も見せたくなった。最終版の最終版.sb3が増えちゃう！
+        text: 星を6個に増やしたら、昨日の5個の作品も見せたくなった。最終版の最終版.sb3が増えちゃう！ そのうち『本当の最終版_これで最後.sb3』まで出てきそう。
         waitFor: advance
     - Pura.say:
         styles:
@@ -429,7 +429,7 @@ scenes:
         styles:
           - moko
         anchor: git-snapshot__how
-        text: 5個の版を残してから6個の版を作れば、両方とも調べられるね。
+        text: 5個の版を残してから6個の版を作れば、両方とも調べられるね。写真のアルバムみたいに、星の数ごとに並ぶんだね。
         waitFor: advance
     - goto: git-snapshot__practice
   git-snapshot__practice:
@@ -579,7 +579,7 @@ scenes:
         styles:
           - moko
         anchor: git-diff__want
-        text: 星の間隔を60から50にしたよ。でも背景にも何か変化があったかもしれない。全部覚えていられないな。
+        text: 星の間隔を60から50にしたよ。でも背景にも何か変化があったかもしれない。全部覚えていられないな。ぼくの記憶力は、おやつの隠し場所専用なんだ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -825,7 +825,7 @@ scenes:
         styles:
           - moko
         anchor: git-stage__want
-        text: 星の間隔を変える作業と、まだ使っていない背景案を作る作業があるよ。まとめてコミットしちゃってもいい？
+        text: 宿題とおやつを同じ袋に入れちゃだめって言われたことはあるけど……。星の間隔を変える作業と、まだ使っていない背景案を作る作業があるよ。まとめてコミットしちゃってもいい？
         waitFor: advance
     - Pura.say:
         styles:
@@ -1143,7 +1143,7 @@ scenes:
         styles:
           - moko
         anchor: git-history__feature-1
-        text: メッセージが「直した」だけだったら、何を直したか分からないな。
+        text: メッセージが「直した」だけだったら、何を直したか分からないな。ぼくの『直した』だけのコミット、たぶん十個はある。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1311,7 +1311,7 @@ scenes:
         styles:
           - moko
         anchor: git-history-intro__want
-        text: 自分でA、B、Cの履歴を作ったね。昨日の星5個の作品を動かして、もう一度その内容に戻したい！
+        text: 自分でA、B、Cの履歴を作ったね。昨日の星5個の作品を動かして、もう一度その内容に戻したい！ タイムマシンがあれば一発なのにな。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1631,7 +1631,7 @@ scenes:
         styles:
           - moko
         anchor: git-recovery__how
-        text: どの段階の変更を戻すのか、予想してから操作しよう。
+        text: どの段階の変更を戻すのか、予想してから操作しよう。あわてて全部戻して、朝ごはんまで戻っちゃったら困るし。
         waitFor: advance
     - goto: git-recovery__practice
   git-recovery__practice:
@@ -1787,7 +1787,7 @@ scenes:
         styles:
           - moko
         anchor: git-branch__answer
-        text: ブランチって木の枝のこと？ 作品の未来を分けられるの？
+        text: ブランチって木の枝のこと？ 作品の未来を分けられるの？ パラレルワールドのモコに会えたりして。
         waitFor: advance
     - goto: git-branch__feature
   git-branch__feature:
@@ -2010,7 +2010,7 @@ scenes:
         styles:
           - moko
         anchor: git-merge__want
-        text: 星の間隔と背景の説明、両方の改良を一つの作品にしたい。
+        text: 星の間隔と背景の説明、両方の改良を一つの作品にしたい。ケーキとプリン、どっちも食べたいのと同じだね。
         waitFor: advance
     - Pura.say:
         styles:
@@ -2254,7 +2254,7 @@ scenes:
         styles:
           - moko
         anchor: git-conflict__want
-        text: プラは星を7個に、モコは8個にした。二人とも同じ数値を変えちゃった。
+        text: プラは星を7個に、モコは8個にした。二人とも同じ数値を変えちゃった。じゃんけんで決める……のは、だめだよね。
         waitFor: advance
     - Pura.say:
         styles:
@@ -2583,7 +2583,7 @@ scenes:
         styles:
           - moko
         anchor: git-clone__how
-        text: まずはアカウントなしで、二つのコピーが独立しているか見てみたい！
+        text: まずはアカウントなしで、二つのコピーが独立しているか見てみたい！コピーのぼくが代わりに宿題をやってくれたらいいのに……独立してるから無理か。
         waitFor: advance
     - goto: git-clone__practice
   git-clone__practice:
@@ -2729,7 +2729,7 @@ scenes:
         styles:
           - moko
         anchor: git-remote__want
-        text: プラが変更を送ったのに、モコの画面は古いままだ。
+        text: プラが変更を送ったのに、モコの画面は古いままだ。ぼくの画面だけ、まだ昨日を生きてる。
         waitFor: advance
     - Pura.say:
         styles:
@@ -3046,7 +3046,7 @@ scenes:
         styles:
           - moko
         anchor: git-pr-review__review-example
-        text: 「よさそう！」より「星6個を確認したけど、50の間隔で遊べるか試した？」の方が役に立つね。
+        text: 「よさそう！」より「星6個を確認したけど、50の間隔で遊べるか試した？」の方が役に立つね。ぼくが今まで書いた『よさそう！』、全部書き直したくなってきた。
         waitFor: advance
     - Pura.say:
         styles:
@@ -3204,7 +3204,7 @@ scenes:
         styles:
           - moko
         anchor: git-pr-merge__want
-        text: レビューはOKだったけど、自動検査の結果が赤だ。マージしていいかな？
+        text: 赤は止まれって、横断歩道で習ったけど……。レビューはOKだったけど、自動検査の結果が赤だ。マージしていいかな？
         waitFor: advance
     - Pura.say:
         styles:
@@ -3532,7 +3532,7 @@ scenes:
         styles:
           - moko
         anchor: git-publish-safely__how
-        text: 本物の秘密は使わず、ダミーのファイルで違いを確かめよう。
+        text: 本物の秘密は使わず、ダミーのファイルで違いを確かめよう。ぼくの本物の秘密は、おやつの隠し場所くらいだけどね。
         waitFor: advance
     - goto: git-publish-safely__practice
   git-publish-safely__practice:

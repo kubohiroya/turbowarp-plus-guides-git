@@ -55,7 +55,7 @@ scenes:
       styles:
       - moko
       anchor: want
-      text: "自分でA、B、Cの履歴を作ったね。昨日の星5個の作品を動かして、もう一度その内容に戻したい！"
+      text: "自分でA、B、Cの履歴を作ったね。昨日の星5個の作品を動かして、もう一度その内容に戻したい！ タイムマシンがあれば一発なのにな。"
       waitFor: advance
   - Pura.say:
       styles:

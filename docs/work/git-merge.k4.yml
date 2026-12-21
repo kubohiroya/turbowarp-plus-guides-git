@@ -55,7 +55,7 @@ scenes:
       styles:
       - moko
       anchor: want
-      text: 星の間隔と背景の説明、両方の改良を一つの作品にしたい。
+      text: "星の間隔と背景の説明、両方の改良を一つの作品にしたい。ケーキとプリン、どっちも食べたいのと同じだね。"
       waitFor: advance
   - Pura.say:
       styles:
