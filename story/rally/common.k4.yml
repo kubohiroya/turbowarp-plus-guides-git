@@ -1,6 +1,6 @@
 assets:
-  PuraPose: {kind: costume, target: Pura, file: art/pura.png}
-  MokoPose: {kind: costume, target: Moko, file: art/moko.png}
+  PuraPose: {kind: costume, target: Pura, file: art/pura.svg}
+  MokoPose: {kind: costume, target: Moko, file: art/moko.svg}
   Clear: {kind: costume, target: Frame, file: art/clear.svg}
   Title: {kind: costume, target: Heading, file: art/clear.svg}
   Summary: {kind: costume, target: Caption, file: art/clear.svg}
