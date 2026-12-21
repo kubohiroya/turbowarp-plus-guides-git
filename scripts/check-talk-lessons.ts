@@ -13,7 +13,8 @@ const index = await readJSON(path.join(out, 'index.json'));
 const build = await readJSON(path.join(out, 'build-manifest.json'));
 const checks = await readJSON(path.join(out, 'practice-checks.json'));
 const hash = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
-assert.equal(index.lessons.length, 15); assert.equal(checks.length, index.lessons.length);
+assert.equal(index.lessons.length, 15);
+assert.deepEqual(index.lessons.slice(0,7).map((x:any)=>x.id), ['git-repository','git-snapshot','git-diff','git-stage','git-history','git-history-intro','git-recovery']); assert.equal(checks.length, index.lessons.length);
 for (const [base, entries] of [[root, build.sources], [out, build.files]] as const) {
     for (const [file, expected] of Object.entries(entries)) assert.equal(hash(await readFile(path.join(base, file))), expected, file + ' must be rebuilt');
 }
@@ -24,6 +25,16 @@ for (const file of ['../index.html', 'index.html']) {
     const specialists = file === '../index.html' ? '↑ 専門講座一覧' : '専門講座一覧';
     assert.ok(nav.includes('href="https://kubohiroya.github.io/turbowarp-plus-guides-intro/talk-lessons/specialists.html">' + specialists + '</a>'), file);
     assert.ok(nav.includes('href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a>'), file);
+}
+const home = await readFile(path.join(root, 'docs/index.html'), 'utf8');
+const header = home.slice(0, home.indexOf('</header>'));
+for (const href of ['local.html','github.html','learning-path.html','practice-guide.html#prerequisites']) assert.ok(header.includes('href="' + href + '"'), 'top-page route: ' + href);
+for (const [file, count] of [['local.html', 10], ['github.html', 5]] as const) {
+    const route = await readFile(path.join(root,'docs',file),'utf8');
+    assert.equal([...route.matchAll(/<article id="unit-/g)].length,count,file);
+    assert.ok(route.includes('learning-path.html'));
+    const expected = index.lessons.filter((item:any)=>file==='local.html'?item.part<3:item.part===3);
+    for (const item of expected) assert.ok(route.includes('id="unit-'+item.unit+'"'),item.id);
 }
 const targets = new Set(['editor.greenFlag', 'sprite.list', 'project.search', 'code.find', 'code.workspace',
     'editor.fileMenu', 'editor.pair', 'editor.account']);
@@ -52,7 +63,7 @@ for (const item of index.lessons) {
     assert.equal(motivation[0].actor, 'moko');
     assert.equal(motivation.at(-1).actor, 'moko');
     assert.ok(motivation.some((step: any) => step.actor === 'pura'));
-    if (lesson.id === 'git-history-intro') {
+    if (lesson.id === 'git-repository') {
         const dialog = motivation.map((step: any) => step.text).join('\n');
         assert.match(dialog, /Git（ギット）/); assert.match(dialog, /Gitって何/);
         assert.match(dialog, /バージョン管理/); assert.match(dialog, /GitHub（ギットハブ）/);

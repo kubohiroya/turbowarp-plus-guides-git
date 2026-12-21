@@ -191,7 +191,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "練習用ZIPの06-historyを別タブで開こう。A=5個・60、B=6個・60、C=6個・50の履歴があるよ。",
+          "text": "第4単元で作ったCまでの履歴を、余計な作業のない練習コピーで開こう。途中からなら練習ZIPの06-historyを使う。A=5個・60、B=6個・60、C=6個・50だよ。",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -209,7 +209,7 @@
             },
             {
               "label": "この単元の詳しい操作と確認事項",
-              "url": "index.html#chapter-06"
+              "url": "index.html#chapter-05"
             },
             {
               "label": "機能ガイド：11.3 ローカルGitで変更と履歴を確かめる",
@@ -265,7 +265,7 @@
         {
           "id": "practice-3",
           "actor": "moko",
-          "text": "「この版を開く」でBとCを別プレイヤーに開き、Gキーのコードを実行して6個・60と6個・50を比べよう。",
+          "text": "「この版を開く」でBとCを別プレイヤー（編集せずに動かして見る画面）に開き、Gキーのコードを実行して6個・60と6個・50を比べよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -331,7 +331,7 @@
         {
           "id": "caution-0",
           "actor": "pura",
-          "text": "昔の版を見る操作と復元は別だよ。履歴から調べるだけなら記録を増やさない。",
+          "text": "昔の版を見るだけなら記録を増やさない。復元とは昔の内容を新しいコミットとして記録する操作で、次の単元で試すよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -379,7 +379,7 @@
           "links": [
             {
               "label": "この単元の詳しい操作と確認事項",
-              "url": "index.html#chapter-06"
+              "url": "index.html#chapter-05"
             },
             {
               "label": "機能ガイド：11.3 ローカルGitで変更と履歴を確かめる",

@@ -18,6 +18,12 @@ test('配布ZIPの独立した開始状態・復元相当の記録・統合・�
  assert.throws(()=>git('02-uninitialized','rev-parse','--git-dir'));
  assert.throws(()=>git('03-start','rev-parse','--verify','HEAD'));
  assert.deepEqual(await value('02-uninitialized'),[5,60]);assert.deepEqual(await value('03-start'),[5,60]);
+ const starter=unzipSync(await readFile(new URL('../docs/examples/star-start.sb3',import.meta.url)));
+ assert.deepEqual(starter['project.json'],new Uint8Array(await readFile(path.join(root,'02-uninitialized','project.source.json'))));
+ const project=JSON.parse(new TextDecoder().decode(starter['project.json']));
+ assert.equal(project.targets.length,2);
+ for(const target of project.targets)for(const costume of target.costumes)assert.ok(starter[costume.md5ext]);
+ assert.ok(Object.keys(starter).every(name=>!name.startsWith('.git')));
  git('02-uninitialized','init','-b','main');git('02-uninitialized','config','user.name','Pura and Moko Practice');git('02-uninitialized','config','user.email','practice@example.invalid');
  assert.equal(git('02-uninitialized','symbolic-ref','--short','HEAD'),'main');assert.equal(git('02-uninitialized','config','user.email'),'practice@example.invalid');assert.throws(()=>git('02-uninitialized','rev-parse','--verify','HEAD'));assert.deepEqual(await value('02-uninitialized'),[5,60]);
  git('03-start','add','.');git('03-start','commit','-m','A: 5 stars');const first=git('03-start','rev-parse','HEAD');assert.deepEqual(state('03-start','HEAD'),[5,60]);
@@ -31,6 +37,9 @@ test('配布ZIPの独立した開始状態・復元相当の記録・統合・�
  assert.deepEqual(await value(dir),[5,60]);assert.equal(git(dir,'rev-parse','HEAD^'),b);assert.deepEqual(state(dir,b),[6,60]);assert.deepEqual(await value('04-history'),[6,60]);
  git('05-select','add','project.source.json');git('05-select','commit','-m','C: spacing');assert.deepEqual(state('05-select','HEAD'),[6,50]);assert.match(git('05-select','status','--short'),/\?\? background-draft.svg/);
  assert.deepEqual(await value('06-history'),[6,50]);assert.deepEqual(await value('07-recovery'),[6,50]);
+ const continuous='06-history', c=git(continuous,'rev-parse','HEAD'), originalA=git(continuous,'rev-parse','HEAD~2');
+ git(continuous,'restore','--source='+originalA,'--','project.source.json');git(continuous,'add','project.source.json');git(continuous,'commit','-m','R: restore A after C');
+ assert.deepEqual(state(continuous,'HEAD'),[5,60]);assert.equal(git(continuous,'rev-parse','HEAD^'),c);assert.deepEqual(state(continuous,c),[6,50]);assert.deepEqual(state(continuous,'HEAD~2'),[6,60]);assert.deepEqual(state(continuous,originalA),[5,60]);
  git('08-branch','switch','-c','experiment');assert.equal(git('08-branch','rev-parse','main'),git('08-branch','rev-parse','HEAD'));
  const branchBase=git('08-branch','rev-parse','HEAD');
  await writeFile(path.join(root,'08-branch','project.source.json'),git('09-fast-forward','show','experiment:project.source.json'));

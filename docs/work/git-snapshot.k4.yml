@@ -16,7 +16,7 @@ inlineStyles:
   keyword: {color: "#1d4ed8", fontWeight: bold}
   important: {fontWeight: bold}
 variables:
-  title: Git：保存と記録は違う？
+  title: Git：保存とコミットはどう違う？
   summary: 未保存の編集、保存済みのファイル、コミット、共有を区別できます。
   motivation_title: 動機
   feature_title: 機能
@@ -187,7 +187,7 @@ scenes:
       styles:
       - pura
       stableId: prepare
-      text: "練習用ZIPの03-startを別タブで開こう。星5個・間隔60、Gitは初期化済みでコミットはまだないよ。"
+      text: "第1単元で作った練習フォルダを開こう。途中から始めるなら練習ZIPの03-startを別タブで開く。星5個・間隔60、コミットはまだないよ。"
       waitFor: advance
   - Pura.say:
       styles:

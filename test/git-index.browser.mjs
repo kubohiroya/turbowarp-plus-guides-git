@@ -31,7 +31,7 @@ try {
         const opened = page.waitForEvent('popup');
         await first.locator('.git-gif').press('Enter');
         const editor = await opened;
-        assert.match(new URL(editor.url()).searchParams.get('project_url'), /git-history-intro-4\.0\.sb3$/);
+        assert.match(new URL(editor.url()).searchParams.get('project_url'), /git-repository-4\.0\.sb3$/);
         await editor.close();
         await first.locator('.git-details').press('Enter');
         assert.match(page.url(),/#chapter-01$/);

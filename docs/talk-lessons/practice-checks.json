@@ -1,15 +1,5 @@
 [
   {
-    "id": "git-history-intro",
-    "fixture": "assets/history-intro.sprite3",
-    "key": "g",
-    "variables": {
-      "表示した数": 5,
-      "最後の個数": 5,
-      "最後の間隔": 60
-    }
-  },
-  {
     "id": "git-repository",
     "fixture": "assets/repository.sprite3",
     "key": "g",
@@ -56,6 +46,16 @@
     "variables": {
       "表示した数": 6,
       "最後の個数": 6,
+      "最後の間隔": 60
+    }
+  },
+  {
+    "id": "git-history-intro",
+    "fixture": "assets/history-intro.sprite3",
+    "key": "g",
+    "variables": {
+      "表示した数": 5,
+      "最後の個数": 5,
       "最後の間隔": 60
     }
   },

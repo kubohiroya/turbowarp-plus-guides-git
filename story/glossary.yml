@@ -30,12 +30,12 @@ related:
     url: https://kubohiroya.github.io/turbowarp-plus-guides-intro/glossary.html
 scope:
   units:
-    - git-history-intro
     - git-repository
     - git-snapshot
     - git-diff
     - git-stage
     - git-history
+    - git-history-intro
     - git-recovery
     - git-branch
     - git-merge
@@ -56,7 +56,7 @@ terms:
       - Git(?!Hub)
     definition: 作品の変更を記録し、前の状態と比べたり取り戻したりできる道具。自分の端末だけでも使えます。
     explained:
-      - unit: git-history-intro
+      - unit: git-repository
         line: git-definition
     guide:
       - page: git
@@ -70,7 +70,7 @@ terms:
       - バージョン管理
     definition: 変更を記録して、前の状態と比べたり取り戻したりできるようにする仕組み。Gitはそのための道具です。
     explained:
-      - unit: git-history-intro
+      - unit: git-repository
         line: git-definition
 
   - id: github
@@ -80,7 +80,7 @@ terms:
       - GitHub
     definition: Gitの記録を仲間と共有できるインターネット上のサービス。Gitそのものとは別のものです。
     explained:
-      - unit: git-history-intro
+      - unit: git-repository
         line: git-local
     guide:
       - page: github
@@ -94,8 +94,8 @@ terms:
       - (?<![最終過去A-Za-z])版(?!権)
     definition: Gitで記録した一つ一つの作品の状態。
     explained:
-      - unit: git-history-intro
-        line: capability
+      - unit: git-repository
+        line: history-definition
 
   - id: history
     term: 履歴
@@ -104,8 +104,8 @@ terms:
       - 履歴
     definition: 記録した版を古い順に並べたもの。Plus Editorでは左の「Git 履歴」で一覧できます。
     explained:
-      - unit: git-history-intro
-        line: capability
+      - unit: git-repository
+        line: history-definition
     guide:
       - page: git
         anchor: local-git
@@ -118,8 +118,8 @@ terms:
       - コミット
     definition: 保存した作品の状態を、Gitの履歴に新しい版として記録すること。記録された版そのものもコミットと呼びます。
     explained:
-      - unit: git-history-intro
-        line: feature-0
+      - unit: git-repository
+        line: commit-definition
       - unit: git-snapshot
         line: capability
         note: 保存との違い
@@ -135,8 +135,8 @@ terms:
       - プレイヤー
     definition: 作品を編集せずに動かして見るための画面。「この版を開く」は選んだ版をプレイヤーで開き、編集中の作品は変えません。
     explained:
-      - unit: git-history-intro
-        line: feature-2
+      - unit: git-history
+        line: practice-3
     guide:
       - page: git
         anchor: local-git
@@ -150,8 +150,8 @@ terms:
       - この版に戻す
     definition: 過去の版の内容を、今の作品に新しいコミットとして記録し直すこと。過去の版も今までの版も消えません。
     explained:
-      - unit: git-history-intro
-        line: feature-restore
+      - unit: git-history
+        line: caution-0
     guide:
       - page: git
         anchor: local-git
@@ -165,7 +165,7 @@ terms:
     definition: 作品のコード・画像・音などを一つにまとめて持ち運ぶファイル。Gitの履歴は入っていません。
     explained:
       - unit: git-repository
-        line: clarify
+        line: sb3-definition
     guide:
       - page: open
         anchor: ""
@@ -231,7 +231,7 @@ terms:
     definition: Plus Editorの外で、git コマンドなどで操作するGit。エディターの中の「ローカル Git」と同じリポジトリを扱えます。
     explained:
       - unit: git-repository
-        line: practice-1
+        line: external-git-definition
     guide:
       - page: git
         anchor: external-changes
@@ -346,8 +346,8 @@ terms:
       - 共有先
     definition: 自分の端末の外にあって、仲間とコミットをやりとりする場所。GitHubのリポジトリがその例です。
     explained:
-      - unit: git-history-intro
-        line: explanation
+      - unit: git-repository
+        line: git-local
 
   - id: local-git
     term: ローカル Git（画面）
@@ -356,6 +356,8 @@ terms:
       - ローカル ?Git
     definition: Plus EditorでGitを操作する画面。「ファイルの保存」「保存のコミット」「PRを作成」「マージ」を切り替えて使います。
     explained:
+      - unit: git-repository
+        line: practice-2
       - unit: git-snapshot
         line: selection-distinction
     guide:

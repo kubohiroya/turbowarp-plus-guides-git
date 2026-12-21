@@ -15,7 +15,7 @@
       "sprite": "assets/moko.sprite3"
     }
   },
-  "title": "Git：保存と記録は違う？",
+  "title": "Git：保存とコミットはどう違う？",
   "summary": "未保存の編集、保存済みのファイル、コミット、共有を区別できます。",
   "sections": [
     {
@@ -206,7 +206,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "練習用ZIPの03-startを別タブで開こう。星5個・間隔60、Gitは初期化済みでコミットはまだないよ。",
+          "text": "第1単元で作った練習フォルダを開こう。途中から始めるなら練習ZIPの03-startを別タブで開く。星5個・間隔60、コミットはまだないよ。",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -224,7 +224,7 @@
             },
             {
               "label": "この単元の詳しい操作と確認事項",
-              "url": "index.html#chapter-03"
+              "url": "index.html#chapter-02"
             },
             {
               "label": "機能ガイド：11.3 ローカルGitで変更と履歴を確かめる",
@@ -409,7 +409,7 @@
           "links": [
             {
               "label": "この単元の詳しい操作と確認事項",
-              "url": "index.html#chapter-03"
+              "url": "index.html#chapter-02"
             },
             {
               "label": "機能ガイド：11.3 ローカルGitで変更と履歴を確かめる",

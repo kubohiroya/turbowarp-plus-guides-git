@@ -10,33 +10,16 @@
   },
   "artifacts": [
     {
-      "filename": "git-history-intro-4.0.sb3",
-      "bytes": 275041,
-      "sha256": "5f7c6f681f6dd63a0765c717bfa35e805ef0c5ee04a8201d592c2e6a22cd796c",
-      "source": "story/lessons/git-history-intro.k4.yml",
-      "sourceSha256": "c6a551f011953a9235ae9cd54794c71e23c6b3e3770887f67c80f3c2c9a186d4",
-      "sections": 4,
-      "speeches": 25,
-      "targets": [
-        "Stage",
-        "講座：昨日の作品を取り戻したい！",
-        "Pura",
-        "Moko",
-        "Heading"
-      ],
-      "operationWaits": 0
-    },
-    {
       "filename": "git-repository-4.0.sb3",
-      "bytes": 274537,
-      "sha256": "ba639c81819ab92c3d782a022293a8412cc9cd3141fd972a00890f223ec37bda",
+      "bytes": 276196,
+      "sha256": "74590e9b555def2bcaaea121f4c5f9c02a2d9e9b9f66410a6d8d3f556c3f478f",
       "source": "story/lessons/git-repository.k4.yml",
-      "sourceSha256": "705081e03385fc21f94610319d0f2d0cf1aed462a185c00fbcad6395adc76497",
+      "sourceSha256": "f74f91030761ef02cf10cd0fabfaccd05b9844c5a0ff6105397505a27c3abfd3",
       "sections": 4,
-      "speeches": 23,
+      "speeches": 30,
       "targets": [
         "Stage",
-        "講座：作品の履歴を作ろう",
+        "講座：Gitって何？ 作品の履歴を作ろう",
         "Pura",
         "Moko",
         "Heading"
@@ -45,15 +28,15 @@
     },
     {
       "filename": "git-snapshot-4.0.sb3",
-      "bytes": 273814,
-      "sha256": "b7102590a7e208f63bf1ae3cb68d746e687ecd9394b5e0c2d091ed47f951d938",
+      "bytes": 273855,
+      "sha256": "cf0bb4bbef2806078abb71cdbbe3cfd886dd800bcb2ebae7292bbb7a10fdf173",
       "source": "story/lessons/git-snapshot.k4.yml",
-      "sourceSha256": "d04571b8ce3772328831c4b4fe4ea6cd4617f216ceac0661b6ad735e8c44e4fe",
+      "sourceSha256": "383c763eae3e1df0cae74715c8368315425bc9fe8656f4e841e6b147181fbf3b",
       "sections": 4,
       "speeches": 23,
       "targets": [
         "Stage",
-        "講座：保存と記録は違う？",
+        "講座：保存とコミットはどう違う？",
         "Pura",
         "Moko",
         "Heading"
@@ -62,10 +45,10 @@
     },
     {
       "filename": "git-diff-4.0.sb3",
-      "bytes": 274107,
-      "sha256": "7e4495b95bf7715eb903f15daded3f6880e8e7f45b9b694f33dbc00f345009c7",
+      "bytes": 274136,
+      "sha256": "9cfbb71cd8a7761925e518d7b047c2eab823b5d90e20a32aa79839fc0265f2d7",
       "source": "story/lessons/git-diff.k4.yml",
-      "sourceSha256": "089d282d3142ff9258113c1a8c8118bb53a55cf0f6c41c3da43514b2f5a95a17",
+      "sourceSha256": "8fa058eb26cadaf8a366713386d32e5a65e07b40f0f90364457423341d1e55a0",
       "sections": 4,
       "speeches": 23,
       "targets": [
@@ -79,10 +62,10 @@
     },
     {
       "filename": "git-stage-4.0.sb3",
-      "bytes": 273962,
-      "sha256": "f8068d306cdfb5a1ff6fd2ab01a728aa37864ef101afa08a39c121b443476c94",
+      "bytes": 274132,
+      "sha256": "e5dd583e583972d97f39080b6051afda582b4d2a6be0bde3347d93f4d7bc90a7",
       "source": "story/lessons/git-stage.k4.yml",
-      "sourceSha256": "6ac70a2157b8ace26906bf3ff04583626af4a9988d18546fe819fa9266d7caea",
+      "sourceSha256": "e4b73b23aaee608bc4d43ea1118d65a3593a7201254511acfb7864027bed4eba",
       "sections": 4,
       "speeches": 22,
       "targets": [
@@ -96,10 +79,10 @@
     },
     {
       "filename": "git-history-4.0.sb3",
-      "bytes": 272852,
-      "sha256": "f8b0c41c969fe1a21040e8adb2c2374080e7c8e72ac7486cbc81476b617794b4",
+      "bytes": 273081,
+      "sha256": "8f6e4d0b8ce0689e806ad02b9e6d551b9aa711c0801d1bbf090c77865894d06e",
       "source": "story/lessons/git-history.k4.yml",
-      "sourceSha256": "4bb051207d9c6c2df1214cfd1787ffe77ef7814d1f29c6f9fa77077dafd90e7e",
+      "sourceSha256": "040e3f34a2ecee7d5c6001ee0e1e7732ac6f530fba8ed481761e7811285fe3ce",
       "sections": 4,
       "speeches": 21,
       "targets": [
@@ -112,16 +95,33 @@
       "operationWaits": 0
     },
     {
+      "filename": "git-history-intro-4.0.sb3",
+      "bytes": 273444,
+      "sha256": "dee0535eaec5d70f739b65d120d12dca6957b3bb8a2f9346959e60e285cbc6bd",
+      "source": "story/lessons/git-history-intro.k4.yml",
+      "sourceSha256": "fcef47f82ad13f65eae906e1ca7e19b37494062241c80aba83d98259037d6155",
+      "sections": 4,
+      "speeches": 20,
+      "targets": [
+        "Stage",
+        "講座：昨日の作品を実行して取り戻そう",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
       "filename": "git-recovery-4.0.sb3",
-      "bytes": 273510,
-      "sha256": "da704861b4ccf1b490825e938a5ca8398453f3b4b70c8863d5746c1b13f7aa67",
+      "bytes": 273620,
+      "sha256": "39ccadac1cd7cb65d9764e93b0dd63cbd1cdd103488cfea5654d226301aa85f1",
       "source": "story/lessons/git-recovery.k4.yml",
-      "sourceSha256": "6cc888d668178ab874b7afdbbd5badb812cd509bfded51241726dfcd66cb2365",
+      "sourceSha256": "1daf9e8ae753119198963cbde30deeef731c6569b4f9f1041451b7ecd690fe58",
       "sections": 4,
       "speeches": 21,
       "targets": [
         "Stage",
-        "講座：間違えたらどうしよう？",
+        "講座：間違えたらどうしよう？ 安全な復元",
         "Pura",
         "Moko",
         "Heading"
@@ -266,21 +266,21 @@
     },
     {
       "filename": "git-4.0.sb3",
-      "bytes": 392544,
-      "sha256": "4828ed76c5dc6473e2fef89a09343a70f46a47b4a9ff03c9acba95e2a3b13c6f",
+      "bytes": 392950,
+      "sha256": "786d5e7978d596ad0ee068799adaef08ea49bc813fa43f590f7c1fc320a9b073",
       "source": "story/git.k4.yml",
-      "sourceSha256": "8a1dad1c56d8a575fc03ba857607f49612e7d0b45a0c7dc3cbfe303cf18f6309",
+      "sourceSha256": "9330618d6d7297a175db52c81811936edc96b3cee48d0101c9bde4617a9638b5",
       "sections": 60,
-      "speeches": 328,
+      "speeches": 330,
       "targets": [
         "Stage",
-        "講座：昨日の作品を取り戻したい！",
-        "講座：作品の履歴を作ろう",
-        "講座：保存と記録は違う？",
+        "講座：Gitって何？ 作品の履歴を作ろう",
+        "講座：保存とコミットはどう違う？",
         "講座：何が変わったのかな？",
         "講座：意味のある記録を残そう",
         "講座：昨日のコードを読んでみよう",
-        "講座：間違えたらどうしよう？",
+        "講座：昨日の作品を実行して取り戻そう",
+        "講座：間違えたらどうしよう？ 安全な復元",
         "講座：作品の未来を枝分かれさせよう",
         "講座：二つの未来を一つにしよう",
         "講座：二つの変更がぶつかった！",

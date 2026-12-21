@@ -194,7 +194,7 @@ scenes:
       styles:
       - pura
       stableId: prepare
-      text: "練習用ZIPの04-historyを別タブで開こう。B=6個・間隔60が最新版で、まだ変更はないよ。"
+      text: "第2単元の練習フォルダを使おう。途中からなら練習ZIPの04-historyを開く。B=6個・間隔60が最新版で、まだ変更はないよ。"
       waitFor: advance
   - Pura.say:
       styles:
@@ -286,7 +286,7 @@ scenes:
       styles:
       - moko
       stableId: takeaway
-      text: "狙った変更とそれ以外を見分けよう。ここでは未コミットのまま。実際に操作できなければ未実施と記録し、次は独立した練習コピーを使うね。"
+      text: "狙った変更とそれ以外を見分けよう。ここでは未コミットのまま。実際に操作できなければ未実施と記録し、次は間隔の変更だけを記録するよ。"
       waitFor: advance
 bubbleStyles:
   pura:
