@@ -127,7 +127,7 @@ scenes:
         - "にまとめてmainへ入れる方法。通常のマージとは履歴の形が違うよ。"
       figure:
         asset: figure_git_pr_merge
-        alt: "完成した変更を取り込もうの説明図"
+        alt: "完成した変更を取り込もう：提案：コミット D、E、スカッシュ：変更をまとめる、main：新しいコミット S"
         caption: "完成した変更を取り込もう"
       waitFor: advance
   - Moko.say:

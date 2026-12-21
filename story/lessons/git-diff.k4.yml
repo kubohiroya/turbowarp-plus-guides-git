@@ -110,7 +110,7 @@ scenes:
         - "という機能があるよ。Plus EditorのローカルGitではブロックや素材の変更も調べられる。"
       figure:
         asset: figure_git_diff
-        alt: "何が変わったのかな？の説明図"
+        alt: "変更を読む。変更した引数を読む：変更前＝星を並べる (5) (60)、変更箇所＝2 番目の値だけ、変更後＝星を並べる (5) (70)"
         caption: "何が変わったのかな？"
       waitFor: advance
   - Pura.say:

@@ -148,7 +148,7 @@ scenes:
         - "としてみよう。"
       figure:
         asset: figure_git_history_intro
-        alt: "昨日の作品を取り戻したい！の説明図"
+        alt: "昨日の作品を取り戻したい！：昨日の版 A：星5個、今日の版 B：星6個、過去の版は履歴から確認"
         caption: "昨日の作品を取り戻したい！"
       waitFor: advance
   - Moko.say:

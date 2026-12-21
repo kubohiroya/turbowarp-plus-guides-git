@@ -118,7 +118,7 @@ scenes:
         - "という版を区別する目印がある。IDは同じタイトルのコミットでも識別できるよ。"
       figure:
         asset: figure_git_history
-        alt: "昨日のコードを読んでみようの説明図"
+        alt: "昨日のコードを読んでみよう：作者：誰が記録したか、メッセージ：何を記録したか、コミットID：版の識別子"
         caption: "昨日のコードを読んでみよう"
       waitFor: advance
   - Moko.say:

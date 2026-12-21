@@ -134,7 +134,7 @@ scenes:
         - "新しいコミットを作る方法もあるよ。元の版全体を復元するのとは違うんだ。"
       figure:
         asset: figure_git_recovery
-        alt: "間違えたらどうしよう？の説明図"
+        alt: "間違えたらどうしよう？：A → B → C：履歴、Cの変更を打ち消す、A → B → C → R"
         caption: "間違えたらどうしよう？"
       waitFor: advance
   - Moko.say:

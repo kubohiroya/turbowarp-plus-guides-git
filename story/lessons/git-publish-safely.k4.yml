@@ -129,7 +129,7 @@ scenes:
         - "よ。"
       figure:
         asset: figure_git_publish_safely
-        alt: "作品を安全に公開しようの説明図"
+        alt: "作品を安全に公開しよう：未追跡のファイル：除外対象、追跡済みファイル：除外されない、過去のコミット：消えない"
         caption: "作品を安全に公開しよう"
       waitFor: advance
   - Moko.say:

@@ -114,7 +114,7 @@ scenes:
         - "と呼ぶよ。GitはBからそれぞれ何が変わったか調べる。"
       figure:
         asset: figure_git_merge
-        alt: "二つの未来を一つにしようの説明図"
+        alt: "合わせる・直す。二つの変更を合わせる：main の変更＝背景の説明、作業ブランチの変更＝星の個数、マージ結果＝両方を開いて動作確認"
         caption: "二つの未来を一つにしよう"
       waitFor: advance
   - Moko.say:

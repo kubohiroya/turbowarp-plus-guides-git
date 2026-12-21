@@ -144,7 +144,7 @@ scenes:
         - "が変わるわけではないよ。"
       figure:
         asset: figure_git_stage
-        alt: "意味のある記録を残そうの説明図"
+        alt: "記録する範囲。記録に入れる範囲：変更したファイル＝コードと素材、ステージ＝コードだけ選ぶ、コミット＝選んだコードの記録"
         caption: "意味のある記録を残そう"
       waitFor: advance
   - Moko.say:

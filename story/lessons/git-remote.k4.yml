@@ -110,7 +110,7 @@ scenes:
         - "だよ。"
       figure:
         asset: figure_git_remote
-        alt: "仲間に変更を届けようの説明図"
+        alt: "安全に共有する。矢印で見る同期：fetch＝相手の履歴 → 手元に取得、pull＝相手の履歴 → 作業へ統合、push＝手元の履歴 → 相手へ送る"
         caption: "仲間に変更を届けよう"
       waitFor: advance
   - Pura.say:

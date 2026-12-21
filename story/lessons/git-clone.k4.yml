@@ -116,7 +116,7 @@ scenes:
         - "できるよ。"
       figure:
         asset: figure_git_clone
-        alt: "離れていても同じ作品を作るの説明図"
+        alt: "離れていても同じ作品を作る：共有リポジトリ：履歴 A → B、プラのローカル：A → B、モコのローカル：A → B"
         caption: "離れていても同じ作品を作る"
       waitFor: advance
   - Moko.say:

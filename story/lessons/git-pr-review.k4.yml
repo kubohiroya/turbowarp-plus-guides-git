@@ -111,7 +111,7 @@ scenes:
         - "なんだ。"
       figure:
         asset: figure_git_pr_review
-        alt: "変更を提案して相談しようの説明図"
+        alt: "変更を提案して相談しよう：提案元：head、PR：変更の差分と確認結果、取り込み先：base"
         caption: "変更を提案して相談しよう"
       waitFor: advance
   - Pura.say:
