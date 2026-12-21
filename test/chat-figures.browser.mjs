@@ -34,8 +34,10 @@ try {
                 project_url:new URL('git-snapshot-4.0.sb3',local).href});
             await page.goto(url.href,{waitUntil:'domcontentloaded',timeout:90000});
             const allow = page.getByRole('button',{name:/すべて有効にして実行|Enable all and run/});
-            await Promise.race([allow.waitFor({state:'visible',timeout:60000}).then(()=>allow.click()),
-                page.locator('.plus-tutorial-chat:not([hidden])').waitFor({timeout:60000})]);
+            await Promise.race([
+                allow.waitFor({state:'visible',timeout:60000}).then(()=>{throw new Error('Official course asked for extension authorization');}),
+                page.locator('.plus-tutorial-chat:not([hidden])').waitFor({timeout:60000}),
+            ]);
             await page.waitForFunction(()=>window.vm?.runtime?.kamishibaiChatPresentation?.getSnapshot(),{}, {timeout:60000});
             const original = page.locator('.plus-tutorial-chat:not([hidden])');
             let chat = original;

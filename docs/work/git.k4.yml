@@ -123,7 +123,24 @@ scenes:
         styles:
           - pura
         stableId: git-history-intro__feature-0
-        text: 作品の状態をGitに記録することを「コミット」と呼ぶよ。昨日の記録をA、今日の記録をBとしてみよう。
+        text:
+          - 作品の状態をGitに記録することを「
+          - span:
+              text: コミット
+              style: keyword
+          - 」と呼ぶよ。
+          - span:
+              text: 昨日の記録をA
+              style: keyword
+          - 、
+          - span:
+              text: 今日の記録をB
+              style: keyword
+          - としてみよう。
+        figure:
+          asset: figure_git_history_intro
+          alt: 昨日の作品を取り戻したい！：昨日の版 A：星5個、今日の版 B：星6個、過去の版は履歴から確認
+          caption: 昨日の作品を取り戻したい！
         waitFor: advance
     - Moko.say:
         styles:
@@ -334,7 +351,20 @@ scenes:
         styles:
           - pura
         stableId: git-repository__capability
-        text: その場所をリポジトリ（repository）と呼ぶよ。作品のファイルだけでなく、変更の記録も管理する場所なんだ。
+        text:
+          - その場所を
+          - span:
+              text: リポジトリ（repository）
+              style: keyword
+          - と呼ぶよ。作品のファイルだけでなく、
+          - span:
+              text: 変更の記録
+              style: keyword
+          - も管理する場所なんだ。
+        figure:
+          asset: figure_git_repository
+          alt: 作品の履歴を作ろう：作品フォルダ：コードと素材、Gitの管理領域：履歴、両方をローカルで管理
+          caption: 作品の履歴を作ろう
         waitFor: advance
     - Pura.say:
         styles:
@@ -567,7 +597,19 @@ scenes:
         styles:
           - pura
         stableId: git-snapshot__capability
-        text: 保存は今編集中の作品をファイルに書く操作。コミットは保存された内容をGitの履歴に新しい版として記録する操作だよ。
+        text:
+          - span:
+              text: 保存
+              style: keyword
+          - は今編集中の作品をファイルに書く操作。
+          - span:
+              text: コミット
+              style: keyword
+          - は保存された内容をGitの履歴に新しい版として記録する操作だよ。
+        figure:
+          asset: git_snapshot
+          alt: 保存・コミット・プッシュの記録先の違い
+          caption: 記録の行き先
         waitFor: advance
     - Pura.say:
         styles:
@@ -800,7 +842,20 @@ scenes:
         styles:
           - pura
         stableId: git-diff__capability
-        text: Gitには差分を調べるdiff（ディフ）という機能があるよ。Plus EditorのローカルGitではブロックや素材の変更も調べられる。
+        text:
+          - Gitには
+          - span:
+              text: 差分
+              style: keyword
+          - を調べる
+          - span:
+              text: diff（ディフ）
+              style: keyword
+          - という機能があるよ。Plus EditorのローカルGitではブロックや素材の変更も調べられる。
+        figure:
+          asset: figure_git_diff
+          alt: 変更を読む。変更した引数を読む：変更前＝星を並べる (5) (60)、変更箇所＝2 番目の値だけ、変更後＝星を並べる (5) (70)
+          caption: 何が変わったのかな？
         waitFor: advance
     - Pura.say:
         styles:
@@ -1063,7 +1118,28 @@ scenes:
         styles:
           - pura
         stableId: git-stage__stage-definition
-        text: コマンドラインで次のコミットに入れる内容をindexに準備することをステージと呼ぶよ。Plus Editorの記録対象チェックはUI上の選択で、チェックだけでindexが変わるわけではないよ。
+        text:
+          - コマンドラインで次のコミットに入れる内容を
+          - span:
+              text: index
+              style: keyword
+          - に準備することを
+          - span:
+              text: ステージ
+              style: keyword
+          - と呼ぶよ。Plus Editorの記録対象チェックは
+          - span:
+              text: UI上の選択
+              style: keyword
+          - で、チェックだけで
+          - span:
+              text: index
+              style: keyword
+          - が変わるわけではないよ。
+        figure:
+          asset: figure_git_stage
+          alt: 記録する範囲。記録に入れる範囲：変更したファイル＝コードと素材、ステージ＝コードだけ選ぶ、コミット＝選んだコードの記録
+          caption: 意味のある記録を残そう
         waitFor: advance
     - Moko.say:
         styles:
@@ -1266,7 +1342,24 @@ scenes:
         styles:
           - pura
         stableId: git-history__feature-0
-        text: コミットには作者、メッセージ、コミットIDという版を区別する目印がある。IDは同じタイトルのコミットでも識別できるよ。
+        text:
+          - コミットには
+          - span:
+              text: 作者
+              style: keyword
+          - 、
+          - span:
+              text: メッセージ
+              style: keyword
+          - 、
+          - span:
+              text: コミットID
+              style: keyword
+          - という版を区別する目印がある。IDは同じタイトルのコミットでも識別できるよ。
+        figure:
+          asset: figure_git_history
+          alt: 昨日のコードを読んでみよう：作者：誰が記録したか、メッセージ：何を記録したか、コミットID：版の識別子
+          caption: 昨日のコードを読んでみよう
         waitFor: advance
     - Moko.say:
         styles:
@@ -1505,7 +1598,20 @@ scenes:
         styles:
           - pura
         stableId: git-recovery__revert-definition
-        text: 外部Gitにはrevert（リバート）という、指定したコミットの変更を打ち消す新しいコミットを作る方法もあるよ。元の版全体を復元するのとは違うんだ。
+        text:
+          - 外部Gitには
+          - span:
+              text: revert（リバート）
+              style: keyword
+          - という、
+          - span:
+              text: 指定したコミットの変更を打ち消す
+              style: keyword
+          - 新しいコミットを作る方法もあるよ。元の版全体を復元するのとは違うんだ。
+        figure:
+          asset: figure_git_recovery
+          alt: 間違えたらどうしよう？：A → B → C：履歴、Cの変更を打ち消す、A → B → C → R
+          caption: 間違えたらどうしよう？
         waitFor: advance
     - Moko.say:
         styles:
@@ -1708,7 +1814,19 @@ scenes:
         styles:
           - pura
         stableId: git-branch__feature-0
-        text: ブランチはコミットを指す名前。最初はmainもexperimentも同じBを指すよ。
+        text:
+          - span:
+              text: ブランチ
+              style: keyword
+          - は
+          - span:
+              text: コミットを指す名前
+              style: keyword
+          - 。最初はmainもexperimentも同じBを指すよ。
+        figure:
+          asset: figure_git_branch
+          alt: 枝を分けて試す。例で見る分岐：基点 B＝作業前のコミット、main → C＝元の作品を続ける、star → D → E＝星の改良を試す
+          caption: 作品の未来を枝分かれさせよう
         waitFor: advance
     - Moko.say:
         styles:
@@ -1931,7 +2049,16 @@ scenes:
         styles:
           - pura
         stableId: git-merge__feature-0
-        text: 両方の枝の出発点Bを共通祖先と呼ぶよ。GitはBからそれぞれ何が変わったか調べる。
+        text:
+          - 両方の枝の出発点Bを
+          - span:
+              text: 共通祖先
+              style: keyword
+          - と呼ぶよ。GitはBからそれぞれ何が変わったか調べる。
+        figure:
+          asset: figure_git_merge
+          alt: 合わせる・直す。二つの変更を合わせる：main の変更＝背景の説明、作業ブランチの変更＝星の個数、マージ結果＝両方を開いて動作確認
+          caption: 二つの未来を一つにしよう
         waitFor: advance
     - Moko.say:
         styles:
@@ -2166,7 +2293,23 @@ scenes:
         styles:
           - pura
         stableId: git-conflict__feature-0
-        text: 共通のBでは6個。プラのmainは7個、モコのexperimentは8個。どちらの変更もBからの変更だね。
+        text:
+          - span:
+              text: 共通のB
+              style: keyword
+          - では6個。
+          - span:
+              text: プラのmain
+              style: keyword
+          - は7個、
+          - span:
+              text: モコのexperiment
+              style: keyword
+          - は8個。どちらの変更もBからの変更だね。
+        figure:
+          asset: figure_git_conflict
+          alt: 二つの変更がぶつかった！：共通 B：6個、main：7個、experiment：8個
+          caption: 二つの変更がぶつかった！
         waitFor: advance
     - Moko.say:
         styles:
@@ -2389,7 +2532,20 @@ scenes:
         styles:
           - pura
         stableId: git-clone__feature-0
-        text: 二人が同じ共有リポジトリをクローンすれば、同じBから別々に作業できるよ。
+        text:
+          - 二人が同じ共有リポジトリを
+          - span:
+              text: クローン
+              style: keyword
+          - すれば、同じBから
+          - span:
+              text: 別々に作業
+              style: keyword
+          - できるよ。
+        figure:
+          asset: figure_git_clone
+          alt: 離れていても同じ作品を作る：共有リポジトリ：履歴 A → B、プラのローカル：A → B、モコのローカル：A → B
+          caption: 離れていても同じ作品を作る
         waitFor: advance
     - Moko.say:
         styles:
@@ -2606,7 +2762,20 @@ scenes:
         styles:
           - pura
         stableId: git-remote__capability
-        text: うん。コミットを共有先に送るのがpush（プッシュ）。共有先の情報を取りに行くのがfetch（フェッチ）だよ。
+        text:
+          - うん。コミットを共有先に送るのが
+          - span:
+              text: push（プッシュ）
+              style: keyword
+          - 。共有先の情報を取りに行くのが
+          - span:
+              text: fetch（フェッチ）
+              style: keyword
+          - だよ。
+        figure:
+          asset: figure_git_remote
+          alt: 安全に共有する。矢印で見る同期：fetch＝相手の履歴 → 手元に取得、pull＝相手の履歴 → 作業へ統合、push＝手元の履歴 → 相手へ送る
+          caption: 仲間に変更を届けよう
         waitFor: advance
     - Pura.say:
         styles:
@@ -2829,7 +2998,23 @@ scenes:
         styles:
           - pura
         stableId: git-pr-review__capability
-        text: Pull Request（プルリクエスト）、略してPRを使うよ。変更を取り込んでほしいという提案なんだ。
+        text:
+          - span:
+              text: Pull Request（プルリクエスト）
+              style: keyword
+          - 、略して
+          - span:
+              text: PR
+              style: keyword
+          - を使うよ。
+          - span:
+              text: 変更を取り込んでほしいという提案
+              style: keyword
+          - なんだ。
+        figure:
+          asset: figure_git_pr_review
+          alt: 変更を提案して相談しよう：提案元：head、PR：変更の差分と確認結果、取り込み先：base
+          caption: 変更を提案して相談しよう
         waitFor: advance
     - Pura.say:
         styles:
@@ -3070,7 +3255,19 @@ scenes:
         styles:
           - pura
         stableId: git-pr-merge__feature-2
-        text: スカッシュマージは提案の変更を一つの新しいコミットにまとめてmainへ入れる方法。通常のマージとは履歴の形が違うよ。
+        text:
+          - span:
+              text: スカッシュマージ
+              style: keyword
+          - は提案の変更を
+          - span:
+              text: 一つの新しいコミット
+              style: keyword
+          - にまとめてmainへ入れる方法。通常のマージとは履歴の形が違うよ。
+        figure:
+          asset: figure_git_pr_merge
+          alt: 完成した変更を取り込もう：提案：コミット D、E、スカッシュ：変更をまとめる、main：新しいコミット S
+          caption: 完成した変更を取り込もう
         waitFor: advance
     - Moko.say:
         styles:
@@ -3293,7 +3490,23 @@ scenes:
         styles:
           - pura
         stableId: git-publish-safely__feature-2
-        text: .gitignore（ギットイグノア）は主にまだ追跡していないファイルを記録候補から外す設定。すでに追跡しているファイルや過去の記録は消さないよ。
+        text:
+          - span:
+              text: .gitignore（ギットイグノア）
+              style: keyword
+          - は主に
+          - span:
+              text: まだ追跡していないファイル
+              style: keyword
+          - を記録候補から外す設定。すでに追跡しているファイルや
+          - span:
+              text: 過去の記録は消さない
+              style: keyword
+          - よ。
+        figure:
+          asset: figure_git_publish_safely
+          alt: 作品を安全に公開しよう：未追跡のファイル：除外対象、追跡済みファイル：除外されない、過去のコミット：消えない
+          caption: 作品を安全に公開しよう
         waitFor: advance
     - Moko.say:
         styles:
@@ -3461,6 +3674,102 @@ assets:
     kind: costume
     target: Heading
     name: Heading
+  figure_git_history_intro:
+    kind: image
+    file: lessons/figures/history-intro.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_git_repository:
+    kind: image
+    file: lessons/figures/repository.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  git_snapshot:
+    kind: image
+    file: lessons/figures/snapshot.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_git_diff:
+    kind: image
+    file: lessons/figures/diff.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_git_stage:
+    kind: image
+    file: lessons/figures/stage.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_git_history:
+    kind: image
+    file: lessons/figures/history.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_git_recovery:
+    kind: image
+    file: lessons/figures/recovery.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_git_branch:
+    kind: image
+    file: lessons/figures/branch.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_git_merge:
+    kind: image
+    file: lessons/figures/merge.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_git_conflict:
+    kind: image
+    file: lessons/figures/conflict.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_git_clone:
+    kind: image
+    file: lessons/figures/clone.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_git_remote:
+    kind: image
+    file: lessons/figures/remote.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_git_pr_review:
+    kind: image
+    file: lessons/figures/pr-review.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_git_pr_merge:
+    kind: image
+    file: lessons/figures/pr-merge.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_git_publish_safely:
+    kind: image
+    file: lessons/figures/publish-safely.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
 actors:
   Pura: PuraExplain
   Moko: MokoThink

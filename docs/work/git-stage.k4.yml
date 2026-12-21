@@ -12,6 +12,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: Git：意味のある記録を残そう
   summary: 必要な変更を選び、一つの目的として説明・検証できる記録を作れます。
@@ -129,7 +132,20 @@ scenes:
       styles:
       - pura
       stableId: stage-definition
-      text: "コマンドラインで次のコミットに入れる内容をindexに準備することをステージと呼ぶよ。Plus Editorの記録対象チェックはUI上の選択で、チェックだけでindexが変わるわけではないよ。"
+      text:
+        - "コマンドラインで次のコミットに入れる内容を"
+        - span: {text: "index", style: keyword}
+        - "に準備することを"
+        - span: {text: "ステージ", style: keyword}
+        - "と呼ぶよ。Plus Editorの記録対象チェックは"
+        - span: {text: "UI上の選択", style: keyword}
+        - "で、チェックだけで"
+        - span: {text: "index", style: keyword}
+        - "が変わるわけではないよ。"
+      figure:
+        asset: figure_git_stage
+        alt: "記録する範囲。記録に入れる範囲：変更したファイル＝コードと素材、ステージ＝コードだけ選ぶ、コミット＝選んだコードの記録"
+        caption: "意味のある記録を残そう"
       waitFor: advance
   - Moko.say:
       styles:
@@ -282,6 +298,12 @@ textStyles:
     size: 115
     align: center
 assets:
+  figure_git_stage:
+    kind: image
+    file: figures/stage.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   PuraExplain:
     kind: costume
     target: Pura
