@@ -228,14 +228,14 @@ function sync(old: boolean) {
 }
 
 function restoration(long: boolean) {
-    const ids = long ? ['A','B','C','R'] : ['A','B','R'];
-    const count = long ? [5,6,6,6] : [5,6,5];
+    const ids = ['A','B','C','R'];
+    const count = long ? [5,6,6,6] : [5,6,6,5];
     return ids.map((id,i)=>{
         const x=43+i*76;
         const part = (i ? wire('M'+(x-59)+' 47h42') : '') + node(x,47,id,id==='R'?green:violet) +
-            text(x,84,count[i]+'個',ink,13) + text(x,108,i===2&&long?'間隔50':'間隔60',ink,12);
-        return i===ids.length-1 ? at('2',part) : !long && i===1 ? at('12',part) : part;
-    }).join('') + at('1',mark(86,21,66,102)) +
+            text(x,84,count[i]+'個',ink,13) + text(x,108,i===2?'間隔50':'間隔60',ink,12);
+        return i===ids.length-1 ? at('2',part) : part;
+    }).join('') + at('1',mark(long?86:10,21,66,102)) +
         at('2',text(160,11,long?'Bの内容をRに記録':'Aの内容をRに記録',green,13));
 }
 

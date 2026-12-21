@@ -44,6 +44,18 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
     const chapterOf = (unit: string) => index.findIndex((item: any) => item.id === unit) + 1;
     await writeScriptPages(root, lessons, glossary, unitHref, style);
     await writeFile(path.join(root, 'docs/glossary.html'), glossaryPage(glossary, analysis, unitHref, chapterOf, style));
+    // Two independent entry points; the complete course and stable unit IDs remain available.
+    const routes = [
+        {file: 'local.html', title: 'Git講座 前編：GitHubなしで学ぶGit', summary: '第1〜10単元。自分の作品を記録・比較・復元し、ローカルで分岐・統合する。GitHubのアカウントは不要です。第9・10単元の実操作では外部Gitが必要です。', items: index.filter(item => item.part < 3), extra: '<p>Scratchの基本操作と対応するPlus Editorを用意してください。<a href="practice-guide.html#prerequisites">受講前の確認</a> · <a href="practice-guide.html">練習環境・練習SB3・ZIP</a></p>'},
+        {file: 'github.html', title: 'Git講座 後編：GitHubで共同制作を学ぶ', summary: '第11〜15単元。GitHubアカウント作成済みで、許可された練習リポジトリを使えることが実践受講の条件です。', items: index.filter(item => item.part === 3), extra: '<p>前編を修了するか同等のGit知識を持ち、本人のGitHubアカウント、利用条件を満たす年齢、認証できる環境、許可された練習リポジトリと必要な権限を準備してください。アカウントなしでは第12単元の送信、第13単元のPR・レビュー、第14単元のマージ、第15単元の実公開を実施できません。模擬演習のみの場合は実技未実施です。</p><p><a href="practice-guide.html#github-prerequisites">後編の受講条件・実習手順（必読）</a> · <a href="local.html">前編へ</a></p>'}
+    ];
+    for (const route of routes) {
+        const list = route.items.map(item => {
+            const n = String(chapterOf(item.id)).padStart(2, '0');
+            return `<article id="unit-${escape(item.unit)}"><h2>${n}　${escape(item.title)}</h2><p>${escape(item.summary)}</p><p><a data-project="work/${escape(item.id)}-4.0.sb3" href="${editorHref(publicRoot + '/work/' + item.id + '-4.0.sb3')}">エディターで開く</a> · <a href="talk-lessons/index.html#chapter-${n}">会話・実習手順</a></p></article>`;
+        }).join('');
+        await writeFile(path.join(root, 'docs', route.file), page(route.title, `<nav aria-label="講座のナビゲーション"><a data-catalog href="index.html">講座トップ</a> · <a href="local.html">前編</a> · <a href="github.html">後編</a> · <a href="learning-path.html">他教材との比較・発展学習</a></nav><header><h1>${escape(route.title)}</h1><p>${escape(route.summary)}</p></header>${route.extra}${list}`));
+    }
     const cards = index.map((item: any, i: number) => `<article id="chapter-${String(i + 1).padStart(2, '0')}"><h2>${i + 1}　${escape(item.title)}</h2><p>${escape(item.summary)}</p>${native(item)}<details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="${escape(item.script)}">DSL台本</a></li><li><a href="${escape(item.project)}" download>作品を保存</a></li><li><a data-lesson="${escape(item.file)}" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=${encodeURIComponent(publicRoot + '/talk-lessons/' + item.file)}">今の作品で会話ガイドを開く</a></li></ul></details><dl><dt>所要時間の目安</dt><dd>${item.minutes}分</dd><dt>開始条件</dt><dd>${escape(item.start)}</dd><dt>終了条件</dt><dd>${escape(item.end)}</dd></dl><p><a href="../practice-guide.html">練習用の履歴を準備する</a>（<a href="../examples/practice-repositories.zip" download>練習フォルダZIP</a>）。実操作ができない場合は図解で予測し、実技は未実施として記録してください。</p><details><summary>会話と操作手順を読む</summary>${transcript(lessons[i].manifest.sections, true, item.id, terms)}</details><a href="#git-index">図解目次に戻る</a></article>`).join('\n');
     const rally = '<section><h2>図解　星を6個に増やした変更を、GitHubを通して届ける</h2>' +
         '<p>講座と同じ星集めゲームを例にした図解です。「3/5」の3は集めた星の数、5はコードで決めた最大数です。最大数を6にして「3/6」にすると、どの変更がGitHubを通って仲間に届くのかを、プラとモコが説明します。</p>' +
@@ -51,7 +63,7 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
         '">図解を再生</a><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul>' +
         '<li><a href="../work/git-rally-4.0.sb3" download>作品を保存</a></li><li><a href="../work/git-rally-dsl4.zip" download>編集用の台本と素材</a></li></ul></details></section>';
     const nav = course.id === 'intro' ? '<nav><a data-catalog href="specialists.html">専門11講座・66単元</a> · <a href="../features/">機能ガイド</a></nav>' : '<nav><a href="../index.html">講座の目次</a> · <a href="../glossary.html">用語索引</a></nav>';
-    await writeFile(path.join(output, 'index.html'), page(course.title, `<header><h1>${escape(course.title)}</h1><p>${escape(course.summary)}</p></header>${contents}${instructions}<p>第Ⅰ部（1〜7）は個人制作、第Ⅱ部（8〜10）は試作と統合、第Ⅲ部（11〜15）は共同制作。第1単元は既定で有効な過去版復元を使います。</p><p>「動機 → 機能 → 使い方 → 補足」の4場面で学びます。会話ガイドではスクロールして会話を読み返せます。</p>${nav}<p><a href="../learning-path.html">この教材の特色と、他の教材を組み合わせた学習の道しるべ</a></p>${rally}${cards}`));
+    await writeFile(path.join(output, 'index.html'), page(course.title, `<header><h1>${escape(course.title)}</h1><p>${escape(course.summary)}</p><p><a href="../local.html">前編：GitHub不要（01〜10）</a> · <a href="../github.html">後編：GitHub実践（11〜15）</a> · <a href="../practice-guide.html#prerequisites">受講前の確認</a> · <a href="../learning-path.html">他教材との比較・発展学習</a></p></header>${contents}${instructions}<p>第Ⅰ部（1〜7）は個人制作、第Ⅱ部（8〜10）は試作と統合、第Ⅲ部（11〜15）は共同制作。第1単元は既定で有効な過去版復元を使います。</p><p>「動機 → 機能 → 使い方 → 補足」の4場面で学びます。会話ガイドではスクロールして会話を読み返せます。</p>${nav}<p><a href="../learning-path.html">この教材の特色と、他の教材を組み合わせた学習の道しるべ</a></p>${rally}${cards}`));
     const workLinks = index.map(item => `<li>${native({...item, project: item.id + '-4.0.sb3'})}</li>`).join('');
     await writeFile(path.join(root, 'docs/work', course.legacyName + '-index.html'), page(course.title,
         `<h1>${escape(course.title)}</h1>${instructions}<a data-catalog href="../talk-lessons/">単元ごとの会話と解説</a><ol>${workLinks}</ol><a data-project="${course.legacyName}-4.0.sb3" href="${editorHref(publicRoot + '/work/' + course.legacyName + '-4.0.sb3')}">全単元を続けて開く</a>`));
@@ -80,7 +92,7 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
             '<p>作品はエディターで開くと自動で始まります。ステージをクリックすると次のセリフへ進み、ステージにポインターを置いて Space キーを押すと一時停止と再生を切り替えます。</p>' +
             `<ol class="toc">${entries}</ol><p>全単元を続けて見る：${open(course.legacyName + '-4.0.sb3', 'エディターで開く')}</p></section>` +
             '<section id="appendix"><h2>付録</h2>' + rally.replace('<section><h2>', '<h3>').replace('</h2>', '</h3>').replace('</section>', '').replaceAll('../work/', 'work/') +
-            '<p><a href="practice-guide.html">練習環境・短縮コース・確認票</a> · <a href="glossary.html">用語索引</a></p></section><!-- talk-toc:end -->\n';
+            '<p><a href="practice-guide.html">練習環境・短縮コース・確認票</a> · <a href="learning-path.html">他教材との比較・発展学習</a> · <a href="glossary.html">用語索引</a></p></section><!-- talk-toc:end -->\n';
         doc = doc.replace('<section id="references">', () => toc + '<section id="references">');
         await writeFile(file, doc);
     }
@@ -96,7 +108,7 @@ export async function recordTalkBuild(root: string, course: any, lessons: any[])
         ...(course.id === 'intro' ? ['story/specialist-courses.json', 'exercises/talk/functions-practice.sprite3', 'exercises/talk/keyword-search.sprite3'] :
             ['scripts/talk-sprite-builder.ts', 'scripts/talk-star-practice.ts', 'exercises/talk/practice.ts', ...course.extraSources])];
     const glossary = await readGlossary(root);
-    const files = ['index.json', 'index.html', '../glossary.html', ...glossary.scope.units.map(unit => 'scripts/' + unit + '.html'), ...(course.id === 'intro' ? ['specialists.html'] : ['../index.html', 'practice-checks.json']),
+    const files = ['index.json', 'index.html', '../glossary.html', ...glossary.scope.units.map(unit => 'scripts/' + unit + '.html'), ...(course.id === 'intro' ? ['specialists.html'] : ['../index.html', '../local.html', '../github.html', 'practice-checks.json']),
         ...lessons.map(({entry}: any) => entry.file), ...(await readdir(path.join(output, 'assets'))).map(file => 'assets/' + file)];
     await writeFile(path.join(output, 'build-manifest.json'), JSON.stringify({version: 1, issue: 'kubohiroya/turbowarp-plus-guides-intro#5',
         course: course.id, lessons: lessons.length,

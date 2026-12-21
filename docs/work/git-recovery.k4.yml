@@ -16,7 +16,7 @@ inlineStyles:
   keyword: {color: "#1d4ed8", fontWeight: bold}
   important: {fontWeight: bold}
 variables:
-  title: Git：間違えたらどうしよう？
+  title: Git：間違えたらどうしよう？ 安全な復元
   summary: 変更の状態を調べ、履歴を消さずに適切な回復操作を選べます。
   motivation_title: 動機
   feature_title: 機能
@@ -55,7 +55,7 @@ scenes:
       styles:
       - moko
       stableId: want
-      text: "試しに星を7個にしたけど、やっぱり戻したい。どの「戻す」操作でも同じなのかな？"
+      text: "第6単元で昔の版を復元できたね。今度は試しに星を7個にしたけど、まだ記録していない。どの「戻す」操作でも同じなのかな？"
       waitFor: advance
   - Pura.say:
       styles:

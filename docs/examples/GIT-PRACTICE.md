@@ -22,12 +22,12 @@
 
 | 単元 | フォルダ | 開始状態 |
 |---|---|---|
-| 1 | 01-history | A: 5/60 → B: 6/60 |
-| 4 | 04-history | A: 5/60 → B: 6/60 |
-| 2 | 02-uninitialized | 未初期化の作品フォルダ |
-| 3 | 03-start | 初期化済み、コミットなし |
-| 5 | 05-select | Bの後に間隔50と未使用の背景案SVG（background-draft.svg）が未コミット |
-| 6 | 06-history | A → B → C: 6/50 |
+| 1 | [star-start.sb3](star-start.sb3)／02-uninitialized（CLI補助） | 星5個・60、履歴なし |
+| 2 | 03-start | 初期化済み、コミットなし。第1単元の作品でも可 |
+| 3 | 04-history | A: 5/60 → B: 6/60 |
+| 4 | 05-select | Bの後に間隔50と未使用の背景案SVGが未コミット |
+| 5 | 06-history | A → B → C: 6/50 |
+| 6 | 新しく展開した06-history | A → B → C: 6/50（Aへ復元） |
 | 7 | 07-recovery | A → B → C: 6/50 |
 | 8 | 08-branch | main=B |
 | 9 | 09-fast-forward / 09-merge | fast-forward可能 / 分岐した履歴 |
@@ -41,9 +41,13 @@
 開発者は `node scripts/create-practice-repos.ts <出力ZIP>` でデータを再生成できます。Gitのインデックスやオブジェクト等のメタデータによりZIPのバイト単位の一致は保証しません。
 
 
-## 第2・3単元の補助実習
+## 第1〜7単元の連続受講と途中開始
 
-既存の `02-uninitialized` の初期化は外部Gitの `git init -b main` を使います。練習用の作者設定を `git config user.name "Pura and Moko Practice"`、`git config user.email practice@example.invalid` で記録し、まだコミットがないことを確認します。Plus Editorの新規・別の場所への保存でGit有効化のフォルダを選ぶ経路とは区別します。03-startからA・Bを記録する際には元の作品フォルダではなく別のコピーを使います。
+- 第1単元は練習SB3を別タブで開き、「プロジェクトのコピーを保存…」から新しいGit有効の作品フォルダへ保存し、保存したフォルダを開き直して履歴が空であることを確認します。ブラウザー内のフォルダも選べます。作者設定が必要な場合は架空名と練習用アドレスを設定します。
+- CLI補助経路：既存の `02-uninitialized` で `git init -b main` を実行し、`git config user.name "Pura and Moko Practice"`、`git config user.email practice@example.invalid` を設定。まだコミットがないことを確かめます。
+- 第2単元では第1単元の作品にA、Bを記録。第3単元で差分を読み、第4単元では間隔50だけを記録しCを作ります。未使用の背景案選択の練習は05-selectの独立コピーでも行えます。第5単元ではA・B・Cの履歴を読みます。
+- 第6単元はクリーンなA→B→CからAを別プレイヤーで閲覧後、復元して新しいR（5/60）を作ります。第7単元は新しい07-recoveryでBへの復元を練習し、未保存・未コミットの状態も扱います。
+- ZIP内のフォルダ名は以前の配布物との互換性のため変更していません。先頭の数字は旧単元番号であって現行順ではありません。旧01-history（A→B）は既存の復元練習用として残しています。
 
 ## 第8〜15単元の補助実習
 

@@ -68,10 +68,10 @@ const added = [
       "history-intro",
       "history-intro-0",
       "過去版を実行して復元",
-      "コミットAとBを比較し、Aの内容を新しいRとして復元します。",
-      "A：星5個",
-      "B：星6個",
-      "R：星5個"
+      "履歴A・B・CからAの内容を新しいRとして復元します。",
+      "A→B→C",
+      "Aを選択（5個・60）",
+      "Cの後にR：5個・60"
     ],
     [
       "repository",
@@ -153,7 +153,7 @@ const added = [
       "閲覧と復元",
       "閲覧は今の作品を変えず、復元では新しいコミットを記録します。",
       "Aを選択",
-      "閲覧はBのまま",
+      "閲覧はCのまま",
       "復元はRを追加"
     ],
     [
@@ -243,10 +243,10 @@ const added = [
       "repository",
       "repository-2",
       "フォルダとGit設定",
-      "空の練習フォルダを開き、履歴管理を設定します。",
-      "空フォルダ",
-      "作品を保存",
-      "Git履歴設定"
+      "練習SB3をGit有効の作品フォルダに保存し、開き直します。",
+      "練習SB3",
+      "Git有効のフォルダへ保存",
+      "開き直し・履歴は空"
     ],
     [
       "history",
@@ -318,9 +318,9 @@ const added = [
       "history-intro-3",
       "以前の履歴は消える？",
       "元の履歴を消さずに新しい復元コミットを作ります。",
-      "A→B",
+      "A→B→C",
       "Aを復元",
-      "A→B→R"
+      "A→B→C→R"
     ],
     [
       "repository",
@@ -396,7 +396,7 @@ const added = [
     ]
   ]
 ] as const;
-const order = ['history-intro','repository','snapshot','diff','stage','history','recovery','branch','merge','conflict','clone','remote','pr-review','pr-merge','publish-safely'];
+const order = ['repository','snapshot','diff','stage','history','history-intro','recovery','branch','merge','conflict','clone','remote','pr-review','pr-merge','publish-safely'];
 export type TopicItem = readonly [string, string, string, string, string, string, string];
 export const topics = originalTopics.map((topic, i) => {
     const all: TopicItem[] = [...topic.items, ...added[i]];

@@ -4,21 +4,6 @@
   "title": "プラとモコのGit講座",
   "lessons": [
     {
-      "id": "git-history-intro",
-      "unit": "history-intro",
-      "file": "history-intro.json",
-      "source": "lessons/git-history-intro.k4.yml",
-      "presentation": "lessons/git-history-intro.presentation.json",
-      "part": 1,
-      "minutes": 10,
-      "start": "A=5個・間隔60、B=6個・間隔60の練習作品の履歴",
-      "end": "新しいコミットRで5個。AとBは残る。",
-      "title": "Git：昨日の作品を取り戻したい！",
-      "summary": "過去の作品を実行し、今の作品を残しながら以前の内容を復元できます。",
-      "project": "../work/git-history-intro-4.0.sb3",
-      "script": "../work/git-history-intro.k4.yml"
-    },
-    {
       "id": "git-repository",
       "unit": "repository",
       "file": "repository.json",
@@ -26,10 +11,10 @@
       "presentation": "lessons/git-repository.presentation.json",
       "part": 1,
       "minutes": 12,
-      "start": "星5個・間隔60の練習SB3と空のフォルダ",
-      "end": "mainの空のリポジトリ、作者設定済み。",
-      "title": "Git：作品の履歴を作ろう",
-      "summary": "作品フォルダを用意し、Gitで履歴を管理できるように設定できます。",
+      "start": "星5個・間隔60の練習SB3（履歴なし）",
+      "end": "Git有効の練習作品フォルダ、main、コミットなし。",
+      "title": "Git：Gitって何？ 作品の履歴を作ろう",
+      "summary": "Gitの役割を理解し、練習SB3をGit有効の作品フォルダに保存して履歴管理を始める準備をします。",
       "project": "../work/git-repository-4.0.sb3",
       "script": "../work/git-repository.k4.yml"
     },
@@ -43,7 +28,7 @@
       "minutes": 12,
       "start": "初期化済みの星5個・間隔60、コミットなし",
       "end": "A=5/60、B=6/60、未送信。",
-      "title": "Git：保存と記録は違う？",
+      "title": "Git：保存とコミットはどう違う？",
       "summary": "未保存の編集、保存済みのファイル、コミット、共有を区別できます。",
       "project": "../work/git-snapshot-4.0.sb3",
       "script": "../work/git-snapshot.k4.yml"
@@ -94,6 +79,21 @@
       "script": "../work/git-history.k4.yml"
     },
     {
+      "id": "git-history-intro",
+      "unit": "history-intro",
+      "file": "history-intro.json",
+      "source": "lessons/git-history-intro.k4.yml",
+      "presentation": "lessons/git-history-intro.presentation.json",
+      "part": 1,
+      "minutes": 10,
+      "start": "A=5/60→B=6/60→C=6/50のクリーンな練習履歴",
+      "end": "Cの後にR=5/60を作成、A・B・Cを保持。",
+      "title": "Git：昨日の作品を実行して取り戻そう",
+      "summary": "過去の作品を実行し、今の作品を残しながら以前の内容を復元できます。",
+      "project": "../work/git-history-intro-4.0.sb3",
+      "script": "../work/git-history-intro.k4.yml"
+    },
+    {
       "id": "git-recovery",
       "unit": "recovery",
       "file": "recovery.json",
@@ -103,7 +103,7 @@
       "minutes": 15,
       "start": "A→B→Cの練習コピー、未保存・保存済みのケース",
       "end": "Cの後にR=6/60を作成、過去履歴保持。",
-      "title": "Git：間違えたらどうしよう？",
+      "title": "Git：間違えたらどうしよう？ 安全な復元",
       "summary": "変更の状態を調べ、履歴を消さずに適切な回復操作を選べます。",
       "project": "../work/git-recovery-4.0.sb3",
       "script": "../work/git-recovery.k4.yml"

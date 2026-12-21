@@ -15,7 +15,7 @@
       "sprite": "assets/moko.sprite3"
     }
   },
-  "title": "Git：昨日の作品を取り戻したい！",
+  "title": "Git：昨日の作品を実行して取り戻そう",
   "summary": "過去の作品を実行し、今の作品を残しながら以前の内容を復元できます。",
   "sections": [
     {
@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "星を6個に増やしたら、昨日の5個の作品も見せたくなった。最終版の最終版.sb3が増えちゃう！",
+          "text": "自分でA、B、Cの履歴を作ったね。昨日の星5個の作品を動かして、もう一度その内容に戻したい！",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,82 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "そういうときは Git（ギット）という道具を使うといいよ！",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "what-is-git",
-          "actor": "moko",
-          "text": "Gitって何？ 新しい作品ファイルを作るのとは違うの？",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "git-definition",
-          "actor": "pura",
-          "text": "Gitは、作品の変更を記録して、前の状態と比べたり取り戻したりできる道具だよ。こういう仕組みをバージョン管理というんだ。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "git-why",
-          "actor": "moko",
-          "text": "それならファイル名を何回も変えなくても、昨日の作品と今日の作品を見比べられるんだね！",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "git-local",
-          "actor": "pura",
-          "text": "うん。Gitは自分の端末だけでも使えるよ。GitHub（ギットハブ）は、仲間と記録を共有できるサービスなんだ。",
-          "placement": {
-            "pura": {
-              "target": "code.workspace",
-              "side": "bottom"
-            },
-            "moko": {
-              "target": "code.workspace",
-              "side": "bottom"
-            }
-          }
-        },
-        {
-          "id": "prediction",
-          "actor": "pura",
-          "text": "さっそく試そう。昨日の作品を開いたら、今日の作品は消えてしまうと思う？",
+          "text": "第5単元で履歴を調べたよね。今度は過去版を実行してから、その内容を新しい記録として復元しよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -134,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "うーん。今日の作品も残るといいな。予想してから確かめてみよう！",
+          "text": "昨日の版を開くだけと、本当に戻すのとではどう違うのかな？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -155,7 +80,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "Gitで記録した一つ一つの状態を「版」と呼ぶよ。版を記録した順に並べたものが「履歴」で、昨日の版も今日の版も履歴から調べられるんだ。",
+          "text": "A・B・Cの履歴があるね。今の作品はCで、星は6個・間隔50だよ。まず昔のAを別の画面で見てみよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -170,7 +95,7 @@
         {
           "id": "feature-0",
           "actor": "pura",
-          "text": "作品の状態をGitに記録することを「コミット」と呼ぶよ。昨日の記録をA、今日の記録をBとしてみよう。",
+          "text": "過去の版を開いても現在のコミットCは変わらないよ。復元すると新しいコミットRが追加される。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -185,7 +110,7 @@
         {
           "id": "feature-1",
           "actor": "moko",
-          "text": "Aでは星が5個、Bでは6個だね。Aを開いたら、今のBまで5個に変わるの？",
+          "text": "Aでは星が5個、Cでは6個だね。Aを開いたら今のCまで5個に変わるの？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -251,7 +176,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "練習の開始状態：A=5個・間隔60、B=6個・間隔60の練習作品の履歴。作品は必ず複製し、会話と実際の操作を区別しよう。",
+          "text": "練習の開始状態：A=5個・60、B=6個・60、C=6個・50の練習履歴。作品は必ず複製し、会話と実際の操作を区別しよう。",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -269,7 +194,7 @@
             },
             {
               "label": "この単元の詳しい操作と確認事項",
-              "url": "index.html#chapter-01"
+              "url": "index.html#chapter-06"
             },
             {
               "label": "機能ガイド：11.3 ローカルGitで変更と履歴を確かめる",
@@ -280,7 +205,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "練習用ZIPを展開し、01-history フォルダをPlus Editorで開こう。フォルダを扱えない端末なら図解を使って観察しよう。",
+          "text": "自分で作ったA・B・Cの練習履歴を使おう。途中から始めるなら練習ZIPの06-historyを新しく展開して開く。余計な編集が残っていないことを確かめてね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -295,7 +220,7 @@
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "画面左の「Git 履歴」でAの「⋯」から「この版を開く」を選ぶ。5個を確認し、閉じてBの6個が残っているか確かめよう。",
+          "text": "Git履歴でAを選び「この版を開く」。Gキーで5個・間隔60を確認し、停止して閉じ、Cの6個・間隔50が残っているか確かめよう。",
           "placement": {
             "pura": {
               "target": "editor.fileMenu",
@@ -340,7 +265,7 @@
         {
           "id": "practice-4",
           "actor": "pura",
-          "text": "復元で新しくできたコミットをRと呼ぶね。履歴がA→B→Rになり、Bも開けるか確かめよう。この復元は特別な設定なしで使えるよ。",
+          "text": "履歴がA→B→C→Rになり、Cも開けるか確かめるね。復元は通常起動で使える。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -376,7 +301,7 @@
         {
           "id": "explanation",
           "actor": "pura",
-          "text": "閲覧ではBのまま。復元では新しいRができ、AとBは消えない。GitHubなどの共有先へも自動では送らない。",
+          "text": "閲覧ではCのまま。復元では新しいRができ、A・B・Cは消えない。共有先へも自動送信しない。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -406,7 +331,7 @@
         {
           "id": "caution-1",
           "actor": "moko",
-          "text": "RからBを閲覧し、どちらの版が現在の作業先か説明してね。",
+          "text": "RからCを閲覧し、どちらの版が現在の作業先か説明してね。次は未保存などの場合も含め、安全な戻し方を学ぼう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -421,7 +346,7 @@
         {
           "id": "takeaway",
           "actor": "moko",
-          "text": "終了時に確かめること：新しいコミットRで5個。AとBは残る。\n操作できなかった部分は未実施として記録するね。",
+          "text": "終了時に確かめること：Cの後に新しいコミットRで5個・間隔60。A・B・Cは残る。\n操作できなかった部分は未実施として記録するね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -439,7 +364,7 @@
           "links": [
             {
               "label": "この単元の詳しい操作と確認事項",
-              "url": "index.html#chapter-01"
+              "url": "index.html#chapter-06"
             },
             {
               "label": "機能ガイド：11.3 ローカルGitで変更と履歴を確かめる",
@@ -454,12 +379,12 @@
     {
       "category": "Gitの機能",
       "title": "過去版を実行して復元",
-      "description": "コミットAとBを比較し、Aの内容を新しいRとして復元します。",
+      "description": "履歴A・B・CからAの内容を新しいRとして復元します。",
       "src": "assets/git-history-intro-0.gif",
       "captions": [
-        "A：星5個",
-        "B：星6個",
-        "R：星5個"
+        "A→B→C",
+        "Aを選択（5個・60）",
+        "Cの後にR：5個・60"
       ]
     },
     {
@@ -469,7 +394,7 @@
       "src": "assets/git-history-intro-1.gif",
       "captions": [
         "Aを選択",
-        "閲覧はBのまま",
+        "閲覧はCのまま",
         "復元はRを追加"
       ]
     },
@@ -490,9 +415,9 @@
       "description": "元の履歴を消さずに新しい復元コミットを作ります。",
       "src": "assets/git-history-intro-3.gif",
       "captions": [
-        "A→B",
+        "A→B→C",
         "Aを復元",
-        "A→B→R"
+        "A→B→C→R"
       ]
     }
   ]

@@ -191,7 +191,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "練習用ZIPの05-selectを別タブで開こう。Bの後の間隔50のコードと、まだ作品で使わない別ファイル background-draft.svg が保存済みだよ。",
+          "text": "第3単元の練習を使うなら、作品の背景を元に戻して間隔50だけを保存しよう。別の背景案ファイルが用意できない場合は、練習ZIPの05-selectを開こう。",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -209,7 +209,7 @@
             },
             {
               "label": "この単元の詳しい操作と確認事項",
-              "url": "index.html#chapter-05"
+              "url": "index.html#chapter-04"
             },
             {
               "label": "機能ガイド：11.3 ローカルGitで変更と履歴を確かめる",
@@ -224,7 +224,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "「保存のコミット」を開き、ファイル単位の一覧と各差分を確認する。",
+          "text": "05-selectには間隔50のコードと、未使用の背景案 background-draft.svg があるよ。連続受講でもこの独立コピーで選択操作を練習できる。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -239,7 +239,7 @@
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "間隔50の変更が入った作品データのファイル project.source.json を選び、背景案の background-draft.svg は選ばない。",
+          "text": "間隔50の変更が入った作品データのファイル project.source.json を選び、背景案の background-draft.svg があれば選ばない。自分の練習作品でも必要なファイルだけ記録しよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -299,7 +299,7 @@
         {
           "id": "practice-4",
           "actor": "pura",
-          "text": "このコミットをCと呼ぶね。Cの内容が6個・50か調べ、背景案がコミットされず手元に残っているか確認しよう。",
+          "text": "新しいCが6個・50か調べ、背景案が未記録か確認しよう。次の単元は背景案を別の場所に保管したクリーンな練習コピーで始めよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -398,7 +398,7 @@
           "links": [
             {
               "label": "この単元の詳しい操作と確認事項",
-              "url": "index.html#chapter-05"
+              "url": "index.html#chapter-04"
             },
             {
               "label": "機能ガイド：11.3 ローカルGitで変更と履歴を確かめる",

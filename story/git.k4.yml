@@ -18,272 +18,8 @@ presentation:
       side: right
 variables:
   title: プラとモコのGit講座
-  summary: 星集めゲームを題材に、15単元で履歴の記録・復元、変更の比較、分岐と統合、仲間との共同制作を学びます。
+  summary: 星集めゲームを題材に、15単元でGitの準備・履歴の記録、変更の比較、過去版の実行と復元、分岐と統合、仲間との共同制作を学びます。
 scenes:
-  git-history-intro__motivation:
-    - stage: board
-    - Pura.show:
-        skin: PuraExplain
-        x: -85
-        y: -95
-        scale: 22
-    - Moko.show:
-        skin: MokoThink
-        x: 85
-        y: -95
-        scale: 22
-    - Heading.show:
-        skin: Heading
-        x: 0
-        y: 146
-        scale: 100
-    - Heading.setText:
-        style: heading
-        text: |-
-          Git：昨日の作品を取り戻したい！
-          1 動機
-    - Moko.say:
-        styles:
-          - moko
-        stableId: git-history-intro__want
-        text: 星を6個に増やしたら、昨日の5個の作品も見せたくなった。最終版の最終版.sb3が増えちゃう！
-        waitFor: advance
-    - Pura.say:
-        styles:
-          - pura
-        stableId: git-history-intro__clarify
-        text: そういうときは Git（ギット）という道具を使うといいよ！
-        waitFor: advance
-    - Moko.say:
-        styles:
-          - moko
-        stableId: git-history-intro__what-is-git
-        text: Gitって何？ 新しい作品ファイルを作るのとは違うの？
-        waitFor: advance
-    - Pura.say:
-        styles:
-          - pura
-        stableId: git-history-intro__git-definition
-        text: Gitは、作品の変更を記録して、前の状態と比べたり取り戻したりできる道具だよ。こういう仕組みをバージョン管理というんだ。
-        waitFor: advance
-    - Moko.say:
-        styles:
-          - moko
-        stableId: git-history-intro__git-why
-        text: それならファイル名を何回も変えなくても、昨日の作品と今日の作品を見比べられるんだね！
-        waitFor: advance
-    - Pura.say:
-        styles:
-          - pura
-        stableId: git-history-intro__git-local
-        text: うん。Gitは自分の端末だけでも使えるよ。GitHub（ギットハブ）は、仲間と記録を共有できるサービスなんだ。
-        waitFor: advance
-    - Pura.say:
-        styles:
-          - pura
-        stableId: git-history-intro__prediction
-        text: さっそく試そう。昨日の作品を開いたら、今日の作品は消えてしまうと思う？
-        waitFor: advance
-    - Moko.say:
-        styles:
-          - moko
-        stableId: git-history-intro__answer
-        text: うーん。今日の作品も残るといいな。予想してから確かめてみよう！
-        waitFor: advance
-    - goto: git-history-intro__feature
-  git-history-intro__feature:
-    - stage: board
-    - Pura.show:
-        skin: PuraExplain
-        x: -85
-        y: -95
-        scale: 22
-    - Moko.show:
-        skin: MokoThink
-        x: 85
-        y: -95
-        scale: 22
-    - Heading.show:
-        skin: Heading
-        x: 0
-        y: 146
-        scale: 100
-    - Heading.setText:
-        style: heading
-        text: |-
-          Git：昨日の作品を取り戻したい！
-          2 機能
-    - Pura.say:
-        styles:
-          - pura
-        stableId: git-history-intro__capability
-        text: Gitで記録した一つ一つの状態を「版」と呼ぶよ。版を記録した順に並べたものが「履歴」で、昨日の版も今日の版も履歴から調べられるんだ。
-        waitFor: advance
-    - Pura.say:
-        styles:
-          - pura
-        stableId: git-history-intro__feature-0
-        text:
-          - 作品の状態をGitに記録することを「
-          - span:
-              text: コミット
-              style: keyword
-          - 」と呼ぶよ。
-          - span:
-              text: 昨日の記録をA
-              style: keyword
-          - 、
-          - span:
-              text: 今日の記録をB
-              style: keyword
-          - としてみよう。
-        figure:
-          asset: figure_git_history_intro
-          alt: 昨日の作品を取り戻したい！：昨日の版 A：星5個、今日の版 B：星6個、過去の版は履歴から確認
-          caption: 昨日の作品を取り戻したい！
-        waitFor: advance
-    - Moko.say:
-        styles:
-          - moko
-        stableId: git-history-intro__feature-1
-        text: Aでは星が5個、Bでは6個だね。Aを開いたら、今のBまで5個に変わるの？
-        waitFor: advance
-    - Pura.say:
-        styles:
-          - pura
-        stableId: git-history-intro__feature-2
-        text: 「この版を開く」なら、作品を動かして見るための別の画面（プレイヤー）で開くだけ。今の作品は変わらないよ。
-        waitFor: advance
-    - Pura.say:
-        styles:
-          - pura
-        stableId: git-history-intro__feature-restore
-        text: 「この版に戻す…」なら、昔の内容に戻したことを新しいコミットとして記録するよ。昨日と今日の記録も残るんだ。
-        waitFor: advance
-    - Moko.say:
-        styles:
-          - moko
-        stableId: git-history-intro__how
-        text: 自分でも試して、予想と同じか確かめたい！
-        waitFor: advance
-    - goto: git-history-intro__practice
-  git-history-intro__practice:
-    - stage: board
-    - Pura.show:
-        skin: PuraExplain
-        x: -85
-        y: -95
-        scale: 22
-    - Moko.show:
-        skin: MokoThink
-        x: 85
-        y: -95
-        scale: 22
-    - Heading.show:
-        skin: Heading
-        x: 0
-        y: 146
-        scale: 100
-    - Heading.setText:
-        style: heading
-        text: |-
-          Git：昨日の作品を取り戻したい！
-          3 使い方
-    - Pura.say:
-        styles:
-          - pura
-        stableId: git-history-intro__prepare
-        text: 練習の開始状態：A=5個・間隔60、B=6個・間隔60の練習作品の履歴。作品は必ず複製し、会話と実際の操作を区別しよう。
-        waitFor: advance
-    - Pura.say:
-        styles:
-          - pura
-        stableId: git-history-intro__practice-0
-        text: 練習用ZIPを展開し、01-history フォルダをPlus Editorで開こう。フォルダを扱えない端末なら図解を使って観察しよう。
-        waitFor: advance
-    - Moko.say:
-        styles:
-          - moko
-        stableId: git-history-intro__practice-1
-        text: 画面左の「Git 履歴」でAの「⋯」から「この版を開く」を選ぶ。5個を確認し、閉じてBの6個が残っているか確かめよう。
-        waitFor: advance
-    - Pura.say:
-        styles:
-          - pura
-        stableId: git-history-intro__practice-2
-        text: 練習コピーでAの「この版に戻す…」を開こう。対象の追加・変更・削除を読み、今の作業を失わないか確認して、一度キャンセルしよう。
-        waitFor: advance
-    - Moko.say:
-        styles:
-          - moko
-        stableId: git-history-intro__practice-3
-        text: 問題がなければ再度開き「復元してコミット」。作品を再読込して5個に戻ったか見よう。
-        waitFor: advance
-    - Pura.say:
-        styles:
-          - pura
-        stableId: git-history-intro__practice-4
-        text: 復元で新しくできたコミットをRと呼ぶね。履歴がA→B→Rになり、Bも開けるか確かめよう。この復元は特別な設定なしで使えるよ。
-        waitFor: advance
-    - goto: git-history-intro__more
-  git-history-intro__more:
-    - stage: board
-    - Pura.show:
-        skin: PuraExplain
-        x: -85
-        y: -95
-        scale: 22
-    - Moko.show:
-        skin: MokoThink
-        x: 85
-        y: -95
-        scale: 22
-    - Heading.show:
-        skin: Heading
-        x: 0
-        y: 146
-        scale: 100
-    - Heading.setText:
-        style: heading
-        text: |-
-          Git：昨日の作品を取り戻したい！
-          4 補足
-    - Pura.say:
-        styles:
-          - pura
-        stableId: git-history-intro__question
-        text: |-
-          Aを閲覧しただけのときと、復元した後では、現在の作品と履歴はどう違う？
-          答えを考えてから次へ進もう。
-        waitFor: advance
-    - Pura.say:
-        styles:
-          - pura
-        stableId: git-history-intro__explanation
-        text: 閲覧ではBのまま。復元では新しいRができ、AとBは消えない。GitHubなどの共有先へも自動では送らない。
-        waitFor: advance
-    - Pura.say:
-        styles:
-          - pura
-        stableId: git-history-intro__caution-0
-        text: 実際の復元は本人の確認が必要。対応しない環境なら図解を読み、実技は未実施としておこう。Gitの履歴は作品と同じ端末にあるから、端末が壊れると一緒に失われる。バックアップの代わりにはならないよ。
-        waitFor: advance
-    - Moko.say:
-        styles:
-          - moko
-        stableId: git-history-intro__caution-1
-        text: RからBを閲覧し、どちらの版が現在の作業先か説明してね。
-        waitFor: advance
-    - Moko.setSkin: MokoCelebrate
-    - Moko.say:
-        styles:
-          - moko
-        stableId: git-history-intro__takeaway
-        text: |-
-          終了時に確かめること：新しいコミットRで5個。AとBは残る。
-          操作できなかった部分は未実施として記録するね。
-        waitFor: advance
-    - goto: git-repository__motivation
   git-repository__motivation:
     - stage: board
     - Pura.show:
@@ -304,25 +40,61 @@ scenes:
     - Heading.setText:
         style: heading
         text: |-
-          Git：作品の履歴を作ろう
+          Git：Gitって何？ 作品の履歴を作ろう
           1 動機
     - Moko.say:
         styles:
           - moko
         stableId: git-repository__want
-        text: 前の単元では昨日の作品を開けたね。今度は自分の作品でも履歴を作りたい！ でもSB3を開いてもGitの履歴がないよ。
+        text: 星を6個に増やしたら、昨日の5個の作品も見せたくなった。最終版の最終版.sb3が増えちゃう！
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-repository__clarify
-        text: SB3は作品をひとまとめにして持ち運ぶファイルだね。Gitで履歴を管理するには、作品を置く場所を準備しよう。
+        text: そういうときはGit（ギット）という道具を使うといいよ！
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: git-repository__answer
-        text: 作品を置く場所？ どんな仕組みになっているの？
+        text: Gitって何？ 新しい作品ファイルを作るのとは違うの？
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        stableId: git-repository__git-definition
+        text: Gitは作品の変更を記録して、前の状態と比べたり取り戻したりできる道具だよ。こういう仕組みをバージョン管理というんだ。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        stableId: git-repository__git-local
+        text: Gitは自分の端末だけでも使えるよ。GitHub（ギットハブ）は、仲間と記録を共有できるサービスなんだ。端末の外で記録をやりとりする場所を共有先と呼ぶよ。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        stableId: git-repository__history-definition
+        text: Gitで記録した一つ一つの状態を「版」、その記録を順に並べたものを「履歴」と呼ぶよ。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        stableId: git-repository__sb3-definition
+        text: SB3は作品のコードや素材を一つにまとめて持ち運ぶファイルだよ。履歴そのものは入っていないんだ。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        stableId: git-repository__commit-definition
+        text: 保存した作品を履歴に記録する操作や、記録された版を「コミット」と呼ぶよ。次の単元で実際に記録しよう。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        stableId: git-repository__git-why
+        text: なるほど！ まずは自分の作品の履歴を管理する場所を作りたいな。
         waitFor: advance
     - goto: git-repository__feature
   git-repository__feature:
@@ -345,7 +117,7 @@ scenes:
     - Heading.setText:
         style: heading
         text: |-
-          Git：作品の履歴を作ろう
+          Git：Gitって何？ 作品の履歴を作ろう
           2 機能
     - Pura.say:
         styles:
@@ -363,14 +135,14 @@ scenes:
           - も管理する場所なんだ。
         figure:
           asset: figure_git_repository
-          alt: 作品の履歴を作ろう：作品フォルダ：コードと素材、Gitの管理領域：履歴、両方をローカルで管理
-          caption: 作品の履歴を作ろう
+          alt: 履歴管理を始める：作品フォルダ：コードと素材、Gitの管理領域：まだコミットなし、両方をローカルで管理
+          caption: 履歴管理を始める
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-repository__feature-0
-        text: Plus Editorでは作品をフォルダに保存すると、コードと画像・音などの素材を別々のファイルとして扱えるよ。このフォルダを作品フォルダと呼ぶんだ。
+        text: Plus Editorでは作品フォルダに保存すると、コードと画像・音などの素材を別々のファイルとして扱えるよ。
         waitFor: advance
     - Moko.say:
         styles:
@@ -423,25 +195,37 @@ scenes:
     - Heading.setText:
         style: heading
         text: |-
-          Git：作品の履歴を作ろう
+          Git：Gitって何？ 作品の履歴を作ろう
           3 使い方
     - Pura.say:
         styles:
           - pura
         stableId: git-repository__prepare
-        text: 練習用ZIPを展開して、02-uninitialized を選ぼう。これは星5個・間隔60の作品フォルダだけで、まだGitの履歴がない練習用コピーだよ。
+        text: 実習ガイドの「星集めの練習SB3」を別のPlus Editorタブで開こう。星5個・間隔60で、まだ履歴はないよ。講座そのものを保存しないでね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-repository__practice-0
-        text: 別のPlus Editorタブで「ファイル」から別の場所を開き、「フォルダを開く…」でこのフォルダを選ぼう。自分の作品フォルダは使わないでね。
+        text: 「ファイル」から「プロジェクトのコピーを保存…」を選び、Git有効化の新しい作品フォルダ（ブラウザー内、または対応端末のデバイス内）に練習作品を保存しよう。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        stableId: git-repository__practice-1
+        text: コピーを保存したら、その新しい作品フォルダを開き直そう。コピー保存だけでは、元の作品の保存先は変わらないよ。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        stableId: git-repository__practice-2
+        text: Plus Editorの「ローカル Git」は手元の保存や記録を操作する画面だよ。「Git 履歴」でまだコミットがないことを確認しよう。自分で作った練習フォルダを次の単元でも使うよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: git-repository__main-definition
-        text: 初期化のときに付ける main という名前は何？
+        text: mainという名前も出てくるけど何？
         waitFor: advance
     - Pura.say:
         styles:
@@ -452,26 +236,14 @@ scenes:
     - Moko.say:
         styles:
           - moko
-        stableId: git-repository__practice-1
-        text: 既存の練習フォルダは、エディターの外でコマンドを入力して使うGit（外部Git）で git init -b main と入力して初期化しよう。Plus Editorで新しく保存するなら「デバイス内のプロジェクトフォルダ（Git 有効化）」を選べるよ。
-        waitFor: advance
-    - Pura.say:
-        styles:
-          - pura
-        stableId: git-repository__practice-2
-        text: Gitの管理場所ができたか、対象のフォルダと履歴がまだ空であることを確認しよう。すでにGitの履歴があるフォルダは初期化し直さないよ。
-        waitFor: advance
-    - Moko.say:
-        styles:
-          - moko
         stableId: git-repository__practice-3
-        text: Gitはコミットごとに、誰が記録したかを作者名とメールで残すよ。練習では外部Gitの git config user.name と git config user.email で、架空の名前と example.invalid のアドレスを設定しよう。公開するときの作者情報は別に確認してね。
+        text: コミットには誰が記録したかを作者名とメールで残すよ。設定する画面が出たら、練習用の架空名と practice@example.invalid を使おう。実際のコミットで必要になるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-repository__practice-4
-        text: Gitに記録する作者名は、GitHubのログイン名とは別だね。最初のコミットは次の単元で作ろう。
+        text: Gitに記録する作者名はGitHubのログイン名とは別だね。最初のコミットは次の単元で作ろう。
         waitFor: advance
     - goto: git-repository__more
   git-repository__more:
@@ -494,7 +266,7 @@ scenes:
     - Heading.setText:
         style: heading
         text: |-
-          Git：作品の履歴を作ろう
+          Git：Gitって何？ 作品の履歴を作ろう
           4 補足
     - Pura.say:
         styles:
@@ -514,20 +286,26 @@ scenes:
         styles:
           - pura
         stableId: git-repository__caution-0
-        text: Plus Editorには、GitHub Pagesで公開しているWeb版（公開版）と、GitHubへの接続を設定したWeb版やDesktop版（GitHub接続付きのエディター）があり、使える機能が違う。手元のフォルダを選べない場合は対応する保存方式や外部Gitを使う。
+        text: Plus Editorの公開版（Web版）と、GitHubに接続したWeb版やDesktop版では使える機能が違う。実技ができなければ未実施として記録しよう。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        stableId: git-repository__external-git-definition
+        text: 外部GitとはPlus Editorの外でGitコマンドなどを操作する方法だよ。フォルダを作れない環境では、練習ZIPの02-uninitializedを外部Gitで初期化する補助経路もある。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: git-repository__caution-1
-        text: 既存の履歴を持つ作品と未初期化の作品を、「Git 履歴」の表示から見分けよう。
+        text: 既存の履歴を持つ作品と未初期化の作品を状態表示から見分けよう。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         stableId: git-repository__takeaway
-        text: 履歴を管理する場所と作者設定ができたよ。まだコミットはない。実際にできなかったら未実施と記録しよう。
+        text: 履歴管理の準備ができたよ。まだコミットはない。次はこの練習作品に最初の記録を残そう！
         waitFor: advance
     - goto: git-snapshot__motivation
   git-snapshot__motivation:
@@ -550,7 +328,7 @@ scenes:
     - Heading.setText:
         style: heading
         text: |-
-          Git：保存と記録は違う？
+          Git：保存とコミットはどう違う？
           1 動機
     - Moko.say:
         styles:
@@ -591,7 +369,7 @@ scenes:
     - Heading.setText:
         style: heading
         text: |-
-          Git：保存と記録は違う？
+          Git：保存とコミットはどう違う？
           2 機能
     - Pura.say:
         styles:
@@ -674,13 +452,13 @@ scenes:
     - Heading.setText:
         style: heading
         text: |-
-          Git：保存と記録は違う？
+          Git：保存とコミットはどう違う？
           3 使い方
     - Pura.say:
         styles:
           - pura
         stableId: git-snapshot__prepare
-        text: 練習用ZIPの03-startを別タブで開こう。星5個・間隔60、Gitは初期化済みでコミットはまだないよ。
+        text: 第1単元で作った練習フォルダを開こう。途中から始めるなら練習ZIPの03-startを別タブで開く。星5個・間隔60、コミットはまだないよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -739,7 +517,7 @@ scenes:
     - Heading.setText:
         style: heading
         text: |-
-          Git：保存と記録は違う？
+          Git：保存とコミットはどう違う？
           4 補足
     - Pura.say:
         styles:
@@ -932,7 +710,7 @@ scenes:
         styles:
           - pura
         stableId: git-diff__prepare
-        text: 練習用ZIPの04-historyを別タブで開こう。B=6個・間隔60が最新版で、まだ変更はないよ。
+        text: 第2単元の練習フォルダを使おう。途中からなら練習ZIPの04-historyを開く。B=6個・間隔60が最新版で、まだ変更はないよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1018,7 +796,7 @@ scenes:
         styles:
           - moko
         stableId: git-diff__takeaway
-        text: 狙った変更とそれ以外を見分けよう。ここでは未コミットのまま。実際に操作できなければ未実施と記録し、次は独立した練習コピーを使うね。
+        text: 狙った変更とそれ以外を見分けよう。ここでは未コミットのまま。実際に操作できなければ未実施と記録し、次は間隔の変更だけを記録するよ。
         waitFor: advance
     - goto: git-stage__motivation
   git-stage__motivation:
@@ -1174,19 +952,19 @@ scenes:
         styles:
           - pura
         stableId: git-stage__prepare
-        text: 練習用ZIPの05-selectを別タブで開こう。Bの後の間隔50のコードと、まだ作品で使わない別ファイル background-draft.svg が保存済みだよ。
+        text: 第3単元の練習を使うなら、作品の背景を元に戻して間隔50だけを保存しよう。別の背景案ファイルが用意できない場合は、練習ZIPの05-selectを開こう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         stableId: git-stage__practice-0
-        text: 「保存のコミット」を開き、ファイル単位の一覧と各差分を確認する。
+        text: 05-selectには間隔50のコードと、未使用の背景案 background-draft.svg があるよ。連続受講でもこの独立コピーで選択操作を練習できる。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         stableId: git-stage__practice-1
-        text: 間隔50の変更が入った作品データのファイル project.source.json を選び、背景案の background-draft.svg は選ばない。
+        text: 間隔50の変更が入った作品データのファイル project.source.json を選び、背景案の background-draft.svg があれば選ばない。自分の練習作品でも必要なファイルだけ記録しよう。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1210,7 +988,7 @@ scenes:
         styles:
           - pura
         stableId: git-stage__practice-4
-        text: このコミットをCと呼ぶね。Cの内容が6個・50か調べ、背景案がコミットされず手元に残っているか確認しよう。
+        text: 新しいCが6個・50か調べ、背景案が未記録か確認しよう。次の単元は背景案を別の場所に保管したクリーンな練習コピーで始めよう。
         waitFor: advance
     - goto: git-stage__more
   git-stage__more:
@@ -1418,7 +1196,7 @@ scenes:
         styles:
           - pura
         stableId: git-history__prepare
-        text: 練習用ZIPの06-historyを別タブで開こう。A=5個・60、B=6個・60、C=6個・50の履歴があるよ。
+        text: 第4単元で作ったCまでの履歴を、余計な作業のない練習コピーで開こう。途中からなら練習ZIPの06-historyを使う。A=5個・60、B=6個・60、C=6個・50だよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1442,7 +1220,7 @@ scenes:
         styles:
           - moko
         stableId: git-history__practice-3
-        text: 「この版を開く」でBとCを別プレイヤーに開き、Gキーのコードを実行して6個・60と6個・50を比べよう。
+        text: 「この版を開く」でBとCを別プレイヤー（編集せずに動かして見る画面）に開き、Gキーのコードを実行して6個・60と6個・50を比べよう。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1491,7 +1269,7 @@ scenes:
         styles:
           - pura
         stableId: git-history__caution-0
-        text: 昔の版を見る操作と復元は別だよ。履歴から調べるだけなら記録を増やさない。
+        text: 昔の版を見るだけなら記録を増やさない。復元とは昔の内容を新しいコミットとして記録する操作で、次の単元で試すよ。
         waitFor: advance
     - Moko.say:
         styles:
@@ -1505,6 +1283,236 @@ scenes:
           - moko
         stableId: git-history__takeaway
         text: BとCを比較したけど、今の作品と履歴は変えなかったよ。できなければ実技は未実施と記録するね。
+        waitFor: advance
+    - goto: git-history-intro__motivation
+  git-history-intro__motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：昨日の作品を実行して取り戻そう
+          1 動機
+    - Moko.say:
+        styles:
+          - moko
+        stableId: git-history-intro__want
+        text: 自分でA、B、Cの履歴を作ったね。昨日の星5個の作品を動かして、もう一度その内容に戻したい！
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        stableId: git-history-intro__clarify
+        text: 第5単元で履歴を調べたよね。今度は過去版を実行してから、その内容を新しい記録として復元しよう。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        stableId: git-history-intro__answer
+        text: 昨日の版を開くだけと、本当に戻すのとではどう違うのかな？
+        waitFor: advance
+    - goto: git-history-intro__feature
+  git-history-intro__feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：昨日の作品を実行して取り戻そう
+          2 機能
+    - Pura.say:
+        styles:
+          - pura
+        stableId: git-history-intro__capability
+        text: A・B・Cの履歴があるね。今の作品はCで、星は6個・間隔50だよ。まず昔のAを別の画面で見てみよう。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        stableId: git-history-intro__feature-0
+        text:
+          - 過去の版を開いても
+          - span:
+              text: 現在のコミットC
+              style: keyword
+          - は変わらないよ。復元すると
+          - span:
+              text: 新しいコミットR
+              style: keyword
+          - が追加される。
+        figure:
+          asset: figure_git_history_intro
+          alt: 昨日の作品を実行して取り戻そう：Aは5個・60、Bは6個・60、Cは6個・50。Aを別画面で閲覧し、復元はRを追加
+          caption: 過去版Aの閲覧と復元
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        stableId: git-history-intro__feature-1
+        text: Aでは星が5個、Cでは6個だね。Aを開いたら今のCまで5個に変わるの？
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        stableId: git-history-intro__feature-2
+        text: 「この版を開く」なら、作品を動かして見るための別の画面（プレイヤー）で開くだけ。今の作品は変わらないよ。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        stableId: git-history-intro__feature-restore
+        text: 「この版に戻す…」なら、昔の内容に戻したことを新しいコミットとして記録するよ。昨日と今日の記録も残るんだ。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        stableId: git-history-intro__how
+        text: 自分でも試して、予想と同じか確かめたい！
+        waitFor: advance
+    - goto: git-history-intro__practice
+  git-history-intro__practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：昨日の作品を実行して取り戻そう
+          3 使い方
+    - Pura.say:
+        styles:
+          - pura
+        stableId: git-history-intro__prepare
+        text: 練習の開始状態：A=5個・60、B=6個・60、C=6個・50の練習履歴。作品は必ず複製し、会話と実際の操作を区別しよう。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        stableId: git-history-intro__practice-0
+        text: 自分で作ったA・B・Cの練習履歴を使おう。途中から始めるなら練習ZIPの06-historyを新しく展開して開く。余計な編集が残っていないことを確かめてね。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        stableId: git-history-intro__practice-1
+        text: Git履歴でAを選び「この版を開く」。Gキーで5個・間隔60を確認し、停止して閉じ、Cの6個・間隔50が残っているか確かめよう。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        stableId: git-history-intro__practice-2
+        text: 練習コピーでAの「この版に戻す…」を開こう。対象の追加・変更・削除を読み、今の作業を失わないか確認して、一度キャンセルしよう。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        stableId: git-history-intro__practice-3
+        text: 問題がなければ再度開き「復元してコミット」。作品を再読込して5個に戻ったか見よう。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        stableId: git-history-intro__practice-4
+        text: 履歴がA→B→C→Rになり、Cも開けるか確かめるね。復元は通常起動で使える。
+        waitFor: advance
+    - goto: git-history-intro__more
+  git-history-intro__more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：昨日の作品を実行して取り戻そう
+          4 補足
+    - Pura.say:
+        styles:
+          - pura
+        stableId: git-history-intro__question
+        text: |-
+          Aを閲覧しただけのときと、復元した後では、現在の作品と履歴はどう違う？
+          答えを考えてから次へ進もう。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        stableId: git-history-intro__explanation
+        text: 閲覧ではCのまま。復元では新しいRができ、A・B・Cは消えない。共有先へも自動送信しない。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        stableId: git-history-intro__caution-0
+        text: 実際の復元は本人の確認が必要。対応しない環境なら図解を読み、実技は未実施としておこう。Gitの履歴は作品と同じ端末にあるから、端末が壊れると一緒に失われる。バックアップの代わりにはならないよ。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        stableId: git-history-intro__caution-1
+        text: RからCを閲覧し、どちらの版が現在の作業先か説明してね。次は未保存などの場合も含め、安全な戻し方を学ぼう。
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        stableId: git-history-intro__takeaway
+        text: |-
+          終了時に確かめること：Cの後に新しいコミットRで5個・間隔60。A・B・Cは残る。
+          操作できなかった部分は未実施として記録するね。
         waitFor: advance
     - goto: git-recovery__motivation
   git-recovery__motivation:
@@ -1527,13 +1535,13 @@ scenes:
     - Heading.setText:
         style: heading
         text: |-
-          Git：間違えたらどうしよう？
+          Git：間違えたらどうしよう？ 安全な復元
           1 動機
     - Moko.say:
         styles:
           - moko
         stableId: git-recovery__want
-        text: 試しに星を7個にしたけど、やっぱり戻したい。どの「戻す」操作でも同じなのかな？
+        text: 第6単元で昔の版を復元できたね。今度は試しに星を7個にしたけど、まだ記録していない。どの「戻す」操作でも同じなのかな？
         waitFor: advance
     - Pura.say:
         styles:
@@ -1568,7 +1576,7 @@ scenes:
     - Heading.setText:
         style: heading
         text: |-
-          Git：間違えたらどうしよう？
+          Git：間違えたらどうしよう？ 安全な復元
           2 機能
     - Pura.say:
         styles:
@@ -1646,7 +1654,7 @@ scenes:
     - Heading.setText:
         style: heading
         text: |-
-          Git：間違えたらどうしよう？
+          Git：間違えたらどうしよう？ 安全な復元
           3 使い方
     - Pura.say:
         styles:
@@ -1705,7 +1713,7 @@ scenes:
     - Heading.setText:
         style: heading
         text: |-
-          Git：間違えたらどうしよう？
+          Git：間違えたらどうしよう？ 安全な復元
           4 補足
     - Pura.say:
         styles:
@@ -3674,12 +3682,6 @@ assets:
     kind: costume
     target: Heading
     name: Heading
-  figure_git_history_intro:
-    kind: image
-    file: lessons/figures/history-intro.svg
-    delivery: embedded
-    loading: eager
-    retention: story
   figure_git_repository:
     kind: image
     file: lessons/figures/repository.svg
@@ -3707,6 +3709,12 @@ assets:
   figure_git_history:
     kind: image
     file: lessons/figures/history.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_git_history_intro:
+    kind: image
+    file: lessons/figures/history-intro.svg
     delivery: embedded
     loading: eager
     retention: story

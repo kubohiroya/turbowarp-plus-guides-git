@@ -1,6 +1,27 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>練習環境・受講経路・確認票｜プラとモコのGit講座</title><link rel="stylesheet" href="guide.css"><style>table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:.5em;text-align:left;vertical-align:top}textarea{box-sizing:border-box;width:100%;font:inherit} .table{overflow-x:auto} @media print{body{background:white;color:black}button{display:none}}</style></head><body><main><div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a data-catalog href="index.html">↑ 講座トップ</a><a href="https://kubohiroya.github.io/turbowarp-plus-guides-intro/talk-lessons/specialists.html">専門講座一覧</a><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a><a href="https://kubohiroya.github.io/turbowarp-plus-packages/">TurboWarp Plus プロジェクト</a></div>
 <header><h1>練習環境・受講経路・確認票</h1><p><a href="index.html">講座の目次</a> · <a href="learning-path.html">補完学習ガイド</a></p></header>
-<section><h2>練習の準備</h2><p><a href="examples/practice-repositories.zip" download>練習用リポジトリZIP</a>を空の場所に展開します。隠しフォルダ .git を残し、自分の作品ではなく使い捨ての練習フォルダを開きます。単元ごとに独立したフォルダを選べます。</p><p>操作の詳しい手順は<a href="https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/main/docs/examples/GIT-PRACTICE.md">練習手順とフォルダ対応表</a>。実際の操作ができない場合は図解を使い、実技は「未実施」と記録します。</p>
+<section id="prerequisites"><h2>受講前に確認すること</h2>
+<p><strong>前編ではGitHubアカウントやGitの予備知識は不要です。後編の実践にはGitHubアカウントと許可済みの練習先が必要です。</strong> Scratchの基本操作（数値の変更、実行・停止、保存・読み込み）ができれば始められます。ファイルとフォルダの違い、Plus Editorの基本画面に慣れておくとスムーズです。</p>
+<ul><li>基本受講：インターネット接続、対応ブラウザーまたはDesktop、作品を保存できる領域。練習用SB3とZIPを使い、自分の大切な作品とは分けます。</li><li>第1〜7単元：GitHubへのサインイン不要。Git有効の作品フォルダを使います。端末の機能や学校の設定によって使えないときは図解で学び、実技を未実施とします。</li><li>第8〜10単元：分岐とローカルの統合・競合。外部Gitが必要となる実習は対応するPCで行うか、図解・紙上演習を選びます。CLIの知識は必須ではありません。</li><li>第11〜12単元：外部Gitやローカル共有先でclone・同期を学べます。公開されたリポジトリの読取・取得には通常サインイン不要ですが、実際の送信は認証が必要です。</li><li>第13〜15単元：模擬PR、公開PRの読解、安全な公開判断はアカウント不要。実際のGitHubへの送信・PR・レビュー・公開は、利用条件を満たした本人のアカウントと許可済みの練習先、適切な権限が必要です。<a href="https://docs.github.com/site-policy/github-terms/github-terms-of-service">GitHubの利用規約</a>や学校・家庭のルールを確認し、アカウントの作成を強制しません。</li></ul>
+<p>Gitのコミットに使う作者名・メールはGitHubのログインとは別です。練習では架空の名前と example.invalid のアドレスを使用し、実際に共有する場合だけ公開される情報を確認します。</p></section>
+<section id="github-prerequisites"><h2>後編（11〜15単元）の必須条件と実習</h2>
+<p>後編はGitHubを実際に使った共同制作を学ぶ講座です。<a href="local.html">前編</a>の内容に加え、以下の準備を済ませてください。</p>
+<ul><li>本人のGitHubアカウント（有効なメールアドレス、認証手段、ログインできること）。GitHubの<a href="https://docs.github.com/ja/site-policy/github-terms/github-terms-of-service#b-アカウント利用条件">利用規約</a>では13歳以上が必要で、居住国の条件や学校・家庭の規則も確認します。13歳未満は前編を受講し、後編の概念は教員が用意したローカル教材で学びます。アカウントの共有はしません。</li><li>GitHubへの接続が使えるPlus Editor、またはGitHubのWeb画面と外部Gitを使えるPC。後編の認証・権限の設定を事前に確認します。実際の認証付きEditor操作は環境により異なり、対応しない場合はWeb＋外部Git経路を使います。</li><li>教員・管理者が用意した使い捨ての練習リポジトリ。読み取り、作業ブランチへの書き込み、PR作成、レビュー、マージについて担当者ごとの権限を確認します。二人の独立したアカウントで協力し、実際の作品や秘密情報は使用しません。</li></ul>
+<div class="table"><table><thead><tr><th>単元</th><th>アカウントなしで可能な代替</th><th>アカウント・権限が必要な実技</th></tr></thead><tbody>
+<tr><td>11 取得・複製</td><td>ローカル共有先のclone。利用条件を満たす場合は公開リポジトリを読む・取得する。</td><td>自分の練習リポジトリを用意する、非公開リポジトリへ接続する、認証・権限を確認する。</td></tr>
+<tr><td>12 同期</td><td>ローカルbareリポジトリでfetch/pull/pushを模擬する。</td><td>GitHubの許可済みブランチにpushし、仲間がfetch・pullして作品を実行する。</td></tr>
+<tr><td>13 PRとレビュー</td><td>模擬PRの差分を読む、レビューコメントを書く。</td><td>GitHubでPRを作る、別アカウントから実レビューを送信する、修正をpushする。</td></tr>
+<tr><td>14 統合</td><td>模擬CI結果を読んで判断する。</td><td>実PRのCIと最新差分を確認し、必要な承認・マージ権限を満たして統合する。</td></tr>
+<tr><td>15 安全な公開</td><td>ダミー素材で公開前点検と公開可否を判断する。</td><td>実際の公開・設定変更・送信を行う場合は所有者の許可と権限が必要。公開自体は必須ではない。</td></tr>
+</tbody></table></div>
+<h3>実GitHubの実習順（後編の標準経路）</h3><ol>
+<li>第11単元：教員が用意した星6個・間隔60の練習リポジトリのURLを確認し、本人のアカウントで接続する。各自が別の作業コピーを作り、開いた作品を確認する。<a href="https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/">GitHubで共同作業する機能ガイド</a>。</li>
+<li>第12単元：作業用ブランチを作り、間隔の変更を保存・コミット・push。仲間がfetchして差分を確認し、同じブランチをpullして再読込・実行する。許可されていないmainには送信しない。</li>
+<li>第13単元：作業ブランチからPRを作成し、差分・目的・検証結果を説明する。別アカウントのレビュアーがコメントを送り、修正・再レビューする。<a href="#real-pr">公開された実例</a>を参考にする。</li>
+<li>第14単元：最新の差分、CI、承認とマージ権限を確認し、許可された練習PRを統合する。両者がmainに切り替えてfetch・pullし、練習作品の表示を再確認する。</li>
+<li>第15単元：秘密情報、作者情報、素材の条件、公開範囲を確認し、公開の可否を判断する。公開が許可されない場合は送信や設定変更を行わない。</li></ol>
+<p>前編の修了に後編のアカウント作成は必要ありません。後編を模擬経路だけで学んだ場合は、概念理解と実際のGitHub操作を分けて記録します。<a href="github.html">後編の単元一覧</a></p></section>
+<section><h2>練習の準備</h2><p><strong>第1単元はGitの準備から。</strong> <a href="examples/star-start.sb3" download>星集めの練習SB3</a>（星5個・間隔60、履歴なし）をダウンロードするか、<a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fexamples%2Fstar-start.sb3">Plus Editorで開く</a>。Git有効の作品フォルダにコピーを保存し、開き直して、第2単元で最初のコミットを作ります。第2〜5単元は自分の練習履歴を引き継げます。第6単元で過去版を実行・復元し、第7単元では独立したクリーンな練習コピーで安全な回復を学びます。</p><p><a href="examples/practice-repositories.zip" download>練習用リポジトリZIP</a>を空の場所に展開します。隠しフォルダ .git を残し、自分の作品ではなく使い捨ての練習フォルダを開きます。単元ごとに独立したフォルダを選べます。</p><p>操作の詳しい手順は<a href="https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/main/docs/examples/GIT-PRACTICE.md">練習手順とフォルダ対応表</a>。実際の操作ができない場合は図解を使い、実技は「未実施」と記録します。</p>
 <div class="table"><table><thead><tr><th>環境</th><th>できること</th><th>注意</th></tr></thead><tbody>
 <tr><td>公開Web版（認証なし）</td><td>会話、図解、SB3実行。フォルダアクセスに対応するブラウザーではローカル履歴の閲覧・記録・復元。</td><td>端末・ブラウザーの権限に依存。GitHubへの書き込みは行わない。</td></tr>
 <tr><td>認証付きWeb版／対応Desktop版</td><td>対応機能と権限の範囲でローカル操作・共有リポジトリの取得、送信、PR。</td><td>対象リポジトリと権限を確認。許可済みの練習先のみ使用。画面が違えば機能ガイドを確認。</td></tr>
@@ -19,10 +40,10 @@
 <section id="real-pr"><h2>第13・14単元：実際のPRとCIを読む</h2><p>閲覧専用の実例：<a href="https://github.com/kubohiroya/turbowarp-plus-github-test/pull/1">練習PR #1（星の間隔の変更）</a>。模擬演習とは別の例です。GitHubアカウントを作成せずに公開情報を読む経路として利用できます。このリポジトリへの書き込みは管理者の許可を得た場合に限定してください。</p>
 <ol><li>PRのbase（main）とhead（lesson-13/adjust-star-spacing）、目的を確認します。</li><li><a href="https://github.com/kubohiroya/turbowarp-plus-github-test/actions/runs/50468792787">最初のCI失敗</a>：間隔が60から0に変わり、設定範囲20〜100を外れています。なぜ失敗なのか、レビューコメントと差分から説明します。</li><li>追加コミットを確認し、最終差分が60→50であること、<a href="https://github.com/kubohiroya/turbowarp-plus-github-test/actions/runs/50468900085">再検査の成功</a>を確認します。CIは個数・間隔・素材ファイルを検査しますが、画面表示や遊びやすさの全てを保証しません。</li><li>統合後のmainを調べ、手元のmainが自動的には更新されない理由と、fetch・pull・作品の再読込が必要なことを説明します。</li></ol>
 <p>この実例のコメントは同一の管理アカウントが作者役とレビュアー役を模擬したものです。第三者の承認を意味しません。実際の演習では、学校等の規則に従って用意した各自の使い捨てリポジトリで操作し、作者とレビュアーが交代します。実例の閲覧だけなら実技は未実施と記録してください。</p></section>
-<section><h2>時間が限られている場合：旧6単元に対応する短縮経路</h2><p>以前の6単元のIDを維持しています。初めての人は新第1・2単元を先に読み、以下の6単元を選択してください。分岐・統合・共有を実際に行う際は、それぞれの前提単元も補ってください。</p><ol>
-<li><a href="talk-lessons/#chapter-03">保存と記録は違う？（旧 snapshot）</a>／前提：1・2</li>
-<li><a href="talk-lessons/#chapter-04">何が変わったのかな？（旧 diff）</a></li>
-<li><a href="talk-lessons/#chapter-05">意味のある記録を残そう（旧 stage）</a></li>
+<section><h2>時間が限られている場合：旧6単元に対応する短縮経路</h2><p>以前の6単元のIDを維持しています。初めての人は第1単元を先に読み、以下の6単元を選択してください。分岐・統合・共有を実際に行う際は、それぞれの前提単元も補ってください。</p><ol>
+<li><a href="talk-lessons/#chapter-02">保存とコミットはどう違う？（旧 snapshot）</a>／前提：1</li>
+<li><a href="talk-lessons/#chapter-03">何が変わったのかな？（旧 diff）</a></li>
+<li><a href="talk-lessons/#chapter-04">意味のある記録を残そう（旧 stage）</a></li>
 <li><a href="talk-lessons/#chapter-08">作品の未来を枝分かれさせよう（旧 branch）</a></li>
 <li><a href="talk-lessons/#chapter-09">二つの未来を一つにしよう（旧 merge）</a>／競合は10</li>
 <li><a href="talk-lessons/#chapter-12">仲間に変更を届けよう（旧 remote）</a>／前提：11、PRは13・14、安全な公開は15</li></ol><p>旧6単元のSB3・会話JSONのURLは現在も同じIDで利用できます。旧番号付き章アンカーは新しい順番です。</p></section>
