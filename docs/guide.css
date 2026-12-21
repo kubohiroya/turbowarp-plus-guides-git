@@ -29,3 +29,12 @@ figure { margin: 1em 0; }
 .toc > li { margin: 0 0 16px; scroll-margin: 16px; }
 .toc h3 { margin: 0; font-size: 1.05rem; }
 .toc p { margin: 2px 0; }
+.route-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; margin: 1rem 0; }
+.route-card { display: block; padding: 1rem; border: 1px solid #a8b7cc; border-radius: 12px; text-decoration: none; }
+.route-card.local { background: #eef5ff; color: #243353; }
+.route-card.github { background: #f1eafa; color: #382a65; }
+@media (prefers-color-scheme: dark) {
+  .route-card { border-color: var(--line); }
+  .route-card.local { background: #1f3354; color: #dce8ff; }
+  .route-card.github { background: #322a52; color: #e8dcff; }
+}
