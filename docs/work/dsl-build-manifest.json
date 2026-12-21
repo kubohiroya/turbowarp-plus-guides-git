@@ -11,10 +11,10 @@
   "artifacts": [
     {
       "filename": "git-repository-4.0.sb3",
-      "bytes": 276277,
-      "sha256": "c81fecef971a370d8493efcf158469a0d58fa628c47d2d5da166e1af610df6fc",
+      "bytes": 90021,
+      "sha256": "4db1a622514e745d47367d2afa5eb2296f7766f14ef93167f8feb409f219ef4d",
       "source": "story/lessons/git-repository.k4.yml",
-      "sourceSha256": "1465d7ae8f270f235b1a4a297f388ab9032ba6ace3e1ce5ff252f66477daa371",
+      "sourceSha256": "ff4862362afa20353beaad25be315c1a54ceb5781243243d5e83158812aab835",
       "sections": 4,
       "speeches": 30,
       "targets": [
@@ -28,10 +28,10 @@
     },
     {
       "filename": "git-snapshot-4.0.sb3",
-      "bytes": 273854,
-      "sha256": "d7c8b9d6c17e945c1b95130b0b7eabaec1efe4b9d2ef6cf49fad84fced389554",
+      "bytes": 87560,
+      "sha256": "74b26c10c449258d1cba5404cb2928c0f966eb605b69dc31e2da19039dffd23f",
       "source": "story/lessons/git-snapshot.k4.yml",
-      "sourceSha256": "4c1702d63e9207d9dcbc525d1b1d0106c25752eff09a49bc6031ebe7c4ad363d",
+      "sourceSha256": "4b62a89cfb47a5b85b6176f1d578c15e8a8546680db1f3270c117cc5e381de0f",
       "sections": 4,
       "speeches": 23,
       "targets": [
@@ -45,10 +45,10 @@
     },
     {
       "filename": "git-diff-4.0.sb3",
-      "bytes": 274143,
-      "sha256": "c3e2a86a8aad8e5371c1247a073cabacfa18205615473cccc4a0914fa63a1833",
+      "bytes": 87822,
+      "sha256": "41843dddc9a3fee80d498531aa262f7f96bba525595c2ee2ea309b347b26e09a",
       "source": "story/lessons/git-diff.k4.yml",
-      "sourceSha256": "9b5b9703b1c7646e7d6328bb03f3fd684d1b1d992d464d39ad5ed58e3cb44397",
+      "sourceSha256": "275c8a1c98c4a23e2450550ec2db6e5807a819090b9f412732e168415c9ed4f4",
       "sections": 4,
       "speeches": 23,
       "targets": [
@@ -62,10 +62,10 @@
     },
     {
       "filename": "git-stage-4.0.sb3",
-      "bytes": 274075,
-      "sha256": "5aafba0a96e29c3ab52cab171d2bed9420e478867f28d0885eb18b1248b8b8e1",
+      "bytes": 87860,
+      "sha256": "77f5e07116005e4410e1ad3c0e57d79a9a093c08cefc1d634df7679a95eba39e",
       "source": "story/lessons/git-stage.k4.yml",
-      "sourceSha256": "4124817dc13c8c6255c109a292271c3b2e7f3c0393277f4ddb373dc2651c547f",
+      "sourceSha256": "ad9954df2243517828847e3194286792c8d188d906378e3669b79fa35c60e8d2",
       "sections": 4,
       "speeches": 22,
       "targets": [
@@ -79,10 +79,10 @@
     },
     {
       "filename": "git-history-4.0.sb3",
-      "bytes": 273099,
-      "sha256": "90d2b33c30b1664de2c39e876e68166a603705e668de39df5edf09ed89d397c5",
+      "bytes": 86798,
+      "sha256": "8a77c97685e7ecdd94884011f95a88cc0e6d5e056c1b7c014565496cc2827ffe",
       "source": "story/lessons/git-history.k4.yml",
-      "sourceSha256": "9c896c9b8345e5a68ae1fdc75532818a4f0b8d54b18c6d9641d32743d6cebfe4",
+      "sourceSha256": "5b6298a9d34707ee22be7c95c93aab0f0d09548877002c3abce9ff0c129ebf54",
       "sections": 4,
       "speeches": 21,
       "targets": [
@@ -96,10 +96,10 @@
     },
     {
       "filename": "git-history-intro-4.0.sb3",
-      "bytes": 273420,
-      "sha256": "04f5689f3b5e95553cede9e8767f225080bd66c456d63d76543854aaad80ca52",
+      "bytes": 87121,
+      "sha256": "fdb692af7fe7eef3ea38c057a3b23979893f741cce9c86efc3e687a78b048655",
       "source": "story/lessons/git-history-intro.k4.yml",
-      "sourceSha256": "1e800256311f6b2be56f355e708dba3fb0355e3f82b166eb3d5427860d8de05a",
+      "sourceSha256": "18f82ac7510cc7fa251d5e6806d9e8f6c6c7db60fdba3f66d02e9a89970bdfd0",
       "sections": 4,
       "speeches": 20,
       "targets": [
@@ -113,10 +113,10 @@
     },
     {
       "filename": "git-recovery-4.0.sb3",
-      "bytes": 273597,
-      "sha256": "f734847bbc0ea8b7afa513d69041a2a04d4bf743c65e949ecf0cd7fa3a9df33a",
+      "bytes": 87320,
+      "sha256": "10f2b7a9cff2ec63fcc488fe60600b59af8994ac916ee8b69f6e92d83022f19e",
       "source": "story/lessons/git-recovery.k4.yml",
-      "sourceSha256": "81fcc256c05ca551e7ac564764bb3b5af3b1a19ac890c4b18fb0935281d80b3d",
+      "sourceSha256": "0bca95ab8637c6edc102f9abbe5aa6863e9e0f33eb14f79f02228e48929e443f",
       "sections": 4,
       "speeches": 21,
       "targets": [
@@ -130,10 +130,10 @@
     },
     {
       "filename": "git-branch-4.0.sb3",
-      "bytes": 273166,
-      "sha256": "7c3841c8e07759e6c227047acecee264fa0c8c990d0d2011484377f6df42924d",
+      "bytes": 86900,
+      "sha256": "3c8958d99b6865012c1f0ef93a3ef14be834968d8fab0401dd715a983c5e5d42",
       "source": "story/lessons/git-branch.k4.yml",
-      "sourceSha256": "293892694ed1f0322b465952092bd24da063f8004bbec7a3195082785bc4d55d",
+      "sourceSha256": "3cecae8bf7c8c2dfc664679c33b41000d9fb51c32e33f74949bc6611f4fb8117",
       "sections": 4,
       "speeches": 21,
       "targets": [
@@ -147,10 +147,10 @@
     },
     {
       "filename": "git-merge-4.0.sb3",
-      "bytes": 273763,
-      "sha256": "f4b11113065b13772eacbab46c03bcfe8d689749aa257962bfde77fb827b928b",
+      "bytes": 87496,
+      "sha256": "47e53b0d3b8b074023f578246a5339f372ceca9c8c4f8bab3a96adfe1bf9ba7f",
       "source": "story/lessons/git-merge.k4.yml",
-      "sourceSha256": "de5a1bb63078499f232b6596a6112325a770914ef735a88c4279fa1e724e7a3b",
+      "sourceSha256": "ac12a978581a6c2eca7ddd34482f2fad818334d8d1afb792fc635cc202f93ff8",
       "sections": 4,
       "speeches": 23,
       "targets": [
@@ -164,10 +164,10 @@
     },
     {
       "filename": "git-conflict-4.0.sb3",
-      "bytes": 273190,
-      "sha256": "7d9bd9a3ed4b22cdc0704fa586f104d11e3efad8222b34ea55cc23c5c3a7be09",
+      "bytes": 86861,
+      "sha256": "4df174540a61a2dd0910345cc1208da2e57124c5de5aea9b6797634246f2b2f5",
       "source": "story/lessons/git-conflict.k4.yml",
-      "sourceSha256": "6d157e9d1043b2f93d3ea2ca7beb937b81f32561321a87616a1a72f591477a5e",
+      "sourceSha256": "cc1a2f805248ca97a8787139f44009e89afd326fb86d66ea8b91a08310e47280",
       "sections": 4,
       "speeches": 21,
       "targets": [
@@ -181,10 +181,10 @@
     },
     {
       "filename": "git-clone-4.0.sb3",
-      "bytes": 272892,
-      "sha256": "480460d062b971d6100d0919ee460afcc47abd4f3bb29a782fca72b5fd155ada",
+      "bytes": 86657,
+      "sha256": "ab080ff87481eeaef9e793de092609f4ad0b675f3762270a63e3d7a3c400fabf",
       "source": "story/lessons/git-clone.k4.yml",
-      "sourceSha256": "75680bcadc53c4a2acc0691e9c59ea59bae857c120a3a49095b56bb20f155a93",
+      "sourceSha256": "74d24a7088298d9aaf4ed7ba1c9e4c84606a14b65ed2de025a29684434b2b320",
       "sections": 4,
       "speeches": 21,
       "targets": [
@@ -198,10 +198,10 @@
     },
     {
       "filename": "git-remote-4.0.sb3",
-      "bytes": 273316,
-      "sha256": "6f84f0151f33401c8a6bb3caebb8a248aa63ff7bf959f37f40b6f8601b0cd00b",
+      "bytes": 87013,
+      "sha256": "717d21039db11788342a3d6f19bc61bbff53c03ddfdb2f54706142bce28d6f24",
       "source": "story/lessons/git-remote.k4.yml",
-      "sourceSha256": "fcce8284825eebe4a03781a1c02ede20db68e7f88ea63c5413b044f501bb0f74",
+      "sourceSha256": "b7f14dc25dde13f08fb8395df217df331df7085a57c6698ccfb4dc4929f06e5b",
       "sections": 4,
       "speeches": 21,
       "targets": [
@@ -215,10 +215,10 @@
     },
     {
       "filename": "git-pr-review-4.0.sb3",
-      "bytes": 273412,
-      "sha256": "5c33aeb963da7a4df31c5955de34c01aa0e882abb879d7ff899280451ec07352",
+      "bytes": 87127,
+      "sha256": "782b341651b96685e704eec8437b7472ccb05f770564d1dc58de38c0ccfaf497",
       "source": "story/lessons/git-pr-review.k4.yml",
-      "sourceSha256": "0198ec7938a429e6e6a47d2bd0fe3c65ff92153066b8f2b87178df1bbdca6cbf",
+      "sourceSha256": "348fb6f543ebd1e9569eb6ab7d3f7a7a65c317871f50deb3a581b4eeabd28ba5",
       "sections": 4,
       "speeches": 21,
       "targets": [
@@ -232,10 +232,10 @@
     },
     {
       "filename": "git-pr-merge-4.0.sb3",
-      "bytes": 273355,
-      "sha256": "18a40c1e82ddf9e0a00375758514fedece0941e4c8217ab8a0467b9042fec691",
+      "bytes": 87099,
+      "sha256": "5a034509ebe94d6c6d9e3e762ec004e63919fe528beaac55c15a3daa326ffcce",
       "source": "story/lessons/git-pr-merge.k4.yml",
-      "sourceSha256": "cf61b0940a8b13dfc0e54e5559e638dee736141aaff286acc03e3489a3f71818",
+      "sourceSha256": "3fdfd27187c260b995bb1be5f53916f824114d7dea38c6ecac7c4cc164cc0861",
       "sections": 4,
       "speeches": 21,
       "targets": [
@@ -249,10 +249,10 @@
     },
     {
       "filename": "git-publish-safely-4.0.sb3",
-      "bytes": 273418,
-      "sha256": "33eaa51dfe6f5d93a3a649fc82da14f19dfb8f4d40ef0ce9c2cec24a2e4ebbf8",
+      "bytes": 87149,
+      "sha256": "5eeab8e6719067b056d75814a1ab9fd20e3a6f281f84542ffe391b3b44bc6b7c",
       "source": "story/lessons/git-publish-safely.k4.yml",
-      "sourceSha256": "c9d6275c92be13cab41b4d6e6e6b818690719c7d71399f1a0d7cfcb74e0eb604",
+      "sourceSha256": "ca7672bfdf293e06cc4b59d2a0984ea2ad6700ee49925c2abe8b519181ccf6bc",
       "sections": 4,
       "speeches": 21,
       "targets": [
@@ -266,10 +266,10 @@
     },
     {
       "filename": "git-4.0.sb3",
-      "bytes": 392733,
-      "sha256": "4e0a14a6d4e0750a125568544ce48a031d3fae41f4988231fd5db27b851b7c63",
+      "bytes": 207475,
+      "sha256": "680e78c09538e18d2c41d97017134716d2d730eaff3969f226704265887f0143",
       "source": "story/git.k4.yml",
-      "sourceSha256": "82f1529e5a7c8ec4c6c546972e83c0f06171a405bcf7917febccc8965b7b5384",
+      "sourceSha256": "6f62f056f6e035cc933914c3b01acad434ce004d8cb01838b065832307480594",
       "sections": 60,
       "speeches": 330,
       "targets": [

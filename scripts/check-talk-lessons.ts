@@ -22,9 +22,12 @@ for (const file of ['../index.html', 'index.html']) {
     const page = await readFile(path.join(out, file), 'utf8');
     const nav = page.match(/data-guide-up[^>]*>(.*?)<\/div>/s)?.[1];
     assert.ok(nav, file);
-    const specialists = file === '../index.html' ? '↑ 専門講座一覧' : '専門講座一覧';
-    assert.ok(nav.includes('href="https://kubohiroya.github.io/turbowarp-plus-guides-intro/talk-lessons/specialists.html">' + specialists + '</a>'), file);
-    assert.ok(nav.includes('href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a>'), file);
+    // The breadcrumb runs from the whole project down to this course.
+    const order = ['href="https://kubohiroya.github.io/turbowarp-plus-packages/">TurboWarp Plus プロジェクト</a>',
+        'href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a>',
+        'href="https://kubohiroya.github.io/turbowarp-plus-guides-intro/talk-lessons/specialists.html">専門講座一覧</a>'];
+    const at = order.map(link => nav.indexOf(link));
+    assert.ok(at.every((n, i) => n >= 0 && (i === 0 || n > at[i - 1])), file);
 }
 const home = await readFile(path.join(root, 'docs/index.html'), 'utf8');
 const header = home.slice(0, home.indexOf('</header>'));
@@ -36,6 +39,18 @@ for (const [file, count] of [['local.html', 10], ['github.html', 5]] as const) {
     const expected = index.lessons.filter((item:any)=>file==='local.html'?item.part<3:item.part===3);
     for (const item of expected) assert.ok(route.includes('id="unit-'+item.unit+'"'),item.id);
 }
+// The independent conversation pages must not include the other route's units.
+for (const [file, expected] of [['local.html', index.lessons.filter((item:any)=>item.part<3)], ['github.html', index.lessons.filter((item:any)=>item.part===3)]] as const) {
+    const page = await readFile(path.join(out,file),'utf8');
+    const chapters = expected.map((item:any)=>String(index.lessons.indexOf(item)+1).padStart(2,'0'));
+    assert.deepEqual([...page.matchAll(/<article id="chapter-(\d+)"/g)].map(m=>m[1]),chapters,file);
+    const details = [...page.matchAll(/class="git-details" href="#chapter-(\d+)"/g)].map(m=>m[1]);
+    assert.equal(details.length, chapters.length*4,file);
+    assert.deepEqual([...new Set(details)].sort(),chapters,file);
+}
+const combined = await readFile(path.join(out,'index.html'),'utf8');
+assert.deepEqual([...combined.matchAll(/<article id="chapter-(\d+)"/g)].map(m=>m[1]),index.lessons.map((_:any,i:number)=>String(i+1).padStart(2,'0')));
+assert.ok(combined.includes('id="route-local"') && combined.includes('id="route-github"'));
 const targets = new Set(['editor.greenFlag', 'sprite.list', 'project.search', 'code.find', 'code.workspace',
     'editor.fileMenu', 'editor.pair', 'editor.account']);
 let steps = 0, references = 0, blocks = 0;
@@ -90,7 +105,7 @@ for (const item of index.lessons) {
         const sprite = JSON.parse(strFromU8(archive['sprite.json']));
         assert.equal(sprite.isStage, false); assert.equal(sprite.visible, false);
         assert.equal(Object.keys(sprite.blocks).length, 0);
-        for (const costume of sprite.costumes) assert.ok(archive[costume.md5ext]);
+        for (const costume of sprite.costumes) {assert.ok(archive[costume.md5ext]); assert.equal(costume.dataFormat, 'svg', 'Characters are drawings');}
     }
     const archive = unzipSync(await readFile(path.join(out, lesson.sprite)));
     const sprite = JSON.parse(strFromU8(archive['sprite.json']));

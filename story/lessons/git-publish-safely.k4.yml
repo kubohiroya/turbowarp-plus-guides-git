@@ -148,7 +148,7 @@ scenes:
       styles:
       - moko
       anchor: how
-      text: "本物の秘密は使わず、ダミーのファイルで違いを確かめよう。"
+      text: "本物の秘密は使わず、ダミーのファイルで違いを確かめよう。ぼくの本物の秘密は、おやつの隠し場所くらいだけどね。"
       waitFor: advance
   - goto: practice
   practice:

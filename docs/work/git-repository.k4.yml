@@ -55,7 +55,7 @@ scenes:
       styles:
       - moko
       anchor: want
-      text: "星を6個に増やしたら、昨日の5個の作品も見せたくなった。最終版の最終版.sb3が増えちゃう！"
+      text: "星を6個に増やしたら、昨日の5個の作品も見せたくなった。最終版の最終版.sb3が増えちゃう！ そのうち『本当の最終版_これで最後.sb3』まで出てきそう。"
       waitFor: advance
   - Pura.say:
       styles:

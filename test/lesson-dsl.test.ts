@@ -43,7 +43,7 @@ test('all unit conversations are generated from the editable DSL', async () => {
     assert.equal(lessons.length, course.id === 'intro' ? 56 : 15);
     const page = await readFile(path.join(root, 'docs/talk-lessons/index.html'), 'utf8');
     assert.doesNotMatch(page, /twPlusStandardLayout/);
-    assert.equal(page.match(/name="git-route"/g)?.length, 4);
+    assert.equal(page.match(/name="git-index(?:-github)?-route"/g)?.length, 8);
     for (let i = 1; i <= lessons.length; i++) {
         assert.equal(page.split('href="#chapter-' + String(i).padStart(2, '0') + '"').length - 1, 4); // One optional reading link per category
     }
@@ -69,22 +69,24 @@ test('both Git indexes explain each unit from four angles with three selectable 
     const home = await readFile(path.join(root, 'docs/index.html'), 'utf8');
     const units = await Promise.all(lessons.map(({entry}) => readJSON('docs/talk-lessons/' + entry.file)));
     for (const {diagrams} of units) assert.equal(diagrams.length, 4);
-    for (const [html, prefix] of [[home, 'talk-lessons/index.html'], [talk, '']]) {
-        const panels = [...html.matchAll(/<ul id="git-panel-\d" class="git-grid" aria-label="([^"]+)">([\s\S]+?)<\/ul>/g)];
-        assert.deepEqual(panels.map(match => match[1]), ['Gitの機能', 'Git・GitHubの用語', 'Plus Editorの機能', 'FAQ']);
+    for (const [html, prefix] of [[home, true], [talk, false]]) {
+        const panels = [...html.matchAll(/<ul id="git-index(?:-github)?-panel-\d" class="git-grid" aria-label="([^"]+)">([\s\S]+?)<\/ul>/g)];
+        assert.deepEqual(panels.map(match => match[1]), ['Gitの機能', 'Git・GitHubの用語', 'Plus Editorの機能', 'FAQ', 'Gitの機能', 'Git・GitHubの用語', 'Plus Editorの機能', 'FAQ']);
         const scenes = new Set<string>();
         const diagrams = new Set<string>();
         for (const [category, [, name, panel]] of panels.entries()) {
             const cards = [...panel.matchAll(/<li class="git-card" data-scene="([^"]+)"[^>]*>([\s\S]*?<\/div>\s*)<\/li>/g)];
-            assert.equal(cards.length, lessons.length);
-            for (const [i, [, scene, card]] of cards.entries()) {
+            assert.equal(cards.length, category < 4 ? 10 : 5);
+            for (const [offset, [, scene, card]] of cards.entries()) {
+                const i = offset + (category < 4 ? 0 : 10);
+                const page = prefix ? 'talk-lessons/' + (category < 4 ? 'local.html' : 'github.html') : '';
                 const id = 'chapter-' + String(i+1).padStart(2, '0');
                 scenes.add(scene);
-                assert.ok(card.includes(`href="${prefix}#${id}"`), scene);
+                assert.ok(card.includes(`href="${page}#${id}"`), scene);
                 assert.ok(talk.includes(`<article id="${id}">`));
                 assert.match(card, /<p>[^<]+。<\/p>/);
                 const file = `git-${scene}.gif`;
-                const item = units[i].diagrams[category];
+                const item = units[i].diagrams[category % 4];
                 assert.equal(item.category, name);
                 assert.equal(item.src, 'assets/' + file);
                 for (const text of [item.title, item.description, ...item.captions]) assert.ok(card.includes(text), text);

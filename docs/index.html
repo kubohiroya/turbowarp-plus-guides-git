@@ -7,32 +7,32 @@
 <link rel="stylesheet" href="guide.css">
 </head>
 <body>
-<main><div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-guides-intro/talk-lessons/specialists.html">↑ 専門講座一覧</a><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a><a href="https://kubohiroya.github.io/turbowarp-plus-packages/">TurboWarp Plus プロジェクト</a></div><header>
+<main><div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-packages/">TurboWarp Plus プロジェクト</a><span aria-hidden="true" style="opacity:.6">›</span><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a><span aria-hidden="true" style="opacity:.6">›</span><a href="https://kubohiroya.github.io/turbowarp-plus-guides-intro/talk-lessons/specialists.html">専門講座一覧</a></div><header>
 <p class="series">プラとモコのエディター教室</p>
 <h1>プラとモコのGit教室</h1>
 <p>Scratch作品の変更を読み、必要なものだけ履歴に残して、仲間と共有する流れを学びます。</p><p><a href="practice-guide.html#prerequisites">受講前の確認・必要な環境</a> · <a href="learning-path.html">他教材との比較・発展学習</a></p>
-<nav aria-label="前編・後編の選択" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:1rem 0"><a href="local.html" style="display:block;padding:1rem;border:1px solid #a8b7cc;border-radius:12px;background:#eef5ff;color:#243353;text-decoration:none"><strong>前編：GitHubなしで学ぶGit</strong><br>01〜10単元・アカウント不要</a><a href="github.html" style="display:block;padding:1rem;border:1px solid #a8b7cc;border-radius:12px;background:#f1eafa;color:#382a65;text-decoration:none"><strong>後編：GitHubで共同制作を学ぶ</strong><br>11〜15単元・実習にアカウントが必要</a></nav></header><!-- talk-index:start --><style>/* SPDX-License-Identifier: MPL-2.0 */
+<nav aria-label="前編・後編の選択" class="route-cards"><a href="local.html" class="route-card local"><strong>前編：GitHubなしで学ぶGit</strong><br>01〜10単元・アカウント不要</a><a href="github.html" class="route-card github"><strong>後編：GitHubで共同制作を学ぶ</strong><br>11〜15単元・実習にアカウントが必要</a></nav></header><!-- talk-index:start --><section aria-label="Git講座 前編：GitHubなしで学ぶGit"><h2><a href="local.html">Git講座 前編：GitHubなしで学ぶGit</a></h2><p>第1〜10単元。自分の作品を記録・比較・復元し、ローカルで分岐・統合する。GitHubのアカウントは不要です。第9・10単元の実操作では外部Gitが必要です。</p><style>/* SPDX-License-Identifier: MPL-2.0 */
 /* Use the same frame on the course home and the conversation index. */
-body:has(main > #git-index) {
+body:has(main .git-index) {
     background: var(--page, #edf3fb);
     color: var(--ink, #242e49);
     font: 16px/1.8 system-ui, sans-serif;
 }
-main:has(> #git-index) {
+main:has(.git-index) {
     box-sizing: content-box;
     max-width: 850px;
     margin: auto;
     padding: clamp(16px, 4vw, 40px);
 }
-main:has(> #git-index) > [data-guide-up] a {
+main:has(.git-index) > [data-guide-up] a {
     color: var(--link, #3f399e);
     text-underline-offset: .2em;
 }
-main:has(> #git-index) > header {
+main:has(.git-index) > header {
     text-align: center;
     text-wrap: balance;
-    background: url("talk-lessons/assets/pura-explain.png") left center no-repeat,
-        url("talk-lessons/assets/moko-think.png") right center no-repeat;
+    background: url("talk-lessons/assets/pura-explain.svg") left center no-repeat,
+        url("talk-lessons/assets/moko-think.svg") right center no-repeat;
     background-size: clamp(60px,10vw,100px) auto;
     padding: .65rem clamp(62px,10vw,112px);
     box-sizing: border-box;
@@ -40,17 +40,17 @@ main:has(> #git-index) > header {
     border: none;
     border-radius: 0;
 }
-main:has(> #git-index) > header .series { display: none }
-main:has(> #git-index) > header h1 { margin: .2em 0; font-size: clamp(1.16rem,3vw,1.75rem); line-height: 1.4 }
-main:has(> #git-index) > header p,
-main:has(> #git-index) > header + nav { margin: .35rem 0; text-align: center; font-size: .96rem }
+main:has(.git-index) > header .series { display: none }
+main:has(.git-index) > header h1 { margin: .2em 0; font-size: clamp(1.16rem,3vw,1.75rem); line-height: 1.4 }
+main:has(.git-index) > header p,
+main:has(.git-index) > header + nav { margin: .35rem 0; text-align: center; font-size: .96rem }
 @media (max-width: 620px) {
-    main:has(> #git-index) > header {
+    main:has(.git-index) > header {
         background-size: 42px auto;
         background-position: left 10px, right 10px;
         padding: .55rem 46px;
     }
-    main:has(> #git-index) > header p { margin: .8em -46px 0 }
+    main:has(.git-index) > header p { margin: .8em -46px 0 }
 }
 
 article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12px; }
@@ -164,7 +164,7 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
     .git-routes .git-icon { width: 16px; }
 }
 @media (prefers-color-scheme: dark) {
-    body:has(main > #git-index) { background: #172037; color: #edf2ff; }
+    body:has(main .git-index) { background: #172037; color: #edf2ff; }
     main { --card: #222e47; --line: #435371; --link: #cabaff; }
     main article, main a[data-project] { background: #222e47; border-color: #435371; }
     main a { color: #cabaff; }
@@ -181,13 +181,13 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
     .git-index:not(.ready) .git-card ol[hidden] { display: block; }
 }
 </style>
-    <section class="git-index" id="git-index" aria-labelledby="git-heading">
+    <section class="git-index" id="git-index" aria-labelledby="git-index-heading">
         <div class="git-toolbar">
-            <h2 id="git-heading">動く図解目次</h2>
+            <h2 id="git-index-heading">前編の動く図解目次（01〜10）</h2>
             <span class="git-key">図の A や B は、作品を記録した版です。</span>
         </div>
-        <fieldset class="git-routes" aria-label="どこから学ぶ？"><label><input type="radio" name="git-route" aria-controls="git-panel-0" checked><svg class="git-icon branch" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="6" cy="19" r="2.6"/><path d="M6 8v8m0-1c0-5 12-1 12-6"/></svg>Gitの機能</label><label><input type="radio" name="git-route" aria-controls="git-panel-1" ><svg class="git-icon book" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Git・GitHubの用語</label><label><input type="radio" name="git-route" aria-controls="git-panel-2" ><svg class="git-icon panel" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M9 9v11m4-7h5m-5 3h3"/></svg>Plus Editorの機能</label><label><input type="radio" name="git-route" aria-controls="git-panel-3" ><svg class="git-icon question" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9 9c0-4 6-4 6 0 0 2.7-3 2-3 5m0 3h.01"/></svg>FAQ</label></fieldset>
-        <ul id="git-panel-0" class="git-grid" aria-label="Gitの機能"><li class="git-card" data-scene="repository-0">
+        <fieldset class="git-routes" aria-label="どこから学ぶ？"><label><input type="radio" name="git-index-route" aria-controls="git-index-panel-0" checked><svg class="git-icon branch" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="6" cy="19" r="2.6"/><path d="M6 8v8m0-1c0-5 12-1 12-6"/></svg>Gitの機能</label><label><input type="radio" name="git-index-route" aria-controls="git-index-panel-1" ><svg class="git-icon book" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Git・GitHubの用語</label><label><input type="radio" name="git-index-route" aria-controls="git-index-panel-2" ><svg class="git-icon panel" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M9 9v11m4-7h5m-5 3h3"/></svg>Plus Editorの機能</label><label><input type="radio" name="git-index-route" aria-controls="git-index-panel-3" ><svg class="git-icon question" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9 9c0-4 6-4 6 0 0 2.7-3 2-3 5m0 3h.01"/></svg>FAQ</label></fieldset>
+        <ul id="git-index-panel-0" class="git-grid" aria-label="Gitの機能"><li class="git-card" data-scene="repository-0">
         <div class="git-sub"><span class="git-number">01</span>Git</div>
         <h3>履歴管理を始める</h3>
         <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-repository-4.0.sb3" data-tutorial-project="work/git-repository-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="履歴管理を始めるの単元を開く"><img src="talk-lessons/assets/git-repository-0.gif" width="640" height="328" loading="lazy" decoding="async" alt="履歴管理を始めるの図解：練習SB3→作品フォルダ→Git初期化"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
@@ -195,7 +195,7 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
         <ol hidden><li>練習SB3</li><li>作品フォルダ</li><li>Git初期化</li></ol>
         <div class="git-links">
             <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-repository-4.0.sb3" data-tutorial-project="work/git-repository-4.0.sb3" target="_blank" rel="noopener">単元01を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-01" aria-label="単元01の説明を読む">説明を読む</a>
+            <a class="git-details" href="talk-lessons/local.html#chapter-01" aria-label="単元01の説明を読む">説明を読む</a>
         </div>
     </li>
 <li class="git-card" data-scene="record">
@@ -206,7 +206,7 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
         <ol hidden><li>A は星を5個並べる版</li><li>個数を6に変えて保存</li><li>新しい版 B を記録</li></ol>
         <div class="git-links">
             <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-snapshot-4.0.sb3" data-tutorial-project="work/git-snapshot-4.0.sb3" target="_blank" rel="noopener">単元02を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-02" aria-label="単元02の説明を読む">説明を読む</a>
+            <a class="git-details" href="talk-lessons/local.html#chapter-02" aria-label="単元02の説明を読む">説明を読む</a>
         </div>
     </li>
 <li class="git-card" data-scene="diff">
@@ -217,7 +217,7 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
         <ol hidden><li>変更前は6個、間隔は60</li><li>間隔を60から50へ変更</li><li>6個のまま、背景は別の変更</li></ol>
         <div class="git-links">
             <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-diff-4.0.sb3" data-tutorial-project="work/git-diff-4.0.sb3" target="_blank" rel="noopener">単元03を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-03" aria-label="単元03の説明を読む">説明を読む</a>
+            <a class="git-details" href="talk-lessons/local.html#chapter-03" aria-label="単元03の説明を読む">説明を読む</a>
         </div>
     </li>
 <li class="git-card" data-scene="stage">
@@ -228,7 +228,7 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
         <ol hidden><li>コードと背景を編集中</li><li>コードだけを選ぶ</li><li>背景の変更は手元に残る</li></ol>
         <div class="git-links">
             <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-stage-4.0.sb3" data-tutorial-project="work/git-stage-4.0.sb3" target="_blank" rel="noopener">単元04を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-04" aria-label="単元04の説明を読む">説明を読む</a>
+            <a class="git-details" href="talk-lessons/local.html#chapter-04" aria-label="単元04の説明を読む">説明を読む</a>
         </div>
     </li>
 <li class="git-card" data-scene="history-0">
@@ -239,7 +239,7 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
         <ol hidden><li>A：5個・60</li><li>B：6個・60</li><li>C：6個・50</li></ol>
         <div class="git-links">
             <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-history-4.0.sb3" data-tutorial-project="work/git-history-4.0.sb3" target="_blank" rel="noopener">単元05を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-05" aria-label="単元05の説明を読む">説明を読む</a>
+            <a class="git-details" href="talk-lessons/local.html#chapter-05" aria-label="単元05の説明を読む">説明を読む</a>
         </div>
     </li>
 <li class="git-card" data-scene="history-intro-0">
@@ -250,7 +250,7 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
         <ol hidden><li>A→B→C</li><li>Aを選択（5個・60）</li><li>Cの後にR：5個・60</li></ol>
         <div class="git-links">
             <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-history-intro-4.0.sb3" data-tutorial-project="work/git-history-intro-4.0.sb3" target="_blank" rel="noopener">単元06を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-06" aria-label="単元06の説明を読む">説明を読む</a>
+            <a class="git-details" href="talk-lessons/local.html#chapter-06" aria-label="単元06の説明を読む">説明を読む</a>
         </div>
     </li>
 <li class="git-card" data-scene="recovery-0">
@@ -261,7 +261,7 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
         <ol hidden><li>未保存：Undo</li><li>保存済み：差分</li><li>記録済み：復元</li></ol>
         <div class="git-links">
             <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-recovery-4.0.sb3" data-tutorial-project="work/git-recovery-4.0.sb3" target="_blank" rel="noopener">単元07を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-07" aria-label="単元07の説明を読む">説明を読む</a>
+            <a class="git-details" href="talk-lessons/local.html#chapter-07" aria-label="単元07の説明を読む">説明を読む</a>
         </div>
     </li>
 <li class="git-card" data-scene="branch">
@@ -272,7 +272,7 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
         <ol hidden><li>main は B を指す</li><li>B から作業用のブランチを作る</li><li>試作側だけ D へ進む</li></ol>
         <div class="git-links">
             <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-branch-4.0.sb3" data-tutorial-project="work/git-branch-4.0.sb3" target="_blank" rel="noopener">単元08を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-08" aria-label="単元08の説明を読む">説明を読む</a>
+            <a class="git-details" href="talk-lessons/local.html#chapter-08" aria-label="単元08の説明を読む">説明を読む</a>
         </div>
     </li>
 <li class="git-card" data-scene="merge">
@@ -283,7 +283,7 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
         <ol hidden><li>同じ版から作業を分ける</li><li>説明と間隔を別々に編集</li><li>両方を含む版 M ができる</li></ol>
         <div class="git-links">
             <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-merge-4.0.sb3" data-tutorial-project="work/git-merge-4.0.sb3" target="_blank" rel="noopener">単元09を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-09" aria-label="単元09の説明を読む">説明を読む</a>
+            <a class="git-details" href="talk-lessons/local.html#chapter-09" aria-label="単元09の説明を読む">説明を読む</a>
         </div>
     </li>
 <li class="git-card" data-scene="conflict-0">
@@ -294,65 +294,10 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
         <ol hidden><li>共通B：6個</li><li>提案：7個／8個</li><li>合意：7個</li></ol>
         <div class="git-links">
             <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-conflict-4.0.sb3" data-tutorial-project="work/git-conflict-4.0.sb3" target="_blank" rel="noopener">単元10を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-10" aria-label="単元10の説明を読む">説明を読む</a>
-        </div>
-    </li>
-<li class="git-card" data-scene="clone-0">
-        <div class="git-sub"><span class="git-number">11</span>Git</div>
-        <h3>別々の作業コピー</h3>
-        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-clone-4.0.sb3" data-tutorial-project="work/git-clone-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="別々の作業コピーの単元を開く"><img src="talk-lessons/assets/git-clone-0.gif" width="640" height="328" loading="lazy" decoding="async" alt="別々の作業コピーの図解：共有先B→プラがclone→モコもclone"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
-        <p>二人が共有リポジトリから独立した作業コピーを取得します。</p>
-        <ol hidden><li>共有先B</li><li>プラがclone</li><li>モコもclone</li></ol>
-        <div class="git-links">
-            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-clone-4.0.sb3" data-tutorial-project="work/git-clone-4.0.sb3" target="_blank" rel="noopener">単元11を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-11" aria-label="単元11の説明を読む">説明を読む</a>
-        </div>
-    </li>
-<li class="git-card" data-scene="send">
-        <div class="git-sub"><span class="git-number">12</span>Git</div>
-        <h3>GitHub と共有する</h3>
-        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-remote-4.0.sb3" data-tutorial-project="work/git-remote-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="GitHub と共有するの単元を開く"><img src="talk-lessons/assets/git-send.gif" width="640" height="328" loading="lazy" decoding="async" alt="GitHub と共有するの図解：手元にだけ新しい版 B→B を GitHub に送信→仲間が B を取り込む"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
-        <p>手元のコミットを送信すると、仲間がその版を GitHub から取得できます。</p>
-        <ol hidden><li>手元にだけ新しい版 B</li><li>B を GitHub に送信</li><li>仲間が B を取り込む</li></ol>
-        <div class="git-links">
-            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-remote-4.0.sb3" data-tutorial-project="work/git-remote-4.0.sb3" target="_blank" rel="noopener">単元12を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-12" aria-label="単元12の説明を読む">説明を読む</a>
-        </div>
-    </li>
-<li class="git-card" data-scene="pr-review-0">
-        <div class="git-sub"><span class="git-number">13</span>Git</div>
-        <h3>変更を提案して相談</h3>
-        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-pr-review-4.0.sb3" data-tutorial-project="work/git-pr-review-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="変更を提案して相談の単元を開く"><img src="talk-lessons/assets/git-pr-review-0.gif" width="640" height="328" loading="lazy" decoding="async" alt="変更を提案して相談の図解：作業ブランチ→PRで提案→相手がレビュー"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
-        <p>取り込みを提案し、相手が差分や動作を確認します。</p>
-        <ol hidden><li>作業ブランチ</li><li>PRで提案</li><li>相手がレビュー</li></ol>
-        <div class="git-links">
-            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-pr-review-4.0.sb3" data-tutorial-project="work/git-pr-review-4.0.sb3" target="_blank" rel="noopener">単元13を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-13" aria-label="単元13の説明を読む">説明を読む</a>
-        </div>
-    </li>
-<li class="git-card" data-scene="pr-merge-0">
-        <div class="git-sub"><span class="git-number">14</span>Git</div>
-        <h3>確認して変更を統合</h3>
-        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-pr-merge-4.0.sb3" data-tutorial-project="work/git-pr-merge-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="確認して変更を統合の単元を開く"><img src="talk-lessons/assets/git-pr-merge-0.gif" width="640" height="328" loading="lazy" decoding="async" alt="確認して変更を統合の図解：レビュー完了→必要なCIを確認→マージ・同期"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
-        <p>レビューと検査結果を確かめ、統合後の版を取り込みます。</p>
-        <ol hidden><li>レビュー完了</li><li>必要なCIを確認</li><li>マージ・同期</li></ol>
-        <div class="git-links">
-            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-pr-merge-4.0.sb3" data-tutorial-project="work/git-pr-merge-4.0.sb3" target="_blank" rel="noopener">単元14を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-14" aria-label="単元14の説明を読む">説明を読む</a>
-        </div>
-    </li>
-<li class="git-card" data-scene="publish-safely-0">
-        <div class="git-sub"><span class="git-number">15</span>Git</div>
-        <h3>安全な公開</h3>
-        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-publish-safely-4.0.sb3" data-tutorial-project="work/git-publish-safely-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="安全な公開の単元を開く"><img src="talk-lessons/assets/git-publish-safely-0.gif" width="640" height="328" loading="lazy" decoding="async" alt="安全な公開の図解：対象・権限→履歴と素材を検査→許可時のみ公開"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
-        <p>送信先、公開範囲、秘密や素材の条件を公開前に確かめます。</p>
-        <ol hidden><li>対象・権限</li><li>履歴と素材を検査</li><li>許可時のみ公開</li></ol>
-        <div class="git-links">
-            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-publish-safely-4.0.sb3" data-tutorial-project="work/git-publish-safely-4.0.sb3" target="_blank" rel="noopener">単元15を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-15" aria-label="単元15の説明を読む">説明を読む</a>
+            <a class="git-details" href="talk-lessons/local.html#chapter-10" aria-label="単元10の説明を読む">説明を読む</a>
         </div>
     </li></ul>
-<ul id="git-panel-1" class="git-grid" aria-label="Git・GitHubの用語"><li class="git-card" data-scene="repository-1">
+<ul id="git-index-panel-1" class="git-grid" aria-label="Git・GitHubの用語"><li class="git-card" data-scene="repository-1">
         <div class="git-sub"><span class="git-number">01</span>Git</div>
         <h3>リポジトリ</h3>
         <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-repository-4.0.sb3" data-tutorial-project="work/git-repository-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="リポジトリの単元を開く"><img src="talk-lessons/assets/git-repository-1.gif" width="640" height="328" loading="lazy" decoding="async" alt="リポジトリの図解：作品データ→履歴の保管場所→まだコミットなし"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
@@ -360,7 +305,7 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
         <ol hidden><li>作品データ</li><li>履歴の保管場所</li><li>まだコミットなし</li></ol>
         <div class="git-links">
             <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-repository-4.0.sb3" data-tutorial-project="work/git-repository-4.0.sb3" target="_blank" rel="noopener">単元01を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-01" aria-label="単元01の説明を読む">説明を読む</a>
+            <a class="git-details" href="talk-lessons/local.html#chapter-01" aria-label="単元01の説明を読む">説明を読む</a>
         </div>
     </li>
 <li class="git-card" data-scene="repo">
@@ -371,7 +316,7 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
         <ol hidden><li>リポジトリを用意</li><li>最初の版 A を記録</li><li>B は1つ前の A に続く</li></ol>
         <div class="git-links">
             <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-snapshot-4.0.sb3" data-tutorial-project="work/git-snapshot-4.0.sb3" target="_blank" rel="noopener">単元02を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-02" aria-label="単元02の説明を読む">説明を読む</a>
+            <a class="git-details" href="talk-lessons/local.html#chapter-02" aria-label="単元02の説明を読む">説明を読む</a>
         </div>
     </li>
 <li class="git-card" data-scene="patch">
@@ -382,7 +327,7 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
         <ol hidden><li>元の行は「間隔 60」</li><li>古い行をマイナスで示す</li><li>新しい行をプラスで示す</li></ol>
         <div class="git-links">
             <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-diff-4.0.sb3" data-tutorial-project="work/git-diff-4.0.sb3" target="_blank" rel="noopener">単元03を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-03" aria-label="単元03の説明を読む">説明を読む</a>
+            <a class="git-details" href="talk-lessons/local.html#chapter-03" aria-label="単元03の説明を読む">説明を読む</a>
         </div>
     </li>
 <li class="git-card" data-scene="index">
@@ -393,7 +338,7 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
         <ol hidden><li>変更はまだ作業中</li><li>ステージに内容を用意</li><li>用意した内容を記録</li></ol>
         <div class="git-links">
             <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-stage-4.0.sb3" data-tutorial-project="work/git-stage-4.0.sb3" target="_blank" rel="noopener">単元04を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-04" aria-label="単元04の説明を読む">説明を読む</a>
+            <a class="git-details" href="talk-lessons/local.html#chapter-04" aria-label="単元04の説明を読む">説明を読む</a>
         </div>
     </li>
 <li class="git-card" data-scene="history-1">
@@ -404,7 +349,7 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
         <ol hidden><li>AのID</li><li>Bの親はA</li><li>Cの親はB</li></ol>
         <div class="git-links">
             <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-history-4.0.sb3" data-tutorial-project="work/git-history-4.0.sb3" target="_blank" rel="noopener">単元05を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-05" aria-label="単元05の説明を読む">説明を読む</a>
+            <a class="git-details" href="talk-lessons/local.html#chapter-05" aria-label="単元05の説明を読む">説明を読む</a>
         </div>
     </li>
 <li class="git-card" data-scene="history-intro-1">
@@ -415,7 +360,7 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
         <ol hidden><li>Aを選択</li><li>閲覧はCのまま</li><li>復元はRを追加</li></ol>
         <div class="git-links">
             <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-history-intro-4.0.sb3" data-tutorial-project="work/git-history-intro-4.0.sb3" target="_blank" rel="noopener">単元06を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-06" aria-label="単元06の説明を読む">説明を読む</a>
+            <a class="git-details" href="talk-lessons/local.html#chapter-06" aria-label="単元06の説明を読む">説明を読む</a>
         </div>
     </li>
 <li class="git-card" data-scene="recovery-1">
@@ -426,7 +371,7 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
         <ol hidden><li>Cまで記録</li><li>復元先Bを選ぶ</li><li>新しいRを記録</li></ol>
         <div class="git-links">
             <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-recovery-4.0.sb3" data-tutorial-project="work/git-recovery-4.0.sb3" target="_blank" rel="noopener">単元07を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-07" aria-label="単元07の説明を読む">説明を読む</a>
+            <a class="git-details" href="talk-lessons/local.html#chapter-07" aria-label="単元07の説明を読む">説明を読む</a>
         </div>
     </li>
 <li class="git-card" data-scene="ref">
@@ -437,7 +382,7 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
         <ol hidden><li>main という名前が A を指す</li><li>次の版 B を記録</li><li>main の指す先が B に移る</li></ol>
         <div class="git-links">
             <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-branch-4.0.sb3" data-tutorial-project="work/git-branch-4.0.sb3" target="_blank" rel="noopener">単元08を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-08" aria-label="単元08の説明を読む">説明を読む</a>
+            <a class="git-details" href="talk-lessons/local.html#chapter-08" aria-label="単元08の説明を読む">説明を読む</a>
         </div>
     </li>
 <li class="git-card" data-scene="merge-kinds">
@@ -448,7 +393,7 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
         <ol hidden><li>早送りは参照を進める</li><li>マージコミットは親が二つ</li><li>スカッシュは一つにまとめる</li></ol>
         <div class="git-links">
             <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-merge-4.0.sb3" data-tutorial-project="work/git-merge-4.0.sb3" target="_blank" rel="noopener">単元09を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-09" aria-label="単元09の説明を読む">説明を読む</a>
+            <a class="git-details" href="talk-lessons/local.html#chapter-09" aria-label="単元09の説明を読む">説明を読む</a>
         </div>
     </li>
 <li class="git-card" data-scene="conflict-1">
@@ -459,65 +404,10 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
         <ol hidden><li>共通の6個</li><li>異なる二案</li><li>解消結果7個</li></ol>
         <div class="git-links">
             <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-conflict-4.0.sb3" data-tutorial-project="work/git-conflict-4.0.sb3" target="_blank" rel="noopener">単元10を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-10" aria-label="単元10の説明を読む">説明を読む</a>
-        </div>
-    </li>
-<li class="git-card" data-scene="clone-1">
-        <div class="git-sub"><span class="git-number">11</span>Git</div>
-        <h3>remoteとorigin</h3>
-        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-clone-4.0.sb3" data-tutorial-project="work/git-clone-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="remoteとoriginの単元を開く"><img src="talk-lessons/assets/git-clone-1.gif" width="640" height="328" loading="lazy" decoding="async" alt="remoteとoriginの図解：共有先URL→originと命名→別の手元の履歴"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
-        <p>originは共有先を表すリモート名の慣例です。</p>
-        <ol hidden><li>共有先URL</li><li>originと命名</li><li>別の手元の履歴</li></ol>
-        <div class="git-links">
-            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-clone-4.0.sb3" data-tutorial-project="work/git-clone-4.0.sb3" target="_blank" rel="noopener">単元11を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-11" aria-label="単元11の説明を読む">説明を読む</a>
-        </div>
-    </li>
-<li class="git-card" data-scene="sync">
-        <div class="git-sub"><span class="git-number">12</span>Git</div>
-        <h3>fetch・pull・push</h3>
-        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-remote-4.0.sb3" data-tutorial-project="work/git-remote-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="fetch・pull・pushの単元を開く"><img src="talk-lessons/assets/git-sync.gif" width="640" height="328" loading="lazy" decoding="async" alt="fetch・pull・pushの図解：fetch で B の情報を取得→pull で B を手元のブランチへ→新しい版 C を push"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
-        <p>fetch は相手の履歴を取得。pull は取得して統合、push は手元の履歴を送信します。</p>
-        <ol hidden><li>fetch で B の情報を取得</li><li>pull で B を手元のブランチへ</li><li>新しい版 C を push</li></ol>
-        <div class="git-links">
-            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-remote-4.0.sb3" data-tutorial-project="work/git-remote-4.0.sb3" target="_blank" rel="noopener">単元12を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-12" aria-label="単元12の説明を読む">説明を読む</a>
-        </div>
-    </li>
-<li class="git-card" data-scene="pr-review-1">
-        <div class="git-sub"><span class="git-number">13</span>Git</div>
-        <h3>Issue・PR・base/head</h3>
-        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-pr-review-4.0.sb3" data-tutorial-project="work/git-pr-review-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="Issue・PR・base/headの単元を開く"><img src="talk-lessons/assets/git-pr-review-1.gif" width="640" height="328" loading="lazy" decoding="async" alt="Issue・PR・base/headの図解：Issueで課題→headからbaseへ→差分をレビュー"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
-        <p>PRでは提案元と取り込み先を区別して確認します。</p>
-        <ol hidden><li>Issueで課題</li><li>headからbaseへ</li><li>差分をレビュー</li></ol>
-        <div class="git-links">
-            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-pr-review-4.0.sb3" data-tutorial-project="work/git-pr-review-4.0.sb3" target="_blank" rel="noopener">単元13を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-13" aria-label="単元13の説明を読む">説明を読む</a>
-        </div>
-    </li>
-<li class="git-card" data-scene="pr-merge-1">
-        <div class="git-sub"><span class="git-number">14</span>Git</div>
-        <h3>スカッシュマージ</h3>
-        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-pr-merge-4.0.sb3" data-tutorial-project="work/git-pr-merge-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="スカッシュマージの単元を開く"><img src="talk-lessons/assets/git-pr-merge-1.gif" width="640" height="328" loading="lazy" decoding="async" alt="スカッシュマージの図解：作業に複数記録→変更をまとめる→mainに新しい記録"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
-        <p>スカッシュでは変更を一つの新しいコミットにまとめます。</p>
-        <ol hidden><li>作業に複数記録</li><li>変更をまとめる</li><li>mainに新しい記録</li></ol>
-        <div class="git-links">
-            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-pr-merge-4.0.sb3" data-tutorial-project="work/git-pr-merge-4.0.sb3" target="_blank" rel="noopener">単元14を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-14" aria-label="単元14の説明を読む">説明を読む</a>
-        </div>
-    </li>
-<li class="git-card" data-scene="publish-safely-1">
-        <div class="git-sub"><span class="git-number">15</span>Git</div>
-        <h3>追跡とgitignore</h3>
-        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-publish-safely-4.0.sb3" data-tutorial-project="work/git-publish-safely-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="追跡とgitignoreの単元を開く"><img src="talk-lessons/assets/git-publish-safely-1.gif" width="640" height="328" loading="lazy" decoding="async" alt="追跡とgitignoreの図解：未追跡メモ→ignoreで除外→既追跡は残る"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
-        <p>gitignoreだけでは既追跡ファイルや過去の記録は消えません。</p>
-        <ol hidden><li>未追跡メモ</li><li>ignoreで除外</li><li>既追跡は残る</li></ol>
-        <div class="git-links">
-            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-publish-safely-4.0.sb3" data-tutorial-project="work/git-publish-safely-4.0.sb3" target="_blank" rel="noopener">単元15を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-15" aria-label="単元15の説明を読む">説明を読む</a>
+            <a class="git-details" href="talk-lessons/local.html#chapter-10" aria-label="単元10の説明を読む">説明を読む</a>
         </div>
     </li></ul>
-<ul id="git-panel-2" class="git-grid" aria-label="Plus Editorの機能"><li class="git-card" data-scene="repository-2">
+<ul id="git-index-panel-2" class="git-grid" aria-label="Plus Editorの機能"><li class="git-card" data-scene="repository-2">
         <div class="git-sub"><span class="git-number">01</span>Git</div>
         <h3>フォルダとGit設定</h3>
         <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-repository-4.0.sb3" data-tutorial-project="work/git-repository-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="フォルダとGit設定の単元を開く"><img src="talk-lessons/assets/git-repository-2.gif" width="640" height="328" loading="lazy" decoding="async" alt="フォルダとGit設定の図解：練習SB3→Git有効のフォルダへ保存→開き直し・履歴は空"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
@@ -525,7 +415,7 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
         <ol hidden><li>練習SB3</li><li>Git有効のフォルダへ保存</li><li>開き直し・履歴は空</li></ol>
         <div class="git-links">
             <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-repository-4.0.sb3" data-tutorial-project="work/git-repository-4.0.sb3" target="_blank" rel="noopener">単元01を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-01" aria-label="単元01の説明を読む">説明を読む</a>
+            <a class="git-details" href="talk-lessons/local.html#chapter-01" aria-label="単元01の説明を読む">説明を読む</a>
         </div>
     </li>
 <li class="git-card" data-scene="save">
@@ -536,7 +426,7 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
         <ol hidden><li>ブロックの数値を編集</li><li>変更をファイルに書き込む</li><li>「保存のコミット」で記録</li></ol>
         <div class="git-links">
             <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-snapshot-4.0.sb3" data-tutorial-project="work/git-snapshot-4.0.sb3" target="_blank" rel="noopener">単元02を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-02" aria-label="単元02の説明を読む">説明を読む</a>
+            <a class="git-details" href="talk-lessons/local.html#chapter-02" aria-label="単元02の説明を読む">説明を読む</a>
         </div>
     </li>
 <li class="git-card" data-scene="compare">
@@ -547,7 +437,7 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
         <ol hidden><li>個数は6のまま</li><li>間隔を60から50へ</li><li>背景の変更も別に確認</li></ol>
         <div class="git-links">
             <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-diff-4.0.sb3" data-tutorial-project="work/git-diff-4.0.sb3" target="_blank" rel="noopener">単元03を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-03" aria-label="単元03の説明を読む">説明を読む</a>
+            <a class="git-details" href="talk-lessons/local.html#chapter-03" aria-label="単元03の説明を読む">説明を読む</a>
         </div>
     </li>
 <li class="git-card" data-scene="select">
@@ -558,7 +448,7 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
         <ol hidden><li>変更の一覧を開く</li><li>コードだけを選ぶ</li><li>背景案を残して1件を記録</li></ol>
         <div class="git-links">
             <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-stage-4.0.sb3" data-tutorial-project="work/git-stage-4.0.sb3" target="_blank" rel="noopener">単元04を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-04" aria-label="単元04の説明を読む">説明を読む</a>
+            <a class="git-details" href="talk-lessons/local.html#chapter-04" aria-label="単元04の説明を読む">説明を読む</a>
         </div>
     </li>
 <li class="git-card" data-scene="history-2">
@@ -569,7 +459,7 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
         <ol hidden><li>履歴でBを選ぶ</li><li>Bを別画面で実行</li><li>作業中のCは維持</li></ol>
         <div class="git-links">
             <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-history-4.0.sb3" data-tutorial-project="work/git-history-4.0.sb3" target="_blank" rel="noopener">単元05を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-05" aria-label="単元05の説明を読む">説明を読む</a>
+            <a class="git-details" href="talk-lessons/local.html#chapter-05" aria-label="単元05の説明を読む">説明を読む</a>
         </div>
     </li>
 <li class="git-card" data-scene="history-intro-2">
@@ -580,7 +470,7 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
         <ol hidden><li>Aを別画面で開く</li><li>復元対象を確認</li><li>Rを記録・再読込</li></ol>
         <div class="git-links">
             <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-history-intro-4.0.sb3" data-tutorial-project="work/git-history-intro-4.0.sb3" target="_blank" rel="noopener">単元06を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-06" aria-label="単元06の説明を読む">説明を読む</a>
+            <a class="git-details" href="talk-lessons/local.html#chapter-06" aria-label="単元06の説明を読む">説明を読む</a>
         </div>
     </li>
 <li class="git-card" data-scene="recovery-2">
@@ -591,7 +481,7 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
         <ol hidden><li>対象差分を読む</li><li>復元してコミット</li><li>Rを再読込</li></ol>
         <div class="git-links">
             <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-recovery-4.0.sb3" data-tutorial-project="work/git-recovery-4.0.sb3" target="_blank" rel="noopener">単元07を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-07" aria-label="単元07の説明を読む">説明を読む</a>
+            <a class="git-details" href="talk-lessons/local.html#chapter-07" aria-label="単元07の説明を読む">説明を読む</a>
         </div>
     </li>
 <li class="git-card" data-scene="switch">
@@ -602,7 +492,7 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
         <ol hidden><li>main では間隔60</li><li>試作用のブランチを選ぶ</li><li>試作の版では間隔50</li></ol>
         <div class="git-links">
             <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-branch-4.0.sb3" data-tutorial-project="work/git-branch-4.0.sb3" target="_blank" rel="noopener">単元08を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-08" aria-label="単元08の説明を読む">説明を読む</a>
+            <a class="git-details" href="talk-lessons/local.html#chapter-08" aria-label="単元08の説明を読む">説明を読む</a>
         </div>
     </li>
 <li class="git-card" data-scene="inspect">
@@ -613,7 +503,7 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
         <ol hidden><li>Eは説明を追加、間隔60</li><li>Dは6個、間隔50</li><li>Mは説明あり、6個・間隔50</li></ol>
         <div class="git-links">
             <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-merge-4.0.sb3" data-tutorial-project="work/git-merge-4.0.sb3" target="_blank" rel="noopener">単元09を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-09" aria-label="単元09の説明を読む">説明を読む</a>
+            <a class="git-details" href="talk-lessons/local.html#chapter-09" aria-label="単元09の説明を読む">説明を読む</a>
         </div>
     </li>
 <li class="git-card" data-scene="conflict-2">
@@ -624,65 +514,10 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
         <ol hidden><li>競合状態を読む</li><li>内容を相談・修正</li><li>保存・記録・実行</li></ol>
         <div class="git-links">
             <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-conflict-4.0.sb3" data-tutorial-project="work/git-conflict-4.0.sb3" target="_blank" rel="noopener">単元10を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-10" aria-label="単元10の説明を読む">説明を読む</a>
-        </div>
-    </li>
-<li class="git-card" data-scene="clone-2">
-        <div class="git-sub"><span class="git-number">11</span>Git</div>
-        <h3>リモートを開く</h3>
-        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-clone-4.0.sb3" data-tutorial-project="work/git-clone-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="リモートを開くの単元を開く"><img src="talk-lessons/assets/git-clone-2.gif" width="640" height="328" loading="lazy" decoding="async" alt="リモートを開くの図解：練習用URL→保存先を選択→履歴と作品を確認"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
-        <p>接続可能な環境で練習用リポジトリを開きます。</p>
-        <ol hidden><li>練習用URL</li><li>保存先を選択</li><li>履歴と作品を確認</li></ol>
-        <div class="git-links">
-            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-clone-4.0.sb3" data-tutorial-project="work/git-clone-4.0.sb3" target="_blank" rel="noopener">単元11を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-11" aria-label="単元11の説明を読む">説明を読む</a>
-        </div>
-    </li>
-<li class="git-card" data-scene="publish">
-        <div class="git-sub"><span class="git-number">12</span>Git</div>
-        <h3>GitHub へ送る</h3>
-        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-remote-4.0.sb3" data-tutorial-project="work/git-remote-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="GitHub へ送るの単元を開く"><img src="talk-lessons/assets/git-publish.gif" width="640" height="328" loading="lazy" decoding="async" alt="GitHub へ送るの図解：送信する版 B を確認→送り先のブランチを確認→両方のブランチが B を指す"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
-        <p>Git パネルで送信先のリポジトリとブランチを確かめ、未送信の版を送ります。</p>
-        <ol hidden><li>送信する版 B を確認</li><li>送り先のブランチを確認</li><li>両方のブランチが B を指す</li></ol>
-        <div class="git-links">
-            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-remote-4.0.sb3" data-tutorial-project="work/git-remote-4.0.sb3" target="_blank" rel="noopener">単元12を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-12" aria-label="単元12の説明を読む">説明を読む</a>
-        </div>
-    </li>
-<li class="git-card" data-scene="pr-review-2">
-        <div class="git-sub"><span class="git-number">13</span>Git</div>
-        <h3>PRの変更を読む</h3>
-        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-pr-review-4.0.sb3" data-tutorial-project="work/git-pr-review-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="PRの変更を読むの単元を開く"><img src="talk-lessons/assets/git-pr-review-2.gif" width="640" height="328" loading="lazy" decoding="async" alt="PRの変更を読むの図解：ブロックの差分→素材と実行結果→コメント・再確認"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
-        <p>コードだけでなく素材・動作も確認してコメントします。</p>
-        <ol hidden><li>ブロックの差分</li><li>素材と実行結果</li><li>コメント・再確認</li></ol>
-        <div class="git-links">
-            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-pr-review-4.0.sb3" data-tutorial-project="work/git-pr-review-4.0.sb3" target="_blank" rel="noopener">単元13を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-13" aria-label="単元13の説明を読む">説明を読む</a>
-        </div>
-    </li>
-<li class="git-card" data-scene="pr-merge-2">
-        <div class="git-sub"><span class="git-number">14</span>Git</div>
-        <h3>マージ後の再読込</h3>
-        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-pr-merge-4.0.sb3" data-tutorial-project="work/git-pr-merge-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="マージ後の再読込の単元を開く"><img src="talk-lessons/assets/git-pr-merge-2.gif" width="640" height="328" loading="lazy" decoding="async" alt="マージ後の再読込の図解：GitHub main更新→手元mainをpull→作品を再読込"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
-        <p>統合後は手元を同期して、作品を読み直します。</p>
-        <ol hidden><li>GitHub main更新</li><li>手元mainをpull</li><li>作品を再読込</li></ol>
-        <div class="git-links">
-            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-pr-merge-4.0.sb3" data-tutorial-project="work/git-pr-merge-4.0.sb3" target="_blank" rel="noopener">単元14を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-14" aria-label="単元14の説明を読む">説明を読む</a>
-        </div>
-    </li>
-<li class="git-card" data-scene="publish-safely-2">
-        <div class="git-sub"><span class="git-number">15</span>Git</div>
-        <h3>公開前に確認</h3>
-        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-publish-safely-4.0.sb3" data-tutorial-project="work/git-publish-safely-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="公開前に確認の単元を開く"><img src="talk-lessons/assets/git-publish-safely-2.gif" width="640" height="328" loading="lazy" decoding="async" alt="公開前に確認の図解：送信先と作者→秘密・素材・履歴→接続と公開を判断"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
-        <p>作者と接続先、共有する内容を確認して判断します。</p>
-        <ol hidden><li>送信先と作者</li><li>秘密・素材・履歴</li><li>接続と公開を判断</li></ol>
-        <div class="git-links">
-            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-publish-safely-4.0.sb3" data-tutorial-project="work/git-publish-safely-4.0.sb3" target="_blank" rel="noopener">単元15を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-15" aria-label="単元15の説明を読む">説明を読む</a>
+            <a class="git-details" href="talk-lessons/local.html#chapter-10" aria-label="単元10の説明を読む">説明を読む</a>
         </div>
     </li></ul>
-<ul id="git-panel-3" class="git-grid" aria-label="FAQ"><li class="git-card" data-scene="repository-3">
+<ul id="git-index-panel-3" class="git-grid" aria-label="FAQ"><li class="git-card" data-scene="repository-3">
         <div class="git-sub"><span class="git-number">01</span>Git</div>
         <h3>GitHubは必須？</h3>
         <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-repository-4.0.sb3" data-tutorial-project="work/git-repository-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="GitHubは必須？の単元を開く"><img src="talk-lessons/assets/git-repository-3.gif" width="640" height="328" loading="lazy" decoding="async" alt="GitHubは必須？の図解：端末内の作品→ローカルGit→接続なしで学習"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
@@ -690,7 +525,7 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
         <ol hidden><li>端末内の作品</li><li>ローカルGit</li><li>接続なしで学習</li></ol>
         <div class="git-links">
             <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-repository-4.0.sb3" data-tutorial-project="work/git-repository-4.0.sb3" target="_blank" rel="noopener">単元01を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-01" aria-label="単元01の説明を読む">説明を読む</a>
+            <a class="git-details" href="talk-lessons/local.html#chapter-01" aria-label="単元01の説明を読む">説明を読む</a>
         </div>
     </li>
 <li class="git-card" data-scene="alone">
@@ -701,7 +536,7 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
         <ol hidden><li>保存したファイルは手元だけ</li><li>コミットもまだ手元だけ</li><li>push で初めて共有</li></ol>
         <div class="git-links">
             <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-snapshot-4.0.sb3" data-tutorial-project="work/git-snapshot-4.0.sb3" target="_blank" rel="noopener">単元02を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-02" aria-label="単元02の説明を読む">説明を読む</a>
+            <a class="git-details" href="talk-lessons/local.html#chapter-02" aria-label="単元02の説明を読む">説明を読む</a>
         </div>
     </li>
 <li class="git-card" data-scene="score">
@@ -712,7 +547,7 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
         <ol hidden><li>星を2個集めた</li><li>もう1つ集めて 3/5</li><li>最大数を6にして 3/6</li></ol>
         <div class="git-links">
             <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-diff-4.0.sb3" data-tutorial-project="work/git-diff-4.0.sb3" target="_blank" rel="noopener">単元03を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-03" aria-label="単元03の説明を読む">説明を読む</a>
+            <a class="git-details" href="talk-lessons/local.html#chapter-03" aria-label="単元03の説明を読む">説明を読む</a>
         </div>
     </li>
 <li class="git-card" data-scene="omit">
@@ -723,7 +558,7 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
         <ol hidden><li>背景はまだ描きかけ</li><li>背景を選ばずに記録</li><li>背景の編集を続けられる</li></ol>
         <div class="git-links">
             <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-stage-4.0.sb3" data-tutorial-project="work/git-stage-4.0.sb3" target="_blank" rel="noopener">単元04を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-04" aria-label="単元04の説明を読む">説明を読む</a>
+            <a class="git-details" href="talk-lessons/local.html#chapter-04" aria-label="単元04の説明を読む">説明を読む</a>
         </div>
     </li>
 <li class="git-card" data-scene="history-3">
@@ -734,7 +569,7 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
         <ol hidden><li>現在のC</li><li>過去のBを閲覧</li><li>現在はCのまま</li></ol>
         <div class="git-links">
             <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-history-4.0.sb3" data-tutorial-project="work/git-history-4.0.sb3" target="_blank" rel="noopener">単元05を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-05" aria-label="単元05の説明を読む">説明を読む</a>
+            <a class="git-details" href="talk-lessons/local.html#chapter-05" aria-label="単元05の説明を読む">説明を読む</a>
         </div>
     </li>
 <li class="git-card" data-scene="history-intro-3">
@@ -745,7 +580,7 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
         <ol hidden><li>A→B→C</li><li>Aを復元</li><li>A→B→C→R</li></ol>
         <div class="git-links">
             <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-history-intro-4.0.sb3" data-tutorial-project="work/git-history-intro-4.0.sb3" target="_blank" rel="noopener">単元06を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-06" aria-label="単元06の説明を読む">説明を読む</a>
+            <a class="git-details" href="talk-lessons/local.html#chapter-06" aria-label="単元06の説明を読む">説明を読む</a>
         </div>
     </li>
 <li class="git-card" data-scene="recovery-3">
@@ -756,7 +591,7 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
         <ol hidden><li>A→B→C</li><li>Bと同じ内容へ</li><li>A→B→C→R</li></ol>
         <div class="git-links">
             <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-recovery-4.0.sb3" data-tutorial-project="work/git-recovery-4.0.sb3" target="_blank" rel="noopener">単元07を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-07" aria-label="単元07の説明を読む">説明を読む</a>
+            <a class="git-details" href="talk-lessons/local.html#chapter-07" aria-label="単元07の説明を読む">説明を読む</a>
         </div>
     </li>
 <li class="git-card" data-scene="safe">
@@ -767,7 +602,7 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
         <ol hidden><li>Bは6個・間隔60</li><li>試作Dは6個・間隔50</li><li>mainに戻ると6個・間隔60</li></ol>
         <div class="git-links">
             <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-branch-4.0.sb3" data-tutorial-project="work/git-branch-4.0.sb3" target="_blank" rel="noopener">単元08を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-08" aria-label="単元08の説明を読む">説明を読む</a>
+            <a class="git-details" href="talk-lessons/local.html#chapter-08" aria-label="単元08の説明を読む">説明を読む</a>
         </div>
     </li>
 <li class="git-card" data-scene="merge-direction">
@@ -778,7 +613,7 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
         <ol hidden><li>mainとexperiment</li><li>mainに取り込む</li><li>mainが進む</li></ol>
         <div class="git-links">
             <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-merge-4.0.sb3" data-tutorial-project="work/git-merge-4.0.sb3" target="_blank" rel="noopener">単元09を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-09" aria-label="単元09の説明を読む">説明を読む</a>
+            <a class="git-details" href="talk-lessons/local.html#chapter-09" aria-label="単元09の説明を読む">説明を読む</a>
         </div>
     </li>
 <li class="git-card" data-scene="conflict-3">
@@ -789,62 +624,7 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
         <ol hidden><li>競合の印</li><li>印を解消</li><li>動作も確認</li></ol>
         <div class="git-links">
             <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-conflict-4.0.sb3" data-tutorial-project="work/git-conflict-4.0.sb3" target="_blank" rel="noopener">単元10を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-10" aria-label="単元10の説明を読む">説明を読む</a>
-        </div>
-    </li>
-<li class="git-card" data-scene="clone-3">
-        <div class="git-sub"><span class="git-number">11</span>Git</div>
-        <h3>SB3取得とclone</h3>
-        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-clone-4.0.sb3" data-tutorial-project="work/git-clone-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="SB3取得とcloneの単元を開く"><img src="talk-lessons/assets/git-clone-3.gif" width="640" height="328" loading="lazy" decoding="async" alt="SB3取得とcloneの図解：SB3だけ取得→cloneは履歴も→別々に作業できる"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
-        <p>cloneでは作品の履歴も取得できます。</p>
-        <ol hidden><li>SB3だけ取得</li><li>cloneは履歴も</li><li>別々に作業できる</li></ol>
-        <div class="git-links">
-            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-clone-4.0.sb3" data-tutorial-project="work/git-clone-4.0.sb3" target="_blank" rel="noopener">単元11を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-11" aria-label="単元11の説明を読む">説明を読む</a>
-        </div>
-    </li>
-<li class="git-card" data-scene="old">
-        <div class="git-sub"><span class="git-number">12</span>Git</div>
-        <h3>仲間の画面が古いのはなぜ？</h3>
-        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-remote-4.0.sb3" data-tutorial-project="work/git-remote-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="仲間の画面が古いのはなぜ？の単元を開く"><img src="talk-lessons/assets/git-old.gif" width="640" height="328" loading="lazy" decoding="async" alt="仲間の画面が古いのはなぜ？の図解：GitHub は B、仲間は A→fetch で B を見つける→pull で B を取り込む"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
-        <p>送信後も仲間の手元のブランチはそのままです。同じブランチを選び、新しい版を取り込みます。</p>
-        <ol hidden><li>GitHub は B、仲間は A</li><li>fetch で B を見つける</li><li>pull で B を取り込む</li></ol>
-        <div class="git-links">
-            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-remote-4.0.sb3" data-tutorial-project="work/git-remote-4.0.sb3" target="_blank" rel="noopener">単元12を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-12" aria-label="単元12の説明を読む">説明を読む</a>
-        </div>
-    </li>
-<li class="git-card" data-scene="pr-review-3">
-        <div class="git-sub"><span class="git-number">13</span>Git</div>
-        <h3>AIの変更もレビュー？</h3>
-        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-pr-review-4.0.sb3" data-tutorial-project="work/git-pr-review-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="AIの変更もレビュー？の単元を開く"><img src="talk-lessons/assets/git-pr-review-3.gif" width="640" height="328" loading="lazy" decoding="async" alt="AIの変更もレビュー？の図解：AIが変更→意図と差分を読む→動作を確認"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
-        <p>AIが作成した変更も人が確認します。</p>
-        <ol hidden><li>AIが変更</li><li>意図と差分を読む</li><li>動作を確認</li></ol>
-        <div class="git-links">
-            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-pr-review-4.0.sb3" data-tutorial-project="work/git-pr-review-4.0.sb3" target="_blank" rel="noopener">単元13を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-13" aria-label="単元13の説明を読む">説明を読む</a>
-        </div>
-    </li>
-<li class="git-card" data-scene="pr-merge-3">
-        <div class="git-sub"><span class="git-number">14</span>Git</div>
-        <h3>マージ済みなのに古い？</h3>
-        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-pr-merge-4.0.sb3" data-tutorial-project="work/git-pr-merge-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="マージ済みなのに古い？の単元を開く"><img src="talk-lessons/assets/git-pr-merge-3.gif" width="640" height="328" loading="lazy" decoding="async" alt="マージ済みなのに古い？の図解：共有先は新しい→手元は古い→同期・実行確認"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
-        <p>共有先と手元、表示中の版は別々の状態です。</p>
-        <ol hidden><li>共有先は新しい</li><li>手元は古い</li><li>同期・実行確認</li></ol>
-        <div class="git-links">
-            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-pr-merge-4.0.sb3" data-tutorial-project="work/git-pr-merge-4.0.sb3" target="_blank" rel="noopener">単元14を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-14" aria-label="単元14の説明を読む">説明を読む</a>
-        </div>
-    </li>
-<li class="git-card" data-scene="publish-safely-3">
-        <div class="git-sub"><span class="git-number">15</span>Git</div>
-        <h3>秘密を消したら安全？</h3>
-        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-publish-safely-4.0.sb3" data-tutorial-project="work/git-publish-safely-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="秘密を消したら安全？の単元を開く"><img src="talk-lessons/assets/git-publish-safely-3.gif" width="640" height="328" loading="lazy" decoding="async" alt="秘密を消したら安全？の図解：履歴に秘密→今のファイルを削除→履歴には残る"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
-        <p>現在のファイルを消しても過去の秘密は残ります。</p>
-        <ol hidden><li>履歴に秘密</li><li>今のファイルを削除</li><li>履歴には残る</li></ol>
-        <div class="git-links">
-            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-publish-safely-4.0.sb3" data-tutorial-project="work/git-publish-safely-4.0.sb3" target="_blank" rel="noopener">単元15を開く ↗</a>
-            <a class="git-details" href="talk-lessons/index.html#chapter-15" aria-label="単元15の説明を読む">説明を読む</a>
+            <a class="git-details" href="talk-lessons/local.html#chapter-10" aria-label="単元10の説明を読む">説明を読む</a>
         </div>
     </li></ul>
     </section>
@@ -886,9 +666,444 @@ article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12
     window.addEventListener('pageshow', route);
     root.classList.add('ready');
     route();
-})();</script><!-- talk-index:end -->
+})();</script></section><section aria-label="Git講座 後編：GitHubで共同制作を学ぶ"><h2><a href="github.html">Git講座 後編：GitHubで共同制作を学ぶ</a></h2><p>第11〜15単元。GitHubアカウント作成済みで、許可された練習リポジトリを使えることが実践受講の条件です。</p><style>/* SPDX-License-Identifier: MPL-2.0 */
+/* Use the same frame on the course home and the conversation index. */
+body:has(main .git-index) {
+    background: var(--page, #edf3fb);
+    color: var(--ink, #242e49);
+    font: 16px/1.8 system-ui, sans-serif;
+}
+main:has(.git-index) {
+    box-sizing: content-box;
+    max-width: 850px;
+    margin: auto;
+    padding: clamp(16px, 4vw, 40px);
+}
+main:has(.git-index) > [data-guide-up] a {
+    color: var(--link, #3f399e);
+    text-underline-offset: .2em;
+}
+main:has(.git-index) > header {
+    text-align: center;
+    text-wrap: balance;
+    background: url("talk-lessons/assets/pura-explain.svg") left center no-repeat,
+        url("talk-lessons/assets/moko-think.svg") right center no-repeat;
+    background-size: clamp(60px,10vw,100px) auto;
+    padding: .65rem clamp(62px,10vw,112px);
+    box-sizing: border-box;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+}
+main:has(.git-index) > header .series { display: none }
+main:has(.git-index) > header h1 { margin: .2em 0; font-size: clamp(1.16rem,3vw,1.75rem); line-height: 1.4 }
+main:has(.git-index) > header p,
+main:has(.git-index) > header + nav { margin: .35rem 0; text-align: center; font-size: .96rem }
+@media (max-width: 620px) {
+    main:has(.git-index) > header {
+        background-size: 42px auto;
+        background-position: left 10px, right 10px;
+        padding: .55rem 46px;
+    }
+    main:has(.git-index) > header p { margin: .8em -46px 0 }
+}
+
+article:target, .unit:target { outline: 2px solid #7956d8; scroll-margin-top: 12px; }
+
+.git-index {
+    --purple: #5937a6;
+    --soft: #efeaff;
+    --border: #d2daea;
+    --text: #233753;
+    --second: #535e78;
+    --surface: #fff;
+    --plot: #f6f7fd;
+    border: 0;
+    background: transparent;
+    margin: 1.2rem auto 2rem;
+    padding: 0;
+    color: var(--text);
+    line-height: 1.55;
+    scroll-margin-top: 12px;
+}
+.git-index *, .git-index *::before, .git-index *::after { box-sizing: border-box; }
+.git-index button {
+    background: none;
+    border: 0;
+    color: var(--purple);
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+    padding: 0;
+}
+.git-index button:focus-visible, .git-index a:focus-visible, .git-routes label:has(:focus-visible) {
+    outline: 3px solid var(--purple);
+    outline-offset: 3px;
+}
+.git-icon { display: block; width: 20px; height: 20px; flex: none; }
+.git-toolbar, .git-sub, .git-links, .git-routes label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.git-key { color: var(--second); font-size: 13px; margin-left: 6px; }
+.git-toolbar { flex-wrap: wrap; margin-bottom: 12px; }
+.git-toolbar h2 { font-size: 1.4rem; margin: 0; line-height: 1.35; }
+.git-routes {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    gap: 6px;
+    padding: 0;
+    margin: 0 0 18px;
+    border: 0;
+    min-width: 0;
+}
+.git-routes label {
+    position: relative;
+    cursor: pointer;
+    border-radius: 10px;
+    padding: .48rem .3rem;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--second);
+}
+.git-routes input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.git-routes label:hover { background: var(--soft); }
+.git-routes label:has(:checked) {
+    background: var(--purple);
+    color: var(--surface);
+}
+.git-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(min(100%,345px),1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.git-grid[hidden], .git-index:not(.ready) .git-routes { display: none; }
+.git-index:not(.ready) .git-grid::before { content: attr(aria-label); grid-column: 1 / -1; font-weight: bold; margin-top: 12px; }
+.git-card {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(10px,2vw,18px);
+    min-width: 0;
+    margin: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 3px 8px #26345207;
+}
+.git-sub { font-size: .82rem; font-weight: 650; color: var(--second); }
+.git-number { font-variant-numeric: tabular-nums; padding: .15em .55em; border-radius: 7px; color: var(--purple); background: var(--soft); }
+.git-card h3 { font-size: 1.11rem; margin: .4rem 0 .75rem; line-height: 1.4; }
+.git-card p { margin: .75em 0 1em; font-size: .96rem; }
+.git-links { margin-top: auto; padding-top: .8rem; border-top: 1px solid var(--border); flex-wrap: wrap; justify-content: space-between; }
+.git-index .git-card a { margin: 0; padding: 0; background: transparent; }
+.git-index .git-card .git-open { color: var(--purple); text-decoration: none; font-weight: 700; font-size: .95rem; }
+.git-details { color: var(--second); font-size: .9rem; text-underline-offset: .2em; }
+.git-index .git-card a:hover { text-decoration: underline; }
+.git-card .git-gif { display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+.git-gif img { display: block; width: 100%; height: auto; }
+.git-gif:hover { border-color: var(--purple); box-shadow: 0 0 0 1px var(--purple); }
+@media (max-width: 790px) {
+    .git-routes { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 4px; }
+    .git-routes label { padding: 10px 2px; font-size: 14px; gap: 5px; }
+    .git-key { order: 1; flex-basis: 100%; margin: 0; }
+}
+@media (max-width: 415px) {
+    .git-routes label { font-size: clamp(12px, 3.45vw, 14px); }
+    .git-routes .git-icon { width: 16px; }
+}
+@media (prefers-color-scheme: dark) {
+    body:has(main .git-index) { background: #172037; color: #edf2ff; }
+    main { --card: #222e47; --line: #435371; --link: #cabaff; }
+    main article, main a[data-project] { background: #222e47; border-color: #435371; }
+    main a { color: #cabaff; }
+    .git-routes label:has(:checked) { color: #222e47; }
+    .git-index { --text: #f4f6ff; --second: #ccd3eb; --border: #465676; --purple: #c4afff; --surface: #222e47; --soft: #3e386b; }
+}
+
+.git-card .git-gif[hidden], .git-gif canvas { display: none; }
+.git-card ol { margin: 0 0 12px; padding-left: 1.6em; font-size: .9rem; }
+@media (prefers-reduced-motion: reduce) {
+    .git-gif { position: relative; }
+    .git-gif img { visibility: hidden; }
+    .git-gif canvas { display: block; position: absolute; inset: 0; width: 100%; height: auto; }
+    .git-index:not(.ready) .git-card ol[hidden] { display: block; }
+}
+</style>
+    <section class="git-index" id="git-index-github" aria-labelledby="git-index-github-heading">
+        <div class="git-toolbar">
+            <h2 id="git-index-github-heading">後編の動く図解目次（11〜15）</h2>
+            <span class="git-key">図の A や B は、作品を記録した版です。</span>
+        </div>
+        <fieldset class="git-routes" aria-label="どこから学ぶ？"><label><input type="radio" name="git-index-github-route" aria-controls="git-index-github-panel-0" checked><svg class="git-icon branch" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="6" cy="19" r="2.6"/><path d="M6 8v8m0-1c0-5 12-1 12-6"/></svg>Gitの機能</label><label><input type="radio" name="git-index-github-route" aria-controls="git-index-github-panel-1" ><svg class="git-icon book" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Git・GitHubの用語</label><label><input type="radio" name="git-index-github-route" aria-controls="git-index-github-panel-2" ><svg class="git-icon panel" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M9 9v11m4-7h5m-5 3h3"/></svg>Plus Editorの機能</label><label><input type="radio" name="git-index-github-route" aria-controls="git-index-github-panel-3" ><svg class="git-icon question" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9 9c0-4 6-4 6 0 0 2.7-3 2-3 5m0 3h.01"/></svg>FAQ</label></fieldset>
+        <ul id="git-index-github-panel-0" class="git-grid" aria-label="Gitの機能"><li class="git-card" data-scene="clone-0">
+        <div class="git-sub"><span class="git-number">11</span>Git</div>
+        <h3>別々の作業コピー</h3>
+        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-clone-4.0.sb3" data-tutorial-project="work/git-clone-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="別々の作業コピーの単元を開く"><img src="talk-lessons/assets/git-clone-0.gif" width="640" height="328" loading="lazy" decoding="async" alt="別々の作業コピーの図解：共有先B→プラがclone→モコもclone"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
+        <p>二人が共有リポジトリから独立した作業コピーを取得します。</p>
+        <ol hidden><li>共有先B</li><li>プラがclone</li><li>モコもclone</li></ol>
+        <div class="git-links">
+            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-clone-4.0.sb3" data-tutorial-project="work/git-clone-4.0.sb3" target="_blank" rel="noopener">単元11を開く ↗</a>
+            <a class="git-details" href="talk-lessons/github.html#chapter-11" aria-label="単元11の説明を読む">説明を読む</a>
+        </div>
+    </li>
+<li class="git-card" data-scene="send">
+        <div class="git-sub"><span class="git-number">12</span>Git</div>
+        <h3>GitHub と共有する</h3>
+        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-remote-4.0.sb3" data-tutorial-project="work/git-remote-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="GitHub と共有するの単元を開く"><img src="talk-lessons/assets/git-send.gif" width="640" height="328" loading="lazy" decoding="async" alt="GitHub と共有するの図解：手元にだけ新しい版 B→B を GitHub に送信→仲間が B を取り込む"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
+        <p>手元のコミットを送信すると、仲間がその版を GitHub から取得できます。</p>
+        <ol hidden><li>手元にだけ新しい版 B</li><li>B を GitHub に送信</li><li>仲間が B を取り込む</li></ol>
+        <div class="git-links">
+            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-remote-4.0.sb3" data-tutorial-project="work/git-remote-4.0.sb3" target="_blank" rel="noopener">単元12を開く ↗</a>
+            <a class="git-details" href="talk-lessons/github.html#chapter-12" aria-label="単元12の説明を読む">説明を読む</a>
+        </div>
+    </li>
+<li class="git-card" data-scene="pr-review-0">
+        <div class="git-sub"><span class="git-number">13</span>Git</div>
+        <h3>変更を提案して相談</h3>
+        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-pr-review-4.0.sb3" data-tutorial-project="work/git-pr-review-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="変更を提案して相談の単元を開く"><img src="talk-lessons/assets/git-pr-review-0.gif" width="640" height="328" loading="lazy" decoding="async" alt="変更を提案して相談の図解：作業ブランチ→PRで提案→相手がレビュー"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
+        <p>取り込みを提案し、相手が差分や動作を確認します。</p>
+        <ol hidden><li>作業ブランチ</li><li>PRで提案</li><li>相手がレビュー</li></ol>
+        <div class="git-links">
+            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-pr-review-4.0.sb3" data-tutorial-project="work/git-pr-review-4.0.sb3" target="_blank" rel="noopener">単元13を開く ↗</a>
+            <a class="git-details" href="talk-lessons/github.html#chapter-13" aria-label="単元13の説明を読む">説明を読む</a>
+        </div>
+    </li>
+<li class="git-card" data-scene="pr-merge-0">
+        <div class="git-sub"><span class="git-number">14</span>Git</div>
+        <h3>確認して変更を統合</h3>
+        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-pr-merge-4.0.sb3" data-tutorial-project="work/git-pr-merge-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="確認して変更を統合の単元を開く"><img src="talk-lessons/assets/git-pr-merge-0.gif" width="640" height="328" loading="lazy" decoding="async" alt="確認して変更を統合の図解：レビュー完了→必要なCIを確認→マージ・同期"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
+        <p>レビューと検査結果を確かめ、統合後の版を取り込みます。</p>
+        <ol hidden><li>レビュー完了</li><li>必要なCIを確認</li><li>マージ・同期</li></ol>
+        <div class="git-links">
+            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-pr-merge-4.0.sb3" data-tutorial-project="work/git-pr-merge-4.0.sb3" target="_blank" rel="noopener">単元14を開く ↗</a>
+            <a class="git-details" href="talk-lessons/github.html#chapter-14" aria-label="単元14の説明を読む">説明を読む</a>
+        </div>
+    </li>
+<li class="git-card" data-scene="publish-safely-0">
+        <div class="git-sub"><span class="git-number">15</span>Git</div>
+        <h3>安全な公開</h3>
+        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-publish-safely-4.0.sb3" data-tutorial-project="work/git-publish-safely-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="安全な公開の単元を開く"><img src="talk-lessons/assets/git-publish-safely-0.gif" width="640" height="328" loading="lazy" decoding="async" alt="安全な公開の図解：対象・権限→履歴と素材を検査→許可時のみ公開"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
+        <p>送信先、公開範囲、秘密や素材の条件を公開前に確かめます。</p>
+        <ol hidden><li>対象・権限</li><li>履歴と素材を検査</li><li>許可時のみ公開</li></ol>
+        <div class="git-links">
+            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-publish-safely-4.0.sb3" data-tutorial-project="work/git-publish-safely-4.0.sb3" target="_blank" rel="noopener">単元15を開く ↗</a>
+            <a class="git-details" href="talk-lessons/github.html#chapter-15" aria-label="単元15の説明を読む">説明を読む</a>
+        </div>
+    </li></ul>
+<ul id="git-index-github-panel-1" class="git-grid" aria-label="Git・GitHubの用語"><li class="git-card" data-scene="clone-1">
+        <div class="git-sub"><span class="git-number">11</span>Git</div>
+        <h3>remoteとorigin</h3>
+        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-clone-4.0.sb3" data-tutorial-project="work/git-clone-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="remoteとoriginの単元を開く"><img src="talk-lessons/assets/git-clone-1.gif" width="640" height="328" loading="lazy" decoding="async" alt="remoteとoriginの図解：共有先URL→originと命名→別の手元の履歴"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
+        <p>originは共有先を表すリモート名の慣例です。</p>
+        <ol hidden><li>共有先URL</li><li>originと命名</li><li>別の手元の履歴</li></ol>
+        <div class="git-links">
+            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-clone-4.0.sb3" data-tutorial-project="work/git-clone-4.0.sb3" target="_blank" rel="noopener">単元11を開く ↗</a>
+            <a class="git-details" href="talk-lessons/github.html#chapter-11" aria-label="単元11の説明を読む">説明を読む</a>
+        </div>
+    </li>
+<li class="git-card" data-scene="sync">
+        <div class="git-sub"><span class="git-number">12</span>Git</div>
+        <h3>fetch・pull・push</h3>
+        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-remote-4.0.sb3" data-tutorial-project="work/git-remote-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="fetch・pull・pushの単元を開く"><img src="talk-lessons/assets/git-sync.gif" width="640" height="328" loading="lazy" decoding="async" alt="fetch・pull・pushの図解：fetch で B の情報を取得→pull で B を手元のブランチへ→新しい版 C を push"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
+        <p>fetch は相手の履歴を取得。pull は取得して統合、push は手元の履歴を送信します。</p>
+        <ol hidden><li>fetch で B の情報を取得</li><li>pull で B を手元のブランチへ</li><li>新しい版 C を push</li></ol>
+        <div class="git-links">
+            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-remote-4.0.sb3" data-tutorial-project="work/git-remote-4.0.sb3" target="_blank" rel="noopener">単元12を開く ↗</a>
+            <a class="git-details" href="talk-lessons/github.html#chapter-12" aria-label="単元12の説明を読む">説明を読む</a>
+        </div>
+    </li>
+<li class="git-card" data-scene="pr-review-1">
+        <div class="git-sub"><span class="git-number">13</span>Git</div>
+        <h3>Issue・PR・base/head</h3>
+        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-pr-review-4.0.sb3" data-tutorial-project="work/git-pr-review-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="Issue・PR・base/headの単元を開く"><img src="talk-lessons/assets/git-pr-review-1.gif" width="640" height="328" loading="lazy" decoding="async" alt="Issue・PR・base/headの図解：Issueで課題→headからbaseへ→差分をレビュー"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
+        <p>PRでは提案元と取り込み先を区別して確認します。</p>
+        <ol hidden><li>Issueで課題</li><li>headからbaseへ</li><li>差分をレビュー</li></ol>
+        <div class="git-links">
+            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-pr-review-4.0.sb3" data-tutorial-project="work/git-pr-review-4.0.sb3" target="_blank" rel="noopener">単元13を開く ↗</a>
+            <a class="git-details" href="talk-lessons/github.html#chapter-13" aria-label="単元13の説明を読む">説明を読む</a>
+        </div>
+    </li>
+<li class="git-card" data-scene="pr-merge-1">
+        <div class="git-sub"><span class="git-number">14</span>Git</div>
+        <h3>スカッシュマージ</h3>
+        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-pr-merge-4.0.sb3" data-tutorial-project="work/git-pr-merge-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="スカッシュマージの単元を開く"><img src="talk-lessons/assets/git-pr-merge-1.gif" width="640" height="328" loading="lazy" decoding="async" alt="スカッシュマージの図解：作業に複数記録→変更をまとめる→mainに新しい記録"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
+        <p>スカッシュでは変更を一つの新しいコミットにまとめます。</p>
+        <ol hidden><li>作業に複数記録</li><li>変更をまとめる</li><li>mainに新しい記録</li></ol>
+        <div class="git-links">
+            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-pr-merge-4.0.sb3" data-tutorial-project="work/git-pr-merge-4.0.sb3" target="_blank" rel="noopener">単元14を開く ↗</a>
+            <a class="git-details" href="talk-lessons/github.html#chapter-14" aria-label="単元14の説明を読む">説明を読む</a>
+        </div>
+    </li>
+<li class="git-card" data-scene="publish-safely-1">
+        <div class="git-sub"><span class="git-number">15</span>Git</div>
+        <h3>追跡とgitignore</h3>
+        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-publish-safely-4.0.sb3" data-tutorial-project="work/git-publish-safely-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="追跡とgitignoreの単元を開く"><img src="talk-lessons/assets/git-publish-safely-1.gif" width="640" height="328" loading="lazy" decoding="async" alt="追跡とgitignoreの図解：未追跡メモ→ignoreで除外→既追跡は残る"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
+        <p>gitignoreだけでは既追跡ファイルや過去の記録は消えません。</p>
+        <ol hidden><li>未追跡メモ</li><li>ignoreで除外</li><li>既追跡は残る</li></ol>
+        <div class="git-links">
+            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-publish-safely-4.0.sb3" data-tutorial-project="work/git-publish-safely-4.0.sb3" target="_blank" rel="noopener">単元15を開く ↗</a>
+            <a class="git-details" href="talk-lessons/github.html#chapter-15" aria-label="単元15の説明を読む">説明を読む</a>
+        </div>
+    </li></ul>
+<ul id="git-index-github-panel-2" class="git-grid" aria-label="Plus Editorの機能"><li class="git-card" data-scene="clone-2">
+        <div class="git-sub"><span class="git-number">11</span>Git</div>
+        <h3>リモートを開く</h3>
+        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-clone-4.0.sb3" data-tutorial-project="work/git-clone-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="リモートを開くの単元を開く"><img src="talk-lessons/assets/git-clone-2.gif" width="640" height="328" loading="lazy" decoding="async" alt="リモートを開くの図解：練習用URL→保存先を選択→履歴と作品を確認"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
+        <p>接続可能な環境で練習用リポジトリを開きます。</p>
+        <ol hidden><li>練習用URL</li><li>保存先を選択</li><li>履歴と作品を確認</li></ol>
+        <div class="git-links">
+            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-clone-4.0.sb3" data-tutorial-project="work/git-clone-4.0.sb3" target="_blank" rel="noopener">単元11を開く ↗</a>
+            <a class="git-details" href="talk-lessons/github.html#chapter-11" aria-label="単元11の説明を読む">説明を読む</a>
+        </div>
+    </li>
+<li class="git-card" data-scene="publish">
+        <div class="git-sub"><span class="git-number">12</span>Git</div>
+        <h3>GitHub へ送る</h3>
+        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-remote-4.0.sb3" data-tutorial-project="work/git-remote-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="GitHub へ送るの単元を開く"><img src="talk-lessons/assets/git-publish.gif" width="640" height="328" loading="lazy" decoding="async" alt="GitHub へ送るの図解：送信する版 B を確認→送り先のブランチを確認→両方のブランチが B を指す"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
+        <p>Git パネルで送信先のリポジトリとブランチを確かめ、未送信の版を送ります。</p>
+        <ol hidden><li>送信する版 B を確認</li><li>送り先のブランチを確認</li><li>両方のブランチが B を指す</li></ol>
+        <div class="git-links">
+            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-remote-4.0.sb3" data-tutorial-project="work/git-remote-4.0.sb3" target="_blank" rel="noopener">単元12を開く ↗</a>
+            <a class="git-details" href="talk-lessons/github.html#chapter-12" aria-label="単元12の説明を読む">説明を読む</a>
+        </div>
+    </li>
+<li class="git-card" data-scene="pr-review-2">
+        <div class="git-sub"><span class="git-number">13</span>Git</div>
+        <h3>PRの変更を読む</h3>
+        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-pr-review-4.0.sb3" data-tutorial-project="work/git-pr-review-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="PRの変更を読むの単元を開く"><img src="talk-lessons/assets/git-pr-review-2.gif" width="640" height="328" loading="lazy" decoding="async" alt="PRの変更を読むの図解：ブロックの差分→素材と実行結果→コメント・再確認"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
+        <p>コードだけでなく素材・動作も確認してコメントします。</p>
+        <ol hidden><li>ブロックの差分</li><li>素材と実行結果</li><li>コメント・再確認</li></ol>
+        <div class="git-links">
+            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-pr-review-4.0.sb3" data-tutorial-project="work/git-pr-review-4.0.sb3" target="_blank" rel="noopener">単元13を開く ↗</a>
+            <a class="git-details" href="talk-lessons/github.html#chapter-13" aria-label="単元13の説明を読む">説明を読む</a>
+        </div>
+    </li>
+<li class="git-card" data-scene="pr-merge-2">
+        <div class="git-sub"><span class="git-number">14</span>Git</div>
+        <h3>マージ後の再読込</h3>
+        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-pr-merge-4.0.sb3" data-tutorial-project="work/git-pr-merge-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="マージ後の再読込の単元を開く"><img src="talk-lessons/assets/git-pr-merge-2.gif" width="640" height="328" loading="lazy" decoding="async" alt="マージ後の再読込の図解：GitHub main更新→手元mainをpull→作品を再読込"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
+        <p>統合後は手元を同期して、作品を読み直します。</p>
+        <ol hidden><li>GitHub main更新</li><li>手元mainをpull</li><li>作品を再読込</li></ol>
+        <div class="git-links">
+            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-pr-merge-4.0.sb3" data-tutorial-project="work/git-pr-merge-4.0.sb3" target="_blank" rel="noopener">単元14を開く ↗</a>
+            <a class="git-details" href="talk-lessons/github.html#chapter-14" aria-label="単元14の説明を読む">説明を読む</a>
+        </div>
+    </li>
+<li class="git-card" data-scene="publish-safely-2">
+        <div class="git-sub"><span class="git-number">15</span>Git</div>
+        <h3>公開前に確認</h3>
+        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-publish-safely-4.0.sb3" data-tutorial-project="work/git-publish-safely-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="公開前に確認の単元を開く"><img src="talk-lessons/assets/git-publish-safely-2.gif" width="640" height="328" loading="lazy" decoding="async" alt="公開前に確認の図解：送信先と作者→秘密・素材・履歴→接続と公開を判断"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
+        <p>作者と接続先、共有する内容を確認して判断します。</p>
+        <ol hidden><li>送信先と作者</li><li>秘密・素材・履歴</li><li>接続と公開を判断</li></ol>
+        <div class="git-links">
+            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-publish-safely-4.0.sb3" data-tutorial-project="work/git-publish-safely-4.0.sb3" target="_blank" rel="noopener">単元15を開く ↗</a>
+            <a class="git-details" href="talk-lessons/github.html#chapter-15" aria-label="単元15の説明を読む">説明を読む</a>
+        </div>
+    </li></ul>
+<ul id="git-index-github-panel-3" class="git-grid" aria-label="FAQ"><li class="git-card" data-scene="clone-3">
+        <div class="git-sub"><span class="git-number">11</span>Git</div>
+        <h3>SB3取得とclone</h3>
+        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-clone-4.0.sb3" data-tutorial-project="work/git-clone-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="SB3取得とcloneの単元を開く"><img src="talk-lessons/assets/git-clone-3.gif" width="640" height="328" loading="lazy" decoding="async" alt="SB3取得とcloneの図解：SB3だけ取得→cloneは履歴も→別々に作業できる"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
+        <p>cloneでは作品の履歴も取得できます。</p>
+        <ol hidden><li>SB3だけ取得</li><li>cloneは履歴も</li><li>別々に作業できる</li></ol>
+        <div class="git-links">
+            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-clone-4.0.sb3" data-tutorial-project="work/git-clone-4.0.sb3" target="_blank" rel="noopener">単元11を開く ↗</a>
+            <a class="git-details" href="talk-lessons/github.html#chapter-11" aria-label="単元11の説明を読む">説明を読む</a>
+        </div>
+    </li>
+<li class="git-card" data-scene="old">
+        <div class="git-sub"><span class="git-number">12</span>Git</div>
+        <h3>仲間の画面が古いのはなぜ？</h3>
+        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-remote-4.0.sb3" data-tutorial-project="work/git-remote-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="仲間の画面が古いのはなぜ？の単元を開く"><img src="talk-lessons/assets/git-old.gif" width="640" height="328" loading="lazy" decoding="async" alt="仲間の画面が古いのはなぜ？の図解：GitHub は B、仲間は A→fetch で B を見つける→pull で B を取り込む"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
+        <p>送信後も仲間の手元のブランチはそのままです。同じブランチを選び、新しい版を取り込みます。</p>
+        <ol hidden><li>GitHub は B、仲間は A</li><li>fetch で B を見つける</li><li>pull で B を取り込む</li></ol>
+        <div class="git-links">
+            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-remote-4.0.sb3" data-tutorial-project="work/git-remote-4.0.sb3" target="_blank" rel="noopener">単元12を開く ↗</a>
+            <a class="git-details" href="talk-lessons/github.html#chapter-12" aria-label="単元12の説明を読む">説明を読む</a>
+        </div>
+    </li>
+<li class="git-card" data-scene="pr-review-3">
+        <div class="git-sub"><span class="git-number">13</span>Git</div>
+        <h3>AIの変更もレビュー？</h3>
+        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-pr-review-4.0.sb3" data-tutorial-project="work/git-pr-review-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="AIの変更もレビュー？の単元を開く"><img src="talk-lessons/assets/git-pr-review-3.gif" width="640" height="328" loading="lazy" decoding="async" alt="AIの変更もレビュー？の図解：AIが変更→意図と差分を読む→動作を確認"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
+        <p>AIが作成した変更も人が確認します。</p>
+        <ol hidden><li>AIが変更</li><li>意図と差分を読む</li><li>動作を確認</li></ol>
+        <div class="git-links">
+            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-pr-review-4.0.sb3" data-tutorial-project="work/git-pr-review-4.0.sb3" target="_blank" rel="noopener">単元13を開く ↗</a>
+            <a class="git-details" href="talk-lessons/github.html#chapter-13" aria-label="単元13の説明を読む">説明を読む</a>
+        </div>
+    </li>
+<li class="git-card" data-scene="pr-merge-3">
+        <div class="git-sub"><span class="git-number">14</span>Git</div>
+        <h3>マージ済みなのに古い？</h3>
+        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-pr-merge-4.0.sb3" data-tutorial-project="work/git-pr-merge-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="マージ済みなのに古い？の単元を開く"><img src="talk-lessons/assets/git-pr-merge-3.gif" width="640" height="328" loading="lazy" decoding="async" alt="マージ済みなのに古い？の図解：共有先は新しい→手元は古い→同期・実行確認"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
+        <p>共有先と手元、表示中の版は別々の状態です。</p>
+        <ol hidden><li>共有先は新しい</li><li>手元は古い</li><li>同期・実行確認</li></ol>
+        <div class="git-links">
+            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-pr-merge-4.0.sb3" data-tutorial-project="work/git-pr-merge-4.0.sb3" target="_blank" rel="noopener">単元14を開く ↗</a>
+            <a class="git-details" href="talk-lessons/github.html#chapter-14" aria-label="単元14の説明を読む">説明を読む</a>
+        </div>
+    </li>
+<li class="git-card" data-scene="publish-safely-3">
+        <div class="git-sub"><span class="git-number">15</span>Git</div>
+        <h3>秘密を消したら安全？</h3>
+        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-publish-safely-4.0.sb3" data-tutorial-project="work/git-publish-safely-4.0.sb3" target="_blank" rel="noopener" title="単元を開く" aria-label="秘密を消したら安全？の単元を開く"><img src="talk-lessons/assets/git-publish-safely-3.gif" width="640" height="328" loading="lazy" decoding="async" alt="秘密を消したら安全？の図解：履歴に秘密→今のファイルを削除→履歴には残る"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
+        <p>現在のファイルを消しても過去の秘密は残ります。</p>
+        <ol hidden><li>履歴に秘密</li><li>今のファイルを削除</li><li>履歴には残る</li></ol>
+        <div class="git-links">
+            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-publish-safely-4.0.sb3" data-tutorial-project="work/git-publish-safely-4.0.sb3" target="_blank" rel="noopener">単元15を開く ↗</a>
+            <a class="git-details" href="talk-lessons/github.html#chapter-15" aria-label="単元15の説明を読む">説明を読む</a>
+        </div>
+    </li></ul>
+    </section>
+    <script>(() => {
+    const root = document.currentScript.previousElementSibling;
+    const routes = [...root.querySelectorAll('.git-routes input')];
+    const panels = [...root.querySelectorAll('.git-grid')];
+    const route = () => {
+        const selected = routes.findIndex(radio => radio.checked);
+        panels.forEach((panel, i) => { panel.hidden = i !== selected; });
+    };
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    for (const card of root.querySelectorAll('.git-card')) {
+        const image = card.querySelector('img');
+        const still = card.querySelector('canvas');
+        const link = card.querySelector('.git-gif');
+        const update = () => {
+            const failed = image.complete && !image.naturalWidth;
+            link.hidden = failed;
+            card.querySelector('ol').hidden = !failed && !motion.matches;
+            if (!failed && motion.matches && image.naturalWidth) {
+                still.getContext('2d').drawImage(image, 0, 0);
+            }
+        };
+        image.addEventListener('load', update);
+        image.addEventListener('error', update);
+        motion.addEventListener('change', update);
+        update();
+    }
+    const editor = new URL(location.href).searchParams.get('editor');
+    if (editor && ['localhost','127.0.0.1'].includes(location.hostname)) {
+        for (const link of root.querySelectorAll('.git-details')) {
+            const url = new URL(link.href);
+            url.searchParams.set('editor',editor);
+            link.href = url.href;
+        }
+    }
+    routes.forEach(radio => radio.addEventListener('change', route));
+    window.addEventListener('pageshow', route);
+    root.classList.add('ready');
+    route();
+})();</script></section><!-- talk-index:end -->
 <section id="learning-path"><h2>さらにGitを学ぶ</h2><p><a href="learning-path.html">この教材の特色と、他の教材を組み合わせた学習の道しるべ</a></p></section>
-<!-- talk-toc:start --><section id="contents" aria-labelledby="contents-heading"><h2 id="contents-heading">目次</h2><p>作品はエディターで開くと自動で始まります。ステージをクリックすると次のセリフへ進み、ステージにポインターを置いて Space キーを押すと一時停止と再生を切り替えます。</p><ol class="toc"><li id="repository"><span id="talk-repository"></span><h3><a href="talk-lessons/#chapter-01">Git：Gitって何？ 作品の履歴を作ろう</a></h3><p>Gitの役割を理解し、練習SB3をGit有効の作品フォルダに保存して履歴管理を始める準備をします。</p><p><a data-tutorial-project="work/git-repository-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-repository-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/#chapter-01">会話と解説</a></p></li><li id="snapshot"><span id="talk-snapshot"></span><h3><a href="talk-lessons/#chapter-02">Git：保存とコミットはどう違う？</a></h3><p>未保存の編集、保存済みのファイル、コミット、共有を区別できます。</p><p><a data-tutorial-project="work/git-snapshot-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-snapshot-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/#chapter-02">会話と解説</a></p></li><li id="diff"><span id="talk-diff"></span><h3><a href="talk-lessons/#chapter-03">Git：何が変わったのかな？</a></h3><p>状態一覧と差分、実行結果から意図した変更と余計な変更を見分けられます。</p><p><a data-tutorial-project="work/git-diff-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-diff-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/#chapter-03">会話と解説</a></p></li><li id="stage"><span id="talk-stage"></span><h3><a href="talk-lessons/#chapter-04">Git：意味のある記録を残そう</a></h3><p>必要な変更を選び、一つの目的として説明・検証できる記録を作れます。</p><p><a data-tutorial-project="work/git-stage-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-stage-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/#chapter-04">会話と解説</a></p></li><li id="history"><span id="talk-history"></span><h3><a href="talk-lessons/#chapter-05">Git：昨日のコードを読んでみよう</a></h3><p>履歴から変更の理由を調べ、現在の作品を変えずに過去版を開けます。</p><p><a data-tutorial-project="work/git-history-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-history-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/#chapter-05">会話と解説</a></p></li><li id="history-intro"><span id="talk-history-intro"></span><h3><a href="talk-lessons/#chapter-06">Git：昨日の作品を実行して取り戻そう</a></h3><p>過去の作品を実行し、今の作品を残しながら以前の内容を復元できます。</p><p><a data-tutorial-project="work/git-history-intro-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-history-intro-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/#chapter-06">会話と解説</a></p></li><li id="recovery"><span id="talk-recovery"></span><h3><a href="talk-lessons/#chapter-07">Git：間違えたらどうしよう？ 安全な復元</a></h3><p>変更の状態を調べ、履歴を消さずに適切な回復操作を選べます。</p><p><a data-tutorial-project="work/git-recovery-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-recovery-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/#chapter-07">会話と解説</a></p></li><li id="branch"><span id="talk-branch"></span><h3><a href="talk-lessons/#chapter-08">Git：作品の未来を枝分かれさせよう</a></h3><p>ブランチとHEADの位置を理解し、元の版を保ちながら試作できます。</p><p><a data-tutorial-project="work/git-branch-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-branch-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/#chapter-08">会話と解説</a></p></li><li id="merge"><span id="talk-merge"></span><h3><a href="talk-lessons/#chapter-09">Git：二つの未来を一つにしよう</a></h3><p>マージの向きと統合の結果をコミットグラフから説明できます。</p><p><a data-tutorial-project="work/git-merge-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-merge-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/#chapter-09">会話と解説</a></p></li><li id="conflict"><span id="talk-conflict"></span><h3><a href="talk-lessons/#chapter-10">Git：二つの変更がぶつかった！</a></h3><p>競合した両方の変更を比較し、意図を確認して解消できます。</p><p><a data-tutorial-project="work/git-conflict-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-conflict-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/#chapter-10">会話と解説</a></p></li><li id="clone"><span id="talk-clone"></span><h3><a href="talk-lessons/#chapter-11">Git：離れていても同じ作品を作る</a></h3><p>別々の作業コピーと共有リポジトリの関係を説明できます。</p><p><a data-tutorial-project="work/git-clone-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-clone-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/#chapter-11">会話と解説</a></p></li><li id="remote"><span id="talk-remote"></span><h3><a href="talk-lessons/#chapter-12">Git：仲間に変更を届けよう</a></h3><p>fetch・pull・pushの違いと、手元と共有先の状態を見分けられます。</p><p><a data-tutorial-project="work/git-remote-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-remote-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/#chapter-12">会話と解説</a></p></li><li id="pr-review"><span id="talk-pr-review"></span><h3><a href="talk-lessons/#chapter-13">Git：変更を提案して相談しよう</a></h3><p>PRの目的、差分、素材と動作を確認し、根拠のあるレビューができます。</p><p><a data-tutorial-project="work/git-pr-review-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-pr-review-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/#chapter-13">会話と解説</a></p></li><li id="pr-merge"><span id="talk-pr-merge"></span><h3><a href="talk-lessons/#chapter-14">Git：完成した変更を取り込もう</a></h3><p>レビュー・検査を確認してから統合し、手元に反映した版を検証できます。</p><p><a data-tutorial-project="work/git-pr-merge-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-pr-merge-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/#chapter-14">会話と解説</a></p></li><li id="publish-safely"><span id="talk-publish-safely"></span><h3><a href="talk-lessons/#chapter-15">Git：作品を安全に公開しよう</a></h3><p>共有先・権限・追跡対象・秘密・素材のライセンスを確認できます。</p><p><a data-tutorial-project="work/git-publish-safely-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-publish-safely-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/#chapter-15">会話と解説</a></p></li></ol><p>全単元を続けて見る：<a data-tutorial-project="work/git-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-4.0.sb3">エディターで開く</a></p></section><section id="appendix"><h2>付録</h2><h3>図解　星を6個に増やした変更を、GitHubを通して届ける</h3><p>講座と同じ星集めゲームを例にした図解です。「3/5」の3は集めた星の数、5はコードで決めた最大数です。最大数を6にして「3/6」にすると、どの変更がGitHubを通って仲間に届くのかを、プラとモコが説明します。</p><a data-project="work/git-rally-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-rally-4.0.sb3">図解を再生</a><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="work/git-rally-4.0.sb3" download>作品を保存</a></li><li><a href="work/git-rally-dsl4.zip" download>編集用の台本と素材</a></li></ul></details><p><a href="practice-guide.html">練習環境・短縮コース・確認票</a> · <a href="learning-path.html">他教材との比較・発展学習</a> · <a href="glossary.html">用語索引</a></p></section><!-- talk-toc:end -->
+<!-- talk-toc:start --><section id="contents" aria-labelledby="contents-heading"><h2 id="contents-heading">目次</h2><p>作品はエディターで開くと自動で始まります。ステージをクリックすると次のセリフへ進み、ステージにポインターを置いて Space キーを押すと一時停止と再生を切り替えます。</p><h3>前編（GitHub不要）</h3><ol class="toc"><li id="repository"><span id="talk-repository"></span><h3><a href="talk-lessons/local.html#chapter-01">Git：Gitって何？ 作品の履歴を作ろう</a></h3><p>Gitの役割を理解し、練習SB3をGit有効の作品フォルダに保存して履歴管理を始める準備をします。</p><p><a data-tutorial-project="work/git-repository-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-repository-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/local.html#chapter-01">会話と解説</a></p></li><li id="snapshot"><span id="talk-snapshot"></span><h3><a href="talk-lessons/local.html#chapter-02">Git：保存とコミットはどう違う？</a></h3><p>未保存の編集、保存済みのファイル、コミット、共有を区別できます。</p><p><a data-tutorial-project="work/git-snapshot-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-snapshot-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/local.html#chapter-02">会話と解説</a></p></li><li id="diff"><span id="talk-diff"></span><h3><a href="talk-lessons/local.html#chapter-03">Git：何が変わったのかな？</a></h3><p>状態一覧と差分、実行結果から意図した変更と余計な変更を見分けられます。</p><p><a data-tutorial-project="work/git-diff-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-diff-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/local.html#chapter-03">会話と解説</a></p></li><li id="stage"><span id="talk-stage"></span><h3><a href="talk-lessons/local.html#chapter-04">Git：意味のある記録を残そう</a></h3><p>必要な変更を選び、一つの目的として説明・検証できる記録を作れます。</p><p><a data-tutorial-project="work/git-stage-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-stage-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/local.html#chapter-04">会話と解説</a></p></li><li id="history"><span id="talk-history"></span><h3><a href="talk-lessons/local.html#chapter-05">Git：昨日のコードを読んでみよう</a></h3><p>履歴から変更の理由を調べ、現在の作品を変えずに過去版を開けます。</p><p><a data-tutorial-project="work/git-history-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-history-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/local.html#chapter-05">会話と解説</a></p></li><li id="history-intro"><span id="talk-history-intro"></span><h3><a href="talk-lessons/local.html#chapter-06">Git：昨日の作品を実行して取り戻そう</a></h3><p>過去の作品を実行し、今の作品を残しながら以前の内容を復元できます。</p><p><a data-tutorial-project="work/git-history-intro-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-history-intro-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/local.html#chapter-06">会話と解説</a></p></li><li id="recovery"><span id="talk-recovery"></span><h3><a href="talk-lessons/local.html#chapter-07">Git：間違えたらどうしよう？ 安全な復元</a></h3><p>変更の状態を調べ、履歴を消さずに適切な回復操作を選べます。</p><p><a data-tutorial-project="work/git-recovery-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-recovery-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/local.html#chapter-07">会話と解説</a></p></li><li id="branch"><span id="talk-branch"></span><h3><a href="talk-lessons/local.html#chapter-08">Git：作品の未来を枝分かれさせよう</a></h3><p>ブランチとHEADの位置を理解し、元の版を保ちながら試作できます。</p><p><a data-tutorial-project="work/git-branch-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-branch-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/local.html#chapter-08">会話と解説</a></p></li><li id="merge"><span id="talk-merge"></span><h3><a href="talk-lessons/local.html#chapter-09">Git：二つの未来を一つにしよう</a></h3><p>マージの向きと統合の結果をコミットグラフから説明できます。</p><p><a data-tutorial-project="work/git-merge-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-merge-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/local.html#chapter-09">会話と解説</a></p></li><li id="conflict"><span id="talk-conflict"></span><h3><a href="talk-lessons/local.html#chapter-10">Git：二つの変更がぶつかった！</a></h3><p>競合した両方の変更を比較し、意図を確認して解消できます。</p><p><a data-tutorial-project="work/git-conflict-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-conflict-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/local.html#chapter-10">会話と解説</a></p></li></ol><h3>後編（GitHub実践）</h3><ol class="toc" start="11"><li id="clone"><span id="talk-clone"></span><h3><a href="talk-lessons/github.html#chapter-11">Git：離れていても同じ作品を作る</a></h3><p>別々の作業コピーと共有リポジトリの関係を説明できます。</p><p><a data-tutorial-project="work/git-clone-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-clone-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/github.html#chapter-11">会話と解説</a></p></li><li id="remote"><span id="talk-remote"></span><h3><a href="talk-lessons/github.html#chapter-12">Git：仲間に変更を届けよう</a></h3><p>fetch・pull・pushの違いと、手元と共有先の状態を見分けられます。</p><p><a data-tutorial-project="work/git-remote-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-remote-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/github.html#chapter-12">会話と解説</a></p></li><li id="pr-review"><span id="talk-pr-review"></span><h3><a href="talk-lessons/github.html#chapter-13">Git：変更を提案して相談しよう</a></h3><p>PRの目的、差分、素材と動作を確認し、根拠のあるレビューができます。</p><p><a data-tutorial-project="work/git-pr-review-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-pr-review-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/github.html#chapter-13">会話と解説</a></p></li><li id="pr-merge"><span id="talk-pr-merge"></span><h3><a href="talk-lessons/github.html#chapter-14">Git：完成した変更を取り込もう</a></h3><p>レビュー・検査を確認してから統合し、手元に反映した版を検証できます。</p><p><a data-tutorial-project="work/git-pr-merge-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-pr-merge-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/github.html#chapter-14">会話と解説</a></p></li><li id="publish-safely"><span id="talk-publish-safely"></span><h3><a href="talk-lessons/github.html#chapter-15">Git：作品を安全に公開しよう</a></h3><p>共有先・権限・追跡対象・秘密・素材のライセンスを確認できます。</p><p><a data-tutorial-project="work/git-publish-safely-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-publish-safely-4.0.sb3">エディターで開く</a> · <a href="talk-lessons/github.html#chapter-15">会話と解説</a></p></li></ol><p>全単元を続けて見る：<a data-tutorial-project="work/git-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-4.0.sb3">エディターで開く</a></p></section><section id="appendix"><h2>付録</h2><h3>図解　星を6個に増やした変更を、GitHubを通して届ける</h3><p>講座と同じ星集めゲームを例にした図解です。「3/5」の3は集めた星の数、5はコードで決めた最大数です。最大数を6にして「3/6」にすると、どの変更がGitHubを通って仲間に届くのかを、プラとモコが説明します。</p><a data-project="work/git-rally-4.0.sb3" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-rally-4.0.sb3">図解を再生</a><details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="work/git-rally-4.0.sb3" download>作品を保存</a></li><li><a href="work/git-rally-dsl4.zip" download>編集用の台本と素材</a></li></ul></details><p><a href="practice-guide.html">練習環境・短縮コース・確認票</a> · <a href="learning-path.html">他教材との比較・発展学習</a> · <a href="glossary.html">用語索引</a></p></section><!-- talk-toc:end -->
 <section id="references"><h2>参考資料</h2><ul><li><a href="https://git-scm.com/book/ja/v2">Pro Git 日本語版</a></li>
 <li><a href="https://kubohiroya.github.io/turbowarp-plus-editor/features/git/">TurboWarp Plus Editorの作品フォルダとGit</a></li></ul></section>
 <footer><p>Hiroya Kubo · Kamishibai App 4.0.115</p></footer>
