@@ -207,6 +207,7 @@ scenes:
         styles:
           - pura
         anchor: git-repository__practice-0
+        point: editor.fileMenu
         text: 「ファイル」から「プロジェクトのコピーを保存…」を選び、Git有効化の新しい作品フォルダ（ブラウザー内、または対応端末のデバイス内）に練習作品を保存しよう。
         waitFor: advance
     - Moko.say:
