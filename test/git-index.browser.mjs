@@ -41,7 +41,18 @@ try {
         await first.locator('ol').waitFor({state:'hidden'});
         assert.match(await first.locator('img').getAttribute('src'),/\.gif$/);
         await page.locator('.git-routes input').nth(1).check();
-        assert.equal(await page.locator('.git-grid:visible').count(),1);
+        assert.equal(await page.locator('#git-index .git-grid:visible').count(),1);
+        assert.equal(await page.locator('#git-index-github .git-grid:visible').count(),1);
+        assert.equal(await page.locator('#git-index .git-card').count(),40);
+        assert.equal(await page.locator('#git-index-github .git-card').count(),20);
+        for (const [file,count,first] of [['local.html',10,'01'],['github.html',5,'11']]) {
+            await page.goto('http://guide.test/talk-lessons/'+file);
+            assert.equal(await page.locator('article[id^="chapter-"]').count(),count);
+            assert.equal(await page.locator('.git-card').count(),count*4);
+            assert.equal(await page.locator('.git-number').first().textContent(),first);
+            assert.equal(await page.locator('.git-grid:visible').count(),1);
+            assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+        }
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
         await page.goto('http://guide.test/practice-guide.html');
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
