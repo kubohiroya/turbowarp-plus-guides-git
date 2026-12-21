@@ -204,7 +204,10 @@ test('shared practice blocks and broadcast receivers retain matching references 
 
 test('every SB3 starts on practice blocks beside the stage and keeps its editable source', async () => {
     const build = await readJSON('docs/work/dsl-build-manifest.json');
-    assert.equal(build.artifacts.length, lessons.length + 1);
+    // All four diagram categories launch the same project for a lesson.
+    const projects = [...lessons.map(lesson => lesson.entry.id), course.legacyName];
+    assert.deepEqual(build.artifacts.map(({filename}) => filename).sort(),
+        projects.map(id => id + '-4.0.sb3').sort());
     for (const artifact of build.artifacts) {
         const source = await readFile(path.join(root, artifact.source), 'utf8');
         const bytes = await readFile(path.join(root, 'docs/work', artifact.filename));
@@ -249,9 +252,11 @@ test('every SB3 starts on practice blocks beside the stage and keeps its editabl
         const waits = Object.values(stage.blocks).filter((b: any) => b.opcode === 'kubohiroyaeditorguide_showAndWait');
         assert.equal(waits.length, artifact.operationWaits);
         for (const wait of waits as any[]) assert.ok(['click', 'event:workspace.changed'].includes(wait.inputs.ACTION[1][1]));
-        const runtime = Buffer.from(project.extensionURLs.kubohiroyakamishibai4.split(',')[1], 'base64');
-        assert.equal(sha(runtime), build.app.runtimeSha256);
-        assert.match(runtime.toString(), /Kamishibai capabilities: direct-story-start-v1/);
+        assert.equal(project.extensionURLs?.kubohiroyakamishibai4, undefined);
+        const url = `https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-kamishibai-app@${build.app.version}/dist/builder/generated/dsl4-playback-runtime-extension.js`;
+        assert.equal(build.app.runtimeUrl, url);
+        assert.deepEqual(project.turboWarpPlus.extensions, [{id: 'kubohiroyakamishibai4',
+            source: {type: 'remote-cacheable', url}, execution: 'unsandboxed', sha256: build.app.runtimeSha256}]);
         for (const target of project.targets) for (const asset of [...target.costumes, ...target.sounds]) assert.ok(files[asset.md5ext]);
     }
 });
@@ -275,6 +280,8 @@ test('the rally opens directly and its editable sources accompany the complete i
     assert.deepEqual(component.artifact.resolvedKeymap, navigation);
     assert.deepEqual(YAML.parse(component.source.text).controls.keymaps.tutorial, navigation);
     assert.ok(project.targets[0].blocks.titleFlagShow.opcode.endsWith('__startStory'));
+    assert.equal(project.extensionURLs?.kubohiroyakamishibai4, undefined);
+    assert.equal(project.turboWarpPlus.extensions[0].source.type, 'remote-cacheable');
     assertPresentation(project, component.sourceDocuments.files['git-rally.k4.yml'].source, 'git-rally-4.0.sb3');
     const sources = unzipSync(await readFile('docs/work/git-rally-dsl4.zip'));
     for (const name of ['git-rally.k4.yml', 'common.k4.yml', 'artwork.k4.yml']) {

@@ -4,7 +4,7 @@
   "course": "git",
   "lessons": 15,
   "sources": {
-    "scripts/guide-navigation.mjs": "be2490102128d4be70ecb305ce4119b892103891ba6bad480d0a768472956080",
+    "scripts/guide-navigation.mjs": "fcab233236f265e2dacc75a3bf604dd04c3f6673007fc8da0e42963d36b10691",
     "scripts/git-index.ts": "eb8a4f9f7d1c531aabfed209fe0016f32584972647c9df79dcaf2681dff2906e",
     "scripts/git-topics.ts": "05b32f508ce54b1d20162fd82efc1802efe20ea0d483bf178a1b8b6ee75f6bea",
     "scripts/git-figures.ts": "8e4f02c92025c5fef3a9e1e8cd523a4e6e14096d8063735f020a0c1bce814fde",
@@ -64,8 +64,8 @@
   },
   "files": {
     "index.json": "3f8869b591923e7be5f1af39c852b648f5350e6770bd1ed1f0d8ac448731320c",
-    "index.html": "95b08b2cf8a177f615582cb883156101317a6bac20ffc75e2fe890d3ddc4126f",
-    "../index.html": "2a40fd1653adbebb04a32e482a2f3a8a7766ad46f9db534b1aea93f06095a052",
+    "index.html": "d0c0027c5cf053e6508099e90baab39066f9c90db4d3473c97aa405c8d7df0de",
+    "../index.html": "cf9b45afe55108082a63be13ee74f1d72afb59047a3d224a17fdf4bfb4087f92",
     "practice-checks.json": "550a0e5e57f31030b5a36648c8c36ff1f43ced8ca93a5421e981c3a9bc6be4dc",
     "history-intro.json": "9615a391315dcb643af59f1d3ba854fac75e8b7deeb2be01cb98b4497bdc44e0",
     "repository.json": "177591a9bc180bffb263b178ac53157a30dc19043c3297ec5e26f4be24b80bd3",
