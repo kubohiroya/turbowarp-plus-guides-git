@@ -12,6 +12,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: Git：変更を提案して相談しよう
   summary: PRの目的、差分、素材と動作を確認し、根拠のあるレビューができます。
@@ -99,7 +102,17 @@ scenes:
       styles:
       - pura
       stableId: capability
-      text: "Pull Request（プルリクエスト）、略してPRを使うよ。変更を取り込んでほしいという提案なんだ。"
+      text:
+        - span: {text: "Pull Request（プルリクエスト）", style: keyword}
+        - "、略して"
+        - span: {text: "PR", style: keyword}
+        - "を使うよ。"
+        - span: {text: "変更を取り込んでほしいという提案", style: keyword}
+        - "なんだ。"
+      figure:
+        asset: figure_git_pr_review
+        alt: "変更を提案して相談しよう：提案元：head、PR：変更の差分と確認結果、取り込み先：base"
+        caption: "変更を提案して相談しよう"
       waitFor: advance
   - Pura.say:
       styles:
@@ -278,6 +291,12 @@ textStyles:
     size: 115
     align: center
 assets:
+  figure_git_pr_review:
+    kind: image
+    file: figures/pr-review.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   PuraExplain:
     kind: costume
     target: Pura

@@ -12,6 +12,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: Git：作品を安全に公開しよう
   summary: 共有先・権限・追跡対象・秘密・素材のライセンスを確認できます。
@@ -117,7 +120,17 @@ scenes:
       styles:
       - pura
       stableId: feature-2
-      text: ".gitignore（ギットイグノア）は主にまだ追跡していないファイルを記録候補から外す設定。すでに追跡しているファイルや過去の記録は消さないよ。"
+      text:
+        - span: {text: ".gitignore（ギットイグノア）", style: keyword}
+        - "は主に"
+        - span: {text: "まだ追跡していないファイル", style: keyword}
+        - "を記録候補から外す設定。すでに追跡しているファイルや"
+        - span: {text: "過去の記録は消さない", style: keyword}
+        - "よ。"
+      figure:
+        asset: figure_git_publish_safely
+        alt: "作品を安全に公開しよう：未追跡のファイル：除外対象、追跡済みファイル：除外されない、過去のコミット：消えない"
+        caption: "作品を安全に公開しよう"
       waitFor: advance
   - Moko.say:
       styles:
@@ -278,6 +291,12 @@ textStyles:
     size: 115
     align: center
 assets:
+  figure_git_publish_safely:
+    kind: image
+    file: figures/publish-safely.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   PuraExplain:
     kind: costume
     target: Pura

@@ -12,6 +12,9 @@ presentation:
   speakers:
     Pura: {name: プラ, side: left}
     Moko: {name: モコ, side: right}
+inlineStyles:
+  keyword: {color: "#1d4ed8", fontWeight: bold}
+  important: {fontWeight: bold}
 variables:
   title: Git：二つの変更がぶつかった！
   summary: 競合した両方の変更を比較し、意図を確認して解消できます。
@@ -105,7 +108,17 @@ scenes:
       styles:
       - pura
       stableId: feature-0
-      text: "共通のBでは6個。プラのmainは7個、モコのexperimentは8個。どちらの変更もBからの変更だね。"
+      text:
+        - span: {text: "共通のB", style: keyword}
+        - "では6個。"
+        - span: {text: "プラのmain", style: keyword}
+        - "は7個、"
+        - span: {text: "モコのexperiment", style: keyword}
+        - "は8個。どちらの変更もBからの変更だね。"
+      figure:
+        asset: figure_git_conflict
+        alt: "二つの変更がぶつかった！：共通 B：6個、main：7個、experiment：8個"
+        caption: "二つの変更がぶつかった！"
       waitFor: advance
   - Moko.say:
       styles:
@@ -278,6 +291,12 @@ textStyles:
     size: 115
     align: center
 assets:
+  figure_git_conflict:
+    kind: image
+    file: figures/conflict.svg
+    delivery: embedded
+    loading: eager
+    retention: story
   PuraExplain:
     kind: costume
     target: Pura
