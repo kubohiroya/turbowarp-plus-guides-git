@@ -36,6 +36,18 @@ for (const [file, count] of [['local.html', 10], ['github.html', 5]] as const) {
     const expected = index.lessons.filter((item:any)=>file==='local.html'?item.part<3:item.part===3);
     for (const item of expected) assert.ok(route.includes('id="unit-'+item.unit+'"'),item.id);
 }
+// The independent conversation pages must not include the other route's units.
+for (const [file, expected] of [['local.html', index.lessons.filter((item:any)=>item.part<3)], ['github.html', index.lessons.filter((item:any)=>item.part===3)]] as const) {
+    const page = await readFile(path.join(out,file),'utf8');
+    const chapters = expected.map((item:any)=>String(index.lessons.indexOf(item)+1).padStart(2,'0'));
+    assert.deepEqual([...page.matchAll(/<article id="chapter-(\d+)"/g)].map(m=>m[1]),chapters,file);
+    const details = [...page.matchAll(/class="git-details" href="#chapter-(\d+)"/g)].map(m=>m[1]);
+    assert.equal(details.length, chapters.length*4,file);
+    assert.deepEqual([...new Set(details)].sort(),chapters,file);
+}
+const combined = await readFile(path.join(out,'index.html'),'utf8');
+assert.deepEqual([...combined.matchAll(/<article id="chapter-(\d+)"/g)].map(m=>m[1]),index.lessons.map((_:any,i:number)=>String(i+1).padStart(2,'0')));
+assert.ok(combined.includes('id="route-local"') && combined.includes('id="route-github"'));
 const targets = new Set(['editor.greenFlag', 'sprite.list', 'project.search', 'code.find', 'code.workspace',
     'editor.fileMenu', 'editor.pair', 'editor.account']);
 let steps = 0, references = 0, blocks = 0;

@@ -92,7 +92,8 @@ function card(links: LessonLink[], item: typeof topics[number]['items'][number])
     </li>`;
 }
 
-export async function gitIndex(root: string, links: LessonLink[]) {
+export async function gitIndex(root: string, links: LessonLink[], options: {id?: string; title?: string; units?: Set<string>} = {}) {
+    const id = options.id ?? 'git-index';
     const gifs = JSON.parse(await readFile(path.join(root, 'scripts/git-gifs.json'), 'utf8'));
     if (gifs.source !== await gifDigest()) throw new Error('図解の変更後は npm run build:git-gifs を実行してください。');
     for (const {items} of topics) {
@@ -102,16 +103,16 @@ export async function gitIndex(root: string, links: LessonLink[]) {
         }
     }
     const panels = topics.map(({name, items}, i) =>
-        `<ul id="git-panel-${i}" class="git-grid" aria-label="${name}">${items.map(item => card(links, item)).join('\n')}</ul>`);
+        `<ul id="${id}-panel-${i}" class="git-grid" aria-label="${name}">${items.filter(item => !options.units || options.units.has(item[0])).map(item => card(links, item)).join('\n')}</ul>`);
     const tabs = topics.map(({name, icon: glyph}, i) =>
-        `<label><input type="radio" name="git-route" aria-controls="git-panel-${i}" ${i === 0 ? 'checked' : ''}>${icon(glyph)}${name}</label>`);
+        `<label><input type="radio" name="${id}-route" aria-controls="${id}-panel-${i}" ${i === 0 ? 'checked' : ''}>${icon(glyph)}${name}</label>`);
     for (const file of indexAssets) await copyFile(path.join(root, 'story', file),
         path.join(root, 'docs/talk-lessons/assets', 'git-' + path.basename(file)));
     const css = await readFile(path.join(root, 'scripts/git-index.css'), 'utf8');
     return `<style>${css}</style>
-    <section class="git-index" id="git-index" aria-labelledby="git-heading">
+    <section class="git-index" id="${id}" aria-labelledby="${id}-heading">
         <div class="git-toolbar">
-            <h2 id="git-heading">動く図解目次</h2>
+            <h2 id="${id}-heading">${escape(options.title ?? '動く図解目次')}</h2>
             <span class="git-key">図の A や B は、作品を記録した版です。</span>
         </div>
         <fieldset class="git-routes" aria-label="どこから学ぶ？">${tabs.join('')}</fieldset>
