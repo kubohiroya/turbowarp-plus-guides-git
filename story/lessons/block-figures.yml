@@ -1,0 +1,20 @@
+# 会話に添えるブロック図の定義です。npm run figures:blocks で figures/blocks/*.svg を作ります
+# （Playwright が要ります）。図は講座用スプライトのブロックを Plus Editor で描き、
+# そのまま静的な SVG に写したものです。PNG は使いません。
+# この講座の実習の多くは Git の操作なので、ブロックを読む・直すセリフだけに付けます。
+#
+# anchors: 図を添えるセリフ。project: ブロックを読む作品。target: スプライト名。
+# parts: 上から並べる台本。script は帽子ブロックから下まで、block はそのブロックだけ。
+# highlight: 赤い枠で囲むブロック。opcode（カテゴリなしの名前でもよい）・hat（所属する台本の
+#            帽子ブロック）・label（値の一致）・has（値の一部）・nth（何番目か、0から）で選びます。
+output: figures/blocks
+figures:
+  diff:
+    - anchors: [practice-0, practice-1]
+      file: diff-g-gap.svg
+      project: docs/work/git-diff-4.0.sb3
+      target: 講座：何が変わったのかな？
+      parts: [{script: {opcode: whenkeypressed, label: g}}]
+      highlight: [{opcode: procedures_call}]
+      caption: Gキーのコードの「星を並べる 6 60」（赤い枠）。右の60が間隔の入力値です
+      alt: 「gキーが押されたとき」の台本。もしクローンか＝0なら「星を並べる 6 60」。この呼び出しが赤い枠で囲まれています。6が個数、60が間隔で、練習では60を50に変えます。
