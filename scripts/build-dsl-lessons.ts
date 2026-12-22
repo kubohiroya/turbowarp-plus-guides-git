@@ -194,7 +194,11 @@ export async function buildDslLessons() {
                 dsl4NarrativeControl: true, dsl4TurboWarpActionSurface: true, dsl4SpeechAdvanceTypewriter: true},
             replaceExisting: true, distributionProfile: 'source', embeddedSourceDocuments: true});
         const built = unzipSync(result.bytes), builtProject = JSON.parse(strFromU8(built['project.json']));
-        if (guides.size) {
+        // The Workbench shows "次の単元へ" and "講座一覧へ" after the last line.
+        // The combined project ends with the last unit, so it offers only the course index.
+        const lastUnit = lessons.indexOf(job.lessons.at(-1)!);
+        const lessonNavigation = {course: course.id, next: lessons[lastUnit + 1]?.entry.id ?? null};
+        {
             // Lines with `point` turn on the popout guide for this practice sprite.
             const comments = Object.values(builtProject.targets[0].comments) as {text: string}[];
             const marker = ' // _twconfig_';
@@ -203,7 +207,8 @@ export async function buildDslLessons() {
             comment.text = comment.text.split('\n').map(line => {
                 if (!line.endsWith(marker)) return line;
                 const config = JSON.parse(line.slice(0, -marker.length));
-                config.plusPresentation.guidePractices = Object.fromEntries(guides);
+                if (guides.size) config.plusPresentation.guidePractices = Object.fromEntries(guides);
+                config.plusPresentation.lessonNavigation = lessonNavigation;
                 return JSON.stringify(config) + marker;
             }).join('\n');
         }
