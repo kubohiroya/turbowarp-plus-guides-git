@@ -718,12 +718,20 @@ scenes:
           - pura
         anchor: git-diff__practice-0
         text: Gキーのコードで6個・間隔60を確かめ、停止する。
+        figure:
+          asset: blocks_diff_g_gap
+          alt: 「gキーが押されたとき」の台本。もしクローンか＝0なら「星を並べる 6 60」。この呼び出しが赤い枠で囲まれています。6が個数、60が間隔で、練習では60を50に変えます。
+          caption: Gキーのコードの「星を並べる 6 60」（赤い枠）。右の60が間隔の入力値です
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-diff__practice-1
         text: 間隔の入力値を50に変更する。背景も小さく編集してみよう。まだ保存しないよ。
+        figure:
+          asset: blocks_diff_g_gap
+          alt: 「gキーが押されたとき」の台本。もしクローンか＝0なら「星を並べる 6 60」。この呼び出しが赤い枠で囲まれています。6が個数、60が間隔で、練習では60を50に変えます。
+          caption: Gキーのコードの「星を並べる 6 60」（赤い枠）。右の60が間隔の入力値です
         waitFor: advance
     - Pura.say:
         styles:
@@ -3692,6 +3700,12 @@ assets:
   git_snapshot:
     kind: image
     file: lessons/figures/snapshot.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  blocks_diff_g_gap:
+    kind: image
+    file: lessons/figures/blocks/diff-g-gap.svg
     delivery: embedded
     loading: eager
     retention: story
