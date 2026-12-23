@@ -1,0 +1,379 @@
+{
+  "version": 1,
+  "id": "git-story-lines",
+  "sprite": "assets/story-lines.sprite3",
+  "isolateBroadcasts": true,
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Git：セリフを書き替えてみよう",
+  "summary": "乙姫の一言だけを書き替え、別の作業コピーから確認します。",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "「この箱は開けないでくださいね。」って、ちょっとよそよそしいかな。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "やりたいことを考えるモコ"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "箱の名前を入れてみる？　どこを変えたか、あとから分かるようにしよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "うん。返事のほうはそのままにしたいな。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "YAMLは、行の先頭の空白などで、項目のまとまりを表す書き方だよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-0",
+          "actor": "moko",
+          "text": "Princess.sayのtextを「この玉手箱は、開けないでね。」にしてみるね。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-1",
+          "actor": "pura",
+          "text": "次の返事と表示時間も見て。意図した一言だけが変わったかな？",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "保存したら差分を見て、どうして変えたかをコミットに書くよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "使い方",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。",
+          "point": {
+            "block": "preview"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "応用編の準備と実習記録",
+              "url": "../practice-guide.html#applied"
+            },
+            {
+              "label": "この単元の実習と解答例",
+              "url": "applied.html#work-18"
+            }
+          ]
+        },
+        {
+          "id": "ready",
+          "actor": "moko",
+          "text": "ここからは班の実習だね。班の開始版を取得し、未保存の変更がない。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-0",
+          "actor": "pura",
+          "text": "練習用ブランチ lines でステージの組込台本を開き、welcome の「この箱は開けないでくださいね。」を「この玉手箱は、開けないでね。」に変えよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-1",
+          "actor": "pura",
+          "text": "保存して上演し、返事と結末は同じか確かめよう。差分で台本文と自動更新された情報を区別しよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-2",
+          "actor": "pura",
+          "text": "「箱の名前を初めて聞く人にも伝える」と記録して班の lines に送ろう。別コピーで同じブランチを更新し、乙姫の言葉を確認しよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "check",
+          "actor": "moko",
+          "text": "記録に残すことを確かめるね。乙姫の一言を変え、別のコピーで変更を確認した。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "補足",
+      "steps": [
+        {
+          "id": "question",
+          "actor": "pura",
+          "text": "セリフは一つしか変えていないのに、なぜバイト数や整合性情報が変わる？　自分の答えを考えてから進もう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "explanation",
+          "actor": "moko",
+          "text": "保存時に台本の長さと内容を確かめる値も計算し直されるから。画像と音に変更がないことも確認する。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "recovery",
+          "actor": "pura",
+          "text": "台本のタブが見つからないときはステージを選び直そう。JSON内の整合性情報は手で直さず、変更前のコピーから編集をやり直そう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "reflection",
+          "actor": "moko",
+          "text": "実際にできた操作と、見本で考えたことは分けて書くね。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution",
+          "actor": "pura",
+          "text": "受け取った人は、手元を更新してから開き直してね。古い画面を見たまま判断しないようにしよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "Gitの機能",
+      "title": "一言だけ直す",
+      "description": "変更の目的を一つに絞ります。",
+      "src": "assets/git-story-lines-0.gif",
+      "captions": [
+        "開けないで",
+        "大切にしてね",
+        "意図を記録"
+      ]
+    },
+    {
+      "category": "Git・GitHubの用語",
+      "title": "台本の差分",
+      "description": "削除と追加の組で変更を読みます。",
+      "src": "assets/git-story-lines-1.gif",
+      "captions": [
+        "変更前の文",
+        "書き直した文",
+        "次の返事は同じ"
+      ]
+    },
+    {
+      "category": "Plus Editorの機能",
+      "title": "上演を比べる",
+      "description": "表示時間とセリフを確かめます。",
+      "src": "assets/git-story-lines-2.gif",
+      "captions": [
+        "竜宮城に移る",
+        "乙姫が話す",
+        "太郎が答える"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "友達の版が古い？",
+      "description": "手元から共有先までを調べます。",
+      "src": "assets/git-story-lines-3.gif",
+      "captions": [
+        "保存だけ？",
+        "記録した？",
+        "送信と取得は？"
+      ]
+    }
+  ]
+}

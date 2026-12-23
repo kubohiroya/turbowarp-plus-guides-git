@@ -1,0 +1,379 @@
+{
+  "version": 1,
+  "id": "git-story-tour",
+  "sprite": "assets/story-tour.sprite3",
+  "isolateBroadcasts": true,
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Git：みんなで紙芝居を作ろう！",
+  "summary": "二つの場面を上演し、セリフ・素材と台本の対応を説明します。",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "あれっ、太郎は「約束します」って言ったのに、浜辺で箱を開けちゃった！",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "やりたいことを考えるモコ"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "そこを変えたいんだね。まず、今の結末まで、どんな絵と音が続いたか覚えてる？",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "海の音は覚えてる。でも、いつから聞こえたっけ？",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "台本には、場面ごとに、絵を出す順番やセリフ、音の名前が書いてあるよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-0",
+          "actor": "moko",
+          "text": "welcomeで銅鑼が鳴る。endingに移って、浜辺で波の音がするね。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-1",
+          "actor": "pura",
+          "text": "そう。使う絵や音を素材と呼ぶよ。台本の名前と実物を一組にして探そう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "じゃあ、乙姫の言葉と太郎の返事をメモして、あとで比べよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "使い方",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。",
+          "point": {
+            "block": "preview"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "応用編の準備と実習記録",
+              "url": "../practice-guide.html#applied"
+            },
+            {
+              "label": "この単元の実習と解答例",
+              "url": "applied.html#work-16"
+            }
+          ]
+        },
+        {
+          "id": "ready",
+          "actor": "moko",
+          "text": "ここからは班の実習だね。開始版と完成見本を別々に開ける。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-0",
+          "actor": "pura",
+          "text": "「玉手箱の約束」の開始版を上演し、竜宮城で乙姫が何を頼んだか書こう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-1",
+          "actor": "pura",
+          "text": "浜辺で、浦島の最後の一言と手元の絵を記録しよう。完成見本も同じ場所で止めよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-2",
+          "actor": "pura",
+          "text": "二つの台本の ending を比べ、絵を決めた行とセリフを決めた行を指そう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "check",
+          "actor": "moko",
+          "text": "記録に残すことを確かめるね。二つの結末の違いと、変えたい箇所を一つ説明できる。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "補足",
+      "steps": [
+        {
+          "id": "question",
+          "actor": "pura",
+          "text": "最後のセリフだけ「持って帰ろう」に変えると、どこがおかしい？　自分の答えを考えてから進もう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "explanation",
+          "actor": "moko",
+          "text": "絵では箱を開けて煙が出る。最後の Urashima.show の skin も Urashima-box-1 にすると、手に持ったままになる。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "recovery",
+          "actor": "pura",
+          "text": "話が始まらなければ作品名を確認しよう。公式のメニュー用SB3と、実習用の開始版は別のファイルだよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "reflection",
+          "actor": "moko",
+          "text": "実際にできた操作と、見本で考えたことは分けて書くね。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution",
+          "actor": "pura",
+          "text": "台本が短くてセリフが見つからないときは、公式のメニュー用と改作用を取り違えていないか調べよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "Gitの機能",
+      "title": "上演の基準を残す",
+      "description": "改作前の記録と上演結果を結びます。",
+      "src": "assets/git-story-tour-0.gif",
+      "captions": [
+        "開始版を開く",
+        "浜辺まで上演",
+        "版と結果を記録"
+      ]
+    },
+    {
+      "category": "Git・GitHubの用語",
+      "title": "素材とは？",
+      "description": "背景や音を台本が名前で呼び出します。",
+      "src": "assets/git-story-tour-1.gif",
+      "captions": [
+        "台本にGong",
+        "音の一覧を照合",
+        "竜宮城で鳴る"
+      ]
+    },
+    {
+      "category": "Plus Editorの機能",
+      "title": "台本を探す",
+      "description": "場面名から動作をたどります。",
+      "src": "assets/git-story-tour-2.gif",
+      "captions": [
+        "welcome",
+        "乙姫の一言",
+        "endingへ"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "台本が短い？",
+      "description": "公式メニューと改作用の台本を区別します。",
+      "src": "assets/git-story-tour-3.gif",
+      "captions": [
+        "メニューだけ",
+        "改作用を選ぶ",
+        "二場面を確認"
+      ]
+    }
+  ]
+}

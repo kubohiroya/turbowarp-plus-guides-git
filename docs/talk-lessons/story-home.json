@@ -1,0 +1,379 @@
+{
+  "version": 1,
+  "id": "git-story-home",
+  "sprite": "assets/story-home.sprite3",
+  "isolateBroadcasts": true,
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Git：作品のおうちを作ろう",
+  "summary": "班の練習先を作り、二人が同じ開始版を開いたか確かめます。",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "これ、ぼくが書き替えたら、みんなの浦島太郎も変わるの？",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "やりたいことを考えるモコ"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "公式の見本はそのままにして、班の作品を作ろう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "プラもぼくも、それぞれ班の作品を作ればいい？",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "テンプレートは新しい作品を作るためのひな形だよ。班の一人が代表で複製するんだ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-0",
+          "actor": "moko",
+          "text": "班のリポジトリは一つ。手元には一人一つずつ作業コピーがあるんだね。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-1",
+          "actor": "pura",
+          "text": "そう。名前が似ていても、所有者が違えば別の場所だよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "共有先と最初のコミットIDを読み合わせよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "使い方",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。",
+          "point": {
+            "block": "preview"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "応用編の準備と実習記録",
+              "url": "../practice-guide.html#applied"
+            },
+            {
+              "label": "この単元の実習と解答例",
+              "url": "applied.html#work-17"
+            }
+          ]
+        },
+        {
+          "id": "ready",
+          "actor": "moko",
+          "text": "ここからは班の実習だね。第16単元の開始版と、班が使ってよいGitHubの練習先を用意した。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-0",
+          "actor": "pura",
+          "text": "練習用テンプレートで「Use this template」から新規作成。所有者と公開範囲を確認し、班の練習用リポジトリを作ろう。先生が用意した班はそのURLを使おう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-1",
+          "actor": "pura",
+          "text": "Code で班のURLを確認して作業用コピーを取得しよう。ルートに project.source.json と assets がそろっているか確かめよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-2",
+          "actor": "pura",
+          "text": "別の場所にも同じ版を取得し、開始コミットのIDを比べよう。対応環境で作品を開き、乙姫の一言と結末を第16単元の記録と比べよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "check",
+          "actor": "moko",
+          "text": "記録に残すことを確かめるね。班の所有者、送信先、開始コミット、上演結果を記録した。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "補足",
+      "steps": [
+        {
+          "id": "question",
+          "actor": "pura",
+          "text": "同じ作品名のコピーが二つある。何を見れば班の作品だと分かる？　自分の答えを考えてから進もう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "explanation",
+          "actor": "moko",
+          "text": "送信先の所有者とリポジトリ名を確認する。開始版が同じかは、班の二つのコピーのコミットIDで比べる。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "recovery",
+          "actor": "pura",
+          "text": "原作のURLなら送信せず班のURLから取り直そう。フォルダを開けない場合は先生の開始版で鑑賞し、フォルダ実技は未実施と記録しよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "reflection",
+          "actor": "moko",
+          "text": "実際にできた操作と、見本で考えたことは分けて書くね。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution",
+          "actor": "pura",
+          "text": "作成や参加の権限がなければ、先生の用意した練習先を確認してね。パスワードは貸し借りしないよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "Gitの機能",
+      "title": "班の練習先を作る",
+      "description": "複製元と班の保存先を区別します。",
+      "src": "assets/git-story-home-0.gif",
+      "captions": [
+        "複製元を読む",
+        "班の名前を決定",
+        "独立して作成"
+      ]
+    },
+    {
+      "category": "Git・GitHubの用語",
+      "title": "所有者と権限",
+      "description": "送信前に対象の班を確かめます。",
+      "src": "assets/git-story-home-1.gif",
+      "captions": [
+        "所有者を見る",
+        "班の名前を照合",
+        "書込権限を確認"
+      ]
+    },
+    {
+      "category": "Plus Editorの機能",
+      "title": "同じ版を開く",
+      "description": "二人で開始地点をそろえます。",
+      "src": "assets/git-story-home-2.gif",
+      "captions": [
+        "班の共有先",
+        "別々に取得",
+        "版番号を照合"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "送信先が違う？",
+      "description": "別の班や公式作品に送る前に止まります。",
+      "src": "assets/git-story-home-3.gif",
+      "captions": [
+        "送信前に確認",
+        "所有者が違う",
+        "操作を中止"
+      ]
+    }
+  ]
+}

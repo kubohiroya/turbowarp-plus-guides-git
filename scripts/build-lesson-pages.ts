@@ -52,7 +52,8 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
     const pending = appliedPlan.slice(applied.length);
     const status = pending.length ? (applied.length ? '（一部準備中）' : '（準備中）') : '';
     const preview = pending.length ? `<section data-planned><h2>これから公開する単元</h2><ol start="${16 + applied.length}">${pending.map(([,title]) => '<li>' + escape(title) + '（準備中）</li>').join('')}</ol></section>` : '';
-    const appliedGuide = '<p>後編を終えた人、または同じ操作ができる人向けです。講座の会話は講座用SB3で読みます。セリフや絵を変えるときは、班で複製した練習用の作品フォルダを開いてください。</p>' +
+    const appliedGuide = '<p><strong>実習前の確認</strong>　会話と図解は自分で読めます。班の作品は先生から受け取ってください。認証を伴う共同操作と公開は実機確認中です。</p>' +
+        '<p>後編を終えた人、または同じ操作ができる人向けです。講座の会話は講座用SB3で読みます。セリフや絵を変えるときは、班で複製した練習用の作品フォルダを開いてください。</p>' +
         '<p><a href="practice-guide.html#applied">応用編の準備・実習の記録</a> · <a href="https://kubohiroya.github.io/turbowarp-plus-guides-kamishibai-authoring/talk-lessons/">紙芝居の作り方を学ぶ</a></p>';
     const routes = [
         {file: 'local.html', title: 'Git講座 前編：GitHubなしで学ぶGit', summary: '第1〜10単元。自分の作品を記録・比較・復元し、ローカルで分岐・統合する。GitHubのアカウントは不要です。第9・10単元の実操作では外部Gitが必要です。', items: index.filter(item => item.part < 3), extra: '<p>Scratchの基本操作と対応するPlus Editorを用意してください。<a href="practice-guide.html#prerequisites">受講前の確認</a> · <a href="practice-guide.html">練習環境・練習SB3・ZIP</a></p>'},
@@ -68,7 +69,20 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
         }).join('');
         await writeFile(path.join(root, 'docs', route.file), page(route.title, `<nav aria-label="講座のナビゲーション"><a data-catalog href="index.html">講座トップ</a> · <a href="local.html">前編</a> · <a href="github.html">後編</a> · <a href="applied.html">応用編${status}</a> · <a href="learning-path.html">他教材との比較・発展学習</a></nav><header><h1>${escape(route.title)}</h1><p>${escape(route.summary)}</p></header>${route.extra}${list}${route.items === applied ? preview : ''}`));
     }
-    const cards = index.map((item: any, i: number) => `<article id="chapter-${String(i + 1).padStart(2, '0')}"><h2>${i + 1}　${escape(item.title)}</h2><p>${escape(item.summary)}</p>${native(item)}<details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="${escape(item.script)}">DSL台本</a></li><li><a href="${escape(item.project)}" download>作品を保存</a></li><li><a data-lesson="${escape(item.file)}" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=${encodeURIComponent(publicRoot + '/talk-lessons/' + item.file)}">今の作品で会話ガイドを開く</a></li></ul></details><dl><dt>所要時間の目安</dt><dd>${item.minutes}分</dd><dt>開始条件</dt><dd>${escape(item.start)}</dd><dt>終了条件</dt><dd>${escape(item.end)}</dd></dl><p><a href="../practice-guide.html">練習用の履歴を準備する</a>（<a href="../examples/practice-repositories.zip" download>練習フォルダZIP</a>）。実操作ができない場合は図解で予測し、実技は未実施として記録してください。</p><details><summary>会話と操作手順を読む</summary>${transcript(lessons[i].manifest.sections, true, item.id, terms)}</details><a href="#${item.part < 3 ? 'git-index' : 'git-index-github'}">図解目次に戻る</a></article>`);
+    const exercises = JSON.parse(await readFile(path.join(root, 'story/applied-practice.json'), 'utf8'));
+    const practicePanel = (i: number) => {
+        const activity = exercises[i - 15];
+        const n = i + 1;
+        const adjacent = (step: number, label: string) => index[i + step]?.part === 4 ?
+            `<a href="applied.html#chapter-${n + step}">${label}（第${n + step}単元）</a>` : '';
+        return `<section id="work-${n}"><h3>第${n}単元の実習</h3><p><a href="../practice-guide.html#applied">班の作品を準備する・途中から始める</a></p>
+            <ol>${activity.steps.map((step: string) => '<li>' + escape(step) + '</li>').join('')}</ol>
+            <details><summary>うまくいかないとき</summary><p>${escape(activity.recovery)}</p></details>
+            <p><strong>確認問題</strong>　${escape(activity.question)}</p>
+            <details><summary>解答例を読む</summary><p>${escape(activity.answer)}</p></details>
+            <nav aria-label="第${n}単元の移動">${[adjacent(-1,'前へ'), adjacent(1,'次へ')].filter(Boolean).join(' · ')}</nav></section>`;
+    };
+    const cards = index.map((item: any, i: number) => `<article id="chapter-${String(i + 1).padStart(2, '0')}"><h2>${i + 1}　${escape(item.title)}</h2><p>${escape(item.summary)}</p>${native(item)}<details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="${escape(item.script)}">DSL台本</a></li><li><a href="${escape(item.project)}" download>作品を保存</a></li><li><a data-lesson="${escape(item.file)}" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=${encodeURIComponent(publicRoot + '/talk-lessons/' + item.file)}">今の作品で会話ガイドを開く</a></li></ul></details><dl><dt>所要時間の目安</dt><dd>${item.minutes}分</dd><dt>開始条件</dt><dd>${escape(item.start)}</dd><dt>終了条件</dt><dd>${escape(item.end)}</dd></dl>${item.part === 4 ? practicePanel(i) : '<p><a href="../practice-guide.html">練習用の履歴を準備する</a>（<a href="../examples/practice-repositories.zip" download>練習フォルダZIP</a>）。実操作ができない場合は図解で予測し、実技は未実施として記録してください。</p>'}<details><summary>会話と操作手順を読む</summary>${transcript(lessons[i].manifest.sections, true, item.id, terms)}</details><a href="#${item.part < 3 ? 'git-index' : item.part === 3 ? 'git-index-github' : 'git-index-applied'}">図解目次に戻る</a></article>`);
     // Terms may be defined again in another scene. Preserve the first definition anchor,
     // but don't duplicate the ID when a conversation is repeated on a route page.
     const uniqueDefinitions = (html: string) => {
@@ -139,7 +153,7 @@ export async function recordTalkBuild(root: string, course: any, lessons: any[])
     await addGuideNavigation(root, course.id);
     const output = path.join(root, 'docs/talk-lessons');
     const sha = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
-    const sources = ['scripts/git-routes.ts', 'scripts/guide-navigation.mjs', ...indexSources.map(file => 'scripts/' + file), ...indexAssets.map(file => 'story/' + file), 'story/course.json', 'story/glossary.yml', 'scripts/glossary.ts', ...(course.id === 'intro' ? [] : ['story/unit-notes.json']), ...lessons.flatMap(({entry}: any) => ['story/' + entry.source, 'story/' + entry.presentation]),
+    const sources = ['scripts/git-routes.ts', 'story/applied-practice.json', 'scripts/guide-navigation.mjs', ...indexSources.map(file => 'scripts/' + file), ...indexAssets.map(file => 'story/' + file), 'story/course.json', 'story/glossary.yml', 'scripts/glossary.ts', ...(course.id === 'intro' ? [] : ['story/unit-notes.json']), ...lessons.flatMap(({entry}: any) => ['story/' + entry.source, 'story/' + entry.presentation]),
         ...['build-talk-lessons.ts', 'build-talk-assets.ts', 'cast-art.ts', 'build-lesson-pages.ts', 'lesson-dsl.ts'].map(s => 'scripts/' + s),
         ...['pura-explain.svg', 'moko-think.svg', 'moko-celebrate.svg'].map(s => 'story/assets/' + s),
         ...(course.id === 'intro' ? ['story/specialist-courses.json', 'exercises/talk/functions-practice.sprite3', 'exercises/talk/keyword-search.sprite3'] :

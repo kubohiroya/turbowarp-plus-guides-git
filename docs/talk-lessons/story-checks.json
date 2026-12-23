@@ -1,0 +1,379 @@
+{
+  "version": 1,
+  "id": "git-story-checks",
+  "sprite": "assets/story-checks.sprite3",
+  "isolateBroadcasts": true,
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Git：公開前に自動で点検しよう",
+  "summary": "失敗した検査の記録から原因を探し、修正後の結果と比べます。",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "赤い印が付いた。台本が全部だめってこと？",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "やりたいことを考えるモコ"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "どの検査が失敗したのかな？　最初に出たエラーを見てみよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "welcomeでGongが見つからないって。あっ、音のファイルを外したからだ！",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "GitHub Actionsは、決めておいた検査などを、変更を送ったときに実行できる仕組みだよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-0",
+          "actor": "moko",
+          "text": "Gongのファイルを戻したら、今度は新しいコミットの検査を見るんだね。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-1",
+          "actor": "pura",
+          "text": "うん。緑の印でも、銅鑼がセリフを邪魔するほど大きくないかは聞いてみなくちゃ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "じゃあ、失敗した版と直した版の記録に、聞いた感想も添えるよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "使い方",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。",
+          "point": {
+            "block": "preview"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "応用編の準備と実習記録",
+              "url": "../practice-guide.html#applied"
+            },
+            {
+              "label": "この単元の実習と解答例",
+              "url": "applied.html#work-24"
+            }
+          ]
+        },
+        {
+          "id": "ready",
+          "actor": "moko",
+          "text": "ここからは班の実習だね。検査が動く練習用リポジトリで、成功済みの版を確認した。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-0",
+          "actor": "pura",
+          "text": "練習専用ブランチで Gong の音声ファイルを一時的に外す実験をしよう。取り除く前にファイル名と直前のコミットを控えよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-1",
+          "actor": "pura",
+          "text": "練習PRの Checks から失敗した処理を開き、最初のエラーと不足した素材を記録しよう。失敗版は統合しない。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-2",
+          "actor": "pura",
+          "text": "同じ音声を元の位置に復元し、同じPRに追加で送ろう。検査が成功したら竜宮城の音とセリフの間を上演で確認しよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "check",
+          "actor": "moko",
+          "text": "記録に残すことを確かめるね。失敗ログと修正後の成功結果を同じPRで説明できる。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "補足",
+      "steps": [
+        {
+          "id": "question",
+          "actor": "pura",
+          "text": "検査が緑なら音の大きさもちょうどよい？　自分の答えを考えてから進もう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "explanation",
+          "actor": "moko",
+          "text": "ファイルがそろっていても、音の大きさや鳴るタイミングまでは判断できない。聞き手に確かめてもらう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "recovery",
+          "actor": "pura",
+          "text": "検査自体が始まらないときは権限や実行条件を確認しよう。設定を勝手に変えず、先生の失敗・成功ログで読解だけを行おう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "reflection",
+          "actor": "moko",
+          "text": "実際にできた操作と、見本で考えたことは分けて書くね。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution",
+          "actor": "pura",
+          "text": "検査そのものが動いていない場合と、動いて失敗した場合を区別しよう。練習は本編と別の枝でね。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "Gitの機能",
+      "title": "失敗から直す",
+      "description": "練習用の枝で素材名の誤りを直します。",
+      "src": "assets/git-story-checks-0.gif",
+      "captions": [
+        "Gongを変更",
+        "参照エラー",
+        "Gongに戻す"
+      ]
+    },
+    {
+      "category": "Git・GitHubの用語",
+      "title": "自動検査の記録",
+      "description": "失敗した場所を絞り込みます。",
+      "src": "assets/git-story-checks-1.gif",
+      "captions": [
+        "検査名",
+        "場面名",
+        "音の名前"
+      ]
+    },
+    {
+      "category": "Plus Editorの機能",
+      "title": "上演で確かめる",
+      "description": "機械の検査と観客の判断を組み合わせます。",
+      "src": "assets/git-story-checks-2.gif",
+      "captions": [
+        "素材が存在",
+        "音が鳴る",
+        "音量は適切？"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "緑なら公開できる？",
+      "description": "検査を通っても許可が必要です。",
+      "src": "assets/git-story-checks-3.gif",
+      "captions": [
+        "検査成功",
+        "権利を確認",
+        "公開可否を決定"
+      ]
+    }
+  ]
+}

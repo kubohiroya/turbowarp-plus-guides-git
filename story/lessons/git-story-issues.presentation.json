@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "git-story-issues",
+  "sprite": "assets/story-issues.sprite3",
+  "isolateBroadcasts": true,
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "placement": {
+    "pura": {
+      "target": "code.workspace",
+      "side": "bottom"
+    },
+    "moko": {
+      "target": "code.workspace",
+      "side": "bottom"
+    }
+  },
+  "annotations": {
+    "want": {
+      "stamp": {
+        "src": "assets/moko-think.svg",
+        "alt": "やりたいことを考えるモコ"
+      }
+    },
+    "prepare": {
+      "links": [
+        {
+          "label": "応用編の準備と実習記録",
+          "url": "../practice-guide.html#applied"
+        },
+        {
+          "label": "この単元の実習と解答例",
+          "url": "applied.html#work-20"
+        }
+      ]
+    }
+  },
+  "operationWaits": {}
+}

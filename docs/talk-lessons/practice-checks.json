@@ -148,5 +148,85 @@
       "最後の個数": 6,
       "最後の間隔": 60
     }
+  },
+  {
+    "id": "git-story-tour",
+    "fixture": "assets/story-tour.sprite3",
+    "key": "g",
+    "variables": {
+      "手順": 3
+    }
+  },
+  {
+    "id": "git-story-home",
+    "fixture": "assets/story-home.sprite3",
+    "key": "g",
+    "variables": {
+      "手順": 3
+    }
+  },
+  {
+    "id": "git-story-lines",
+    "fixture": "assets/story-lines.sprite3",
+    "key": "g",
+    "variables": {
+      "手順": 3
+    }
+  },
+  {
+    "id": "git-story-assets",
+    "fixture": "assets/story-assets.sprite3",
+    "key": "g",
+    "variables": {
+      "手順": 3
+    }
+  },
+  {
+    "id": "git-story-issues",
+    "fixture": "assets/story-issues.sprite3",
+    "key": "g",
+    "variables": {
+      "手順": 3
+    }
+  },
+  {
+    "id": "git-story-ending",
+    "fixture": "assets/story-ending.sprite3",
+    "key": "g",
+    "variables": {
+      "手順": 3
+    }
+  },
+  {
+    "id": "git-story-review",
+    "fixture": "assets/story-review.sprite3",
+    "key": "g",
+    "variables": {
+      "手順": 3
+    }
+  },
+  {
+    "id": "git-story-conflict",
+    "fixture": "assets/story-conflict.sprite3",
+    "key": "g",
+    "variables": {
+      "手順": 3
+    }
+  },
+  {
+    "id": "git-story-checks",
+    "fixture": "assets/story-checks.sprite3",
+    "key": "g",
+    "variables": {
+      "手順": 3
+    }
+  },
+  {
+    "id": "git-story-publish",
+    "fixture": "assets/story-publish.sprite3",
+    "key": "g",
+    "variables": {
+      "手順": 3
+    }
   }
 ]

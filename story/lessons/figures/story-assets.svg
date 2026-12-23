@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 368" width="720" height="368" role="img"><title>背景を選ぶ → 台本で指定 → 一緒に記録</title>
+<rect width="720" height="368" rx="22" fill="#f3f4ff"/><g font-family="sans-serif" font-weight="bold"><text x="34" y="50" font-size="29" fill="#203263">19　素材も一緒に記録</text>
+<g transform="translate(32 73)"><rect width="656" height="77" rx="15" fill="white"/><circle cx="44" cy="39" r="26" fill="#34458d"/><text x="44" y="48" text-anchor="middle" fill="white" font-size="26">1</text><text x="96" y="49" font-size="27" fill="#34458d">背景を選ぶ</text></g>
+<g transform="translate(32 168)"><rect width="656" height="77" rx="15" fill="white"/><circle cx="44" cy="39" r="26" fill="#146a6f"/><text x="44" y="48" text-anchor="middle" fill="white" font-size="26">2</text><text x="96" y="49" font-size="27" fill="#146a6f">台本で指定</text></g>
+<g transform="translate(32 263)"><rect width="656" height="77" rx="15" fill="white"/><circle cx="44" cy="39" r="26" fill="#883858"/><text x="44" y="48" text-anchor="middle" fill="white" font-size="26">3</text><text x="96" y="49" font-size="27" fill="#883858">一緒に記録</text></g></g></svg>

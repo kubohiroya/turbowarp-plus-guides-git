@@ -18,7 +18,7 @@ presentation:
       side: right
 variables:
   title: プラとモコのGit講座
-  summary: 星集めゲームを題材に、15単元でGitの準備・履歴の記録、変更の比較、過去版の実行と復元、分岐と統合、仲間との共同制作を学びます。
+  summary: 星集めゲームでGitの基礎とGitHubでの協働を学び、応用編では「玉手箱の約束」を班で改作して上演します。
 scenes:
   git-repository__motivation:
     - stage: board
@@ -3660,6 +3660,2108 @@ scenes:
           終了時に確かめること：公開可否を理由付きで判断。実公開は任意。
           操作できなかった部分は未実施として記録するね。
         waitFor: advance
+    - goto: git-story-tour__motivation
+  git-story-tour__motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：みんなで紙芝居を作ろう！
+          1 動機
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-tour__want
+        text: あれっ、太郎は「約束します」って言ったのに、浜辺で箱を開けちゃった！
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-tour__clarify
+        text: そこを変えたいんだね。まず、今の結末まで、どんな絵と音が続いたか覚えてる？
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-tour__answer
+        text: 海の音は覚えてる。でも、いつから聞こえたっけ？
+        waitFor: advance
+    - goto: git-story-tour__feature
+  git-story-tour__feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：みんなで紙芝居を作ろう！
+          2 機能
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-tour__capability
+        text:
+          - span:
+              text: 台本
+              style: keyword
+          - には、場面ごとに、絵を出す順番やセリフ、音の名前が書いてあるよ。
+        waitFor: advance
+        figure:
+          asset: figure_git_story_tour
+          caption: 上演の基準を残す
+          alt: 開始版を開く → 浜辺まで上演 → 版と結果を記録
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-tour__feature-0
+        text: welcomeで銅鑼が鳴る。endingに移って、浜辺で波の音がするね。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-tour__feature-1
+        text: そう。使う絵や音を素材と呼ぶよ。台本の名前と実物を一組にして探そう。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-tour__how
+        text: じゃあ、乙姫の言葉と太郎の返事をメモして、あとで比べよう。
+        waitFor: advance
+    - goto: git-story-tour__practice
+  git-story-tour__practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：みんなで紙芝居を作ろう！
+          3 使い方
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-tour__prepare
+        text: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。
+        waitFor: advance
+        point:
+          block: preview
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-tour__ready
+        text: ここからは班の実習だね。開始版と完成見本を別々に開ける。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-tour__practice-0
+        text: 「玉手箱の約束」の開始版を上演し、竜宮城で乙姫が何を頼んだか書こう。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-tour__practice-1
+        text: 浜辺で、浦島の最後の一言と手元の絵を記録しよう。完成見本も同じ場所で止めよう。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-tour__practice-2
+        text: 二つの台本の ending を比べ、絵を決めた行とセリフを決めた行を指そう。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-tour__check
+        text: 記録に残すことを確かめるね。二つの結末の違いと、変えたい箇所を一つ説明できる。
+        waitFor: advance
+    - goto: git-story-tour__more
+  git-story-tour__more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：みんなで紙芝居を作ろう！
+          4 補足
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-tour__question
+        text: 最後のセリフだけ「持って帰ろう」に変えると、どこがおかしい？　自分の答えを考えてから進もう。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-tour__explanation
+        text: 絵では箱を開けて煙が出る。最後の Urashima.show の skin も Urashima-box-1 にすると、手に持ったままになる。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-tour__recovery
+        text: 話が始まらなければ作品名を確認しよう。公式のメニュー用SB3と、実習用の開始版は別のファイルだよ。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-tour__reflection
+        text: 実際にできた操作と、見本で考えたことは分けて書くね。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-tour__caution
+        text: 台本が短くてセリフが見つからないときは、公式のメニュー用と改作用を取り違えていないか調べよう。
+        waitFor: advance
+    - goto: git-story-home__motivation
+  git-story-home__motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：作品のおうちを作ろう
+          1 動機
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-home__want
+        text: これ、ぼくが書き替えたら、みんなの浦島太郎も変わるの？
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-home__clarify
+        text: 公式の見本はそのままにして、班の作品を作ろう。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-home__answer
+        text: プラもぼくも、それぞれ班の作品を作ればいい？
+        waitFor: advance
+    - goto: git-story-home__feature
+  git-story-home__feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：作品のおうちを作ろう
+          2 機能
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-home__capability
+        text:
+          - span:
+              text: テンプレート
+              style: keyword
+          - は新しい作品を作るためのひな形だよ。班の一人が代表で複製するんだ。
+        waitFor: advance
+        figure:
+          asset: figure_git_story_home
+          caption: 班の練習先を作る
+          alt: 複製元を読む → 班の名前を決定 → 独立して作成
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-home__feature-0
+        text: 班のリポジトリは一つ。手元には一人一つずつ作業コピーがあるんだね。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-home__feature-1
+        text: そう。名前が似ていても、所有者が違えば別の場所だよ。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-home__how
+        text: 共有先と最初のコミットIDを読み合わせよう。
+        waitFor: advance
+    - goto: git-story-home__practice
+  git-story-home__practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：作品のおうちを作ろう
+          3 使い方
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-home__prepare
+        text: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。
+        waitFor: advance
+        point:
+          block: preview
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-home__ready
+        text: ここからは班の実習だね。第16単元の開始版と、班が使ってよいGitHubの練習先を用意した。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-home__practice-0
+        text: 練習用テンプレートで「Use this template」から新規作成。所有者と公開範囲を確認し、班の練習用リポジトリを作ろう。先生が用意した班はそのURLを使おう。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-home__practice-1
+        text: Code で班のURLを確認して作業用コピーを取得しよう。ルートに project.source.json と assets がそろっているか確かめよう。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-home__practice-2
+        text: 別の場所にも同じ版を取得し、開始コミットのIDを比べよう。対応環境で作品を開き、乙姫の一言と結末を第16単元の記録と比べよう。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-home__check
+        text: 記録に残すことを確かめるね。班の所有者、送信先、開始コミット、上演結果を記録した。
+        waitFor: advance
+    - goto: git-story-home__more
+  git-story-home__more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：作品のおうちを作ろう
+          4 補足
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-home__question
+        text: 同じ作品名のコピーが二つある。何を見れば班の作品だと分かる？　自分の答えを考えてから進もう。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-home__explanation
+        text: 送信先の所有者とリポジトリ名を確認する。開始版が同じかは、班の二つのコピーのコミットIDで比べる。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-home__recovery
+        text: 原作のURLなら送信せず班のURLから取り直そう。フォルダを開けない場合は先生の開始版で鑑賞し、フォルダ実技は未実施と記録しよう。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-home__reflection
+        text: 実際にできた操作と、見本で考えたことは分けて書くね。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-home__caution
+        text: 作成や参加の権限がなければ、先生の用意した練習先を確認してね。パスワードは貸し借りしないよ。
+        waitFor: advance
+    - goto: git-story-lines__motivation
+  git-story-lines__motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：セリフを書き替えてみよう
+          1 動機
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-lines__want
+        text: 「この箱は開けないでくださいね。」って、ちょっとよそよそしいかな。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-lines__clarify
+        text: 箱の名前を入れてみる？　どこを変えたか、あとから分かるようにしよう。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-lines__answer
+        text: うん。返事のほうはそのままにしたいな。
+        waitFor: advance
+    - goto: git-story-lines__feature
+  git-story-lines__feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：セリフを書き替えてみよう
+          2 機能
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-lines__capability
+        text:
+          - span:
+              text: YAML
+              style: keyword
+          - は、行の先頭の空白などで、項目のまとまりを表す書き方だよ。
+        waitFor: advance
+        figure:
+          asset: figure_git_story_lines
+          caption: 一言だけ直す
+          alt: 開けないで → 大切にしてね → 意図を記録
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-lines__feature-0
+        text: Princess.sayのtextを「この玉手箱は、開けないでね。」にしてみるね。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-lines__feature-1
+        text: 次の返事と表示時間も見て。意図した一言だけが変わったかな？
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-lines__how
+        text: 保存したら差分を見て、どうして変えたかをコミットに書くよ。
+        waitFor: advance
+    - goto: git-story-lines__practice
+  git-story-lines__practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：セリフを書き替えてみよう
+          3 使い方
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-lines__prepare
+        text: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。
+        waitFor: advance
+        point:
+          block: preview
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-lines__ready
+        text: ここからは班の実習だね。班の開始版を取得し、未保存の変更がない。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-lines__practice-0
+        text: 練習用ブランチ lines でステージの組込台本を開き、welcome の「この箱は開けないでくださいね。」を「この玉手箱は、開けないでね。」に変えよう。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-lines__practice-1
+        text: 保存して上演し、返事と結末は同じか確かめよう。差分で台本文と自動更新された情報を区別しよう。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-lines__practice-2
+        text: 「箱の名前を初めて聞く人にも伝える」と記録して班の lines に送ろう。別コピーで同じブランチを更新し、乙姫の言葉を確認しよう。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-lines__check
+        text: 記録に残すことを確かめるね。乙姫の一言を変え、別のコピーで変更を確認した。
+        waitFor: advance
+    - goto: git-story-lines__more
+  git-story-lines__more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：セリフを書き替えてみよう
+          4 補足
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-lines__question
+        text: セリフは一つしか変えていないのに、なぜバイト数や整合性情報が変わる？　自分の答えを考えてから進もう。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-lines__explanation
+        text: 保存時に台本の長さと内容を確かめる値も計算し直されるから。画像と音に変更がないことも確認する。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-lines__recovery
+        text: 台本のタブが見つからないときはステージを選び直そう。JSON内の整合性情報は手で直さず、変更前のコピーから編集をやり直そう。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-lines__reflection
+        text: 実際にできた操作と、見本で考えたことは分けて書くね。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-lines__caution
+        text: 受け取った人は、手元を更新してから開き直してね。古い画面を見たまま判断しないようにしよう。
+        waitFor: advance
+    - goto: git-story-assets__motivation
+  git-story-assets__motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：絵や音を取り替えよう
+          1 動機
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-assets__want
+        text: 背景を替えたよ！　でもプラの画面だと浜辺が出ないって？
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-assets__clarify
+        text: 台本で新しい名前を呼んでも、絵そのものが届いていなければ表示できないよ。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-assets__answer
+        text: 手元のフォルダにはあるよ。送ったかどうかはどこで見るの？
+        waitFor: advance
+    - goto: git-story-assets__feature
+  git-story-assets__feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：絵や音を取り替えよう
+          2 機能
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-assets__capability
+        text:
+          - 素材の
+          - span:
+              text: 参照
+              style: keyword
+          - は、台本から使いたい絵や音を指定することだよ。
+        waitFor: advance
+        figure:
+          asset: figure_git_story_assets
+          caption: 素材も一緒に記録
+          alt: 背景を選ぶ → 台本で指定 → 一緒に記録
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-assets__feature-0
+        text: stageの名前と背景、それからsoundの名前と音を照らし合わせるんだね。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-assets__feature-1
+        text: そう。追加したファイルがコミットに入ったかも確認しよう。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-assets__how
+        text: 作者と出典、利用条件、どう加工したかも書いておくよ。
+        waitFor: advance
+    - goto: git-story-assets__practice
+  git-story-assets__practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：絵や音を取り替えよう
+          3 使い方
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-assets__prepare
+        text: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。
+        waitFor: advance
+        point:
+          block: preview
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-assets__ready
+        text: ここからは班の実習だね。第18単元の lines に移動した。途中からなら開始版のコピーを使う。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-assets__practice-0
+        text: 試作ブランチで welcome の stage を Dragon Castle から Beach1 に、sound を Gong から Ocean Wave に変更しよう。どちらも作品内の素材だよ。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-assets__practice-1
+        text: 浜辺から話が始まると、場面の移動は伝わるかな。絵だけ元に戻した版と比べよう。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-assets__practice-2
+        text: 採用した案を記録し、出典と再配布条件を確認しよう。別コピーで絵と音を確認したら、第20単元では元の開始版を使おう。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-assets__check
+        text: 記録に残すことを確かめるね。一つの演出変更を別コピーで再現し、不要な変更を戻した。
+        waitFor: advance
+    - goto: git-story-assets__more
+  git-story-assets__more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：絵や音を取り替えよう
+          4 補足
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-assets__question
+        text: 友達の画面でだけ絵が出ないとき、何を比べる？　自分の答えを考えてから進もう。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-assets__explanation
+        text: 同じコミットか、台本の名前と作品の背景名が一致するか、対応する画像が共有先の assets にあるかを調べる。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-assets__recovery
+        text: 素材が欠けたら元の参照を戻すか、利用を確認した素材を登録し直して送ろう。自分の端末だけにあるファイルの場所は書かない。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-assets__reflection
+        text: 実際にできた操作と、見本で考えたことは分けて書くね。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-assets__caution
+        text: 別コピーで試そう。練習先で使える素材と、一般公開できる素材とで条件が違うこともあるよ。
+        waitFor: advance
+    - goto: git-story-issues__motivation
+  git-story-issues__motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：誰が何を作る？
+          1 動機
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-issues__want
+        text: ぼくが結末を書いて、プラが絵を描いて、あとは一緒に上演しよう！
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-issues__clarify
+        text: 箱を開ける絵と閉じた絵、どっちを描けばいい？
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-issues__answer
+        text: あっ、先に結末を決めないと描けないね。
+        waitFor: advance
+    - goto: git-story-issues__feature
+  git-story-issues__feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：誰が何を作る？
+          2 機能
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-issues__capability
+        text:
+          - span:
+              text: Issue
+              style: keyword
+          - には、相談したいことと作業を終えたと判断できる条件を書こう。
+        waitFor: advance
+        figure:
+          asset: figure_git_story_issues
+          caption: 仕事を分ける
+          alt: 脚本を決める → 絵を合わせる → 上演して確認
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-issues__feature-0
+        text: 「浜辺で箱を開けない。太郎の姿と言葉が一致したら完了」でどう？
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-issues__feature-1
+        text: いいね。脚本が決まってから絵を合わせる。最後の確認は別の人に頼もう。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-issues__how
+        text: 担当のほかに、どの仕事を待っているかも書いておくよ。
+        waitFor: advance
+    - goto: git-story-issues__practice
+  git-story-issues__practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：誰が何を作る？
+          3 使い方
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-issues__prepare
+        text: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。
+        waitFor: advance
+        point:
+          block: preview
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-issues__ready
+        text: ここからは班の実習だね。班の main で開始版の結末を確認した。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-issues__practice-0
+        text: 「浦島が約束を守る結末にする」というIssueを作り、今の結末と変えたい理由を書こう。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-issues__practice-1
+        text: 脚本担当は最後の二言、美術担当は最後の衣装、演出担当は浜辺の場面を確認しよう。誰がどの行を変えるか相談しよう。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-issues__practice-2
+        text: 同じ台本を編集する順番を決め、別の人が合否を判定できる条件を書こう。一人なら作者役と確認役を分けて二度点検しよう。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-issues__check
+        text: 記録に残すことを確かめるね。担当者が引き受けられるIssueと、確認担当・作業順が決まった。
+        waitFor: advance
+    - goto: git-story-issues__more
+  git-story-issues__more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：誰が何を作る？
+          4 補足
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-issues__question
+        text: 「もっとよくする」を、確認できる条件に書き替えると？　自分の答えを考えてから進もう。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-issues__explanation
+        text: 浜辺で浦島が「このまま持って帰ろう。」と言い、箱から煙が出ない。竜宮城での約束も聞き取れる。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-issues__recovery
+        text: 同じ行に二人の名前があったら、先に片方の案を見せ合ってから、反映担当と確認担当を分けよう。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-issues__reflection
+        text: 実際にできた操作と、見本で考えたことは分けて書くね。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-issues__caution
+        text: 一人なら、晩に脚本を書き、翌朝観客になったつもりで読む方法もあるよ。相互レビューとは分けて記録しよう。
+        waitFor: advance
+    - goto: git-story-ending__motivation
+  git-story-ending__motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：もう一つの結末を作ろう
+          1 動機
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-ending__want
+        text: もし、太郎が箱を開けずに持って帰ったら？
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-ending__clarify
+        text: その結末も上演してみようか。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-ending__answer
+        text: でも、前の結末も残しておきたいよ。
+        waitFor: advance
+    - goto: git-story-ending__feature
+  git-story-ending__feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：もう一つの結末を作ろう
+          2 機能
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-ending__capability
+        text:
+          - span:
+              text: ブランチ
+              style: keyword
+          - で試作を分けよう。今の版を出発点に、別の結末を記録できるよ。
+        waitFor: advance
+        figure:
+          asset: figure_git_story_ending
+          caption: 別の結末を試す
+          alt: 本編で箱を開く → 枝を作る → 試作では開けない
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-ending__feature-0
+        text: 観客が「開ける」と「開けない」を選べるようになるの？
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-ending__feature-1
+        text: 今回は作る人が版を選ぶよ。観客に選んでもらうには、台本の中にも選択肢が必要だね。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-ending__how
+        text: じゃあ試作では、箱を持った姿のまま「このまま持って帰ろう。」と言わせるよ。
+        waitFor: advance
+    - goto: git-story-ending__practice
+  git-story-ending__practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：もう一つの結末を作ろう
+          3 使い方
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-ending__prepare
+        text: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。
+        waitFor: advance
+        point:
+          block: preview
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-ending__ready
+        text: ここからは班の実習だね。第20単元のIssueと開始版の main がある。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-ending__practice-0
+        text: main のコミットIDを控え、ending-keep を作ろう。今のブランチ名を確認しよう。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-ending__practice-1
+        text: ending で「中が気になるけど、約束したんだ。」と迷わせ、最後の衣装を Urashima-box-1 にして「このまま持って帰ろう。」で終えよう。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-ending__practice-2
+        text: 上演してIssueの条件を確認し、番号を記録に添えて送ろう。main に切り替えて元の結末が残っているかも見よう。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-ending__check
+        text: 記録に残すことを確かめるね。元の結末を保ったまま、別の結末をブランチに記録した。
+        waitFor: advance
+    - goto: git-story-ending__more
+  git-story-ending__more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：もう一つの結末を作ろう
+          4 補足
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-ending__question
+        text: 上演中の観客はブランチを選んで結末を変えられる？　自分の答えを考えてから進もう。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-ending__explanation
+        text: 今回のブランチを選ぶのは制作者。観客が上演中に選ぶには、台本に選択肢と行き先を用意する必要がある。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-ending__recovery
+        text: main で編集していたら、変更を捨てずに作業用ブランチへ引き継ごう。切り替えを拒否されたら別名で控えを保存してから相談しよう。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-ending__reflection
+        text: 実際にできた操作と、見本で考えたことは分けて書くね。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-ending__caution
+        text: 本編に戻る前に試作を保存してコミットしよう。上演するときは今どの枝か、確かめてね。
+        waitFor: advance
+    - goto: git-story-review__motivation
+  git-story-review__motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：友達の作品を見てみよう
+          1 動機
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-review__want
+        text: 差分を見たよ。「このまま持って帰ろう。」って、いいね！
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-review__clarify
+        text: ありがとう。新しいほうを上演してくれた？
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-review__answer
+        text: あれ、箱のふたが開いちゃってるよ！
+        waitFor: advance
+    - goto: git-story-review__feature
+  git-story-review__feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：友達の作品を見てみよう
+          2 機能
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-review__capability
+        text:
+          - PRを
+          - span:
+              text: レビュー
+              style: keyword
+          - するときは、提案した側の版を開いて、動きと文章を一緒に確かめよう。
+        waitFor: advance
+        figure:
+          asset: figure_git_story_review
+          caption: 変更案を見せる
+          alt: 試作を送信 → 本編宛てに提案 → 相手が取得
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-review__feature-0
+        text: 「浜辺で、持ち帰ると言う直前に箱が開きます」なら分かる？
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-review__feature-1
+        text: うん。期待した姿も教えてくれると、どの絵に直せばよいか分かるよ。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-review__how
+        text: 「閉じた箱を持つ姿にして、最後まで見直してほしい」と添えるね。
+        waitFor: advance
+    - goto: git-story-review__practice
+  git-story-review__practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：友達の作品を見てみよう
+          3 使い方
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-review__prepare
+        text: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。
+        waitFor: advance
+        point:
+          block: preview
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-review__ready
+        text: ここからは班の実習だね。ending-keep を共有した。途中参加なら班の提案版と元の版を用意する。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-review__practice-0
+        text: 取り込み先 main、提案元 ending-keep でPRを開こう。Issue番号、見てほしい場面、再生手順を書こう。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-review__practice-1
+        text: 確認役は Files changed と提案版の上演を比べよう。最後の衣装、最後の一言、竜宮城の場面を点検しよう。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-review__practice-2
+        text: 作者は指摘への対応を同じブランチに送り、確認役は新しいコミットで再上演しよう。第23単元用に統合前のIDを控えよう。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-review__check
+        text: 記録に残すことを確かめるね。提案、上演に基づく意見、修正、再確認の記録がそろった。
+        waitFor: advance
+    - goto: git-story-review__more
+  git-story-review__more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：友達の作品を見てみよう
+          4 補足
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-review__question
+        text: 「よかった！」に何を加えると、次の編集に役立つ？　自分の答えを考えてから進もう。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-review__explanation
+        text: 「浜辺で煙は出なかった。最後の言葉は読めたけれど、その前の迷う一言が短かった」と、見た場所と改善案を伝える。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-review__recovery
+        text: 差分が空なら比較方向と送信済みコミットを確認しよう。相手の作業中のコピーを直接上書きしない。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-review__reflection
+        text: 実際にできた操作と、見本で考えたことは分けて書くね。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-review__caution
+        text: 修正は提案と同じブランチに追加するよ。提案した版のIDが更新されたら、もう一度受け取って確かめよう。
+        waitFor: advance
+    - goto: git-story-conflict__motivation
+  git-story-conflict__motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：二人とも同じセリフを直しちゃった！
+          1 動機
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-conflict__want
+        text: 乙姫の呼びかけを直したのに、プラも同じところを変えたの？
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-conflict__clarify
+        text: ぼくは約束をはっきりさせたかったんだ。モコは？
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-conflict__answer
+        text: ぼくは箱の名前を入れたかったんだよ。どっちかをあきらめるの？
+        waitFor: advance
+    - goto: git-story-conflict__feature
+  git-story-conflict__feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：二人とも同じセリフを直しちゃった！
+          2 機能
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-conflict__capability
+        text:
+          - span:
+              text: 競合
+              style: keyword
+          - で止まったら、変更前の文と二人の案を並べよう。
+        waitFor: advance
+        figure:
+          asset: figure_git_story_conflict
+          caption: 衝突を再現する
+          alt: 同じ一行 → 二つの変更 → 取り込みで停止
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-conflict__feature-0
+        text: 「約束」と「玉手箱」を一つにできそうだね。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-conflict__feature-1
+        text: うん。印を消して一文だけ残し、空白やかっこの位置も調べよう。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-conflict__how
+        text: 上演したとき、乙姫が一度だけ話せば両方の意図が届くね。
+        waitFor: advance
+    - goto: git-story-conflict__practice
+  git-story-conflict__practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：二人とも同じセリフを直しちゃった！
+          3 使い方
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-conflict__prepare
+        text: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。
+        waitFor: advance
+        point:
+          block: preview
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-conflict__ready
+        text: ここからは班の実習だね。同じ開始コミットから練習用の二つの枝を作れる。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-conflict__practice-0
+        text: 練習専用の基点から promise-a と promise-b を作り、同じ乙姫の一言を「玉手箱は開けないで」と「私との約束を忘れないで」に変えて別々に記録しよう。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-conflict__practice-1
+        text: 練習用統合先にAを取り込み、次にBを取り込もう。必要に応じて外部Gitを使い、競合した行と両方の意図を確認しよう。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-conflict__practice-2
+        text: 合意した一言を選んだ側の正常な台本にEditorで反映し、再保存しよう。競合印がないこと、検査、上演を確認して統合を記録し、二人とも更新しよう。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-conflict__check
+        text: 記録に残すことを確かめるね。両案の意図を説明し、統合版で両者が同じ結果を確認した。
+        waitFor: advance
+    - goto: git-story-conflict__more
+  git-story-conflict__more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：二人とも同じセリフを直しちゃった！
+          4 補足
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-conflict__question
+        text: セリフと整合性情報を別々の案から選んでもよい？　自分の答えを考えてから進もう。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-conflict__explanation
+        text: 組合せが一致しなくなる。正常な一方を基に「約束だよ。玉手箱は開けないでね。」と編集して保存し、他の変更も残ったか調べる。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-conflict__recovery
+        text: 合意できなければ練習用のマージを中止して基点を確認しよう。競合中のJSONを開けないときは両案を別コピーで読み、解消は先生と行おう。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-conflict__reflection
+        text: 実際にできた操作と、見本で考えたことは分けて書くね。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-conflict__caution
+        text: 迷ったら取り込みを完了させずに相談しよう。別の作業を始める前に、今の状態を確かめてね。
+        waitFor: advance
+    - goto: git-story-checks__motivation
+  git-story-checks__motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：公開前に自動で点検しよう
+          1 動機
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-checks__want
+        text: 赤い印が付いた。台本が全部だめってこと？
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-checks__clarify
+        text: どの検査が失敗したのかな？　最初に出たエラーを見てみよう。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-checks__answer
+        text: welcomeでGongが見つからないって。あっ、音のファイルを外したからだ！
+        waitFor: advance
+    - goto: git-story-checks__feature
+  git-story-checks__feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：公開前に自動で点検しよう
+          2 機能
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-checks__capability
+        text:
+          - span:
+              text: GitHub Actions
+              style: keyword
+          - は、決めておいた検査などを、変更を送ったときに実行できる仕組みだよ。
+        waitFor: advance
+        figure:
+          asset: figure_git_story_checks
+          caption: 失敗から直す
+          alt: Gongを変更 → 参照エラー → Gongに戻す
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-checks__feature-0
+        text: Gongのファイルを戻したら、今度は新しいコミットの検査を見るんだね。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-checks__feature-1
+        text: うん。緑の印でも、銅鑼がセリフを邪魔するほど大きくないかは聞いてみなくちゃ。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-checks__how
+        text: じゃあ、失敗した版と直した版の記録に、聞いた感想も添えるよ。
+        waitFor: advance
+    - goto: git-story-checks__practice
+  git-story-checks__practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：公開前に自動で点検しよう
+          3 使い方
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-checks__prepare
+        text: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。
+        waitFor: advance
+        point:
+          block: preview
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-checks__ready
+        text: ここからは班の実習だね。検査が動く練習用リポジトリで、成功済みの版を確認した。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-checks__practice-0
+        text: 練習専用ブランチで Gong の音声ファイルを一時的に外す実験をしよう。取り除く前にファイル名と直前のコミットを控えよう。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-checks__practice-1
+        text: 練習PRの Checks から失敗した処理を開き、最初のエラーと不足した素材を記録しよう。失敗版は統合しない。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-checks__practice-2
+        text: 同じ音声を元の位置に復元し、同じPRに追加で送ろう。検査が成功したら竜宮城の音とセリフの間を上演で確認しよう。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-checks__check
+        text: 記録に残すことを確かめるね。失敗ログと修正後の成功結果を同じPRで説明できる。
+        waitFor: advance
+    - goto: git-story-checks__more
+  git-story-checks__more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：公開前に自動で点検しよう
+          4 補足
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-checks__question
+        text: 検査が緑なら音の大きさもちょうどよい？　自分の答えを考えてから進もう。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-checks__explanation
+        text: ファイルがそろっていても、音の大きさや鳴るタイミングまでは判断できない。聞き手に確かめてもらう。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-checks__recovery
+        text: 検査自体が始まらないときは権限や実行条件を確認しよう。設定を勝手に変えず、先生の失敗・成功ログで読解だけを行おう。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-checks__reflection
+        text: 実際にできた操作と、見本で考えたことは分けて書くね。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-checks__caution
+        text: 検査そのものが動いていない場合と、動いて失敗した場合を区別しよう。練習は本編と別の枝でね。
+        waitFor: advance
+    - goto: git-story-publish__motivation
+  git-story-publish__motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：完成した紙芝居を世界に届けよう
+          1 動機
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-publish__want
+        text: 文化祭で見せた版を、おうちの人にも見てもらいたいな。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-publish__clarify
+        text: 今朝、波の音を変えたよね。どの版を見せる？
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-publish__answer
+        text: 文化祭のほうだよ。タグを付けておいてよかった！
+        waitFor: advance
+    - goto: git-story-publish__feature
+  git-story-publish__feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：完成した紙芝居を世界に届けよう
+          2 機能
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-publish__capability
+        text:
+          - span:
+              text: GitHub Pages
+              style: keyword
+          - は、作品の紹介ページなどをウェブで公開できる仕組みだよ。
+        waitFor: advance
+        figure:
+          asset: figure_git_story_publish
+          caption: 完成版を残す
+          alt: 統合版を試す → タグを付ける → 配布版を照合
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-publish__feature-0
+        text: 班だけで見ていた作品も、公開したら見られる人が変わるね。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-publish__feature-1
+        text: だから、素材の条件、名前、過去の記録、公開先をみんなで確認しよう。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-publish__how
+        text: 許可されたら、見る人と同じ入口から再生して、タグの版と見比べるよ。
+        waitFor: advance
+    - goto: git-story-publish__practice
+  git-story-publish__practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：完成した紙芝居を世界に届けよう
+          3 使い方
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-publish__prepare
+        text: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。
+        waitFor: advance
+        point:
+          block: preview
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-publish__ready
+        text: ここからは班の実習だね。検査済みの統合版と、公開範囲を決められる責任者がいる。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-publish__practice-0
+        text: 班で氏名・履歴・秘密情報・素材の出典と利用条件を確認しよう。公開しない場合は班内の成果物で確認して判断理由を残そう。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-publish__practice-1
+        text: 許可がある場合だけ、検査済みのコミットに版の目印を付け、管理者が公開手順を実行しよう。別のブラウザーで公開先から再生・取得・編集を試そう。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-publish__practice-2
+        text: 改訂後も前の版のIDから元の作品を探そう。戻す練習は練習先で変更を打ち消す記録を作って再検査し、次の改善をIssueにしよう。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-publish__check
+        text: 記録に残すことを確かめるね。公開判断、作品の版、確認結果、次の改善点を記録した。
+        waitFor: advance
+    - goto: git-story-publish__more
+  git-story-publish__more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text: |-
+          Git：完成した紙芝居を世界に届けよう
+          4 補足
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-publish__question
+        text: 文化祭で使った版と今の版が違う。どちらを先生に渡す？　自分の答えを考えてから進もう。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-publish__explanation
+        text: 文化祭のタグとコミットIDを照合し、その時の成果物を渡す。最新のURLだけでは後から内容が変わることがある。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-publish__recovery
+        text: 公開を止める必要があれば管理者に連絡し、配信を止めよう。秘密情報を出した場合は履歴の削除だけで済ませず、失効と再発行を依頼しよう。
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-story-publish__reflection
+        text: 実際にできた操作と、見本で考えたことは分けて書くね。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-story-publish__caution
+        text: 公開を見送っても、班の中で版を記録して振り返れるよ。次の改善案は新しいIssueに残そう。
+        waitFor: advance
 bubbleStyles:
   pura:
     fillColor: "#cfe2ff"
@@ -3784,6 +5886,66 @@ assets:
   figure_git_publish_safely:
     kind: image
     file: lessons/figures/publish-safely.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_git_story_tour:
+    kind: image
+    file: lessons/figures/story-tour.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_git_story_home:
+    kind: image
+    file: lessons/figures/story-home.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_git_story_lines:
+    kind: image
+    file: lessons/figures/story-lines.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_git_story_assets:
+    kind: image
+    file: lessons/figures/story-assets.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_git_story_issues:
+    kind: image
+    file: lessons/figures/story-issues.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_git_story_ending:
+    kind: image
+    file: lessons/figures/story-ending.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_git_story_review:
+    kind: image
+    file: lessons/figures/story-review.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_git_story_conflict:
+    kind: image
+    file: lessons/figures/story-conflict.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_git_story_checks:
+    kind: image
+    file: lessons/figures/story-checks.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  figure_git_story_publish:
+    kind: image
+    file: lessons/figures/story-publish.svg
     delivery: embedded
     loading: eager
     retention: story

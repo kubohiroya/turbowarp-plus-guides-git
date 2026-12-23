@@ -10,11 +10,13 @@
 
 [応用編（16〜25単元）](docs/applied.html)は、My-Urashimaを班で改作して公開可否を判断するコースです。公開状況は目次に表示されます。[実習の準備](docs/practice-guide.html#applied)で、講座用SB3と改作台本の違いを確認できます。
 
-応用編の単元を追加するときは `scripts/git-routes.ts` の `appliedPlan` 順に、`story/course.json` の末尾へ `part: 4`、`unit: story-…`、`id: git-story-…` を追加します。台本・表示設定・実習スプライト・図解4種・途中開始手順・確認課題を用意し、`story/glossary.yml` の対象単元にも同じ順番で追加します。準備中の単元は予約一覧にだけ置きます。生成時に旧ID、番号の飛び、用語索引の漏れを検出します。全単元がそろうまでは、公開分のビルドに加え、15〜25単元の各段階で番号と索引の整合をテストします。
+応用編の単元を追加するときは `scripts/git-routes.ts` の `appliedPlan` 順に、`story/course.json` の末尾へ `part: 4`、`unit: story-…`、`id: git-story-…` を追加します。台本・表示設定・実習スプライト・図解4種・途中開始手順・確認課題を用意し、`story/glossary.yml` の対象単元にも同じ順番で追加します。準備中の単元は予約一覧にだけ置きます。生成時に旧ID、番号の飛び、用語索引の漏れを検出します。公開分のビルドに加え、15〜25単元の各段階で番号と索引の整合をテストします。
+
+応用編の実習手順・回復方法・設問・解答例は `story/applied-practice.json` から実習欄に掲載し、各単元のDSL台本と照合します。練習スプライトは g キーのブロックで実習の順番を予習するものです。GitHubへの送信や作品の改作は行いません。講座用SB3と班の作品を分けてください。
 
 第1部はGitの準備 → 保存とコミット → 差分 → 選択コミット → 履歴の読解 → 過去版の実行・復元 → 安全な回復の順です。[実習ガイド](docs/practice-guide.html)から独立した練習SB3や途中開始用の履歴を利用できます。既存の単元ID・SB3名は維持しています。
 
-[図解目次](docs/talk-lessons/index.html#git-index)では、Gitの機能、Git・GitHubの用語、Plus Editorの機能、FAQから同じ15単元に進めます。
+[図解目次](docs/talk-lessons/index.html#git-index)では、Gitの機能、Git・GitHubの用語、Plus Editorの機能、FAQから同じ25単元に進めます。
 
 各項目の図解は表示すると自動で動く字幕付きGIFです。見出しや図を選ぶと、その単元に進みます。端末の「動きを減らす」が有効な場合は、最初の場面と全字幕を表示します。
 
