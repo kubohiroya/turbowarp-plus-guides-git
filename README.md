@@ -103,3 +103,7 @@ npm run check:dsl
 このリポジトリの `scripts/glossary.ts` が用語の照合、初出検査、索引と台本ページ生成の正本です。入門講座とGit講座は `story/glossary.yml` で説明箇所を指定します。専門講座では `scripts/load-specialist.mjs` と `scripts/specialist-glossary.mjs` が台本と `story/terms.tsv` を読み、最初の出現に説明を付けます。台本のセリフは変更しません。
 
 各講座ではレビュー済みのGit講座をチェックアウトし、対象講座のルートで `node scripts/sync-glossary.mjs ../turbowarp-plus-guides-git` を実行して更新します。コミットとファイルのハッシュは glossary.lock.json に固定します。通常のビルドと検査はネットワーク不要で、更新を自動追従しません。更新後は各講座で再生成し、`npm run check:glossary` を実行します。
+
+## 講座テンプレート
+
+アプリの準備と上位目次などに [turbowarp-plus-guides-template](https://github.com/kubohiroya/turbowarp-plus-guides-template/tree/d9f74936a3c149c3d3f5ae250f363ddc227d9c90) を使用します。講座固有の教材・演習はこのリポジトリで管理します。テンプレートの更新時は package.json と lockfile の固定先を合わせ、再ビルドして作品とページの差分を確認してください。
