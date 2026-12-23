@@ -28,6 +28,11 @@ try {
         const still=await first.locator('canvas').evaluate(c=>c.toDataURL());
         await page.waitForTimeout(500);
         assert.equal(await first.locator('canvas').evaluate(c=>c.toDataURL()),still);
+        await page.emulateMedia({reducedMotion:'no-preference'});
+        assert.equal(await first.locator('img').isVisible(),true);
+        assert.equal(await first.locator('canvas').isVisible(),false);
+        await first.locator('ol').waitFor({state:'hidden'});
+        assert.match(await first.locator('img').getAttribute('src'),/\.gif$/);
         await page.context().route('https://kubohiroya.github.io/**', route => route.fulfill({body:'Editor'}));
         const opened = page.waitForEvent('popup');
         await first.locator('.git-gif').press('Enter');
@@ -36,11 +41,6 @@ try {
         await editor.close();
         await first.locator('.git-details').press('Enter');
         assert.match(page.url(),/#chapter-01$/);
-        await page.emulateMedia({reducedMotion:'no-preference'});
-        assert.equal(await first.locator('img').isVisible(),true);
-        assert.equal(await first.locator('canvas').isVisible(),false);
-        await first.locator('ol').waitFor({state:'hidden'});
-        assert.match(await first.locator('img').getAttribute('src'),/\.gif$/);
         await page.locator('.git-routes input').nth(1).check();
         assert.equal(await page.locator('#git-index .git-grid:visible').count(),1);
         assert.equal(await page.locator('#git-index-github .git-grid:visible').count(),1);
