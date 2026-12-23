@@ -242,7 +242,7 @@ terms:
     reading: めいん
     match:
       - (?<![\w.-])main(?![\w-])
-    definition: 最初の記録の流れ（ブランチ）に付ける名前。
+    definition: この講座で基本のブランチに使う名前。リポジトリによっては別の名前を使います。
     explained:
       - unit: git-repository
         line: main-explain
@@ -524,7 +524,7 @@ terms:
     reading: まーじこみっと
     match:
       - マージコミット
-    definition: 二つのブランチを親に持つ、統合した結果のコミット。
+    definition: 複数のコミットを親に持ち、作業の流れを統合した結果を記録するコミット。
     explained:
       - unit: git-merge
         line: merge-two-parents
@@ -659,7 +659,7 @@ terms:
 
   - id: pull-request
     term: PR（プルリクエスト）
-    reading: ぷるりくえすと
+    reading: ぴーあーる
     match:
       - Pull Request
       - プルリクエスト
