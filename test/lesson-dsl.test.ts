@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import YAML from 'yaml';
 import omggif from 'omggif';
+import {appliedPlan, checkRoutes} from '../scripts/git-routes.ts';
 import {unitDiagrams} from '../scripts/git-index.ts';
 import {gifDigest, gifTiming} from '../scripts/git-gifs.ts';
 import {createHash} from 'node:crypto';
@@ -44,11 +45,23 @@ function assertPresentation(project: any, source: string, filename: string) {
         speakers: [{target: 'Pura', name: 'プラ', side: 'left'}, {target: 'Moko', name: 'モコ', side: 'right'}]});
 }
 
+const routeCounts = [10,5,lessons.length - 15].filter(count => count > 0);
+test('planned units reserve numbers without shifting old links or leaving holes in the glossary', () => {
+    const original = lessons.slice(0,15).map(({entry})=>entry);
+    const applied = appliedPlan.map(([unit])=>({unit, id:'git-' + unit, part:4}));
+    const full = [...original,...applied];
+    const ids = full.map(item=>item.id);
+    for (let end = 15; end <= 25; end++) checkRoutes(full.slice(0,end),ids.slice(0,end));
+    assert.throws(()=>checkRoutes([...original,applied[1]],ids.slice(0,16)));
+    assert.throws(()=>checkRoutes(full,ids.slice(0,15)));
+    assert.throws(()=>checkRoutes([...original,{...applied[0],part:3}],ids.slice(0,16)));
+});
+
 test('all unit conversations are generated from the editable DSL', async () => {
-    assert.equal(lessons.length, course.id === 'intro' ? 56 : 15);
+    assert.equal(lessons.length, course.lessons.length);
     const page = await readFile(path.join(root, 'docs/talk-lessons/index.html'), 'utf8');
     assert.doesNotMatch(page, /twPlusStandardLayout/);
-    assert.equal(page.match(/name="git-index(?:-github)?-route"/g)?.length, 8);
+    assert.equal(page.match(/name="git-index(?:-github|-applied)?-route"/g)?.length, routeCounts.length * 4);
     for (let i = 1; i <= lessons.length; i++) {
         assert.equal(page.split('href="#chapter-' + String(i).padStart(2, '0') + '"').length - 1, 4); // One optional reading link per category
     }
@@ -75,16 +88,17 @@ test('both Git indexes explain each unit from four angles with three selectable 
     const units = await Promise.all(lessons.map(({entry}) => readJSON('docs/talk-lessons/' + entry.file)));
     for (const {diagrams} of units) assert.equal(diagrams.length, 4);
     for (const [html, prefix] of [[home, true], [talk, false]]) {
-        const panels = [...html.matchAll(/<ul id="git-index(?:-github)?-panel-\d" class="git-grid" aria-label="([^"]+)">([\s\S]+?)<\/ul>/g)];
-        assert.deepEqual(panels.map(match => match[1]), ['Gitの機能', 'Git・GitHubの用語', 'Plus Editorの機能', 'FAQ', 'Gitの機能', 'Git・GitHubの用語', 'Plus Editorの機能', 'FAQ']);
+        const panels = [...html.matchAll(/<ul id="git-index(?:-github|-applied)?-panel-\d" class="git-grid" aria-label="([^"]+)">([\s\S]+?)<\/ul>/g)];
+        assert.deepEqual(panels.map(match => match[1]), routeCounts.flatMap(() => ['Gitの機能', 'Git・GitHubの用語', 'Plus Editorの機能', 'FAQ']));
         const scenes = new Set<string>();
         const diagrams = new Set<string>();
         for (const [category, [, name, panel]] of panels.entries()) {
             const cards = [...panel.matchAll(/<li class="git-card" data-scene="([^"]+)"[^>]*>([\s\S]*?<\/div>\s*)<\/li>/g)];
-            assert.equal(cards.length, category < 4 ? 10 : 5);
+            const route = Math.floor(category / 4);
+            assert.equal(cards.length, routeCounts[route]);
             for (const [offset, [, scene, card]] of cards.entries()) {
-                const i = offset + (category < 4 ? 0 : 10);
-                const page = prefix ? 'talk-lessons/' + (category < 4 ? 'local.html' : 'github.html') : '';
+                const i = offset + [0,10,15][route];
+                const page = prefix ? 'talk-lessons/' + ['local.html','github.html','applied.html'][route] : '';
                 const id = 'chapter-' + String(i+1).padStart(2, '0');
                 scenes.add(scene);
                 assert.ok(card.includes(`href="${page}#${id}"`), scene);

@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
+import {checkRoutes, appliedPlan} from './git-routes.ts';
+import {readGlossary} from './glossary.ts';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
@@ -13,7 +15,9 @@ const index = await readJSON(path.join(out, 'index.json'));
 const build = await readJSON(path.join(out, 'build-manifest.json'));
 const checks = await readJSON(path.join(out, 'practice-checks.json'));
 const hash = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
-assert.equal(index.lessons.length, 15);
+checkRoutes(index.lessons, (await readGlossary(root)).scope.units);
+const appliedCount = index.lessons.length - 15;
+assert.equal(build.lessons, index.lessons.length);
 assert.deepEqual(index.lessons.slice(0,7).map((x:any)=>x.id), ['git-repository','git-snapshot','git-diff','git-stage','git-history','git-history-intro','git-recovery']); assert.equal(checks.length, index.lessons.length);
 for (const [base, entries] of [[root, build.sources], [out, build.files]] as const) {
     for (const [file, expected] of Object.entries(entries)) assert.equal(hash(await readFile(path.join(base, file))), expected, file + ' must be rebuilt');
@@ -31,16 +35,16 @@ for (const file of ['../index.html', 'index.html']) {
 }
 const home = await readFile(path.join(root, 'docs/index.html'), 'utf8');
 const header = home.slice(0, home.indexOf('</header>'));
-for (const href of ['local.html','github.html','learning-path.html','practice-guide.html#prerequisites']) assert.ok(header.includes('href="' + href + '"'), 'top-page route: ' + href);
-for (const [file, count] of [['local.html', 10], ['github.html', 5]] as const) {
+for (const href of ['local.html','github.html','applied.html','learning-path.html','practice-guide.html#prerequisites']) assert.ok(header.includes('href="' + href + '"'), 'top-page route: ' + href);
+for (const [file, count] of [['local.html', 10], ['github.html', 5], ['applied.html', appliedCount]] as const) {
     const route = await readFile(path.join(root,'docs',file),'utf8');
     assert.equal([...route.matchAll(/<article id="unit-/g)].length,count,file);
     assert.ok(route.includes('learning-path.html'));
-    const expected = index.lessons.filter((item:any)=>file==='local.html'?item.part<3:item.part===3);
+    const expected = index.lessons.filter((item:any)=>file==='local.html'?item.part<3:item.part===(file==='github.html'?3:4));
     for (const item of expected) assert.ok(route.includes('id="unit-'+item.unit+'"'),item.id);
 }
 // The independent conversation pages must not include the other route's units.
-for (const [file, expected] of [['local.html', index.lessons.filter((item:any)=>item.part<3)], ['github.html', index.lessons.filter((item:any)=>item.part===3)]] as const) {
+for (const [file, expected] of [['local.html', index.lessons.filter((item:any)=>item.part<3)], ['github.html', index.lessons.filter((item:any)=>item.part===3)], ['applied.html', index.lessons.filter((item:any)=>item.part===4)]] as const) {
     const page = await readFile(path.join(out,file),'utf8');
     const chapters = expected.map((item:any)=>String(index.lessons.indexOf(item)+1).padStart(2,'0'));
     assert.deepEqual([...page.matchAll(/<article id="chapter-(\d+)"/g)].map(m=>m[1]),chapters,file);
@@ -50,6 +54,14 @@ for (const [file, expected] of [['local.html', index.lessons.filter((item:any)=>
 }
 const combined = await readFile(path.join(out,'index.html'),'utf8');
 assert.deepEqual([...combined.matchAll(/<article id="chapter-(\d+)"/g)].map(m=>m[1]),index.lessons.map((_:any,i:number)=>String(i+1).padStart(2,'0')));
+for (const file of ['../applied.html','applied.html','index.html']) {
+    const page = await readFile(path.join(out,file),'utf8');
+    const preview = page.match(/<section data-planned>(.*?)<\/section>/s)?.[1] ?? '';
+    assert.deepEqual([...preview.matchAll(/<li>(.*?)（準備中）<\/li>/g)].map(m=>m[1]), appliedPlan.slice(appliedCount).map(([,title])=>title));
+    assert.doesNotMatch(preview, /<a |data-project/);
+    assert.ok(page.includes('practice-guide.html#applied'));
+}
+assert.ok(combined.includes('id="route-applied"'));
 assert.ok(combined.includes('id="route-local"') && combined.includes('id="route-github"'));
 const targets = new Set(['editor.greenFlag', 'sprite.list', 'project.search', 'code.find', 'code.workspace',
     'editor.fileMenu', 'editor.pair', 'editor.account']);
@@ -67,6 +79,7 @@ async function localReference(url: string, base: string) {
     const data = await readFile(resolved);
     if (href.hash) assert.ok(data.toString().includes('id="' + decodeURIComponent(href.hash.slice(1)) + '"'), url + ' fragment');
 }
+for (const url of ['../applied.html','applied.html','../practice-guide.html#applied','../learning-path.html','../glossary.html']) await localReference(url,'index.html');
 for (const item of index.lessons) {
     const lesson = await readJSON(path.join(out, item.file));
     assert.equal(lesson.version, 1); assert.equal(lesson.id, item.id);
