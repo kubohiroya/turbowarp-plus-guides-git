@@ -2,7 +2,7 @@
   "version": 1,
   "id": "git",
   "title": "プラとモコのGit講座",
-  "summary": "星集めゲームを題材に、15単元でGitの準備・履歴の記録、変更の比較、過去版の実行と復元、分岐と統合、仲間との共同制作を学びます。",
+  "summary": "星集めゲームでGitの基礎とGitHubでの協働を学び、応用編では「玉手箱の約束」を班で改作して上演します。",
   "legacyName": "git",
   "extraSources": [],
   "lessons": [
@@ -170,6 +170,116 @@
       "minutes": 18,
       "start": "許可された練習コピー、ダミー秘密・未追跡メモ・素材",
       "end": "公開可否を理由付きで判断。実公開は任意。"
+    },
+    {
+      "id": "git-story-tour",
+      "unit": "story-tour",
+      "file": "story-tour.json",
+      "source": "lessons/git-story-tour.k4.yml",
+      "presentation": "lessons/git-story-tour.presentation.json",
+      "part": 4,
+      "minutes": 15,
+      "start": "開始版と完成見本を別々に開ける。",
+      "end": "二つの結末の違いと、変えたい箇所を一つ説明できる。"
+    },
+    {
+      "id": "git-story-home",
+      "unit": "story-home",
+      "file": "story-home.json",
+      "source": "lessons/git-story-home.k4.yml",
+      "presentation": "lessons/git-story-home.presentation.json",
+      "part": 4,
+      "minutes": 25,
+      "start": "第16単元の開始版と、班が使ってよいGitHubの練習先を用意した。",
+      "end": "班の所有者、送信先、開始コミット、上演結果を記録した。"
+    },
+    {
+      "id": "git-story-lines",
+      "unit": "story-lines",
+      "file": "story-lines.json",
+      "source": "lessons/git-story-lines.k4.yml",
+      "presentation": "lessons/git-story-lines.presentation.json",
+      "part": 4,
+      "minutes": 20,
+      "start": "班の開始版を取得し、未保存の変更がない。",
+      "end": "乙姫の一言を変え、別のコピーで変更を確認した。"
+    },
+    {
+      "id": "git-story-assets",
+      "unit": "story-assets",
+      "file": "story-assets.json",
+      "source": "lessons/git-story-assets.k4.yml",
+      "presentation": "lessons/git-story-assets.presentation.json",
+      "part": 4,
+      "minutes": 25,
+      "start": "第18単元の lines に移動した。途中からなら開始版のコピーを使う。",
+      "end": "一つの演出変更を別コピーで再現し、不要な変更を戻した。"
+    },
+    {
+      "id": "git-story-issues",
+      "unit": "story-issues",
+      "file": "story-issues.json",
+      "source": "lessons/git-story-issues.k4.yml",
+      "presentation": "lessons/git-story-issues.presentation.json",
+      "part": 4,
+      "minutes": 15,
+      "start": "班の main で開始版の結末を確認した。",
+      "end": "担当者が引き受けられるIssueと、確認担当・作業順が決まった。"
+    },
+    {
+      "id": "git-story-ending",
+      "unit": "story-ending",
+      "file": "story-ending.json",
+      "source": "lessons/git-story-ending.k4.yml",
+      "presentation": "lessons/git-story-ending.presentation.json",
+      "part": 4,
+      "minutes": 25,
+      "start": "第20単元のIssueと開始版の main がある。",
+      "end": "元の結末を保ったまま、別の結末をブランチに記録した。"
+    },
+    {
+      "id": "git-story-review",
+      "unit": "story-review",
+      "file": "story-review.json",
+      "source": "lessons/git-story-review.k4.yml",
+      "presentation": "lessons/git-story-review.presentation.json",
+      "part": 4,
+      "minutes": 30,
+      "start": "ending-keep を共有した。途中参加なら班の提案版と元の版を用意する。",
+      "end": "提案、上演に基づく意見、修正、再確認の記録がそろった。"
+    },
+    {
+      "id": "git-story-conflict",
+      "unit": "story-conflict",
+      "file": "story-conflict.json",
+      "source": "lessons/git-story-conflict.k4.yml",
+      "presentation": "lessons/git-story-conflict.presentation.json",
+      "part": 4,
+      "minutes": 35,
+      "start": "同じ開始コミットから練習用の二つの枝を作れる。",
+      "end": "両案の意図を説明し、統合版で両者が同じ結果を確認した。"
+    },
+    {
+      "id": "git-story-checks",
+      "unit": "story-checks",
+      "file": "story-checks.json",
+      "source": "lessons/git-story-checks.k4.yml",
+      "presentation": "lessons/git-story-checks.presentation.json",
+      "part": 4,
+      "minutes": 25,
+      "start": "検査が動く練習用リポジトリで、成功済みの版を確認した。",
+      "end": "失敗ログと修正後の成功結果を同じPRで説明できる。"
+    },
+    {
+      "id": "git-story-publish",
+      "unit": "story-publish",
+      "file": "story-publish.json",
+      "source": "lessons/git-story-publish.k4.yml",
+      "presentation": "lessons/git-story-publish.presentation.json",
+      "part": 4,
+      "minutes": 30,
+      "start": "検査済みの統合版と、公開範囲を決められる責任者がいる。",
+      "end": "公開判断、作品の版、確認結果、次の改善点を記録した。"
     }
   ]
 }

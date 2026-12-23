@@ -1,0 +1,379 @@
+{
+  "version": 1,
+  "id": "git-story-publish",
+  "sprite": "assets/story-publish.sprite3",
+  "isolateBroadcasts": true,
+  "actors": {
+    "pura": {
+      "name": "プラ",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "モコ",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Git：完成した紙芝居を世界に届けよう",
+  "summary": "作品を公開する条件を判断し、上演した版へ戻れる記録を残します。",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "動機",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "文化祭で見せた版を、おうちの人にも見てもらいたいな。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "やりたいことを考えるモコ"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "今朝、波の音を変えたよね。どの版を見せる？",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "文化祭のほうだよ。タグを付けておいてよかった！",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "機能",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "GitHub Pagesは、作品の紹介ページなどをウェブで公開できる仕組みだよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-0",
+          "actor": "moko",
+          "text": "班だけで見ていた作品も、公開したら見られる人が変わるね。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-1",
+          "actor": "pura",
+          "text": "だから、素材の条件、名前、過去の記録、公開先をみんなで確認しよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "許可されたら、見る人と同じ入口から再生して、タグの版と見比べるよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "使い方",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。",
+          "point": {
+            "block": "preview"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "応用編の準備と実習記録",
+              "url": "../practice-guide.html#applied"
+            },
+            {
+              "label": "この単元の実習と解答例",
+              "url": "applied.html#work-25"
+            }
+          ]
+        },
+        {
+          "id": "ready",
+          "actor": "moko",
+          "text": "ここからは班の実習だね。検査済みの統合版と、公開範囲を決められる責任者がいる。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-0",
+          "actor": "pura",
+          "text": "班で氏名・履歴・秘密情報・素材の出典と利用条件を確認しよう。公開しない場合は班内の成果物で確認して判断理由を残そう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-1",
+          "actor": "pura",
+          "text": "許可がある場合だけ、検査済みのコミットに版の目印を付け、管理者が公開手順を実行しよう。別のブラウザーで公開先から再生・取得・編集を試そう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-2",
+          "actor": "pura",
+          "text": "改訂後も前の版のIDから元の作品を探そう。戻す練習は練習先で変更を打ち消す記録を作って再検査し、次の改善をIssueにしよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "check",
+          "actor": "moko",
+          "text": "記録に残すことを確かめるね。公開判断、作品の版、確認結果、次の改善点を記録した。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "補足",
+      "steps": [
+        {
+          "id": "question",
+          "actor": "pura",
+          "text": "文化祭で使った版と今の版が違う。どちらを先生に渡す？　自分の答えを考えてから進もう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "explanation",
+          "actor": "moko",
+          "text": "文化祭のタグとコミットIDを照合し、その時の成果物を渡す。最新のURLだけでは後から内容が変わることがある。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "recovery",
+          "actor": "pura",
+          "text": "公開を止める必要があれば管理者に連絡し、配信を止めよう。秘密情報を出した場合は履歴の削除だけで済ませず、失効と再発行を依頼しよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "reflection",
+          "actor": "moko",
+          "text": "実際にできた操作と、見本で考えたことは分けて書くね。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution",
+          "actor": "pura",
+          "text": "公開を見送っても、班の中で版を記録して振り返れるよ。次の改善案は新しいIssueに残そう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "diagrams": [
+    {
+      "category": "Gitの機能",
+      "title": "完成版を残す",
+      "description": "上演した版を指定して配布します。",
+      "src": "assets/git-story-publish-0.gif",
+      "captions": [
+        "統合版を試す",
+        "タグを付ける",
+        "配布版を照合"
+      ]
+    },
+    {
+      "category": "Git・GitHubの用語",
+      "title": "タグで過去に戻る",
+      "description": "版の名前から記録を探します。",
+      "src": "assets/git-story-publish-1.gif",
+      "captions": [
+        "文化祭版",
+        "次の改訂",
+        "文化祭版を参照"
+      ]
+    },
+    {
+      "category": "Plus Editorの機能",
+      "title": "公開先から試す",
+      "description": "閲覧者の経路で作品を確認します。",
+      "src": "assets/git-story-publish-2.gif",
+      "captions": [
+        "作品を再生",
+        "編集用に開く",
+        "取得して照合"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "公開できない？",
+      "description": "許可が足りない場合も成果を残します。",
+      "src": "assets/git-story-publish-3.gif",
+      "captions": [
+        "許可が未確認",
+        "非公開を維持",
+        "班内で振り返る"
+      ]
+    }
+  ]
+}

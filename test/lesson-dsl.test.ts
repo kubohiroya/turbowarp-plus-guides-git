@@ -365,3 +365,27 @@ test('block figures show the practice scripts as static SVG beside the lines tha
     }
     assert.deepEqual((await readdir(path.join(dir, spec.output))).sort(), [...listed].sort());
 });
+
+test('applied activities, illustrated DSL, practice cards and answers agree', async () => {
+    const exercises = await readJSON('story/applied-practice.json');
+    const route = await readFile(path.join(root, 'docs/talk-lessons/applied.html'), 'utf8');
+    assert.equal(exercises.length, appliedPlan.length);
+    assert.doesNotMatch(route, /practice-repositories\.zip|href="#git-index-github"/);
+    for (const [i, {entry, manifest, document}] of lessons.slice(15).entries()) {
+        const practice = exercises[i], n = i + 16;
+        assert.equal(entry.start, practice.start);
+        assert.equal(entry.end, practice.end);
+        const byId = new Map(manifest.sections.flatMap(section => section.steps.map(step => [step.id, step.text])));
+        assert.deepEqual([0,1,2].map(k => byId.get('practice-' + k)), practice.steps);
+        assert.equal(byId.get('explanation'), practice.answer);
+        assert.equal(byId.get('recovery'), practice.recovery);
+        assert.ok(String(byId.get('question')).startsWith(practice.question));
+        const line = document.scenes.feature.find(action => action['Pura.say'])['Pura.say'];
+        assert.ok(line.text.some(run => run.span?.style === 'keyword'));
+        const asset = document.assets[line.figure.asset];
+        assert.equal(asset.kind, 'image');
+        assert.equal(asset.file, 'figures/' + entry.unit + '.svg');
+        assert.ok(route.includes('id="work-' + n + '"'));
+        assert.ok(route.includes('href="applied.html#chapter-' + n + '"'));
+    }
+});

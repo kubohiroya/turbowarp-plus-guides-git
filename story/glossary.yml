@@ -45,6 +45,16 @@ scope:
     - git-pr-review
     - git-pr-merge
     - git-publish-safely
+    - git-story-tour
+    - git-story-home
+    - git-story-lines
+    - git-story-assets
+    - git-story-issues
+    - git-story-ending
+    - git-story-review
+    - git-story-conflict
+    - git-story-checks
+    - git-story-publish
 guideBase: https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/
 
 terms:
@@ -775,3 +785,43 @@ terms:
       - page: github
         anchor: release
         label: 12. リリースして配る
+
+  - id: story-template
+    term: テンプレート
+    reading: てんぷれーと
+    match:
+      - テンプレート
+    definition: 新しい作品の出発点にするファイルや設定のひな形。
+    explained:
+      - unit: git-story-home
+        line: capability
+
+  - id: yaml
+    term: YAML
+    reading: やむる
+    match:
+      - YAML
+    definition: 行頭の空白などで項目のまとまりを表す、データの書き方。
+    explained:
+      - unit: git-story-lines
+        line: capability
+
+  - id: github-actions
+    term: GitHub Actions
+    reading: ぎっとはぶあくしょんず
+    match:
+      - GitHub Actions
+    definition: GitHub上で変更の検査や作品の生成など、決めた作業を自動で実行する仕組み。
+    explained:
+      - unit: git-story-checks
+        line: capability
+
+  - id: github-pages
+    term: GitHub Pages
+    reading: ぎっとはぶぺーじず
+    match:
+      - GitHub Pages
+    definition: リポジトリの内容やそこから作ったウェブページを配信する仕組み。
+    explained:
+      - unit: git-story-publish
+        line: capability

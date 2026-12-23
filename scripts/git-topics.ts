@@ -396,10 +396,50 @@ const added = [
     ]
   ]
 ] as const;
-const order = ['repository','snapshot','diff','stage','history','history-intro','recovery','branch','merge','conflict','clone','remote','pr-review','pr-merge','publish-safely'];
+const appliedTopics = [[["story-tour", "story-tour-0", "上演の基準を残す", "改作前の記録と上演結果を結びます。", "開始版を開く", "浜辺まで上演", "版と結果を記録"],
+    ["story-home", "story-home-0", "班の練習先を作る", "複製元と班の保存先を区別します。", "複製元を読む", "班の名前を決定", "独立して作成"],
+    ["story-lines", "story-lines-0", "一言だけ直す", "変更の目的を一つに絞ります。", "開けないで", "大切にしてね", "意図を記録"],
+    ["story-assets", "story-assets-0", "素材も一緒に記録", "参照とファイルを同じ版にそろえます。", "背景を選ぶ", "台本で指定", "一緒に記録"],
+    ["story-issues", "story-issues-0", "仕事を分ける", "同じ場面を直す順番を決めます。", "脚本を決める", "絵を合わせる", "上演して確認"],
+    ["story-ending", "story-ending-0", "別の結末を試す", "基準版から試作を分けます。", "本編で箱を開く", "枝を作る", "試作では開けない"],
+    ["story-review", "story-review-0", "変更案を見せる", "提案した版を二人で確認します。", "試作を送信", "本編宛てに提案", "相手が取得"],
+    ["story-conflict", "story-conflict-0", "衝突を再現する", "共通の文を二人が違う文に直します。", "同じ一行", "二つの変更", "取り込みで停止"],
+    ["story-checks", "story-checks-0", "失敗から直す", "練習用の枝で素材名の誤りを直します。", "Gongを変更", "参照エラー", "Gongに戻す"],
+    ["story-publish", "story-publish-0", "完成版を残す", "上演した版を指定して配布します。", "統合版を試す", "タグを付ける", "配布版を照合"]],
+    [["story-tour", "story-tour-1", "素材とは？", "背景や音を台本が名前で呼び出します。", "台本にGong", "音の一覧を照合", "竜宮城で鳴る"],
+    ["story-home", "story-home-1", "所有者と権限", "送信前に対象の班を確かめます。", "所有者を見る", "班の名前を照合", "書込権限を確認"],
+    ["story-lines", "story-lines-1", "台本の差分", "削除と追加の組で変更を読みます。", "変更前の文", "書き直した文", "次の返事は同じ"],
+    ["story-assets", "story-assets-1", "出典を残す", "素材ごとに使い方を記録します。", "作者と出典", "利用条件", "改変内容"],
+    ["story-issues", "story-issues-1", "Issueとは？", "一つの作業に目的と完了条件を書きます。", "何を変える？", "誰が担当？", "何で判定？"],
+    ["story-ending", "story-ending-1", "二種類の分岐", "作るときと上演中の選択を分けます。", "制作者は枝を選ぶ", "上演を始める", "観客は物語を見る"],
+    ["story-review", "story-review-1", "レビューの根拠", "相談に必要な情報をそろえます。", "場面を特定", "予想と実際", "直し方を提案"],
+    ["story-conflict", "story-conflict-1", "両方の意図を読む", "お願いの内容と話し方を分けて考えます。", "箱を守りたい", "優しく伝えたい", "両方を一文に"],
+    ["story-checks", "story-checks-1", "自動検査の記録", "失敗した場所を絞り込みます。", "検査名", "場面名", "音の名前"],
+    ["story-publish", "story-publish-1", "タグで過去に戻る", "版の名前から記録を探します。", "文化祭版", "次の改訂", "文化祭版を参照"]],
+    [["story-tour", "story-tour-2", "台本を探す", "場面名から動作をたどります。", "welcome", "乙姫の一言", "endingへ"],
+    ["story-home", "story-home-2", "同じ版を開く", "二人で開始地点をそろえます。", "班の共有先", "別々に取得", "版番号を照合"],
+    ["story-lines", "story-lines-2", "上演を比べる", "表示時間とセリフを確かめます。", "竜宮城に移る", "乙姫が話す", "太郎が答える"],
+    ["story-assets", "story-assets-2", "音の出番を確認", "場面と音の対応を耳で確かめます。", "竜宮城で銅鑼", "浜辺へ移る", "波の音を聞く"],
+    ["story-issues", "story-issues-2", "場面を指定する", "相談する箇所を正確に示します。", "ending", "太郎の姿", "箱は閉じたまま"],
+    ["story-ending", "story-ending-2", "姿をそろえる", "結末の動作とセリフを見比べます。", "箱を持つ", "開く姿を外す", "持ち帰ると話す"],
+    ["story-review", "story-review-2", "提案版を上演", "読み込んだ版の取り違えを防ぎます。", "提案の版番号", "手元と照合", "最後まで再生"],
+    ["story-conflict", "story-conflict-2", "解消後の確認", "台本の形と上演結果を確かめます。", "印を除く", "字下げを確認", "一度だけ話す"],
+    ["story-checks", "story-checks-2", "上演で確かめる", "機械の検査と観客の判断を組み合わせます。", "素材が存在", "音が鳴る", "音量は適切？"],
+    ["story-publish", "story-publish-2", "公開先から試す", "閲覧者の経路で作品を確認します。", "作品を再生", "編集用に開く", "取得して照合"]],
+    [["story-tour", "story-tour-3", "台本が短い？", "公式メニューと改作用の台本を区別します。", "メニューだけ", "改作用を選ぶ", "二場面を確認"],
+    ["story-home", "story-home-3", "送信先が違う？", "別の班や公式作品に送る前に止まります。", "送信前に確認", "所有者が違う", "操作を中止"],
+    ["story-lines", "story-lines-3", "友達の版が古い？", "手元から共有先までを調べます。", "保存だけ？", "記録した？", "送信と取得は？"],
+    ["story-assets", "story-assets-3", "別の端末だけ無音？", "別コピーで不足を探します。", "手元では鳴る", "送信内容を確認", "音を追加"],
+    ["story-issues", "story-issues-3", "一人で練習する？", "制作者と確認者の視点を切り替えます。", "案を書き出す", "時間を置く", "観客として読む"],
+    ["story-ending", "story-ending-3", "元に戻したい？", "試作を保存してから本編へ戻ります。", "試作を記録", "本編を選ぶ", "元の結末を確認"],
+    ["story-review", "story-review-3", "直したのに古い？", "追加の修正を取得し直します。", "修正を記録", "同じ枝に送る", "再取得して確認"],
+    ["story-conflict", "story-conflict-3", "迷ったときは？", "原案を保ったまま相談し直します。", "取り込み中", "中止する", "両案を見直す"],
+    ["story-checks", "story-checks-3", "緑なら公開できる？", "検査を通っても許可が必要です。", "検査成功", "権利を確認", "公開可否を決定"],
+    ["story-publish", "story-publish-3", "公開できない？", "許可が足りない場合も成果を残します。", "許可が未確認", "非公開を維持", "班内で振り返る"]]] as const;
+const order = ['repository','snapshot','diff','stage','history','history-intro','recovery','branch','merge','conflict','clone','remote','pr-review','pr-merge','publish-safely', ...appliedTopics[0].map(item=>item[0])];
 export type TopicItem = readonly [string, string, string, string, string, string, string];
 export const topics = originalTopics.map((topic, i) => {
-    const all: TopicItem[] = [...topic.items, ...added[i]];
+    const all: TopicItem[] = [...topic.items, ...added[i], ...appliedTopics[i]];
     return {...topic, items: order.map(unit => {
         const item = all.find(row => row[0] === unit);
         if (!item) throw new Error('Missing topic: ' + unit);

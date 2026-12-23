@@ -1,0 +1,307 @@
+# 会話と操作の順番をここで編集します。
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: プラとモコ
+  speakers:
+    Pura:
+      name: プラ
+      side: left
+    Moko:
+      name: モコ
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: Git：公開前に自動で点検しよう
+  summary: 失敗した検査の記録から原因を探し、修正後の結果と比べます。
+  motivation_title: 動機
+  feature_title: 機能
+  practice_title: 使い方
+  more_title: 補足
+scenes:
+  motivation:
+  - stage: board
+  - Pura.show:
+      skin: PuraExplain
+      x: -85
+      y: -95
+      scale: 22
+  - Moko.show:
+      skin: MokoThink
+      x: 85
+      y: -95
+      scale: 22
+  - Heading.show:
+      skin: Heading
+      x: 0
+      y: 146
+      scale: 100
+  - Heading.setText:
+      style: heading
+      text:
+        interpolate:
+          join:
+          - variable: title
+          - join:
+            - "\n1 "
+            - variable: motivation_title
+  - Moko.say:
+      styles:
+      - moko
+      anchor: want
+      text: 赤い印が付いた。台本が全部だめってこと？
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      anchor: clarify
+      text: どの検査が失敗したのかな？　最初に出たエラーを見てみよう。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      anchor: answer
+      text: welcomeでGongが見つからないって。あっ、音のファイルを外したからだ！
+      waitFor: advance
+  - goto: feature
+  feature:
+  - stage: board
+  - Pura.show:
+      skin: PuraExplain
+      x: -85
+      y: -95
+      scale: 22
+  - Moko.show:
+      skin: MokoThink
+      x: 85
+      y: -95
+      scale: 22
+  - Heading.show:
+      skin: Heading
+      x: 0
+      y: 146
+      scale: 100
+  - Heading.setText:
+      style: heading
+      text:
+        interpolate:
+          join:
+          - variable: title
+          - join:
+            - "\n2 "
+            - variable: feature_title
+  - Pura.say:
+      styles:
+      - pura
+      anchor: capability
+      text:
+      - span:
+          text: GitHub Actions
+          style: keyword
+      - は、決めておいた検査などを、変更を送ったときに実行できる仕組みだよ。
+      waitFor: advance
+      figure:
+        asset: figure_git_story_checks
+        caption: 失敗から直す
+        alt: Gongを変更 → 参照エラー → Gongに戻す
+  - Moko.say:
+      styles:
+      - moko
+      anchor: feature-0
+      text: Gongのファイルを戻したら、今度は新しいコミットの検査を見るんだね。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      anchor: feature-1
+      text: うん。緑の印でも、銅鑼がセリフを邪魔するほど大きくないかは聞いてみなくちゃ。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      anchor: how
+      text: じゃあ、失敗した版と直した版の記録に、聞いた感想も添えるよ。
+      waitFor: advance
+  - goto: practice
+  practice:
+  - stage: board
+  - Pura.show:
+      skin: PuraExplain
+      x: -85
+      y: -95
+      scale: 22
+  - Moko.show:
+      skin: MokoThink
+      x: 85
+      y: -95
+      scale: 22
+  - Heading.show:
+      skin: Heading
+      x: 0
+      y: 146
+      scale: 100
+  - Heading.setText:
+      style: heading
+      text:
+        interpolate:
+          join:
+          - variable: title
+          - join:
+            - "\n3 "
+            - variable: practice_title
+  - Pura.say:
+      styles:
+      - pura
+      anchor: prepare
+      text: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。
+      waitFor: advance
+      point:
+        block: preview
+  - Moko.say:
+      styles:
+      - moko
+      anchor: ready
+      text: ここからは班の実習だね。検査が動く練習用リポジトリで、成功済みの版を確認した。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      anchor: practice-0
+      text: 練習専用ブランチで Gong の音声ファイルを一時的に外す実験をしよう。取り除く前にファイル名と直前のコミットを控えよう。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      anchor: practice-1
+      text: 練習PRの Checks から失敗した処理を開き、最初のエラーと不足した素材を記録しよう。失敗版は統合しない。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      anchor: practice-2
+      text: 同じ音声を元の位置に復元し、同じPRに追加で送ろう。検査が成功したら竜宮城の音とセリフの間を上演で確認しよう。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      anchor: check
+      text: 記録に残すことを確かめるね。失敗ログと修正後の成功結果を同じPRで説明できる。
+      waitFor: advance
+  - goto: more
+  more:
+  - stage: board
+  - Pura.show:
+      skin: PuraExplain
+      x: -85
+      y: -95
+      scale: 22
+  - Moko.show:
+      skin: MokoThink
+      x: 85
+      y: -95
+      scale: 22
+  - Heading.show:
+      skin: Heading
+      x: 0
+      y: 146
+      scale: 100
+  - Heading.setText:
+      style: heading
+      text:
+        interpolate:
+          join:
+          - variable: title
+          - join:
+            - "\n4 "
+            - variable: more_title
+  - Pura.say:
+      styles:
+      - pura
+      anchor: question
+      text: 検査が緑なら音の大きさもちょうどよい？　自分の答えを考えてから進もう。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      anchor: explanation
+      text: ファイルがそろっていても、音の大きさや鳴るタイミングまでは判断できない。聞き手に確かめてもらう。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      anchor: recovery
+      text: 検査自体が始まらないときは権限や実行条件を確認しよう。設定を勝手に変えず、先生の失敗・成功ログで読解だけを行おう。
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      anchor: reflection
+      text: 実際にできた操作と、見本で考えたことは分けて書くね。
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      anchor: caution
+      text: 検査そのものが動いていない場合と、動いて失敗した場合を区別しよう。練習は本編と別の枝でね。
+      waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+  figure_git_story_checks:
+    kind: image
+    file: figures/story-checks.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene
