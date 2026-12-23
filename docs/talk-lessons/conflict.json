@@ -191,7 +191,10 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "ZIPの10-conflictを使い捨てコピーとして開く。ここは外部Gitで実習するよ。",
+          "text": "Gキーの下で同じ数を二人が変えたらどうなるかな。ZIPの10-conflictを使い捨てコピーとして開く。ここは外部Gitで実習するよ。",
+          "point": {
+            "block": "key"
+          },
           "placement": {
             "pura": {
               "target": "sprite.list",

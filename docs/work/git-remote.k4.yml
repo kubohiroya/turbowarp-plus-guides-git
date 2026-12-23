@@ -182,7 +182,8 @@ scenes:
       styles:
       - pura
       anchor: prepare
-      text: "ZIPを新しく展開してpura・moko・shared.gitを使おう。両コピーはBから始まるよ。"
+      point: {block: key}
+      text: "Gキーの下の間隔を、二人の版で比べよう。ZIPを新しく展開してpura・moko・shared.gitを使おう。両コピーはBから始まるよ。"
       waitFor: advance
   - Pura.say:
       styles:

@@ -191,7 +191,10 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "練習ガイドの模擬PRを開こう。許可済みGitHub練習先がなくてもレビューの練習はできるよ。",
+          "text": "Gキーのコードを変えたら、どの数を確認する？練習ガイドの模擬PRを開こう。許可済みGitHub練習先がなくてもレビューの練習はできるよ。",
+          "point": {
+            "block": "key"
+          },
           "placement": {
             "pura": {
               "target": "sprite.list",

@@ -190,6 +190,7 @@ scenes:
       styles:
       - pura
       anchor: practice-0
+      point: drawer.gitHistory
       text: "Git履歴を開き、A・B・Cの順序を見よう。最新版はCだね。"
       waitFor: advance
   - Moko.say:

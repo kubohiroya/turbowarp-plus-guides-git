@@ -221,6 +221,7 @@
           "id": "practice-0",
           "actor": "pura",
           "text": "Git履歴を開き、A・B・Cの順序を見よう。最新版はCだね。",
+          "point": "drawer.gitHistory",
           "placement": {
             "pura": {
               "target": "code.workspace",

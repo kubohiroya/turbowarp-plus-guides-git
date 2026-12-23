@@ -183,7 +183,8 @@ scenes:
       styles:
       - pura
       anchor: prepare
-      text: "ZIPの15-safetyを使おう。追跡済みと未追跡のダミー文字だけで練習するよ。"
+      point: {block: key}
+      text: "Gキーのコード以外に、何が一緒に公開されるかな。ZIPの15-safetyを使おう。追跡済みと未追跡のダミー文字だけで練習するよ。"
       waitFor: advance
   - Pura.say:
       styles:

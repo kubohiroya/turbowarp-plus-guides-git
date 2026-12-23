@@ -192,7 +192,8 @@ scenes:
       styles:
       - pura
       anchor: prepare
-      text: "ZIPの09-fast-forwardと09-mergeを別々に開こう。前者はmain=B、後者はmain=E。experimentは両方ともDだよ。"
+      point: {block: key}
+      text: "Gキーのコードを例に、二つの枝で変えた数が両方残るか考えよう。ZIPの09-fast-forwardと09-mergeを別々に開こう。前者はmain=B、後者はmain=E。experimentは両方ともDだよ。"
       waitFor: advance
   - Pura.say:
       styles:

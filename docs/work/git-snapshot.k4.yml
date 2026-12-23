@@ -193,6 +193,7 @@ scenes:
       styles:
       - pura
       anchor: practice-0
+      point: {block: key}
       text: "Gキーのコードを実行して個数5・間隔60を確認し、停止して保存しよう。"
       waitFor: advance
   - Moko.say:

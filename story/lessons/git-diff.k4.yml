@@ -200,6 +200,7 @@ scenes:
       styles:
       - pura
       anchor: practice-0
+      point: {block: key}
       text: "Gキーのコードで6個・間隔60を確かめ、停止する。"
       figure:
         asset: blocks_diff_g_gap

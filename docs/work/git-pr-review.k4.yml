@@ -183,7 +183,8 @@ scenes:
       styles:
       - pura
       anchor: prepare
-      text: "練習ガイドの模擬PRを開こう。許可済みGitHub練習先がなくてもレビューの練習はできるよ。"
+      point: {block: key}
+      text: "Gキーのコードを変えたら、どの数を確認する？練習ガイドの模擬PRを開こう。許可済みGitHub練習先がなくてもレビューの練習はできるよ。"
       waitFor: advance
   - Pura.say:
       styles:
