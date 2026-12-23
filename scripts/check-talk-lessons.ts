@@ -26,9 +26,8 @@ for (const file of ['../index.html', 'index.html']) {
     const page = await readFile(path.join(out, file), 'utf8');
     const nav = page.match(/data-guide-up[^>]*>(.*?)<\/div>/s)?.[1];
     assert.ok(nav, file);
-    // The breadcrumb runs from the whole project down to this course.
-    const order = ['href="https://kubohiroya.github.io/turbowarp-plus-packages/">TurboWarp Plus プロジェクト</a>',
-        'href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a>',
+    // The breadcrumb runs from the list of courses down to this course.
+    const order = ['href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a>',
         'href="https://kubohiroya.github.io/turbowarp-plus-guides-intro/talk-lessons/specialists.html">専門講座一覧</a>'];
     const at = order.map(link => nav.indexOf(link));
     assert.ok(at.every((n, i) => n >= 0 && (i === 0 || n > at[i - 1])), file);
