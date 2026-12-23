@@ -191,7 +191,10 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "練習用ZIPの07-recoveryを別タブで開こう。A→B→C（6個・50）まで記録され、ほかの作業がない使い捨てコピーだよ。",
+          "text": "Gキーの下にある数を、戻す前に控えておこう。練習用ZIPの07-recoveryを別タブで開こう。A→B→C（6個・50）まで記録され、ほかの作業がない使い捨てコピーだよ。",
+          "point": {
+            "block": "key"
+          },
           "placement": {
             "pura": {
               "target": "sprite.list",

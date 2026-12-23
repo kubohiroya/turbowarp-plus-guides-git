@@ -182,7 +182,8 @@ scenes:
       styles:
       - pura
       anchor: prepare
-      text: "ZIPのpura、moko、shared.gitを同じ場所に展開しよう。shared.gitは作品を直接編集しない共有用リポジトリだよ。"
+      point: {block: key}
+      text: "Gキーのコードがもう一つの作業場所にも届くか確かめよう。ZIPのpura、moko、shared.gitを同じ場所に展開しよう。shared.gitは作品を直接編集しない共有用リポジトリだよ。"
       waitFor: advance
   - Pura.say:
       styles:

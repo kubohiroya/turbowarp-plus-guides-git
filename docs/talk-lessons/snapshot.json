@@ -236,6 +236,9 @@
           "id": "practice-0",
           "actor": "pura",
           "text": "Gキーのコードを実行して個数5・間隔60を確認し、停止して保存しよう。",
+          "point": {
+            "block": "key"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",

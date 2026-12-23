@@ -183,7 +183,8 @@ scenes:
       styles:
       - pura
       anchor: prepare
-      text: "ZIPの10-conflictを使い捨てコピーとして開く。ここは外部Gitで実習するよ。"
+      point: {block: key}
+      text: "Gキーの下で同じ数を二人が変えたらどうなるかな。ZIPの10-conflictを使い捨てコピーとして開く。ここは外部Gitで実習するよ。"
       waitFor: advance
   - Pura.say:
       styles:

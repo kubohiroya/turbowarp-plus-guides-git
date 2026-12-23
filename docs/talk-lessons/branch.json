@@ -191,7 +191,10 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "練習用ZIPの08-branchを開こう。mainはB（6個・60）、まだ別の枝はないよ。",
+          "text": "Gキーの下の数が、枝ごとにどう変わるか追ってみよう。練習用ZIPの08-branchを開こう。mainはB（6個・60）、まだ別の枝はないよ。",
+          "point": {
+            "block": "key"
+          },
           "placement": {
             "pura": {
               "target": "sprite.list",

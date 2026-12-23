@@ -191,7 +191,10 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "練習ガイドの模擬PRの続きで、検査失敗、未設定、成功の違いを確認しよう。",
+          "text": "Gキーから始まる動きを、取り込む前にどう確かめる？練習ガイドの模擬PRの続きで、検査失敗、未設定、成功の違いを確認しよう。",
+          "point": {
+            "block": "key"
+          },
           "placement": {
             "pura": {
               "target": "sprite.list",

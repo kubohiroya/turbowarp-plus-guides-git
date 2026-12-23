@@ -33,7 +33,8 @@ function assertPresentation(project: any, source: string, filename: string) {
     const options = JSON.parse(config.slice(0, -marker.length));
     assert.deepEqual(options.plusStage, {backdrop: 'original', ...author.stage});
     // Units whose lines carry `point` also name the practice sprite for the popout guide.
-    const {guidePractices, lessonNavigation, ...presentation} = options.plusPresentation;
+    assert.equal(options.plusPresentation.guideAutoPopout, filename === 'git-rally-4.0.sb3' ? undefined : true);
+    const {guideAutoPopout, guidePractices, lessonNavigation, ...presentation} = options.plusPresentation;
     // Each unit leads to the next one in course order; the last unit and the combined project offer only the index.
     const index = lessons.findIndex(({entry}) => entry.id + '-4.0.sb3' === filename);
     const expected = filename === 'git-rally-4.0.sb3' ? undefined :

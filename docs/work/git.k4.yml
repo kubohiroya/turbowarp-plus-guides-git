@@ -465,6 +465,8 @@ scenes:
         styles:
           - pura
         anchor: git-snapshot__practice-0
+        point:
+          block: key
         text: Gキーのコードを実行して個数5・間隔60を確認し、停止して保存しよう。
         waitFor: advance
     - Moko.say:
@@ -717,6 +719,8 @@ scenes:
         styles:
           - pura
         anchor: git-diff__practice-0
+        point:
+          block: key
         text: Gキーのコードで6個・間隔60を確かめ、停止する。
         figure:
           asset: blocks_diff_g_gap
@@ -961,7 +965,9 @@ scenes:
         styles:
           - pura
         anchor: git-stage__prepare
-        text: 第3単元の練習を使うなら、作品の背景を元に戻して間隔50だけを保存しよう。別の背景案ファイルが用意できない場合は、練習ZIPの05-selectを開こう。
+        point:
+          block: key
+        text: Gキーから始まるコードと、保存した変更を見比べよう。第3単元の練習を使うなら、作品の背景を元に戻して間隔50だけを保存しよう。別の背景案ファイルが用意できない場合は、練習ZIPの05-selectを開こう。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1211,6 +1217,7 @@ scenes:
         styles:
           - pura
         anchor: git-history__practice-0
+        point: drawer.gitHistory
         text: Git履歴を開き、A・B・Cの順序を見よう。最新版はCだね。
         waitFor: advance
     - Moko.say:
@@ -1433,7 +1440,9 @@ scenes:
         styles:
           - pura
         anchor: git-history-intro__prepare
-        text: 練習の開始状態：A=5個・60、B=6個・60、C=6個・50の練習履歴。作品は必ず複製し、会話と実際の操作を区別しよう。
+        point:
+          block: key
+        text: Gキーの下の数に注目。前の版とは何が違うかな。練習の開始状態：A=5個・60、B=6個・60、C=6個・50の練習履歴。作品は必ず複製し、会話と実際の操作を区別しよう。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1669,7 +1678,9 @@ scenes:
         styles:
           - pura
         anchor: git-recovery__prepare
-        text: 練習用ZIPの07-recoveryを別タブで開こう。A→B→C（6個・50）まで記録され、ほかの作業がない使い捨てコピーだよ。
+        point:
+          block: key
+        text: Gキーの下にある数を、戻す前に控えておこう。練習用ZIPの07-recoveryを別タブで開こう。A→B→C（6個・50）まで記録され、ほかの作業がない使い捨てコピーだよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1902,7 +1913,9 @@ scenes:
         styles:
           - pura
         anchor: git-branch__prepare
-        text: 練習用ZIPの08-branchを開こう。mainはB（6個・60）、まだ別の枝はないよ。
+        point:
+          block: key
+        text: Gキーの下の数が、枝ごとにどう変わるか追ってみよう。練習用ZIPの08-branchを開こう。mainはB（6個・60）、まだ別の枝はないよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -2146,7 +2159,9 @@ scenes:
         styles:
           - pura
         anchor: git-merge__prepare
-        text: ZIPの09-fast-forwardと09-mergeを別々に開こう。前者はmain=B、後者はmain=E。experimentは両方ともDだよ。
+        point:
+          block: key
+        text: Gキーのコードを例に、二つの枝で変えた数が両方残るか考えよう。ZIPの09-fast-forwardと09-mergeを別々に開こう。前者はmain=B、後者はmain=E。experimentは両方ともDだよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -2385,7 +2400,9 @@ scenes:
         styles:
           - pura
         anchor: git-conflict__prepare
-        text: ZIPの10-conflictを使い捨てコピーとして開く。ここは外部Gitで実習するよ。
+        point:
+          block: key
+        text: Gキーの下で同じ数を二人が変えたらどうなるかな。ZIPの10-conflictを使い捨てコピーとして開く。ここは外部Gitで実習するよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -2621,7 +2638,9 @@ scenes:
         styles:
           - pura
         anchor: git-clone__prepare
-        text: ZIPのpura、moko、shared.gitを同じ場所に展開しよう。shared.gitは作品を直接編集しない共有用リポジトリだよ。
+        point:
+          block: key
+        text: Gキーのコードがもう一つの作業場所にも届くか確かめよう。ZIPのpura、moko、shared.gitを同じ場所に展開しよう。shared.gitは作品を直接編集しない共有用リポジトリだよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -2857,7 +2876,9 @@ scenes:
         styles:
           - pura
         anchor: git-remote__prepare
-        text: ZIPを新しく展開してpura・moko・shared.gitを使おう。両コピーはBから始まるよ。
+        point:
+          block: key
+        text: Gキーの下の間隔を、二人の版で比べよう。ZIPを新しく展開してpura・moko・shared.gitを使おう。両コピーはBから始まるよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -3096,7 +3117,9 @@ scenes:
         styles:
           - pura
         anchor: git-pr-review__prepare
-        text: 練習ガイドの模擬PRを開こう。許可済みGitHub練習先がなくてもレビューの練習はできるよ。
+        point:
+          block: key
+        text: Gキーのコードを変えたら、どの数を確認する？練習ガイドの模擬PRを開こう。許可済みGitHub練習先がなくてもレビューの練習はできるよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -3331,7 +3354,9 @@ scenes:
         styles:
           - pura
         anchor: git-pr-merge__prepare
-        text: 練習ガイドの模擬PRの続きで、検査失敗、未設定、成功の違いを確認しよう。
+        point:
+          block: key
+        text: Gキーから始まる動きを、取り込む前にどう確かめる？練習ガイドの模擬PRの続きで、検査失敗、未設定、成功の違いを確認しよう。
         waitFor: advance
     - Pura.say:
         styles:
@@ -3570,7 +3595,9 @@ scenes:
         styles:
           - pura
         anchor: git-publish-safely__prepare
-        text: ZIPの15-safetyを使おう。追跡済みと未追跡のダミー文字だけで練習するよ。
+        point:
+          block: key
+        text: Gキーのコード以外に、何が一緒に公開されるかな。ZIPの15-safetyを使おう。追跡済みと未追跡のダミー文字だけで練習するよ。
         waitFor: advance
     - Pura.say:
         styles:

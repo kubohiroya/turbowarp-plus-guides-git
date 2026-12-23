@@ -186,7 +186,8 @@ scenes:
       styles:
       - pura
       anchor: prepare
-      text: "第3単元の練習を使うなら、作品の背景を元に戻して間隔50だけを保存しよう。別の背景案ファイルが用意できない場合は、練習ZIPの05-selectを開こう。"
+      point: {block: key}
+      text: "Gキーから始まるコードと、保存した変更を見比べよう。第3単元の練習を使うなら、作品の背景を元に戻して間隔50だけを保存しよう。別の背景案ファイルが用意できない場合は、練習ZIPの05-selectを開こう。"
       waitFor: advance
   - Pura.say:
       styles:

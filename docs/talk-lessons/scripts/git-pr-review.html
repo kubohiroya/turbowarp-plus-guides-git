@@ -183,150 +183,151 @@
 <span class="ln" id="L183">183</span>      styles:
 <span class="ln" id="L184">184</span>      - pura
 <span class="ln" id="L185">185</span>      anchor: prepare
-<span class="ln" id="L186">186</span>      text: &quot;練習ガイドの模擬PRを開こう。許可済みGitHub練習先がなくてもレビューの練習はできるよ。&quot;
-<span class="ln" id="L187">187</span>      waitFor: advance
-</div><div class="action" id="practice-0"><a class="say" href="../index.html#git-pr-review--practice-0">会話で読む</a><span class="ln" id="L188">188</span>  - Pura.say:
-<span class="ln" id="L189">189</span>      styles:
-<span class="ln" id="L190">190</span>      - pura
-<span class="ln" id="L191">191</span>      anchor: practice-0
-<span class="ln" id="L192">192</span>      text: &quot;模擬PRの課題、base=main、head=experiment、目的を読む。&quot;
-<span class="ln" id="L193">193</span>      waitFor: advance
-</div><div class="action" id="practice-1"><a class="say" href="../index.html#git-pr-review--practice-1">会話で読む</a><span class="ln" id="L194">194</span>  - Moko.say:
-<span class="ln" id="L195">195</span>      styles:
-<span class="ln" id="L196">196</span>      - moko
-<span class="ln" id="L197">197</span>      anchor: practice-1
-<span class="ln" id="L198">198</span>      text: &quot;作者役は何をなぜ変えたか、確認した結果とまだ確認していないことを書く。&quot;
-<span class="ln" id="L199">199</span>      waitFor: advance
-</div><div class="action" id="practice-2"><a class="say" href="../index.html#git-pr-review--practice-2">会話で読む</a><span class="ln" id="L200">200</span>  - Pura.say:
-<span class="ln" id="L201">201</span>      styles:
-<span class="ln" id="L202">202</span>      - pura
-<span class="ln" id="L203">203</span>      anchor: practice-2
-<span class="ln" id="L204">204</span>      text: &quot;レビュアー役は差分と実行の観察結果を比べ、目的に合っているか判断する。&quot;
-<span class="ln" id="L205">205</span>      waitFor: advance
-</div><div class="action" id="practice-3"><a class="say" href="../index.html#git-pr-review--practice-3">会話で読む</a><span class="ln" id="L206">206</span>  - Moko.say:
-<span class="ln" id="L207">207</span>      styles:
-<span class="ln" id="L208">208</span>      - moko
-<span class="ln" id="L209">209</span>      anchor: practice-3
-<span class="ln" id="L210">210</span>      text: &quot;具体的な疑問を一つ書く。作者が改善案を返し、更新した差分を読む。&quot;
-<span class="ln" id="L211">211</span>      waitFor: advance
-</div><div class="action" id="practice-4"><a class="say" href="../index.html#git-pr-review--practice-4">会話で読む</a><span class="ln" id="L212">212</span>  - Pura.say:
-<span class="ln" id="L213">213</span>      styles:
-<span class="ln" id="L214">214</span>      - pura
-<span class="ln" id="L215">215</span>      anchor: practice-4
-<span class="ln" id="L216">216</span>      text: &quot;許可済み練習先がある場合だけ実PRを作成し、修正をコミット・pushして再レビューする。&quot;
-<span class="ln" id="L217">217</span>      waitFor: advance
-</div><span class="ln" id="L218">218</span>  - goto: more
-<span class="ln" id="L219">219</span><span id="scene-more"></span>  more:
-<span class="ln" id="L220">220</span>  - stage: board
-<span class="ln" id="L221">221</span>  - Pura.show:
-<span class="ln" id="L222">222</span>      skin: PuraExplain
-<span class="ln" id="L223">223</span>      x: -85
-<span class="ln" id="L224">224</span>      y: -95
-<span class="ln" id="L225">225</span>      scale: 22
-<span class="ln" id="L226">226</span>  - Moko.show:
-<span class="ln" id="L227">227</span>      skin: MokoThink
-<span class="ln" id="L228">228</span>      x: 85
-<span class="ln" id="L229">229</span>      y: -95
-<span class="ln" id="L230">230</span>      scale: 22
-<span class="ln" id="L231">231</span>  - Heading.show:
-<span class="ln" id="L232">232</span>      skin: Heading
-<span class="ln" id="L233">233</span>      x: 0
-<span class="ln" id="L234">234</span>      y: 146
-<span class="ln" id="L235">235</span>      scale: 100
-<span class="ln" id="L236">236</span>  - Heading.setText:
-<span class="ln" id="L237">237</span>      style: heading
-<span class="ln" id="L238">238</span>      text:
-<span class="ln" id="L239">239</span>        interpolate:
-<span class="ln" id="L240">240</span>          join:
-<span class="ln" id="L241">241</span>          - variable: title
-<span class="ln" id="L242">242</span>          - join:
-<span class="ln" id="L243">243</span>            - '
-<span class="ln" id="L244">244</span>
-<span class="ln" id="L245">245</span>              4 '
-<span class="ln" id="L246">246</span>            - variable: more_title
-<div class="action" id="question"><a class="say" href="../index.html#git-pr-review--question">会話で読む</a><span class="ln" id="L247">247</span>  - Pura.say:
-<span class="ln" id="L248">248</span>      styles:
-<span class="ln" id="L249">249</span>      - pura
-<span class="ln" id="L250">250</span>      anchor: question
-<span class="ln" id="L251">251</span>      text: '『よさそう！』だけのレビューと、確認結果を書いたレビューの違いは？
-</div><span class="ln" id="L252">252</span>
-<span class="ln" id="L253">253</span>        答えを考えてから次へ進もう。'
-<span class="ln" id="L254">254</span>      waitFor: advance
-<div class="action" id="explanation"><a class="say" href="../index.html#git-pr-review--explanation">会話で読む</a><span class="ln" id="L255">255</span>  - Pura.say:
-<span class="ln" id="L256">256</span>      styles:
-<span class="ln" id="L257">257</span>      - pura
-<span class="ln" id="L258">258</span>      anchor: explanation
-<span class="ln" id="L259">259</span>      text: 後者はどこを見て何を試したか伝えられる。問題が残っていれば具体的に指摘できる。
-<span class="ln" id="L260">260</span>      waitFor: advance
-</div><div class="action" id="caution-0"><a class="say" href="../index.html#git-pr-review--caution-0">会話で読む</a><span class="ln" id="L261">261</span>  - Pura.say:
-<span class="ln" id="L262">262</span>      styles:
-<span class="ln" id="L263">263</span>      - pura
-<span class="ln" id="L264">264</span>      anchor: caution-0
-<span class="ln" id="L265">265</span>      text: 書込権限がない場合は公開PRの閲覧や模擬レビューを使う。承認される前に勝手にマージしない。
-<span class="ln" id="L266">266</span>      waitFor: advance
-</div><div class="action" id="caution-1"><a class="say" href="../index.html#git-pr-review--caution-1">会話で読む</a><span class="ln" id="L267">267</span>  - Moko.say:
-<span class="ln" id="L268">268</span>      styles:
-<span class="ln" id="L269">269</span>      - moko
-<span class="ln" id="L270">270</span>      anchor: caution-1
-<span class="ln" id="L271">271</span>      text: 自分の変更について、相手が再現できる確認方法を書いてみよう。
-<span class="ln" id="L272">272</span>      waitFor: advance
-</div><span class="ln" id="L273">273</span>  - Moko.setSkin: MokoCelebrate
-<div class="action" id="takeaway"><a class="say" href="../index.html#git-pr-review--takeaway">会話で読む</a><span class="ln" id="L274">274</span>  - Moko.say:
-<span class="ln" id="L275">275</span>      styles:
-<span class="ln" id="L276">276</span>      - moko
-<span class="ln" id="L277">277</span>      anchor: takeaway
-<span class="ln" id="L278">278</span>      text: '終了時に確かめること：レビューコメントと修正・再レビューの記録。
-</div><span class="ln" id="L279">279</span>
-<span class="ln" id="L280">280</span>        操作できなかった部分は未実施として記録するね。'
-<span class="ln" id="L281">281</span>      waitFor: advance
-<span class="ln" id="L282">282</span>bubbleStyles:
-<span class="ln" id="L283">283</span>  pura:
-<span class="ln" id="L284">284</span>    fillColor: '#cfe2ff'
-<span class="ln" id="L285">285</span>  moko:
-<span class="ln" id="L286">286</span>    fillColor: '#d3f1c8'
-<span class="ln" id="L287">287</span>textStyles:
-<span class="ln" id="L288">288</span>  heading:
-<span class="ln" id="L289">289</span>    background: '#343c78'
-<span class="ln" id="L290">290</span>    color: '#ffffff'
-<span class="ln" id="L291">291</span>    size: 115
-<span class="ln" id="L292">292</span>    align: center
-<span class="ln" id="L293">293</span>assets:
-<span class="ln" id="L294">294</span>  figure_git_pr_review:
-<span class="ln" id="L295">295</span>    kind: image
-<span class="ln" id="L296">296</span>    file: figures/pr-review.svg
-<span class="ln" id="L297">297</span>    delivery: embedded
-<span class="ln" id="L298">298</span>    loading: eager
-<span class="ln" id="L299">299</span>    retention: story
-<span class="ln" id="L300">300</span>  PuraExplain:
-<span class="ln" id="L301">301</span>    kind: costume
-<span class="ln" id="L302">302</span>    target: Pura
-<span class="ln" id="L303">303</span>    name: PuraExplain
-<span class="ln" id="L304">304</span>  MokoThink:
-<span class="ln" id="L305">305</span>    kind: costume
-<span class="ln" id="L306">306</span>    target: Moko
-<span class="ln" id="L307">307</span>    name: MokoThink
-<span class="ln" id="L308">308</span>  MokoCelebrate:
-<span class="ln" id="L309">309</span>    kind: costume
-<span class="ln" id="L310">310</span>    target: Moko
-<span class="ln" id="L311">311</span>    name: MokoCelebrate
-<span class="ln" id="L312">312</span>  board:
-<span class="ln" id="L313">313</span>    kind: backdrop
-<span class="ln" id="L314">314</span>    name: board
-<span class="ln" id="L315">315</span>  Heading:
-<span class="ln" id="L316">316</span>    kind: costume
-<span class="ln" id="L317">317</span>    target: Heading
-<span class="ln" id="L318">318</span>    name: Heading
-<span class="ln" id="L319">319</span>actors:
-<span class="ln" id="L320">320</span>  Pura: PuraExplain
-<span class="ln" id="L321">321</span>  Moko: MokoThink
-<span class="ln" id="L322">322</span>  Heading: Heading
-<span class="ln" id="L323">323</span>cover:
-<span class="ln" id="L324">324</span>  backdrop: board
-<span class="ln" id="L325">325</span>controls:
-<span class="ln" id="L326">326</span>  keymaps:
-<span class="ln" id="L327">327</span>    tutorial:
-<span class="ln" id="L328">328</span>      ArrowLeft: history.previousAction
-<span class="ln" id="L329">329</span>      ArrowRight: navigation.nextAction
-<span class="ln" id="L330">330</span>      ArrowUp: history.previousScene
-<span class="ln" id="L331">331</span>      ArrowDown: navigation.nextScene
+<span class="ln" id="L186">186</span>      point: {block: key}
+<span class="ln" id="L187">187</span>      text: &quot;Gキーのコードを変えたら、どの数を確認する？練習ガイドの模擬PRを開こう。許可済みGitHub練習先がなくてもレビューの練習はできるよ。&quot;
+<span class="ln" id="L188">188</span>      waitFor: advance
+</div><div class="action" id="practice-0"><a class="say" href="../index.html#git-pr-review--practice-0">会話で読む</a><span class="ln" id="L189">189</span>  - Pura.say:
+<span class="ln" id="L190">190</span>      styles:
+<span class="ln" id="L191">191</span>      - pura
+<span class="ln" id="L192">192</span>      anchor: practice-0
+<span class="ln" id="L193">193</span>      text: &quot;模擬PRの課題、base=main、head=experiment、目的を読む。&quot;
+<span class="ln" id="L194">194</span>      waitFor: advance
+</div><div class="action" id="practice-1"><a class="say" href="../index.html#git-pr-review--practice-1">会話で読む</a><span class="ln" id="L195">195</span>  - Moko.say:
+<span class="ln" id="L196">196</span>      styles:
+<span class="ln" id="L197">197</span>      - moko
+<span class="ln" id="L198">198</span>      anchor: practice-1
+<span class="ln" id="L199">199</span>      text: &quot;作者役は何をなぜ変えたか、確認した結果とまだ確認していないことを書く。&quot;
+<span class="ln" id="L200">200</span>      waitFor: advance
+</div><div class="action" id="practice-2"><a class="say" href="../index.html#git-pr-review--practice-2">会話で読む</a><span class="ln" id="L201">201</span>  - Pura.say:
+<span class="ln" id="L202">202</span>      styles:
+<span class="ln" id="L203">203</span>      - pura
+<span class="ln" id="L204">204</span>      anchor: practice-2
+<span class="ln" id="L205">205</span>      text: &quot;レビュアー役は差分と実行の観察結果を比べ、目的に合っているか判断する。&quot;
+<span class="ln" id="L206">206</span>      waitFor: advance
+</div><div class="action" id="practice-3"><a class="say" href="../index.html#git-pr-review--practice-3">会話で読む</a><span class="ln" id="L207">207</span>  - Moko.say:
+<span class="ln" id="L208">208</span>      styles:
+<span class="ln" id="L209">209</span>      - moko
+<span class="ln" id="L210">210</span>      anchor: practice-3
+<span class="ln" id="L211">211</span>      text: &quot;具体的な疑問を一つ書く。作者が改善案を返し、更新した差分を読む。&quot;
+<span class="ln" id="L212">212</span>      waitFor: advance
+</div><div class="action" id="practice-4"><a class="say" href="../index.html#git-pr-review--practice-4">会話で読む</a><span class="ln" id="L213">213</span>  - Pura.say:
+<span class="ln" id="L214">214</span>      styles:
+<span class="ln" id="L215">215</span>      - pura
+<span class="ln" id="L216">216</span>      anchor: practice-4
+<span class="ln" id="L217">217</span>      text: &quot;許可済み練習先がある場合だけ実PRを作成し、修正をコミット・pushして再レビューする。&quot;
+<span class="ln" id="L218">218</span>      waitFor: advance
+</div><span class="ln" id="L219">219</span>  - goto: more
+<span class="ln" id="L220">220</span><span id="scene-more"></span>  more:
+<span class="ln" id="L221">221</span>  - stage: board
+<span class="ln" id="L222">222</span>  - Pura.show:
+<span class="ln" id="L223">223</span>      skin: PuraExplain
+<span class="ln" id="L224">224</span>      x: -85
+<span class="ln" id="L225">225</span>      y: -95
+<span class="ln" id="L226">226</span>      scale: 22
+<span class="ln" id="L227">227</span>  - Moko.show:
+<span class="ln" id="L228">228</span>      skin: MokoThink
+<span class="ln" id="L229">229</span>      x: 85
+<span class="ln" id="L230">230</span>      y: -95
+<span class="ln" id="L231">231</span>      scale: 22
+<span class="ln" id="L232">232</span>  - Heading.show:
+<span class="ln" id="L233">233</span>      skin: Heading
+<span class="ln" id="L234">234</span>      x: 0
+<span class="ln" id="L235">235</span>      y: 146
+<span class="ln" id="L236">236</span>      scale: 100
+<span class="ln" id="L237">237</span>  - Heading.setText:
+<span class="ln" id="L238">238</span>      style: heading
+<span class="ln" id="L239">239</span>      text:
+<span class="ln" id="L240">240</span>        interpolate:
+<span class="ln" id="L241">241</span>          join:
+<span class="ln" id="L242">242</span>          - variable: title
+<span class="ln" id="L243">243</span>          - join:
+<span class="ln" id="L244">244</span>            - '
+<span class="ln" id="L245">245</span>
+<span class="ln" id="L246">246</span>              4 '
+<span class="ln" id="L247">247</span>            - variable: more_title
+<div class="action" id="question"><a class="say" href="../index.html#git-pr-review--question">会話で読む</a><span class="ln" id="L248">248</span>  - Pura.say:
+<span class="ln" id="L249">249</span>      styles:
+<span class="ln" id="L250">250</span>      - pura
+<span class="ln" id="L251">251</span>      anchor: question
+<span class="ln" id="L252">252</span>      text: '『よさそう！』だけのレビューと、確認結果を書いたレビューの違いは？
+</div><span class="ln" id="L253">253</span>
+<span class="ln" id="L254">254</span>        答えを考えてから次へ進もう。'
+<span class="ln" id="L255">255</span>      waitFor: advance
+<div class="action" id="explanation"><a class="say" href="../index.html#git-pr-review--explanation">会話で読む</a><span class="ln" id="L256">256</span>  - Pura.say:
+<span class="ln" id="L257">257</span>      styles:
+<span class="ln" id="L258">258</span>      - pura
+<span class="ln" id="L259">259</span>      anchor: explanation
+<span class="ln" id="L260">260</span>      text: 後者はどこを見て何を試したか伝えられる。問題が残っていれば具体的に指摘できる。
+<span class="ln" id="L261">261</span>      waitFor: advance
+</div><div class="action" id="caution-0"><a class="say" href="../index.html#git-pr-review--caution-0">会話で読む</a><span class="ln" id="L262">262</span>  - Pura.say:
+<span class="ln" id="L263">263</span>      styles:
+<span class="ln" id="L264">264</span>      - pura
+<span class="ln" id="L265">265</span>      anchor: caution-0
+<span class="ln" id="L266">266</span>      text: 書込権限がない場合は公開PRの閲覧や模擬レビューを使う。承認される前に勝手にマージしない。
+<span class="ln" id="L267">267</span>      waitFor: advance
+</div><div class="action" id="caution-1"><a class="say" href="../index.html#git-pr-review--caution-1">会話で読む</a><span class="ln" id="L268">268</span>  - Moko.say:
+<span class="ln" id="L269">269</span>      styles:
+<span class="ln" id="L270">270</span>      - moko
+<span class="ln" id="L271">271</span>      anchor: caution-1
+<span class="ln" id="L272">272</span>      text: 自分の変更について、相手が再現できる確認方法を書いてみよう。
+<span class="ln" id="L273">273</span>      waitFor: advance
+</div><span class="ln" id="L274">274</span>  - Moko.setSkin: MokoCelebrate
+<div class="action" id="takeaway"><a class="say" href="../index.html#git-pr-review--takeaway">会話で読む</a><span class="ln" id="L275">275</span>  - Moko.say:
+<span class="ln" id="L276">276</span>      styles:
+<span class="ln" id="L277">277</span>      - moko
+<span class="ln" id="L278">278</span>      anchor: takeaway
+<span class="ln" id="L279">279</span>      text: '終了時に確かめること：レビューコメントと修正・再レビューの記録。
+</div><span class="ln" id="L280">280</span>
+<span class="ln" id="L281">281</span>        操作できなかった部分は未実施として記録するね。'
+<span class="ln" id="L282">282</span>      waitFor: advance
+<span class="ln" id="L283">283</span>bubbleStyles:
+<span class="ln" id="L284">284</span>  pura:
+<span class="ln" id="L285">285</span>    fillColor: '#cfe2ff'
+<span class="ln" id="L286">286</span>  moko:
+<span class="ln" id="L287">287</span>    fillColor: '#d3f1c8'
+<span class="ln" id="L288">288</span>textStyles:
+<span class="ln" id="L289">289</span>  heading:
+<span class="ln" id="L290">290</span>    background: '#343c78'
+<span class="ln" id="L291">291</span>    color: '#ffffff'
+<span class="ln" id="L292">292</span>    size: 115
+<span class="ln" id="L293">293</span>    align: center
+<span class="ln" id="L294">294</span>assets:
+<span class="ln" id="L295">295</span>  figure_git_pr_review:
+<span class="ln" id="L296">296</span>    kind: image
+<span class="ln" id="L297">297</span>    file: figures/pr-review.svg
+<span class="ln" id="L298">298</span>    delivery: embedded
+<span class="ln" id="L299">299</span>    loading: eager
+<span class="ln" id="L300">300</span>    retention: story
+<span class="ln" id="L301">301</span>  PuraExplain:
+<span class="ln" id="L302">302</span>    kind: costume
+<span class="ln" id="L303">303</span>    target: Pura
+<span class="ln" id="L304">304</span>    name: PuraExplain
+<span class="ln" id="L305">305</span>  MokoThink:
+<span class="ln" id="L306">306</span>    kind: costume
+<span class="ln" id="L307">307</span>    target: Moko
+<span class="ln" id="L308">308</span>    name: MokoThink
+<span class="ln" id="L309">309</span>  MokoCelebrate:
+<span class="ln" id="L310">310</span>    kind: costume
+<span class="ln" id="L311">311</span>    target: Moko
+<span class="ln" id="L312">312</span>    name: MokoCelebrate
+<span class="ln" id="L313">313</span>  board:
+<span class="ln" id="L314">314</span>    kind: backdrop
+<span class="ln" id="L315">315</span>    name: board
+<span class="ln" id="L316">316</span>  Heading:
+<span class="ln" id="L317">317</span>    kind: costume
+<span class="ln" id="L318">318</span>    target: Heading
+<span class="ln" id="L319">319</span>    name: Heading
+<span class="ln" id="L320">320</span>actors:
+<span class="ln" id="L321">321</span>  Pura: PuraExplain
+<span class="ln" id="L322">322</span>  Moko: MokoThink
+<span class="ln" id="L323">323</span>  Heading: Heading
+<span class="ln" id="L324">324</span>cover:
+<span class="ln" id="L325">325</span>  backdrop: board
+<span class="ln" id="L326">326</span>controls:
+<span class="ln" id="L327">327</span>  keymaps:
+<span class="ln" id="L328">328</span>    tutorial:
+<span class="ln" id="L329">329</span>      ArrowLeft: history.previousAction
+<span class="ln" id="L330">330</span>      ArrowRight: navigation.nextAction
+<span class="ln" id="L331">331</span>      ArrowUp: history.previousScene
+<span class="ln" id="L332">332</span>      ArrowDown: navigation.nextScene
 </pre><script>const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView({block:"center"});</script></main></html>
