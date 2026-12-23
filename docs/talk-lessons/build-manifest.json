@@ -5,7 +5,7 @@
   "lessons": 15,
   "sources": {
     "scripts/git-routes.ts": "1a070d52772e78247f2c513b8f9b8c5a1cbba5f2346401edfcdfd060b9c527d9",
-    "scripts/guide-navigation.mjs": "8addad1d734e905bbaf4d1c12c076a70327585195520486e1c1274f681dcb707",
+    "scripts/guide-navigation.mjs": "50f16ebb1a87f36d39e9cf03cc648c92635e321f4b0f29c7c1d76b291723cbb8",
     "scripts/git-index.ts": "1fede3a5074d52b2ce07dbca353174357941f5d35deca04e0205618196ae7e22",
     "scripts/git-topics.ts": "ade94a0df55a9d30ad36d1e9cbeae91f3081a0754035ae6b6085b7f0a648442d",
     "scripts/git-figures.ts": "9e2837135cde3fba401ed673dc886367c522686a276d87ee9256dfd52f6314a7",
@@ -56,7 +56,7 @@
     "story/lessons/git-publish-safely.presentation.json": "5062ad99ac6f3e91e76412572e1ea4976d79de93f4733b0ea734c7d132651a36",
     "scripts/build-talk-lessons.ts": "8fe6fce25d095761f0bf4f9f681bf8cb272cb1de84c377ad8b1dae7ff2b95c4e",
     "scripts/build-talk-assets.ts": "37cf96c7f6c5150cbd41ce7136bbaf86bfe60f5a8fefa5fc67e403a01c9d6300",
-    "scripts/cast-art.ts": "3ae5b44c098e5750106e408b1f7789f26cd445371d9b8f4fbd559e74e764075c",
+    "scripts/cast-art.ts": "7606df56018230b00d3c38fd9ca3b5aedf8be7228f8e231705a3f63380172d0d",
     "scripts/build-lesson-pages.ts": "dde8f136a9d83c54c03c0939e968e2535b979df3cd0b6680901d7b25b16a2c6a",
     "scripts/lesson-dsl.ts": "150e5215ceac9769265a4ea183071104838e5bf3d4dd65143fb45700858a83ae",
     "story/assets/pura-explain.svg": "a6a703b83e73060eca277da1d1b544b62d09848e3560969a9f239730c86ccfa9",
