@@ -216,11 +216,11 @@
             },
             {
               "label": "機能ガイド：11.5 GitHubと同期する（fetch・pull・push）",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#github-sync"
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/git/#github-sync"
             },
             {
               "label": "機能ガイド：12. GitHubへ送る（push）",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#push"
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/github/#push"
             }
           ]
         },
@@ -390,11 +390,11 @@
             },
             {
               "label": "機能ガイド：11.5 GitHubと同期する（fetch・pull・push）",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#github-sync"
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/git/#github-sync"
             },
             {
               "label": "機能ガイド：12. GitHubへ送る（push）",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#push"
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/github/#push"
             }
           ]
         }
