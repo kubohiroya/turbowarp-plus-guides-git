@@ -197,12 +197,20 @@ scenes:
       - moko
       anchor: practice-1
       text: ".gitignoreに untracked-dummy.txt と tracked-dummy.txt を書き、git status と git ls-files で違いを確かめる。"
+      figure:
+        asset: result_publish_safely_practice_1
+        alt: ".gitignore に二つの名前を書いた後の結果。git status に untracked-dummy.txt は出ない。git ls-files には tracked-dummy.txt がまだ残っている。"
+        caption: ".gitignore が効くのは、まだ記録していないファイルだけ"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-2
       text: "git show HEAD:tracked-dummy.txt で、既に記録したダミーが残ることを観察する。"
+      figure:
+        asset: result_publish_safely_practice_2
+        alt: "git show HEAD:tracked-dummy.txt の出力に、ダミーの文字がそのまま出ている。"
+        caption: "一度記録した内容は、.gitignore に書いた後も履歴から読める"
       waitFor: advance
   - Moko.say:
       styles:
@@ -292,6 +300,14 @@ textStyles:
     size: 115
     align: center
 assets:
+  result_publish_safely_practice_2:
+    kind: image
+    file: figures/results/publish-safely-practice-2.svg
+    delivery: embedded
+  result_publish_safely_practice_1:
+    kind: image
+    file: figures/results/publish-safely-practice-1.svg
+    delivery: embedded
   figure_git_publish_safely:
     kind: image
     file: figures/publish-safely.svg

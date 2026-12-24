@@ -222,12 +222,20 @@ scenes:
       - pura
       anchor: practice-2
       text: "ローカルGitの「ファイルの保存」で、未保存のブロックや背景の差分を見てから保存する。"
+      figure:
+        asset: result_diff_practice_2
+        alt: "ローカル Git の画面。「ファイルの保存」の数が1になり、赤い枠で囲まれている。project.source.json を選び、変更前と変更後のブロックが並んでいる。"
+        caption: "未保存の変更：「ファイルの保存」に 1 と出て、選ぶと差分が見える"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: practice-3
-      text: "「保存のコミット」の差分で、60から50になった入力値と背景の変更を読む。まだコミットしないよ。"
+      text: "「コミット」の差分で、60から50になった入力値と背景の変更を読む。まだコミットしないよ。"
+      figure:
+        asset: result_diff_practice_3
+        alt: "「ファイルの保存」は0、「コミット」は1。「コード: 1 か所」を選び、変更前は「星を並べる 6 60」、変更後は「星を並べる 6 50」のブロックが並んでいる。"
+        caption: "保存した後：変更は「コミット」の側へ移り、60から50への差分が読める"
       waitFor: advance
   - Pura.say:
       styles:
@@ -309,6 +317,14 @@ textStyles:
     size: 115
     align: center
 assets:
+  result_diff_practice_3:
+    kind: image
+    file: figures/results/diff-practice-3.svg
+    delivery: embedded
+  result_diff_practice_2:
+    kind: image
+    file: figures/results/diff-practice-2.svg
+    delivery: embedded
   # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
   blocks_diff_g_gap:
     kind: image

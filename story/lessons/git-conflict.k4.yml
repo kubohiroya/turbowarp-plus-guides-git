@@ -117,8 +117,8 @@ scenes:
         - "は8個。どちらの変更もBからの変更だね。"
       figure:
         asset: figure_git_conflict
-        alt: "二つの変更がぶつかった！：共通 B：6個、main：7個、experiment：8個"
-        caption: "二つの変更がぶつかった！"
+        alt: "共通のBの6個を、mainのプラは7個、experimentのモコは8個に変えた。Gitには決められず競合になるので、二人が話し合って決める。"
+        caption: "同じ数を、別々の値に変えた"
       waitFor: advance
   - Moko.say:
       styles:
@@ -191,18 +191,30 @@ scenes:
       - pura
       anchor: practice-0
       text: "mainで git merge experiment を実行。git status で競合中の project.source.json を確認。"
+      figure:
+        asset: result_conflict_practice_0
+        alt: "git merge experiment の出力に CONFLICT と出ている。git status では project.source.json が both modified になっている。"
+        caption: "同じ数を両方で変えたので止まる：競合中のファイルは both modified"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: practice-1
       text: "共通B・main・experimentの個数を比べ、どの理由で7個または8個にしたか話す。"
+      figure:
+        asset: result_conflict_practice_1
+        alt: "三つの版の project.source.json にある個数を取り出した結果。B は 6、main は 7、experiment は 8。"
+        caption: "共通の B は6個。main は7個、experiment は8個に変えていた"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-2
       text: "今回は7個に合意したとする。練習限定で git restore --source=HEAD -- project.source.json としてmainの内容を採用。"
+      figure:
+        asset: result_conflict_practice_2
+        alt: "git restore で main の内容を採用した後、競合の印を探した結果が 0 件になっている。"
+        caption: "7個を選んだ後：競合の印（<<<<<<<）は残っていない"
       waitFor: advance
   - Moko.say:
       styles:
@@ -215,6 +227,10 @@ scenes:
       - pura
       anchor: practice-4
       text: "7個・60、二つの親、競合が残っていないことを確認。Plus Editorで開いてGキーでも試そう。"
+      figure:
+        asset: result_conflict_practice_4
+        alt: "履歴のいちばん上に「7個に合意して統合」があり、E: 星7個 と D: 星8個 の二つにつながっている。git status は変更なし。"
+        caption: "記録した後：統合コミットから二本の線が出て、作業中の変更はない"
       waitFor: advance
   - goto: more
   more:
@@ -292,6 +308,22 @@ textStyles:
     size: 115
     align: center
 assets:
+  result_conflict_practice_4:
+    kind: image
+    file: figures/results/conflict-practice-4.svg
+    delivery: embedded
+  result_conflict_practice_2:
+    kind: image
+    file: figures/results/conflict-practice-2.svg
+    delivery: embedded
+  result_conflict_practice_1:
+    kind: image
+    file: figures/results/conflict-practice-1.svg
+    delivery: embedded
+  result_conflict_practice_0:
+    kind: image
+    file: figures/results/conflict-practice-0.svg
+    delivery: embedded
   figure_git_conflict:
     kind: image
     file: figures/conflict.svg

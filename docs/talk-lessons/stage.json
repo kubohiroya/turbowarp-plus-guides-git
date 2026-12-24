@@ -242,7 +242,7 @@
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "間隔50の変更が入った作品データのファイル project.source.json を選び、背景案の background-draft.svg があれば選ばない。自分の練習作品でも必要なファイルだけ記録しよう。",
+          "text": "「講座：星集め」の「コード: 1 か所」（作品データのファイル project.source.json）を選び、背景案の background-draft.svg があれば選ばない。自分の練習作品でも必要なファイルだけ記録しよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",

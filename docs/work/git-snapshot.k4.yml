@@ -146,7 +146,7 @@ scenes:
       styles:
       - pura
       anchor: selection-distinction
-      text: "Plus EditorでGitを操作する「ローカル Git」画面の「保存のコミット」は、記録するファイルを選ぶ画面だよ。チェックしただけでGitのindexが変わるとは限らない。次に実際の差分を確かめよう。"
+      text: "Plus EditorでGitを操作する「ローカル Git」画面の「コミット」は、記録するファイルを選ぶ画面だよ。チェックしただけでGitのindexが変わるとは限らない。次に実際の差分を確かめよう。"
       waitFor: advance
   - Moko.say:
       styles:
@@ -200,7 +200,11 @@ scenes:
       styles:
       - moko
       anchor: practice-1
-      text: "ローカルGitの「保存のコミット」で必要な作品ファイルを選び、A: 星5個・間隔60と記録。個数を6に直して、まだ保存せず変更を見てね。"
+      text: "ローカルGitの「コミット」で必要な作品ファイルを選び、A: 星5個・間隔60と記録。個数を6に直して、まだ保存せず変更を見てね。"
+      figure:
+        asset: result_snapshot_practice_1
+        alt: "画面の左上で、作品名の右に赤い「*」が付き、赤い枠で囲まれている。下の呼び出しのブロックは「星を並べる 6 60」になっている。"
+        caption: "数を6に直した直後：左上の作品名の横に「*」が付き、まだ保存していない"
       waitFor: advance
   - Pura.say:
       styles:
@@ -212,7 +216,11 @@ scenes:
       styles:
       - moko
       anchor: practice-3
-      text: "「保存のコミット」で変更した作品ファイルを選び、B: 星6個・間隔60と記録。AとBが履歴に並ぶはずだよ。"
+      text: "「コミット」で変更した作品ファイルを選び、B: 星6個・間隔60と記録。AとBが履歴に並ぶはずだよ。"
+      figure:
+        asset: result_snapshot_practice_3
+        alt: "履歴に、上から B: 星6個・間隔60、A: 星5個・間隔60 が並ぶ。B に「main (現在)」と付いている。"
+        caption: "二つ目を記録した後：B が上、A が下に並ぶ"
       waitFor: advance
   - Pura.say:
       styles:
@@ -273,7 +281,7 @@ scenes:
       styles:
       - pura
       anchor: caution-0
-      text: 実行時の変数値や配置も保存対象になる場合がある。点数とコードで指定する最大数を区別し、「保存のコミット」の一覧と差分で確認しよう。
+      text: 実行時の変数値や配置も保存対象になる場合がある。点数とコードで指定する最大数を区別し、「コミット」の一覧と差分で確認しよう。
       waitFor: advance
   - Moko.say:
       styles:
@@ -300,6 +308,14 @@ textStyles:
     size: 115
     align: center
 assets:
+  result_snapshot_practice_3:
+    kind: image
+    file: figures/results/snapshot-practice-3.svg
+    delivery: embedded
+  result_snapshot_practice_1:
+    kind: image
+    file: figures/results/snapshot-practice-1.svg
+    delivery: embedded
   git_snapshot:
     kind: image
     file: figures/snapshot.svg

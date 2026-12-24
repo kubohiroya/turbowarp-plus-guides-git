@@ -43,7 +43,8 @@ try {
             const original = page.locator('.plus-tutorial-chat:not([hidden])');
             let chat = original;
             if (mode === 'native') {
-                await original.getByRole('button',{name:'ステージ',exact:true}).click();
+                await page.locator('.plus-tutorial-toolbar:visible, .plus-tutorial-chat:visible > header')
+                    .getByRole('button',{name:'ステージ',exact:true}).click();
                 await page.evaluate(()=>document.activeElement.blur());
             } else if (workbench) {
                 await page.addStyleTag({content:(await readFile(path.join(workbench,'src/editor.css'),'utf8')).replace(/:global\(([^()]*)\)/g,'$1')});

@@ -209,6 +209,10 @@ scenes:
         anchor: git-repository__practice-0
         point: editor.fileMenu
         text: 「ファイル」から「プロジェクトのコピーを保存…」を選び、Git有効化の新しい作品フォルダ（ブラウザー内、または対応端末のデバイス内）に練習作品を保存しよう。
+        figure:
+          asset: result_repository_practice_0
+          alt: 「プロジェクトのコピーを保存」の画面。保存先の「ブラウザー内のプロジェクトフォルダ（Git 有効化）」が選ばれ、赤い枠で囲まれている。
+          caption: コピーを保存する画面：保存先は「Git 有効化」と付いたフォルダ
         waitFor: advance
     - Moko.say:
         styles:
@@ -221,6 +225,10 @@ scenes:
           - pura
         anchor: git-repository__practice-2
         text: Plus Editorの「ローカル Git」は手元の保存や記録を操作する画面だよ。「Git 履歴」でまだコミットがないことを確認しよう。自分で作った練習フォルダを次の単元でも使うよ。
+        figure:
+          asset: result_repository_practice_2
+          alt: 左の引出しで「Git 履歴」が選ばれている。作業中のブランチは main で、コミットの一覧には何もない。
+          caption: 「Git 履歴」の画面：コミットがまだないので、一覧は空
         waitFor: advance
     - Moko.say:
         styles:
@@ -424,7 +432,7 @@ scenes:
         styles:
           - pura
         anchor: git-snapshot__selection-distinction
-        text: Plus EditorでGitを操作する「ローカル Git」画面の「保存のコミット」は、記録するファイルを選ぶ画面だよ。チェックしただけでGitのindexが変わるとは限らない。次に実際の差分を確かめよう。
+        text: Plus EditorでGitを操作する「ローカル Git」画面の「コミット」は、記録するファイルを選ぶ画面だよ。チェックしただけでGitのindexが変わるとは限らない。次に実際の差分を確かめよう。
         waitFor: advance
     - Moko.say:
         styles:
@@ -473,7 +481,11 @@ scenes:
         styles:
           - moko
         anchor: git-snapshot__practice-1
-        text: "ローカルGitの「保存のコミット」で必要な作品ファイルを選び、A: 星5個・間隔60と記録。個数を6に直して、まだ保存せず変更を見てね。"
+        text: "ローカルGitの「コミット」で必要な作品ファイルを選び、A: 星5個・間隔60と記録。個数を6に直して、まだ保存せず変更を見てね。"
+        figure:
+          asset: result_snapshot_practice_1
+          alt: 画面の左上で、作品名の右に赤い「*」が付き、赤い枠で囲まれている。下の呼び出しのブロックは「星を並べる 6 60」になっている。
+          caption: 数を6に直した直後：左上の作品名の横に「*」が付き、まだ保存していない
         waitFor: advance
     - Pura.say:
         styles:
@@ -485,7 +497,11 @@ scenes:
         styles:
           - moko
         anchor: git-snapshot__practice-3
-        text: "「保存のコミット」で変更した作品ファイルを選び、B: 星6個・間隔60と記録。AとBが履歴に並ぶはずだよ。"
+        text: "「コミット」で変更した作品ファイルを選び、B: 星6個・間隔60と記録。AとBが履歴に並ぶはずだよ。"
+        figure:
+          asset: result_snapshot_practice_3
+          alt: "履歴に、上から B: 星6個・間隔60、A: 星5個・間隔60 が並ぶ。B に「main (現在)」と付いている。"
+          caption: 二つ目を記録した後：B が上、A が下に並ぶ
         waitFor: advance
     - Pura.say:
         styles:
@@ -540,7 +556,7 @@ scenes:
         styles:
           - pura
         anchor: git-snapshot__caution-0
-        text: 実行時の変数値や配置も保存対象になる場合がある。点数とコードで指定する最大数を区別し、「保存のコミット」の一覧と差分で確認しよう。
+        text: 実行時の変数値や配置も保存対象になる場合がある。点数とコードで指定する最大数を区別し、「コミット」の一覧と差分で確認しよう。
         waitFor: advance
     - Moko.say:
         styles:
@@ -742,12 +758,20 @@ scenes:
           - pura
         anchor: git-diff__practice-2
         text: ローカルGitの「ファイルの保存」で、未保存のブロックや背景の差分を見てから保存する。
+        figure:
+          asset: result_diff_practice_2
+          alt: ローカル Git の画面。「ファイルの保存」の数が1になり、赤い枠で囲まれている。project.source.json を選び、変更前と変更後のブロックが並んでいる。
+          caption: 未保存の変更：「ファイルの保存」に 1 と出て、選ぶと差分が見える
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-diff__practice-3
-        text: 「保存のコミット」の差分で、60から50になった入力値と背景の変更を読む。まだコミットしないよ。
+        text: 「コミット」の差分で、60から50になった入力値と背景の変更を読む。まだコミットしないよ。
+        figure:
+          asset: result_diff_practice_3
+          alt: "「ファイルの保存」は0、「コミット」は1。「コード: 1 か所」を選び、変更前は「星を並べる 6 60」、変更後は「星を並べる 6 50」のブロックが並んでいる。"
+          caption: 保存した後：変更は「コミット」の側へ移り、60から50への差分が読める
         waitFor: advance
     - Pura.say:
         styles:
@@ -979,7 +1003,11 @@ scenes:
         styles:
           - moko
         anchor: git-stage__practice-1
-        text: 間隔50の変更が入った作品データのファイル project.source.json を選び、背景案の background-draft.svg があれば選ばない。自分の練習作品でも必要なファイルだけ記録しよう。
+        text: "「講座：星集め」の「コード: 1 か所」（作品データのファイル project.source.json）を選び、背景案の background-draft.svg があれば選ばない。自分の練習作品でも必要なファイルだけ記録しよう。"
+        figure:
+          asset: result_stage_practice_1
+          alt: "「コミットするファイルの選択」で「コード: 1 か所」にチェックが入り「コミットに含める」と出ている。下の background-draft.svg は「未追跡」で、チェックは入っていない。"
+          caption: コードだけを選んだ画面：background-draft.svg のチェックは空けておく
         waitFor: advance
     - Pura.say:
         styles:
@@ -992,6 +1020,10 @@ scenes:
           - moko
         anchor: git-stage__practice-3
         text: 星が重ならないよう間隔を50に変更、というメッセージを入力してコミットしよう。
+        figure:
+          asset: result_stage_practice_3
+          alt: "選択したファイルは1件。コミットメッセージに「C: 星が重ならないよう間隔を50に変更」と入り、「コミットの実行」が赤い枠で囲まれている。"
+          caption: メッセージを入れると「コミットの実行」が押せる
         waitFor: advance
     - Moko.say:
         styles:
@@ -1004,6 +1036,10 @@ scenes:
           - pura
         anchor: git-stage__practice-4
         text: 新しいCが6個・50か調べ、背景案が未記録か確認しよう。次の単元は背景案を別の場所に保管したクリーンな練習コピーで始めよう。
+        figure:
+          asset: result_stage_practice_4
+          alt: 左の履歴のいちばん上に、新しいコミット C がある。右の一覧には background-draft.svg だけが「未追跡」で残っている。
+          caption: コミットした後：履歴に C が増え、背景案は「未追跡」のまま残る
         waitFor: advance
     - goto: git-stage__more
   git-stage__more:
@@ -1219,6 +1255,10 @@ scenes:
         anchor: git-history__practice-0
         point: drawer.gitHistory
         text: Git履歴を開き、A・B・Cの順序を見よう。最新版はCだね。
+        figure:
+          asset: result_history_practice_0
+          alt: "履歴に、上から C: 星6個・間隔50、B: 星6個・間隔60、A: 星5個・間隔60 が並ぶ。C の行に「main (現在)」と出ている。"
+          caption: Git履歴：いちばん上が最新の C、下へ行くほど古い
         waitFor: advance
     - Moko.say:
         styles:
@@ -1237,6 +1277,10 @@ scenes:
           - moko
         anchor: git-history__practice-3
         text: 「この版を開く」でBとCを別プレイヤー（編集せずに動かして見る画面）に開き、Gキーのコードを実行して6個・60と6個・50を比べよう。
+        figure:
+          asset: result_history_practice_3
+          alt: B の行の「⋯」から出たメニュー。「この版を開く」が赤い枠で囲まれている。その下に「この版に戻す…」「ここからブランチを作る…」がある。
+          caption: B の右端の「⋯」を押すと出るメニュー：「この版を開く」
         waitFor: advance
     - Pura.say:
         styles:
@@ -1461,18 +1505,30 @@ scenes:
           - pura
         anchor: git-history-intro__practice-2
         text: 練習コピーでAの「この版に戻す…」を開こう。対象の追加・変更・削除を読み、今の作業を失わないか確認して、一度キャンセルしよう。
+        figure:
+          asset: result_history_intro_practice_2
+          alt: 「この版に戻す…」の画面。「変更 project.source.json」と書かれ、「キャンセル」が赤い枠で囲まれている。隣に「復元してコミット」がある。
+          caption: 「この版に戻す…」の確認：変わるファイルを読み、いったんキャンセル
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-history-intro__practice-3
         text: 問題がなければ再度開き「復元してコミット」。作品を再読込して5個に戻ったか見よう。
+        figure:
+          asset: result_history_intro_practice_3
+          alt: 呼び出しのブロックが「星を並べる 5 60」になっている。
+          caption: 復元した後：C の 6・50 が、A と同じ 5・60 に戻る
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-history-intro__practice-4
         text: 履歴がA→B→C→Rになり、Cも開けるか確かめるね。復元は通常起動で使える。
+        figure:
+          asset: result_history_intro_practice_4
+          alt: 履歴のいちばん上に「Restore project from…」という新しいコミットがあり、その下に C、B、A が残っている。
+          caption: 復元後の履歴：A・B・C は残り、上に復元のコミット R が増える
         waitFor: advance
     - goto: git-history-intro__more
   git-history-intro__more:
@@ -1636,8 +1692,8 @@ scenes:
           - 新しいコミットを作る方法もあるよ。元の版全体を復元するのとは違うんだ。
         figure:
           asset: figure_git_recovery
-          alt: 間違えたらどうしよう？：A → B → C：履歴、Cの変更を打ち消す、A → B → C → R
-          caption: 間違えたらどうしよう？
+          alt: 版の復元は、Bと同じ内容の新しいコミットRを足す。revertは、Cの変更だけを逆にした新しいコミットVを足す。どちらもA、B、Cの記録は残る。
+          caption: 消さずに、新しい記録を足して直す
         waitFor: advance
     - Moko.say:
         styles:
@@ -1699,18 +1755,30 @@ scenes:
           - pura
         anchor: git-recovery__practice-2
         text: 最新Cの状態で履歴のBの操作メニューから「この版に戻す…」を選ぶ。変更対象を読み、一度キャンセルしてCのままか確かめよう。
+        figure:
+          asset: result_recovery_practice_2
+          alt: B の行の「⋯」から出たメニュー。「この版に戻す…」が赤い枠で囲まれている。
+          caption: B の「⋯」から「この版に戻す…」を選ぶ
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-recovery__practice-3
         text: 保存されていない編集や未コミットの変更がないことを確かめ、復元を確定する。必要に応じて再読込し、Gキーのコードが6個・60になったことを実行して確認しよう。
+        figure:
+          asset: result_recovery_practice_3
+          alt: 上は戻す前で「星を並べる 6 50」。下は復元した後で「星を並べる 6 60」。
+          caption: 復元を確定した後：間隔が50から60に戻る
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-recovery__practice-4
         text: 履歴を開いてCが残り、その後に新しいRができたかを見る。共有先へは自動で送られないよ。
+        figure:
+          asset: result_recovery_practice_4
+          alt: "履歴に、上から復元のコミット、C: 星6個・間隔50、B、A が並ぶ。"
+          caption: C は消えず、その上に新しいコミット R が増える
         waitFor: advance
     - goto: git-recovery__more
   git-recovery__more:
@@ -1853,8 +1921,8 @@ scenes:
           - 。最初はmainもexperimentも同じBを指すよ。
         figure:
           asset: figure_git_branch
-          alt: 枝を分けて試す。例で見る分岐：基点 B＝作業前のコミット、main → C＝元の作品を続ける、star → D → E＝星の改良を試す
-          caption: 作品の未来を枝分かれさせよう
+          alt: コミットAの次がB。BからE（説明を変更、mainが指す）とD（間隔を50に変更、experimentが指す）に分かれている。
+          caption: ブランチは、コミットを指す名前
         waitFor: advance
     - Moko.say:
         styles:
@@ -1928,12 +1996,20 @@ scenes:
           - moko
         anchor: git-branch__practice-1
         text: Bの履歴からexperimentというブランチを作り、作業先をexperimentに切り替える。外部Gitなら git switch -c experiment。
+        figure:
+          asset: result_branch_practice_1
+          alt: 新しいブランチの名前に experiment と入り、「作ったら切り替える」にチェックが入っている。「ブランチを作る」が赤い枠で囲まれている。
+          caption: B の「⋯」→「ここからブランチを作る…」：名前を入れ、「作ったら切り替える」のまま作る
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-branch__practice-2
         text: 間隔を50へ変更してGキーで実行。保存して差分を読み、Dとしてコミットする。
+        figure:
+          asset: result_branch_practice_2
+          alt: 履歴のいちばん上の D に「experiment (現在)」、その下の B に「main」と付いている。
+          caption: D を記録した後：experiment が一つ先へ進み、main は B のまま
         waitFor: advance
     - Moko.say:
         styles:
@@ -1946,6 +2022,10 @@ scenes:
           - pura
         anchor: git-branch__practice-4
         text: experimentに戻って6個・50、履歴でDとEがBから分かれていることを確認する。
+        figure:
+          asset: result_branch_practice_4
+          alt: 履歴で、D と E の二つのコミットが別々の線にあり、どちらも B につながっている。
+          caption: D と E は、同じ B から分かれた二本の枝になる
         waitFor: advance
     - goto: git-branch__more
   git-branch__more:
@@ -2087,8 +2167,8 @@ scenes:
           - と呼ぶよ。GitはBからそれぞれ何が変わったか調べる。
         figure:
           asset: figure_git_merge
-          alt: 合わせる・直す。二つの変更を合わせる：main の変更＝背景の説明、作業ブランチの変更＝星の個数、マージ結果＝両方を開いて動作確認
-          caption: 二つの未来を一つにしよう
+          alt: 早送りではmainの目印をBからDへ進めるだけ。mainもEへ進んでいる場合は、EとDの二つを親に持つ新しいコミットMを作る。
+          caption: 早送りと、新しい統合コミット
         waitFor: advance
     - Moko.say:
         styles:
@@ -2168,24 +2248,40 @@ scenes:
           - pura
         anchor: git-merge__practice-0
         text: 外部Gitで09-fast-forwardを開き、git log --graph --all --oneline で、コミットのつながりを線で描いた図（コミットグラフ）を表示して main と experiment を確認。
+        figure:
+          asset: result_merge_practice_0
+          alt: "コマンド git log の出力。D: 間隔50、B: 星6個・間隔60、A: 星5個・間隔60 が一列に並び、main は B、experiment は D にある。"
+          caption: マージの前：main は B、experiment は一つ先の D
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-merge__practice-1
         text: mainで git merge --ff-only experiment。mainとexperimentが同じDを指すか確認。
+        figure:
+          asset: result_merge_practice_1
+          alt: git merge --ff-only experiment の出力に Fast-forward と出ている。続く履歴では、D の行に main と experiment の両方の名前がある。
+          caption: 早送りの後：main と experiment が同じ D を指す
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-merge__practice-2
         text: 09-mergeのmainで git merge experiment。新しい統合コミットMの二つの親を履歴で確認。
+        figure:
+          asset: result_merge_practice_2
+          alt: "git merge experiment の後の履歴。いちばん上に統合コミットがあり、そこから D: 間隔50 と E: 背景案の説明 の二本に分かれ、B で合流する。"
+          caption: 統合の後：いちばん上の統合コミットから、二本の線が出ている
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-merge__practice-3
         text: 6個・50の作品と、新しい説明ファイル background-note.txt が両方残ったことを確認しよう。
+        figure:
+          asset: result_merge_practice_3
+          alt: git show --stat で、二つの親から来た変更を確かめている。作品のファイル project.source.json と background-note.txt が並んでいる。
+          caption: 統合した結果：間隔50の作品と、説明ファイルの両方がある
         waitFor: advance
     - Pura.say:
         styles:
@@ -2340,8 +2436,8 @@ scenes:
           - は8個。どちらの変更もBからの変更だね。
         figure:
           asset: figure_git_conflict
-          alt: 二つの変更がぶつかった！：共通 B：6個、main：7個、experiment：8個
-          caption: 二つの変更がぶつかった！
+          alt: 共通のBの6個を、mainのプラは7個、experimentのモコは8個に変えた。Gitには決められず競合になるので、二人が話し合って決める。
+          caption: 同じ数を、別々の値に変えた
         waitFor: advance
     - Moko.say:
         styles:
@@ -2409,18 +2505,30 @@ scenes:
           - pura
         anchor: git-conflict__practice-0
         text: mainで git merge experiment を実行。git status で競合中の project.source.json を確認。
+        figure:
+          asset: result_conflict_practice_0
+          alt: git merge experiment の出力に CONFLICT と出ている。git status では project.source.json が both modified になっている。
+          caption: 同じ数を両方で変えたので止まる：競合中のファイルは both modified
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-conflict__practice-1
         text: 共通B・main・experimentの個数を比べ、どの理由で7個または8個にしたか話す。
+        figure:
+          asset: result_conflict_practice_1
+          alt: 三つの版の project.source.json にある個数を取り出した結果。B は 6、main は 7、experiment は 8。
+          caption: 共通の B は6個。main は7個、experiment は8個に変えていた
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-conflict__practice-2
         text: 今回は7個に合意したとする。練習限定で git restore --source=HEAD -- project.source.json としてmainの内容を採用。
+        figure:
+          asset: result_conflict_practice_2
+          alt: git restore で main の内容を採用した後、競合の印を探した結果が 0 件になっている。
+          caption: 7個を選んだ後：競合の印（<<<<<<<）は残っていない
         waitFor: advance
     - Moko.say:
         styles:
@@ -2433,6 +2541,10 @@ scenes:
           - pura
         anchor: git-conflict__practice-4
         text: 7個・60、二つの親、競合が残っていないことを確認。Plus Editorで開いてGキーでも試そう。
+        figure:
+          asset: result_conflict_practice_4
+          alt: "履歴のいちばん上に「7個に合意して統合」があり、E: 星7個 と D: 星8個 の二つにつながっている。git status は変更なし。"
+          caption: 記録した後：統合コミットから二本の線が出て、作業中の変更はない
         waitFor: advance
     - goto: git-conflict__more
   git-conflict__more:
@@ -2578,8 +2690,8 @@ scenes:
           - できるよ。
         figure:
           asset: figure_git_clone
-          alt: 離れていても同じ作品を作る：共有リポジトリ：履歴 A → B、プラのローカル：A → B、モコのローカル：A → B
-          caption: 離れていても同じ作品を作る
+          alt: 共有リポジトリの履歴AとBを、プラとモコがそれぞれcloneする。二つのコピーは独立し、片方の編集はもう片方に自動では伝わらない。
+          caption: 同じ履歴を持つ、別々のコピー
         waitFor: advance
     - Moko.say:
         styles:
@@ -2647,12 +2759,20 @@ scenes:
           - pura
         anchor: git-clone__practice-0
         text: 外部Gitで展開先へ移動し、git clone shared.git practice-clone で新しいコピーを作る。
+        figure:
+          asset: result_clone_practice_0
+          alt: git clone shared.git practice-clone の出力と、フォルダの一覧。practice-clone が増えている。
+          caption: 新しいコピー practice-clone ができた
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-clone__practice-1
         text: practice-cloneで git log と git remote -v を実行し、取得した履歴Bと共有先を確認。
+        figure:
+          asset: result_clone_practice_1
+          alt: git log には B と A があり、git remote -v には origin と shared.git が出ている。
+          caption: 取得した履歴は B まで。共有先の名前は origin
         waitFor: advance
     - Pura.say:
         styles:
@@ -2810,8 +2930,8 @@ scenes:
           - だよ。
         figure:
           asset: figure_git_remote
-          alt: 安全に共有する。矢印で見る同期：fetch＝相手の履歴 → 手元に取得、pull＝相手の履歴 → 作業へ統合、push＝手元の履歴 → 相手へ送る
-          caption: 仲間に変更を届けよう
+          alt: pushはプラの手元のmainを共有先へ送る。fetchは共有先の情報でモコのorigin/mainを更新する。pullはfetchに加えて、モコのmainと作品へ取り込む。
+          caption: 送る・情報を取る・取り込む
         waitFor: advance
     - Pura.say:
         styles:
@@ -2885,18 +3005,30 @@ scenes:
           - pura
         anchor: git-remote__practice-0
         text: puraで間隔を50へ変更して保存・コミットし、git push origin main でローカル共有先へ送る。
+        figure:
+          asset: result_remote_practice_0
+          alt: git push origin main の出力。main から main へ、B から C に進んだと出ている。
+          caption: pura で送った結果：shared.git の main が B から C へ進む
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-remote__practice-1
         text: mokoで git fetch origin。git log --graph --all --oneline でorigin/mainだけが進んだことを確認。
+        figure:
+          asset: result_remote_practice_1
+          alt: 履歴の C の行に origin/main、B の行に HEAD と main がある。
+          caption: moko で fetch した後：進んだのは origin/main だけ。main はまだ B
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-remote__practice-2
         text: mokoの作業状態を確認し、git pull --ff-only origin main で取り込む。
+        figure:
+          asset: result_remote_practice_2
+          alt: git pull --ff-only の出力に Fast-forward と出ている。履歴では C の行に HEAD、main、origin/main が並ぶ。
+          caption: 取り込んだ後：moko の main も C になる
         waitFor: advance
     - Moko.say:
         styles:
@@ -2909,6 +3041,10 @@ scenes:
           - pura
         anchor: git-remote__practice-4
         text: 両方が別々の変更をコミットした場合は安全に止まるか確かめよう。共有先の履歴を上書きする強制pushは行わない。
+        figure:
+          asset: result_remote_practice_4
+          alt: moko で git pull --ff-only を実行した結果。Not possible to fast-forward, aborting. と出て止まっている。
+          caption: 両方が進んだときは止まる：共有先を上書きせずに相談する
         waitFor: advance
     - goto: git-remote__more
   git-remote__more:
@@ -3610,12 +3746,20 @@ scenes:
           - moko
         anchor: git-publish-safely__practice-1
         text: .gitignoreに untracked-dummy.txt と tracked-dummy.txt を書き、git status と git ls-files で違いを確かめる。
+        figure:
+          asset: result_publish_safely_practice_1
+          alt: .gitignore に二つの名前を書いた後の結果。git status に untracked-dummy.txt は出ない。git ls-files には tracked-dummy.txt がまだ残っている。
+          caption: .gitignore が効くのは、まだ記録していないファイルだけ
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-publish-safely__practice-2
         text: git show HEAD:tracked-dummy.txt で、既に記録したダミーが残ることを観察する。
+        figure:
+          asset: result_publish_safely_practice_2
+          alt: git show HEAD:tracked-dummy.txt の出力に、ダミーの文字がそのまま出ている。
+          caption: 一度記録した内容は、.gitignore に書いた後も履歴から読める
         waitFor: advance
     - Moko.say:
         styles:
@@ -5820,18 +5964,42 @@ assets:
     kind: costume
     target: Heading
     name: Heading
+  result_repository_practice_2:
+    kind: image
+    file: lessons/figures/results/repository-practice-2.svg
+    delivery: embedded
+  result_repository_practice_0:
+    kind: image
+    file: lessons/figures/results/repository-practice-0.svg
+    delivery: embedded
   figure_git_repository:
     kind: image
     file: lessons/figures/repository.svg
     delivery: embedded
     loading: eager
     retention: story
+  result_snapshot_practice_3:
+    kind: image
+    file: lessons/figures/results/snapshot-practice-3.svg
+    delivery: embedded
+  result_snapshot_practice_1:
+    kind: image
+    file: lessons/figures/results/snapshot-practice-1.svg
+    delivery: embedded
   git_snapshot:
     kind: image
     file: lessons/figures/snapshot.svg
     delivery: embedded
     loading: eager
     retention: story
+  result_diff_practice_3:
+    kind: image
+    file: lessons/figures/results/diff-practice-3.svg
+    delivery: embedded
+  result_diff_practice_2:
+    kind: image
+    file: lessons/figures/results/diff-practice-2.svg
+    delivery: embedded
   blocks_diff_g_gap:
     kind: image
     file: lessons/figures/blocks/diff-g-gap.svg
@@ -5844,54 +6012,166 @@ assets:
     delivery: embedded
     loading: eager
     retention: story
+  result_stage_practice_4:
+    kind: image
+    file: lessons/figures/results/stage-practice-4.svg
+    delivery: embedded
+  result_stage_practice_3:
+    kind: image
+    file: lessons/figures/results/stage-practice-3.svg
+    delivery: embedded
+  result_stage_practice_1:
+    kind: image
+    file: lessons/figures/results/stage-practice-1.svg
+    delivery: embedded
   figure_git_stage:
     kind: image
     file: lessons/figures/stage.svg
     delivery: embedded
     loading: eager
     retention: story
+  result_history_practice_3:
+    kind: image
+    file: lessons/figures/results/history-practice-3.svg
+    delivery: embedded
+  result_history_practice_0:
+    kind: image
+    file: lessons/figures/results/history-practice-0.svg
+    delivery: embedded
   figure_git_history:
     kind: image
     file: lessons/figures/history.svg
     delivery: embedded
     loading: eager
     retention: story
+  result_history_intro_practice_4:
+    kind: image
+    file: lessons/figures/results/history-intro-practice-4.svg
+    delivery: embedded
+  result_history_intro_practice_3:
+    kind: image
+    file: lessons/figures/results/history-intro-practice-3.svg
+    delivery: embedded
+  result_history_intro_practice_2:
+    kind: image
+    file: lessons/figures/results/history-intro-practice-2.svg
+    delivery: embedded
   figure_git_history_intro:
     kind: image
     file: lessons/figures/history-intro.svg
     delivery: embedded
     loading: eager
     retention: story
+  result_recovery_practice_4:
+    kind: image
+    file: lessons/figures/results/recovery-practice-4.svg
+    delivery: embedded
+  result_recovery_practice_3:
+    kind: image
+    file: lessons/figures/results/recovery-practice-3.svg
+    delivery: embedded
+  result_recovery_practice_2:
+    kind: image
+    file: lessons/figures/results/recovery-practice-2.svg
+    delivery: embedded
   figure_git_recovery:
     kind: image
     file: lessons/figures/recovery.svg
     delivery: embedded
     loading: eager
     retention: story
+  result_branch_practice_4:
+    kind: image
+    file: lessons/figures/results/branch-practice-4.svg
+    delivery: embedded
+  result_branch_practice_2:
+    kind: image
+    file: lessons/figures/results/branch-practice-2.svg
+    delivery: embedded
+  result_branch_practice_1:
+    kind: image
+    file: lessons/figures/results/branch-practice-1.svg
+    delivery: embedded
   figure_git_branch:
     kind: image
     file: lessons/figures/branch.svg
     delivery: embedded
     loading: eager
     retention: story
+  result_merge_practice_3:
+    kind: image
+    file: lessons/figures/results/merge-practice-3.svg
+    delivery: embedded
+  result_merge_practice_2:
+    kind: image
+    file: lessons/figures/results/merge-practice-2.svg
+    delivery: embedded
+  result_merge_practice_1:
+    kind: image
+    file: lessons/figures/results/merge-practice-1.svg
+    delivery: embedded
+  result_merge_practice_0:
+    kind: image
+    file: lessons/figures/results/merge-practice-0.svg
+    delivery: embedded
   figure_git_merge:
     kind: image
     file: lessons/figures/merge.svg
     delivery: embedded
     loading: eager
     retention: story
+  result_conflict_practice_4:
+    kind: image
+    file: lessons/figures/results/conflict-practice-4.svg
+    delivery: embedded
+  result_conflict_practice_2:
+    kind: image
+    file: lessons/figures/results/conflict-practice-2.svg
+    delivery: embedded
+  result_conflict_practice_1:
+    kind: image
+    file: lessons/figures/results/conflict-practice-1.svg
+    delivery: embedded
+  result_conflict_practice_0:
+    kind: image
+    file: lessons/figures/results/conflict-practice-0.svg
+    delivery: embedded
   figure_git_conflict:
     kind: image
     file: lessons/figures/conflict.svg
     delivery: embedded
     loading: eager
     retention: story
+  result_clone_practice_1:
+    kind: image
+    file: lessons/figures/results/clone-practice-1.svg
+    delivery: embedded
+  result_clone_practice_0:
+    kind: image
+    file: lessons/figures/results/clone-practice-0.svg
+    delivery: embedded
   figure_git_clone:
     kind: image
     file: lessons/figures/clone.svg
     delivery: embedded
     loading: eager
     retention: story
+  result_remote_practice_4:
+    kind: image
+    file: lessons/figures/results/remote-practice-4.svg
+    delivery: embedded
+  result_remote_practice_2:
+    kind: image
+    file: lessons/figures/results/remote-practice-2.svg
+    delivery: embedded
+  result_remote_practice_1:
+    kind: image
+    file: lessons/figures/results/remote-practice-1.svg
+    delivery: embedded
+  result_remote_practice_0:
+    kind: image
+    file: lessons/figures/results/remote-practice-0.svg
+    delivery: embedded
   figure_git_remote:
     kind: image
     file: lessons/figures/remote.svg
@@ -5910,6 +6190,14 @@ assets:
     delivery: embedded
     loading: eager
     retention: story
+  result_publish_safely_practice_2:
+    kind: image
+    file: lessons/figures/results/publish-safely-practice-2.svg
+    delivery: embedded
+  result_publish_safely_practice_1:
+    kind: image
+    file: lessons/figures/results/publish-safely-practice-1.svg
+    delivery: embedded
   figure_git_publish_safely:
     kind: image
     file: lessons/figures/publish-safely.svg

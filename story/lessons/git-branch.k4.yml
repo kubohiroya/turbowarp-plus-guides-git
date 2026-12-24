@@ -115,8 +115,8 @@ scenes:
         - "。最初はmainもexperimentも同じBを指すよ。"
       figure:
         asset: figure_git_branch
-        alt: "枝を分けて試す。例で見る分岐：基点 B＝作業前のコミット、main → C＝元の作品を続ける、star → D → E＝星の改良を試す"
-        caption: "作品の未来を枝分かれさせよう"
+        alt: "コミットAの次がB。BからE（説明を変更、mainが指す）とD（間隔を50に変更、experimentが指す）に分かれている。"
+        caption: "ブランチは、コミットを指す名前"
       waitFor: advance
   - Moko.say:
       styles:
@@ -195,12 +195,20 @@ scenes:
       - moko
       anchor: practice-1
       text: "Bの履歴からexperimentというブランチを作り、作業先をexperimentに切り替える。外部Gitなら git switch -c experiment。"
+      figure:
+        asset: result_branch_practice_1
+        alt: "新しいブランチの名前に experiment と入り、「作ったら切り替える」にチェックが入っている。「ブランチを作る」が赤い枠で囲まれている。"
+        caption: "B の「⋯」→「ここからブランチを作る…」：名前を入れ、「作ったら切り替える」のまま作る"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-2
       text: "間隔を50へ変更してGキーで実行。保存して差分を読み、Dとしてコミットする。"
+      figure:
+        asset: result_branch_practice_2
+        alt: "履歴のいちばん上の D に「experiment (現在)」、その下の B に「main」と付いている。"
+        caption: "D を記録した後：experiment が一つ先へ進み、main は B のまま"
       waitFor: advance
   - Moko.say:
       styles:
@@ -213,6 +221,10 @@ scenes:
       - pura
       anchor: practice-4
       text: "experimentに戻って6個・50、履歴でDとEがBから分かれていることを確認する。"
+      figure:
+        asset: result_branch_practice_4
+        alt: "履歴で、D と E の二つのコミットが別々の線にあり、どちらも B につながっている。"
+        caption: "D と E は、同じ B から分かれた二本の枝になる"
       waitFor: advance
   - goto: more
   more:
@@ -290,6 +302,18 @@ textStyles:
     size: 115
     align: center
 assets:
+  result_branch_practice_4:
+    kind: image
+    file: figures/results/branch-practice-4.svg
+    delivery: embedded
+  result_branch_practice_2:
+    kind: image
+    file: figures/results/branch-practice-2.svg
+    delivery: embedded
+  result_branch_practice_1:
+    kind: image
+    file: figures/results/branch-practice-1.svg
+    delivery: embedded
   figure_git_branch:
     kind: image
     file: figures/branch.svg

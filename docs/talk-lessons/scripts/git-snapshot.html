@@ -146,7 +146,7 @@
 <span class="ln" id="L146">146</span>      styles:
 <span class="ln" id="L147">147</span>      - pura
 <span class="ln" id="L148">148</span>      anchor: selection-distinction
-<span class="ln" id="L149">149</span>      text: &quot;Plus EditorでGitを操作する「ローカル Git」画面の「保存のコミット」は、記録するファイルを選ぶ画面だよ。チェックしただけでGitのindexが変わるとは限らない。次に実際の差分を確かめよう。&quot;
+<span class="ln" id="L149">149</span>      text: &quot;Plus EditorでGitを操作する「ローカル Git」画面の「コミット」は、記録するファイルを選ぶ画面だよ。チェックしただけでGitのindexが変わるとは限らない。次に実際の差分を確かめよう。&quot;
 <span class="ln" id="L150">150</span>      waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../index.html#git-snapshot--how">会話で読む</a><span class="ln" id="L151">151</span>  - Moko.say:
 <span class="ln" id="L152">152</span>      styles:
@@ -200,142 +200,158 @@
 <span class="ln" id="L200">200</span>      styles:
 <span class="ln" id="L201">201</span>      - moko
 <span class="ln" id="L202">202</span>      anchor: practice-1
-<span class="ln" id="L203">203</span>      text: &quot;ローカルGitの「保存のコミット」で必要な作品ファイルを選び、A: 星5個・間隔60と記録。個数を6に直して、まだ保存せず変更を見てね。&quot;
-<span class="ln" id="L204">204</span>      waitFor: advance
-</div><div class="action" id="practice-2"><a class="say" href="../index.html#git-snapshot--practice-2">会話で読む</a><span class="ln" id="L205">205</span>  - Pura.say:
-<span class="ln" id="L206">206</span>      styles:
-<span class="ln" id="L207">207</span>      - pura
-<span class="ln" id="L208">208</span>      anchor: practice-2
-<span class="ln" id="L209">209</span>      text: &quot;「ファイルの保存」で未保存の差分を見てから保存する。保存後もAのコミットは5個のままか確認しよう。&quot;
-<span class="ln" id="L210">210</span>      waitFor: advance
-</div><div class="action" id="practice-3"><a class="say" href="../index.html#git-snapshot--practice-3">会話で読む</a><span class="ln" id="L211">211</span>  - Moko.say:
-<span class="ln" id="L212">212</span>      styles:
-<span class="ln" id="L213">213</span>      - moko
-<span class="ln" id="L214">214</span>      anchor: practice-3
-<span class="ln" id="L215">215</span>      text: &quot;「保存のコミット」で変更した作品ファイルを選び、B: 星6個・間隔60と記録。AとBが履歴に並ぶはずだよ。&quot;
-<span class="ln" id="L216">216</span>      waitFor: advance
-</div><div class="action" id="practice-4"><a class="say" href="../index.html#git-snapshot--practice-4">会話で読む</a><span class="ln" id="L217">217</span>  - Pura.say:
-<span class="ln" id="L218">218</span>      styles:
-<span class="ln" id="L219">219</span>      - pura
-<span class="ln" id="L220">220</span>      anchor: practice-4
-<span class="ln" id="L221">221</span>      text: &quot;Gキーのコードで6個を確認しよう。まだGitHubには送っていない。ここまでの記録は自分の端末だけにあるよ。&quot;
-<span class="ln" id="L222">222</span>      waitFor: advance
-</div><div class="action" id="push-definition"><a class="say" href="../index.html#git-snapshot--push-definition">会話で読む</a><span class="ln" id="L223">223</span>  - Pura.say:
-<span class="ln" id="L224">224</span>      styles:
-<span class="ln" id="L225">225</span>      - pura
-<span class="ln" id="L226">226</span>      anchor: push-definition
-<span class="ln" id="L227">227</span>      text: &quot;GitHubなどへコミットを送る操作はpush（プッシュ）と呼ぶよ。共有の詳しい手順は第12単元で扱うね。&quot;
-<span class="ln" id="L228">228</span>      waitFor: advance
-</div><span class="ln" id="L229">229</span>  - goto: more
-<span class="ln" id="L230">230</span><span id="scene-more"></span>  more:
-<span class="ln" id="L231">231</span>  - stage: board
-<span class="ln" id="L232">232</span>  - Pura.show:
-<span class="ln" id="L233">233</span>      skin: PuraExplain
-<span class="ln" id="L234">234</span>      x: -85
-<span class="ln" id="L235">235</span>      y: -95
-<span class="ln" id="L236">236</span>      scale: 22
-<span class="ln" id="L237">237</span>  - Moko.show:
-<span class="ln" id="L238">238</span>      skin: MokoThink
-<span class="ln" id="L239">239</span>      x: 85
-<span class="ln" id="L240">240</span>      y: -95
-<span class="ln" id="L241">241</span>      scale: 22
-<span class="ln" id="L242">242</span>  - Heading.show:
-<span class="ln" id="L243">243</span>      skin: Heading
-<span class="ln" id="L244">244</span>      x: 0
-<span class="ln" id="L245">245</span>      y: 146
-<span class="ln" id="L246">246</span>      scale: 100
-<span class="ln" id="L247">247</span>  - Heading.setText:
-<span class="ln" id="L248">248</span>      style: heading
-<span class="ln" id="L249">249</span>      text:
-<span class="ln" id="L250">250</span>        interpolate:
-<span class="ln" id="L251">251</span>          join:
-<span class="ln" id="L252">252</span>          - variable: title
-<span class="ln" id="L253">253</span>          - join:
-<span class="ln" id="L254">254</span>            - '
-<span class="ln" id="L255">255</span>
-<span class="ln" id="L256">256</span>              4 '
-<span class="ln" id="L257">257</span>            - variable: more_title
-<div class="action" id="question"><a class="say" href="../index.html#git-snapshot--question">会話で読む</a><span class="ln" id="L258">258</span>  - Pura.say:
-<span class="ln" id="L259">259</span>      styles:
-<span class="ln" id="L260">260</span>      - pura
-<span class="ln" id="L261">261</span>      anchor: question
-<span class="ln" id="L262">262</span>      text: '6個をコミットした後、7個へ編集し保存しただけなら最新コミットは何個？
-</div><span class="ln" id="L263">263</span>
-<span class="ln" id="L264">264</span>        答えを考えてから次へ進もう。'
-<span class="ln" id="L265">265</span>      waitFor: advance
-<div class="action" id="explanation"><a class="say" href="../index.html#git-snapshot--explanation">会話で読む</a><span class="ln" id="L266">266</span>  - Pura.say:
+<span class="ln" id="L203">203</span>      text: &quot;ローカルGitの「コミット」で必要な作品ファイルを選び、A: 星5個・間隔60と記録。個数を6に直して、まだ保存せず変更を見てね。&quot;
+<span class="ln" id="L204">204</span>      figure:
+<span class="ln" id="L205">205</span>        asset: result_snapshot_practice_1
+<span class="ln" id="L206">206</span>        alt: &quot;画面の左上で、作品名の右に赤い「*」が付き、赤い枠で囲まれている。下の呼び出しのブロックは「星を並べる 6 60」になっている。&quot;
+<span class="ln" id="L207">207</span>        caption: &quot;数を6に直した直後：左上の作品名の横に「*」が付き、まだ保存していない&quot;
+<span class="ln" id="L208">208</span>      waitFor: advance
+</div><div class="action" id="practice-2"><a class="say" href="../index.html#git-snapshot--practice-2">会話で読む</a><span class="ln" id="L209">209</span>  - Pura.say:
+<span class="ln" id="L210">210</span>      styles:
+<span class="ln" id="L211">211</span>      - pura
+<span class="ln" id="L212">212</span>      anchor: practice-2
+<span class="ln" id="L213">213</span>      text: &quot;「ファイルの保存」で未保存の差分を見てから保存する。保存後もAのコミットは5個のままか確認しよう。&quot;
+<span class="ln" id="L214">214</span>      waitFor: advance
+</div><div class="action" id="practice-3"><a class="say" href="../index.html#git-snapshot--practice-3">会話で読む</a><span class="ln" id="L215">215</span>  - Moko.say:
+<span class="ln" id="L216">216</span>      styles:
+<span class="ln" id="L217">217</span>      - moko
+<span class="ln" id="L218">218</span>      anchor: practice-3
+<span class="ln" id="L219">219</span>      text: &quot;「コミット」で変更した作品ファイルを選び、B: 星6個・間隔60と記録。AとBが履歴に並ぶはずだよ。&quot;
+<span class="ln" id="L220">220</span>      figure:
+<span class="ln" id="L221">221</span>        asset: result_snapshot_practice_3
+<span class="ln" id="L222">222</span>        alt: &quot;履歴に、上から B: 星6個・間隔60、A: 星5個・間隔60 が並ぶ。B に「main (現在)」と付いている。&quot;
+<span class="ln" id="L223">223</span>        caption: &quot;二つ目を記録した後：B が上、A が下に並ぶ&quot;
+<span class="ln" id="L224">224</span>      waitFor: advance
+</div><div class="action" id="practice-4"><a class="say" href="../index.html#git-snapshot--practice-4">会話で読む</a><span class="ln" id="L225">225</span>  - Pura.say:
+<span class="ln" id="L226">226</span>      styles:
+<span class="ln" id="L227">227</span>      - pura
+<span class="ln" id="L228">228</span>      anchor: practice-4
+<span class="ln" id="L229">229</span>      text: &quot;Gキーのコードで6個を確認しよう。まだGitHubには送っていない。ここまでの記録は自分の端末だけにあるよ。&quot;
+<span class="ln" id="L230">230</span>      waitFor: advance
+</div><div class="action" id="push-definition"><a class="say" href="../index.html#git-snapshot--push-definition">会話で読む</a><span class="ln" id="L231">231</span>  - Pura.say:
+<span class="ln" id="L232">232</span>      styles:
+<span class="ln" id="L233">233</span>      - pura
+<span class="ln" id="L234">234</span>      anchor: push-definition
+<span class="ln" id="L235">235</span>      text: &quot;GitHubなどへコミットを送る操作はpush（プッシュ）と呼ぶよ。共有の詳しい手順は第12単元で扱うね。&quot;
+<span class="ln" id="L236">236</span>      waitFor: advance
+</div><span class="ln" id="L237">237</span>  - goto: more
+<span class="ln" id="L238">238</span><span id="scene-more"></span>  more:
+<span class="ln" id="L239">239</span>  - stage: board
+<span class="ln" id="L240">240</span>  - Pura.show:
+<span class="ln" id="L241">241</span>      skin: PuraExplain
+<span class="ln" id="L242">242</span>      x: -85
+<span class="ln" id="L243">243</span>      y: -95
+<span class="ln" id="L244">244</span>      scale: 22
+<span class="ln" id="L245">245</span>  - Moko.show:
+<span class="ln" id="L246">246</span>      skin: MokoThink
+<span class="ln" id="L247">247</span>      x: 85
+<span class="ln" id="L248">248</span>      y: -95
+<span class="ln" id="L249">249</span>      scale: 22
+<span class="ln" id="L250">250</span>  - Heading.show:
+<span class="ln" id="L251">251</span>      skin: Heading
+<span class="ln" id="L252">252</span>      x: 0
+<span class="ln" id="L253">253</span>      y: 146
+<span class="ln" id="L254">254</span>      scale: 100
+<span class="ln" id="L255">255</span>  - Heading.setText:
+<span class="ln" id="L256">256</span>      style: heading
+<span class="ln" id="L257">257</span>      text:
+<span class="ln" id="L258">258</span>        interpolate:
+<span class="ln" id="L259">259</span>          join:
+<span class="ln" id="L260">260</span>          - variable: title
+<span class="ln" id="L261">261</span>          - join:
+<span class="ln" id="L262">262</span>            - '
+<span class="ln" id="L263">263</span>
+<span class="ln" id="L264">264</span>              4 '
+<span class="ln" id="L265">265</span>            - variable: more_title
+<div class="action" id="question"><a class="say" href="../index.html#git-snapshot--question">会話で読む</a><span class="ln" id="L266">266</span>  - Pura.say:
 <span class="ln" id="L267">267</span>      styles:
 <span class="ln" id="L268">268</span>      - pura
-<span class="ln" id="L269">269</span>      anchor: explanation
-<span class="ln" id="L270">270</span>      text: &quot;コミットは6個、今の保存済み作品は7個だね。記録を追加するまでは履歴の版は変わらないよ。&quot;
-<span class="ln" id="L271">271</span>      waitFor: advance
-</div><div class="action" id="caution-0"><a class="say" href="../index.html#git-snapshot--caution-0">会話で読む</a><span class="ln" id="L272">272</span>  - Pura.say:
-<span class="ln" id="L273">273</span>      styles:
-<span class="ln" id="L274">274</span>      - pura
-<span class="ln" id="L275">275</span>      anchor: caution-0
-<span class="ln" id="L276">276</span>      text: 実行時の変数値や配置も保存対象になる場合がある。点数とコードで指定する最大数を区別し、「保存のコミット」の一覧と差分で確認しよう。
-<span class="ln" id="L277">277</span>      waitFor: advance
-</div><div class="action" id="caution-1"><a class="say" href="../index.html#git-snapshot--caution-1">会話で読む</a><span class="ln" id="L278">278</span>  - Moko.say:
-<span class="ln" id="L279">279</span>      styles:
-<span class="ln" id="L280">280</span>      - moko
-<span class="ln" id="L281">281</span>      anchor: caution-1
-<span class="ln" id="L282">282</span>      text: 練習の7個変更は別コピーで試すか、差分を確かめて6個に戻そう。
-<span class="ln" id="L283">283</span>      waitFor: advance
-</div><span class="ln" id="L284">284</span>  - Moko.setSkin: MokoCelebrate
-<div class="action" id="takeaway"><a class="say" href="../index.html#git-snapshot--takeaway">会話で読む</a><span class="ln" id="L285">285</span>  - Moko.say:
-<span class="ln" id="L286">286</span>      styles:
-<span class="ln" id="L287">287</span>      - moko
-<span class="ln" id="L288">288</span>      anchor: takeaway
-<span class="ln" id="L289">289</span>      text: &quot;Aは5個、Bは6個。保存と記録を区別できたね。実際にできなかった部分は未実施と記録するよ。&quot;
-<span class="ln" id="L290">290</span>      waitFor: advance
-</div><span class="ln" id="L291">291</span>bubbleStyles:
-<span class="ln" id="L292">292</span>  pura:
-<span class="ln" id="L293">293</span>    fillColor: '#cfe2ff'
-<span class="ln" id="L294">294</span>  moko:
-<span class="ln" id="L295">295</span>    fillColor: '#d3f1c8'
-<span class="ln" id="L296">296</span>textStyles:
-<span class="ln" id="L297">297</span>  heading:
-<span class="ln" id="L298">298</span>    background: '#343c78'
-<span class="ln" id="L299">299</span>    color: '#ffffff'
-<span class="ln" id="L300">300</span>    size: 115
-<span class="ln" id="L301">301</span>    align: center
-<span class="ln" id="L302">302</span>assets:
-<span class="ln" id="L303">303</span>  git_snapshot:
-<span class="ln" id="L304">304</span>    kind: image
-<span class="ln" id="L305">305</span>    file: figures/snapshot.svg
-<span class="ln" id="L306">306</span>    delivery: embedded
-<span class="ln" id="L307">307</span>    loading: eager
-<span class="ln" id="L308">308</span>    retention: story
-<span class="ln" id="L309">309</span>  PuraExplain:
-<span class="ln" id="L310">310</span>    kind: costume
-<span class="ln" id="L311">311</span>    target: Pura
-<span class="ln" id="L312">312</span>    name: PuraExplain
-<span class="ln" id="L313">313</span>  MokoThink:
-<span class="ln" id="L314">314</span>    kind: costume
-<span class="ln" id="L315">315</span>    target: Moko
-<span class="ln" id="L316">316</span>    name: MokoThink
-<span class="ln" id="L317">317</span>  MokoCelebrate:
-<span class="ln" id="L318">318</span>    kind: costume
-<span class="ln" id="L319">319</span>    target: Moko
-<span class="ln" id="L320">320</span>    name: MokoCelebrate
-<span class="ln" id="L321">321</span>  board:
-<span class="ln" id="L322">322</span>    kind: backdrop
-<span class="ln" id="L323">323</span>    name: board
-<span class="ln" id="L324">324</span>  Heading:
-<span class="ln" id="L325">325</span>    kind: costume
-<span class="ln" id="L326">326</span>    target: Heading
-<span class="ln" id="L327">327</span>    name: Heading
-<span class="ln" id="L328">328</span>actors:
-<span class="ln" id="L329">329</span>  Pura: PuraExplain
-<span class="ln" id="L330">330</span>  Moko: MokoThink
-<span class="ln" id="L331">331</span>  Heading: Heading
-<span class="ln" id="L332">332</span>cover:
-<span class="ln" id="L333">333</span>  backdrop: board
-<span class="ln" id="L334">334</span>controls:
-<span class="ln" id="L335">335</span>  keymaps:
-<span class="ln" id="L336">336</span>    tutorial:
-<span class="ln" id="L337">337</span>      ArrowLeft: history.previousAction
-<span class="ln" id="L338">338</span>      ArrowRight: navigation.nextAction
-<span class="ln" id="L339">339</span>      ArrowUp: history.previousScene
-<span class="ln" id="L340">340</span>      ArrowDown: navigation.nextScene
+<span class="ln" id="L269">269</span>      anchor: question
+<span class="ln" id="L270">270</span>      text: '6個をコミットした後、7個へ編集し保存しただけなら最新コミットは何個？
+</div><span class="ln" id="L271">271</span>
+<span class="ln" id="L272">272</span>        答えを考えてから次へ進もう。'
+<span class="ln" id="L273">273</span>      waitFor: advance
+<div class="action" id="explanation"><a class="say" href="../index.html#git-snapshot--explanation">会話で読む</a><span class="ln" id="L274">274</span>  - Pura.say:
+<span class="ln" id="L275">275</span>      styles:
+<span class="ln" id="L276">276</span>      - pura
+<span class="ln" id="L277">277</span>      anchor: explanation
+<span class="ln" id="L278">278</span>      text: &quot;コミットは6個、今の保存済み作品は7個だね。記録を追加するまでは履歴の版は変わらないよ。&quot;
+<span class="ln" id="L279">279</span>      waitFor: advance
+</div><div class="action" id="caution-0"><a class="say" href="../index.html#git-snapshot--caution-0">会話で読む</a><span class="ln" id="L280">280</span>  - Pura.say:
+<span class="ln" id="L281">281</span>      styles:
+<span class="ln" id="L282">282</span>      - pura
+<span class="ln" id="L283">283</span>      anchor: caution-0
+<span class="ln" id="L284">284</span>      text: 実行時の変数値や配置も保存対象になる場合がある。点数とコードで指定する最大数を区別し、「コミット」の一覧と差分で確認しよう。
+<span class="ln" id="L285">285</span>      waitFor: advance
+</div><div class="action" id="caution-1"><a class="say" href="../index.html#git-snapshot--caution-1">会話で読む</a><span class="ln" id="L286">286</span>  - Moko.say:
+<span class="ln" id="L287">287</span>      styles:
+<span class="ln" id="L288">288</span>      - moko
+<span class="ln" id="L289">289</span>      anchor: caution-1
+<span class="ln" id="L290">290</span>      text: 練習の7個変更は別コピーで試すか、差分を確かめて6個に戻そう。
+<span class="ln" id="L291">291</span>      waitFor: advance
+</div><span class="ln" id="L292">292</span>  - Moko.setSkin: MokoCelebrate
+<div class="action" id="takeaway"><a class="say" href="../index.html#git-snapshot--takeaway">会話で読む</a><span class="ln" id="L293">293</span>  - Moko.say:
+<span class="ln" id="L294">294</span>      styles:
+<span class="ln" id="L295">295</span>      - moko
+<span class="ln" id="L296">296</span>      anchor: takeaway
+<span class="ln" id="L297">297</span>      text: &quot;Aは5個、Bは6個。保存と記録を区別できたね。実際にできなかった部分は未実施と記録するよ。&quot;
+<span class="ln" id="L298">298</span>      waitFor: advance
+</div><span class="ln" id="L299">299</span>bubbleStyles:
+<span class="ln" id="L300">300</span>  pura:
+<span class="ln" id="L301">301</span>    fillColor: '#cfe2ff'
+<span class="ln" id="L302">302</span>  moko:
+<span class="ln" id="L303">303</span>    fillColor: '#d3f1c8'
+<span class="ln" id="L304">304</span>textStyles:
+<span class="ln" id="L305">305</span>  heading:
+<span class="ln" id="L306">306</span>    background: '#343c78'
+<span class="ln" id="L307">307</span>    color: '#ffffff'
+<span class="ln" id="L308">308</span>    size: 115
+<span class="ln" id="L309">309</span>    align: center
+<span class="ln" id="L310">310</span>assets:
+<span class="ln" id="L311">311</span>  result_snapshot_practice_3:
+<span class="ln" id="L312">312</span>    kind: image
+<span class="ln" id="L313">313</span>    file: figures/results/snapshot-practice-3.svg
+<span class="ln" id="L314">314</span>    delivery: embedded
+<span class="ln" id="L315">315</span>  result_snapshot_practice_1:
+<span class="ln" id="L316">316</span>    kind: image
+<span class="ln" id="L317">317</span>    file: figures/results/snapshot-practice-1.svg
+<span class="ln" id="L318">318</span>    delivery: embedded
+<span class="ln" id="L319">319</span>  git_snapshot:
+<span class="ln" id="L320">320</span>    kind: image
+<span class="ln" id="L321">321</span>    file: figures/snapshot.svg
+<span class="ln" id="L322">322</span>    delivery: embedded
+<span class="ln" id="L323">323</span>    loading: eager
+<span class="ln" id="L324">324</span>    retention: story
+<span class="ln" id="L325">325</span>  PuraExplain:
+<span class="ln" id="L326">326</span>    kind: costume
+<span class="ln" id="L327">327</span>    target: Pura
+<span class="ln" id="L328">328</span>    name: PuraExplain
+<span class="ln" id="L329">329</span>  MokoThink:
+<span class="ln" id="L330">330</span>    kind: costume
+<span class="ln" id="L331">331</span>    target: Moko
+<span class="ln" id="L332">332</span>    name: MokoThink
+<span class="ln" id="L333">333</span>  MokoCelebrate:
+<span class="ln" id="L334">334</span>    kind: costume
+<span class="ln" id="L335">335</span>    target: Moko
+<span class="ln" id="L336">336</span>    name: MokoCelebrate
+<span class="ln" id="L337">337</span>  board:
+<span class="ln" id="L338">338</span>    kind: backdrop
+<span class="ln" id="L339">339</span>    name: board
+<span class="ln" id="L340">340</span>  Heading:
+<span class="ln" id="L341">341</span>    kind: costume
+<span class="ln" id="L342">342</span>    target: Heading
+<span class="ln" id="L343">343</span>    name: Heading
+<span class="ln" id="L344">344</span>actors:
+<span class="ln" id="L345">345</span>  Pura: PuraExplain
+<span class="ln" id="L346">346</span>  Moko: MokoThink
+<span class="ln" id="L347">347</span>  Heading: Heading
+<span class="ln" id="L348">348</span>cover:
+<span class="ln" id="L349">349</span>  backdrop: board
+<span class="ln" id="L350">350</span>controls:
+<span class="ln" id="L351">351</span>  keymaps:
+<span class="ln" id="L352">352</span>    tutorial:
+<span class="ln" id="L353">353</span>      ArrowLeft: history.previousAction
+<span class="ln" id="L354">354</span>      ArrowRight: navigation.nextAction
+<span class="ln" id="L355">355</span>      ArrowUp: history.previousScene
+<span class="ln" id="L356">356</span>      ArrowDown: navigation.nextScene
 </pre><script>const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView({block:"center"});</script></main></html>

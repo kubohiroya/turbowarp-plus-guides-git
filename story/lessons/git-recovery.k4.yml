@@ -134,8 +134,8 @@ scenes:
         - "新しいコミットを作る方法もあるよ。元の版全体を復元するのとは違うんだ。"
       figure:
         asset: figure_git_recovery
-        alt: "間違えたらどうしよう？：A → B → C：履歴、Cの変更を打ち消す、A → B → C → R"
-        caption: "間違えたらどうしよう？"
+        alt: "版の復元は、Bと同じ内容の新しいコミットRを足す。revertは、Cの変更だけを逆にした新しいコミットVを足す。どちらもA、B、Cの記録は残る。"
+        caption: "消さずに、新しい記録を足して直す"
       waitFor: advance
   - Moko.say:
       styles:
@@ -202,18 +202,30 @@ scenes:
       - pura
       anchor: practice-2
       text: "最新Cの状態で履歴のBの操作メニューから「この版に戻す…」を選ぶ。変更対象を読み、一度キャンセルしてCのままか確かめよう。"
+      figure:
+        asset: result_recovery_practice_2
+        alt: "B の行の「⋯」から出たメニュー。「この版に戻す…」が赤い枠で囲まれている。"
+        caption: "B の「⋯」から「この版に戻す…」を選ぶ"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: practice-3
       text: "保存されていない編集や未コミットの変更がないことを確かめ、復元を確定する。必要に応じて再読込し、Gキーのコードが6個・60になったことを実行して確認しよう。"
+      figure:
+        asset: result_recovery_practice_3
+        alt: "上は戻す前で「星を並べる 6 50」。下は復元した後で「星を並べる 6 60」。"
+        caption: "復元を確定した後：間隔が50から60に戻る"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-4
       text: "履歴を開いてCが残り、その後に新しいRができたかを見る。共有先へは自動で送られないよ。"
+      figure:
+        asset: result_recovery_practice_4
+        alt: "履歴に、上から復元のコミット、C: 星6個・間隔50、B、A が並ぶ。"
+        caption: "C は消えず、その上に新しいコミット R が増える"
       waitFor: advance
   - goto: more
   more:
@@ -289,6 +301,18 @@ textStyles:
     size: 115
     align: center
 assets:
+  result_recovery_practice_4:
+    kind: image
+    file: figures/results/recovery-practice-4.svg
+    delivery: embedded
+  result_recovery_practice_3:
+    kind: image
+    file: figures/results/recovery-practice-3.svg
+    delivery: embedded
+  result_recovery_practice_2:
+    kind: image
+    file: figures/results/recovery-practice-2.svg
+    delivery: embedded
   figure_git_recovery:
     kind: image
     file: figures/recovery.svg
