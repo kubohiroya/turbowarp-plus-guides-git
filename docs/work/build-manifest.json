@@ -1,7 +1,7 @@
 {
   "formatVersion": 1,
   "title": "プラとモコのGit講座",
-  "issue": "kubohiroya/turbowarp-plus-guides-intro#5",
+  "issue": "kubohiroya/turbowarp-plus-guides-editor#5",
   "app": {
     "formatVersion": 1,
     "repository": "kubohiroya/turbowarp-kamishibai-app",
@@ -27,7 +27,7 @@
   "sources": {
     "scripts/build.ts": "5dd910147362ee3433c9e5879d1e1a79526520f07f1a49d0eed966a714cb7680",
     "scripts/kamishibai-loader.ts": "8adab786314cb0a186ddaf8ba9c84138942380859516f6890626ef94c29d9949",
-    "scripts/build-dsl-lessons.ts": "ebf25a764f0d1bff4b844c751ed2d437c64200f7a52b736f7f4cfb5c27aa739c",
+    "scripts/build-dsl-lessons.ts": "f9f407fe22b4e925f29555f7da3e534955b18141367c96c5ab128c745ff7f619",
     "scripts/lesson-dsl.ts": "150e5215ceac9769265a4ea183071104838e5bf3d4dd65143fb45700858a83ae",
     "story/course.json": "ff7f221ff893e178751edd474514f58dc759946145b3be125cef96c9526913e3",
     "story/lessons/git-repository.k4.yml": "ff4862362afa20353beaad25be315c1a54ceb5781243243d5e83158812aab835",

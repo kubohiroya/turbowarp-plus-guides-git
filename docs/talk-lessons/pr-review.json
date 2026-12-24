@@ -216,11 +216,11 @@
             },
             {
               "label": "機能ガイド：12. プルリクエストを作る",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#pull-request"
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/github/#pull-request"
             },
             {
               "label": "機能ガイド：11.6 プルリクエストをスクリプト単位でレビューする",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#pull-request-review"
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/git/#pull-request-review"
             }
           ]
         },
@@ -390,11 +390,11 @@
             },
             {
               "label": "機能ガイド：12. プルリクエストを作る",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#pull-request"
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/github/#pull-request"
             },
             {
               "label": "機能ガイド：11.6 プルリクエストをスクリプト単位でレビューする",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#pull-request-review"
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/git/#pull-request-review"
             }
           ]
         }
