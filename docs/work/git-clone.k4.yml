@@ -116,8 +116,8 @@ scenes:
         - "できるよ。"
       figure:
         asset: figure_git_clone
-        alt: "離れていても同じ作品を作る：共有リポジトリ：履歴 A → B、プラのローカル：A → B、モコのローカル：A → B"
-        caption: "離れていても同じ作品を作る"
+        alt: "共有リポジトリの履歴AとBを、プラとモコがそれぞれcloneする。二つのコピーは独立し、片方の編集はもう片方に自動では伝わらない。"
+        caption: "同じ履歴を持つ、別々のコピー"
       waitFor: advance
   - Moko.say:
       styles:

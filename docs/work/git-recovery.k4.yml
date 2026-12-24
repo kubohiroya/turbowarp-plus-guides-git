@@ -134,8 +134,8 @@ scenes:
         - "新しいコミットを作る方法もあるよ。元の版全体を復元するのとは違うんだ。"
       figure:
         asset: figure_git_recovery
-        alt: "間違えたらどうしよう？：A → B → C：履歴、Cの変更を打ち消す、A → B → C → R"
-        caption: "間違えたらどうしよう？"
+        alt: "版の復元は、Bと同じ内容の新しいコミットRを足す。revertは、Cの変更だけを逆にした新しいコミットVを足す。どちらもA、B、Cの記録は残る。"
+        caption: "消さずに、新しい記録を足して直す"
       waitFor: advance
   - Moko.say:
       styles:

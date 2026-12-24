@@ -117,8 +117,8 @@ scenes:
         - "は8個。どちらの変更もBからの変更だね。"
       figure:
         asset: figure_git_conflict
-        alt: "二つの変更がぶつかった！：共通 B：6個、main：7個、experiment：8個"
-        caption: "二つの変更がぶつかった！"
+        alt: "共通のBの6個を、mainのプラは7個、experimentのモコは8個に変えた。Gitには決められず競合になるので、二人が話し合って決める。"
+        caption: "同じ数を、別々の値に変えた"
       waitFor: advance
   - Moko.say:
       styles:

@@ -1636,8 +1636,8 @@ scenes:
           - 新しいコミットを作る方法もあるよ。元の版全体を復元するのとは違うんだ。
         figure:
           asset: figure_git_recovery
-          alt: 間違えたらどうしよう？：A → B → C：履歴、Cの変更を打ち消す、A → B → C → R
-          caption: 間違えたらどうしよう？
+          alt: 版の復元は、Bと同じ内容の新しいコミットRを足す。revertは、Cの変更だけを逆にした新しいコミットVを足す。どちらもA、B、Cの記録は残る。
+          caption: 消さずに、新しい記録を足して直す
         waitFor: advance
     - Moko.say:
         styles:
@@ -1853,8 +1853,8 @@ scenes:
           - 。最初はmainもexperimentも同じBを指すよ。
         figure:
           asset: figure_git_branch
-          alt: 枝を分けて試す。例で見る分岐：基点 B＝作業前のコミット、main → C＝元の作品を続ける、star → D → E＝星の改良を試す
-          caption: 作品の未来を枝分かれさせよう
+          alt: コミットAの次がB。BからE（説明を変更、mainが指す）とD（間隔を50に変更、experimentが指す）に分かれている。
+          caption: ブランチは、コミットを指す名前
         waitFor: advance
     - Moko.say:
         styles:
@@ -2087,8 +2087,8 @@ scenes:
           - と呼ぶよ。GitはBからそれぞれ何が変わったか調べる。
         figure:
           asset: figure_git_merge
-          alt: 合わせる・直す。二つの変更を合わせる：main の変更＝背景の説明、作業ブランチの変更＝星の個数、マージ結果＝両方を開いて動作確認
-          caption: 二つの未来を一つにしよう
+          alt: 早送りではmainの目印をBからDへ進めるだけ。mainもEへ進んでいる場合は、EとDの二つを親に持つ新しいコミットMを作る。
+          caption: 早送りと、新しい統合コミット
         waitFor: advance
     - Moko.say:
         styles:
@@ -2340,8 +2340,8 @@ scenes:
           - は8個。どちらの変更もBからの変更だね。
         figure:
           asset: figure_git_conflict
-          alt: 二つの変更がぶつかった！：共通 B：6個、main：7個、experiment：8個
-          caption: 二つの変更がぶつかった！
+          alt: 共通のBの6個を、mainのプラは7個、experimentのモコは8個に変えた。Gitには決められず競合になるので、二人が話し合って決める。
+          caption: 同じ数を、別々の値に変えた
         waitFor: advance
     - Moko.say:
         styles:
@@ -2578,8 +2578,8 @@ scenes:
           - できるよ。
         figure:
           asset: figure_git_clone
-          alt: 離れていても同じ作品を作る：共有リポジトリ：履歴 A → B、プラのローカル：A → B、モコのローカル：A → B
-          caption: 離れていても同じ作品を作る
+          alt: 共有リポジトリの履歴AとBを、プラとモコがそれぞれcloneする。二つのコピーは独立し、片方の編集はもう片方に自動では伝わらない。
+          caption: 同じ履歴を持つ、別々のコピー
         waitFor: advance
     - Moko.say:
         styles:
@@ -2810,8 +2810,8 @@ scenes:
           - だよ。
         figure:
           asset: figure_git_remote
-          alt: 安全に共有する。矢印で見る同期：fetch＝相手の履歴 → 手元に取得、pull＝相手の履歴 → 作業へ統合、push＝手元の履歴 → 相手へ送る
-          caption: 仲間に変更を届けよう
+          alt: pushはプラの手元のmainを共有先へ送る。fetchは共有先の情報でモコのorigin/mainを更新する。pullはfetchに加えて、モコのmainと作品へ取り込む。
+          caption: 送る・情報を取る・取り込む
         waitFor: advance
     - Pura.say:
         styles:
