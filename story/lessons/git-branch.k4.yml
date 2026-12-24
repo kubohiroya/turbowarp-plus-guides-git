@@ -115,8 +115,8 @@ scenes:
         - "。最初はmainもexperimentも同じBを指すよ。"
       figure:
         asset: figure_git_branch
-        alt: "枝を分けて試す。例で見る分岐：基点 B＝作業前のコミット、main → C＝元の作品を続ける、star → D → E＝星の改良を試す"
-        caption: "作品の未来を枝分かれさせよう"
+        alt: "コミットAの次がB。BからE（説明を変更、mainが指す）とD（間隔を50に変更、experimentが指す）に分かれている。"
+        caption: "ブランチは、コミットを指す名前"
       waitFor: advance
   - Moko.say:
       styles:
