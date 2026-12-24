@@ -196,18 +196,30 @@ scenes:
       - pura
       anchor: practice-2
       text: 練習コピーでAの「この版に戻す…」を開こう。対象の追加・変更・削除を読み、今の作業を失わないか確認して、一度キャンセルしよう。
+      figure:
+        asset: result_history_intro_practice_2
+        alt: "「この版に戻す…」の画面。「変更 project.source.json」と書かれ、「キャンセル」が赤い枠で囲まれている。隣に「復元してコミット」がある。"
+        caption: "「この版に戻す…」の確認：変わるファイルを読み、いったんキャンセル"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: practice-3
       text: 問題がなければ再度開き「復元してコミット」。作品を再読込して5個に戻ったか見よう。
+      figure:
+        asset: result_history_intro_practice_3
+        alt: "呼び出しのブロックが「星を並べる 5 60」になっている。"
+        caption: "復元した後：C の 6・50 が、A と同じ 5・60 に戻る"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-4
       text: 履歴がA→B→C→Rになり、Cも開けるか確かめるね。復元は通常起動で使える。
+      figure:
+        asset: result_history_intro_practice_4
+        alt: "履歴のいちばん上に「Restore project from…」という新しいコミットがあり、その下に C、B、A が残っている。"
+        caption: "復元後の履歴：A・B・C は残り、上に復元のコミット R が増える"
       waitFor: advance
   - goto: more
   more:
@@ -285,6 +297,18 @@ textStyles:
     size: 115
     align: center
 assets:
+  result_history_intro_practice_4:
+    kind: image
+    file: figures/results/history-intro-practice-4.svg
+    delivery: embedded
+  result_history_intro_practice_3:
+    kind: image
+    file: figures/results/history-intro-practice-3.svg
+    delivery: embedded
+  result_history_intro_practice_2:
+    kind: image
+    file: figures/results/history-intro-practice-2.svg
+    delivery: embedded
   figure_git_history_intro:
     kind: image
     file: figures/history-intro.svg

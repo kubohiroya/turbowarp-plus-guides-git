@@ -200,24 +200,40 @@ scenes:
       - pura
       anchor: practice-0
       text: "外部Gitで09-fast-forwardを開き、git log --graph --all --oneline で、コミットのつながりを線で描いた図（コミットグラフ）を表示して main と experiment を確認。"
+      figure:
+        asset: result_merge_practice_0
+        alt: "コマンド git log の出力。D: 間隔50、B: 星6個・間隔60、A: 星5個・間隔60 が一列に並び、main は B、experiment は D にある。"
+        caption: "マージの前：main は B、experiment は一つ先の D"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: practice-1
       text: "mainで git merge --ff-only experiment。mainとexperimentが同じDを指すか確認。"
+      figure:
+        asset: result_merge_practice_1
+        alt: "git merge --ff-only experiment の出力に Fast-forward と出ている。続く履歴では、D の行に main と experiment の両方の名前がある。"
+        caption: "早送りの後：main と experiment が同じ D を指す"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-2
       text: "09-mergeのmainで git merge experiment。新しい統合コミットMの二つの親を履歴で確認。"
+      figure:
+        asset: result_merge_practice_2
+        alt: "git merge experiment の後の履歴。いちばん上に統合コミットがあり、そこから D: 間隔50 と E: 背景案の説明 の二本に分かれ、B で合流する。"
+        caption: "統合の後：いちばん上の統合コミットから、二本の線が出ている"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: practice-3
       text: "6個・50の作品と、新しい説明ファイル background-note.txt が両方残ったことを確認しよう。"
+      figure:
+        asset: result_merge_practice_3
+        alt: "git show --stat で、二つの親から来た変更を確かめている。作品のファイル project.source.json と background-note.txt が並んでいる。"
+        caption: "統合した結果：間隔50の作品と、説明ファイルの両方がある"
       waitFor: advance
   - Pura.say:
       styles:
@@ -301,6 +317,22 @@ textStyles:
     size: 115
     align: center
 assets:
+  result_merge_practice_3:
+    kind: image
+    file: figures/results/merge-practice-3.svg
+    delivery: embedded
+  result_merge_practice_2:
+    kind: image
+    file: figures/results/merge-practice-2.svg
+    delivery: embedded
+  result_merge_practice_1:
+    kind: image
+    file: figures/results/merge-practice-1.svg
+    delivery: embedded
+  result_merge_practice_0:
+    kind: image
+    file: figures/results/merge-practice-0.svg
+    delivery: embedded
   figure_git_merge:
     kind: image
     file: figures/merge.svg

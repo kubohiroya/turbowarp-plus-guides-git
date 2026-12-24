@@ -199,7 +199,11 @@ scenes:
       styles:
       - moko
       anchor: practice-1
-      text: "間隔50の変更が入った作品データのファイル project.source.json を選び、背景案の background-draft.svg があれば選ばない。自分の練習作品でも必要なファイルだけ記録しよう。"
+      text: "「講座：星集め」の「コード: 1 か所」（作品データのファイル project.source.json）を選び、背景案の background-draft.svg があれば選ばない。自分の練習作品でも必要なファイルだけ記録しよう。"
+      figure:
+        asset: result_stage_practice_1
+        alt: "「コミットするファイルの選択」で「コード: 1 か所」にチェックが入り「コミットに含める」と出ている。下の background-draft.svg は「未追跡」で、チェックは入っていない。"
+        caption: "コードだけを選んだ画面：background-draft.svg のチェックは空けておく"
       waitFor: advance
   - Pura.say:
       styles:
@@ -212,6 +216,10 @@ scenes:
       - moko
       anchor: practice-3
       text: "星が重ならないよう間隔を50に変更、というメッセージを入力してコミットしよう。"
+      figure:
+        asset: result_stage_practice_3
+        alt: "選択したファイルは1件。コミットメッセージに「C: 星が重ならないよう間隔を50に変更」と入り、「コミットの実行」が赤い枠で囲まれている。"
+        caption: "メッセージを入れると「コミットの実行」が押せる"
       waitFor: advance
   - Moko.say:
       styles:
@@ -224,6 +232,10 @@ scenes:
       - pura
       anchor: practice-4
       text: "新しいCが6個・50か調べ、背景案が未記録か確認しよう。次の単元は背景案を別の場所に保管したクリーンな練習コピーで始めよう。"
+      figure:
+        asset: result_stage_practice_4
+        alt: "左の履歴のいちばん上に、新しいコミット C がある。右の一覧には background-draft.svg だけが「未追跡」で残っている。"
+        caption: "コミットした後：履歴に C が増え、背景案は「未追跡」のまま残る"
       waitFor: advance
   - goto: more
   more:
@@ -299,6 +311,18 @@ textStyles:
     size: 115
     align: center
 assets:
+  result_stage_practice_4:
+    kind: image
+    file: figures/results/stage-practice-4.svg
+    delivery: embedded
+  result_stage_practice_3:
+    kind: image
+    file: figures/results/stage-practice-3.svg
+    delivery: embedded
+  result_stage_practice_1:
+    kind: image
+    file: figures/results/stage-practice-1.svg
+    delivery: embedded
   figure_git_stage:
     kind: image
     file: figures/stage.svg

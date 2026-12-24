@@ -128,7 +128,7 @@ function prepare() {
 function save() {
     return tag(66, 27, 95, '作品') + file(65, 73) + text(66, 110, '個数  6', violet) +
         rect(150, 12, 154, 108, paper, '#dcd5f5') + text(227, 29, 'Git パネル') +
-        tag(227, 59, 130, 'ファイルの保存') + tag(227, 95, 130, '保存のコミット', mint, green) +
+        tag(227, 59, 130, 'ファイルの保存') + tag(227, 95, 130, 'コミット', mint, green) +
         at('1', mark(157, 42, 140, 34) + arrow(103, 59, 139)) +
         at('2', mark(157, 78, 140, 34) + node(120, 95, 'B', green));
 }

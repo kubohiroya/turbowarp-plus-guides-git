@@ -190,18 +190,30 @@ scenes:
       - pura
       anchor: practice-0
       text: "puraで間隔を50へ変更して保存・コミットし、git push origin main でローカル共有先へ送る。"
+      figure:
+        asset: result_remote_practice_0
+        alt: "git push origin main の出力。main から main へ、B から C に進んだと出ている。"
+        caption: "pura で送った結果：shared.git の main が B から C へ進む"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: practice-1
       text: "mokoで git fetch origin。git log --graph --all --oneline でorigin/mainだけが進んだことを確認。"
+      figure:
+        asset: result_remote_practice_1
+        alt: "履歴の C の行に origin/main、B の行に HEAD と main がある。"
+        caption: "moko で fetch した後：進んだのは origin/main だけ。main はまだ B"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-2
       text: "mokoの作業状態を確認し、git pull --ff-only origin main で取り込む。"
+      figure:
+        asset: result_remote_practice_2
+        alt: "git pull --ff-only の出力に Fast-forward と出ている。履歴では C の行に HEAD、main、origin/main が並ぶ。"
+        caption: "取り込んだ後：moko の main も C になる"
       waitFor: advance
   - Moko.say:
       styles:
@@ -214,6 +226,10 @@ scenes:
       - pura
       anchor: practice-4
       text: "両方が別々の変更をコミットした場合は安全に止まるか確かめよう。共有先の履歴を上書きする強制pushは行わない。"
+      figure:
+        asset: result_remote_practice_4
+        alt: "moko で git pull --ff-only を実行した結果。Not possible to fast-forward, aborting. と出て止まっている。"
+        caption: "両方が進んだときは止まる：共有先を上書きせずに相談する"
       waitFor: advance
   - goto: more
   more:
@@ -291,6 +307,22 @@ textStyles:
     size: 115
     align: center
 assets:
+  result_remote_practice_4:
+    kind: image
+    file: figures/results/remote-practice-4.svg
+    delivery: embedded
+  result_remote_practice_2:
+    kind: image
+    file: figures/results/remote-practice-2.svg
+    delivery: embedded
+  result_remote_practice_1:
+    kind: image
+    file: figures/results/remote-practice-1.svg
+    delivery: embedded
+  result_remote_practice_0:
+    kind: image
+    file: figures/results/remote-practice-0.svg
+    delivery: embedded
   figure_git_remote:
     kind: image
     file: figures/remote.svg

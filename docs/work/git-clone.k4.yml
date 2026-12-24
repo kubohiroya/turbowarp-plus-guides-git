@@ -190,12 +190,20 @@ scenes:
       - pura
       anchor: practice-0
       text: "外部Gitで展開先へ移動し、git clone shared.git practice-clone で新しいコピーを作る。"
+      figure:
+        asset: result_clone_practice_0
+        alt: "git clone shared.git practice-clone の出力と、フォルダの一覧。practice-clone が増えている。"
+        caption: "新しいコピー practice-clone ができた"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: practice-1
       text: "practice-cloneで git log と git remote -v を実行し、取得した履歴Bと共有先を確認。"
+      figure:
+        asset: result_clone_practice_1
+        alt: "git log には B と A があり、git remote -v には origin と shared.git が出ている。"
+        caption: "取得した履歴は B まで。共有先の名前は origin"
       waitFor: advance
   - Pura.say:
       styles:
@@ -291,6 +299,14 @@ textStyles:
     size: 115
     align: center
 assets:
+  result_clone_practice_1:
+    kind: image
+    file: figures/results/clone-practice-1.svg
+    delivery: embedded
+  result_clone_practice_0:
+    kind: image
+    file: figures/results/clone-practice-0.svg
+    delivery: embedded
   figure_git_clone:
     kind: image
     file: figures/clone.svg

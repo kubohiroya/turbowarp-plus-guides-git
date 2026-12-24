@@ -226,6 +226,10 @@ scenes:
       anchor: practice-0
       point: editor.fileMenu
       text: "「ファイル」から「プロジェクトのコピーを保存…」を選び、Git有効化の新しい作品フォルダ（ブラウザー内、または対応端末のデバイス内）に練習作品を保存しよう。"
+      figure:
+        asset: result_repository_practice_0
+        alt: "「プロジェクトのコピーを保存」の画面。保存先の「ブラウザー内のプロジェクトフォルダ（Git 有効化）」が選ばれ、赤い枠で囲まれている。"
+        caption: "コピーを保存する画面：保存先は「Git 有効化」と付いたフォルダ"
       waitFor: advance
   - Moko.say:
       styles:
@@ -238,6 +242,10 @@ scenes:
       - pura
       anchor: practice-2
       text: "Plus Editorの「ローカル Git」は手元の保存や記録を操作する画面だよ。「Git 履歴」でまだコミットがないことを確認しよう。自分で作った練習フォルダを次の単元でも使うよ。"
+      figure:
+        asset: result_repository_practice_2
+        alt: "左の引出しで「Git 履歴」が選ばれている。作業中のブランチは main で、コミットの一覧には何もない。"
+        caption: "「Git 履歴」の画面：コミットがまだないので、一覧は空"
       waitFor: advance
   - Moko.say:
       styles:
@@ -343,6 +351,14 @@ textStyles:
     size: 115
     align: center
 assets:
+  result_repository_practice_2:
+    kind: image
+    file: figures/results/repository-practice-2.svg
+    delivery: embedded
+  result_repository_practice_0:
+    kind: image
+    file: figures/results/repository-practice-0.svg
+    delivery: embedded
   figure_git_repository:
     kind: image
     file: figures/repository.svg

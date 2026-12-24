@@ -136,7 +136,7 @@ terms:
     guide:
       - page: git
         anchor: local-git
-        label: 11.3 ローカルGitで変更と履歴を確かめる（保存のコミット）
+        label: 11.3 ローカルGitで変更と履歴を確かめる（コミット）
 
   - id: player
     term: プレイヤー
@@ -326,7 +326,7 @@ terms:
     match:
       - (?<![\w.-])index(?![\w-])(?!\.)
       - インデックス
-    definition: 外部Gitで、次のコミットに入れる内容を置いておく領域。Plus Editorの「保存のコミット」でファイルを選ぶ操作とは別のものです。
+    definition: 外部Gitで、次のコミットに入れる内容を置いておく領域。Plus Editorの「コミット」でファイルを選ぶ操作とは別のものです。
     explained:
       - unit: git-snapshot
         line: index-definition
@@ -364,7 +364,7 @@ terms:
     reading: ろーかるぎっと
     match:
       - ローカル ?Git
-    definition: Plus EditorでGitを操作する画面。「ファイルの保存」「保存のコミット」「PRを作成」「マージ」を切り替えて使います。
+    definition: Plus EditorでGitを操作する画面。「ファイルの保存」「コミット」「PRを作成」「マージ」を切り替えて使います。
     explained:
       - unit: git-repository
         line: practice-2

@@ -192,6 +192,10 @@ scenes:
       anchor: practice-0
       point: drawer.gitHistory
       text: "Git履歴を開き、A・B・Cの順序を見よう。最新版はCだね。"
+      figure:
+        asset: result_history_practice_0
+        alt: "履歴に、上から C: 星6個・間隔50、B: 星6個・間隔60、A: 星5個・間隔60 が並ぶ。C の行に「main (現在)」と出ている。"
+        caption: "Git履歴：いちばん上が最新の C、下へ行くほど古い"
       waitFor: advance
   - Moko.say:
       styles:
@@ -210,6 +214,10 @@ scenes:
       - moko
       anchor: practice-3
       text: "「この版を開く」でBとCを別プレイヤー（編集せずに動かして見る画面）に開き、Gキーのコードを実行して6個・60と6個・50を比べよう。"
+      figure:
+        asset: result_history_practice_3
+        alt: "B の行の「⋯」から出たメニュー。「この版を開く」が赤い枠で囲まれている。その下に「この版に戻す…」「ここからブランチを作る…」がある。"
+        caption: "B の右端の「⋯」を押すと出るメニュー：「この版を開く」"
       waitFor: advance
   - Pura.say:
       styles:
@@ -291,6 +299,14 @@ textStyles:
     size: 115
     align: center
 assets:
+  result_history_practice_3:
+    kind: image
+    file: figures/results/history-practice-3.svg
+    delivery: embedded
+  result_history_practice_0:
+    kind: image
+    file: figures/results/history-practice-0.svg
+    delivery: embedded
   figure_git_history:
     kind: image
     file: figures/history.svg

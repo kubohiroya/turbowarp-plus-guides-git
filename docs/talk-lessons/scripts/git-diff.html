@@ -222,136 +222,152 @@
 <span class="ln" id="L222">222</span>      - pura
 <span class="ln" id="L223">223</span>      anchor: practice-2
 <span class="ln" id="L224">224</span>      text: &quot;ローカルGitの「ファイルの保存」で、未保存のブロックや背景の差分を見てから保存する。&quot;
-<span class="ln" id="L225">225</span>      waitFor: advance
-</div><div class="action" id="practice-3"><a class="say" href="../index.html#git-diff--practice-3">会話で読む</a><span class="ln" id="L226">226</span>  - Moko.say:
-<span class="ln" id="L227">227</span>      styles:
-<span class="ln" id="L228">228</span>      - moko
-<span class="ln" id="L229">229</span>      anchor: practice-3
-<span class="ln" id="L230">230</span>      text: &quot;「保存のコミット」の差分で、60から50になった入力値と背景の変更を読む。まだコミットしないよ。&quot;
-<span class="ln" id="L231">231</span>      waitFor: advance
-</div><div class="action" id="practice-4"><a class="say" href="../index.html#git-diff--practice-4">会話で読む</a><span class="ln" id="L232">232</span>  - Pura.say:
-<span class="ln" id="L233">233</span>      styles:
-<span class="ln" id="L234">234</span>      - pura
-<span class="ln" id="L235">235</span>      anchor: practice-4
-<span class="ln" id="L236">236</span>      text: &quot;6個・50の動作を確認。間隔を変える目的と背景を変える目的が別であることをメモしよう。&quot;
-<span class="ln" id="L237">237</span>      waitFor: advance
-</div><span class="ln" id="L238">238</span>  - goto: more
-<span class="ln" id="L239">239</span><span id="scene-more"></span>  more:
-<span class="ln" id="L240">240</span>  - stage: board
-<span class="ln" id="L241">241</span>  - Pura.show:
-<span class="ln" id="L242">242</span>      skin: PuraExplain
-<span class="ln" id="L243">243</span>      x: -85
-<span class="ln" id="L244">244</span>      y: -95
-<span class="ln" id="L245">245</span>      scale: 22
-<span class="ln" id="L246">246</span>  - Moko.show:
-<span class="ln" id="L247">247</span>      skin: MokoThink
-<span class="ln" id="L248">248</span>      x: 85
-<span class="ln" id="L249">249</span>      y: -95
-<span class="ln" id="L250">250</span>      scale: 22
-<span class="ln" id="L251">251</span>  - Heading.show:
-<span class="ln" id="L252">252</span>      skin: Heading
-<span class="ln" id="L253">253</span>      x: 0
-<span class="ln" id="L254">254</span>      y: 146
-<span class="ln" id="L255">255</span>      scale: 100
-<span class="ln" id="L256">256</span>  - Heading.setText:
-<span class="ln" id="L257">257</span>      style: heading
-<span class="ln" id="L258">258</span>      text:
-<span class="ln" id="L259">259</span>        interpolate:
-<span class="ln" id="L260">260</span>          join:
-<span class="ln" id="L261">261</span>          - variable: title
-<span class="ln" id="L262">262</span>          - join:
-<span class="ln" id="L263">263</span>            - '
-<span class="ln" id="L264">264</span>
-<span class="ln" id="L265">265</span>              4 '
-<span class="ln" id="L266">266</span>            - variable: more_title
-<div class="action" id="question"><a class="say" href="../index.html#git-diff--question">会話で読む</a><span class="ln" id="L267">267</span>  - Pura.say:
-<span class="ln" id="L268">268</span>      styles:
-<span class="ln" id="L269">269</span>      - pura
-<span class="ln" id="L270">270</span>      anchor: question
-<span class="ln" id="L271">271</span>      text: '間隔を変えたのに音素材が削除されていたら、そのまま記録していい？
-</div><span class="ln" id="L272">272</span>
-<span class="ln" id="L273">273</span>        答えを考えてから次へ進もう。'
-<span class="ln" id="L274">274</span>      waitFor: advance
-<div class="action" id="explanation"><a class="say" href="../index.html#git-diff--explanation">会話で読む</a><span class="ln" id="L275">275</span>  - Pura.say:
+<span class="ln" id="L225">225</span>      figure:
+<span class="ln" id="L226">226</span>        asset: result_diff_practice_2
+<span class="ln" id="L227">227</span>        alt: &quot;ローカル Git の画面。「ファイルの保存」の数が1になり、赤い枠で囲まれている。project.source.json を選び、変更前と変更後のブロックが並んでいる。&quot;
+<span class="ln" id="L228">228</span>        caption: &quot;未保存の変更：「ファイルの保存」に 1 と出て、選ぶと差分が見える&quot;
+<span class="ln" id="L229">229</span>      waitFor: advance
+</div><div class="action" id="practice-3"><a class="say" href="../index.html#git-diff--practice-3">会話で読む</a><span class="ln" id="L230">230</span>  - Moko.say:
+<span class="ln" id="L231">231</span>      styles:
+<span class="ln" id="L232">232</span>      - moko
+<span class="ln" id="L233">233</span>      anchor: practice-3
+<span class="ln" id="L234">234</span>      text: &quot;「コミット」の差分で、60から50になった入力値と背景の変更を読む。まだコミットしないよ。&quot;
+<span class="ln" id="L235">235</span>      figure:
+<span class="ln" id="L236">236</span>        asset: result_diff_practice_3
+<span class="ln" id="L237">237</span>        alt: &quot;「ファイルの保存」は0、「コミット」は1。「コード: 1 か所」を選び、変更前は「星を並べる 6 60」、変更後は「星を並べる 6 50」のブロックが並んでいる。&quot;
+<span class="ln" id="L238">238</span>        caption: &quot;保存した後：変更は「コミット」の側へ移り、60から50への差分が読める&quot;
+<span class="ln" id="L239">239</span>      waitFor: advance
+</div><div class="action" id="practice-4"><a class="say" href="../index.html#git-diff--practice-4">会話で読む</a><span class="ln" id="L240">240</span>  - Pura.say:
+<span class="ln" id="L241">241</span>      styles:
+<span class="ln" id="L242">242</span>      - pura
+<span class="ln" id="L243">243</span>      anchor: practice-4
+<span class="ln" id="L244">244</span>      text: &quot;6個・50の動作を確認。間隔を変える目的と背景を変える目的が別であることをメモしよう。&quot;
+<span class="ln" id="L245">245</span>      waitFor: advance
+</div><span class="ln" id="L246">246</span>  - goto: more
+<span class="ln" id="L247">247</span><span id="scene-more"></span>  more:
+<span class="ln" id="L248">248</span>  - stage: board
+<span class="ln" id="L249">249</span>  - Pura.show:
+<span class="ln" id="L250">250</span>      skin: PuraExplain
+<span class="ln" id="L251">251</span>      x: -85
+<span class="ln" id="L252">252</span>      y: -95
+<span class="ln" id="L253">253</span>      scale: 22
+<span class="ln" id="L254">254</span>  - Moko.show:
+<span class="ln" id="L255">255</span>      skin: MokoThink
+<span class="ln" id="L256">256</span>      x: 85
+<span class="ln" id="L257">257</span>      y: -95
+<span class="ln" id="L258">258</span>      scale: 22
+<span class="ln" id="L259">259</span>  - Heading.show:
+<span class="ln" id="L260">260</span>      skin: Heading
+<span class="ln" id="L261">261</span>      x: 0
+<span class="ln" id="L262">262</span>      y: 146
+<span class="ln" id="L263">263</span>      scale: 100
+<span class="ln" id="L264">264</span>  - Heading.setText:
+<span class="ln" id="L265">265</span>      style: heading
+<span class="ln" id="L266">266</span>      text:
+<span class="ln" id="L267">267</span>        interpolate:
+<span class="ln" id="L268">268</span>          join:
+<span class="ln" id="L269">269</span>          - variable: title
+<span class="ln" id="L270">270</span>          - join:
+<span class="ln" id="L271">271</span>            - '
+<span class="ln" id="L272">272</span>
+<span class="ln" id="L273">273</span>              4 '
+<span class="ln" id="L274">274</span>            - variable: more_title
+<div class="action" id="question"><a class="say" href="../index.html#git-diff--question">会話で読む</a><span class="ln" id="L275">275</span>  - Pura.say:
 <span class="ln" id="L276">276</span>      styles:
 <span class="ln" id="L277">277</span>      - pura
-<span class="ln" id="L278">278</span>      anchor: explanation
-<span class="ln" id="L279">279</span>      text: なぜ変わったか調べ、目的と無関係なら分ける。関連する素材が必要なら一緒に扱う。
-<span class="ln" id="L280">280</span>      waitFor: advance
-</div><div class="action" id="caution-0"><a class="say" href="../index.html#git-diff--caution-0">会話で読む</a><span class="ln" id="L281">281</span>  - Pura.say:
-<span class="ln" id="L282">282</span>      styles:
-<span class="ln" id="L283">283</span>      - pura
-<span class="ln" id="L284">284</span>      anchor: caution-0
-<span class="ln" id="L285">285</span>      text: &quot;エディターの外でファイルが変わったときも、その変更を読み込む前に、未保存の編集を失わないか確かめよう。&quot;
-<span class="ln" id="L286">286</span>      waitFor: advance
-</div><div class="action" id="caution-1"><a class="say" href="../index.html#git-diff--caution-1">会話で読む</a><span class="ln" id="L287">287</span>  - Moko.say:
-<span class="ln" id="L288">288</span>      styles:
-<span class="ln" id="L289">289</span>      - moko
-<span class="ln" id="L290">290</span>      anchor: caution-1
-<span class="ln" id="L291">291</span>      text: &quot;二つの変更が同じ作品ファイルに入ることもあるね。ファイル単位の選択では分けられない場合があるんだ。&quot;
-<span class="ln" id="L292">292</span>      waitFor: advance
-</div><span class="ln" id="L293">293</span>  - Moko.setSkin: MokoCelebrate
-<div class="action" id="takeaway"><a class="say" href="../index.html#git-diff--takeaway">会話で読む</a><span class="ln" id="L294">294</span>  - Moko.say:
-<span class="ln" id="L295">295</span>      styles:
-<span class="ln" id="L296">296</span>      - moko
-<span class="ln" id="L297">297</span>      anchor: takeaway
-<span class="ln" id="L298">298</span>      text: &quot;狙った変更とそれ以外を見分けよう。ここでは未コミットのまま。実際に操作できなければ未実施と記録し、次は間隔の変更だけを記録するよ。&quot;
-<span class="ln" id="L299">299</span>      waitFor: advance
-</div><span class="ln" id="L300">300</span>bubbleStyles:
-<span class="ln" id="L301">301</span>  pura:
-<span class="ln" id="L302">302</span>    fillColor: '#cfe2ff'
-<span class="ln" id="L303">303</span>  moko:
-<span class="ln" id="L304">304</span>    fillColor: '#d3f1c8'
-<span class="ln" id="L305">305</span>textStyles:
-<span class="ln" id="L306">306</span>  heading:
-<span class="ln" id="L307">307</span>    background: '#343c78'
-<span class="ln" id="L308">308</span>    color: '#ffffff'
-<span class="ln" id="L309">309</span>    size: 115
-<span class="ln" id="L310">310</span>    align: center
-<span class="ln" id="L311">311</span>assets:
-<span class="ln" id="L312">312</span>  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
-<span class="ln" id="L313">313</span>  blocks_diff_g_gap:
-<span class="ln" id="L314">314</span>    kind: image
-<span class="ln" id="L315">315</span>    file: figures/blocks/diff-g-gap.svg
-<span class="ln" id="L316">316</span>    delivery: embedded
-<span class="ln" id="L317">317</span>    loading: eager
-<span class="ln" id="L318">318</span>    retention: story
-<span class="ln" id="L319">319</span>  figure_git_diff:
-<span class="ln" id="L320">320</span>    kind: image
-<span class="ln" id="L321">321</span>    file: figures/diff.svg
-<span class="ln" id="L322">322</span>    delivery: embedded
-<span class="ln" id="L323">323</span>    loading: eager
-<span class="ln" id="L324">324</span>    retention: story
-<span class="ln" id="L325">325</span>  PuraExplain:
-<span class="ln" id="L326">326</span>    kind: costume
-<span class="ln" id="L327">327</span>    target: Pura
-<span class="ln" id="L328">328</span>    name: PuraExplain
-<span class="ln" id="L329">329</span>  MokoThink:
-<span class="ln" id="L330">330</span>    kind: costume
-<span class="ln" id="L331">331</span>    target: Moko
-<span class="ln" id="L332">332</span>    name: MokoThink
-<span class="ln" id="L333">333</span>  MokoCelebrate:
-<span class="ln" id="L334">334</span>    kind: costume
-<span class="ln" id="L335">335</span>    target: Moko
-<span class="ln" id="L336">336</span>    name: MokoCelebrate
-<span class="ln" id="L337">337</span>  board:
-<span class="ln" id="L338">338</span>    kind: backdrop
-<span class="ln" id="L339">339</span>    name: board
-<span class="ln" id="L340">340</span>  Heading:
-<span class="ln" id="L341">341</span>    kind: costume
-<span class="ln" id="L342">342</span>    target: Heading
-<span class="ln" id="L343">343</span>    name: Heading
-<span class="ln" id="L344">344</span>actors:
-<span class="ln" id="L345">345</span>  Pura: PuraExplain
-<span class="ln" id="L346">346</span>  Moko: MokoThink
-<span class="ln" id="L347">347</span>  Heading: Heading
-<span class="ln" id="L348">348</span>cover:
-<span class="ln" id="L349">349</span>  backdrop: board
-<span class="ln" id="L350">350</span>controls:
-<span class="ln" id="L351">351</span>  keymaps:
-<span class="ln" id="L352">352</span>    tutorial:
-<span class="ln" id="L353">353</span>      ArrowLeft: history.previousAction
-<span class="ln" id="L354">354</span>      ArrowRight: navigation.nextAction
-<span class="ln" id="L355">355</span>      ArrowUp: history.previousScene
-<span class="ln" id="L356">356</span>      ArrowDown: navigation.nextScene
+<span class="ln" id="L278">278</span>      anchor: question
+<span class="ln" id="L279">279</span>      text: '間隔を変えたのに音素材が削除されていたら、そのまま記録していい？
+</div><span class="ln" id="L280">280</span>
+<span class="ln" id="L281">281</span>        答えを考えてから次へ進もう。'
+<span class="ln" id="L282">282</span>      waitFor: advance
+<div class="action" id="explanation"><a class="say" href="../index.html#git-diff--explanation">会話で読む</a><span class="ln" id="L283">283</span>  - Pura.say:
+<span class="ln" id="L284">284</span>      styles:
+<span class="ln" id="L285">285</span>      - pura
+<span class="ln" id="L286">286</span>      anchor: explanation
+<span class="ln" id="L287">287</span>      text: なぜ変わったか調べ、目的と無関係なら分ける。関連する素材が必要なら一緒に扱う。
+<span class="ln" id="L288">288</span>      waitFor: advance
+</div><div class="action" id="caution-0"><a class="say" href="../index.html#git-diff--caution-0">会話で読む</a><span class="ln" id="L289">289</span>  - Pura.say:
+<span class="ln" id="L290">290</span>      styles:
+<span class="ln" id="L291">291</span>      - pura
+<span class="ln" id="L292">292</span>      anchor: caution-0
+<span class="ln" id="L293">293</span>      text: &quot;エディターの外でファイルが変わったときも、その変更を読み込む前に、未保存の編集を失わないか確かめよう。&quot;
+<span class="ln" id="L294">294</span>      waitFor: advance
+</div><div class="action" id="caution-1"><a class="say" href="../index.html#git-diff--caution-1">会話で読む</a><span class="ln" id="L295">295</span>  - Moko.say:
+<span class="ln" id="L296">296</span>      styles:
+<span class="ln" id="L297">297</span>      - moko
+<span class="ln" id="L298">298</span>      anchor: caution-1
+<span class="ln" id="L299">299</span>      text: &quot;二つの変更が同じ作品ファイルに入ることもあるね。ファイル単位の選択では分けられない場合があるんだ。&quot;
+<span class="ln" id="L300">300</span>      waitFor: advance
+</div><span class="ln" id="L301">301</span>  - Moko.setSkin: MokoCelebrate
+<div class="action" id="takeaway"><a class="say" href="../index.html#git-diff--takeaway">会話で読む</a><span class="ln" id="L302">302</span>  - Moko.say:
+<span class="ln" id="L303">303</span>      styles:
+<span class="ln" id="L304">304</span>      - moko
+<span class="ln" id="L305">305</span>      anchor: takeaway
+<span class="ln" id="L306">306</span>      text: &quot;狙った変更とそれ以外を見分けよう。ここでは未コミットのまま。実際に操作できなければ未実施と記録し、次は間隔の変更だけを記録するよ。&quot;
+<span class="ln" id="L307">307</span>      waitFor: advance
+</div><span class="ln" id="L308">308</span>bubbleStyles:
+<span class="ln" id="L309">309</span>  pura:
+<span class="ln" id="L310">310</span>    fillColor: '#cfe2ff'
+<span class="ln" id="L311">311</span>  moko:
+<span class="ln" id="L312">312</span>    fillColor: '#d3f1c8'
+<span class="ln" id="L313">313</span>textStyles:
+<span class="ln" id="L314">314</span>  heading:
+<span class="ln" id="L315">315</span>    background: '#343c78'
+<span class="ln" id="L316">316</span>    color: '#ffffff'
+<span class="ln" id="L317">317</span>    size: 115
+<span class="ln" id="L318">318</span>    align: center
+<span class="ln" id="L319">319</span>assets:
+<span class="ln" id="L320">320</span>  result_diff_practice_3:
+<span class="ln" id="L321">321</span>    kind: image
+<span class="ln" id="L322">322</span>    file: figures/results/diff-practice-3.svg
+<span class="ln" id="L323">323</span>    delivery: embedded
+<span class="ln" id="L324">324</span>  result_diff_practice_2:
+<span class="ln" id="L325">325</span>    kind: image
+<span class="ln" id="L326">326</span>    file: figures/results/diff-practice-2.svg
+<span class="ln" id="L327">327</span>    delivery: embedded
+<span class="ln" id="L328">328</span>  # 会話に添えるブロック図。block-figures.yml から npm run figures:blocks で作ります。
+<span class="ln" id="L329">329</span>  blocks_diff_g_gap:
+<span class="ln" id="L330">330</span>    kind: image
+<span class="ln" id="L331">331</span>    file: figures/blocks/diff-g-gap.svg
+<span class="ln" id="L332">332</span>    delivery: embedded
+<span class="ln" id="L333">333</span>    loading: eager
+<span class="ln" id="L334">334</span>    retention: story
+<span class="ln" id="L335">335</span>  figure_git_diff:
+<span class="ln" id="L336">336</span>    kind: image
+<span class="ln" id="L337">337</span>    file: figures/diff.svg
+<span class="ln" id="L338">338</span>    delivery: embedded
+<span class="ln" id="L339">339</span>    loading: eager
+<span class="ln" id="L340">340</span>    retention: story
+<span class="ln" id="L341">341</span>  PuraExplain:
+<span class="ln" id="L342">342</span>    kind: costume
+<span class="ln" id="L343">343</span>    target: Pura
+<span class="ln" id="L344">344</span>    name: PuraExplain
+<span class="ln" id="L345">345</span>  MokoThink:
+<span class="ln" id="L346">346</span>    kind: costume
+<span class="ln" id="L347">347</span>    target: Moko
+<span class="ln" id="L348">348</span>    name: MokoThink
+<span class="ln" id="L349">349</span>  MokoCelebrate:
+<span class="ln" id="L350">350</span>    kind: costume
+<span class="ln" id="L351">351</span>    target: Moko
+<span class="ln" id="L352">352</span>    name: MokoCelebrate
+<span class="ln" id="L353">353</span>  board:
+<span class="ln" id="L354">354</span>    kind: backdrop
+<span class="ln" id="L355">355</span>    name: board
+<span class="ln" id="L356">356</span>  Heading:
+<span class="ln" id="L357">357</span>    kind: costume
+<span class="ln" id="L358">358</span>    target: Heading
+<span class="ln" id="L359">359</span>    name: Heading
+<span class="ln" id="L360">360</span>actors:
+<span class="ln" id="L361">361</span>  Pura: PuraExplain
+<span class="ln" id="L362">362</span>  Moko: MokoThink
+<span class="ln" id="L363">363</span>  Heading: Heading
+<span class="ln" id="L364">364</span>cover:
+<span class="ln" id="L365">365</span>  backdrop: board
+<span class="ln" id="L366">366</span>controls:
+<span class="ln" id="L367">367</span>  keymaps:
+<span class="ln" id="L368">368</span>    tutorial:
+<span class="ln" id="L369">369</span>      ArrowLeft: history.previousAction
+<span class="ln" id="L370">370</span>      ArrowRight: navigation.nextAction
+<span class="ln" id="L371">371</span>      ArrowUp: history.previousScene
+<span class="ln" id="L372">372</span>      ArrowDown: navigation.nextScene
 </pre><script>const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView({block:"center"});</script></main></html>
