@@ -41,7 +41,7 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
     checkRoutes(index, glossary.scope.units);
     const analysis = analyse(glossary, lessons);
     if (analysis.problems.length) console.warn('用語索引の検査：\n  ' + analysis.problems.join('\n  '));
-    const guide = await checkGuideAnchors(glossary, path.join(root, '../turbowarp-plus-guides-intro'));
+    const guide = await checkGuideAnchors(glossary, path.join(root, '../turbowarp-plus-guides-editor'));
     if (guide.problems.length) throw new Error(guide.problems.join('\n'));
     const terms = {glossary, analysis};
     const unitHref = (unit: string) => editorHref(publicRoot + '/work/' + unit + '-4.0.sb3').replaceAll('&amp;', '&');
@@ -161,7 +161,7 @@ export async function recordTalkBuild(root: string, course: any, lessons: any[])
     const glossary = await readGlossary(root);
     const files = ['index.json', 'index.html', '../glossary.html', ...glossary.scope.units.map(unit => 'scripts/' + unit + '.html'), ...(course.id === 'intro' ? ['specialists.html'] : ['../index.html', '../local.html', '../github.html', '../applied.html', 'applied.html', 'local.html', 'github.html', 'practice-checks.json']),
         ...lessons.map(({entry}: any) => entry.file), ...(await readdir(path.join(output, 'assets'))).map(file => 'assets/' + file)];
-    await writeFile(path.join(output, 'build-manifest.json'), JSON.stringify({version: 1, issue: 'kubohiroya/turbowarp-plus-guides-intro#5',
+    await writeFile(path.join(output, 'build-manifest.json'), JSON.stringify({version: 1, issue: 'kubohiroya/turbowarp-plus-guides-editor#5',
         course: course.id, lessons: lessons.length,
         sources: Object.fromEntries(await Promise.all(sources.map(async file => [file, sha(await readFile(path.join(root, file)))]))),
         files: Object.fromEntries(await Promise.all(files.map(async file => [file, sha(await readFile(path.join(output, file)))])))}, null, 2) + '\n');

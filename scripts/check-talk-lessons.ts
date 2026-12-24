@@ -27,10 +27,8 @@ for (const file of ['../index.html', 'index.html']) {
     const nav = page.match(/data-guide-up[^>]*>(.*?)<\/div>/s)?.[1];
     assert.ok(nav, file);
     // The breadcrumb runs from the list of courses down to this course.
-    const order = ['href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a>',
-        'href="https://kubohiroya.github.io/turbowarp-plus-guides-intro/talk-lessons/specialists.html">専門講座一覧</a>'];
-    const at = order.map(link => nav.indexOf(link));
-    assert.ok(at.every((n, i) => n >= 0 && (i === 0 || n > at[i - 1])), file);
+    assert.ok(nav.includes('href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a>'), file);
+    assert.ok(!nav.includes('specialists.html'), file);
 }
 const home = await readFile(path.join(root, 'docs/index.html'), 'utf8');
 const header = home.slice(0, home.indexOf('</header>'));
@@ -69,7 +67,7 @@ async function localReference(url: string, base: string) {
     let resolved: string | undefined;
     const href = new URL(url, 'https://lesson.invalid/talk-lessons/' + base);
     if (href.host === 'lesson.invalid') resolved = path.join(root, 'docs', decodeURIComponent(href.pathname));
-    const introPrefix = 'https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/';
+    const introPrefix = 'https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/';
     if (url.startsWith(introPrefix) && process.env.INTRO_FEATURE_DOCS) {
         resolved = path.join(process.env.INTRO_FEATURE_DOCS, decodeURIComponent(new URL(url).pathname.split('/features/')[1]!));
     }

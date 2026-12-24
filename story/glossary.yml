@@ -27,7 +27,7 @@
 title: プラとモコのGit講座
 related:
   - label: Plus Editor講座と機能ガイドの用語索引
-    url: https://kubohiroya.github.io/turbowarp-plus-guides-intro/glossary.html
+    url: https://kubohiroya.github.io/turbowarp-plus-guides-editor/glossary.html
 scope:
   units:
     - git-repository
@@ -55,7 +55,7 @@ scope:
     - git-story-conflict
     - git-story-checks
     - git-story-publish
-guideBase: https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/
+guideBase: https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/
 
 terms:
 

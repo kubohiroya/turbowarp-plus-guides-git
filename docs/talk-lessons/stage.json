@@ -216,11 +216,11 @@
             },
             {
               "label": "機能ガイド：11.3 ローカルGitで変更と履歴を確かめる",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#local-git"
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/git/#local-git"
             },
             {
               "label": "機能ガイド：12. 変更をコミットする",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit"
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/github/#commit"
             }
           ]
         },
@@ -405,11 +405,11 @@
             },
             {
               "label": "機能ガイド：11.3 ローカルGitで変更と履歴を確かめる",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/git/#local-git"
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/git/#local-git"
             },
             {
               "label": "機能ガイド：12. 変更をコミットする",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-intro/features/github/#commit"
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/github/#commit"
             }
           ]
         }

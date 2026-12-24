@@ -40,7 +40,7 @@ npm run check:dsl
 
 ## 用語索引
 
-[用語索引](docs/glossary.html)は、用語から「講座でその用語を説明しているセリフ」「作品の台本でそのセリフを表示するアクション」「機能ガイドの節」へ移動できます。正本は [story/glossary.yml](story/glossary.yml) で、各用語について、説明しているセリフ（`explained`：単元IDと `anchor`、複数可。最初が初めての説明）、一致しても別の意味のセリフ（`except`）、機能ガイドの節（`guide`、複数可）を書きます。用語が出てくるセリフは本文から自動で探し、索引にすべて並べます。`npm run build:talk` で索引、台本ページ（`docs/talk-lessons/scripts/<単元ID>.html#<anchor>`）、会話ページの用語リンク（場面ごとに最初の出現）を生成します。`npm run check:glossary` は、順に読んだとき用語が説明のセリフより前に使われていないか（同じ場面の直前2セリフまでの問いかけは導入として許可）と、リンク先の存在を検査します。単元の題名と要約が、その単元より後で説明する用語を使っていないかも検査します。隣に `turbowarp-plus-guides-intro` をチェックアウトしていれば、機能ガイドのアンカーも照合します。全15単元が対象です。各単元の会話にある機能ガイドへのリンクは、その単元の内容に対応する節だけにしています。
+[用語索引](docs/glossary.html)は、用語から「講座でその用語を説明しているセリフ」「作品の台本でそのセリフを表示するアクション」「機能ガイドの節」へ移動できます。正本は [story/glossary.yml](story/glossary.yml) で、各用語について、説明しているセリフ（`explained`：単元IDと `anchor`、複数可。最初が初めての説明）、一致しても別の意味のセリフ（`except`）、機能ガイドの節（`guide`、複数可）を書きます。用語が出てくるセリフは本文から自動で探し、索引にすべて並べます。`npm run build:talk` で索引、台本ページ（`docs/talk-lessons/scripts/<単元ID>.html#<anchor>`）、会話ページの用語リンク（場面ごとに最初の出現）を生成します。`npm run check:glossary` は、順に読んだとき用語が説明のセリフより前に使われていないか（同じ場面の直前2セリフまでの問いかけは導入として許可）と、リンク先の存在を検査します。単元の題名と要約が、その単元より後で説明する用語を使っていないかも検査します。隣に `turbowarp-plus-guides-editor` をチェックアウトしていれば、機能ガイドのアンカーも照合します。全15単元が対象です。各単元の会話にある機能ガイドへのリンクは、その単元の内容に対応する節だけにしています。
 
 ## 他の教材と組み合わせて学ぶ
 
@@ -100,7 +100,7 @@ npm run check:dsl
 
 切り戻しは、このリポジトリの台本・生成処理・生成物を移行前の同じコミットへ戻します。保存済みの学習者の作品は変更しません。自動開始だけを解除する場合は、SB3のApp設定 `application.startup: story` を外すと従来のタイトル画面から開始します。
 
-作業範囲は [Intro #5](https://github.com/kubohiroya/turbowarp-plus-guides-intro/issues/5) の講座整備に対応します。[素材とライセンス](NOTICE.md)も参照してください。
+作業範囲は [Plus Editor 案内 #5](https://github.com/kubohiroya/turbowarp-plus-guides-editor/issues/5) の講座整備に対応します。[素材とライセンス](NOTICE.md)も参照してください。
 
 [DSL移行の検証記録](verification/dsl-20261213.json)と[画面構成に合わせた文言変更](verification/dsl-wording-changes-20261213.json)を参照できます。
 
