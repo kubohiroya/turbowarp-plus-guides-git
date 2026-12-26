@@ -183,19 +183,31 @@ scenes:
       - pura
       anchor: prepare
       point: {block: key}
-      text: "Gキーの下にある数を、戻す前に控えておこう。練習用ZIPの07-recoveryを別タブで開こう。A→B→C（6個・50）まで記録され、ほかの作業がない使い捨てコピーだよ。"
+      text: "前の復元結果は使わないよ。練習ZIPの07-recoveryを別タブで開こう。A→B→Cまで記録した、練習専用のコピーだよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-0
-      text: "7個へ編集して、保存前に取り消す。次に保存した場合は差分を確認して6個へ直し、保存する。作品に余計な変更が残ったら復元を中断し、最初のZIPから新しいコピーを準備しよう。"
+      point: {block: call, input: count}
+      text: "今は左の個数が6だね。練習コピーで7に変え、保存する前に「元に戻す」で6に戻してみよう。"
+      waitFor: advance
+  - Pura.say:
+      styles: [pura]
+      anchor: saved-seven
+      text: "もう一度7にして、今度は保存しよう。差分を見てから6に直して保存し直すよ。変更が残ったら新しいコピーでやり直そう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: practice-1
       text: "コミット対象を選び間違えたらチェックだけ外そう。別作業があれば別のコピーに保管して、復元を進めない。"
+      waitFor: advance
+  - Pura.say:
+      styles: [pura]
+      anchor: choose-b
+      point: drawer.gitHistory
+      text: "ここからは記録済みの変更だね。「Git 履歴」でBを探そう。今回は個数は6のまま、間隔だけを60に戻すよ。"
       waitFor: advance
   - Pura.say:
       styles:

@@ -123,6 +123,21 @@
           }
         },
         {
+          "id": "look-closely",
+          "actor": "pura",
+          "text": "たとえば、借りた絵を配ってよいか不明なら班内で止めよう。確認できたことと、誰に聞くかを記録すれば次に進めるよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
           "id": "how",
           "actor": "moko",
           "text": "許可されたら、見る人と同じ入口から再生して、タグの版と見比べるよ。",
@@ -143,6 +158,22 @@
       "id": "practice",
       "title": "使い方",
       "steps": [
+        {
+          "id": "diagram-pause",
+          "actor": "pura",
+          "text": "「解説」の動く図で、どの版を配るかを追ってみよう。",
+          "point": "tutorial.notes",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
         {
           "id": "prepare",
           "actor": "pura",
@@ -170,6 +201,24 @@
               "url": "applied.html#work-25"
             }
           ]
+        },
+        {
+          "id": "preview-result",
+          "actor": "pura",
+          "text": "最後の照合を見て。公開しない班は、保存した成果物の版と上演結果を照合しよう。",
+          "point": {
+            "block": "finish"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
         },
         {
           "id": "ready",
@@ -205,6 +254,21 @@
           "id": "practice-1",
           "actor": "pura",
           "text": "許可がある場合だけ、検査済みのコミットに版の目印を付け、管理者が公開手順を実行しよう。別のブラウザーで公開先から再生・取得・編集を試そう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "compare-result",
+          "actor": "moko",
+          "text": "配布する版の番号を控えるよ。明日直しても、今日上演した作品を見つけたいからね。",
           "placement": {
             "pura": {
               "target": "code.workspace",

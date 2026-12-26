@@ -146,7 +146,7 @@ scenes:
       styles:
       - pura
       anchor: selection-distinction
-      text: "Plus EditorでGitを操作する「ローカル Git」画面の「コミット」は、記録するファイルを選ぶ画面だよ。チェックしただけでGitのindexが変わるとは限らない。次に実際の差分を確かめよう。"
+      text: "Plus Editorの「ローカル Git」では「コミット」で記録するファイルを選ぶよ。選び方は第4単元で試そう。"
       waitFor: advance
   - Moko.say:
       styles:
@@ -196,11 +196,23 @@ scenes:
       point: {block: key}
       text: "Gキーのコードを実行して個数5・間隔60を確認し、停止して保存しよう。"
       waitFor: advance
+  - Pura.say:
+      styles: [pura]
+      anchor: record-a
+      text: "「ローカル Git」の「コミット」で作品のファイルを選ぼう。「A: 星5個・間隔60」と書いて記録するよ。"
+      waitFor: advance
+  - Moko.say:
+      styles: [moko]
+      anchor: find-a
+      point: drawer.gitHistory
+      text: "「Git 履歴」にAが一つ。これで、星が5個だったときに戻れるね。"
+      waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: practice-1
-      text: "ローカルGitの「コミット」で必要な作品ファイルを選び、A: 星5個・間隔60と記録。個数を6に直して、まだ保存せず変更を見てね。"
+      point: {block: call, input: count}
+      text: "例の左の数が個数だよ。練習用の作品で5を6に直し、まだ保存せずに作品名の横を見てみよう。"
       figure:
         asset: result_snapshot_practice_1
         alt: "画面の左上で、作品名の右に赤い「*」が付き、赤い枠で囲まれている。下の呼び出しのブロックは「星を並べる 6 60」になっている。"
@@ -211,6 +223,11 @@ scenes:
       - pura
       anchor: practice-2
       text: "「ファイルの保存」で未保存の差分を見てから保存する。保存後もAのコミットは5個のままか確認しよう。"
+      waitFor: advance
+  - Moko.say:
+      styles: [moko]
+      anchor: before-b
+      text: "作品は6個、履歴のAは5個。保存しても、履歴にはまだ一つしか並ばないんだ！"
       waitFor: advance
   - Moko.say:
       styles:

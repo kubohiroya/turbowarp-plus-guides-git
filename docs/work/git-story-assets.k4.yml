@@ -114,8 +114,13 @@ scenes:
       waitFor: advance
       figure:
         asset: figure_git_story_assets
-        caption: 素材も一緒に記録
-        alt: 背景を選ぶ → 台本で指定 → 一緒に記録
+        caption: "同じせりふを別の場面で試す"
+        alt: "竜宮城（Dragon Castle）では Gong、浜辺（Beach1）では Ocean Wave が鳴る。 背景を選ぶ → 台本で指定 → 一緒に記録"
+  - Pura.say:
+      styles: [pura]
+      anchor: look-closely
+      text: "stage は背景、sound は音。まず背景だけを変えて上演し、次に音も変えてもう一度聞くと、違いが分かるよ。"
+      waitFor: advance
   - Moko.say:
       styles:
       - moko
@@ -162,6 +167,12 @@ scenes:
             - "\n3 "
             - variable: practice_title
   - Pura.say:
+      styles: [pura]
+      anchor: diagram-pause
+      point: tutorial.notes
+      text: "「解説」の動く図で、絵を指定する順番を追ってみよう。"
+      waitFor: advance
+  - Pura.say:
       styles:
       - pura
       anchor: prepare
@@ -169,6 +180,12 @@ scenes:
       waitFor: advance
       point:
         block: preview
+  - Pura.say:
+      styles: [pura]
+      anchor: preview-result
+      point: {block: finish}
+      text: "最後の手順に注目。別の人が同じ絵と音で再生できるかも確かめよう。"
+      waitFor: advance
   - Moko.say:
       styles:
       - moko
@@ -186,6 +203,11 @@ scenes:
       - pura
       anchor: practice-1
       text: 浜辺から話が始まると、場面の移動は伝わるかな。絵だけ元に戻した版と比べよう。
+      waitFor: advance
+  - Moko.say:
+      styles: [moko]
+      anchor: compare-result
+      text: "初めから浜辺だと、竜宮城から戻ったことが伝わるかな。目を閉じて音だけでも比べたいな。"
       waitFor: advance
   - Pura.say:
       styles:

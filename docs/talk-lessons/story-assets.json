@@ -93,6 +93,21 @@
           }
         },
         {
+          "id": "look-closely",
+          "actor": "pura",
+          "text": "stage は背景、sound は音。まず背景だけを変えて上演し、次に音も変えてもう一度聞くと、違いが分かるよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
           "id": "feature-0",
           "actor": "moko",
           "text": "stageの名前と背景、それからsoundの名前と音を照らし合わせるんだね。",
@@ -144,6 +159,22 @@
       "title": "使い方",
       "steps": [
         {
+          "id": "diagram-pause",
+          "actor": "pura",
+          "text": "「解説」の動く図で、絵を指定する順番を追ってみよう。",
+          "point": "tutorial.notes",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
           "id": "prepare",
           "actor": "pura",
           "text": "最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。",
@@ -170,6 +201,24 @@
               "url": "applied.html#work-19"
             }
           ]
+        },
+        {
+          "id": "preview-result",
+          "actor": "pura",
+          "text": "最後の手順に注目。別の人が同じ絵と音で再生できるかも確かめよう。",
+          "point": {
+            "block": "finish"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
         },
         {
           "id": "ready",
@@ -205,6 +254,21 @@
           "id": "practice-1",
           "actor": "pura",
           "text": "浜辺から話が始まると、場面の移動は伝わるかな。絵だけ元に戻した版と比べよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "compare-result",
+          "actor": "moko",
+          "text": "初めから浜辺だと、竜宮城から戻ったことが伝わるかな。目を閉じて音だけでも比べたいな。",
           "placement": {
             "pura": {
               "target": "code.workspace",

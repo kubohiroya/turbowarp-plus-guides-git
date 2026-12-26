@@ -211,11 +211,17 @@ scenes:
       styles:
       - moko
       anchor: practice-1
-      text: "間隔の入力値を50に変更する。背景も小さく編集してみよう。まだ保存しないよ。"
+      point: {block: call, input: gap}
+      text: "右の数が間隔だよ。練習用の作品で60を50に直そう。個数の6には触れないでね。"
       figure:
         asset: blocks_diff_g_gap
         alt: "「gキーが押されたとき」の台本。もしクローンか＝0なら「星を並べる 6 60」。この呼び出しが赤い枠で囲まれています。6が個数、60が間隔で、練習では60を50に変えます。"
         caption: "Gキーのコードの「星を並べる 6 60」（赤い枠）。右の60が間隔の入力値です"
+      waitFor: advance
+  - Pura.say:
+      styles: [pura]
+      anchor: second-change
+      text: "次に背景の端に小さな印を描こう。まだ保存しないよ。これで見つける変更は二つだね。"
       waitFor: advance
   - Pura.say:
       styles:
@@ -236,6 +242,12 @@ scenes:
         asset: result_diff_practice_3
         alt: "「ファイルの保存」は0、「コミット」は1。「コード: 1 か所」を選び、変更前は「星を並べる 6 60」、変更後は「星を並べる 6 50」のブロックが並んでいる。"
         caption: "保存した後：変更は「コミット」の側へ移り、60から50への差分が読める"
+      waitFor: advance
+  - Moko.say:
+      styles: [moko]
+      anchor: same-count
+      point: {block: call, input: count}
+      text: "左の6は変更前と同じだね。差分に出てこないところも見れば、個数を変えていないと確かめられるよ。"
       waitFor: advance
   - Pura.say:
       styles:

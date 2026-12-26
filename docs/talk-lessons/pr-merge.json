@@ -244,6 +244,22 @@
           }
         },
         {
+          "id": "no-check",
+          "actor": "pura",
+          "text": "「解説」で検査の順を見よう。結果の欄が空なら、成功したと決めず、何をどう確かめるか先生に相談しよう。",
+          "point": "tutorial.notes",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
           "id": "practice-1",
           "actor": "moko",
           "text": "検査が失敗している版は見送り、修正版の検査と再レビューを確認する。",
@@ -254,6 +270,21 @@
             },
             "moko": {
               "target": "editor.fileMenu",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "mock-choice",
+          "actor": "pura",
+          "text": "紙の上なら「今は見送る」「取り込んでよい」のどちらかと、根拠を書こう。ここからの実操作には許可が要るよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
               "side": "bottom"
             }
           }
@@ -277,6 +308,25 @@
           "id": "practice-3",
           "actor": "moko",
           "text": "二人がmainへ切り替え、fetch・pullして新しい版を取得し、作品を再読込する。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "after-merge",
+          "actor": "moko",
+          "text": "確認するのはこの右の数だね。二人で同じ版を開いて、間隔が提案どおりか読み上げよう。",
+          "point": {
+            "block": "call",
+            "input": "gap"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",

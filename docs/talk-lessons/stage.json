@@ -191,7 +191,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "Gキーから始まるコードと、保存した変更を見比べよう。第3単元の練習を使うなら、作品の背景を元に戻して間隔50だけを保存しよう。別の背景案ファイルが用意できない場合は、練習ZIPの05-selectを開こう。",
+          "text": "前の単元で背景に描いた印は作品の一部だったね。今回は別のファイルになった背景案を使うよ。",
           "point": {
             "block": "key"
           },
@@ -227,7 +227,26 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "05-selectには間隔50のコードと、未使用の背景案 background-draft.svg があるよ。連続受講でもこの独立コピーで選択操作を練習できる。",
+          "text": "練習ZIPの05-selectを新しく開こう。間隔を50にしたコードと、まだ作品で使っていない背景案があるよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "which-change",
+          "actor": "moko",
+          "text": "この右の数が間隔だね。練習フォルダで、ここを直した変更だけを記録したいな。",
+          "point": {
+            "block": "call",
+            "input": "gap"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -242,7 +261,22 @@
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "「講座：星集め」の「コード: 1 か所」（作品データのファイル project.source.json）を選び、背景案の background-draft.svg があれば選ばない。自分の練習作品でも必要なファイルだけ記録しよう。",
+          "text": "「コミット」で「講座：星集め」の「コード: 1 か所」を選ぼう。対応する作品ファイルは project.source.json だよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "skip-draft",
+          "actor": "pura",
+          "text": "背景案の background-draft.svg にはチェックを付けない。作品で使っている素材は、うっかり外さないようにね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -288,6 +322,22 @@
           "id": "commit-message",
           "actor": "moko",
           "text": "このメッセージは、後で履歴を読む人への説明なんだね。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "check-c",
+          "actor": "pura",
+          "text": "履歴で今のメッセージを探そう。今回の記録をCと呼ぶよ。",
+          "point": "drawer.gitHistory",
           "placement": {
             "pura": {
               "target": "code.workspace",

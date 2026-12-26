@@ -1,5 +1,5 @@
 {
-  "source": "c0ee2d179a10fcb81351ad72c05a4f3e5a02079422f21054f4309d92031fbd18",
+  "source": "f23d14998bba3c5baab015dde8d0ab2bd33bf628b9d30f79988b7a09c1423d11",
   "files": {
     "repository-0": {
       "sha256": "77faeccd471e85b9f35eefc618730341938791647b1a058fd8479be6c757446c",
@@ -138,11 +138,11 @@
       ]
     },
     "story-lines-0": {
-      "sha256": "24149c9dc9389ee1aa02a141f49a0066a97387192f51bbef2cbde7fbfe1af972",
+      "sha256": "434008ccb0f5d9e742d2007f5d5f22f70649ea71b75cb0ddf893e4c0010bbb9b",
       "offsets": [
         800,
-        44511,
-        89173
+        44732,
+        91212
       ]
     },
     "story-assets-0": {
@@ -186,11 +186,11 @@
       ]
     },
     "story-checks-0": {
-      "sha256": "8103ef73277a39faf8f5fee466d84c19abca83a673143b089dfb91bd9e2972c7",
+      "sha256": "273ccff46bcf8dc3f8b1c0a0d973c55a1659f7707610f8a803a08728890d21d8",
       "offsets": [
         800,
-        44085,
-        86615
+        44562,
+        88213
       ]
     },
     "story-publish-0": {

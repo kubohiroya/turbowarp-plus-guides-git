@@ -221,6 +221,25 @@
           ]
         },
         {
+          "id": "before-conflict",
+          "actor": "pura",
+          "text": "見比べるのは左の個数だね。もとは6個。二つの枝で違う数にしてあるよ。",
+          "point": {
+            "block": "call",
+            "input": "count"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
           "id": "practice-0",
           "actor": "pura",
           "text": "mainで git merge experiment を実行。git status で競合中の project.source.json を確認。",
@@ -251,6 +270,36 @@
           }
         },
         {
+          "id": "stop-here",
+          "actor": "pura",
+          "text": "やり直すなら統合の途中で git merge --abort を実行しよう。中止したら最初の命令から。続ける人はそのまま進んでね。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "whole-file",
+          "actor": "pura",
+          "text": "次の命令ではファイル全体がmainの内容になるよ。ほかの編集がある作品には使わないでね。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
           "id": "practice-2",
           "actor": "pura",
           "text": "今回は7個に合意したとする。練習限定で git restore --source=HEAD -- project.source.json としてmainの内容を採用。",
@@ -268,7 +317,23 @@
         {
           "id": "practice-3",
           "actor": "moko",
-          "text": "git add project.source.json、git commit で記録。中止を試すなら解消前に git merge --abort を使う。",
+          "text": "競合の印が消えたら git add project.source.json で解決済みにし、git commit で統合を記録しよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "agreed",
+          "actor": "pura",
+          "text": "「解説」の図で7と8のうち、どちらを残したかをたどってから、動かして確認しよう。",
+          "point": "tutorial.notes",
           "placement": {
             "pura": {
               "target": "code.workspace",

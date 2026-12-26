@@ -13,7 +13,7 @@ try {
         await page.route('http://guide.test/**', async route => {
             const filename = path.resolve('docs','.'+new URL(route.request().url()).pathname);
             const data = await readFile(filename).catch(()=>null);
-            const mime = {'.html':'text/html; charset=utf-8','.css':'text/css','.gif':'image/gif','.png':'image/png','.svg':'image/svg+xml'};
+            const mime = {'.html':'text/html; charset=utf-8','.css':'text/css','.gif':'image/gif','.png':'image/png','.svg':'image/svg+xml','.js':'text/javascript','.mp4':'video/mp4'};
             await route.fulfill(data ? {body:data,contentType:mime[path.extname(filename)]||'application/octet-stream'} : {status:404});
         });
         for (const prefix of ['talk-lessons/', '']) {
@@ -70,6 +70,39 @@ try {
             assert.equal(await page.locator('.modes').count(),0);
             assert.equal(new URL(page.url()).pathname,'/talk-lessons/'+file);
             assert.equal(await page.locator('article[id^="chapter-"]').count(),count);
+            assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+            const walks = page.locator('article .walkthrough');
+            assert.equal(await walks.count(), count);
+            const walk = walks.first();
+            const frames = walk.locator('.frames button');
+            await frames.last().focus();
+            await page.keyboard.press('Enter');
+            assert.equal(await walk.getAttribute('data-step'), '2');
+            assert.equal(await frames.last().getAttribute('aria-pressed'), 'true');
+            await walk.getByRole('button', {name: 'もう一度再生'}).click();
+            await walk.getByRole('button', {name: '一時停止'}).click();
+            assert.equal(await walk.getAttribute('data-step'), '0');
+            if (width === 320) {
+                await page.emulateMedia({reducedMotion:'reduce'});
+                await frames.nth(1).click();
+                assert.equal(await walk.locator('.reveal').first().evaluate(el=>getComputedStyle(el).transitionDuration), '0s');
+            }
+            if (width === 1024) {
+                await page.locator('.still img').evaluateAll(images => {
+                    for (const image of images) image.loading = 'eager';
+                });
+                await page.waitForFunction(() => Array.from(document.querySelectorAll('.still img'))
+                    .every(image => image.complete && image.naturalWidth > 0), null, {timeout:10000});
+                assert.equal(await page.locator('.still img:not([alt])').count(), 0);
+                if (file === 'local.html') {
+                    const video = page.locator('#first-save video');
+                    assert.equal(await video.getAttribute('src'), '../examples/first-save.mp4');
+                    assert.ok(await video.evaluate(el => el.controls && !el.autoplay));
+                }
+                if (file === 'applied.html') {
+                    assert.equal(await page.locator('article a[href^="../solo-review.html#"]').count(), 3);
+                }
+            }
             assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
             await page.locator('article:target .chapter-links a[data-catalog]').click();
             assert.equal(new URL(page.url()).pathname,'/'+file);

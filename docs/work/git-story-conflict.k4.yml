@@ -113,8 +113,8 @@ scenes:
       waitFor: advance
       figure:
         asset: figure_git_story_conflict
-        caption: 衝突を再現する
-        alt: 同じ一行 → 二つの変更 → 取り込みで停止
+        caption: "同じ行に二つの意図"
+        alt: "案Aの「開けないで」は行動を、案Bの「忘れないで」は約束を強調している。 同じ一行 → 二つの変更 → 取り込みで停止"
   - Moko.say:
       styles:
       - moko
@@ -126,6 +126,11 @@ scenes:
       - pura
       anchor: feature-1
       text: うん。印を消して一文だけ残し、空白やかっこの位置も調べよう。
+      waitFor: advance
+  - Pura.say:
+      styles: [pura]
+      anchor: look-closely
+      text: "二人とも乙姫の同じ一行を直したんだね。どの言葉を残すか決める前に、それぞれの狙いを聞こう。"
       waitFor: advance
   - Moko.say:
       styles:
@@ -161,6 +166,12 @@ scenes:
             - "\n3 "
             - variable: practice_title
   - Pura.say:
+      styles: [pura]
+      anchor: diagram-pause
+      point: tutorial.notes
+      text: "「解説」の動く図で、取り込みが止まるところを追ってみよう。"
+      waitFor: advance
+  - Pura.say:
       styles:
       - pura
       anchor: prepare
@@ -168,6 +179,12 @@ scenes:
       waitFor: advance
       point:
         block: preview
+  - Pura.say:
+      styles: [pura]
+      anchor: preview-result
+      point: {block: finish}
+      text: "統合で止まる場面を見よう。外部Gitでの統合を中止するなら、記録前に git merge --abort を使うよ。"
+      waitFor: advance
   - Moko.say:
       styles:
       - moko
@@ -185,6 +202,11 @@ scenes:
       - pura
       anchor: practice-1
       text: 練習用統合先にAを取り込み、次にBを取り込もう。必要に応じて外部Gitを使い、競合した行と両方の意図を確認しよう。
+      waitFor: advance
+  - Moko.say:
+      styles: [moko]
+      anchor: compare-result
+      text: "「約束だよ。箱は開けないでね」なら両方の思いが伝わりそう。相談してから一行にするよ。"
       waitFor: advance
   - Pura.say:
       styles:

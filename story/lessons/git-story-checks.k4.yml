@@ -113,8 +113,8 @@ scenes:
       waitFor: advance
       figure:
         asset: figure_git_story_checks
-        caption: 失敗から直す
-        alt: Gongを変更 → 参照エラー → Gongに戻す
+        caption: "同じ検査を修正前後で比べる"
+        alt: "Gong がないと検査は失敗する。元の場所に戻すと成功する。 Gongを外す → 参照エラー → Gongに戻す"
   - Moko.say:
       styles:
       - moko
@@ -126,6 +126,11 @@ scenes:
       - pura
       anchor: feature-1
       text: うん。緑の印でも、銅鑼がセリフを邪魔するほど大きくないかは聞いてみなくちゃ。
+      waitFor: advance
+  - Pura.say:
+      styles: [pura]
+      anchor: look-closely
+      text: "音が見つかるかは自動で調べられるよ。音が大きすぎてせりふを聞き逃さないかは、上演して判断しよう。"
       waitFor: advance
   - Moko.say:
       styles:
@@ -161,6 +166,12 @@ scenes:
             - "\n3 "
             - variable: practice_title
   - Pura.say:
+      styles: [pura]
+      anchor: diagram-pause
+      point: tutorial.notes
+      text: "「解説」の動く図で、音が戻るまでを追ってみよう。"
+      waitFor: advance
+  - Pura.say:
       styles:
       - pura
       anchor: prepare
@@ -168,6 +179,12 @@ scenes:
       waitFor: advance
       point:
         block: preview
+  - Pura.say:
+      styles: [pura]
+      anchor: preview-result
+      point: {block: finish}
+      text: "最後の手順を見て。直したら同じ検査で確かめるよ。失敗版を本編へ入れないでね。"
+      waitFor: advance
   - Moko.say:
       styles:
       - moko
@@ -185,6 +202,11 @@ scenes:
       - pura
       anchor: practice-1
       text: 練習PRの Checks から失敗した処理を開き、最初のエラーと不足した素材を記録しよう。失敗版は統合しない。
+      waitFor: advance
+  - Moko.say:
+      styles: [moko]
+      anchor: compare-result
+      text: "まず失敗した所を一つだけ読む。Gong なら、その音の名前と置き場所を確かめよう。"
       waitFor: advance
   - Pura.say:
       styles:

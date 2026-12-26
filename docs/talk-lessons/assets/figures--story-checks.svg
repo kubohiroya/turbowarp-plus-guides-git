@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="422" viewBox="0 0 720 422" role="img"><title>Gong がないと検査は失敗する。元の場所に戻すと成功する。 Gongを外す → 参照エラー → Gongに戻す</title>
+<rect width="720" height="422" fill="#fff" rx="18"/><g text-anchor="middle" font-family="sans-serif" font-weight="bold">
+<g transform="translate(184 0)"><rect x="-166" y="14" width="332" height="312" rx="16" fill="#f3f1fe"/><text y="66" font-size="29" fill="#473a93">失敗例</text><g transform="translate(0 168)"><circle r="50" fill="#bb3945"/><path d="M-20 -20L20 20M20 -20L-20 20" stroke="white" stroke-width="10" fill="none"/></g><text y="283" font-size="24" fill="#203458">Gong の音がない</text></g>
+<g transform="translate(536 0)"><rect x="-166" y="14" width="332" height="312" rx="16" fill="#e4f7f3"/><text y="66" font-size="29" fill="#086b66">修正後</text><g transform="translate(0 168)"><circle r="50" fill="#087065"/><path d="M-28 -1L-8 20L27 -19" stroke="white" stroke-width="10" fill="none"/></g><text y="283" font-size="24" fill="#203458">元の場所に戻した</text></g>
+<path d="M116 374H604" stroke="#dfd9f4" stroke-width="5"/><rect x="7" y="346" width="226" height="58" rx="12" fill="#ece9fc"/><text x="120" y="383" fill="#382781" font-size="22">1 Gongを外す</text>
+<rect x="247" y="346" width="226" height="58" rx="12" fill="#ece9fc"/><text x="360" y="383" fill="#382781" font-size="22">2 参照エラー</text>
+<rect x="487" y="346" width="226" height="58" rx="12" fill="#ece9fc"/><text x="600" y="383" fill="#382781" font-size="22">3 Gongに戻す</text>
+</g></svg>

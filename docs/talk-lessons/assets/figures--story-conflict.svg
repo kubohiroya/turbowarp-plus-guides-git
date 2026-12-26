@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="422" viewBox="0 0 720 422" role="img"><title>案Aの「開けないで」は行動を、案Bの「忘れないで」は約束を強調している。 同じ一行 → 二つの変更 → 取り込みで停止</title>
+<rect width="720" height="422" fill="#fff" rx="18"/><g text-anchor="middle" font-family="sans-serif" font-weight="bold">
+<g transform="translate(184 0)"><rect x="-166" y="14" width="332" height="312" rx="16" fill="#f3f1fe"/><text y="66" font-size="29" fill="#473a93">案 A</text><g transform="translate(0 168)"><path d="M-78 -59H78Q94 -59 94 -43V9Q94 25 78 25H-30L-57 50V25H-78Q-94 25 -94 9V-43Q-94 -59 -78 -59Z" fill="#5140aa"/><text y="-5" fill="white" font-size="28">開けないで</text></g><text y="283" font-size="24" fill="#203458">行動をはっきり示す</text></g>
+<g transform="translate(536 0)"><rect x="-166" y="14" width="332" height="312" rx="16" fill="#e4f7f3"/><text y="66" font-size="29" fill="#086b66">案 B</text><g transform="translate(0 168)"><path d="M-78 -59H78Q94 -59 94 -43V9Q94 25 78 25H-30L-57 50V25H-78Q-94 25 -94 9V-43Q-94 -59 -78 -59Z" fill="#5140aa"/><text y="-5" fill="white" font-size="28">忘れないで</text></g><text y="283" font-size="24" fill="#203458">約束を大切にする</text></g>
+<path d="M116 374H604" stroke="#dfd9f4" stroke-width="5"/><rect x="7" y="346" width="226" height="58" rx="12" fill="#ece9fc"/><text x="120" y="383" fill="#382781" font-size="22">1 同じ一行</text>
+<rect x="247" y="346" width="226" height="58" rx="12" fill="#ece9fc"/><text x="360" y="383" fill="#382781" font-size="22">2 二つの変更</text>
+<rect x="487" y="346" width="226" height="58" rx="12" fill="#ece9fc"/><text x="600" y="383" fill="#382781" font-size="22">3 取り込みで停止</text>
+</g></svg>

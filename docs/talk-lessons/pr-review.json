@@ -225,9 +225,40 @@
           ]
         },
         {
+          "id": "mock-first",
+          "actor": "pura",
+          "text": "まずは紙の上で試そう。「解説」の図で、提案を出す人と読む人を指でたどってみよう。",
+          "point": "tutorial.notes",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
           "id": "practice-0",
           "actor": "pura",
           "text": "模擬PRの課題、base=main、head=experiment、目的を読む。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "direction",
+          "actor": "moko",
+          "text": "取り込み先のbaseがmain。変更を出す側のheadがexperiment。どちらを変えたいかを先に読むんだね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -250,6 +281,25 @@
             },
             "moko": {
               "target": "editor.fileMenu",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "review-gap",
+          "actor": "pura",
+          "text": "たとえば「間隔だけを変えた」と書かれていたら、左の個数は6のままかな？ 実行して確かめるところを決めよう。",
+          "point": {
+            "block": "call",
+            "input": "count"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
               "side": "bottom"
             }
           }

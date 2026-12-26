@@ -170,7 +170,7 @@
         {
           "id": "selection-distinction",
           "actor": "pura",
-          "text": "Plus EditorでGitを操作する「ローカル Git」画面の「コミット」は、記録するファイルを選ぶ画面だよ。チェックしただけでGitのindexが変わるとは限らない。次に実際の差分を確かめよう。",
+          "text": "Plus Editorの「ローカル Git」では「コミット」で記録するファイルを選ぶよ。選び方は第4単元で試そう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -251,9 +251,44 @@
           }
         },
         {
+          "id": "record-a",
+          "actor": "pura",
+          "text": "「ローカル Git」の「コミット」で作品のファイルを選ぼう。「A: 星5個・間隔60」と書いて記録するよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "find-a",
+          "actor": "moko",
+          "text": "「Git 履歴」にAが一つ。これで、星が5個だったときに戻れるね。",
+          "point": "drawer.gitHistory",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
           "id": "practice-1",
           "actor": "moko",
-          "text": "ローカルGitの「コミット」で必要な作品ファイルを選び、A: 星5個・間隔60と記録。個数を6に直して、まだ保存せず変更を見てね。",
+          "text": "例の左の数が個数だよ。練習用の作品で5を6に直し、まだ保存せずに作品名の横を見てみよう。",
+          "point": {
+            "block": "call",
+            "input": "count"
+          },
           "placement": {
             "pura": {
               "target": "editor.fileMenu",
@@ -269,6 +304,21 @@
           "id": "practice-2",
           "actor": "pura",
           "text": "「ファイルの保存」で未保存の差分を見てから保存する。保存後もAのコミットは5個のままか確認しよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "before-b",
+          "actor": "moko",
+          "text": "作品は6個、履歴のAは5個。保存しても、履歴にはまだ一つしか並ばないんだ！",
           "placement": {
             "pura": {
               "target": "code.workspace",

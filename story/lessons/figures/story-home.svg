@@ -1,5 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 368" width="720" height="368" role="img"><title>複製元を読む → 班の名前を決定 → 独立して作成</title>
-<rect width="720" height="368" rx="22" fill="#f3f4ff"/><g font-family="sans-serif" font-weight="bold"><text x="34" y="50" font-size="29" fill="#203263">17　班の練習先を作る</text>
-<g transform="translate(32 73)"><rect width="656" height="77" rx="15" fill="white"/><circle cx="44" cy="39" r="26" fill="#34458d"/><text x="44" y="48" text-anchor="middle" fill="white" font-size="26">1</text><text x="96" y="49" font-size="27" fill="#34458d">複製元を読む</text></g>
-<g transform="translate(32 168)"><rect width="656" height="77" rx="15" fill="white"/><circle cx="44" cy="39" r="26" fill="#146a6f"/><text x="44" y="48" text-anchor="middle" fill="white" font-size="26">2</text><text x="96" y="49" font-size="27" fill="#146a6f">班の名前を決定</text></g>
-<g transform="translate(32 263)"><rect width="656" height="77" rx="15" fill="white"/><circle cx="44" cy="39" r="26" fill="#883858"/><text x="44" y="48" text-anchor="middle" fill="white" font-size="26">3</text><text x="96" y="49" font-size="27" fill="#883858">独立して作成</text></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="422" viewBox="0 0 720 422" role="img"><title>班の共有先の場所を Code で確認し、自分の端末で同じ開始版を開く。 複製元を読む → 班の名前を決定 → 独立して作成</title>
+<rect width="720" height="422" fill="#fff" rx="18"/><g text-anchor="middle" font-family="sans-serif" font-weight="bold">
+<g transform="translate(184 0)"><rect x="-166" y="14" width="332" height="312" rx="16" fill="#f3f1fe"/><text y="66" font-size="29" fill="#473a93">班の共有先</text><g transform="translate(0 168)"><path d="M-65 43V-52H-12L4 -32H65V43Z" fill="#e0a131"/><path d="M-53 -20H50V36H-53Z" fill="white"/><path d="M-65 43L-74 -9H74L65 43Z" fill="#ffcf69"/></g><text y="283" font-size="24" fill="#203458">Code で場所を確認</text></g>
+<g transform="translate(536 0)"><rect x="-166" y="14" width="332" height="312" rx="16" fill="#e4f7f3"/><text y="66" font-size="29" fill="#086b66">自分の端末</text><g transform="translate(0 168)"><path d="M-65 43V-52H-12L4 -32H65V43Z" fill="#e0a131"/><path d="M-53 -20H50V36H-53Z" fill="white"/><path d="M-65 43L-74 -9H74L65 43Z" fill="#ffcf69"/></g><text y="283" font-size="24" fill="#203458">同じ開始版を開く</text></g>
+<path d="M116 374H604" stroke="#dfd9f4" stroke-width="5"/><rect x="7" y="346" width="226" height="58" rx="12" fill="#ece9fc"/><text x="120" y="383" fill="#382781" font-size="22">1 複製元を読む</text>
+<rect x="247" y="346" width="226" height="58" rx="12" fill="#ece9fc"/><text x="360" y="383" fill="#382781" font-size="22">2 班の名前を決定</text>
+<rect x="487" y="346" width="226" height="58" rx="12" fill="#ece9fc"/><text x="600" y="383" fill="#382781" font-size="22">3 独立して作成</text>
+</g></svg>

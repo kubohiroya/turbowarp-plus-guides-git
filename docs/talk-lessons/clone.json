@@ -191,7 +191,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "Gキーのコードがもう一つの作業場所にも届くか確かめよう。ZIPのpura、moko、shared.gitを同じ場所に展開しよう。shared.gitは作品を直接編集しない共有用リポジトリだよ。",
+          "text": "Gキーのコードが新しい場所にも届くか見よう。練習ZIPのpura、moko、shared.gitを同じ場所に展開するよ。",
           "point": {
             "block": "key"
           },
@@ -221,9 +221,40 @@
           ]
         },
         {
+          "id": "locations",
+          "actor": "pura",
+          "text": "puraとmokoは二人の作業場所。shared.gitは受け渡し用で、ここでは編集しないよ。今回は手元の端末で試せるんだ。",
+          "point": "tutorial.notes",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
           "id": "practice-0",
           "actor": "pura",
           "text": "外部Gitで展開先へ移動し、git clone shared.git practice-clone で新しいコピーを作る。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "enter-copy",
+          "actor": "pura",
+          "text": "新しくできた practice-clone の中に移ろう。git log の一覧を閉じられないときは q キーを押してね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -254,6 +285,25 @@
           "id": "practice-2",
           "actor": "pura",
           "text": "pura、moko、practice-cloneの三つのコピーがB（6個・60）を持つことを確かめよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "predict-clone",
+          "actor": "moko",
+          "text": "左の数はどこでも6だね。練習で片方だけ7に変えたら、もう一方はいくつだろう？",
+          "point": {
+            "block": "call",
+            "input": "count"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",

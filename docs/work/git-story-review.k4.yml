@@ -114,8 +114,8 @@ scenes:
       waitFor: advance
       figure:
         asset: figure_git_story_review
-        caption: 変更案を見せる
-        alt: 試作を送信 → 本編宛てに提案 → 相手が取得
+        caption: "同じせりふでも絵を確かめる"
+        alt: "修正前は持ち帰ると言っても煙が出る。修正後は箱を閉じたまま帰る。 試作を送信 → 本編宛てに提案 → 相手が取得"
   - Moko.say:
       styles:
       - moko
@@ -127,6 +127,11 @@ scenes:
       - pura
       anchor: feature-1
       text: うん。期待した姿も教えてくれると、どの絵に直せばよいか分かるよ。
+      waitFor: advance
+  - Pura.say:
+      styles: [pura]
+      anchor: look-closely
+      text: "「持って帰ろう」と聞こえても、絵で箱が開いていたらどうかな。確認役は、せりふの後まで見届けよう。"
       waitFor: advance
   - Moko.say:
       styles:
@@ -162,6 +167,12 @@ scenes:
             - "\n3 "
             - variable: practice_title
   - Pura.say:
+      styles: [pura]
+      anchor: diagram-pause
+      point: tutorial.notes
+      text: "「解説」の動く図で、提案が相手に届くまでを追ってみよう。"
+      waitFor: advance
+  - Pura.say:
       styles:
       - pura
       anchor: prepare
@@ -169,6 +180,12 @@ scenes:
       waitFor: advance
       point:
         block: preview
+  - Pura.say:
+      styles: [pura]
+      anchor: preview-result
+      point: {block: finish}
+      text: "受け取る人の手順を見て。修正を知らせてもらったら新しい版を受け取り直すよ。"
+      waitFor: advance
   - Moko.say:
       styles:
       - moko
@@ -186,6 +203,11 @@ scenes:
       - pura
       anchor: practice-1
       text: 確認役は Files changed と提案版の上演を比べよう。最後の衣装、最後の一言、竜宮城の場面を点検しよう。
+      waitFor: advance
+  - Moko.say:
+      styles: [moko]
+      anchor: compare-result
+      text: "最後のせりふは合っているよ。箱が開いたままだから、閉じた衣装に変えて、って伝えられるね。"
       waitFor: advance
   - Pura.say:
       styles:

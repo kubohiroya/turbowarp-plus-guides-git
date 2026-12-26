@@ -123,6 +123,21 @@
           }
         },
         {
+          "id": "look-closely",
+          "actor": "pura",
+          "text": "「持って帰ろう」と聞こえても、絵で箱が開いていたらどうかな。確認役は、せりふの後まで見届けよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
           "id": "how",
           "actor": "moko",
           "text": "「閉じた箱を持つ姿にして、最後まで見直してほしい」と添えるね。",
@@ -143,6 +158,22 @@
       "id": "practice",
       "title": "使い方",
       "steps": [
+        {
+          "id": "diagram-pause",
+          "actor": "pura",
+          "text": "「解説」の動く図で、提案が相手に届くまでを追ってみよう。",
+          "point": "tutorial.notes",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
         {
           "id": "prepare",
           "actor": "pura",
@@ -170,6 +201,24 @@
               "url": "applied.html#work-22"
             }
           ]
+        },
+        {
+          "id": "preview-result",
+          "actor": "pura",
+          "text": "受け取る人の手順を見て。修正を知らせてもらったら新しい版を受け取り直すよ。",
+          "point": {
+            "block": "finish"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
         },
         {
           "id": "ready",
@@ -205,6 +254,21 @@
           "id": "practice-1",
           "actor": "pura",
           "text": "確認役は Files changed と提案版の上演を比べよう。最後の衣装、最後の一言、竜宮城の場面を点検しよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "compare-result",
+          "actor": "moko",
+          "text": "最後のせりふは合っているよ。箱が開いたままだから、閉じた衣装に変えて、って伝えられるね。",
           "placement": {
             "pura": {
               "target": "code.workspace",

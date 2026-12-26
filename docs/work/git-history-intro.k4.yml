@@ -185,11 +185,17 @@ scenes:
       anchor: practice-0
       text: 自分で作ったA・B・Cの練習履歴を使おう。途中から始めるなら練習ZIPの06-historyを新しく展開して開く。余計な編集が残っていないことを確かめてね。
       waitFor: advance
+  - Pura.say:
+      styles: [pura]
+      anchor: look-only
+      point: drawer.gitHistory
+      text: "先に「Git 履歴」を開こう。Aの中身を見たいだけなら、履歴は増やさなくていいんだ。"
+      waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: practice-1
-      text: Git履歴でAを選び「この版を開く」。Gキーで5個・間隔60を確認し、停止して閉じ、Cの6個・間隔50が残っているか確かめよう。
+      text: "Aの「この版を開く」を選び、Gキーで5個・間隔60を確認しよう。停止して閉じたら、元のCは6個・間隔50のままだね。"
       waitFor: advance
   - Pura.say:
       styles:
@@ -202,6 +208,11 @@ scenes:
         caption: "「この版に戻す…」の確認：変わるファイルを読み、いったんキャンセル"
       waitFor: advance
   - Moko.say:
+      styles: [moko]
+      anchor: predict-restore
+      text: "今度はAの個数を使って続きを作りたい。左の数が5に戻ったら、Cはどうなるんだろう？"
+      waitFor: advance
+  - Moko.say:
       styles:
       - moko
       anchor: practice-3
@@ -210,6 +221,12 @@ scenes:
         asset: result_history_intro_practice_3
         alt: "呼び出しのブロックが「星を並べる 5 60」になっている。"
         caption: "復元した後：C の 6・50 が、A と同じ 5・60 に戻る"
+      waitFor: advance
+  - Pura.say:
+      styles: [pura]
+      anchor: inspect-restored
+      point: {block: call, input: count}
+      text: "実行結果と、この5を見比べよう。内容はAと同じでも、記録には新しい印が付くよ。"
       waitFor: advance
   - Pura.say:
       styles:

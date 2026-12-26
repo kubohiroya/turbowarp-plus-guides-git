@@ -234,6 +234,21 @@
           }
         },
         {
+          "id": "read-up",
+          "actor": "moko",
+          "text": "一覧で一番上がCなら、下からA、B、Cと読めば時間の順になるんだね。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
           "id": "practice-1",
           "actor": "moko",
           "text": "BとCを選び、それぞれのID・メッセージ・作者を読む。",
@@ -249,9 +264,47 @@
           }
         },
         {
+          "id": "read-count",
+          "actor": "pura",
+          "text": "まず左の個数だけ比べよう。Aで5、Bで6だよ。",
+          "point": {
+            "block": "call",
+            "input": "count"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
           "id": "practice-2",
           "actor": "pura",
           "text": "BはAとの差分、CはBとの差分を調べる。どちらが個数の変更で、どちらが間隔の変更かな？",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "read-gap",
+          "actor": "moko",
+          "text": "次は右の間隔だね。Bで60、Cで50。星が少し近づくはずだよ。",
+          "point": {
+            "block": "call",
+            "input": "gap"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",

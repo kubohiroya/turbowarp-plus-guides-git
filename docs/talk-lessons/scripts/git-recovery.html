@@ -183,172 +183,184 @@
 <span class="ln" id="L183">183</span>      - pura
 <span class="ln" id="L184">184</span>      anchor: prepare
 <span class="ln" id="L185">185</span>      point: {block: key}
-<span class="ln" id="L186">186</span>      text: &quot;Gキーの下にある数を、戻す前に控えておこう。練習用ZIPの07-recoveryを別タブで開こう。A→B→C（6個・50）まで記録され、ほかの作業がない使い捨てコピーだよ。&quot;
+<span class="ln" id="L186">186</span>      text: &quot;前の復元結果は使わないよ。練習ZIPの07-recoveryを別タブで開こう。A→B→Cまで記録した、練習専用のコピーだよ。&quot;
 <span class="ln" id="L187">187</span>      waitFor: advance
 </div><div class="action" id="practice-0"><a class="say" href="../local.html#git-recovery--practice-0">会話で読む</a><span class="ln" id="L188">188</span>  - Pura.say:
 <span class="ln" id="L189">189</span>      styles:
 <span class="ln" id="L190">190</span>      - pura
 <span class="ln" id="L191">191</span>      anchor: practice-0
-<span class="ln" id="L192">192</span>      text: &quot;7個へ編集して、保存前に取り消す。次に保存した場合は差分を確認して6個へ直し、保存する。作品に余計な変更が残ったら復元を中断し、最初のZIPから新しいコピーを準備しよう。&quot;
-<span class="ln" id="L193">193</span>      waitFor: advance
-</div><div class="action" id="practice-1"><a class="say" href="../local.html#git-recovery--practice-1">会話で読む</a><span class="ln" id="L194">194</span>  - Moko.say:
-<span class="ln" id="L195">195</span>      styles:
-<span class="ln" id="L196">196</span>      - moko
-<span class="ln" id="L197">197</span>      anchor: practice-1
-<span class="ln" id="L198">198</span>      text: &quot;コミット対象を選び間違えたらチェックだけ外そう。別作業があれば別のコピーに保管して、復元を進めない。&quot;
+<span class="ln" id="L192">192</span>      point: {block: call, input: count}
+<span class="ln" id="L193">193</span>      text: &quot;今は左の個数が6だね。練習コピーで7に変え、保存する前に「元に戻す」で6に戻してみよう。&quot;
+<span class="ln" id="L194">194</span>      waitFor: advance
+</div><div class="action" id="saved-seven"><a class="say" href="../local.html#git-recovery--saved-seven">会話で読む</a><span class="ln" id="L195">195</span>  - Pura.say:
+<span class="ln" id="L196">196</span>      styles: [pura]
+<span class="ln" id="L197">197</span>      anchor: saved-seven
+<span class="ln" id="L198">198</span>      text: &quot;もう一度7にして、今度は保存しよう。差分を見てから6に直して保存し直すよ。変更が残ったら新しいコピーでやり直そう。&quot;
 <span class="ln" id="L199">199</span>      waitFor: advance
-</div><div class="action" id="practice-2"><a class="say" href="../local.html#git-recovery--practice-2">会話で読む</a><span class="ln" id="L200">200</span>  - Pura.say:
+</div><div class="action" id="practice-1"><a class="say" href="../local.html#git-recovery--practice-1">会話で読む</a><span class="ln" id="L200">200</span>  - Moko.say:
 <span class="ln" id="L201">201</span>      styles:
-<span class="ln" id="L202">202</span>      - pura
-<span class="ln" id="L203">203</span>      anchor: practice-2
-<span class="ln" id="L204">204</span>      text: &quot;最新Cの状態で履歴のBの操作メニューから「この版に戻す…」を選ぶ。変更対象を読み、一度キャンセルしてCのままか確かめよう。&quot;
-<span class="ln" id="L205">205</span>      figure:
-<span class="ln" id="L206">206</span>        asset: result_recovery_practice_2
-<span class="ln" id="L207">207</span>        alt: &quot;B の行の「⋯」から出たメニュー。「この版に戻す…」が赤い枠で囲まれている。&quot;
-<span class="ln" id="L208">208</span>        caption: &quot;B の「⋯」から「この版に戻す…」を選ぶ&quot;
-<span class="ln" id="L209">209</span>      waitFor: advance
-</div><div class="action" id="practice-3"><a class="say" href="../local.html#git-recovery--practice-3">会話で読む</a><span class="ln" id="L210">210</span>  - Moko.say:
-<span class="ln" id="L211">211</span>      styles:
-<span class="ln" id="L212">212</span>      - moko
-<span class="ln" id="L213">213</span>      anchor: practice-3
-<span class="ln" id="L214">214</span>      text: &quot;保存されていない編集や未コミットの変更がないことを確かめ、復元を確定する。必要に応じて再読込し、Gキーのコードが6個・60になったことを実行して確認しよう。&quot;
-<span class="ln" id="L215">215</span>      figure:
-<span class="ln" id="L216">216</span>        asset: result_recovery_practice_3
-<span class="ln" id="L217">217</span>        alt: &quot;上は戻す前で「星を並べる 6 50」。下は復元した後で「星を並べる 6 60」。&quot;
-<span class="ln" id="L218">218</span>        caption: &quot;復元を確定した後：間隔が50から60に戻る&quot;
-<span class="ln" id="L219">219</span>      waitFor: advance
-</div><div class="action" id="practice-4"><a class="say" href="../local.html#git-recovery--practice-4">会話で読む</a><span class="ln" id="L220">220</span>  - Pura.say:
-<span class="ln" id="L221">221</span>      styles:
-<span class="ln" id="L222">222</span>      - pura
-<span class="ln" id="L223">223</span>      anchor: practice-4
-<span class="ln" id="L224">224</span>      text: &quot;履歴を開いてCが残り、その後に新しいRができたかを見る。共有先へは自動で送られないよ。&quot;
-<span class="ln" id="L225">225</span>      figure:
-<span class="ln" id="L226">226</span>        asset: result_recovery_practice_4
-<span class="ln" id="L227">227</span>        alt: &quot;履歴に、上から復元のコミット、C: 星6個・間隔50、B、A が並ぶ。&quot;
-<span class="ln" id="L228">228</span>        caption: &quot;C は消えず、その上に新しいコミット R が増える&quot;
-<span class="ln" id="L229">229</span>      waitFor: advance
-</div><span class="ln" id="L230">230</span>  - goto: more
-<span class="ln" id="L231">231</span><span id="scene-more"></span>  more:
-<span class="ln" id="L232">232</span>  - stage: board
-<span class="ln" id="L233">233</span>  - Pura.show:
-<span class="ln" id="L234">234</span>      skin: PuraExplain
-<span class="ln" id="L235">235</span>      x: -85
-<span class="ln" id="L236">236</span>      y: -95
-<span class="ln" id="L237">237</span>      scale: 22
-<span class="ln" id="L238">238</span>  - Moko.show:
-<span class="ln" id="L239">239</span>      skin: MokoThink
-<span class="ln" id="L240">240</span>      x: 85
-<span class="ln" id="L241">241</span>      y: -95
-<span class="ln" id="L242">242</span>      scale: 22
-<span class="ln" id="L243">243</span>  - Heading.show:
-<span class="ln" id="L244">244</span>      skin: Heading
-<span class="ln" id="L245">245</span>      x: 0
-<span class="ln" id="L246">246</span>      y: 146
-<span class="ln" id="L247">247</span>      scale: 100
-<span class="ln" id="L248">248</span>  - Heading.setText:
-<span class="ln" id="L249">249</span>      style: heading
-<span class="ln" id="L250">250</span>      text:
-<span class="ln" id="L251">251</span>        interpolate:
-<span class="ln" id="L252">252</span>          join:
-<span class="ln" id="L253">253</span>          - variable: title
-<span class="ln" id="L254">254</span>          - join:
-<span class="ln" id="L255">255</span>            - '
-<span class="ln" id="L256">256</span>
-<span class="ln" id="L257">257</span>              4 '
-<span class="ln" id="L258">258</span>            - variable: more_title
-<div class="action" id="question"><a class="say" href="../local.html#git-recovery--question">会話で読む</a><span class="ln" id="L259">259</span>  - Pura.say:
-<span class="ln" id="L260">260</span>      styles:
-<span class="ln" id="L261">261</span>      - pura
-<span class="ln" id="L262">262</span>      anchor: question
-<span class="ln" id="L263">263</span>      text: '共有済みの変更を間違えたら、履歴を強制的に消した方がいい？
-</div><span class="ln" id="L264">264</span>
-<span class="ln" id="L265">265</span>        答えを考えてから次へ進もう。'
-<span class="ln" id="L266">266</span>      waitFor: advance
-<div class="action" id="explanation"><a class="say" href="../local.html#git-recovery--explanation">会話で読む</a><span class="ln" id="L267">267</span>  - Pura.say:
-<span class="ln" id="L268">268</span>      styles:
-<span class="ln" id="L269">269</span>      - pura
-<span class="ln" id="L270">270</span>      anchor: explanation
-<span class="ln" id="L271">271</span>      text: いいえ。他の人にも影響する。変更を修正するコミットやrevertを検討して相談する。
-<span class="ln" id="L272">272</span>      waitFor: advance
-</div><div class="action" id="caution-0"><a class="say" href="../local.html#git-recovery--caution-0">会話で読む</a><span class="ln" id="L273">273</span>  - Pura.say:
-<span class="ln" id="L274">274</span>      styles:
-<span class="ln" id="L275">275</span>      - pura
-<span class="ln" id="L276">276</span>      anchor: caution-0
-<span class="ln" id="L277">277</span>      text: &quot;未保存・未コミットの別作業があるなら中止して保護しよう。復元もrevertも、過去の履歴そのものを消す操作ではないよ。&quot;
+<span class="ln" id="L202">202</span>      - moko
+<span class="ln" id="L203">203</span>      anchor: practice-1
+<span class="ln" id="L204">204</span>      text: &quot;コミット対象を選び間違えたらチェックだけ外そう。別作業があれば別のコピーに保管して、復元を進めない。&quot;
+<span class="ln" id="L205">205</span>      waitFor: advance
+</div><div class="action" id="choose-b"><a class="say" href="../local.html#git-recovery--choose-b">会話で読む</a><span class="ln" id="L206">206</span>  - Pura.say:
+<span class="ln" id="L207">207</span>      styles: [pura]
+<span class="ln" id="L208">208</span>      anchor: choose-b
+<span class="ln" id="L209">209</span>      point: drawer.gitHistory
+<span class="ln" id="L210">210</span>      text: &quot;ここからは記録済みの変更だね。「Git 履歴」でBを探そう。今回は個数は6のまま、間隔だけを60に戻すよ。&quot;
+<span class="ln" id="L211">211</span>      waitFor: advance
+</div><div class="action" id="practice-2"><a class="say" href="../local.html#git-recovery--practice-2">会話で読む</a><span class="ln" id="L212">212</span>  - Pura.say:
+<span class="ln" id="L213">213</span>      styles:
+<span class="ln" id="L214">214</span>      - pura
+<span class="ln" id="L215">215</span>      anchor: practice-2
+<span class="ln" id="L216">216</span>      text: &quot;最新Cの状態で履歴のBの操作メニューから「この版に戻す…」を選ぶ。変更対象を読み、一度キャンセルしてCのままか確かめよう。&quot;
+<span class="ln" id="L217">217</span>      figure:
+<span class="ln" id="L218">218</span>        asset: result_recovery_practice_2
+<span class="ln" id="L219">219</span>        alt: &quot;B の行の「⋯」から出たメニュー。「この版に戻す…」が赤い枠で囲まれている。&quot;
+<span class="ln" id="L220">220</span>        caption: &quot;B の「⋯」から「この版に戻す…」を選ぶ&quot;
+<span class="ln" id="L221">221</span>      waitFor: advance
+</div><div class="action" id="practice-3"><a class="say" href="../local.html#git-recovery--practice-3">会話で読む</a><span class="ln" id="L222">222</span>  - Moko.say:
+<span class="ln" id="L223">223</span>      styles:
+<span class="ln" id="L224">224</span>      - moko
+<span class="ln" id="L225">225</span>      anchor: practice-3
+<span class="ln" id="L226">226</span>      text: &quot;保存されていない編集や未コミットの変更がないことを確かめ、復元を確定する。必要に応じて再読込し、Gキーのコードが6個・60になったことを実行して確認しよう。&quot;
+<span class="ln" id="L227">227</span>      figure:
+<span class="ln" id="L228">228</span>        asset: result_recovery_practice_3
+<span class="ln" id="L229">229</span>        alt: &quot;上は戻す前で「星を並べる 6 50」。下は復元した後で「星を並べる 6 60」。&quot;
+<span class="ln" id="L230">230</span>        caption: &quot;復元を確定した後：間隔が50から60に戻る&quot;
+<span class="ln" id="L231">231</span>      waitFor: advance
+</div><div class="action" id="practice-4"><a class="say" href="../local.html#git-recovery--practice-4">会話で読む</a><span class="ln" id="L232">232</span>  - Pura.say:
+<span class="ln" id="L233">233</span>      styles:
+<span class="ln" id="L234">234</span>      - pura
+<span class="ln" id="L235">235</span>      anchor: practice-4
+<span class="ln" id="L236">236</span>      text: &quot;履歴を開いてCが残り、その後に新しいRができたかを見る。共有先へは自動で送られないよ。&quot;
+<span class="ln" id="L237">237</span>      figure:
+<span class="ln" id="L238">238</span>        asset: result_recovery_practice_4
+<span class="ln" id="L239">239</span>        alt: &quot;履歴に、上から復元のコミット、C: 星6個・間隔50、B、A が並ぶ。&quot;
+<span class="ln" id="L240">240</span>        caption: &quot;C は消えず、その上に新しいコミット R が増える&quot;
+<span class="ln" id="L241">241</span>      waitFor: advance
+</div><span class="ln" id="L242">242</span>  - goto: more
+<span class="ln" id="L243">243</span><span id="scene-more"></span>  more:
+<span class="ln" id="L244">244</span>  - stage: board
+<span class="ln" id="L245">245</span>  - Pura.show:
+<span class="ln" id="L246">246</span>      skin: PuraExplain
+<span class="ln" id="L247">247</span>      x: -85
+<span class="ln" id="L248">248</span>      y: -95
+<span class="ln" id="L249">249</span>      scale: 22
+<span class="ln" id="L250">250</span>  - Moko.show:
+<span class="ln" id="L251">251</span>      skin: MokoThink
+<span class="ln" id="L252">252</span>      x: 85
+<span class="ln" id="L253">253</span>      y: -95
+<span class="ln" id="L254">254</span>      scale: 22
+<span class="ln" id="L255">255</span>  - Heading.show:
+<span class="ln" id="L256">256</span>      skin: Heading
+<span class="ln" id="L257">257</span>      x: 0
+<span class="ln" id="L258">258</span>      y: 146
+<span class="ln" id="L259">259</span>      scale: 100
+<span class="ln" id="L260">260</span>  - Heading.setText:
+<span class="ln" id="L261">261</span>      style: heading
+<span class="ln" id="L262">262</span>      text:
+<span class="ln" id="L263">263</span>        interpolate:
+<span class="ln" id="L264">264</span>          join:
+<span class="ln" id="L265">265</span>          - variable: title
+<span class="ln" id="L266">266</span>          - join:
+<span class="ln" id="L267">267</span>            - '
+<span class="ln" id="L268">268</span>
+<span class="ln" id="L269">269</span>              4 '
+<span class="ln" id="L270">270</span>            - variable: more_title
+<div class="action" id="question"><a class="say" href="../local.html#git-recovery--question">会話で読む</a><span class="ln" id="L271">271</span>  - Pura.say:
+<span class="ln" id="L272">272</span>      styles:
+<span class="ln" id="L273">273</span>      - pura
+<span class="ln" id="L274">274</span>      anchor: question
+<span class="ln" id="L275">275</span>      text: '共有済みの変更を間違えたら、履歴を強制的に消した方がいい？
+</div><span class="ln" id="L276">276</span>
+<span class="ln" id="L277">277</span>        答えを考えてから次へ進もう。'
 <span class="ln" id="L278">278</span>      waitFor: advance
-</div><div class="action" id="caution-1"><a class="say" href="../local.html#git-recovery--caution-1">会話で読む</a><span class="ln" id="L279">279</span>  - Moko.say:
+<div class="action" id="explanation"><a class="say" href="../local.html#git-recovery--explanation">会話で読む</a><span class="ln" id="L279">279</span>  - Pura.say:
 <span class="ln" id="L280">280</span>      styles:
-<span class="ln" id="L281">281</span>      - moko
-<span class="ln" id="L282">282</span>      anchor: caution-1
-<span class="ln" id="L283">283</span>      text: 過去を見たい、内容を戻したい、ひとつの変更を打ち消したい、をそれぞれ説明しよう。
+<span class="ln" id="L281">281</span>      - pura
+<span class="ln" id="L282">282</span>      anchor: explanation
+<span class="ln" id="L283">283</span>      text: いいえ。他の人にも影響する。変更を修正するコミットやrevertを検討して相談する。
 <span class="ln" id="L284">284</span>      waitFor: advance
-</div><span class="ln" id="L285">285</span>  - Moko.setSkin: MokoCelebrate
-<div class="action" id="takeaway"><a class="say" href="../local.html#git-recovery--takeaway">会話で読む</a><span class="ln" id="L286">286</span>  - Moko.say:
-<span class="ln" id="L287">287</span>      styles:
-<span class="ln" id="L288">288</span>      - moko
-<span class="ln" id="L289">289</span>      anchor: takeaway
-<span class="ln" id="L290">290</span>      text: &quot;Cの後にR=6個・60ができ、過去の履歴が残る。再読込・動作まで確認できなければ未実施と記録するね。&quot;
-<span class="ln" id="L291">291</span>      waitFor: advance
-</div><span class="ln" id="L292">292</span>bubbleStyles:
-<span class="ln" id="L293">293</span>  pura:
-<span class="ln" id="L294">294</span>    fillColor: '#cfe2ff'
-<span class="ln" id="L295">295</span>  moko:
-<span class="ln" id="L296">296</span>    fillColor: '#d3f1c8'
-<span class="ln" id="L297">297</span>textStyles:
-<span class="ln" id="L298">298</span>  heading:
-<span class="ln" id="L299">299</span>    background: '#343c78'
-<span class="ln" id="L300">300</span>    color: '#ffffff'
-<span class="ln" id="L301">301</span>    size: 115
-<span class="ln" id="L302">302</span>    align: center
-<span class="ln" id="L303">303</span>assets:
-<span class="ln" id="L304">304</span>  result_recovery_practice_4:
-<span class="ln" id="L305">305</span>    kind: image
-<span class="ln" id="L306">306</span>    file: figures/results/recovery-practice-4.svg
-<span class="ln" id="L307">307</span>    delivery: embedded
-<span class="ln" id="L308">308</span>  result_recovery_practice_3:
-<span class="ln" id="L309">309</span>    kind: image
-<span class="ln" id="L310">310</span>    file: figures/results/recovery-practice-3.svg
-<span class="ln" id="L311">311</span>    delivery: embedded
-<span class="ln" id="L312">312</span>  result_recovery_practice_2:
-<span class="ln" id="L313">313</span>    kind: image
-<span class="ln" id="L314">314</span>    file: figures/results/recovery-practice-2.svg
-<span class="ln" id="L315">315</span>    delivery: embedded
-<span class="ln" id="L316">316</span>  figure_git_recovery:
+</div><div class="action" id="caution-0"><a class="say" href="../local.html#git-recovery--caution-0">会話で読む</a><span class="ln" id="L285">285</span>  - Pura.say:
+<span class="ln" id="L286">286</span>      styles:
+<span class="ln" id="L287">287</span>      - pura
+<span class="ln" id="L288">288</span>      anchor: caution-0
+<span class="ln" id="L289">289</span>      text: &quot;未保存・未コミットの別作業があるなら中止して保護しよう。復元もrevertも、過去の履歴そのものを消す操作ではないよ。&quot;
+<span class="ln" id="L290">290</span>      waitFor: advance
+</div><div class="action" id="caution-1"><a class="say" href="../local.html#git-recovery--caution-1">会話で読む</a><span class="ln" id="L291">291</span>  - Moko.say:
+<span class="ln" id="L292">292</span>      styles:
+<span class="ln" id="L293">293</span>      - moko
+<span class="ln" id="L294">294</span>      anchor: caution-1
+<span class="ln" id="L295">295</span>      text: 過去を見たい、内容を戻したい、ひとつの変更を打ち消したい、をそれぞれ説明しよう。
+<span class="ln" id="L296">296</span>      waitFor: advance
+</div><span class="ln" id="L297">297</span>  - Moko.setSkin: MokoCelebrate
+<div class="action" id="takeaway"><a class="say" href="../local.html#git-recovery--takeaway">会話で読む</a><span class="ln" id="L298">298</span>  - Moko.say:
+<span class="ln" id="L299">299</span>      styles:
+<span class="ln" id="L300">300</span>      - moko
+<span class="ln" id="L301">301</span>      anchor: takeaway
+<span class="ln" id="L302">302</span>      text: &quot;Cの後にR=6個・60ができ、過去の履歴が残る。再読込・動作まで確認できなければ未実施と記録するね。&quot;
+<span class="ln" id="L303">303</span>      waitFor: advance
+</div><span class="ln" id="L304">304</span>bubbleStyles:
+<span class="ln" id="L305">305</span>  pura:
+<span class="ln" id="L306">306</span>    fillColor: '#cfe2ff'
+<span class="ln" id="L307">307</span>  moko:
+<span class="ln" id="L308">308</span>    fillColor: '#d3f1c8'
+<span class="ln" id="L309">309</span>textStyles:
+<span class="ln" id="L310">310</span>  heading:
+<span class="ln" id="L311">311</span>    background: '#343c78'
+<span class="ln" id="L312">312</span>    color: '#ffffff'
+<span class="ln" id="L313">313</span>    size: 115
+<span class="ln" id="L314">314</span>    align: center
+<span class="ln" id="L315">315</span>assets:
+<span class="ln" id="L316">316</span>  result_recovery_practice_4:
 <span class="ln" id="L317">317</span>    kind: image
-<span class="ln" id="L318">318</span>    file: figures/recovery.svg
+<span class="ln" id="L318">318</span>    file: figures/results/recovery-practice-4.svg
 <span class="ln" id="L319">319</span>    delivery: embedded
-<span class="ln" id="L320">320</span>    loading: eager
-<span class="ln" id="L321">321</span>    retention: story
-<span class="ln" id="L322">322</span>  PuraExplain:
-<span class="ln" id="L323">323</span>    kind: costume
-<span class="ln" id="L324">324</span>    target: Pura
-<span class="ln" id="L325">325</span>    name: PuraExplain
-<span class="ln" id="L326">326</span>  MokoThink:
-<span class="ln" id="L327">327</span>    kind: costume
-<span class="ln" id="L328">328</span>    target: Moko
-<span class="ln" id="L329">329</span>    name: MokoThink
-<span class="ln" id="L330">330</span>  MokoCelebrate:
-<span class="ln" id="L331">331</span>    kind: costume
-<span class="ln" id="L332">332</span>    target: Moko
-<span class="ln" id="L333">333</span>    name: MokoCelebrate
-<span class="ln" id="L334">334</span>  board:
-<span class="ln" id="L335">335</span>    kind: backdrop
-<span class="ln" id="L336">336</span>    name: board
-<span class="ln" id="L337">337</span>  Heading:
-<span class="ln" id="L338">338</span>    kind: costume
-<span class="ln" id="L339">339</span>    target: Heading
-<span class="ln" id="L340">340</span>    name: Heading
-<span class="ln" id="L341">341</span>actors:
-<span class="ln" id="L342">342</span>  Pura: PuraExplain
-<span class="ln" id="L343">343</span>  Moko: MokoThink
-<span class="ln" id="L344">344</span>  Heading: Heading
-<span class="ln" id="L345">345</span>cover:
-<span class="ln" id="L346">346</span>  backdrop: board
-<span class="ln" id="L347">347</span>controls:
-<span class="ln" id="L348">348</span>  keymaps:
-<span class="ln" id="L349">349</span>    tutorial:
-<span class="ln" id="L350">350</span>      ArrowLeft: history.previousAction
-<span class="ln" id="L351">351</span>      ArrowRight: navigation.nextAction
-<span class="ln" id="L352">352</span>      ArrowUp: history.previousScene
-<span class="ln" id="L353">353</span>      ArrowDown: navigation.nextScene
+<span class="ln" id="L320">320</span>  result_recovery_practice_3:
+<span class="ln" id="L321">321</span>    kind: image
+<span class="ln" id="L322">322</span>    file: figures/results/recovery-practice-3.svg
+<span class="ln" id="L323">323</span>    delivery: embedded
+<span class="ln" id="L324">324</span>  result_recovery_practice_2:
+<span class="ln" id="L325">325</span>    kind: image
+<span class="ln" id="L326">326</span>    file: figures/results/recovery-practice-2.svg
+<span class="ln" id="L327">327</span>    delivery: embedded
+<span class="ln" id="L328">328</span>  figure_git_recovery:
+<span class="ln" id="L329">329</span>    kind: image
+<span class="ln" id="L330">330</span>    file: figures/recovery.svg
+<span class="ln" id="L331">331</span>    delivery: embedded
+<span class="ln" id="L332">332</span>    loading: eager
+<span class="ln" id="L333">333</span>    retention: story
+<span class="ln" id="L334">334</span>  PuraExplain:
+<span class="ln" id="L335">335</span>    kind: costume
+<span class="ln" id="L336">336</span>    target: Pura
+<span class="ln" id="L337">337</span>    name: PuraExplain
+<span class="ln" id="L338">338</span>  MokoThink:
+<span class="ln" id="L339">339</span>    kind: costume
+<span class="ln" id="L340">340</span>    target: Moko
+<span class="ln" id="L341">341</span>    name: MokoThink
+<span class="ln" id="L342">342</span>  MokoCelebrate:
+<span class="ln" id="L343">343</span>    kind: costume
+<span class="ln" id="L344">344</span>    target: Moko
+<span class="ln" id="L345">345</span>    name: MokoCelebrate
+<span class="ln" id="L346">346</span>  board:
+<span class="ln" id="L347">347</span>    kind: backdrop
+<span class="ln" id="L348">348</span>    name: board
+<span class="ln" id="L349">349</span>  Heading:
+<span class="ln" id="L350">350</span>    kind: costume
+<span class="ln" id="L351">351</span>    target: Heading
+<span class="ln" id="L352">352</span>    name: Heading
+<span class="ln" id="L353">353</span>actors:
+<span class="ln" id="L354">354</span>  Pura: PuraExplain
+<span class="ln" id="L355">355</span>  Moko: MokoThink
+<span class="ln" id="L356">356</span>  Heading: Heading
+<span class="ln" id="L357">357</span>cover:
+<span class="ln" id="L358">358</span>  backdrop: board
+<span class="ln" id="L359">359</span>controls:
+<span class="ln" id="L360">360</span>  keymaps:
+<span class="ln" id="L361">361</span>    tutorial:
+<span class="ln" id="L362">362</span>      ArrowLeft: history.previousAction
+<span class="ln" id="L363">363</span>      ArrowRight: navigation.nextAction
+<span class="ln" id="L364">364</span>      ArrowUp: history.previousScene
+<span class="ln" id="L365">365</span>      ArrowDown: navigation.nextScene
 </pre><script>const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView({block:"center"});</script></main></html>

@@ -240,6 +240,37 @@
           }
         },
         {
+          "id": "safety-locations",
+          "actor": "pura",
+          "text": "「解説」で公開前の確認をたどろう。今の画面のほかに、昔の記録から読めるものにも注意してね。",
+          "point": "tutorial.notes",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "terminal-dummy",
+          "actor": "pura",
+          "text": "ここからは外部Gitを使うよ。15-safetyの中で、二つのファイル名を1行に一つずつ書いてね。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
           "id": "practice-1",
           "actor": "moko",
           "text": ".gitignoreに untracked-dummy.txt と tracked-dummy.txt を書き、git status と git ls-files で違いを確かめる。",
@@ -250,6 +281,22 @@
             },
             "moko": {
               "target": "editor.fileMenu",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "predict-hidden",
+          "actor": "pura",
+          "text": "履歴に入れた方は、後から隠せるのかな。「Git 履歴」のように前の版を読める場所を思い出してね。",
+          "point": "drawer.gitHistory",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
               "side": "bottom"
             }
           }

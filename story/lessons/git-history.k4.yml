@@ -198,16 +198,33 @@ scenes:
         caption: "Git履歴：いちばん上が最新の C、下へ行くほど古い"
       waitFor: advance
   - Moko.say:
+      styles: [moko]
+      anchor: read-up
+      text: "一覧で一番上がCなら、下からA、B、Cと読めば時間の順になるんだね。"
+      waitFor: advance
+  - Moko.say:
       styles:
       - moko
       anchor: practice-1
       text: "BとCを選び、それぞれのID・メッセージ・作者を読む。"
       waitFor: advance
   - Pura.say:
+      styles: [pura]
+      anchor: read-count
+      point: {block: call, input: count}
+      text: "まず左の個数だけ比べよう。Aで5、Bで6だよ。"
+      waitFor: advance
+  - Pura.say:
       styles:
       - pura
       anchor: practice-2
       text: "BはAとの差分、CはBとの差分を調べる。どちらが個数の変更で、どちらが間隔の変更かな？"
+      waitFor: advance
+  - Moko.say:
+      styles: [moko]
+      anchor: read-gap
+      point: {block: call, input: gap}
+      text: "次は右の間隔だね。Bで60、Cで50。星が少し近づくはずだよ。"
       waitFor: advance
   - Moko.say:
       styles:

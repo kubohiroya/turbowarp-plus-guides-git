@@ -113,8 +113,8 @@ scenes:
       waitFor: advance
       figure:
         asset: figure_git_story_home
-        caption: 班の練習先を作る
-        alt: 複製元を読む → 班の名前を決定 → 独立して作成
+        caption: "コピーを取る向き"
+        alt: "班の共有先の場所を Code で確認し、自分の端末で同じ開始版を開く。 複製元を読む → 班の名前を決定 → 独立して作成"
   - Moko.say:
       styles:
       - moko
@@ -126,6 +126,11 @@ scenes:
       - pura
       anchor: feature-1
       text: そう。名前が似ていても、所有者が違えば別の場所だよ。
+      waitFor: advance
+  - Pura.say:
+      styles: [pura]
+      anchor: look-closely
+      text: "原作の置き場所、班の共有先、自分の作業場所を分けよう。原作から班用の場所を作るのは班で一度だけだよ。"
       waitFor: advance
   - Moko.say:
       styles:
@@ -161,6 +166,12 @@ scenes:
             - "\n3 "
             - variable: practice_title
   - Pura.say:
+      styles: [pura]
+      anchor: diagram-pause
+      point: tutorial.notes
+      text: "「解説」の動く図で、班の場所ができるまでを追ってみよう。"
+      waitFor: advance
+  - Pura.say:
       styles:
       - pura
       anchor: prepare
@@ -168,6 +179,12 @@ scenes:
       waitFor: advance
       point:
         block: preview
+  - Pura.say:
+      styles: [pura]
+      anchor: preview-result
+      point: {block: finish}
+      text: "先生が班の場所を用意したら、作成は飛ばせるよ。班の共有先から手元に取るところから始めよう。"
+      waitFor: advance
   - Moko.say:
       styles:
       - moko
@@ -185,6 +202,11 @@ scenes:
       - pura
       anchor: practice-1
       text: Code で班のURLを確認して作業用コピーを取得しよう。ルートに project.source.json と assets がそろっているか確かめよう。
+      waitFor: advance
+  - Moko.say:
+      styles: [moko]
+      anchor: compare-result
+      text: "同じフォルダ名でも中身が同じとは限らないね。二人で最初の版の番号を読み合わせよう。"
       waitFor: advance
   - Pura.say:
       styles:

@@ -87,6 +87,21 @@
           }
         },
         {
+          "id": "two-days",
+          "actor": "pura",
+          "text": "月曜日は星が5個、火曜日は6個。月曜日の様子を残すには、5個のうちに記録しておくんだ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
           "id": "git-local",
           "actor": "pura",
           "text": "Gitは自分の端末だけでも使えるよ。GitHub（ギットハブ）は、仲間と記録を共有できるサービスなんだ。端末の外で記録をやりとりする場所を共有先と呼ぶよ。",
@@ -279,9 +294,44 @@
       "title": "使い方",
       "steps": [
         {
+          "id": "guide-toggle",
+          "actor": "pura",
+          "text": "「とびだすガイド」をオンにすると、この講座の画面に矢印が出るよ。別のタブに移ったら同じ場所を探してね。",
+          "point": "tutorial.toggle",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "sample-count",
+          "actor": "pura",
+          "text": "講座の「星を並べる」を見て。左の数が星の個数だよ。今日はこの5個の状態から始めよう。",
+          "point": {
+            "block": "call",
+            "input": "count"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
           "id": "prepare",
           "actor": "pura",
-          "text": "実習ガイドの「星集めの練習SB3」を別のPlus Editorタブで開こう。星5個・間隔60で、まだ履歴はないよ。講座そのものを保存しないでね。",
+          "text": "実習ガイドの「星集めの練習SB3」を別のタブで開こう。講座を読むタブと、作品を保存するタブを分けておくよ。",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -316,6 +366,21 @@
           ]
         },
         {
+          "id": "which-tab",
+          "actor": "moko",
+          "text": "保存するのは星集めの方だね。プラとモコのお話はここに残しておこう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
           "id": "practice-0",
           "actor": "pura",
           "text": "「ファイル」→「プロジェクトのコピーを保存…」で「ブラウザー内のプロジェクトフォルダ（Git 有効化）」を選んで、「ブラウザー内に保存…」を押そう。",
@@ -347,9 +412,24 @@
           }
         },
         {
+          "id": "open-copy",
+          "actor": "pura",
+          "text": "「保存したコピーを開く」を選ぼう。これからはGitを使えるコピーで練習するよ。元の作品はそのまま残るよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
           "id": "practice-2",
           "actor": "pura",
-          "text": "「保存したコピーを開く」を選ぼう。元の作品を残して、Gitを使えるコピーで練習できるよ。コピーの「ローカル Git」→「Git 履歴」で、まだコミットがないことを確かめよう。次の単元もこのコピーを使うよ。",
+          "text": "コピーの「ローカル Git」→「Git 履歴」を開こう。まだコミットがないので、一覧が空なら準備完了！ 次もこのコピーを使うよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -475,7 +555,22 @@
         {
           "id": "external-git-definition",
           "actor": "pura",
-          "text": "外部GitとはPlus Editorの外でGitコマンドなどを操作する方法だよ。フォルダを作れない環境では、練習ZIPの02-uninitializedを外部Gitで初期化する補助経路もある。",
+          "text": "Plus Editorの外で、命令を入力するなどしてGitを使う方法を、この講座では「外部Git」と呼ぶよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "fallback",
+          "actor": "pura",
+          "text": "フォルダを作れないときは、先生と一緒に練習ZIPの02-uninitializedを外部Gitで初期化する方法もあるよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",

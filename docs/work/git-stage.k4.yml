@@ -187,23 +187,34 @@ scenes:
       - pura
       anchor: prepare
       point: {block: key}
-      text: "Gキーから始まるコードと、保存した変更を見比べよう。第3単元の練習を使うなら、作品の背景を元に戻して間隔50だけを保存しよう。別の背景案ファイルが用意できない場合は、練習ZIPの05-selectを開こう。"
+      text: "前の単元で背景に描いた印は作品の一部だったね。今回は別のファイルになった背景案を使うよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-0
-      text: "05-selectには間隔50のコードと、未使用の背景案 background-draft.svg があるよ。連続受講でもこの独立コピーで選択操作を練習できる。"
+      text: "練習ZIPの05-selectを新しく開こう。間隔を50にしたコードと、まだ作品で使っていない背景案があるよ。"
+      waitFor: advance
+  - Moko.say:
+      styles: [moko]
+      anchor: which-change
+      point: {block: call, input: gap}
+      text: "この右の数が間隔だね。練習フォルダで、ここを直した変更だけを記録したいな。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: practice-1
-      text: "「講座：星集め」の「コード: 1 か所」（作品データのファイル project.source.json）を選び、背景案の background-draft.svg があれば選ばない。自分の練習作品でも必要なファイルだけ記録しよう。"
+      text: "「コミット」で「講座：星集め」の「コード: 1 か所」を選ぼう。対応する作品ファイルは project.source.json だよ。"
       figure:
         asset: result_stage_practice_1
         alt: "「コミットするファイルの選択」で「コード: 1 か所」にチェックが入り「コミットに含める」と出ている。下の background-draft.svg は「未追跡」で、チェックは入っていない。"
         caption: "コードだけを選んだ画面：background-draft.svg のチェックは空けておく"
+      waitFor: advance
+  - Pura.say:
+      styles: [pura]
+      anchor: skip-draft
+      text: "背景案の background-draft.svg にはチェックを付けない。作品で使っている素材は、うっかり外さないようにね。"
       waitFor: advance
   - Pura.say:
       styles:
@@ -226,6 +237,12 @@ scenes:
       - moko
       anchor: commit-message
       text: "このメッセージは、後で履歴を読む人への説明なんだね。"
+      waitFor: advance
+  - Pura.say:
+      styles: [pura]
+      anchor: check-c
+      point: drawer.gitHistory
+      text: "履歴で今のメッセージを探そう。今回の記録をCと呼ぶよ。"
       waitFor: advance
   - Pura.say:
       styles:

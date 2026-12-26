@@ -239,6 +239,22 @@
           "id": "practice-1",
           "actor": "moko",
           "text": "Bの履歴からexperimentというブランチを作り、作業先をexperimentに切り替える。外部Gitなら git switch -c experiment。",
+          "point": "drawer.gitHistory",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "before-edit",
+          "actor": "pura",
+          "text": "練習先の表示が experiment になったかな？ main のままなら、まだ編集せず切り替え直そう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -254,6 +270,10 @@
           "id": "practice-2",
           "actor": "pura",
           "text": "間隔を50へ変更してGキーで実行。保存して差分を読み、Dとしてコミットする。",
+          "point": {
+            "block": "call",
+            "input": "gap"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -268,7 +288,22 @@
         {
           "id": "practice-3",
           "actor": "moko",
-          "text": "mainへ切り替え、再読込して6個・60を確認。説明の変更をEとしてコミットしよう。",
+          "text": "mainへ切り替えて再読込し、6個・60に戻ったか見よう。試作のDが消えたわけではないよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "edit-e",
+          "actor": "pura",
+          "text": "次はmainで説明だけを直して、Eとして記録する。間隔を変えたのはどちらの枝だったかな？",
           "placement": {
             "pura": {
               "target": "code.workspace",

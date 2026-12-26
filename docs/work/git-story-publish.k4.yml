@@ -113,8 +113,8 @@ scenes:
       waitFor: advance
       figure:
         asset: figure_git_story_publish
-        caption: 完成版を残す
-        alt: 統合版を試す → タグを付ける → 配布版を照合
+        caption: "公開範囲に応じた確認方法"
+        alt: "許可が未確認なら班内で上演する。公開が認められたら配布版の番号を照合する。 統合版を試す → タグを付ける → 配布版を照合"
   - Moko.say:
       styles:
       - moko
@@ -126,6 +126,11 @@ scenes:
       - pura
       anchor: feature-1
       text: だから、素材の条件、名前、過去の記録、公開先をみんなで確認しよう。
+      waitFor: advance
+  - Pura.say:
+      styles: [pura]
+      anchor: look-closely
+      text: "たとえば、借りた絵を配ってよいか不明なら班内で止めよう。確認できたことと、誰に聞くかを記録すれば次に進めるよ。"
       waitFor: advance
   - Moko.say:
       styles:
@@ -161,6 +166,12 @@ scenes:
             - "\n3 "
             - variable: practice_title
   - Pura.say:
+      styles: [pura]
+      anchor: diagram-pause
+      point: tutorial.notes
+      text: "「解説」の動く図で、どの版を配るかを追ってみよう。"
+      waitFor: advance
+  - Pura.say:
       styles:
       - pura
       anchor: prepare
@@ -168,6 +179,12 @@ scenes:
       waitFor: advance
       point:
         block: preview
+  - Pura.say:
+      styles: [pura]
+      anchor: preview-result
+      point: {block: finish}
+      text: "最後の照合を見て。公開しない班は、保存した成果物の版と上演結果を照合しよう。"
+      waitFor: advance
   - Moko.say:
       styles:
       - moko
@@ -185,6 +202,11 @@ scenes:
       - pura
       anchor: practice-1
       text: 許可がある場合だけ、検査済みのコミットに版の目印を付け、管理者が公開手順を実行しよう。別のブラウザーで公開先から再生・取得・編集を試そう。
+      waitFor: advance
+  - Moko.say:
+      styles: [moko]
+      anchor: compare-result
+      text: "配布する版の番号を控えるよ。明日直しても、今日上演した作品を見つけたいからね。"
       waitFor: advance
   - Pura.say:
       styles:

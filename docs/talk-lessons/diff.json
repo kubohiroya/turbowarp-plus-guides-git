@@ -272,7 +272,26 @@
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "間隔の入力値を50に変更する。背景も小さく編集してみよう。まだ保存しないよ。",
+          "text": "右の数が間隔だよ。練習用の作品で60を50に直そう。個数の6には触れないでね。",
+          "point": {
+            "block": "call",
+            "input": "gap"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "second-change",
+          "actor": "pura",
+          "text": "次に背景の端に小さな印を描こう。まだ保存しないよ。これで見つける変更は二つだね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -303,6 +322,25 @@
           "id": "practice-3",
           "actor": "moko",
           "text": "「コミット」の差分で、60から50になった入力値と背景の変更を読む。まだコミットしないよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "same-count",
+          "actor": "moko",
+          "text": "左の6は変更前と同じだね。差分に出てこないところも見れば、個数を変えていないと確かめられるよ。",
+          "point": {
+            "block": "call",
+            "input": "count"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",
