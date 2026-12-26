@@ -14,6 +14,7 @@ const mime = {
   '.txt': 'text/plain; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.mp3': 'audio/mpeg',
   '.mp4': 'video/mp4',
   '.gif': 'image/gif',
   '.zip': 'application/zip',

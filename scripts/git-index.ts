@@ -73,6 +73,10 @@ export function unitDiagrams(unit: string) {
 type LessonLink = {id: string; project: string; href: string};
 
 export function practiceLink(n: number, prefix = '') {
+    const story = n === 19 ? ['media', '背景と音を比べる'] :
+        n === 18 ? ['lines', 'セリフの変更と復元を確かめる'] :
+        [13, 14, 22].includes(n) ? ['review', 'レビューをひとりで試す'] : null;
+    if (story) return `<a class="story-practice" href="${prefix}story-lab.html#${story[0]}">玉手箱の約束で${story[1]}</a>`;
     if (n < 2 || n > 7) return '';
     const [step, label] = n === 2 ? ['save', '保存先を選ぶ'] :
         n <= 4 ? ['commit', '差分を見て記録する'] : ['restore', '履歴から復元する'];

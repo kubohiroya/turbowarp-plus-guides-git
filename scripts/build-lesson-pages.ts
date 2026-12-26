@@ -182,7 +182,8 @@ export async function recordTalkBuild(root: string, course: any, lessons: any[])
         ...(course.id === 'intro' ? ['story/specialist-courses.json', 'exercises/talk/functions-practice.sprite3', 'exercises/talk/keyword-search.sprite3'] :
             ['scripts/talk-sprite-builder.ts', 'scripts/talk-star-practice.ts', 'exercises/talk/practice.ts', ...course.extraSources])];
     const glossary = await readGlossary(root);
-    const files = ['../star-lab.html', '../star-lab.css', '../star-lab.js', '../examples/first-save.mp4', '../conversation.js', '../git-school.css', 'index.json', 'index.html', '../glossary.html', ...glossary.scope.units.map(unit => 'scripts/' + unit + '.html'), ...(course.id === 'intro' ? ['specialists.html'] : ['../index.html', '../local.html', '../github.html', '../applied.html', 'applied.html', 'local.html', 'github.html', 'practice-checks.json']),
+    const files = ['../story-lab.html', '../story-lab/lab.css', '../story-lab/lab.js', '../story-lab/check.js', '../story-lab/fixture.js', '../examples/tamatebako.zip',
+        '../star-lab.html', '../star-lab.css', '../star-lab.js', '../examples/first-save.mp4', '../conversation.js', '../git-school.css', 'index.json', 'index.html', '../glossary.html', ...glossary.scope.units.map(unit => 'scripts/' + unit + '.html'), ...(course.id === 'intro' ? ['specialists.html'] : ['../index.html', '../local.html', '../github.html', '../applied.html', 'applied.html', 'local.html', 'github.html', 'practice-checks.json']),
         ...lessons.map(({entry}: any) => entry.file), ...(await readdir(path.join(output, 'assets'))).map(file => 'assets/' + file)];
     await writeFile(path.join(output, 'build-manifest.json'), JSON.stringify({version: 1, issue: 'kubohiroya/turbowarp-plus-guides-editor#5',
         course: course.id, lessons: lessons.length,

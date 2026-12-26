@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>玉手箱の約束で練習｜プラとモコのGit教室</title>
+<link rel="stylesheet" href="guide.css">
+<link rel="stylesheet" href="story-lab/lab.css">
+<script defer src="story-lab/fixture.js"></script>
+<script defer src="story-lab/check.js"></script>
+<script defer src="story-lab/lab.js"></script>
+</head>
+<body><turbowarp-plus-header family-only data-guide-family><a href="https://kubohiroya.github.io/turbowarp-plus-packages/" style="display:block;padding:.5rem 1rem;font:600 .92rem/1.6 system-ui,sans-serif">TurboWarp Plus</a></turbowarp-plus-header><script type="module" data-guide-family src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js"></script>
+<main><div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="index.html">講座トップ</a></div>
+<a href="applied.html">応用編に戻る</a>
+<h1>玉手箱の約束で練習</h1>
+<nav aria-label="練習の切り替え">
+<a href="#lines">セリフを戻す</a><a href="#media">素材を替える</a><a href="#review">レビューする</a>
+</nav>
+<noscript>この練習には JavaScript が必要です。</noscript>
+<div id="media" hidden>
+<section>
+<small>第19単元　／　見比べる・聞き比べる</small>
+<h2>浜辺から始めたら、何が変わる？</h2>
+<p>乙姫から箱を受け取る場面を変えてみよう。まず背景だけ、次に音も替えて、最後の浜辺へ移ったときの印象を比べよう。</p>
+<div class="pair">
+<div><h3>最初の場面 <code>welcome</code></h3>
+<img id="backdrop" class="scene" alt="">
+<div class="selectors">
+<label>背景 <select id="stage"><option>Dragon Castle</option><option>Beach1</option></select></label>
+<label>効果音 <select id="sound"><option>Gong</option><option>Ocean Wave</option></select></label>
+</div>
+<audio id="sample" controls preload="metadata" aria-label="最初の効果音"></audio></div>
+<div><h3>最後の場面 <code>ending</code>　固定</h3>
+<img class="scene" data-image="Beach1" alt="浦島が戻ってきた浜辺">
+<p>背景　Beach1<br>効果音　Ocean Wave</p>
+<audio id="final-sound" controls preload="metadata" aria-label="最後の波の音"></audio></div>
+</div>
+<div class="note"><img alt="モコ" src="talk-lessons/assets/moko-think.svg"><div><strong id="comparison"></strong><div id="hint" role="status"></div></div></div>
+<button id="original">最初の絵と音に戻す</button>
+</section>
+<section>
+<h2>絵が出ないときは、どこを調べる？</h2>
+<p>素材が見つからない例を試そう。この練習でファイルが消えることはないよ。</p>
+<div id="missing"></div>
+<details><summary>4つの素材の出典と条件を調べる</summary>
+<p>作品に入っている素材の参照先だけを変更したよ。外から素材を足すなら、作者・出典・変更内容・再配布の条件を確認し、CREDITS.json に記録しよう。</p>
+<div id="credits"></div></details>
+<div id="rights"></div>
+</section>
+</div>
+<div id="lines" hidden>
+<section>
+<small>第18単元の続き　／　Plus Editor で実習</small>
+<h2>乙姫のセリフを変えて、前の版から戻そう</h2>
+<div class="pair">
+<div class="quote"><small>A　開始版</small><p>この箱は開けないでくださいね。</p></div>
+<div class="quote"><small>B　変更版</small><p>この玉手箱は、開けないでね。</p></div>
+</div>
+<div class="note"><img alt="プラ" src="talk-lessons/assets/pura-explain.svg"><div>箱の名前を伝えたいね。Bを試したあと、丁寧な言い方のAに戻そう。Bの記録も残るかな？</div></div>
+</section>
+</div>
+<div id="files" hidden>
+<section>
+<h2>練習用の作品で試そう（ひとり用）</h2>
+<p>下のZIPを練習ごとに新しく展開しよう。元の作品は触らず、展開した <code>tamatebako</code> フォルダーだけを使うよ。班の作品と分けて、ここでは main の開始版Aから練習しよう。記録者の練習用の名前とアドレスは、このフォルダーだけに設定済みだよ。</p>
+<div class="actions"><a class="primary" download href="examples/tamatebako.zip">練習用ZIPを保存（6.4 MB）</a>
+<a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusStandardLayout=1&amp;twPlusYamlEditor=1" target="_blank" rel="noopener">Plus Editor を別タブで開く ↗</a></div>
+<p>パソコンの Chrome か Edge で「ファイル」→「別の場所から開く」→「フォルダを開く…」を選び、展開したフォルダーを開こう。まず緑の旗で上演し、スペースキーで先に進もう。停止してからステージを選び、台本のアイコンから YAML を開いてね。</p>
+<ol id="line-steps">
+<li><code>welcome</code> の <code>Princess.say</code> の <code>text</code> だけを上のBに変更。句読点も合わせよう。検証して保存し、作品も保存。下で確認しよう。</li>
+<li>「ローカル Git」の「コミット」を開こう。「ファイル単位の一覧」で <code>project.source.json</code> を確認して選択。「B　箱の名前が伝わるようにする」と理由を書き、「コミットの実行」を押そう。下でもう一度確認しよう。</li>
+<li>Bの上演を確認し、未保存・未記録の変更がない状態で、フォルダーごと複製。Bを残し、コピーを開こう。コピーのGit履歴で「A: 乙姫が箱の約束を伝える」のメニューから「この版に戻す…」を選び、対象を読んで「復元してコミット」を押そう。「この版を開く」だけでは作業中の作品は変わらないよ。</li>
+<li>もう一度上演して、乙姫がAのセリフを言い、浦島が「はい、約束します。」と答えるか見よう。下の「練習フォルダーを選ぶ」で、復元したコピーの履歴を確認しよう。</li>
+</ol>
+<details id="line-help"><summary>セリフは一つなのに、4か所変わるのはなぜ？</summary>
+<p>セリフは台本の <code>text</code> の中にあるよ。文字が変わると、台本の長さを表す <code>byteLength</code> や、同じ台本か確かめるための <code>integrity</code> と <code>sourceIntegrity</code> も更新されるよ。自分で直す必要はないよ。</p>
+<p>手でセリフを元に戻した場合は、変更を消す前に保存先を確かめてね。迷ったら記録済みのBをもう一度複製して、コピーの履歴からAを選ぼう。</p></details>
+<ol id="media-steps">
+<li><code>welcome</code> の <code>stage: Dragon Castle</code> を <code>stage: Beach1</code> に。検証して保存し、作品を保存。上演し、下で確認しよう。</li>
+<li>同じ場面の <code>sound: Gong</code> を <code>sound: Ocean Wave</code> に。保存と確認を繰り返そう。<code>assets</code> の一覧と <code>ending</code> はそのままにしてね。</li>
+<li>音が鳴り始めるのはいつ？　乙姫が話す間も聞こえる？　両方の場面を上演して比べよう。残したい変更だけをコミットし、別コピーでも上演してみよう。</li>
+</ol>
+<div id="drop">
+<h3>保存した結果を確かめる</h3>
+<p>練習フォルダーをここにドロップするか、ボタンで選ぼう。保存し直したら「もう一度確認」を押してね。</p>
+<div class="actions"><button id="pick">練習フォルダーを選ぶ</button><button id="again" hidden>もう一度確認</button></div>
+<details><summary>フォルダーを選べない場合</summary>
+<label>保存するたびに project.source.json を選択（台本のみ）<input type="file" id="json" accept=".json"></label></details>
+<p class="fine">判定はブラウザー内だけで行います。作品の読み取りに限り、ファイルの書き込みや送信は行いません。</p>
+</div>
+<div id="result" role="status"></div>
+</section>
+</div>
+<div id="review" hidden>
+<section>
+<small>第22単元　／　ひとりで模擬レビュー</small>
+<h2>「箱を開けずに持ち帰る」結末になった？</h2>
+<p>相談 #1 を受けて作者が浜辺のセリフを二つ変えたよ。レビューする人と作者を交代しながら、提案を確かめよう。GitHubへの投稿や作品の変更はありません。</p>
+<ol id="progress"><li>指摘</li><li>修正</li><li>再確認</li></ol>
+<div class="pair">
+<div><h3 id="version"></h3><div id="diff"></div></div>
+<div><div id="screen"><img data-image="Beach1" alt=""><img id="actor" hidden alt=""><strong id="speech"></strong></div>
+<button class="primary" id="play">提案版を再生</button></div>
+</div>
+<div id="review-task"></div>
+<div id="feedback" class="note" role="status"></div>
+<button id="restart">最初からやり直す</button>　<a href="solo-review.html">レビューの記録用紙へ</a>
+</section>
+</div>
+<section>
+<h2>練習の記録</h2>
+<label for="memo" id="question"></label>
+<textarea id="memo" rows="3" autocomplete="off"></textarea>
+<button id="save-note">この練習の記録を保存</button>
+<p class="fine">判定結果とメモをテキストで保存します。ページを閉じると未保存の記録は消えます。</p>
+</section>
+<footer>素材・台本　Hiroya Kubo ／ <a href="https://github.com/kubohiroya/turbowarp-kamishibai-starter">紙芝居スターター</a>　<a href="https://www.mozilla.org/MPL/2.0/">MPL-2.0</a>（ZIP内の乙姫は <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>）</footer>
+</main>
+</body>
+</html>

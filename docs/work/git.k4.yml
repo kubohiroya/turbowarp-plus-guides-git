@@ -5043,13 +5043,13 @@ scenes:
         styles:
           - pura
         anchor: git-story-assets__practice-0
-        text: 試作ブランチで welcome の stage を Dragon Castle から Beach1 に、sound を Gong から Ocean Wave に変更しよう。どちらも作品内の素材だよ。
+        text: 試作ブランチで最初の場面 welcome の stage だけを Dragon Castle から Beach1 に替えよう。保存して上演すると、次の場面 ending でも浜辺のままだね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-assets__practice-1
-        text: 浜辺から話が始まると、場面の移動は伝わるかな。絵だけ元に戻した版と比べよう。
+        text: 今度は welcome の sound を Gong から Ocean Wave に替えよう。絵だけ替えたときと比べて、音の始まりやセリフとの重なりはどう変わったかな。
         waitFor: advance
     - Moko.say:
         styles:
@@ -5061,7 +5061,7 @@ scenes:
         styles:
           - pura
         anchor: git-story-assets__practice-2
-        text: 採用した案を記録し、出典と再配布条件を確認しよう。別コピーで絵と音を確認したら、第20単元では元の開始版を使おう。
+        text: 残す変更だけを記録しよう。CREDITS.json で作者・出典・利用条件を確かめて、別コピーでも絵と音が出るか上演しよう。次の単元では元の開始版を使うよ。
         waitFor: advance
     - Moko.say:
         styles:
