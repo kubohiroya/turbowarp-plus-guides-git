@@ -225,7 +225,7 @@ scenes:
       - pura
       anchor: practice-0
       point: editor.fileMenu
-      text: "「ファイル」から「プロジェクトのコピーを保存…」を選び、Git有効化の新しい作品フォルダ（ブラウザー内、または対応端末のデバイス内）に練習作品を保存しよう。"
+      text: "「ファイル」→「プロジェクトのコピーを保存…」で「ブラウザー内のプロジェクトフォルダ（Git 有効化）」を選んで、「ブラウザー内に保存…」を押そう。"
       figure:
         asset: result_repository_practice_0
         alt: "「プロジェクトのコピーを保存」の画面。保存先の「ブラウザー内のプロジェクトフォルダ（Git 有効化）」が選ばれ、赤い枠で囲まれている。"
@@ -235,13 +235,17 @@ scenes:
       styles:
       - moko
       anchor: practice-1
-      text: "コピーを保存したら、その新しい作品フォルダを開き直そう。コピー保存だけでは、元の作品の保存先は変わらないよ。"
+      text: "「どちらのプロジェクトで作業を続けますか？」って出たよ。"
+      figure:
+        asset: result_repository_practice_1
+        alt: "作業を続けるプロジェクトを選ぶ画面。「元のプロジェクトで続ける」の隣の「保存したコピーを開く」が赤い枠で囲まれている。"
+        caption: "コピーを保存した後：「保存したコピーを開く」を選ぶ"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-2
-      text: "Plus Editorの「ローカル Git」は手元の保存や記録を操作する画面だよ。「Git 履歴」でまだコミットがないことを確認しよう。自分で作った練習フォルダを次の単元でも使うよ。"
+      text: "「保存したコピーを開く」を選ぼう。元の作品を残して、Gitを使えるコピーで練習できるよ。コピーの「ローカル Git」→「Git 履歴」で、まだコミットがないことを確かめよう。次の単元もこのコピーを使うよ。"
       figure:
         asset: result_repository_practice_2
         alt: "左の引出しで「Git 履歴」が選ばれている。作業中のブランチは main で、コミットの一覧には何もない。"
@@ -351,6 +355,10 @@ textStyles:
     size: 115
     align: center
 assets:
+  result_repository_practice_1:
+    kind: image
+    file: figures/results/repository-practice-1.svg
+    delivery: embedded
   result_repository_practice_2:
     kind: image
     file: figures/results/repository-practice-2.svg

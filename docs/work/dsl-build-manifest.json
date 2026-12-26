@@ -11,10 +11,10 @@
   "artifacts": [
     {
       "filename": "git-repository-4.0.sb3",
-      "bytes": 96217,
-      "sha256": "f4117cb161db395db26405c9509c7350e81495aa4a28f42f83667b0e17e9cc19",
+      "bytes": 97874,
+      "sha256": "2b90fd209f96e2f23c6b1f92013d5a9742a29857bde0267834eb0a53067c921c",
       "source": "story/lessons/git-repository.k4.yml",
-      "sourceSha256": "caec52bb47a6d4651294a89fe46c6d13cfe916b0d1eb70a2042ff23135801a45",
+      "sourceSha256": "9f1f1e6fc6cbefa369ee8252b4a2d05622bf9c6e3749f0dd17ae869cf42c9a59",
       "sections": 4,
       "speeches": 30,
       "targets": [
@@ -436,10 +436,10 @@
     },
     {
       "filename": "git-4.0.sb3",
-      "bytes": 408433,
-      "sha256": "8706278b99a7bfb8175ba7da9d2963ef762c6bfbd196d840cf3d966a9de5aab4",
+      "bytes": 410143,
+      "sha256": "58b78cd6ac5dece758ca6a3a95f49e91f5b5f4bccb481e6470cb7d1038bb45c8",
       "source": "story/git.k4.yml",
-      "sourceSha256": "25e5adf0d976162c94e675cc7933d1ae8545302e12e7ac27725d372afa27d45d",
+      "sourceSha256": "47827faf3935fb772c924cb29895a3ffefb211405723c14e62c8e933b81b96b0",
       "sections": 100,
       "speeches": 510,
       "targets": [

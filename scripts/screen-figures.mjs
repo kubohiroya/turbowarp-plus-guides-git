@@ -28,6 +28,8 @@ export const screens={
  'git-repository':{
   'practice-0':{open:true,caption:'コピーを保存する画面：保存先は「Git 有効化」と付いたフォルダ',alt:'「プロジェクトのコピーを保存」の画面。保存先の「ブラウザー内のプロジェクトフォルダ（Git 有効化）」が選ばれ、赤い枠で囲まれている。',
    async steps(p){await p.getByText('ファイル',{exact:true}).first().click();await p.waitForTimeout(500);await p.getByRole('button',{name:/^プロジェクトのコピーを保存/}).first().click();await p.waitForTimeout(900);const d=dialog(p),r=d.getByText('ブラウザー内のプロジェクトフォルダ（Git 有効化）');await r.click();return {clip:[d],marks:[r],text:['Git 有効化','保存先']}}},
+  'practice-1':{caption:'コピーを保存した後：「保存したコピーを開く」を選ぶ',alt:'作業を続けるプロジェクトを選ぶ画面。「元のプロジェクトで続ける」の隣の「保存したコピーを開く」が赤い枠で囲まれている。',
+   async steps(p){await dialog(p).getByRole('button',{name:'ブラウザー内に保存…'}).click();const d=p.getByRole('dialog',{name:'プロジェクトのコピーを保存しました'}),r=d.getByRole('button',{name:'保存したコピーを開く'});await r.waitFor();return {clip:[d],marks:[r],text:['保存したコピーを開く']}}},
   'practice-2':{open:true,caption:'「Git 履歴」の画面：コミットがまだないので、一覧は空',alt:'左の引出しで「Git 履歴」が選ばれている。作業中のブランチは main で、コミットの一覧には何もない。',
    async steps(p){const q=await start(p,'03-start'),a=await panel(q);return {page:q,clip:[{x:0,y:48,width:300,height:a.y+a.height+90-48}],marks:[q.locator('[title="Git 履歴"]:visible').first()],text:['main']}}}},
  'git-snapshot':{
