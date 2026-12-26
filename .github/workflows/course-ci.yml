@@ -56,3 +56,4 @@ jobs:
       - run: node test/practice-sheets.browser.mjs
       - run: node test/star-lab.browser.mjs
       - run: node test/story-lab.browser.mjs
+      - run: node test/git-sim.browser.mjs

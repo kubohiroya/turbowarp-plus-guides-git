@@ -73,6 +73,10 @@ export function unitDiagrams(unit: string) {
 type LessonLink = {id: string; project: string; href: string};
 
 export function practiceLink(n: number, prefix = '') {
+    if (n >= 23 && n <= 25) {
+        const [page, title] = [['conflict', '競合解消'], ['checks', '自動検査'], ['release', '公開・復帰']][n - 23]!;
+        return `<a class="git-simulator" href="${prefix}git-sim.html#${page}">${title}を模擬練習する</a>`;
+    }
     const story = n === 19 ? ['media', '背景と音を比べる'] :
         n === 18 ? ['lines', 'セリフの変更と復元を確かめる'] :
         [13, 14, 22].includes(n) ? ['review', 'レビューをひとりで試す'] : null;
