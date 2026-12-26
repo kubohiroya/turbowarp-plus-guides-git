@@ -55,3 +55,4 @@ jobs:
       - run: node test/git-index.browser.mjs
       - run: node test/practice-sheets.browser.mjs
       - run: node test/star-lab.browser.mjs
+      - run: node test/story-lab.browser.mjs

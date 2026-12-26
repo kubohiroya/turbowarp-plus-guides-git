@@ -124,3 +124,9 @@ npm run check:dsl
 アプリの準備と上位目次などに [turbowarp-plus-guides-template](https://www.npmjs.com/package/@kubohiroya/turbowarp-plus-guides-template/v/0.3.1) を使用します。講座固有の教材・演習はこのリポジトリで管理します。テンプレートの更新時は package.json と lockfile の固定先を合わせ、再ビルドして作品とページの差分を確認してください。
 
 操作を案内する台詞に `point` を指定し、共通テンプレートで対象を検証して `guideAutoPopout` を有効にします。とびだすガイドをオフにすると、同じタブでは次の単元でもその選択を保ちます。
+
+### 玉手箱の約束でひとり練習
+
+[第19単元の絵と音](docs/story-lab.html#media)は同梱素材を個別に切り替えて比べ、実際に保存した台本と4つの素材も確認できます。[セリフの変更と復元](docs/story-lab.html#lines)では専用ZIPの main の開始版から変更を1回記録し、コピーの履歴から復元します。展開したフォルダーを Chrome または Edge で読み取ると、作業中の台本、変更版の台本、復元の親子関係・記録文・開始版とのツリー一致を調べます。圧縮したGit履歴や追加コミットは対象外です。JSON単独では台本だけを確認します。ボタン操作そのものや上演内容、理由の妥当性は自動判定しません。[模擬レビュー](docs/story-lab.html#review)では指摘・修正・再確認を分けて記録します。GitHubでの共同実習は別途行います。
+
+素材を更新する場合は、固定コミットを持つローカルのスターターを指定して `node scripts/build-story-practice.mjs ../turbowarp-kamishibai-starter` を実行します。通常のビルドにはスターターは不要です。`npm run build:talk` のあと `node test/story-lab.browser.mjs` で確認します。やり直すときは元のフォルダーを残し、新しい場所にZIPを展開します。
