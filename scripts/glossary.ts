@@ -365,8 +365,8 @@ export function linkGuidePage(page: GuidePage, analysis: Analysis, toIndex: stri
     }).join('');
 }
 
-/** 会話ページで #単元--セリフ を開いたとき、閉じた詳細を開いてそのセリフを見せる。 */
-export const targetScript = '<script>function twOpenTarget(){const id=decodeURIComponent(location.hash.slice(1));const t=id&&document.getElementById(id);if(!t)return;for(let e=t.parentElement;e;e=e.parentElement)if(e.tagName==="DETAILS")e.open=true;t.scrollIntoView({block:"center"});}addEventListener("hashchange",twOpenTarget);twOpenTarget();</script>';
+/** Reveal collapsed ancestors. Align chapters at the top and individual lines in the center. */
+export const targetScript = '<script>function twOpenTarget(){const id=decodeURIComponent(location.hash.slice(1));const t=id&&document.getElementById(id);if(!t)return;for(let e=t.parentElement;e;e=e.parentElement)if(e.tagName==="DETAILS")e.open=true;t.scrollIntoView({block:t.matches("article[id^=chapter-]")?"start":"center"});}addEventListener("hashchange",twOpenTarget);twOpenTarget();</script>';
 export const targetStyle = 'li:target,div.action:target{background:var(--hit,#fff3c4);outline:3px solid #f0c24b;border-radius:6px}a.term{color:inherit;text-decoration:underline dotted var(--link,#7051b5) 2px;text-underline-offset:3px}dfn{font-style:normal;font-weight:bold}';
 
 // ---- 台本ページ ----

@@ -76,8 +76,26 @@ try {
             await page.locator('.git-card:target').waitFor();
             await page.goto('http://guide.test/talk-lessons/index.html');
             await page.locator('.choice[href="'+file+'"]').click();
+            // The browser scrolls once before the hashchange handler chooses the final alignment.
+            await page.evaluate(() => {
+                window.addEventListener('hashchange', () => { window.changedHash = location.hash; }, {once: true});
+            });
             await page.locator('.lesson-list a').first().click();
-            assert.equal(new URL(page.url()).hash,'#chapter-'+start);
+            await page.waitForFunction(hash => window.changedHash === hash, '#chapter-' + start);
+            // A long, expanded chapter must land on its heading, not halfway down its transcript.
+            const chapter = page.locator('#chapter-'+start);
+            const heading = await chapter.locator('h2').boundingBox();
+            assert.ok(heading.y >= 0 && heading.y + heading.height <= page.viewportSize().height,
+                file+' heading at '+heading.y+'px on '+width+'px viewport');
+            const transcript = chapter.locator('details.transcript');
+            await transcript.locator('summary').click();
+            assert.equal(await transcript.evaluate(el=>el.open),false);
+            const line = transcript.locator('li[id]').first();
+            const lineId = await line.getAttribute('id');
+            await page.goto(new URL('#' + lineId, page.url()).href);
+            await line.waitFor({state:'visible'});
+            const box = await line.boundingBox();
+            assert.ok(Math.abs(box.y+box.height/2-page.viewportSize().height/2)<60, file+' line centered');
         }
         await page.goto('http://guide.test/talk-lessons/applied.html');
         assert.equal(await page.locator('[data-planned] li').count(),10-countApplied);
