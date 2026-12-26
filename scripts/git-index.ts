@@ -72,38 +72,39 @@ export function unitDiagrams(unit: string) {
 
 type LessonLink = {id: string; project: string; href: string};
 
-function card(links: LessonLink[], item: typeof topics[number]['items'][number]) {
+function card(links: LessonLink[], item: typeof topics[number]['items'][number], conversation: string, first: boolean) {
     const [unit, scene, title, description, ...captions] = item;
     const index = links.findIndex(link => link.id === 'git-' + unit);
     if (index < 0) throw new Error('Unknown Git unit ' + unit);
     const number = String(index + 1).padStart(2, '0');
     const {project, href} = links[index]!;
     const launch = `href="${href}" data-project="${escape(project)}" target="_blank" rel="noopener"`;
-    return `<li class="git-card" data-scene="${scene}">
+    return `<li class="git-card" data-scene="${scene}"${first ? ` id="unit-${unit}"` : ''}>
         <div class="git-sub"><span class="git-number">${number}</span>Git</div>
         <h3>${escape(title)}</h3>
-        <a class="git-gif" ${launch} title="単元を開く" aria-label="${escape(title)}の単元を開く"><img src="${gifPath(scene)}" width="640" height="328" loading="lazy" decoding="async" alt="${escape(title)}の図解：${captions.map(escape).join('→')}"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
+        <a class="git-gif" ${launch} title="単元を開く" aria-label="${escape(title)}の単元を開く"><img src="talk-lessons/${gifPath(scene)}" width="640" height="328" loading="lazy" decoding="async" alt="${escape(title)}の図解：${captions.map(escape).join('→')}"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
         <p>${escape(description)}</p>
         <ol hidden>${captions.map(line => `<li>${escape(line)}</li>`).join('')}</ol>
         <div class="git-links">
-            <a class="git-open" ${launch}>単元${number}を開く ↗</a>
-            <a class="git-details" href="#chapter-${number}" aria-label="単元${number}の説明を読む">説明を読む</a>
+            <a class="git-open" ${launch} aria-label="単元${number}をエディターで始める（新しいタブ）">エディターで始める ↗</a>
+            <a class="git-details" href="talk-lessons/${conversation}#chapter-${number}" aria-label="単元${number}の会話と解説を読む">会話と解説を読む</a>
         </div>
     </li>`;
 }
 
-export async function gitIndex(root: string, links: LessonLink[], options: {id?: string; title?: string; units?: Set<string>} = {}) {
-    const id = options.id ?? 'git-index';
+export async function gitIndex(root: string, links: LessonLink[], options: {id: string; title: string; units: Set<string>; conversation: string}) {
+    const id = options.id;
     const gifs = JSON.parse(await readFile(path.join(root, 'scripts/git-gifs.json'), 'utf8'));
     if (gifs.source !== await gifDigest()) throw new Error('図解の変更後は npm run build:git-gifs を実行してください。');
     for (const {items} of topics) {
-        for (const [, scene] of items) {
+        for (const [unit, scene] of items) {
+            if (!options.units.has(unit)) continue;
             const bytes = await readFile(path.join(root, 'docs/talk-lessons', gifPath(scene)));
             if (sha(bytes) !== gifs.files[scene]?.sha256) throw new Error(`git-${scene}.gif を再生成してください。`);
         }
     }
     const panels = topics.map(({name, items}, i) =>
-        `<ul id="${id}-panel-${i}" class="git-grid" aria-label="${name}">${items.filter(item => !options.units || options.units.has(item[0])).map(item => card(links, item)).join('\n')}</ul>`);
+        `<ul id="${id}-panel-${i}" class="git-grid" aria-label="${name}">${items.filter(item => options.units.has(item[0])).map(item => card(links, item, options.conversation, i === 0)).join('\n')}</ul>`);
     const tabs = topics.map(({name, icon: glyph}, i) =>
         `<label><input type="radio" name="${id}-route" aria-controls="${id}-panel-${i}" ${i === 0 ? 'checked' : ''}>${icon(glyph)}${name}</label>`);
     for (const file of indexAssets) await copyFile(path.join(root, 'story', file),
@@ -112,7 +113,7 @@ export async function gitIndex(root: string, links: LessonLink[], options: {id?:
     return `<style>${css}</style>
     <section class="git-index" id="${id}" aria-labelledby="${id}-heading">
         <div class="git-toolbar">
-            <h2 id="${id}-heading">${escape(options.title ?? '動く図解目次')}</h2>
+            <h2 id="${id}-heading">${escape(options.title)}</h2>
             <span class="git-key">図の A や B は、作品を記録した版です。</span>
         </div>
         <fieldset class="git-routes" aria-label="どこから学ぶ？">${tabs.join('')}</fieldset>
