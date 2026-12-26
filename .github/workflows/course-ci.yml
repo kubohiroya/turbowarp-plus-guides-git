@@ -54,3 +54,4 @@ jobs:
       - run: npx --no-install playwright install --with-deps chromium
       - run: node test/git-index.browser.mjs
       - run: node test/practice-sheets.browser.mjs
+      - run: node test/star-lab.browser.mjs

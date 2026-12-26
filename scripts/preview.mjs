@@ -16,6 +16,7 @@ const mime = {
   '.png': 'image/png',
   '.mp4': 'video/mp4',
   '.gif': 'image/gif',
+  '.zip': 'application/zip',
   '.sb3': 'application/octet-stream'
 };
 

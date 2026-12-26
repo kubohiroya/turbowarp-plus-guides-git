@@ -80,6 +80,19 @@ const reload=editor.getByRole('button',{name:'Reload Whole Project',exact:true})
 if(await reload.isVisible()){await reload.click();await editor.waitForTimeout(2000);}
 console.log('POST RESTORE VM',await editor.evaluate(vmCount));
 assert.deepEqual(await editor.evaluate(vmCount),pastValue);await run(editor,pastValue);console.log('RECOVERY PASS',fixture);
+if (fixture === '07-recovery') {
+    const lab = await context.newPage();
+    await lab.route(/^https?:/, route => route.abort());
+    await lab.goto(new URL('../docs/star-lab.html#practice', import.meta.url).href);
+    await lab.locator('#original').setInputFiles({
+        name: 'project.source.json', mimeType: 'application/json',
+        buffer: Buffer.from(archive[fixture + '/project.source.json'])
+    });
+    await lab.locator('#restored').setInputFiles(path.join(dir, 'project.source.json'));
+    await lab.locator('#result').filter({hasText: '数値の確認は完了'}).waitFor({timeout: 5000});
+    console.log('RESTORED COPY', await lab.locator('#result').innerText());
+    await lab.close();
+}
  // Dirty VM must reject another restoration without changing the new HEAD.
  const restored=git('rev-parse','HEAD');const beforeDirty=await readFile(path.join(dir,'project.source.json'));
  await editor.evaluate(()=>{const vm=window.vm;vm.stopAll();const t=vm.runtime.targets.find(t=>t.isOriginal&&t.getName()==='講座：星集め');t.setXY(31,0);vm.runtime.emitProjectChanged();});

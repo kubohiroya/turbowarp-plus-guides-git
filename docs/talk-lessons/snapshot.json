@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "保存とGitの記録は別の操作なんだ。保存しただけでは、履歴の版は増えないよ。",
+          "text": "保存は元のファイルを更新するよ。「コピーを保存」は別のファイルを作るよ。どちらもGitの履歴は増えないんだ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
