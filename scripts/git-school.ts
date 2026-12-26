@@ -41,35 +41,29 @@ export function school(routes: Route[], talk: boolean, scripts: string, version:
     };
     return (current: number, content: string) => {
         const home = current < 0;
-        const file = home ? 'index.html' : routes[current].file;
         const name = 'プラとモコのGit教室';
-        const mode = talk ? '会話と解説' : '図解で学ぶ';
         const title = home ? (talk ? '会話と解説' : name) : parts[current].title;
         const lead = home ? (talk ? 'プラとモコの会話で、実習の手順を確かめよう。' :
             'Scratchの作品づくりを通して、変更の記録から仲間との共同制作まで学ぼう。') : parts[current].goal;
-        const modes = `<nav class="modes" aria-label="学び方">
-            <a data-catalog href="${base}${file}"${talk ? '' : ' aria-current="page"'}>図解で学ぶ</a>
-            <a data-catalog href="${base}talk-lessons/${file}"${talk ? ' aria-current="page"' : ''}>会話と解説</a></nav>`;
         const headings = routes.map((route,i) => {
             const {label,title,goal,note} = parts[i];
             return home ? `<a class="choice part-${i}" data-catalog href="${route.file}">
                 <div class="picture">${illustration(i)}</div>
                 <div class="choice-text"><div class="label"><b>${label}</b> ${range(i)}</div>
                 <h2>${title}</h2><p>${goal}</p><small>${note}</small>
-                <strong>${talk ? '会話を読む' : '図解目次を開く'} <span aria-hidden="true">→</span></strong></div></a>` :
+                <strong>${talk ? '会話の目次を開く' : '図解目次を開く'} <span aria-hidden="true">→</span></strong></div></a>` :
                 `<a class="part-${i}" data-catalog href="${route.file}"${current===i?' aria-current="page"':''}>${label}<small>${range(i)}</small></a>`;
         }).join('');
         const nav = `<nav class="${home?'choices':'parts'}" aria-label="前編・後編・応用編の選択">${headings}</nav>`;
         return `<!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${home && !talk ? name : (home?'':parts[current].label+'　'+title+' ｜ ')+mode+' ｜ '+name}</title>
+<title>${home ? '' : parts[current].label + '　' + title + ' ｜ '}${talk ? '会話と解説 ｜ ' : ''}${name}</title>
 <link rel="stylesheet" href="${base}git-school.css"></head>
 <body class="school ${home ? 'portal':'part-'+current}"><main>
 <header class="school-head">
-${modes}
 <div class="hero">
 <img src="${assets}pura-explain.svg" width="328" height="300" alt="プラ">
-<div>${home && !talk ? '' : `<div class="eyebrow"><a data-catalog href="index.html">${name}</a>${home?'':'　/　'+parts[current].label}</div>`}
+<div>${home && !talk ? '' : `<div class="eyebrow"><a data-catalog href="${base}index.html">${name}</a>${home ? '' : '　/　' + parts[current].label + (talk ? 'の会話と解説' : '')}</div>`}
 <h1>${title}</h1><p>${lead}</p></div>
 <img src="${assets}moko-${home?'celebrate':'think'}.svg" width="328" height="300" alt="モコ">
 </div>

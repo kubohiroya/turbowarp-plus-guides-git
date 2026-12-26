@@ -16,14 +16,14 @@ try {
             const mime = {'.html':'text/html; charset=utf-8','.css':'text/css','.gif':'image/gif','.png':'image/png','.svg':'image/svg+xml'};
             await route.fulfill(data ? {body:data,contentType:mime[path.extname(filename)]||'application/octet-stream'} : {status:404});
         });
-        for (const prefix of ['', 'talk-lessons/']) {
+        for (const prefix of ['talk-lessons/', '']) {
             await page.goto('http://guide.test/'+prefix+'index.html');
             assert.equal(await page.locator('.choice').count(),3);
+            assert.equal(await page.locator('.modes, header a[href*="talk-lessons/"]').count(),0);
             assert.equal(await page.locator('article,.git-card').count(),0);
             assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
         }
         await page.locator('.choice[href="local.html"]').click();
-        await page.locator('.modes a').first().click();
         assert.equal(new URL(page.url()).pathname,'/local.html');
         assert.equal(await page.locator('.git-card').count(),40);
         const first=page.locator('.git-card').nth(0);
@@ -61,19 +61,25 @@ try {
                     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
                 }
             }
-            await page.locator('.modes a').last().click();
+            assert.equal(await page.locator('.modes').count(),0);
+            if (!count) continue;
+            const read = page.locator('.git-grid:visible .git-details').first();
+            assert.equal(await read.textContent(),'会話と解説を読む');
+            await read.click();
+            await page.waitForURL('**/talk-lessons/'+file+'#chapter-'+start);
+            assert.equal(await page.locator('.modes').count(),0);
             assert.equal(new URL(page.url()).pathname,'/talk-lessons/'+file);
             assert.equal(await page.locator('article[id^="chapter-"]').count(),count);
             assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
-            if (count) {
-                await page.locator('.lesson-list a').first().click();
-                assert.equal(new URL(page.url()).hash,'#chapter-'+start);
-                await page.locator('article:target .chapter-links a[data-catalog]').click();
-                assert.equal(new URL(page.url()).pathname,'/'+file);
-                await page.locator('.git-card:target').waitFor();
-                await page.goBack();
-            }
+            await page.locator('article:target .chapter-links a[data-catalog]').click();
+            assert.equal(new URL(page.url()).pathname,'/'+file);
+            await page.locator('.git-card:target').waitFor();
+            await page.goto('http://guide.test/talk-lessons/index.html');
+            await page.locator('.choice[href="'+file+'"]').click();
+            await page.locator('.lesson-list a').first().click();
+            assert.equal(new URL(page.url()).hash,'#chapter-'+start);
         }
+        await page.goto('http://guide.test/talk-lessons/applied.html');
         assert.equal(await page.locator('[data-planned] li').count(),10-countApplied);
         assert.equal(await page.locator('[data-planned] a').count(),0);
         await page.locator('.start summary').evaluate(el=>el.parentNode.open=true);
