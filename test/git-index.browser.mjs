@@ -103,7 +103,19 @@ try {
         await page.locator('.start summary').evaluate(el=>el.parentNode.open=true);
         await page.locator('a[href$="practice-guide.html#applied"]').first().click();
         assert.equal(new URL(page.url()).hash,'#applied');
-        await page.locator('#applied').waitFor();
+        const preparation = page.locator('#applied');
+        await preparation.getByText('途中参加の人と先生へ', {exact:true}).click();
+        const chapters = preparation.locator('a[href^="talk-lessons/applied.html#chapter-"]');
+        assert.equal(await chapters.count(),countApplied);
+        assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+        if (countApplied) {
+            await chapters.last().click();
+            assert.equal(new URL(page.url()).hash,'#chapter-'+(15+countApplied));
+            await page.locator('article:target').waitFor();
+            await page.locator('#work-'+(15+countApplied)+' a[href="../practice-guide.html#applied"]').click();
+            assert.equal(new URL(page.url()).hash,'#applied');
+            await preparation.waitFor();
+        }
         await page.goto('http://guide.test/practice-guide.html');
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
         assert.deepEqual(errors,[]);

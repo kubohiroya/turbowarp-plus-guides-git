@@ -373,6 +373,11 @@ test('block figures show the practice scripts as static SVG beside the lines tha
 test('applied activities, illustrated DSL, practice cards and answers agree', async () => {
     const exercises = await readJSON('story/applied-practice.json');
     const route = await readFile(path.join(root, 'docs/talk-lessons/applied.html'), 'utf8');
+    const guide = await readFile(path.join(root, 'docs/practice-guide.html'), 'utf8');
+    const preparation = guide.match(/<section id="applied">([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(preparation, 'Applied practice preparation is missing');
+    const entries = [...preparation.matchAll(/href="talk-lessons\/applied.html#chapter-(\d+)">第(\d+)単元<\/a>/g)];
+    assert.deepEqual(entries.map(m => [Number(m[1]), Number(m[2])]), appliedPlan.map((_, i) => [16+i, 16+i]));
     assert.equal(exercises.length, appliedPlan.length);
     assert.doesNotMatch(route, /practice-repositories\.zip|href="#git-index-github"/);
     for (const [i, {entry, manifest, document}] of lessons.slice(15).entries()) {
@@ -389,7 +394,8 @@ test('applied activities, illustrated DSL, practice cards and answers agree', as
         const asset = document.assets[line.figure.asset];
         assert.equal(asset.kind, 'image');
         assert.equal(asset.file, 'figures/' + entry.unit + '.svg');
-        assert.ok(route.includes('id="work-' + n + '"'));
+        const panel = route.split('id="work-' + n + '"')[1]?.split('</section>')[0];
+        assert.ok(panel?.includes('href="../practice-guide.html#applied"'), 'Missing preparation link for unit ' + n);
         assert.ok(route.includes('href="applied.html#chapter-' + n + '"'));
     }
 });
