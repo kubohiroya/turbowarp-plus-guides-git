@@ -24,11 +24,20 @@
 <section id="applied"><h2><a href="applied.html">応用編（16〜25単元）</a>の準備</h2>
 <p><a href="#github-prerequisites">後編の受講条件</a>を確認し、本人のアカウントと許可された練習先を使います。紙芝居が初めてなら、<a href="https://kubohiroya.github.io/turbowarp-plus-guides-kamishibai-authoring/talk-lessons/">紙芝居制作講座</a>でセリフの変更と上演を試しましょう。</p>
 <p>「玉手箱の約束」の開始版は先生から受け取ります。先生は<a href="https://github.com/kubohiroya/turbowarp-kamishibai-starter">紙芝居作品テンプレート</a>で検査済みの版を確認し、Actions の成果物 <code>checked-lesson</code> にある <code>lesson.sb3</code> を使ってください。まだ成果物が用意されていない場合は、<a href="https://github.com/kubohiroya/turbowarp-kamishibai-samples-my-urashima/blob/main/git-course/story.kamishibai.yaml">開始版の台本</a>と<a href="https://github.com/kubohiroya/turbowarp-kamishibai-samples-my-urashima/blob/main/git-course/solution.kamishibai.yaml">完成見本の台本</a>を比べます。台本だけでは絵や音を含めた上演はできません。練習先への書き込み・レビュー・公開の実機確認は進行中です。用意できない場合は、まず各単元の会話と図解を読み、確認問題に自分の言葉で答えましょう。</p>
-<details><summary>途中参加の人と先生へ</summary><ul>
-<li>16〜19　開始版と完成見本の両方を用意します。18の変更は lines で試し、19が終わったら変更を残したまま main に戻ります。</li>
-<li>20〜22　班の main で箱を開ける結末を確認します。21からは完成の条件を書いたIssue、22からは ending-keep の提案用コピーも必要です。</li>
-<li>23　統合前の同じ版から練習用の二つの枝と統合先を準備します。作業中の班の main で競合を起こさないでください。</li>
-<li>24〜25　事前に検査が動いた版を用意します。失敗の実験は専用の枝で行い、25では修正して検査に合格した統合版を使います。</li></ul></details>
+<details><summary>途中参加の人と先生へ</summary>
+<p>始めたい単元の準備を確認し、単元番号を選んで会話と実習を開きましょう。班の準備が整うまでは、図解と確認問題に取り組めます。実際に操作したことは別に記録します。</p>
+<ul>
+<li><a href="talk-lessons/applied.html#chapter-16">第16単元</a>　開始版と完成見本を別々に開きます。上演できないときは、上の二つの台本で浜辺の場面を比べます。</li>
+<li><a href="talk-lessons/applied.html#chapter-17">第17単元</a>　先生に、班で使える練習先と、誰が作品を見られる設定にするかを確認します。先生が用意した場合はそのURLを使います。</li>
+<li><a href="talk-lessons/applied.html#chapter-18">第18単元</a>　班の開始版を取得します。未保存の変更がないことを確認し、<code>lines</code> で乙姫のセリフを変えます。</li>
+<li><a href="talk-lessons/applied.html#chapter-19">第19単元</a>　第18単元の <code>lines</code> を使います。ここから始める人は開始版のコピーで背景と音を試せます。次に進む前に変更を記録します。</li>
+<li><a href="talk-lessons/applied.html#chapter-20">第20単元</a>　班の <code>main</code> に戻り、浦島が箱を開ける結末を確認します。変更を相談するIssueを班で一つ作ります。</li>
+<li><a href="talk-lessons/applied.html#chapter-21">第21単元</a>　班のIssueで完成の条件を確認します。開始版の <code>main</code> から <code>ending-keep</code> を作ります。</li>
+<li><a href="talk-lessons/applied.html#chapter-22">第22単元</a>　班の元の版 <code>main</code> と提案版 <code>ending-keep</code>、Issue番号を用意し、作者と確認役を決めます。</li>
+<li><a href="talk-lessons/applied.html#chapter-23">第23単元</a>　統合前の同じコミットから <code>promise-a</code>、<code>promise-b</code> と練習用の統合先を用意します。班の <code>main</code> は使いません。</li>
+<li><a href="talk-lessons/applied.html#chapter-24">第24単元</a>　検査が成功したコミットのIDを控えます。練習専用の枝で <code>Gong</code> を外し、失敗を確認したら同じファイルを元の位置に戻します。</li>
+<li><a href="talk-lessons/applied.html#chapter-25">第25単元</a>　検査に合格した統合版を使い、責任者と素材の利用条件や公開範囲を確認します。許可がない場合は班内で確認し、公開を見送った理由を残します。</li>
+</ul></details>
 <ol><li>講座用SB3でプラとモコの説明を読み、班で複製した作品フォルダを別に開きます。作業前に、送信先が自分たちの練習先か確かめましょう。</li>
 <li>第18単元で編集するのは練習用の改作台本です。公式のMy-Urashima通常版SB3に入っているのはメニュー用の短い台本で、物語の本体は別にあります。セリフが見つからないときは開いた作品と台本を確認しましょう。</li>
 <li>途中から始めるときは、指定された開始版を新しい作業場所に用意し、班の変更を残します。結末まで上演してから編集を始めます。</li></ol>
