@@ -113,8 +113,13 @@ scenes:
       waitFor: advance
       figure:
         asset: figure_git_story_lines
-        caption: 一言だけ直す
-        alt: 開けないで → 大切にしてね → 意図を記録
+        caption: "乙姫の一言で変える場所"
+        alt: "「この箱は開けないでくださいね。」から「この玉手箱は、開けないでね。」に変える。 この箱は → この玉手箱は → 意図を記録"
+  - Pura.say:
+      styles: [pura]
+      anchor: look-closely
+      text: "welcome は場面の名前、Princess.say は乙姫が話す合図。まず text の右にあるせりふを探そう。行頭の空白はそのままだよ。"
+      waitFor: advance
   - Moko.say:
       styles:
       - moko
@@ -161,6 +166,12 @@ scenes:
             - "\n3 "
             - variable: practice_title
   - Pura.say:
+      styles: [pura]
+      anchor: diagram-pause
+      point: tutorial.notes
+      text: "「解説」の動く図で、台本の差分で残す部分を追ってみよう。"
+      waitFor: advance
+  - Pura.say:
       styles:
       - pura
       anchor: prepare
@@ -168,6 +179,12 @@ scenes:
       waitFor: advance
       point:
         block: preview
+  - Pura.say:
+      styles: [pura]
+      anchor: preview-result
+      point: {block: finish}
+      text: "最後の手順を見て。箱の名前を足した理由を、後から読む人に一言で伝えよう。"
+      waitFor: advance
   - Moko.say:
       styles:
       - moko
@@ -185,6 +202,11 @@ scenes:
       - pura
       anchor: practice-1
       text: 保存して上演し、返事と結末は同じか確かめよう。差分で台本文と自動更新された情報を区別しよう。
+      waitFor: advance
+  - Moko.say:
+      styles: [moko]
+      anchor: compare-result
+      text: "箱の名前が分かるようになったよ。次の浦島の返事まで変わっていないかな？"
       waitFor: advance
   - Pura.say:
       styles:

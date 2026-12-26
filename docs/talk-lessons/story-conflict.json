@@ -123,6 +123,21 @@
           }
         },
         {
+          "id": "look-closely",
+          "actor": "pura",
+          "text": "二人とも乙姫の同じ一行を直したんだね。どの言葉を残すか決める前に、それぞれの狙いを聞こう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
           "id": "how",
           "actor": "moko",
           "text": "上演したとき、乙姫が一度だけ話せば両方の意図が届くね。",
@@ -143,6 +158,22 @@
       "id": "practice",
       "title": "使い方",
       "steps": [
+        {
+          "id": "diagram-pause",
+          "actor": "pura",
+          "text": "「解説」の動く図で、取り込みが止まるところを追ってみよう。",
+          "point": "tutorial.notes",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
         {
           "id": "prepare",
           "actor": "pura",
@@ -170,6 +201,24 @@
               "url": "applied.html#work-23"
             }
           ]
+        },
+        {
+          "id": "preview-result",
+          "actor": "pura",
+          "text": "統合で止まる場面を見よう。外部Gitでの統合を中止するなら、記録前に git merge --abort を使うよ。",
+          "point": {
+            "block": "finish"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
         },
         {
           "id": "ready",
@@ -205,6 +254,21 @@
           "id": "practice-1",
           "actor": "pura",
           "text": "練習用統合先にAを取り込み、次にBを取り込もう。必要に応じて外部Gitを使い、競合した行と両方の意図を確認しよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "compare-result",
+          "actor": "moko",
+          "text": "「約束だよ。箱は開けないでね」なら両方の思いが伝わりそう。相談してから一行にするよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",

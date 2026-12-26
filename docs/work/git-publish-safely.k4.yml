@@ -192,6 +192,17 @@ scenes:
       anchor: practice-0
       text: "公開先、権限、公開範囲、作者名・メールを確認する。実際の送信は不要だよ。"
       waitFor: advance
+  - Pura.say:
+      styles: [pura]
+      anchor: safety-locations
+      point: tutorial.notes
+      text: "「解説」で公開前の確認をたどろう。今の画面のほかに、昔の記録から読めるものにも注意してね。"
+      waitFor: advance
+  - Pura.say:
+      styles: [pura]
+      anchor: terminal-dummy
+      text: "ここからは外部Gitを使うよ。15-safetyの中で、二つのファイル名を1行に一つずつ書いてね。"
+      waitFor: advance
   - Moko.say:
       styles:
       - moko
@@ -201,6 +212,12 @@ scenes:
         asset: result_publish_safely_practice_1
         alt: ".gitignore に二つの名前を書いた後の結果。git status に untracked-dummy.txt は出ない。git ls-files には tracked-dummy.txt がまだ残っている。"
         caption: ".gitignore が効くのは、まだ記録していないファイルだけ"
+      waitFor: advance
+  - Pura.say:
+      styles: [pura]
+      anchor: predict-hidden
+      point: drawer.gitHistory
+      text: "履歴に入れた方は、後から隠せるのかな。「Git 履歴」のように前の版を読める場所を思い出してね。"
       waitFor: advance
   - Pura.say:
       styles:

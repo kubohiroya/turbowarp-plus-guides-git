@@ -11,7 +11,10 @@ export function createPractice(unit: string, title: string) {
     b.variable('手順');
     const steps = topic.slice(4);
     b.stack([named('preview', b.key('g')), b.set('手順', 0), block('looks_show'),
-        ...steps.flatMap(line => [b.change('手順', 1), block('looks_sayforsecs', {MESSAGE: line, SECS: 2})]),
+        ...steps.flatMap((line, i) => {
+            const say = block('looks_sayforsecs', {MESSAGE: line, SECS: 2});
+            return [b.change('手順', 1), i === steps.length - 1 ? named('finish', say) : say];
+        }),
         block('looks_hide')]);
     b.note('このブロックでは実習の順番だけを予習します。班の作品やGitHubは変更されません。',
         {x: 420, y: 40, width: 310, height: 162});

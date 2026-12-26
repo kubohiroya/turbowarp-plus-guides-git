@@ -399,3 +399,32 @@ test('applied activities, illustrated DSL, practice cards and answers agree', as
         assert.ok(route.includes('href="applied.html#chapter-' + n + '"'));
     }
 });
+
+test('every unit has concrete cues and an illustrated dialogue within the App bundle limit', async () => {
+    const {document} = combineCourse(course, lessons);
+    // The embedded player pinned at 4.0.124 checks this at startup, after packaging succeeds.
+    const images = Object.values(document.assets).filter((a: any) => a.kind === 'image');
+    assert.ok(images.length <= 64, 'The combined story exceeds the embedded image file limit');
+    for (const {entry, document, manifest} of lessons) {
+        const points = manifest.sections.flatMap(section => section.steps).filter(step => step.point);
+        assert.ok(points.length >= 3, entry.id);
+        assert.ok(points.some(step => step.point.block), entry.id);
+        const route = entry.part < 3 ? 'local' : entry.part === 3 ? 'github' : 'applied';
+        const page = await readFile(path.join(root, 'docs/talk-lessons', route + '.html'), 'utf8');
+        const card = page.split('<article ').find(card => card.includes('work/' + entry.id + '-4.0.sb3'));
+        assert.ok(card?.includes('class="walkthrough"'), entry.id);
+        const figures = Object.values(document.scenes).flat().flatMap((action: any) => {
+            const line = action['Pura.say'] ?? action['Moko.say'];
+            return line?.figure ? [line.figure] : [];
+        });
+        assert.ok(figures.length, entry.id);
+        assert.equal(card.match(/class="still"/g)?.length, figures.length);
+        for (const {asset} of figures) {
+            const file = document.assets[asset].file;
+            const src = 'assets/' + file.replaceAll('/', '--');
+            assert.ok(card.includes('src="' + src + '"'), src);
+            assert.deepEqual(await readFile(path.join(root, 'docs/talk-lessons', src)),
+                await readFile(path.join(root, 'story/lessons', file)));
+        }
+    }
+});

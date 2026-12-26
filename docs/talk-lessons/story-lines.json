@@ -93,6 +93,21 @@
           }
         },
         {
+          "id": "look-closely",
+          "actor": "pura",
+          "text": "welcome は場面の名前、Princess.say は乙姫が話す合図。まず text の右にあるせりふを探そう。行頭の空白はそのままだよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
           "id": "feature-0",
           "actor": "moko",
           "text": "Princess.sayのtextを「この玉手箱は、開けないでね。」にしてみるね。",
@@ -144,6 +159,22 @@
       "title": "使い方",
       "steps": [
         {
+          "id": "diagram-pause",
+          "actor": "pura",
+          "text": "「解説」の動く図で、台本の差分で残す部分を追ってみよう。",
+          "point": "tutorial.notes",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
           "id": "prepare",
           "actor": "pura",
           "text": "最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。",
@@ -170,6 +201,24 @@
               "url": "applied.html#work-18"
             }
           ]
+        },
+        {
+          "id": "preview-result",
+          "actor": "pura",
+          "text": "最後の手順を見て。箱の名前を足した理由を、後から読む人に一言で伝えよう。",
+          "point": {
+            "block": "finish"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
         },
         {
           "id": "ready",
@@ -205,6 +254,21 @@
           "id": "practice-1",
           "actor": "pura",
           "text": "保存して上演し、返事と結末は同じか確かめよう。差分で台本文と自動更新された情報を区別しよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "compare-result",
+          "actor": "moko",
+          "text": "箱の名前が分かるようになったよ。次の浦島の返事まで変わっていないかな？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -337,8 +401,8 @@
       "description": "変更の目的を一つに絞ります。",
       "src": "assets/git-story-lines-0.gif",
       "captions": [
-        "開けないで",
-        "大切にしてね",
+        "この箱は",
+        "この玉手箱は",
         "意図を記録"
       ]
     },

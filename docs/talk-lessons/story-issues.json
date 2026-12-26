@@ -123,6 +123,21 @@
           }
         },
         {
+          "id": "look-closely",
+          "actor": "pura",
+          "text": "「よい結末にする」だけだと、描く絵が決まらないね。最後の絵で箱が閉じている、なら別の人も確かめられるよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
           "id": "how",
           "actor": "moko",
           "text": "担当のほかに、どの仕事を待っているかも書いておくよ。",
@@ -143,6 +158,22 @@
       "id": "practice",
       "title": "使い方",
       "steps": [
+        {
+          "id": "diagram-pause",
+          "actor": "pura",
+          "text": "「解説」の動く図で、脚本と絵を合わせる順番を追ってみよう。",
+          "point": "tutorial.notes",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
         {
           "id": "prepare",
           "actor": "pura",
@@ -170,6 +201,24 @@
               "url": "applied.html#work-20"
             }
           ]
+        },
+        {
+          "id": "preview-result",
+          "actor": "pura",
+          "text": "三つ目を見よう。上演して確かめる役には、どの場面で止めるかも伝えてね。",
+          "point": {
+            "block": "finish"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
         },
         {
           "id": "ready",
@@ -205,6 +254,21 @@
           "id": "practice-1",
           "actor": "pura",
           "text": "脚本担当は最後の二言、美術担当は最後の衣装、演出担当は浜辺の場面を確認しよう。誰がどの行を変えるか相談しよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "compare-result",
+          "actor": "moko",
+          "text": "せりふを決める人と絵を変える人、どちらが先に台本を触るかも書いておくよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",

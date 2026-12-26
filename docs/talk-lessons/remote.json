@@ -225,6 +225,40 @@
           ]
         },
         {
+          "id": "send-from",
+          "actor": "pura",
+          "text": "最初はpuraだよ。右の間隔が60の版をB、50に直して記録した版をCと呼ぼう。",
+          "point": {
+            "block": "call",
+            "input": "gap"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "local-target",
+          "actor": "pura",
+          "text": "git remote -v で origin が練習用の shared.git を指しているか見よう。違ったら送信せず、練習ZIPを確認してね。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
           "id": "practice-0",
           "actor": "pura",
           "text": "puraで間隔を50へ変更して保存・コミットし、git push origin main でローカル共有先へ送る。",
@@ -243,6 +277,22 @@
           "id": "practice-1",
           "actor": "moko",
           "text": "mokoで git fetch origin。git log --graph --all --oneline でorigin/mainだけが進んだことを確認。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "fetch-pause",
+          "actor": "pura",
+          "text": "「解説」で送信の後を追おう。mokoはCがあることを知ったけれど、自分の作品はまだBだね。",
+          "point": "tutorial.notes",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -287,7 +337,7 @@
         {
           "id": "practice-4",
           "actor": "pura",
-          "text": "両方が別々の変更をコミットした場合は安全に止まるか確かめよう。共有先の履歴を上書きする強制pushは行わない。",
+          "text": "二人が別々に進んだ場合は、図で止まる理由を確認しよう。共有先を上書きする強制pushはしないよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",

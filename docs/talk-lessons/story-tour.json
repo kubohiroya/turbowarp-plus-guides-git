@@ -93,9 +93,24 @@
           }
         },
         {
+          "id": "look-closely",
+          "actor": "pura",
+          "text": "上演は作品を動かして見ること。まずは竜宮城で聞こえた約束を一言、次に浜辺で見えた絵を一つ、メモしよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
           "id": "feature-0",
           "actor": "moko",
-          "text": "welcomeで銅鑼が鳴る。endingに移って、浜辺で波の音がするね。",
+          "text": "最初の場面 welcome で銅鑼が鳴るね。最後の場面 ending に移ると、浜辺で波の音がするよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -144,6 +159,22 @@
       "title": "使い方",
       "steps": [
         {
+          "id": "diagram-pause",
+          "actor": "pura",
+          "text": "「解説」の動く図で、どの場面を記録するかを追ってみよう。",
+          "point": "tutorial.notes",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
           "id": "prepare",
           "actor": "pura",
           "text": "最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。",
@@ -170,6 +201,24 @@
               "url": "applied.html#work-16"
             }
           ]
+        },
+        {
+          "id": "preview-result",
+          "actor": "pura",
+          "text": "最後の「版と結果を記録」を見てね。版の名前と見た絵を対にして書くと、見本と混ざらないよ。",
+          "point": {
+            "block": "finish"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
         },
         {
           "id": "ready",
@@ -205,6 +254,21 @@
           "id": "practice-1",
           "actor": "pura",
           "text": "浜辺で、浦島の最後の一言と手元の絵を記録しよう。完成見本も同じ場所で止めよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "compare-result",
+          "actor": "moko",
+          "text": "最後の絵だけでも話の結末が分かりそう。次はどの行で絵が決まるのかな。",
           "placement": {
             "pura": {
               "target": "code.workspace",

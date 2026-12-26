@@ -58,7 +58,7 @@ export function school(routes: Route[], talk: boolean, scripts: string, version:
         return `<!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${home ? '' : parts[current].label + '　' + title + ' ｜ '}${talk ? '会話と解説 ｜ ' : ''}${name}</title>
-<link rel="stylesheet" href="${base}git-school.css"></head>
+<link rel="stylesheet" href="${base}git-school.css">${talk && !home ? '<link rel="stylesheet" href="assets/git-diagram.css"><script defer src="../conversation.js"></script>' : ''}</head>
 <body class="school ${home ? 'portal':'part-'+current}"><main>
 <header class="school-head">
 <div class="hero">

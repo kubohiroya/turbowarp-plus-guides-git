@@ -186,6 +186,17 @@ scenes:
       text: "Gキーの下の間隔を、二人の版で比べよう。ZIPを新しく展開してpura・moko・shared.gitを使おう。両コピーはBから始まるよ。"
       waitFor: advance
   - Pura.say:
+      styles: [pura]
+      anchor: send-from
+      point: {block: call, input: gap}
+      text: "最初はpuraだよ。右の間隔が60の版をB、50に直して記録した版をCと呼ぼう。"
+      waitFor: advance
+  - Pura.say:
+      styles: [pura]
+      anchor: local-target
+      text: "git remote -v で origin が練習用の shared.git を指しているか見よう。違ったら送信せず、練習ZIPを確認してね。"
+      waitFor: advance
+  - Pura.say:
       styles:
       - pura
       anchor: practice-0
@@ -204,6 +215,12 @@ scenes:
         asset: result_remote_practice_1
         alt: "履歴の C の行に origin/main、B の行に HEAD と main がある。"
         caption: "moko で fetch した後：進んだのは origin/main だけ。main はまだ B"
+      waitFor: advance
+  - Pura.say:
+      styles: [pura]
+      anchor: fetch-pause
+      point: tutorial.notes
+      text: "「解説」で送信の後を追おう。mokoはCがあることを知ったけれど、自分の作品はまだBだね。"
       waitFor: advance
   - Pura.say:
       styles:
@@ -225,7 +242,7 @@ scenes:
       styles:
       - pura
       anchor: practice-4
-      text: "両方が別々の変更をコミットした場合は安全に止まるか確かめよう。共有先の履歴を上書きする強制pushは行わない。"
+      text: "二人が別々に進んだ場合は、図で止まる理由を確認しよう。共有先を上書きする強制pushはしないよ。"
       figure:
         asset: result_remote_practice_4
         alt: "moko で git pull --ff-only を実行した結果。Not possible to fast-forward, aborting. と出て止まっている。"

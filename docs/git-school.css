@@ -115,3 +115,18 @@ body.school {margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 sy
 .school article dt {font-weight:700;color:var(--muted)}
 .school article dd {margin:0 0 .45em}
 .school :is(#units, .transcript li, .transcript dfn) {scroll-margin-top:65px}
+
+/* Illustrated dialogue and a learner-paced three-frame sequence. */
+.transcript :is(.walkthrough,.still) {margin:1rem auto 1.6rem;max-width:42rem;text-align:center}
+.still img {display:block;max-width:100%;height:auto;max-height:22rem;object-fit:contain;margin:auto;border-radius:8px;background:white}
+.still figcaption {font-size:.88rem;color:var(--muted);margin-top:.45rem}
+.walkthrough {border:1px solid var(--line);border-radius:14px;padding:clamp(.6rem,2vw,1rem)}
+.walkthrough .git-plot {background-color:#f6f7fd;margin:.8em 0}
+.walkthrough .frames {display:grid;grid-template-columns:repeat(3,1fr);gap:.35em}
+.walkthrough button {font:inherit;font-size:.94rem;padding:.55em .6em;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.walkthrough button:enabled {cursor:pointer}
+.walkthrough button[aria-pressed=true] {background:var(--wash);border-color:var(--accent);box-shadow:inset 0 -3px var(--accent);font-weight:700}
+.walkthrough .play {background:var(--accent);color:var(--surface);padding:.5em 1.5em;margin-top:.8em}
+@media(max-width:600px){.walkthrough .frames{grid-template-columns:1fr;text-align:left}.frames button{text-align:left}}
+.first-save {margin:1em auto;text-align:center;max-width:48rem;scroll-margin-top:5rem}
+.first-save video {display:block;width:100%;height:auto;aspect-ratio:8/5;background:#182650;border-radius:10px;margin:.6rem auto}

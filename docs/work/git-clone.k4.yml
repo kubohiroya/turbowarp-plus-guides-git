@@ -183,7 +183,13 @@ scenes:
       - pura
       anchor: prepare
       point: {block: key}
-      text: "Gキーのコードがもう一つの作業場所にも届くか確かめよう。ZIPのpura、moko、shared.gitを同じ場所に展開しよう。shared.gitは作品を直接編集しない共有用リポジトリだよ。"
+      text: "Gキーのコードが新しい場所にも届くか見よう。練習ZIPのpura、moko、shared.gitを同じ場所に展開するよ。"
+      waitFor: advance
+  - Pura.say:
+      styles: [pura]
+      anchor: locations
+      point: tutorial.notes
+      text: "puraとmokoは二人の作業場所。shared.gitは受け渡し用で、ここでは編集しないよ。今回は手元の端末で試せるんだ。"
       waitFor: advance
   - Pura.say:
       styles:
@@ -194,6 +200,11 @@ scenes:
         asset: result_clone_practice_0
         alt: "git clone shared.git practice-clone の出力と、フォルダの一覧。practice-clone が増えている。"
         caption: "新しいコピー practice-clone ができた"
+      waitFor: advance
+  - Pura.say:
+      styles: [pura]
+      anchor: enter-copy
+      text: "新しくできた practice-clone の中に移ろう。git log の一覧を閉じられないときは q キーを押してね。"
       waitFor: advance
   - Moko.say:
       styles:
@@ -210,6 +221,12 @@ scenes:
       - pura
       anchor: practice-2
       text: "pura、moko、practice-cloneの三つのコピーがB（6個・60）を持つことを確かめよう。"
+      waitFor: advance
+  - Moko.say:
+      styles: [moko]
+      anchor: predict-clone
+      point: {block: call, input: count}
+      text: "左の数はどこでも6だね。練習で片方だけ7に変えたら、もう一方はいくつだろう？"
       waitFor: advance
   - Moko.say:
       styles:

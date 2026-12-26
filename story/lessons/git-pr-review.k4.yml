@@ -187,16 +187,33 @@ scenes:
       text: "Gキーのコードを変えたら、どの数を確認する？練習ガイドの模擬PRを開こう。許可済みGitHub練習先がなくてもレビューの練習はできるよ。"
       waitFor: advance
   - Pura.say:
+      styles: [pura]
+      anchor: mock-first
+      point: tutorial.notes
+      text: "まずは紙の上で試そう。「解説」の図で、提案を出す人と読む人を指でたどってみよう。"
+      waitFor: advance
+  - Pura.say:
       styles:
       - pura
       anchor: practice-0
       text: "模擬PRの課題、base=main、head=experiment、目的を読む。"
       waitFor: advance
   - Moko.say:
+      styles: [moko]
+      anchor: direction
+      text: "取り込み先のbaseがmain。変更を出す側のheadがexperiment。どちらを変えたいかを先に読むんだね。"
+      waitFor: advance
+  - Moko.say:
       styles:
       - moko
       anchor: practice-1
       text: "作者役は何をなぜ変えたか、確認した結果とまだ確認していないことを書く。"
+      waitFor: advance
+  - Pura.say:
+      styles: [pura]
+      anchor: review-gap
+      point: {block: call, input: count}
+      text: "たとえば「間隔だけを変えた」と書かれていたら、左の個数は6のままかな？ 実行して確かめるところを決めよう。"
       waitFor: advance
   - Pura.say:
       styles:

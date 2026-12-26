@@ -194,6 +194,7 @@ scenes:
       styles:
       - moko
       anchor: practice-1
+      point: drawer.gitHistory
       text: "Bの履歴からexperimentというブランチを作り、作業先をexperimentに切り替える。外部Gitなら git switch -c experiment。"
       figure:
         asset: result_branch_practice_1
@@ -201,9 +202,15 @@ scenes:
         caption: "B の「⋯」→「ここからブランチを作る…」：名前を入れ、「作ったら切り替える」のまま作る"
       waitFor: advance
   - Pura.say:
+      styles: [pura]
+      anchor: before-edit
+      text: "練習先の表示が experiment になったかな？ main のままなら、まだ編集せず切り替え直そう。"
+      waitFor: advance
+  - Pura.say:
       styles:
       - pura
       anchor: practice-2
+      point: {block: call, input: gap}
       text: "間隔を50へ変更してGキーで実行。保存して差分を読み、Dとしてコミットする。"
       figure:
         asset: result_branch_practice_2
@@ -214,7 +221,12 @@ scenes:
       styles:
       - moko
       anchor: practice-3
-      text: "mainへ切り替え、再読込して6個・60を確認。説明の変更をEとしてコミットしよう。"
+      text: "mainへ切り替えて再読込し、6個・60に戻ったか見よう。試作のDが消えたわけではないよ。"
+      waitFor: advance
+  - Pura.say:
+      styles: [pura]
+      anchor: edit-e
+      text: "次はmainで説明だけを直して、Eとして記録する。間隔を変えたのはどちらの枝だったかな？"
       waitFor: advance
   - Pura.say:
       styles:

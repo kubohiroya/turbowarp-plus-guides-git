@@ -53,3 +53,4 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npx --no-install playwright install --with-deps chromium
       - run: node test/git-index.browser.mjs
+      - run: node test/practice-sheets.browser.mjs

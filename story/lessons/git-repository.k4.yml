@@ -76,6 +76,11 @@ scenes:
       text: "Gitは作品の変更を記録して、前の状態と比べたり取り戻したりできる道具だよ。こういう仕組みをバージョン管理というんだ。"
       waitFor: advance
   - Pura.say:
+      styles: [pura]
+      anchor: two-days
+      text: "月曜日は星が5個、火曜日は6個。月曜日の様子を残すには、5個のうちに記録しておくんだ。"
+      waitFor: advance
+  - Pura.say:
       styles:
       - pura
       anchor: git-local
@@ -215,10 +220,27 @@ scenes:
               3 '
             - variable: practice_title
   - Pura.say:
+      styles: [pura]
+      anchor: guide-toggle
+      point: tutorial.toggle
+      text: "「とびだすガイド」をオンにすると、この講座の画面に矢印が出るよ。別のタブに移ったら同じ場所を探してね。"
+      waitFor: advance
+  - Pura.say:
+      styles: [pura]
+      anchor: sample-count
+      point: {block: call, input: count}
+      text: "講座の「星を並べる」を見て。左の数が星の個数だよ。今日はこの5個の状態から始めよう。"
+      waitFor: advance
+  - Pura.say:
       styles:
       - pura
       anchor: prepare
-      text: "実習ガイドの「星集めの練習SB3」を別のPlus Editorタブで開こう。星5個・間隔60で、まだ履歴はないよ。講座そのものを保存しないでね。"
+      text: "実習ガイドの「星集めの練習SB3」を別のタブで開こう。講座を読むタブと、作品を保存するタブを分けておくよ。"
+      waitFor: advance
+  - Moko.say:
+      styles: [moko]
+      anchor: which-tab
+      text: "保存するのは星集めの方だね。プラとモコのお話はここに残しておこう。"
       waitFor: advance
   - Pura.say:
       styles:
@@ -242,10 +264,15 @@ scenes:
         caption: "コピーを保存した後：「保存したコピーを開く」を選ぶ"
       waitFor: advance
   - Pura.say:
+      styles: [pura]
+      anchor: open-copy
+      text: "「保存したコピーを開く」を選ぼう。これからはGitを使えるコピーで練習するよ。元の作品はそのまま残るよ。"
+      waitFor: advance
+  - Pura.say:
       styles:
       - pura
       anchor: practice-2
-      text: "「保存したコピーを開く」を選ぼう。元の作品を残して、Gitを使えるコピーで練習できるよ。コピーの「ローカル Git」→「Git 履歴」で、まだコミットがないことを確かめよう。次の単元もこのコピーを使うよ。"
+      text: "コピーの「ローカル Git」→「Git 履歴」を開こう。まだコミットがないので、一覧が空なら準備完了！ 次もこのコピーを使うよ。"
       figure:
         asset: result_repository_practice_2
         alt: "左の引出しで「Git 履歴」が選ばれている。作業中のブランチは main で、コミットの一覧には何もない。"
@@ -328,7 +355,12 @@ scenes:
       styles:
       - pura
       anchor: external-git-definition
-      text: "外部GitとはPlus Editorの外でGitコマンドなどを操作する方法だよ。フォルダを作れない環境では、練習ZIPの02-uninitializedを外部Gitで初期化する補助経路もある。"
+      text: "Plus Editorの外で、命令を入力するなどしてGitを使う方法を、この講座では「外部Git」と呼ぶよ。"
+      waitFor: advance
+  - Pura.say:
+      styles: [pura]
+      anchor: fallback
+      text: "フォルダを作れないときは、先生と一緒に練習ZIPの02-uninitializedを外部Gitで初期化する方法もあるよ。"
       waitFor: advance
   - Moko.say:
       styles:

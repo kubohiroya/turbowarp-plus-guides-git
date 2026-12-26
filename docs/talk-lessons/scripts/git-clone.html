@@ -183,166 +183,183 @@
 <span class="ln" id="L183">183</span>      - pura
 <span class="ln" id="L184">184</span>      anchor: prepare
 <span class="ln" id="L185">185</span>      point: {block: key}
-<span class="ln" id="L186">186</span>      text: &quot;Gキーのコードがもう一つの作業場所にも届くか確かめよう。ZIPのpura、moko、shared.gitを同じ場所に展開しよう。shared.gitは作品を直接編集しない共有用リポジトリだよ。&quot;
+<span class="ln" id="L186">186</span>      text: &quot;Gキーのコードが新しい場所にも届くか見よう。練習ZIPのpura、moko、shared.gitを同じ場所に展開するよ。&quot;
 <span class="ln" id="L187">187</span>      waitFor: advance
-</div><div class="action" id="practice-0"><a class="say" href="../github.html#git-clone--practice-0">会話で読む</a><span class="ln" id="L188">188</span>  - Pura.say:
-<span class="ln" id="L189">189</span>      styles:
-<span class="ln" id="L190">190</span>      - pura
-<span class="ln" id="L191">191</span>      anchor: practice-0
-<span class="ln" id="L192">192</span>      text: &quot;外部Gitで展開先へ移動し、git clone shared.git practice-clone で新しいコピーを作る。&quot;
-<span class="ln" id="L193">193</span>      figure:
-<span class="ln" id="L194">194</span>        asset: result_clone_practice_0
-<span class="ln" id="L195">195</span>        alt: &quot;git clone shared.git practice-clone の出力と、フォルダの一覧。practice-clone が増えている。&quot;
-<span class="ln" id="L196">196</span>        caption: &quot;新しいコピー practice-clone ができた&quot;
-<span class="ln" id="L197">197</span>      waitFor: advance
-</div><div class="action" id="practice-1"><a class="say" href="../github.html#git-clone--practice-1">会話で読む</a><span class="ln" id="L198">198</span>  - Moko.say:
-<span class="ln" id="L199">199</span>      styles:
-<span class="ln" id="L200">200</span>      - moko
-<span class="ln" id="L201">201</span>      anchor: practice-1
-<span class="ln" id="L202">202</span>      text: &quot;practice-cloneで git log と git remote -v を実行し、取得した履歴Bと共有先を確認。&quot;
-<span class="ln" id="L203">203</span>      figure:
-<span class="ln" id="L204">204</span>        asset: result_clone_practice_1
-<span class="ln" id="L205">205</span>        alt: &quot;git log には B と A があり、git remote -v には origin と shared.git が出ている。&quot;
-<span class="ln" id="L206">206</span>        caption: &quot;取得した履歴は B まで。共有先の名前は origin&quot;
-<span class="ln" id="L207">207</span>      waitFor: advance
-</div><div class="action" id="practice-2"><a class="say" href="../github.html#git-clone--practice-2">会話で読む</a><span class="ln" id="L208">208</span>  - Pura.say:
-<span class="ln" id="L209">209</span>      styles:
-<span class="ln" id="L210">210</span>      - pura
-<span class="ln" id="L211">211</span>      anchor: practice-2
-<span class="ln" id="L212">212</span>      text: &quot;pura、moko、practice-cloneの三つのコピーがB（6個・60）を持つことを確かめよう。&quot;
-<span class="ln" id="L213">213</span>      waitFor: advance
-</div><div class="action" id="practice-3"><a class="say" href="../github.html#git-clone--practice-3">会話で読む</a><span class="ln" id="L214">214</span>  - Moko.say:
-<span class="ln" id="L215">215</span>      styles:
-<span class="ln" id="L216">216</span>      - moko
-<span class="ln" id="L217">217</span>      anchor: practice-3
-<span class="ln" id="L218">218</span>      text: &quot;一方のコピーで編集しても、他のコピーが自動で変わらないことを確かめる。&quot;
-<span class="ln" id="L219">219</span>      waitFor: advance
-</div><div class="action" id="practice-4"><a class="say" href="../github.html#git-clone--practice-4">会話で読む</a><span class="ln" id="L220">220</span>  - Pura.say:
-<span class="ln" id="L221">221</span>      styles:
-<span class="ln" id="L222">222</span>      - pura
-<span class="ln" id="L223">223</span>      anchor: practice-4
-<span class="ln" id="L224">224</span>      text: &quot;利用許可のあるGitHub練習先がある場合は「Git のリモートリポジトリを開く…」も試せるよ。&quot;
-<span class="ln" id="L225">225</span>      waitFor: advance
-</div><span class="ln" id="L226">226</span>  - goto: more
-<span class="ln" id="L227">227</span><span id="scene-more"></span>  more:
-<span class="ln" id="L228">228</span>  - stage: board
-<span class="ln" id="L229">229</span>  - Pura.show:
-<span class="ln" id="L230">230</span>      skin: PuraExplain
-<span class="ln" id="L231">231</span>      x: -85
-<span class="ln" id="L232">232</span>      y: -95
-<span class="ln" id="L233">233</span>      scale: 22
-<span class="ln" id="L234">234</span>  - Moko.show:
-<span class="ln" id="L235">235</span>      skin: MokoThink
-<span class="ln" id="L236">236</span>      x: 85
-<span class="ln" id="L237">237</span>      y: -95
-<span class="ln" id="L238">238</span>      scale: 22
-<span class="ln" id="L239">239</span>  - Heading.show:
-<span class="ln" id="L240">240</span>      skin: Heading
-<span class="ln" id="L241">241</span>      x: 0
-<span class="ln" id="L242">242</span>      y: 146
-<span class="ln" id="L243">243</span>      scale: 100
-<span class="ln" id="L244">244</span>  - Heading.setText:
-<span class="ln" id="L245">245</span>      style: heading
-<span class="ln" id="L246">246</span>      text:
-<span class="ln" id="L247">247</span>        interpolate:
-<span class="ln" id="L248">248</span>          join:
-<span class="ln" id="L249">249</span>          - variable: title
-<span class="ln" id="L250">250</span>          - join:
-<span class="ln" id="L251">251</span>            - '
-<span class="ln" id="L252">252</span>
-<span class="ln" id="L253">253</span>              4 '
-<span class="ln" id="L254">254</span>            - variable: more_title
-<div class="action" id="question"><a class="say" href="../github.html#git-clone--question">会話で読む</a><span class="ln" id="L255">255</span>  - Pura.say:
-<span class="ln" id="L256">256</span>      styles:
-<span class="ln" id="L257">257</span>      - pura
-<span class="ln" id="L258">258</span>      anchor: question
-<span class="ln" id="L259">259</span>      text: 'GitHubからSB3をダウンロードすることとcloneすることは同じ？
-</div><span class="ln" id="L260">260</span>
-<span class="ln" id="L261">261</span>        答えを考えてから次へ進もう。'
-<span class="ln" id="L262">262</span>      waitFor: advance
-<div class="action" id="explanation"><a class="say" href="../github.html#git-clone--explanation">会話で読む</a><span class="ln" id="L263">263</span>  - Pura.say:
-<span class="ln" id="L264">264</span>      styles:
-<span class="ln" id="L265">265</span>      - pura
-<span class="ln" id="L266">266</span>      anchor: explanation
-<span class="ln" id="L267">267</span>      text: &quot;違う。cloneはGit履歴とブランチも取得し、別のローカルリポジトリで作業できる。&quot;
-<span class="ln" id="L268">268</span>      waitFor: advance
-</div><div class="action" id="caution-0"><a class="say" href="../github.html#git-clone--caution-0">会話で読む</a><span class="ln" id="L269">269</span>  - Pura.say:
-<span class="ln" id="L270">270</span>      styles:
-<span class="ln" id="L271">271</span>      - pura
-<span class="ln" id="L272">272</span>      anchor: caution-0
-<span class="ln" id="L273">273</span>      text: 勝手に他人の公開設定や書込権限を変更しない。アカウントは年齢条件・学校や家庭のルールを守る。
-<span class="ln" id="L274">274</span>      waitFor: advance
-</div><div class="action" id="caution-1"><a class="say" href="../github.html#git-clone--caution-1">会話で読む</a><span class="ln" id="L275">275</span>  - Moko.say:
-<span class="ln" id="L276">276</span>      styles:
-<span class="ln" id="L277">277</span>      - moko
-<span class="ln" id="L278">278</span>      anchor: caution-1
-<span class="ln" id="L279">279</span>      text: &quot;プラとモコのコピーがそれぞれ独立していることを説明しよう。&quot;
-<span class="ln" id="L280">280</span>      waitFor: advance
-</div><span class="ln" id="L281">281</span>  - Moko.setSkin: MokoCelebrate
-<div class="action" id="takeaway"><a class="say" href="../github.html#git-clone--takeaway">会話で読む</a><span class="ln" id="L282">282</span>  - Moko.say:
-<span class="ln" id="L283">283</span>      styles:
-<span class="ln" id="L284">284</span>      - moko
-<span class="ln" id="L285">285</span>      anchor: takeaway
-<span class="ln" id="L286">286</span>      text: '終了時に確かめること：プラ・モコの別々のコピーがBを持つ。
-</div><span class="ln" id="L287">287</span>
-<span class="ln" id="L288">288</span>        操作できなかった部分は未実施として記録するね。'
-<span class="ln" id="L289">289</span>      waitFor: advance
-<span class="ln" id="L290">290</span>bubbleStyles:
-<span class="ln" id="L291">291</span>  pura:
-<span class="ln" id="L292">292</span>    fillColor: '#cfe2ff'
-<span class="ln" id="L293">293</span>  moko:
-<span class="ln" id="L294">294</span>    fillColor: '#d3f1c8'
-<span class="ln" id="L295">295</span>textStyles:
-<span class="ln" id="L296">296</span>  heading:
-<span class="ln" id="L297">297</span>    background: '#343c78'
-<span class="ln" id="L298">298</span>    color: '#ffffff'
-<span class="ln" id="L299">299</span>    size: 115
-<span class="ln" id="L300">300</span>    align: center
-<span class="ln" id="L301">301</span>assets:
-<span class="ln" id="L302">302</span>  result_clone_practice_1:
-<span class="ln" id="L303">303</span>    kind: image
-<span class="ln" id="L304">304</span>    file: figures/results/clone-practice-1.svg
-<span class="ln" id="L305">305</span>    delivery: embedded
-<span class="ln" id="L306">306</span>  result_clone_practice_0:
-<span class="ln" id="L307">307</span>    kind: image
-<span class="ln" id="L308">308</span>    file: figures/results/clone-practice-0.svg
-<span class="ln" id="L309">309</span>    delivery: embedded
-<span class="ln" id="L310">310</span>  figure_git_clone:
-<span class="ln" id="L311">311</span>    kind: image
-<span class="ln" id="L312">312</span>    file: figures/clone.svg
-<span class="ln" id="L313">313</span>    delivery: embedded
-<span class="ln" id="L314">314</span>    loading: eager
-<span class="ln" id="L315">315</span>    retention: story
-<span class="ln" id="L316">316</span>  PuraExplain:
-<span class="ln" id="L317">317</span>    kind: costume
-<span class="ln" id="L318">318</span>    target: Pura
-<span class="ln" id="L319">319</span>    name: PuraExplain
-<span class="ln" id="L320">320</span>  MokoThink:
-<span class="ln" id="L321">321</span>    kind: costume
-<span class="ln" id="L322">322</span>    target: Moko
-<span class="ln" id="L323">323</span>    name: MokoThink
-<span class="ln" id="L324">324</span>  MokoCelebrate:
-<span class="ln" id="L325">325</span>    kind: costume
-<span class="ln" id="L326">326</span>    target: Moko
-<span class="ln" id="L327">327</span>    name: MokoCelebrate
-<span class="ln" id="L328">328</span>  board:
-<span class="ln" id="L329">329</span>    kind: backdrop
-<span class="ln" id="L330">330</span>    name: board
-<span class="ln" id="L331">331</span>  Heading:
-<span class="ln" id="L332">332</span>    kind: costume
-<span class="ln" id="L333">333</span>    target: Heading
-<span class="ln" id="L334">334</span>    name: Heading
-<span class="ln" id="L335">335</span>actors:
-<span class="ln" id="L336">336</span>  Pura: PuraExplain
-<span class="ln" id="L337">337</span>  Moko: MokoThink
-<span class="ln" id="L338">338</span>  Heading: Heading
-<span class="ln" id="L339">339</span>cover:
-<span class="ln" id="L340">340</span>  backdrop: board
-<span class="ln" id="L341">341</span>controls:
-<span class="ln" id="L342">342</span>  keymaps:
-<span class="ln" id="L343">343</span>    tutorial:
-<span class="ln" id="L344">344</span>      ArrowLeft: history.previousAction
-<span class="ln" id="L345">345</span>      ArrowRight: navigation.nextAction
-<span class="ln" id="L346">346</span>      ArrowUp: history.previousScene
-<span class="ln" id="L347">347</span>      ArrowDown: navigation.nextScene
+</div><div class="action" id="locations"><a class="say" href="../github.html#git-clone--locations">会話で読む</a><span class="ln" id="L188">188</span>  - Pura.say:
+<span class="ln" id="L189">189</span>      styles: [pura]
+<span class="ln" id="L190">190</span>      anchor: locations
+<span class="ln" id="L191">191</span>      point: tutorial.notes
+<span class="ln" id="L192">192</span>      text: &quot;puraとmokoは二人の作業場所。shared.gitは受け渡し用で、ここでは編集しないよ。今回は手元の端末で試せるんだ。&quot;
+<span class="ln" id="L193">193</span>      waitFor: advance
+</div><div class="action" id="practice-0"><a class="say" href="../github.html#git-clone--practice-0">会話で読む</a><span class="ln" id="L194">194</span>  - Pura.say:
+<span class="ln" id="L195">195</span>      styles:
+<span class="ln" id="L196">196</span>      - pura
+<span class="ln" id="L197">197</span>      anchor: practice-0
+<span class="ln" id="L198">198</span>      text: &quot;外部Gitで展開先へ移動し、git clone shared.git practice-clone で新しいコピーを作る。&quot;
+<span class="ln" id="L199">199</span>      figure:
+<span class="ln" id="L200">200</span>        asset: result_clone_practice_0
+<span class="ln" id="L201">201</span>        alt: &quot;git clone shared.git practice-clone の出力と、フォルダの一覧。practice-clone が増えている。&quot;
+<span class="ln" id="L202">202</span>        caption: &quot;新しいコピー practice-clone ができた&quot;
+<span class="ln" id="L203">203</span>      waitFor: advance
+</div><div class="action" id="enter-copy"><a class="say" href="../github.html#git-clone--enter-copy">会話で読む</a><span class="ln" id="L204">204</span>  - Pura.say:
+<span class="ln" id="L205">205</span>      styles: [pura]
+<span class="ln" id="L206">206</span>      anchor: enter-copy
+<span class="ln" id="L207">207</span>      text: &quot;新しくできた practice-clone の中に移ろう。git log の一覧を閉じられないときは q キーを押してね。&quot;
+<span class="ln" id="L208">208</span>      waitFor: advance
+</div><div class="action" id="practice-1"><a class="say" href="../github.html#git-clone--practice-1">会話で読む</a><span class="ln" id="L209">209</span>  - Moko.say:
+<span class="ln" id="L210">210</span>      styles:
+<span class="ln" id="L211">211</span>      - moko
+<span class="ln" id="L212">212</span>      anchor: practice-1
+<span class="ln" id="L213">213</span>      text: &quot;practice-cloneで git log と git remote -v を実行し、取得した履歴Bと共有先を確認。&quot;
+<span class="ln" id="L214">214</span>      figure:
+<span class="ln" id="L215">215</span>        asset: result_clone_practice_1
+<span class="ln" id="L216">216</span>        alt: &quot;git log には B と A があり、git remote -v には origin と shared.git が出ている。&quot;
+<span class="ln" id="L217">217</span>        caption: &quot;取得した履歴は B まで。共有先の名前は origin&quot;
+<span class="ln" id="L218">218</span>      waitFor: advance
+</div><div class="action" id="practice-2"><a class="say" href="../github.html#git-clone--practice-2">会話で読む</a><span class="ln" id="L219">219</span>  - Pura.say:
+<span class="ln" id="L220">220</span>      styles:
+<span class="ln" id="L221">221</span>      - pura
+<span class="ln" id="L222">222</span>      anchor: practice-2
+<span class="ln" id="L223">223</span>      text: &quot;pura、moko、practice-cloneの三つのコピーがB（6個・60）を持つことを確かめよう。&quot;
+<span class="ln" id="L224">224</span>      waitFor: advance
+</div><div class="action" id="predict-clone"><a class="say" href="../github.html#git-clone--predict-clone">会話で読む</a><span class="ln" id="L225">225</span>  - Moko.say:
+<span class="ln" id="L226">226</span>      styles: [moko]
+<span class="ln" id="L227">227</span>      anchor: predict-clone
+<span class="ln" id="L228">228</span>      point: {block: call, input: count}
+<span class="ln" id="L229">229</span>      text: &quot;左の数はどこでも6だね。練習で片方だけ7に変えたら、もう一方はいくつだろう？&quot;
+<span class="ln" id="L230">230</span>      waitFor: advance
+</div><div class="action" id="practice-3"><a class="say" href="../github.html#git-clone--practice-3">会話で読む</a><span class="ln" id="L231">231</span>  - Moko.say:
+<span class="ln" id="L232">232</span>      styles:
+<span class="ln" id="L233">233</span>      - moko
+<span class="ln" id="L234">234</span>      anchor: practice-3
+<span class="ln" id="L235">235</span>      text: &quot;一方のコピーで編集しても、他のコピーが自動で変わらないことを確かめる。&quot;
+<span class="ln" id="L236">236</span>      waitFor: advance
+</div><div class="action" id="practice-4"><a class="say" href="../github.html#git-clone--practice-4">会話で読む</a><span class="ln" id="L237">237</span>  - Pura.say:
+<span class="ln" id="L238">238</span>      styles:
+<span class="ln" id="L239">239</span>      - pura
+<span class="ln" id="L240">240</span>      anchor: practice-4
+<span class="ln" id="L241">241</span>      text: &quot;利用許可のあるGitHub練習先がある場合は「Git のリモートリポジトリを開く…」も試せるよ。&quot;
+<span class="ln" id="L242">242</span>      waitFor: advance
+</div><span class="ln" id="L243">243</span>  - goto: more
+<span class="ln" id="L244">244</span><span id="scene-more"></span>  more:
+<span class="ln" id="L245">245</span>  - stage: board
+<span class="ln" id="L246">246</span>  - Pura.show:
+<span class="ln" id="L247">247</span>      skin: PuraExplain
+<span class="ln" id="L248">248</span>      x: -85
+<span class="ln" id="L249">249</span>      y: -95
+<span class="ln" id="L250">250</span>      scale: 22
+<span class="ln" id="L251">251</span>  - Moko.show:
+<span class="ln" id="L252">252</span>      skin: MokoThink
+<span class="ln" id="L253">253</span>      x: 85
+<span class="ln" id="L254">254</span>      y: -95
+<span class="ln" id="L255">255</span>      scale: 22
+<span class="ln" id="L256">256</span>  - Heading.show:
+<span class="ln" id="L257">257</span>      skin: Heading
+<span class="ln" id="L258">258</span>      x: 0
+<span class="ln" id="L259">259</span>      y: 146
+<span class="ln" id="L260">260</span>      scale: 100
+<span class="ln" id="L261">261</span>  - Heading.setText:
+<span class="ln" id="L262">262</span>      style: heading
+<span class="ln" id="L263">263</span>      text:
+<span class="ln" id="L264">264</span>        interpolate:
+<span class="ln" id="L265">265</span>          join:
+<span class="ln" id="L266">266</span>          - variable: title
+<span class="ln" id="L267">267</span>          - join:
+<span class="ln" id="L268">268</span>            - '
+<span class="ln" id="L269">269</span>
+<span class="ln" id="L270">270</span>              4 '
+<span class="ln" id="L271">271</span>            - variable: more_title
+<div class="action" id="question"><a class="say" href="../github.html#git-clone--question">会話で読む</a><span class="ln" id="L272">272</span>  - Pura.say:
+<span class="ln" id="L273">273</span>      styles:
+<span class="ln" id="L274">274</span>      - pura
+<span class="ln" id="L275">275</span>      anchor: question
+<span class="ln" id="L276">276</span>      text: 'GitHubからSB3をダウンロードすることとcloneすることは同じ？
+</div><span class="ln" id="L277">277</span>
+<span class="ln" id="L278">278</span>        答えを考えてから次へ進もう。'
+<span class="ln" id="L279">279</span>      waitFor: advance
+<div class="action" id="explanation"><a class="say" href="../github.html#git-clone--explanation">会話で読む</a><span class="ln" id="L280">280</span>  - Pura.say:
+<span class="ln" id="L281">281</span>      styles:
+<span class="ln" id="L282">282</span>      - pura
+<span class="ln" id="L283">283</span>      anchor: explanation
+<span class="ln" id="L284">284</span>      text: &quot;違う。cloneはGit履歴とブランチも取得し、別のローカルリポジトリで作業できる。&quot;
+<span class="ln" id="L285">285</span>      waitFor: advance
+</div><div class="action" id="caution-0"><a class="say" href="../github.html#git-clone--caution-0">会話で読む</a><span class="ln" id="L286">286</span>  - Pura.say:
+<span class="ln" id="L287">287</span>      styles:
+<span class="ln" id="L288">288</span>      - pura
+<span class="ln" id="L289">289</span>      anchor: caution-0
+<span class="ln" id="L290">290</span>      text: 勝手に他人の公開設定や書込権限を変更しない。アカウントは年齢条件・学校や家庭のルールを守る。
+<span class="ln" id="L291">291</span>      waitFor: advance
+</div><div class="action" id="caution-1"><a class="say" href="../github.html#git-clone--caution-1">会話で読む</a><span class="ln" id="L292">292</span>  - Moko.say:
+<span class="ln" id="L293">293</span>      styles:
+<span class="ln" id="L294">294</span>      - moko
+<span class="ln" id="L295">295</span>      anchor: caution-1
+<span class="ln" id="L296">296</span>      text: &quot;プラとモコのコピーがそれぞれ独立していることを説明しよう。&quot;
+<span class="ln" id="L297">297</span>      waitFor: advance
+</div><span class="ln" id="L298">298</span>  - Moko.setSkin: MokoCelebrate
+<div class="action" id="takeaway"><a class="say" href="../github.html#git-clone--takeaway">会話で読む</a><span class="ln" id="L299">299</span>  - Moko.say:
+<span class="ln" id="L300">300</span>      styles:
+<span class="ln" id="L301">301</span>      - moko
+<span class="ln" id="L302">302</span>      anchor: takeaway
+<span class="ln" id="L303">303</span>      text: '終了時に確かめること：プラ・モコの別々のコピーがBを持つ。
+</div><span class="ln" id="L304">304</span>
+<span class="ln" id="L305">305</span>        操作できなかった部分は未実施として記録するね。'
+<span class="ln" id="L306">306</span>      waitFor: advance
+<span class="ln" id="L307">307</span>bubbleStyles:
+<span class="ln" id="L308">308</span>  pura:
+<span class="ln" id="L309">309</span>    fillColor: '#cfe2ff'
+<span class="ln" id="L310">310</span>  moko:
+<span class="ln" id="L311">311</span>    fillColor: '#d3f1c8'
+<span class="ln" id="L312">312</span>textStyles:
+<span class="ln" id="L313">313</span>  heading:
+<span class="ln" id="L314">314</span>    background: '#343c78'
+<span class="ln" id="L315">315</span>    color: '#ffffff'
+<span class="ln" id="L316">316</span>    size: 115
+<span class="ln" id="L317">317</span>    align: center
+<span class="ln" id="L318">318</span>assets:
+<span class="ln" id="L319">319</span>  result_clone_practice_1:
+<span class="ln" id="L320">320</span>    kind: image
+<span class="ln" id="L321">321</span>    file: figures/results/clone-practice-1.svg
+<span class="ln" id="L322">322</span>    delivery: embedded
+<span class="ln" id="L323">323</span>  result_clone_practice_0:
+<span class="ln" id="L324">324</span>    kind: image
+<span class="ln" id="L325">325</span>    file: figures/results/clone-practice-0.svg
+<span class="ln" id="L326">326</span>    delivery: embedded
+<span class="ln" id="L327">327</span>  figure_git_clone:
+<span class="ln" id="L328">328</span>    kind: image
+<span class="ln" id="L329">329</span>    file: figures/clone.svg
+<span class="ln" id="L330">330</span>    delivery: embedded
+<span class="ln" id="L331">331</span>    loading: eager
+<span class="ln" id="L332">332</span>    retention: story
+<span class="ln" id="L333">333</span>  PuraExplain:
+<span class="ln" id="L334">334</span>    kind: costume
+<span class="ln" id="L335">335</span>    target: Pura
+<span class="ln" id="L336">336</span>    name: PuraExplain
+<span class="ln" id="L337">337</span>  MokoThink:
+<span class="ln" id="L338">338</span>    kind: costume
+<span class="ln" id="L339">339</span>    target: Moko
+<span class="ln" id="L340">340</span>    name: MokoThink
+<span class="ln" id="L341">341</span>  MokoCelebrate:
+<span class="ln" id="L342">342</span>    kind: costume
+<span class="ln" id="L343">343</span>    target: Moko
+<span class="ln" id="L344">344</span>    name: MokoCelebrate
+<span class="ln" id="L345">345</span>  board:
+<span class="ln" id="L346">346</span>    kind: backdrop
+<span class="ln" id="L347">347</span>    name: board
+<span class="ln" id="L348">348</span>  Heading:
+<span class="ln" id="L349">349</span>    kind: costume
+<span class="ln" id="L350">350</span>    target: Heading
+<span class="ln" id="L351">351</span>    name: Heading
+<span class="ln" id="L352">352</span>actors:
+<span class="ln" id="L353">353</span>  Pura: PuraExplain
+<span class="ln" id="L354">354</span>  Moko: MokoThink
+<span class="ln" id="L355">355</span>  Heading: Heading
+<span class="ln" id="L356">356</span>cover:
+<span class="ln" id="L357">357</span>  backdrop: board
+<span class="ln" id="L358">358</span>controls:
+<span class="ln" id="L359">359</span>  keymaps:
+<span class="ln" id="L360">360</span>    tutorial:
+<span class="ln" id="L361">361</span>      ArrowLeft: history.previousAction
+<span class="ln" id="L362">362</span>      ArrowRight: navigation.nextAction
+<span class="ln" id="L363">363</span>      ArrowUp: history.previousScene
+<span class="ln" id="L364">364</span>      ArrowDown: navigation.nextScene
 </pre><script>const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView({block:"center"});</script></main></html>

@@ -123,6 +123,21 @@
           }
         },
         {
+          "id": "look-closely",
+          "actor": "pura",
+          "text": "原作の置き場所、班の共有先、自分の作業場所を分けよう。原作から班用の場所を作るのは班で一度だけだよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
           "id": "how",
           "actor": "moko",
           "text": "共有先と最初のコミットIDを読み合わせよう。",
@@ -143,6 +158,22 @@
       "id": "practice",
       "title": "使い方",
       "steps": [
+        {
+          "id": "diagram-pause",
+          "actor": "pura",
+          "text": "「解説」の動く図で、班の場所ができるまでを追ってみよう。",
+          "point": "tutorial.notes",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
         {
           "id": "prepare",
           "actor": "pura",
@@ -170,6 +201,24 @@
               "url": "applied.html#work-17"
             }
           ]
+        },
+        {
+          "id": "preview-result",
+          "actor": "pura",
+          "text": "先生が班の場所を用意したら、作成は飛ばせるよ。班の共有先から手元に取るところから始めよう。",
+          "point": {
+            "block": "finish"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
         },
         {
           "id": "ready",
@@ -205,6 +254,21 @@
           "id": "practice-1",
           "actor": "pura",
           "text": "Code で班のURLを確認して作業用コピーを取得しよう。ルートに project.source.json と assets がそろっているか確かめよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "compare-result",
+          "actor": "moko",
+          "text": "同じフォルダ名でも中身が同じとは限らないね。二人で最初の版の番号を読み合わせよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",

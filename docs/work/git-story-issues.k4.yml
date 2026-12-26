@@ -113,8 +113,8 @@ scenes:
       waitFor: advance
       figure:
         asset: figure_git_story_issues
-        caption: 仕事を分ける
-        alt: 脚本を決める → 絵を合わせる → 上演して確認
+        caption: "全員が同じ結末を想像できる条件"
+        alt: "元の結末では箱から煙が出る。目標は閉じた箱を持ち帰ること。 脚本を決める → 絵を合わせる → 上演して確認"
   - Moko.say:
       styles:
       - moko
@@ -126,6 +126,11 @@ scenes:
       - pura
       anchor: feature-1
       text: いいね。脚本が決まってから絵を合わせる。最後の確認は別の人に頼もう。
+      waitFor: advance
+  - Pura.say:
+      styles: [pura]
+      anchor: look-closely
+      text: "「よい結末にする」だけだと、描く絵が決まらないね。最後の絵で箱が閉じている、なら別の人も確かめられるよ。"
       waitFor: advance
   - Moko.say:
       styles:
@@ -161,6 +166,12 @@ scenes:
             - "\n3 "
             - variable: practice_title
   - Pura.say:
+      styles: [pura]
+      anchor: diagram-pause
+      point: tutorial.notes
+      text: "「解説」の動く図で、脚本と絵を合わせる順番を追ってみよう。"
+      waitFor: advance
+  - Pura.say:
       styles:
       - pura
       anchor: prepare
@@ -168,6 +179,12 @@ scenes:
       waitFor: advance
       point:
         block: preview
+  - Pura.say:
+      styles: [pura]
+      anchor: preview-result
+      point: {block: finish}
+      text: "三つ目を見よう。上演して確かめる役には、どの場面で止めるかも伝えてね。"
+      waitFor: advance
   - Moko.say:
       styles:
       - moko
@@ -185,6 +202,11 @@ scenes:
       - pura
       anchor: practice-1
       text: 脚本担当は最後の二言、美術担当は最後の衣装、演出担当は浜辺の場面を確認しよう。誰がどの行を変えるか相談しよう。
+      waitFor: advance
+  - Moko.say:
+      styles: [moko]
+      anchor: compare-result
+      text: "せりふを決める人と絵を変える人、どちらが先に台本を触るかも書いておくよ。"
       waitFor: advance
   - Pura.say:
       styles:

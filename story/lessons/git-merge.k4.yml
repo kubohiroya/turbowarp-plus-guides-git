@@ -193,13 +193,18 @@ scenes:
       - pura
       anchor: prepare
       point: {block: key}
-      text: "Gキーのコードを例に、二つの枝で変えた数が両方残るか考えよう。ZIPの09-fast-forwardと09-mergeを別々に開こう。前者はmain=B、後者はmain=E。experimentは両方ともDだよ。"
+      text: "Gキーのコードで使う間隔と、別のファイルに書いた説明。二つを合わせてみよう。練習ZIPの中で、二通りを試すよ。"
+      waitFor: advance
+  - Pura.say:
+      styles: [pura]
+      anchor: terminal
+      text: "ここからは外部Gitを使うよ。命令を入力する画面を「端末」と呼ぶよ。初めてなら先生と練習フォルダを開こう。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-0
-      text: "外部Gitで09-fast-forwardを開き、git log --graph --all --oneline で、コミットのつながりを線で描いた図（コミットグラフ）を表示して main と experiment を確認。"
+      text: "まず09-fast-forwardで git log --graph --all --oneline を実行。版のつながりを線で示すコミットグラフでmainがB、experimentがDか見よう。"
       figure:
         asset: result_merge_practice_0
         alt: "コマンド git log の出力。D: 間隔50、B: 星6個・間隔60、A: 星5個・間隔60 が一列に並び、main は B、experiment は D にある。"
@@ -216,6 +221,11 @@ scenes:
         caption: "早送りの後：main と experiment が同じ D を指す"
       waitFor: advance
   - Pura.say:
+      styles: [pura]
+      anchor: other-folder
+      text: "次は別の09-mergeで同じ図を見よう。mainもBからEへ進んでいるので、今度はそのままDへ進めないよ。"
+      waitFor: advance
+  - Pura.say:
       styles:
       - pura
       anchor: practice-2
@@ -225,10 +235,17 @@ scenes:
         alt: "git merge experiment の後の履歴。いちばん上に統合コミットがあり、そこから D: 間隔50 と E: 背景案の説明 の二本に分かれ、B で合流する。"
         caption: "統合の後：いちばん上の統合コミットから、二本の線が出ている"
       waitFor: advance
+  - Pura.say:
+      styles: [pura]
+      anchor: merge-check
+      point: tutorial.notes
+      text: "図のMから線をたどろう。DとEの二つに着いたら、次は作品の中身を確かめよう。"
+      waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: practice-3
+      point: {block: call, input: gap}
       text: "6個・50の作品と、新しい説明ファイル background-note.txt が両方残ったことを確認しよう。"
       figure:
         asset: result_merge_practice_3

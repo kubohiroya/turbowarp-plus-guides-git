@@ -221,9 +221,25 @@
           }
         },
         {
+          "id": "look-only",
+          "actor": "pura",
+          "text": "先に「Git 履歴」を開こう。Aの中身を見たいだけなら、履歴は増やさなくていいんだ。",
+          "point": "drawer.gitHistory",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
           "id": "practice-1",
           "actor": "moko",
-          "text": "Git履歴でAを選び「この版を開く」。Gキーで5個・間隔60を確認し、停止して閉じ、Cの6個・間隔50が残っているか確かめよう。",
+          "text": "Aの「この版を開く」を選び、Gキーで5個・間隔60を確認しよう。停止して閉じたら、元のCは6個・間隔50のままだね。",
           "placement": {
             "pura": {
               "target": "editor.fileMenu",
@@ -251,9 +267,43 @@
           }
         },
         {
+          "id": "predict-restore",
+          "actor": "moko",
+          "text": "今度はAの個数を使って続きを作りたい。左の数が5に戻ったら、Cはどうなるんだろう？",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
           "id": "practice-3",
           "actor": "moko",
           "text": "問題がなければ再度開き「復元してコミット」。作品を再読込して5個に戻ったか見よう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "inspect-restored",
+          "actor": "pura",
+          "text": "実行結果と、この5を見比べよう。内容はAと同じでも、記録には新しい印が付くよ。",
+          "point": {
+            "block": "call",
+            "input": "count"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",

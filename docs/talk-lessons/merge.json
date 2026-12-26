@@ -221,7 +221,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "Gキーのコードを例に、二つの枝で変えた数が両方残るか考えよう。ZIPの09-fast-forwardと09-mergeを別々に開こう。前者はmain=B、後者はmain=E。experimentは両方ともDだよ。",
+          "text": "Gキーのコードで使う間隔と、別のファイルに書いた説明。二つを合わせてみよう。練習ZIPの中で、二通りを試すよ。",
           "point": {
             "block": "key"
           },
@@ -251,9 +251,24 @@
           ]
         },
         {
+          "id": "terminal",
+          "actor": "pura",
+          "text": "ここからは外部Gitを使うよ。命令を入力する画面を「端末」と呼ぶよ。初めてなら先生と練習フォルダを開こう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
           "id": "practice-0",
           "actor": "pura",
-          "text": "外部Gitで09-fast-forwardを開き、git log --graph --all --oneline で、コミットのつながりを線で描いた図（コミットグラフ）を表示して main と experiment を確認。",
+          "text": "まず09-fast-forwardで git log --graph --all --oneline を実行。版のつながりを線で示すコミットグラフでmainがB、experimentがDか見よう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -281,6 +296,21 @@
           }
         },
         {
+          "id": "other-folder",
+          "actor": "pura",
+          "text": "次は別の09-mergeで同じ図を見よう。mainもBからEへ進んでいるので、今度はそのままDへ進めないよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
           "id": "practice-2",
           "actor": "pura",
           "text": "09-mergeのmainで git merge experiment。新しい統合コミットMの二つの親を履歴で確認。",
@@ -296,9 +326,29 @@
           }
         },
         {
+          "id": "merge-check",
+          "actor": "pura",
+          "text": "図のMから線をたどろう。DとEの二つに着いたら、次は作品の中身を確かめよう。",
+          "point": "tutorial.notes",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
           "id": "practice-3",
           "actor": "moko",
           "text": "6個・50の作品と、新しい説明ファイル background-note.txt が両方残ったことを確認しよう。",
+          "point": {
+            "block": "call",
+            "input": "gap"
+          },
           "placement": {
             "pura": {
               "target": "code.workspace",

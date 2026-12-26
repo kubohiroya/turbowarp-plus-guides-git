@@ -113,8 +113,8 @@ scenes:
       waitFor: advance
       figure:
         asset: figure_git_story_ending
-        caption: 別の結末を試す
-        alt: 本編で箱を開く → 枝を作る → 試作では開けない
+        caption: "二つの枝で別の結末を上演する"
+        alt: "main では箱を開け、ending-keep では閉じたままにする。 本編で箱を開く → 枝を作る → 試作では開けない"
   - Moko.say:
       styles:
       - moko
@@ -126,6 +126,11 @@ scenes:
       - pura
       anchor: feature-1
       text: 今回は作る人が版を選ぶよ。観客に選んでもらうには、台本の中にも選択肢が必要だね。
+      waitFor: advance
+  - Pura.say:
+      styles: [pura]
+      anchor: look-closely
+      text: "枝を選ぶのは作品を作る人だよ。上演中に観客が結末を選ぶ機能は増えないんだ。"
       waitFor: advance
   - Moko.say:
       styles:
@@ -161,6 +166,12 @@ scenes:
             - "\n3 "
             - variable: practice_title
   - Pura.say:
+      styles: [pura]
+      anchor: diagram-pause
+      point: tutorial.notes
+      text: "「解説」の動く図で、元の結末が残る枝を追ってみよう。"
+      waitFor: advance
+  - Pura.say:
       styles:
       - pura
       anchor: prepare
@@ -168,6 +179,12 @@ scenes:
       waitFor: advance
       point:
         block: preview
+  - Pura.say:
+      styles: [pura]
+      anchor: preview-result
+      point: {block: finish}
+      text: "最後は試作の結末だね。班の作品では枝の名前を確かめてから編集しよう。"
+      waitFor: advance
   - Moko.say:
       styles:
       - moko
@@ -185,6 +202,11 @@ scenes:
       - pura
       anchor: practice-1
       text: ending で「中が気になるけど、約束したんだ。」と迷わせ、最後の衣装を Urashima-box-1 にして「このまま持って帰ろう。」で終えよう。
+      waitFor: advance
+  - Moko.say:
+      styles: [moko]
+      anchor: compare-result
+      text: "試作を開いたら閉じた箱、元の枝を開いたら煙。二つを順に見て確かめよう。"
       waitFor: advance
   - Pura.say:
       styles:

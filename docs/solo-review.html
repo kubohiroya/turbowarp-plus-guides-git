@@ -1,0 +1,66 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>一人で試す Issue・PR・レビュー｜プラとモコのGit講座</title><link rel="stylesheet" href="guide.css"><link rel="stylesheet" href="practice-sheets.css"></head><body><turbowarp-plus-header family-only data-guide-family><a href="https://kubohiroya.github.io/turbowarp-plus-packages/" style="display:block;padding:.5rem 1rem;font:600 .92rem/1.6 system-ui,sans-serif">TurboWarp Plus</a></turbowarp-plus-header><script type="module" data-guide-family src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js"></script><main><div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="index.html">講座トップ</a></div>
+<header>
+  <p class="series">応用編　第20〜22単元　｜　一人で試す紙上演習</p>
+  <h1>玉手箱の結末を、二つの役で見直そう</h1>
+  <p>作者として「何を変えたいか」を書いたあと、確認役になって、絵とせりふが合っているかを調べます。</p>
+  <p>アカウントは不要です。下の番号や上演結果は練習用の例です。GitHubへの投稿も、入力の保存もありません。名前や秘密の情報は書かず、残したい答えは紙に控えてください。</p>
+  <a href="practice-guide.html#applied">応用編の準備に戻る</a>
+</header>
+<section id="issue">
+  <h2>① 作者になって、約束を書こう</h2>
+  <p>竜宮城で乙姫は「箱を開けないで」と頼みました。今の結末では浦島が箱を開けてしまいます。約束を守る結末に変えたいとき、友達にはどんな場面を確かめてもらいますか。</p>
+  <p><strong>Issue（イシュー）</strong>は、これから取り組むことを相談する場所です。まず、できあがりを見て確かめられる言葉で書いてみましょう。記入例の #1 は、この相談を見つけるための番号です。</p>
+  <label>浜辺で何と言う？　箱はどう見える？<textarea rows="2" autocomplete="off"></textarea></label>
+  <details><summary>Issue の記入例を見る</summary>
+    <h3>#1　浦島が約束を守る結末にする</h3>
+    <p>今は箱を開けてしまう。乙姫の言葉を思い出して、開けずに持ち帰る話にしたい。</p>
+    <p>脚本担当が最後の二言を直したあと、美術担当が最後の衣装を直す。演出担当は、緑の旗から上演して次の三つを確認する。</p>
+    <ol><li>竜宮城で乙姫の約束が分かる。</li><li>浜辺で浦島が「このまま持って帰ろう。」と言う。</li><li>箱は閉じたままで、煙が出ない。</li></ol>
+  </details>
+  <a href="talk-lessons/applied.html#chapter-20">第20単元に戻る</a>
+</section>
+<section id="pr">
+  <h2>② 作者として、変更を見せよう</h2>
+  <p>元の版を残したまま、結末を試すための枝（ブランチ）を作りました。次は <strong>PR（プルリクエスト）</strong> に変更点を書いて、元の版に取り込んでよいかを相談します。</p>
+  <div class="flow">
+    <div><strong>提案元</strong>（head）<br><code>ending-keep</code><br>結末を試す枝</div>
+    <span>から</span>
+    <div><strong>取り込み先</strong>（base）<br><code>main</code><br>班の元の版</div>
+    <span>へ</span>
+  </div>
+  <p>最初の提案では、最後のせりふだけが変わりました。まだ足りないところも伝えましょう。</p>
+  <label>どこを変えた？　どうやって確かめてほしい？<textarea rows="2" autocomplete="off"></textarea></label>
+  <details><summary>PR の記入例を見る</summary>
+    <h3>浜辺で約束を思い出すせりふに変更</h3>
+    <p>関連する相談は #1 です。浜辺の最後の二言を「中が気になるけど、約束したんだ。」「このまま持って帰ろう。」に変えました。衣装はまだ確認中です。</p>
+    <p><code>ending-keep</code> を開き、緑の旗から最後まで上演してください。竜宮城での約束と浜辺の一言を聞き、最後の箱と煙を見てください。</p>
+  </details>
+  <a href="talk-lessons/applied.html#chapter-21">第21単元に戻る</a>
+</section>
+<section id="review">
+  <h2>③ 確認役に交代し、上演を見比べよう</h2>
+  <p>変更されたファイルの一覧（Files changed）を見ると、せりふは変わり、最後の衣装は元のままです。下の二つの結末では、どこが同じでしょうか。</p>
+  <div class="route-cards">
+    <figure class="route-card local"><strong>元の版</strong><span class="box opened" aria-hidden="true"></span>「しまった！　開けちゃった！」<br>箱が開き、煙が出る。</figure>
+    <figure class="route-card github"><strong>最初の提案</strong><span class="box opened" aria-hidden="true"></span>「このまま持って帰ろう。」<br>箱が開き、煙が出る。</figure>
+  </div>
+  <fieldset>
+    <legend>相談した条件を満たしているかな？</legend>
+    <input id="approve" type="radio" name="decision"><label for="approve">取り込んでよい</label>
+    <input id="revise" type="radio" name="decision"><label for="revise">直してほしい</label>
+    <div aria-live="polite">
+      <p class="retry">せりふは合っていますね。もう一度、最後の箱と煙を見て、三つ目の条件と比べましょう。</p>
+      <p class="match">そのとおり。せりふと絵が食い違っています。作者に、どの場面で何が見えたかを伝えましょう。</p>
+    </div>
+  </fieldset>
+  <label>確認役から作者へ、見えたことと直してほしいことを書こう。<textarea rows="3" autocomplete="off"></textarea></label>
+  <details><summary>レビューの記入例と、直したあとの結末を見る</summary>
+    <p><strong>確認役</strong>　浜辺の最後の言葉は約束どおりでした。ただ、箱が開いて煙が出ます。最後の衣装を閉じた箱に変えて、煙が出ないようにしてください。</p>
+    <p><strong>作者</strong>　最後の衣装を <code>Urashima-box-1</code> に直し、同じ <code>ending-keep</code> に送りました。新しい版でもう一度お願いします。</p>
+    <figure class="route-card local"><strong>修正した提案</strong><span class="box" aria-hidden="true"></span>「このまま持って帰ろう。」<br>箱は閉じたまま。煙も出ない。</figure>
+    <p><strong>確認役</strong>　最新の変更を選び、緑の旗から上演しました。竜宮城で約束が聞こえ、浜辺の言葉も合い、箱は閉じたままでした。三つとも確認できました。</p>
+  </details>
+  <p>ここまでで紙上演習はおしまい。実習で取り込む前には、第23単元のために元の <code>main</code> のコミットID（その版を見分ける番号）を控えましょう。</p>
+  <a href="talk-lessons/applied.html#chapter-22">第22単元に戻る</a> · <a href="practice-guide.html#learner-check">確認票に「紙上演習」と記録する</a>
+</section>
+</main></body></html>

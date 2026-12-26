@@ -123,6 +123,21 @@
           }
         },
         {
+          "id": "look-closely",
+          "actor": "pura",
+          "text": "音が見つかるかは自動で調べられるよ。音が大きすぎてせりふを聞き逃さないかは、上演して判断しよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
           "id": "how",
           "actor": "moko",
           "text": "じゃあ、失敗した版と直した版の記録に、聞いた感想も添えるよ。",
@@ -143,6 +158,22 @@
       "id": "practice",
       "title": "使い方",
       "steps": [
+        {
+          "id": "diagram-pause",
+          "actor": "pura",
+          "text": "「解説」の動く図で、音が戻るまでを追ってみよう。",
+          "point": "tutorial.notes",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
         {
           "id": "prepare",
           "actor": "pura",
@@ -170,6 +201,24 @@
               "url": "applied.html#work-24"
             }
           ]
+        },
+        {
+          "id": "preview-result",
+          "actor": "pura",
+          "text": "最後の手順を見て。直したら同じ検査で確かめるよ。失敗版を本編へ入れないでね。",
+          "point": {
+            "block": "finish"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
         },
         {
           "id": "ready",
@@ -205,6 +254,21 @@
           "id": "practice-1",
           "actor": "pura",
           "text": "練習PRの Checks から失敗した処理を開き、最初のエラーと不足した素材を記録しよう。失敗版は統合しない。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "compare-result",
+          "actor": "moko",
+          "text": "まず失敗した所を一つだけ読む。Gong なら、その音の名前と置き場所を確かめよう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -334,10 +398,10 @@
     {
       "category": "Gitの機能",
       "title": "失敗から直す",
-      "description": "練習用の枝で素材名の誤りを直します。",
+      "description": "音声ファイルを外したときのエラーを読み、同じファイルを元の場所に戻します。",
       "src": "assets/git-story-checks-0.gif",
       "captions": [
-        "Gongを変更",
+        "Gongを外す",
         "参照エラー",
         "Gongに戻す"
       ]
