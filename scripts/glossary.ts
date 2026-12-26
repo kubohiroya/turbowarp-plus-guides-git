@@ -372,7 +372,7 @@ export const targetStyle = 'li:target,div.action:target{background:var(--hit,#ff
 // ---- 台本ページ ----
 
 /** 台本（.k4.yml）を行番号付きで表示し、各セリフのアクションを anchor で開けるページ。 */
-export function scriptPage(entry: any, manifest: any, source: string, editorHref: string, style: string) {
+export function scriptPage(entry: any, manifest: any, source: string, editorHref: string, style: string, conversation = 'index.html') {
     const lines = source.replace(/\n$/, '').split('\n');
     const blocks: {start: number; end: number; id: string}[] = [];
     const scenes = new Map<number, string>();
@@ -393,7 +393,7 @@ export function scriptPage(entry: any, manifest: any, source: string, editorHref
     let body = '';
     for (let i = 0; i < lines.length; i++) {
         const block = blocks.find(b => b.start === i);
-        if (block) body += `<div class="action" id="${escape(block.id)}"><a class="say" href="../index.html#${escape(lineAnchor(entry.id, block.id))}">会話で読む</a>`;
+        if (block) body += `<div class="action" id="${escape(block.id)}"><a class="say" href="../${escape(conversation)}#${escape(lineAnchor(entry.id, block.id))}">会話で読む</a>`;
         const scene = scenes.get(i);
         body += `<span class="ln" id="L${i + 1}">${i + 1}</span>${scene ? `<span id="scene-${scene}"></span>` : ''}${escape(lines[i])}\n`;
         if (blocks.find(b => b.end === i + 1)) body += '</div>';
@@ -427,7 +427,7 @@ const sentenceWith = (text: string, term: Term) => {
 };
 
 /** 索引ページ。用語 → 説明（講座のセリフ・台本のアクション・機能ガイドの節）と、出てくるところ。 */
-export function glossaryPage(glossary: Glossary, analysis: Analysis, editorHref: (unit: string) => string, chapterOf: (unit: string) => number, style: string, guide: GuidePage[] = []) {
+export function glossaryPage(glossary: Glossary, analysis: Analysis, editorHref: (unit: string) => string, chapterOf: (unit: string) => number, style: string, guide: GuidePage[] = [], conversation = (_unit: string) => 'index.html') {
     const terms = [...glossary.terms].sort((a, b) => a.reading.localeCompare(b.reading, 'ja'));
     const groups = new Map<string, Term[]>();
     for (const term of terms) groups.set(rowOf(term.reading), [...(groups.get(rowOf(term.reading)) ?? []), term]);
@@ -435,7 +435,7 @@ export function glossaryPage(glossary: Glossary, analysis: Analysis, editorHref:
     // 機能ガイドの目次（page ""）は番号を付けず、各分野は 1. から数える。
     const chapterOfPage = (page: string) => guide.filter(g => g.page).findIndex(g => g.page === page) + 1;
     const unitLabel = (p: Place) => p.doc === 'course' ? `第${chapterOf(p.unit)}単元「${escape(p.title)}」` : p.unit ? `機能ガイド ${chapterOfPage(p.unit)}. ${escape(p.title)}` : '機能ガイドの目次';
-    const placeHref = (p: Place) => p.doc === 'course' ? `talk-lessons/index.html#${lineAnchor(p.unit, p.line)}` : guideHref(glossary, {page: p.unit, anchor: p.line});
+    const placeHref = (p: Place) => p.doc === 'course' ? `talk-lessons/${conversation(p.unit)}#${lineAnchor(p.unit, p.line)}` : guideHref(glossary, {page: p.unit, anchor: p.line});
     const placeName = (p: Place) => p.doc === 'course' ? `${escape(p.sceneTitle)} ${p.step}` : escape(p.sceneTitle);
     const entries = (term: Term) => {
         const all = analysis.explanations.get(term) ?? [];
@@ -484,13 +484,13 @@ export async function checkGuideAnchors(glossary: Glossary, introRoot: string) {
     return {checked: true, problems};
 }
 
-export async function writeScriptPages(root: string, lessons: any[], glossary: Glossary, editorHref: (unit: string) => string, style: string) {
+export async function writeScriptPages(root: string, lessons: any[], glossary: Glossary, editorHref: (unit: string) => string, style: string, conversation = (_unit: string) => 'index.html') {
     const dir = path.join(root, 'docs/talk-lessons/scripts');
     await mkdir(dir, {recursive: true});
     const written: string[] = [];
     for (const {entry, manifest, source} of lessons) {
         if (glossary.scope.units && !glossary.scope.units.includes(entry.id)) continue;
-        await writeFile(path.join(dir, entry.id + '.html'), scriptPage(entry, manifest, source, editorHref(entry.id), style));
+        await writeFile(path.join(dir, entry.id + '.html'), scriptPage(entry, manifest, source, editorHref(entry.id), style, conversation(entry.id)));
         written.push('scripts/' + entry.id + '.html');
     }
     return written;

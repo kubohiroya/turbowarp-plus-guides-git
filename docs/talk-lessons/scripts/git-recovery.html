@@ -51,19 +51,19 @@
 <span class="ln" id="L51">51</span>
 <span class="ln" id="L52">52</span>              1 '
 <span class="ln" id="L53">53</span>            - variable: motivation_title
-<div class="action" id="want"><a class="say" href="../index.html#git-recovery--want">会話で読む</a><span class="ln" id="L54">54</span>  - Moko.say:
+<div class="action" id="want"><a class="say" href="../local.html#git-recovery--want">会話で読む</a><span class="ln" id="L54">54</span>  - Moko.say:
 <span class="ln" id="L55">55</span>      styles:
 <span class="ln" id="L56">56</span>      - moko
 <span class="ln" id="L57">57</span>      anchor: want
 <span class="ln" id="L58">58</span>      text: &quot;第6単元で昔の版を復元できたね。今度は試しに星を7個にしたけど、まだ記録していない。どの「戻す」操作でも同じなのかな？&quot;
 <span class="ln" id="L59">59</span>      waitFor: advance
-</div><div class="action" id="clarify"><a class="say" href="../index.html#git-recovery--clarify">会話で読む</a><span class="ln" id="L60">60</span>  - Pura.say:
+</div><div class="action" id="clarify"><a class="say" href="../local.html#git-recovery--clarify">会話で読む</a><span class="ln" id="L60">60</span>  - Pura.say:
 <span class="ln" id="L61">61</span>      styles:
 <span class="ln" id="L62">62</span>      - pura
 <span class="ln" id="L63">63</span>      anchor: clarify
 <span class="ln" id="L64">64</span>      text: &quot;どこまで記録したかによって戻し方が違うよ。まず今の変更が未保存なのか、保存済みなのか、コミット済みなのかを調べよう。&quot;
 <span class="ln" id="L65">65</span>      waitFor: advance
-</div><div class="action" id="answer"><a class="say" href="../index.html#git-recovery--answer">会話で読む</a><span class="ln" id="L66">66</span>  - Moko.say:
+</div><div class="action" id="answer"><a class="say" href="../local.html#git-recovery--answer">会話で読む</a><span class="ln" id="L66">66</span>  - Moko.say:
 <span class="ln" id="L67">67</span>      styles:
 <span class="ln" id="L68">68</span>      - moko
 <span class="ln" id="L69">69</span>      anchor: answer
@@ -98,31 +98,31 @@
 <span class="ln" id="L98">98</span>
 <span class="ln" id="L99">99</span>              2 '
 <span class="ln" id="L100">100</span>            - variable: feature_title
-<div class="action" id="capability"><a class="say" href="../index.html#git-recovery--capability">会話で読む</a><span class="ln" id="L101">101</span>  - Pura.say:
+<div class="action" id="capability"><a class="say" href="../local.html#git-recovery--capability">会話で読む</a><span class="ln" id="L101">101</span>  - Pura.say:
 <span class="ln" id="L102">102</span>      styles:
 <span class="ln" id="L103">103</span>      - pura
 <span class="ln" id="L104">104</span>      anchor: capability
 <span class="ln" id="L105">105</span>      text: &quot;そう。まだ保存していない編集は通常の取り消しで戻せることがある。保存済みなら差分を読んで、直したい内容を編集して保存しよう。&quot;
 <span class="ln" id="L106">106</span>      waitFor: advance
-</div><div class="action" id="feature-0"><a class="say" href="../index.html#git-recovery--feature-0">会話で読む</a><span class="ln" id="L107">107</span>  - Pura.say:
+</div><div class="action" id="feature-0"><a class="say" href="../local.html#git-recovery--feature-0">会話で読む</a><span class="ln" id="L107">107</span>  - Pura.say:
 <span class="ln" id="L108">108</span>      styles:
 <span class="ln" id="L109">109</span>      - pura
 <span class="ln" id="L110">110</span>      anchor: feature-0
 <span class="ln" id="L111">111</span>      text: &quot;コミットする対象を選び間違えただけなら選択を外す。作品のファイルを削除することとは違うよ。&quot;
 <span class="ln" id="L112">112</span>      waitFor: advance
-</div><div class="action" id="feature-1"><a class="say" href="../index.html#git-recovery--feature-1">会話で読む</a><span class="ln" id="L113">113</span>  - Moko.say:
+</div><div class="action" id="feature-1"><a class="say" href="../local.html#git-recovery--feature-1">会話で読む</a><span class="ln" id="L113">113</span>  - Moko.say:
 <span class="ln" id="L114">114</span>      styles:
 <span class="ln" id="L115">115</span>      - moko
 <span class="ln" id="L116">116</span>      anchor: feature-1
 <span class="ln" id="L117">117</span>      text: &quot;昔の版に戻すことと、ひとつの変更だけを打ち消すことは違うの？&quot;
 <span class="ln" id="L118">118</span>      waitFor: advance
-</div><div class="action" id="feature-2"><a class="say" href="../index.html#git-recovery--feature-2">会話で読む</a><span class="ln" id="L119">119</span>  - Pura.say:
+</div><div class="action" id="feature-2"><a class="say" href="../local.html#git-recovery--feature-2">会話で読む</a><span class="ln" id="L119">119</span>  - Pura.say:
 <span class="ln" id="L120">120</span>      styles:
 <span class="ln" id="L121">121</span>      - pura
 <span class="ln" id="L122">122</span>      anchor: feature-2
 <span class="ln" id="L123">123</span>      text: &quot;昔の版の復元はその作品の内容を新しいコミットに記録する操作。昔の履歴は消さないよ。&quot;
 <span class="ln" id="L124">124</span>      waitFor: advance
-</div><div class="action" id="revert-definition"><a class="say" href="../index.html#git-recovery--revert-definition">会話で読む</a><span class="ln" id="L125">125</span>  - Pura.say:
+</div><div class="action" id="revert-definition"><a class="say" href="../local.html#git-recovery--revert-definition">会話で読む</a><span class="ln" id="L125">125</span>  - Pura.say:
 <span class="ln" id="L126">126</span>      styles:
 <span class="ln" id="L127">127</span>      - pura
 <span class="ln" id="L128">128</span>      anchor: revert-definition
@@ -137,13 +137,13 @@
 <span class="ln" id="L137">137</span>        alt: &quot;版の復元は、Bと同じ内容の新しいコミットRを足す。revertは、Cの変更だけを逆にした新しいコミットVを足す。どちらもA、B、Cの記録は残る。&quot;
 <span class="ln" id="L138">138</span>        caption: &quot;消さずに、新しい記録を足して直す&quot;
 <span class="ln" id="L139">139</span>      waitFor: advance
-</div><div class="action" id="revert-warning"><a class="say" href="../index.html#git-recovery--revert-warning">会話で読む</a><span class="ln" id="L140">140</span>  - Moko.say:
+</div><div class="action" id="revert-warning"><a class="say" href="../local.html#git-recovery--revert-warning">会話で読む</a><span class="ln" id="L140">140</span>  - Moko.say:
 <span class="ln" id="L141">141</span>      styles:
 <span class="ln" id="L142">142</span>      - moko
 <span class="ln" id="L143">143</span>      anchor: revert-warning
 <span class="ln" id="L144">144</span>      text: &quot;変更の打ち消しが他の変更とぶつかることもあるから、いきなり共有先では試さないよ。&quot;
 <span class="ln" id="L145">145</span>      waitFor: advance
-</div><div class="action" id="how"><a class="say" href="../index.html#git-recovery--how">会話で読む</a><span class="ln" id="L146">146</span>  - Moko.say:
+</div><div class="action" id="how"><a class="say" href="../local.html#git-recovery--how">会話で読む</a><span class="ln" id="L146">146</span>  - Moko.say:
 <span class="ln" id="L147">147</span>      styles:
 <span class="ln" id="L148">148</span>      - moko
 <span class="ln" id="L149">149</span>      anchor: how
@@ -178,26 +178,26 @@
 <span class="ln" id="L178">178</span>
 <span class="ln" id="L179">179</span>              3 '
 <span class="ln" id="L180">180</span>            - variable: practice_title
-<div class="action" id="prepare"><a class="say" href="../index.html#git-recovery--prepare">会話で読む</a><span class="ln" id="L181">181</span>  - Pura.say:
+<div class="action" id="prepare"><a class="say" href="../local.html#git-recovery--prepare">会話で読む</a><span class="ln" id="L181">181</span>  - Pura.say:
 <span class="ln" id="L182">182</span>      styles:
 <span class="ln" id="L183">183</span>      - pura
 <span class="ln" id="L184">184</span>      anchor: prepare
 <span class="ln" id="L185">185</span>      point: {block: key}
 <span class="ln" id="L186">186</span>      text: &quot;Gキーの下にある数を、戻す前に控えておこう。練習用ZIPの07-recoveryを別タブで開こう。A→B→C（6個・50）まで記録され、ほかの作業がない使い捨てコピーだよ。&quot;
 <span class="ln" id="L187">187</span>      waitFor: advance
-</div><div class="action" id="practice-0"><a class="say" href="../index.html#git-recovery--practice-0">会話で読む</a><span class="ln" id="L188">188</span>  - Pura.say:
+</div><div class="action" id="practice-0"><a class="say" href="../local.html#git-recovery--practice-0">会話で読む</a><span class="ln" id="L188">188</span>  - Pura.say:
 <span class="ln" id="L189">189</span>      styles:
 <span class="ln" id="L190">190</span>      - pura
 <span class="ln" id="L191">191</span>      anchor: practice-0
 <span class="ln" id="L192">192</span>      text: &quot;7個へ編集して、保存前に取り消す。次に保存した場合は差分を確認して6個へ直し、保存する。作品に余計な変更が残ったら復元を中断し、最初のZIPから新しいコピーを準備しよう。&quot;
 <span class="ln" id="L193">193</span>      waitFor: advance
-</div><div class="action" id="practice-1"><a class="say" href="../index.html#git-recovery--practice-1">会話で読む</a><span class="ln" id="L194">194</span>  - Moko.say:
+</div><div class="action" id="practice-1"><a class="say" href="../local.html#git-recovery--practice-1">会話で読む</a><span class="ln" id="L194">194</span>  - Moko.say:
 <span class="ln" id="L195">195</span>      styles:
 <span class="ln" id="L196">196</span>      - moko
 <span class="ln" id="L197">197</span>      anchor: practice-1
 <span class="ln" id="L198">198</span>      text: &quot;コミット対象を選び間違えたらチェックだけ外そう。別作業があれば別のコピーに保管して、復元を進めない。&quot;
 <span class="ln" id="L199">199</span>      waitFor: advance
-</div><div class="action" id="practice-2"><a class="say" href="../index.html#git-recovery--practice-2">会話で読む</a><span class="ln" id="L200">200</span>  - Pura.say:
+</div><div class="action" id="practice-2"><a class="say" href="../local.html#git-recovery--practice-2">会話で読む</a><span class="ln" id="L200">200</span>  - Pura.say:
 <span class="ln" id="L201">201</span>      styles:
 <span class="ln" id="L202">202</span>      - pura
 <span class="ln" id="L203">203</span>      anchor: practice-2
@@ -207,7 +207,7 @@
 <span class="ln" id="L207">207</span>        alt: &quot;B の行の「⋯」から出たメニュー。「この版に戻す…」が赤い枠で囲まれている。&quot;
 <span class="ln" id="L208">208</span>        caption: &quot;B の「⋯」から「この版に戻す…」を選ぶ&quot;
 <span class="ln" id="L209">209</span>      waitFor: advance
-</div><div class="action" id="practice-3"><a class="say" href="../index.html#git-recovery--practice-3">会話で読む</a><span class="ln" id="L210">210</span>  - Moko.say:
+</div><div class="action" id="practice-3"><a class="say" href="../local.html#git-recovery--practice-3">会話で読む</a><span class="ln" id="L210">210</span>  - Moko.say:
 <span class="ln" id="L211">211</span>      styles:
 <span class="ln" id="L212">212</span>      - moko
 <span class="ln" id="L213">213</span>      anchor: practice-3
@@ -217,7 +217,7 @@
 <span class="ln" id="L217">217</span>        alt: &quot;上は戻す前で「星を並べる 6 50」。下は復元した後で「星を並べる 6 60」。&quot;
 <span class="ln" id="L218">218</span>        caption: &quot;復元を確定した後：間隔が50から60に戻る&quot;
 <span class="ln" id="L219">219</span>      waitFor: advance
-</div><div class="action" id="practice-4"><a class="say" href="../index.html#git-recovery--practice-4">会話で読む</a><span class="ln" id="L220">220</span>  - Pura.say:
+</div><div class="action" id="practice-4"><a class="say" href="../local.html#git-recovery--practice-4">会話で読む</a><span class="ln" id="L220">220</span>  - Pura.say:
 <span class="ln" id="L221">221</span>      styles:
 <span class="ln" id="L222">222</span>      - pura
 <span class="ln" id="L223">223</span>      anchor: practice-4
@@ -256,7 +256,7 @@
 <span class="ln" id="L256">256</span>
 <span class="ln" id="L257">257</span>              4 '
 <span class="ln" id="L258">258</span>            - variable: more_title
-<div class="action" id="question"><a class="say" href="../index.html#git-recovery--question">会話で読む</a><span class="ln" id="L259">259</span>  - Pura.say:
+<div class="action" id="question"><a class="say" href="../local.html#git-recovery--question">会話で読む</a><span class="ln" id="L259">259</span>  - Pura.say:
 <span class="ln" id="L260">260</span>      styles:
 <span class="ln" id="L261">261</span>      - pura
 <span class="ln" id="L262">262</span>      anchor: question
@@ -264,26 +264,26 @@
 </div><span class="ln" id="L264">264</span>
 <span class="ln" id="L265">265</span>        答えを考えてから次へ進もう。'
 <span class="ln" id="L266">266</span>      waitFor: advance
-<div class="action" id="explanation"><a class="say" href="../index.html#git-recovery--explanation">会話で読む</a><span class="ln" id="L267">267</span>  - Pura.say:
+<div class="action" id="explanation"><a class="say" href="../local.html#git-recovery--explanation">会話で読む</a><span class="ln" id="L267">267</span>  - Pura.say:
 <span class="ln" id="L268">268</span>      styles:
 <span class="ln" id="L269">269</span>      - pura
 <span class="ln" id="L270">270</span>      anchor: explanation
 <span class="ln" id="L271">271</span>      text: いいえ。他の人にも影響する。変更を修正するコミットやrevertを検討して相談する。
 <span class="ln" id="L272">272</span>      waitFor: advance
-</div><div class="action" id="caution-0"><a class="say" href="../index.html#git-recovery--caution-0">会話で読む</a><span class="ln" id="L273">273</span>  - Pura.say:
+</div><div class="action" id="caution-0"><a class="say" href="../local.html#git-recovery--caution-0">会話で読む</a><span class="ln" id="L273">273</span>  - Pura.say:
 <span class="ln" id="L274">274</span>      styles:
 <span class="ln" id="L275">275</span>      - pura
 <span class="ln" id="L276">276</span>      anchor: caution-0
 <span class="ln" id="L277">277</span>      text: &quot;未保存・未コミットの別作業があるなら中止して保護しよう。復元もrevertも、過去の履歴そのものを消す操作ではないよ。&quot;
 <span class="ln" id="L278">278</span>      waitFor: advance
-</div><div class="action" id="caution-1"><a class="say" href="../index.html#git-recovery--caution-1">会話で読む</a><span class="ln" id="L279">279</span>  - Moko.say:
+</div><div class="action" id="caution-1"><a class="say" href="../local.html#git-recovery--caution-1">会話で読む</a><span class="ln" id="L279">279</span>  - Moko.say:
 <span class="ln" id="L280">280</span>      styles:
 <span class="ln" id="L281">281</span>      - moko
 <span class="ln" id="L282">282</span>      anchor: caution-1
 <span class="ln" id="L283">283</span>      text: 過去を見たい、内容を戻したい、ひとつの変更を打ち消したい、をそれぞれ説明しよう。
 <span class="ln" id="L284">284</span>      waitFor: advance
 </div><span class="ln" id="L285">285</span>  - Moko.setSkin: MokoCelebrate
-<div class="action" id="takeaway"><a class="say" href="../index.html#git-recovery--takeaway">会話で読む</a><span class="ln" id="L286">286</span>  - Moko.say:
+<div class="action" id="takeaway"><a class="say" href="../local.html#git-recovery--takeaway">会話で読む</a><span class="ln" id="L286">286</span>  - Moko.say:
 <span class="ln" id="L287">287</span>      styles:
 <span class="ln" id="L288">288</span>      - moko
 <span class="ln" id="L289">289</span>      anchor: takeaway

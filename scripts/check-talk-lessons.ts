@@ -30,36 +30,34 @@ for (const file of ['../index.html', 'index.html']) {
     assert.ok(nav.includes('href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a>'), file);
     assert.ok(!nav.includes('specialists.html'), file);
 }
-const home = await readFile(path.join(root, 'docs/index.html'), 'utf8');
-const header = home.slice(0, home.indexOf('</header>'));
-for (const href of ['local.html','github.html','applied.html','learning-path.html','practice-guide.html#prerequisites']) assert.ok(header.includes('href="' + href + '"'), 'top-page route: ' + href);
-for (const [file, count] of [['local.html', 10], ['github.html', 5], ['applied.html', appliedCount]] as const) {
-    const route = await readFile(path.join(root,'docs',file),'utf8');
-    assert.equal([...route.matchAll(/<article id="unit-/g)].length,count,file);
-    assert.ok(route.includes('learning-path.html'));
-    const expected = index.lessons.filter((item:any)=>file==='local.html'?item.part<3:item.part===(file==='github.html'?3:4));
-    for (const item of expected) assert.ok(route.includes('id="unit-'+item.unit+'"'),item.id);
+const parts = ['local.html', 'github.html', 'applied.html'];
+for (const file of ['../index.html','index.html']) {
+    const portal = await readFile(path.join(out,file),'utf8');
+    assert.equal((portal.match(/class="choice part-/g) ?? []).length,3);
+    assert.doesNotMatch(portal, /class="git-card"|id="chapter-|#chapter-|id="unit-/);
+    for (const href of parts) assert.ok(portal.includes('href="' + href + '"'), file + ' ' + href);
+    for (const href of ['learning-path.html', 'practice-guide.html#prerequisites', 'glossary.html']) assert.ok(portal.includes(href));
 }
-// The independent conversation pages must not include the other route's units.
-for (const [file, expected] of [['local.html', index.lessons.filter((item:any)=>item.part<3)], ['github.html', index.lessons.filter((item:any)=>item.part===3)], ['applied.html', index.lessons.filter((item:any)=>item.part===4)]] as const) {
+for (const [i, file] of parts.entries()) {
+    const catalog = await readFile(path.join(root,'docs',file),'utf8');
     const page = await readFile(path.join(out,file),'utf8');
-    const chapters = expected.map((item:any)=>String(index.lessons.indexOf(item)+1).padStart(2,'0'));
+    const items = index.lessons.filter((item:any) => i === 0 ? item.part < 3 : item.part === i + 2);
+    const chapters = items.map((item:any) => String(index.lessons.indexOf(item)+1).padStart(2,'0'));
+    assert.deepEqual([...catalog.matchAll(/ id="unit-([^"]+)"/g)].map(m=>m[1]), items.map((item:any)=>item.unit));
     assert.deepEqual([...page.matchAll(/<article id="chapter-(\d+)"/g)].map(m=>m[1]),chapters,file);
-    const details = [...page.matchAll(/class="git-details" href="#chapter-(\d+)"/g)].map(m=>m[1]);
-    assert.equal(details.length, chapters.length*4,file);
-    assert.deepEqual([...new Set(details)].sort(),chapters,file);
+    assert.deepEqual([...page.matchAll(/href="#chapter-(\d+)"/g)].map(m=>m[1]),chapters,file);
+    assert.deepEqual([...page.matchAll(/href="\.\.\/(\w+\.html#unit-[\w-]+)"/g)].map(m => m[1]),
+        items.map((item:any) => file + '#unit-' + item.unit));
+    const links = [...catalog.matchAll(/class="git-details" href="talk-lessons\/([^"]+)"/g)].map(m=>m[1]);
+    assert.deepEqual(links,Array(4).fill(chapters.map((n:string)=>file+'#chapter-'+n)).flat(),file);
 }
-const combined = await readFile(path.join(out,'index.html'),'utf8');
-assert.deepEqual([...combined.matchAll(/<article id="chapter-(\d+)"/g)].map(m=>m[1]),index.lessons.map((_:any,i:number)=>String(i+1).padStart(2,'0')));
-for (const file of ['../applied.html','applied.html','index.html']) {
+for (const file of ['../applied.html','applied.html']) {
     const page = await readFile(path.join(out,file),'utf8');
     const preview = page.match(/<section data-planned>(.*?)<\/section>/s)?.[1] ?? '';
     assert.deepEqual([...preview.matchAll(/<li>(.*?)（準備中）<\/li>/g)].map(m=>m[1]), appliedPlan.slice(appliedCount).map(([,title])=>title));
     assert.doesNotMatch(preview, /<a |data-project/);
     assert.ok(page.includes('practice-guide.html#applied'));
 }
-assert.ok(combined.includes('id="route-applied"'));
-assert.ok(combined.includes('id="route-local"') && combined.includes('id="route-github"'));
 const targets = new Set(['editor.greenFlag', 'sprite.list', 'project.search', 'code.find', 'code.workspace',
     'editor.fileMenu', 'editor.pair', 'editor.account']);
 let steps = 0, references = 0, blocks = 0;
@@ -77,6 +75,10 @@ async function localReference(url: string, base: string) {
     if (href.hash) assert.ok(data.toString().includes('id="' + decodeURIComponent(href.hash.slice(1)) + '"'), url + ' fragment');
 }
 for (const url of ['../applied.html','applied.html','../practice-guide.html#applied','../learning-path.html','../glossary.html']) await localReference(url,'index.html');
+const practice = await readFile(path.join(root, 'docs/practice-guide.html'),'utf8');
+for (const [, url] of practice.matchAll(/href="(talk-lessons\/[^"]*#chapter-[^"]*)"/g)) {
+    await localReference(url, '../practice-guide.html');
+}
 for (const item of index.lessons) {
     const lesson = await readJSON(path.join(out, item.file));
     assert.equal(lesson.version, 1); assert.equal(lesson.id, item.id);

@@ -7,8 +7,8 @@ import path from 'node:path';
 const countApplied = JSON.parse(await readFile('docs/talk-lessons/index.json','utf8')).lessons.length - 15;
 const browser = await chromium.launch({headless:true, ...(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {})});
 try {
-    for (const width of [390, 1024]) {
-        const page = await browser.newPage({viewport:{width,height:844},reducedMotion:'reduce'});
+    for (const width of [320, 390, 1024]) {
+        const page = await browser.newPage({viewport:{width,height:844},colorScheme:width===390?"dark":"light", reducedMotion:'reduce'});
         const errors=[];page.on('pageerror',error=>errors.push(error.message));
         await page.route('http://guide.test/**', async route => {
             const filename = path.resolve('docs','.'+new URL(route.request().url()).pathname);
@@ -16,8 +16,16 @@ try {
             const mime = {'.html':'text/html; charset=utf-8','.css':'text/css','.gif':'image/gif','.png':'image/png','.svg':'image/svg+xml'};
             await route.fulfill(data ? {body:data,contentType:mime[path.extname(filename)]||'application/octet-stream'} : {status:404});
         });
-        await page.goto('http://guide.test/talk-lessons/index.html');
-        assert.equal(await page.locator('.git-card').count(),60 + 4*countApplied);
+        for (const prefix of ['', 'talk-lessons/']) {
+            await page.goto('http://guide.test/'+prefix+'index.html');
+            assert.equal(await page.locator('.choice').count(),3);
+            assert.equal(await page.locator('article,.git-card').count(),0);
+            assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+        }
+        await page.locator('.choice[href="local.html"]').click();
+        await page.locator('.modes a').first().click();
+        assert.equal(new URL(page.url()).pathname,'/local.html');
+        assert.equal(await page.locator('.git-card').count(),40);
         const first=page.locator('.git-card').nth(0);
         await first.scrollIntoViewIfNeeded();
         await first.locator('canvas').waitFor({state:'visible'});
@@ -40,32 +48,38 @@ try {
         assert.match(new URL(editor.url()).searchParams.get('project_url'), /git-repository-4\.0\.sb3$/);
         await editor.close();
         await first.locator('.git-details').press('Enter');
-        assert.match(page.url(),/#chapter-01$/);
-        await page.locator('.git-routes input').nth(1).check();
-        assert.equal(await page.locator('#git-index .git-grid:visible').count(),1);
-        assert.equal(await page.locator('#git-index-github .git-grid:visible').count(),1);
-        assert.equal(await page.locator('#git-index .git-card').count(),40);
-        assert.equal(await page.locator('#git-index-github .git-card').count(),20);
-        for (const [file,count,first] of [['local.html',10,'01'],['github.html',5,'11']]) {
-            await page.goto('http://guide.test/talk-lessons/'+file);
-            assert.equal(await page.locator('article[id^="chapter-"]').count(),count);
+        await page.waitForURL('**/talk-lessons/local.html#chapter-01');
+        for (const [file,count,start] of [['local.html',10,'01'],['github.html',5,'11'],['applied.html',countApplied,'16']]) {
+            await page.goto('http://guide.test/'+file);
             assert.equal(await page.locator('.git-card').count(),count*4);
-            assert.equal(await page.locator('.git-number').first().textContent(),first);
-            assert.equal(await page.locator('.git-grid:visible').count(),1);
+            if (count) {
+                assert.equal(await page.locator('.git-number').first().textContent(),start);
+                for (const radio of await page.locator('.git-routes input').all()) {
+                    await radio.check();
+                    assert.equal(await page.locator('.git-grid:visible').count(),1);
+                    assert.equal(await page.locator('.git-grid:visible .git-card').count(),count);
+                    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+                }
+            }
+            await page.locator('.modes a').last().click();
+            assert.equal(new URL(page.url()).pathname,'/talk-lessons/'+file);
+            assert.equal(await page.locator('article[id^="chapter-"]').count(),count);
             assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+            if (count) {
+                await page.locator('.lesson-list a').first().click();
+                assert.equal(new URL(page.url()).hash,'#chapter-'+start);
+                await page.locator('article:target .chapter-links a[data-catalog]').click();
+                assert.equal(new URL(page.url()).pathname,'/'+file);
+                await page.locator('.git-card:target').waitFor();
+                await page.goBack();
+            }
         }
-        assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
-        for (const prefix of ['', 'talk-lessons/']) {
-            await page.goto('http://guide.test/'+prefix+'index.html');
-            await page.locator('a[href="applied.html"]').first().click();
-            assert.equal(await page.locator('article').count(), countApplied);
-            assert.equal(await page.locator('[data-planned] li').count(),10-countApplied);
-            assert.equal(await page.locator('[data-planned] a').count(),0);
-            assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
-            await page.locator('a[href$="practice-guide.html#applied"]').first().click();
-            assert.equal(new URL(page.url()).hash,'#applied');
-            await page.locator('#applied').waitFor();
-        }
+        assert.equal(await page.locator('[data-planned] li').count(),10-countApplied);
+        assert.equal(await page.locator('[data-planned] a').count(),0);
+        await page.locator('.start summary').evaluate(el=>el.parentNode.open=true);
+        await page.locator('a[href$="practice-guide.html#applied"]').first().click();
+        assert.equal(new URL(page.url()).hash,'#applied');
+        await page.locator('#applied').waitFor();
         await page.goto('http://guide.test/practice-guide.html');
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
         assert.deepEqual(errors,[]);

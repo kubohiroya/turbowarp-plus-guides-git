@@ -37,19 +37,29 @@ test('長い用語を優先し、別の語の一部には反応しない', async
 test('索引のリンク先が会話・台本のページにある', async () => {
     const glossary = await readGlossary(root);
     const index = await readFile(path.join(root, 'docs/glossary.html'), 'utf8');
-    const talk = await readFile(path.join(root, 'docs/talk-lessons/index.html'), 'utf8');
+    const pages = new Map<string,string>();
+    for (const file of ['local.html','github.html','applied.html']) {
+        pages.set(file, await readFile(path.join(root, 'docs/talk-lessons',file),'utf8'));
+    }
+    const talk = [...pages.values()].join('\n');
     for (const term of glossary.terms) {
         assert.ok(index.includes(`id="term-${term.id}"`), term.id);
         for (const ref of term.explained) {
             assert.ok(talk.includes(`id="${lineAnchor(ref.unit, ref.line)}"`), term.id);
             const script = await readFile(path.join(root, `docs/talk-lessons/scripts/${ref.unit}.html`), 'utf8');
             const action = new RegExp(`<div class="action" id="${ref.line}">[\\s\\S]*?</div>`).exec(script);
+            const destination = action?.[0].match(/href="\.\.\/(\w+\.html)#([\w-]+)"/);
+            assert.ok(destination && pages.get(destination[1])?.includes('id="' + destination[2] + '"'));
+            assert.equal(destination[2], lineAnchor(ref.unit, ref.line));
             assert.ok(action, `${term.id}: 台本にセリフのアクションがない`);
             assert.match(action[0], /(Pura|Moko)\.say:/);
             assert.match(action[0], new RegExp(`anchor: ${ref.line}\\n`));
         }
     }
-    for (const href of index.matchAll(/href="talk-lessons\/index\.html#([\w-]+)"/g)) assert.ok(talk.includes(`id="${href[1]}"`), href[1]);
+    assert.doesNotMatch(index, /talk-lessons\/index\.html#/);
+    const links = [...index.matchAll(/href="talk-lessons\/(\w+\.html)#([\w-]+)"/g)];
+    assert.ok(links.length);
+    for (const [,file,id] of links) assert.ok(pages.get(file)?.includes(`id="${id}"`), id);
     for (const href of talk.matchAll(/href="\.\.\/glossary\.html#(term-[\w-]+)"/g)) assert.ok(index.includes(`id="${href[1]}"`), href[1]);
 });
 

@@ -58,15 +58,20 @@ test('planned units reserve numbers without shifting old links or leaving holes 
     assert.throws(()=>checkRoutes([...original,{...applied[0],part:3}],ids.slice(0,16)));
 });
 
+const parts = ['local.html','github.html','applied.html'];
+const sections = async (prefix: string) => (await Promise.all(parts.map(file =>
+    readFile(path.join(root, 'docs', prefix, file), 'utf8')))).join('\n');
+
 test('all unit conversations are generated from the editable DSL', async () => {
     assert.equal(lessons.length, course.lessons.length);
-    const page = await readFile(path.join(root, 'docs/talk-lessons/index.html'), 'utf8');
+    const page = await sections('talk-lessons');
+    const catalog = await sections('');
     assert.doesNotMatch(page, /twPlusStandardLayout/);
-    assert.equal(page.match(/name="git-index(?:-github|-applied)?-route"/g)?.length, routeCounts.length * 4);
+    assert.equal(catalog.match(/name="git-index(?:-github|-applied)?-route"/g)?.length, routeCounts.length * 4);
     for (let i = 1; i <= lessons.length; i++) {
-        assert.equal(page.split('href="#chapter-' + String(i).padStart(2, '0') + '"').length - 1, 4); // One optional reading link per category
+        assert.equal(page.split('href="#chapter-' + String(i).padStart(2, '0') + '"').length - 1, 1);
     }
-    assert.equal(page.match(/autoplay=1&amp;screen=editor&amp;project_url=/g)?.length, lessons.length * 9 + 1);
+    assert.equal((page + catalog).match(/autoplay=1&amp;screen=editor&amp;project_url=/g)?.length, lessons.length * 9 + 1);
     for (const {entry, document, manifest} of lessons) {
         assert.deepEqual(await readJSON('docs/talk-lessons/' + entry.file), {...manifest, diagrams: unitDiagrams(entry.unit)});
         assert.deepEqual(document.controls.keymaps.tutorial, navigation);
@@ -83,53 +88,51 @@ test('all unit conversations are generated from the editable DSL', async () => {
     }
 });
 
-test('both Git indexes explain each unit from four angles with three selectable frames', async () => {
-    const talk = await readFile(path.join(root, 'docs/talk-lessons/index.html'), 'utf8');
-    const home = await readFile(path.join(root, 'docs/index.html'), 'utf8');
+test('the three diagram indexes explain each unit from four angles with three selectable frames', async () => {
+    const talk = await sections('talk-lessons');
+    const catalog = await sections('');
     const units = await Promise.all(lessons.map(({entry}) => readJSON('docs/talk-lessons/' + entry.file)));
     for (const {diagrams} of units) assert.equal(diagrams.length, 4);
-    for (const [html, prefix] of [[home, true], [talk, false]]) {
-        const panels = [...html.matchAll(/<ul id="git-index(?:-github|-applied)?-panel-\d" class="git-grid" aria-label="([^"]+)">([\s\S]+?)<\/ul>/g)];
-        assert.deepEqual(panels.map(match => match[1]), routeCounts.flatMap(() => ['Gitの機能', 'Git・GitHubの用語', 'Plus Editorの機能', 'FAQ']));
-        const scenes = new Set<string>();
-        const diagrams = new Set<string>();
-        for (const [category, [, name, panel]] of panels.entries()) {
-            const cards = [...panel.matchAll(/<li class="git-card" data-scene="([^"]+)"[^>]*>([\s\S]*?<\/div>\s*)<\/li>/g)];
-            const route = Math.floor(category / 4);
-            assert.equal(cards.length, routeCounts[route]);
-            for (const [offset, [, scene, card]] of cards.entries()) {
-                const i = offset + [0,10,15][route];
-                const page = prefix ? 'talk-lessons/' + ['local.html','github.html','applied.html'][route] : '';
-                const id = 'chapter-' + String(i+1).padStart(2, '0');
-                scenes.add(scene);
-                assert.ok(card.includes(`href="${page}#${id}"`), scene);
-                assert.ok(talk.includes(`<article id="${id}">`));
-                assert.match(card, /<p>[^<]+。<\/p>/);
-                const file = `git-${scene}.gif`;
-                const item = units[i].diagrams[category % 4];
-                assert.equal(item.category, name);
-                assert.equal(item.src, 'assets/' + file);
-                for (const text of [item.title, item.description, ...item.captions]) assert.ok(card.includes(text), text);
-                assert.equal(item.captions.length, 3);
-                // The image links to its unit, with a static alternative for reduced motion.
-                const launches = [...card.matchAll(/class="git-(?:gif|open)" href="([^"]+)"/g)];
-                assert.equal(launches.length, 2);
-                for (const [, href] of launches) {
-                    const url = new URL(href.replaceAll('&amp;', '&'));
-                    assert.equal(url.pathname, '/turbowarp-plus-editor/editor.html');
-                    assert.equal(url.searchParams.get('project_url'),
-                        'https://kubohiroya.github.io/turbowarp-plus-guides-git/work/' + lessons[i].entry.id + '-4.0.sb3');
-                }
-                assert.ok(card.includes(`<img src="${prefix ? 'talk-lessons/' : ''}assets/${file}"`), scene);
-                diagrams.add(file);
-                assert.doesNotMatch(card, /<button|data-frame=|download|git-controls/, scene);
-                assert.match(card, /<canvas width="640" height="328"/, scene);
-                assert.equal([...card.matchAll(/<li>/g)].length, 3, scene);
+    const panels = [...catalog.matchAll(/<ul id="git-index(?:-github|-applied)?-panel-\d" class="git-grid" aria-label="([^"]+)">([\s\S]+?)<\/ul>/g)];
+    assert.deepEqual(panels.map(match => match[1]), routeCounts.flatMap(() => ['Gitの機能', 'Git・GitHubの用語', 'Plus Editorの機能', 'FAQ']));
+    const scenes = new Set<string>();
+    const diagrams = new Set<string>();
+    for (const [category, [, name, panel]] of panels.entries()) {
+        const cards = [...panel.matchAll(/<li class="git-card" data-scene="([^"]+)"[^>]*>([\s\S]*?<\/div>\s*)<\/li>/g)];
+        const route = Math.floor(category / 4);
+        assert.equal(cards.length, routeCounts[route]);
+        for (const [offset, [, scene, card]] of cards.entries()) {
+            const i = offset + [0,10,15][route];
+            const page = 'talk-lessons/' + parts[route];
+            const id = 'chapter-' + String(i+1).padStart(2, '0');
+            scenes.add(scene);
+            assert.ok(card.includes(`href="${page}#${id}"`), scene);
+            assert.ok(talk.includes(`<article id="${id}">`));
+            assert.match(card, /<p>[^<]+。<\/p>/);
+            const file = `git-${scene}.gif`;
+            const item = units[i].diagrams[category % 4];
+            assert.equal(item.category, name);
+            assert.equal(item.src, 'assets/' + file);
+            for (const text of [item.title, item.description, ...item.captions]) assert.ok(card.includes(text), text);
+            assert.equal(item.captions.length, 3);
+            // The image links to its unit, with a static alternative for reduced motion.
+            const launches = [...card.matchAll(/class="git-(?:gif|open)" href="([^"]+)"/g)];
+            assert.equal(launches.length, 2);
+            for (const [, href] of launches) {
+                const url = new URL(href.replaceAll('&amp;', '&'));
+                assert.equal(url.pathname, '/turbowarp-plus-editor/editor.html');
+                assert.equal(url.searchParams.get('project_url'),
+                    'https://kubohiroya.github.io/turbowarp-plus-guides-git/work/' + lessons[i].entry.id + '-4.0.sb3');
             }
+            assert.ok(card.includes(`<img src="talk-lessons/assets/${file}"`), scene);
+            diagrams.add(file);
+            assert.doesNotMatch(card, /<button|data-frame=|download|git-controls/, scene);
+            assert.match(card, /<canvas width="640" height="328"/, scene);
+            assert.equal([...card.matchAll(/<li>/g)].length, 3, scene);
         }
-        assert.equal(scenes.size, lessons.length * 4);
-        assert.equal(diagrams.size, lessons.length * 4);
     }
+    assert.equal(scenes.size, lessons.length * 4);
+    assert.equal(diagrams.size, lessons.length * 4);
 });
 
 test('each captioned GIF loops, changes the plot and can resume at each of its three steps', async () => {
