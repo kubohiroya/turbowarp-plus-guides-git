@@ -72,12 +72,20 @@ export function unitDiagrams(unit: string) {
 
 type LessonLink = {id: string; project: string; href: string};
 
+export function practiceLink(n: number, prefix = '') {
+    if (n < 2 || n > 7) return '';
+    const [step, label] = n === 2 ? ['save', '保存先を選ぶ'] :
+        n <= 4 ? ['commit', '差分を見て記録する'] : ['restore', '履歴から復元する'];
+    return `<a class="git-practice" href="${prefix}star-lab.html#${step}">模擬練習で${label}</a>`;
+}
+
 function card(links: LessonLink[], item: typeof topics[number]['items'][number], conversation: string, first: boolean) {
     const [unit, scene, title, description, ...captions] = item;
     const index = links.findIndex(link => link.id === 'git-' + unit);
     if (index < 0) throw new Error('Unknown Git unit ' + unit);
     const number = String(index + 1).padStart(2, '0');
     const {project, href} = links[index]!;
+    const practice = first ? practiceLink(index + 1) : '';
     const launch = `href="${href}" data-project="${escape(project)}" target="_blank" rel="noopener"`;
     return `<li class="git-card" data-scene="${scene}"${first ? ` id="unit-${unit}"` : ''}>
         <div class="git-sub"><span class="git-number">${number}</span>Git</div>
@@ -87,7 +95,7 @@ function card(links: LessonLink[], item: typeof topics[number]['items'][number],
         <ol hidden>${captions.map(line => `<li>${escape(line)}</li>`).join('')}</ol>
         <div class="git-links">
             <a class="git-open" ${launch} aria-label="単元${number}をエディターで始める（新しいタブ）">エディターで始める ↗</a>
-            <a class="git-details" href="talk-lessons/${conversation}#chapter-${number}" aria-label="単元${number}の会話と解説を読む">会話と解説を読む</a>
+            <a class="git-details" href="talk-lessons/${conversation}#chapter-${number}" aria-label="単元${number}の会話と解説を読む">会話と解説を読む</a>${practice ? '\n            ' + practice : ''}
         </div>
     </li>`;
 }

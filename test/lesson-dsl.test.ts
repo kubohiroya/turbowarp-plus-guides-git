@@ -243,6 +243,7 @@ test('every SB3 starts on practice blocks beside the stage and keeps its editabl
         assert.equal(sha(bytes), artifact.sha256); assert.equal(bytes.length, artifact.bytes);
         assert.equal(sha(source), artifact.sourceSha256);
         const files = unzipSync(bytes), project = JSON.parse(strFromU8(files['project.json']));
+        assert.ok(project.monitors.every((monitor: any) => !monitor.visible), 'Stage should be clear of variable monitors');
         const component = project.extensionStorage.kubohiroyakamishibai4.components.kubohiroyakamishibairuntime4;
         const sourceName = path.basename(artifact.source);
         assert.equal(component.application.startup, 'story');
