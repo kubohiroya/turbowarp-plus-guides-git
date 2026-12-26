@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 // Run with npx playwright install chromium, or CHROMIUM_PATH=/path/to/chromium.
 import {chromium} from 'playwright';
+import {followChapterLink} from '@kubohiroya/turbowarp-plus-guides-template/src/chapter-scroll.mjs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import path from 'node:path';
@@ -109,17 +110,7 @@ try {
             await page.locator('.git-card:target').waitFor();
             await page.goto('http://guide.test/talk-lessons/index.html');
             await page.locator('.choice[href="'+file+'"]').click();
-            // The browser scrolls once before the hashchange handler chooses the final alignment.
-            await page.evaluate(() => {
-                window.addEventListener('hashchange', () => { window.changedHash = location.hash; }, {once: true});
-            });
-            await page.locator('.lesson-list a').first().click();
-            await page.waitForFunction(hash => window.changedHash === hash, '#chapter-' + start);
-            // A long, expanded chapter must land on its heading, not halfway down its transcript.
-            const chapter = page.locator('#chapter-'+start);
-            const heading = await chapter.locator('h2').boundingBox();
-            assert.ok(heading.y >= 0 && heading.y + heading.height <= page.viewportSize().height,
-                file+' heading at '+heading.y+'px on '+width+'px viewport');
+            const chapter = await followChapterLink(page, page.locator('.lesson-list a').first(), 'chapter-' + start);
             const transcript = chapter.locator('details.transcript');
             await transcript.locator('summary').click();
             assert.equal(await transcript.evaluate(el=>el.open),false);
