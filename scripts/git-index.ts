@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
+import {simulatorDiagram} from './simulator-intro.ts';
 import {copyFile, readFile} from 'node:fs/promises';
 import path from 'node:path';
 import {gifDigest, sha} from './git-gifs.ts';
@@ -62,12 +63,14 @@ const gifPath = (scene: string) => `assets/git-${scene}.gif`;
 
 // Reuse the four index entries, including their order and embedded captions.
 export function unitDiagrams(unit: string) {
-    return topics.map(({name, items}) => {
+    const diagrams = topics.map(({name, items}) => {
         const matches = items.filter(([id]) => id === unit);
         if (matches.length !== 1) throw new Error(`Expected one diagram for ${unit} in ${name}`);
         const [, scene, title, description, ...captions] = matches[0]!;
         return {category: name, title, description, src: gifPath(scene), captions};
     });
+    const comparison = simulatorDiagram(unit);
+    return comparison ? [...diagrams, comparison] : diagrams;
 }
 
 type LessonLink = {id: string; project: string; href: string};
@@ -78,33 +81,33 @@ export function exercise(n: number) {
         [16, ['tour', '二つの上演の比較']], [18, ['lines', 'セリフの記録と復元']],
         [21, ['ending', '結末の枝分かれ']]
     ]).get(n);
-    if (lab) return {style:'lab-practice', url:'practice-lab.html#' + lab[0], label:lab[1] + 'を模擬練習する',
+    if (lab) return {style:'lab-practice', url:'practice-lab.html#' + lab[0], label:lab[1] + 'を試す',
         fileCheck:n === 18 ? 'story-lab.html#lines' : undefined};
     if (n >= 8 && n <= 12) {
         const [step, name] = [['branch','枝分かれ'], ['merge','統合'], ['conflict','競合解消'],
             ['clone','複製'], ['remote','送信・取得・取り込み']][n - 8]!;
-        return {style:'git-simulator', url:'history-lab.html#' + step, label:'グラフで' + name + 'を試す'};
+        return {style:'git-simulator', url:'history-lab.html#' + step, label:name + 'をグラフで試す'};
     }
     const sim = new Map([
         [17, ['home', 'リポジトリ複製']], [20, ['issues', 'Issue作成・分担']],
         [23, ['conflict', '競合解消']], [24, ['checks', '自動検査']], [25, ['release', '公開・復帰']]
     ]).get(n);
-    if (sim) return {style:'git-simulator', url:'git-sim.html#' + sim[0], label:sim[1] + 'を模擬練習する'};
+    if (sim) return {style:'git-simulator', url:'git-sim.html#' + sim[0], label:sim[1] + 'を試す'};
     const query = [3, 5, 6, 13, 14].includes(n) ? '?unit=' + n : '';
     const story = n === 19 ? ['media', '背景と音を比べる'] :
         [13, 14, 22].includes(n) ? ['review', 'レビューをひとりで試す'] : null;
-    if (story) return {style:'story-practice', url:'story-lab.html' + query + '#' + story[0], label:'玉手箱の約束で' + story[1]};
+    if (story) return {style:'story-practice', url:'story-lab.html' + query + '#' + story[0], label:story[1]};
     if (n < 2 || n > 7) return null;
     const [step, label] = n === 2 ? ['save', '保存先を選ぶ'] :
         n <= 4 ? ['commit', '差分を見て記録する'] : ['restore', '履歴から復元する'];
-    return {style:'git-practice', url:'star-lab.html' + query + '#' + step, label:'模擬練習で' + label};
+    return {style:'git-practice', url:'star-lab.html' + query + '#' + step, label};
 }
 
 export function practiceLink(n: number, prefix = '') {
     const item = exercise(n);
     if (!item) return '';
     const check = item.fileCheck ? ` <a class="story-practice" href="${prefix}${item.fileCheck}">実ファイルで変更と復元を確認する</a>` : '';
-    return `<a class="${item.style}" href="${prefix}${item.url}">${item.label}</a>` + check;
+    return `<a class="${item.style}" href="${prefix}${item.url}">シミュレーターで${item.label}</a>` + check;
 }
 
 function card(links: LessonLink[], item: typeof topics[number]['items'][number], conversation: string, first: boolean) {

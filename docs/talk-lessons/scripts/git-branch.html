@@ -148,220 +148,260 @@
 <span class="ln" id="L148">148</span>      anchor: how
 <span class="ln" id="L149">149</span>      text: &quot;枝を切り替えれば、元の60と試作の50を比べられるんだね。&quot;
 <span class="ln" id="L150">150</span>      waitFor: advance
-</div><span class="ln" id="L151">151</span>  - goto: practice
-<span class="ln" id="L152">152</span><span id="scene-practice"></span>  practice:
-<span class="ln" id="L153">153</span>  - stage: board
-<span class="ln" id="L154">154</span>  - Pura.show:
-<span class="ln" id="L155">155</span>      skin: PuraExplain
-<span class="ln" id="L156">156</span>      x: -85
-<span class="ln" id="L157">157</span>      y: -95
-<span class="ln" id="L158">158</span>      scale: 22
-<span class="ln" id="L159">159</span>  - Moko.show:
-<span class="ln" id="L160">160</span>      skin: MokoThink
-<span class="ln" id="L161">161</span>      x: 85
-<span class="ln" id="L162">162</span>      y: -95
-<span class="ln" id="L163">163</span>      scale: 22
-<span class="ln" id="L164">164</span>  - Heading.show:
-<span class="ln" id="L165">165</span>      skin: Heading
-<span class="ln" id="L166">166</span>      x: 0
-<span class="ln" id="L167">167</span>      y: 146
-<span class="ln" id="L168">168</span>      scale: 100
-<span class="ln" id="L169">169</span>  - Heading.setText:
-<span class="ln" id="L170">170</span>      style: heading
-<span class="ln" id="L171">171</span>      text:
-<span class="ln" id="L172">172</span>        interpolate:
-<span class="ln" id="L173">173</span>          join:
-<span class="ln" id="L174">174</span>          - variable: title
-<span class="ln" id="L175">175</span>          - join:
-<span class="ln" id="L176">176</span>            - '
-<span class="ln" id="L177">177</span>
-<span class="ln" id="L178">178</span>              3 '
-<span class="ln" id="L179">179</span>            - variable: practice_title
-<div class="action" id="prepare"><a class="say" href="../local.html#git-branch--prepare">会話で読む</a><span class="ln" id="L180">180</span>  - Pura.say:
-<span class="ln" id="L181">181</span>      styles:
-<span class="ln" id="L182">182</span>      - pura
-<span class="ln" id="L183">183</span>      anchor: prepare
-<span class="ln" id="L184">184</span>      point: {block: key}
-<span class="ln" id="L185">185</span>      text: &quot;Gキーの下の数が、枝ごとにどう変わるか追ってみよう。練習用ZIPの08-branchを開こう。mainはB（6個・60）、まだ別の枝はないよ。&quot;
-<span class="ln" id="L186">186</span>      waitFor: advance
-</div><div class="action" id="practice-0"><a class="say" href="../local.html#git-branch--practice-0">会話で読む</a><span class="ln" id="L187">187</span>  - Pura.say:
-<span class="ln" id="L188">188</span>      styles:
-<span class="ln" id="L189">189</span>      - pura
-<span class="ln" id="L190">190</span>      anchor: practice-0
-<span class="ln" id="L191">191</span>      text: 現在のブランチmainとB、未保存・未コミットがないことを確認。
-<span class="ln" id="L192">192</span>      waitFor: advance
-</div><div class="action" id="practice-1"><a class="say" href="../local.html#git-branch--practice-1">会話で読む</a><span class="ln" id="L193">193</span>  - Moko.say:
-<span class="ln" id="L194">194</span>      styles:
-<span class="ln" id="L195">195</span>      - moko
-<span class="ln" id="L196">196</span>      anchor: practice-1
-<span class="ln" id="L197">197</span>      point: drawer.gitHistory
-<span class="ln" id="L198">198</span>      text: &quot;Bの履歴からexperimentというブランチを作り、作業先をexperimentに切り替える。外部Gitなら git switch -c experiment。&quot;
-<span class="ln" id="L199">199</span>      figure:
-<span class="ln" id="L200">200</span>        asset: result_branch_practice_1
-<span class="ln" id="L201">201</span>        alt: &quot;新しいブランチの名前に experiment と入り、「作ったら切り替える」にチェックが入っている。「ブランチを作る」が赤い枠で囲まれている。&quot;
-<span class="ln" id="L202">202</span>        caption: &quot;B の「⋯」→「ここからブランチを作る…」：名前を入れ、「作ったら切り替える」のまま作る&quot;
-<span class="ln" id="L203">203</span>      waitFor: advance
-</div><div class="action" id="before-edit"><a class="say" href="../local.html#git-branch--before-edit">会話で読む</a><span class="ln" id="L204">204</span>  - Pura.say:
-<span class="ln" id="L205">205</span>      styles: [pura]
-<span class="ln" id="L206">206</span>      anchor: before-edit
-<span class="ln" id="L207">207</span>      text: &quot;練習先の表示が experiment になったかな？ main のままなら、まだ編集せず切り替え直そう。&quot;
-<span class="ln" id="L208">208</span>      waitFor: advance
-</div><div class="action" id="practice-2"><a class="say" href="../local.html#git-branch--practice-2">会話で読む</a><span class="ln" id="L209">209</span>  - Pura.say:
-<span class="ln" id="L210">210</span>      styles:
-<span class="ln" id="L211">211</span>      - pura
-<span class="ln" id="L212">212</span>      anchor: practice-2
-<span class="ln" id="L213">213</span>      point: {block: call, input: gap}
-<span class="ln" id="L214">214</span>      text: &quot;間隔を50へ変更してGキーで実行。保存して差分を読み、Dとしてコミットする。&quot;
-<span class="ln" id="L215">215</span>      figure:
-<span class="ln" id="L216">216</span>        asset: result_branch_practice_2
-<span class="ln" id="L217">217</span>        alt: &quot;履歴のいちばん上の D に「experiment (現在)」、その下の B に「main」と付いている。&quot;
-<span class="ln" id="L218">218</span>        caption: &quot;D を記録した後：experiment が一つ先へ進み、main は B のまま&quot;
-<span class="ln" id="L219">219</span>      waitFor: advance
-</div><div class="action" id="practice-3"><a class="say" href="../local.html#git-branch--practice-3">会話で読む</a><span class="ln" id="L220">220</span>  - Moko.say:
+</div><div class="action" id="simulator-0"><a class="say" href="../local.html#git-branch--simulator-0">会話で読む</a><span class="ln" id="L151">151</span>  - Pura.say:
+<span class="ln" id="L152">152</span>      styles:
+<span class="ln" id="L153">153</span>      - pura
+<span class="ln" id="L154">154</span>      anchor: simulator-0
+<span class="ln" id="L155">155</span>      text: &quot;枝を作った瞬間に新しい版もできるかな？「練習 ↗」のグラフで、まず星が6個の B を選んでみよう。&quot;
+<span class="ln" id="L156">156</span>      waitFor: advance
+</div><div class="action" id="simulator-1"><a class="say" href="../local.html#git-branch--simulator-1">会話で読む</a><span class="ln" id="L157">157</span>  - Moko.say:
+<span class="ln" id="L158">158</span>      styles:
+<span class="ln" id="L159">159</span>      - moko
+<span class="ln" id="L160">160</span>      anchor: simulator-1
+<span class="ln" id="L161">161</span>      text: &quot;試作の枝を作って切り替えたよ。名前は二つなのに、丸は増えていないね。&quot;
+<span class="ln" id="L162">162</span>      waitFor: advance
+</div><div class="action" id="simulator-2"><a class="say" href="../local.html#git-branch--simulator-2">会話で読む</a><span class="ln" id="L163">163</span>  - Pura.say:
+<span class="ln" id="L164">164</span>      styles:
+<span class="ln" id="L165">165</span>      - pura
+<span class="ln" id="L166">166</span>      anchor: simulator-2
+<span class="ln" id="L167">167</span>      text: &quot;丸は記録した版だよ。試作で間隔を50にして保存し、それからコミットしてみよう。どの瞬間に D が現れるかな？&quot;
+<span class="ln" id="L168">168</span>      waitFor: advance
+</div><div class="action" id="simulator-3"><a class="say" href="../local.html#git-branch--simulator-3">会話で読む</a><span class="ln" id="L169">169</span>  - Moko.say:
+<span class="ln" id="L170">170</span>      styles:
+<span class="ln" id="L171">171</span>      - moko
+<span class="ln" id="L172">172</span>      anchor: simulator-3
+<span class="ln" id="L173">173</span>      text: &quot;コミットしたときだ！　本編は B に残っているよ。ぼくの作品にも試作の枝ができたの？&quot;
+<span class="ln" id="L174">174</span>      figure:
+<span class="ln" id="L175">175</span>        asset: figure_git_branch
+<span class="ln" id="L176">176</span>        alt: &quot;本編と試作は B で分かれ、試作には間隔を50にした D がある。&quot;
+<span class="ln" id="L177">177</span>        caption: &quot;試作の D から親の B まで線をたどろう。本編の E はこのあとの変更だよ&quot;
+<span class="ln" id="L178">178</span>      waitFor: advance
+</div><div class="action" id="simulator-4"><a class="say" href="../local.html#git-branch--simulator-4">会話で読む</a><span class="ln" id="L179">179</span>  - Pura.say:
+<span class="ln" id="L180">180</span>      styles:
+<span class="ln" id="L181">181</span>      - pura
+<span class="ln" id="L182">182</span>      anchor: simulator-4
+<span class="ln" id="L183">183</span>      text: &quot;グラフの中だけだよ。「解説」の「練習」で、本物の履歴と比べよう。実際の枝を作るには、練習用の作品を開いて Git で操作しよう。&quot;
+<span class="ln" id="L184">184</span>      waitFor: advance
+</div><div class="action" id="simulator-5"><a class="say" href="../local.html#git-branch--simulator-5">会話で読む</a><span class="ln" id="L185">185</span>  - Moko.say:
+<span class="ln" id="L186">186</span>      styles:
+<span class="ln" id="L187">187</span>      - moko
+<span class="ln" id="L188">188</span>      anchor: simulator-5
+<span class="ln" id="L189">189</span>      text: &quot;先にグラフで結果を予想して、次は作品の履歴で確かめるんだね。&quot;
+<span class="ln" id="L190">190</span>      waitFor: advance
+</div><span class="ln" id="L191">191</span>  - goto: practice
+<span class="ln" id="L192">192</span><span id="scene-practice"></span>  practice:
+<span class="ln" id="L193">193</span>  - stage: board
+<span class="ln" id="L194">194</span>  - Pura.show:
+<span class="ln" id="L195">195</span>      skin: PuraExplain
+<span class="ln" id="L196">196</span>      x: -85
+<span class="ln" id="L197">197</span>      y: -95
+<span class="ln" id="L198">198</span>      scale: 22
+<span class="ln" id="L199">199</span>  - Moko.show:
+<span class="ln" id="L200">200</span>      skin: MokoThink
+<span class="ln" id="L201">201</span>      x: 85
+<span class="ln" id="L202">202</span>      y: -95
+<span class="ln" id="L203">203</span>      scale: 22
+<span class="ln" id="L204">204</span>  - Heading.show:
+<span class="ln" id="L205">205</span>      skin: Heading
+<span class="ln" id="L206">206</span>      x: 0
+<span class="ln" id="L207">207</span>      y: 146
+<span class="ln" id="L208">208</span>      scale: 100
+<span class="ln" id="L209">209</span>  - Heading.setText:
+<span class="ln" id="L210">210</span>      style: heading
+<span class="ln" id="L211">211</span>      text:
+<span class="ln" id="L212">212</span>        interpolate:
+<span class="ln" id="L213">213</span>          join:
+<span class="ln" id="L214">214</span>          - variable: title
+<span class="ln" id="L215">215</span>          - join:
+<span class="ln" id="L216">216</span>            - '
+<span class="ln" id="L217">217</span>
+<span class="ln" id="L218">218</span>              3 '
+<span class="ln" id="L219">219</span>            - variable: practice_title
+<div class="action" id="prepare"><a class="say" href="../local.html#git-branch--prepare">会話で読む</a><span class="ln" id="L220">220</span>  - Pura.say:
 <span class="ln" id="L221">221</span>      styles:
-<span class="ln" id="L222">222</span>      - moko
-<span class="ln" id="L223">223</span>      anchor: practice-3
-<span class="ln" id="L224">224</span>      text: &quot;mainへ切り替えて再読込し、6個・60に戻ったか見よう。試作のDが消えたわけではないよ。&quot;
-<span class="ln" id="L225">225</span>      waitFor: advance
-</div><div class="action" id="edit-e"><a class="say" href="../local.html#git-branch--edit-e">会話で読む</a><span class="ln" id="L226">226</span>  - Pura.say:
-<span class="ln" id="L227">227</span>      styles: [pura]
-<span class="ln" id="L228">228</span>      anchor: edit-e
-<span class="ln" id="L229">229</span>      text: &quot;次はmainで説明だけを直して、Eとして記録する。間隔を変えたのはどちらの枝だったかな？&quot;
-<span class="ln" id="L230">230</span>      waitFor: advance
-</div><div class="action" id="practice-4"><a class="say" href="../local.html#git-branch--practice-4">会話で読む</a><span class="ln" id="L231">231</span>  - Pura.say:
-<span class="ln" id="L232">232</span>      styles:
-<span class="ln" id="L233">233</span>      - pura
-<span class="ln" id="L234">234</span>      anchor: practice-4
-<span class="ln" id="L235">235</span>      text: &quot;experimentに戻って6個・50、履歴でDとEがBから分かれていることを確認する。&quot;
-<span class="ln" id="L236">236</span>      figure:
-<span class="ln" id="L237">237</span>        asset: result_branch_practice_4
-<span class="ln" id="L238">238</span>        alt: &quot;履歴で、D と E の二つのコミットが別々の線にあり、どちらも B につながっている。&quot;
-<span class="ln" id="L239">239</span>        caption: &quot;D と E は、同じ B から分かれた二本の枝になる&quot;
-<span class="ln" id="L240">240</span>      waitFor: advance
-</div><span class="ln" id="L241">241</span>  - goto: more
-<span class="ln" id="L242">242</span><span id="scene-more"></span>  more:
-<span class="ln" id="L243">243</span>  - stage: board
-<span class="ln" id="L244">244</span>  - Pura.show:
-<span class="ln" id="L245">245</span>      skin: PuraExplain
-<span class="ln" id="L246">246</span>      x: -85
-<span class="ln" id="L247">247</span>      y: -95
-<span class="ln" id="L248">248</span>      scale: 22
-<span class="ln" id="L249">249</span>  - Moko.show:
-<span class="ln" id="L250">250</span>      skin: MokoThink
-<span class="ln" id="L251">251</span>      x: 85
-<span class="ln" id="L252">252</span>      y: -95
-<span class="ln" id="L253">253</span>      scale: 22
-<span class="ln" id="L254">254</span>  - Heading.show:
-<span class="ln" id="L255">255</span>      skin: Heading
-<span class="ln" id="L256">256</span>      x: 0
-<span class="ln" id="L257">257</span>      y: 146
-<span class="ln" id="L258">258</span>      scale: 100
-<span class="ln" id="L259">259</span>  - Heading.setText:
-<span class="ln" id="L260">260</span>      style: heading
-<span class="ln" id="L261">261</span>      text:
-<span class="ln" id="L262">262</span>        interpolate:
-<span class="ln" id="L263">263</span>          join:
-<span class="ln" id="L264">264</span>          - variable: title
-<span class="ln" id="L265">265</span>          - join:
-<span class="ln" id="L266">266</span>            - '
-<span class="ln" id="L267">267</span>
-<span class="ln" id="L268">268</span>              4 '
-<span class="ln" id="L269">269</span>            - variable: more_title
-<div class="action" id="question"><a class="say" href="../local.html#git-branch--question">会話で読む</a><span class="ln" id="L270">270</span>  - Pura.say:
-<span class="ln" id="L271">271</span>      styles:
-<span class="ln" id="L272">272</span>      - pura
-<span class="ln" id="L273">273</span>      anchor: question
-<span class="ln" id="L274">274</span>      text: 'experimentでコミットするとmainの指す先もDに動く？
-</div><span class="ln" id="L275">275</span>
-<span class="ln" id="L276">276</span>        答えを考えてから次へ進もう。'
-<span class="ln" id="L277">277</span>      waitFor: advance
-<div class="action" id="explanation"><a class="say" href="../local.html#git-branch--explanation">会話で読む</a><span class="ln" id="L278">278</span>  - Pura.say:
-<span class="ln" id="L279">279</span>      styles:
-<span class="ln" id="L280">280</span>      - pura
-<span class="ln" id="L281">281</span>      anchor: explanation
-<span class="ln" id="L282">282</span>      text: mainは変わらない。experimentだけDに進む。HEADは作業先を示す。
-<span class="ln" id="L283">283</span>      waitFor: advance
-</div><div class="action" id="caution-0"><a class="say" href="../local.html#git-branch--caution-0">会話で読む</a><span class="ln" id="L284">284</span>  - Pura.say:
-<span class="ln" id="L285">285</span>      styles:
-<span class="ln" id="L286">286</span>      - pura
-<span class="ln" id="L287">287</span>      anchor: caution-0
-<span class="ln" id="L288">288</span>      text: 未コミットの変更は切替時に持ち越されたり拒否されたりする。無理に切り替えず状態を調べよう。
-<span class="ln" id="L289">289</span>      waitFor: advance
-</div><div class="action" id="caution-1"><a class="say" href="../local.html#git-branch--caution-1">会話で読む</a><span class="ln" id="L290">290</span>  - Moko.say:
-<span class="ln" id="L291">291</span>      styles:
-<span class="ln" id="L292">292</span>      - moko
-<span class="ln" id="L293">293</span>      anchor: caution-1
-<span class="ln" id="L294">294</span>      text: Bから別ブランチを作るならどのコミットを選ぶか考えてね。
-<span class="ln" id="L295">295</span>      waitFor: advance
-</div><span class="ln" id="L296">296</span>  - Moko.setSkin: MokoCelebrate
-<div class="action" id="takeaway"><a class="say" href="../local.html#git-branch--takeaway">会話で読む</a><span class="ln" id="L297">297</span>  - Moko.say:
-<span class="ln" id="L298">298</span>      styles:
-<span class="ln" id="L299">299</span>      - moko
-<span class="ln" id="L300">300</span>      anchor: takeaway
-<span class="ln" id="L301">301</span>      text: '終了時に確かめること：main=E（説明変更）、experiment=D（6/50）。
-</div><span class="ln" id="L302">302</span>
-<span class="ln" id="L303">303</span>        操作できなかった部分は未実施として記録するね。'
-<span class="ln" id="L304">304</span>      waitFor: advance
-<span class="ln" id="L305">305</span>bubbleStyles:
-<span class="ln" id="L306">306</span>  pura:
-<span class="ln" id="L307">307</span>    fillColor: '#cfe2ff'
-<span class="ln" id="L308">308</span>  moko:
-<span class="ln" id="L309">309</span>    fillColor: '#d3f1c8'
-<span class="ln" id="L310">310</span>textStyles:
-<span class="ln" id="L311">311</span>  heading:
-<span class="ln" id="L312">312</span>    background: '#343c78'
-<span class="ln" id="L313">313</span>    color: '#ffffff'
-<span class="ln" id="L314">314</span>    size: 115
-<span class="ln" id="L315">315</span>    align: center
-<span class="ln" id="L316">316</span>assets:
-<span class="ln" id="L317">317</span>  result_branch_practice_4:
-<span class="ln" id="L318">318</span>    kind: image
-<span class="ln" id="L319">319</span>    file: figures/results/branch-practice-4.svg
-<span class="ln" id="L320">320</span>    delivery: embedded
-<span class="ln" id="L321">321</span>  result_branch_practice_2:
-<span class="ln" id="L322">322</span>    kind: image
-<span class="ln" id="L323">323</span>    file: figures/results/branch-practice-2.svg
-<span class="ln" id="L324">324</span>    delivery: embedded
-<span class="ln" id="L325">325</span>  result_branch_practice_1:
-<span class="ln" id="L326">326</span>    kind: image
-<span class="ln" id="L327">327</span>    file: figures/results/branch-practice-1.svg
-<span class="ln" id="L328">328</span>    delivery: embedded
-<span class="ln" id="L329">329</span>  figure_git_branch:
-<span class="ln" id="L330">330</span>    kind: image
-<span class="ln" id="L331">331</span>    file: figures/branch.svg
-<span class="ln" id="L332">332</span>    delivery: embedded
-<span class="ln" id="L333">333</span>    loading: eager
-<span class="ln" id="L334">334</span>    retention: story
-<span class="ln" id="L335">335</span>  PuraExplain:
-<span class="ln" id="L336">336</span>    kind: costume
-<span class="ln" id="L337">337</span>    target: Pura
-<span class="ln" id="L338">338</span>    name: PuraExplain
-<span class="ln" id="L339">339</span>  MokoThink:
-<span class="ln" id="L340">340</span>    kind: costume
-<span class="ln" id="L341">341</span>    target: Moko
-<span class="ln" id="L342">342</span>    name: MokoThink
-<span class="ln" id="L343">343</span>  MokoCelebrate:
-<span class="ln" id="L344">344</span>    kind: costume
-<span class="ln" id="L345">345</span>    target: Moko
-<span class="ln" id="L346">346</span>    name: MokoCelebrate
-<span class="ln" id="L347">347</span>  board:
-<span class="ln" id="L348">348</span>    kind: backdrop
-<span class="ln" id="L349">349</span>    name: board
-<span class="ln" id="L350">350</span>  Heading:
-<span class="ln" id="L351">351</span>    kind: costume
-<span class="ln" id="L352">352</span>    target: Heading
-<span class="ln" id="L353">353</span>    name: Heading
-<span class="ln" id="L354">354</span>actors:
-<span class="ln" id="L355">355</span>  Pura: PuraExplain
-<span class="ln" id="L356">356</span>  Moko: MokoThink
-<span class="ln" id="L357">357</span>  Heading: Heading
-<span class="ln" id="L358">358</span>cover:
-<span class="ln" id="L359">359</span>  backdrop: board
-<span class="ln" id="L360">360</span>controls:
-<span class="ln" id="L361">361</span>  keymaps:
-<span class="ln" id="L362">362</span>    tutorial:
-<span class="ln" id="L363">363</span>      ArrowLeft: history.previousAction
-<span class="ln" id="L364">364</span>      ArrowRight: navigation.nextAction
-<span class="ln" id="L365">365</span>      ArrowUp: history.previousScene
-<span class="ln" id="L366">366</span>      ArrowDown: navigation.nextScene
+<span class="ln" id="L222">222</span>      - pura
+<span class="ln" id="L223">223</span>      anchor: prepare
+<span class="ln" id="L224">224</span>      point: {block: key}
+<span class="ln" id="L225">225</span>      text: &quot;Gキーの下の数が、枝ごとにどう変わるか追ってみよう。練習用ZIPの08-branchを開こう。mainはB（6個・60）、まだ別の枝はないよ。&quot;
+<span class="ln" id="L226">226</span>      waitFor: advance
+</div><div class="action" id="practice-0"><a class="say" href="../local.html#git-branch--practice-0">会話で読む</a><span class="ln" id="L227">227</span>  - Pura.say:
+<span class="ln" id="L228">228</span>      styles:
+<span class="ln" id="L229">229</span>      - pura
+<span class="ln" id="L230">230</span>      anchor: practice-0
+<span class="ln" id="L231">231</span>      text: 現在のブランチmainとB、未保存・未コミットがないことを確認。
+<span class="ln" id="L232">232</span>      waitFor: advance
+</div><div class="action" id="practice-1"><a class="say" href="../local.html#git-branch--practice-1">会話で読む</a><span class="ln" id="L233">233</span>  - Moko.say:
+<span class="ln" id="L234">234</span>      styles:
+<span class="ln" id="L235">235</span>      - moko
+<span class="ln" id="L236">236</span>      anchor: practice-1
+<span class="ln" id="L237">237</span>      point: drawer.gitHistory
+<span class="ln" id="L238">238</span>      text: &quot;Bの履歴からexperimentというブランチを作り、作業先をexperimentに切り替える。外部Gitなら git switch -c experiment。&quot;
+<span class="ln" id="L239">239</span>      figure:
+<span class="ln" id="L240">240</span>        asset: result_branch_practice_1
+<span class="ln" id="L241">241</span>        alt: &quot;新しいブランチの名前に experiment と入り、「作ったら切り替える」にチェックが入っている。「ブランチを作る」が赤い枠で囲まれている。&quot;
+<span class="ln" id="L242">242</span>        caption: &quot;B の「⋯」→「ここからブランチを作る…」：名前を入れ、「作ったら切り替える」のまま作る&quot;
+<span class="ln" id="L243">243</span>      waitFor: advance
+</div><div class="action" id="before-edit"><a class="say" href="../local.html#git-branch--before-edit">会話で読む</a><span class="ln" id="L244">244</span>  - Pura.say:
+<span class="ln" id="L245">245</span>      styles: [pura]
+<span class="ln" id="L246">246</span>      anchor: before-edit
+<span class="ln" id="L247">247</span>      text: &quot;練習先の表示が experiment になったかな？ main のままなら、まだ編集せず切り替え直そう。&quot;
+<span class="ln" id="L248">248</span>      waitFor: advance
+</div><div class="action" id="practice-2"><a class="say" href="../local.html#git-branch--practice-2">会話で読む</a><span class="ln" id="L249">249</span>  - Pura.say:
+<span class="ln" id="L250">250</span>      styles:
+<span class="ln" id="L251">251</span>      - pura
+<span class="ln" id="L252">252</span>      anchor: practice-2
+<span class="ln" id="L253">253</span>      point: {block: call, input: gap}
+<span class="ln" id="L254">254</span>      text: &quot;間隔を50へ変更してGキーで実行。保存して差分を読み、Dとしてコミットする。&quot;
+<span class="ln" id="L255">255</span>      figure:
+<span class="ln" id="L256">256</span>        asset: result_branch_practice_2
+<span class="ln" id="L257">257</span>        alt: &quot;履歴のいちばん上の D に「experiment (現在)」、その下の B に「main」と付いている。&quot;
+<span class="ln" id="L258">258</span>        caption: &quot;D を記録した後：experiment が一つ先へ進み、main は B のまま&quot;
+<span class="ln" id="L259">259</span>      waitFor: advance
+</div><div class="action" id="practice-3"><a class="say" href="../local.html#git-branch--practice-3">会話で読む</a><span class="ln" id="L260">260</span>  - Moko.say:
+<span class="ln" id="L261">261</span>      styles:
+<span class="ln" id="L262">262</span>      - moko
+<span class="ln" id="L263">263</span>      anchor: practice-3
+<span class="ln" id="L264">264</span>      text: &quot;mainへ切り替えて再読込し、6個・60に戻ったか見よう。試作のDが消えたわけではないよ。&quot;
+<span class="ln" id="L265">265</span>      waitFor: advance
+</div><div class="action" id="edit-e"><a class="say" href="../local.html#git-branch--edit-e">会話で読む</a><span class="ln" id="L266">266</span>  - Pura.say:
+<span class="ln" id="L267">267</span>      styles: [pura]
+<span class="ln" id="L268">268</span>      anchor: edit-e
+<span class="ln" id="L269">269</span>      text: &quot;次はmainで説明だけを直して、Eとして記録する。間隔を変えたのはどちらの枝だったかな？&quot;
+<span class="ln" id="L270">270</span>      waitFor: advance
+</div><div class="action" id="practice-4"><a class="say" href="../local.html#git-branch--practice-4">会話で読む</a><span class="ln" id="L271">271</span>  - Pura.say:
+<span class="ln" id="L272">272</span>      styles:
+<span class="ln" id="L273">273</span>      - pura
+<span class="ln" id="L274">274</span>      anchor: practice-4
+<span class="ln" id="L275">275</span>      text: &quot;experimentに戻って6個・50、履歴でDとEがBから分かれていることを確認する。&quot;
+<span class="ln" id="L276">276</span>      figure:
+<span class="ln" id="L277">277</span>        asset: result_branch_practice_4
+<span class="ln" id="L278">278</span>        alt: &quot;履歴で、D と E の二つのコミットが別々の線にあり、どちらも B につながっている。&quot;
+<span class="ln" id="L279">279</span>        caption: &quot;D と E は、同じ B から分かれた二本の枝になる&quot;
+<span class="ln" id="L280">280</span>      waitFor: advance
+</div><span class="ln" id="L281">281</span>  - goto: more
+<span class="ln" id="L282">282</span><span id="scene-more"></span>  more:
+<span class="ln" id="L283">283</span>  - stage: board
+<span class="ln" id="L284">284</span>  - Pura.show:
+<span class="ln" id="L285">285</span>      skin: PuraExplain
+<span class="ln" id="L286">286</span>      x: -85
+<span class="ln" id="L287">287</span>      y: -95
+<span class="ln" id="L288">288</span>      scale: 22
+<span class="ln" id="L289">289</span>  - Moko.show:
+<span class="ln" id="L290">290</span>      skin: MokoThink
+<span class="ln" id="L291">291</span>      x: 85
+<span class="ln" id="L292">292</span>      y: -95
+<span class="ln" id="L293">293</span>      scale: 22
+<span class="ln" id="L294">294</span>  - Heading.show:
+<span class="ln" id="L295">295</span>      skin: Heading
+<span class="ln" id="L296">296</span>      x: 0
+<span class="ln" id="L297">297</span>      y: 146
+<span class="ln" id="L298">298</span>      scale: 100
+<span class="ln" id="L299">299</span>  - Heading.setText:
+<span class="ln" id="L300">300</span>      style: heading
+<span class="ln" id="L301">301</span>      text:
+<span class="ln" id="L302">302</span>        interpolate:
+<span class="ln" id="L303">303</span>          join:
+<span class="ln" id="L304">304</span>          - variable: title
+<span class="ln" id="L305">305</span>          - join:
+<span class="ln" id="L306">306</span>            - '
+<span class="ln" id="L307">307</span>
+<span class="ln" id="L308">308</span>              4 '
+<span class="ln" id="L309">309</span>            - variable: more_title
+<div class="action" id="question"><a class="say" href="../local.html#git-branch--question">会話で読む</a><span class="ln" id="L310">310</span>  - Pura.say:
+<span class="ln" id="L311">311</span>      styles:
+<span class="ln" id="L312">312</span>      - pura
+<span class="ln" id="L313">313</span>      anchor: question
+<span class="ln" id="L314">314</span>      text: 'experimentでコミットするとmainの指す先もDに動く？
+</div><span class="ln" id="L315">315</span>
+<span class="ln" id="L316">316</span>        答えを考えてから次へ進もう。'
+<span class="ln" id="L317">317</span>      waitFor: advance
+<div class="action" id="explanation"><a class="say" href="../local.html#git-branch--explanation">会話で読む</a><span class="ln" id="L318">318</span>  - Pura.say:
+<span class="ln" id="L319">319</span>      styles:
+<span class="ln" id="L320">320</span>      - pura
+<span class="ln" id="L321">321</span>      anchor: explanation
+<span class="ln" id="L322">322</span>      text: mainは変わらない。experimentだけDに進む。HEADは作業先を示す。
+<span class="ln" id="L323">323</span>      waitFor: advance
+</div><div class="action" id="caution-0"><a class="say" href="../local.html#git-branch--caution-0">会話で読む</a><span class="ln" id="L324">324</span>  - Pura.say:
+<span class="ln" id="L325">325</span>      styles:
+<span class="ln" id="L326">326</span>      - pura
+<span class="ln" id="L327">327</span>      anchor: caution-0
+<span class="ln" id="L328">328</span>      text: 未コミットの変更は切替時に持ち越されたり拒否されたりする。無理に切り替えず状態を調べよう。
+<span class="ln" id="L329">329</span>      waitFor: advance
+</div><div class="action" id="caution-1"><a class="say" href="../local.html#git-branch--caution-1">会話で読む</a><span class="ln" id="L330">330</span>  - Moko.say:
+<span class="ln" id="L331">331</span>      styles:
+<span class="ln" id="L332">332</span>      - moko
+<span class="ln" id="L333">333</span>      anchor: caution-1
+<span class="ln" id="L334">334</span>      text: Bから別ブランチを作るならどのコミットを選ぶか考えてね。
+<span class="ln" id="L335">335</span>      waitFor: advance
+</div><span class="ln" id="L336">336</span>  - Moko.setSkin: MokoCelebrate
+<div class="action" id="takeaway"><a class="say" href="../local.html#git-branch--takeaway">会話で読む</a><span class="ln" id="L337">337</span>  - Moko.say:
+<span class="ln" id="L338">338</span>      styles:
+<span class="ln" id="L339">339</span>      - moko
+<span class="ln" id="L340">340</span>      anchor: takeaway
+<span class="ln" id="L341">341</span>      text: '終了時に確かめること：main=E（説明変更）、experiment=D（6/50）。
+</div><span class="ln" id="L342">342</span>
+<span class="ln" id="L343">343</span>        操作できなかった部分は未実施として記録するね。'
+<span class="ln" id="L344">344</span>      waitFor: advance
+<span class="ln" id="L345">345</span>bubbleStyles:
+<span class="ln" id="L346">346</span>  pura:
+<span class="ln" id="L347">347</span>    fillColor: '#cfe2ff'
+<span class="ln" id="L348">348</span>  moko:
+<span class="ln" id="L349">349</span>    fillColor: '#d3f1c8'
+<span class="ln" id="L350">350</span>textStyles:
+<span class="ln" id="L351">351</span>  heading:
+<span class="ln" id="L352">352</span>    background: '#343c78'
+<span class="ln" id="L353">353</span>    color: '#ffffff'
+<span class="ln" id="L354">354</span>    size: 115
+<span class="ln" id="L355">355</span>    align: center
+<span class="ln" id="L356">356</span>assets:
+<span class="ln" id="L357">357</span>  result_branch_practice_4:
+<span class="ln" id="L358">358</span>    kind: image
+<span class="ln" id="L359">359</span>    file: figures/results/branch-practice-4.svg
+<span class="ln" id="L360">360</span>    delivery: embedded
+<span class="ln" id="L361">361</span>  result_branch_practice_2:
+<span class="ln" id="L362">362</span>    kind: image
+<span class="ln" id="L363">363</span>    file: figures/results/branch-practice-2.svg
+<span class="ln" id="L364">364</span>    delivery: embedded
+<span class="ln" id="L365">365</span>  result_branch_practice_1:
+<span class="ln" id="L366">366</span>    kind: image
+<span class="ln" id="L367">367</span>    file: figures/results/branch-practice-1.svg
+<span class="ln" id="L368">368</span>    delivery: embedded
+<span class="ln" id="L369">369</span>  figure_git_branch:
+<span class="ln" id="L370">370</span>    kind: image
+<span class="ln" id="L371">371</span>    file: figures/branch.svg
+<span class="ln" id="L372">372</span>    delivery: embedded
+<span class="ln" id="L373">373</span>    loading: eager
+<span class="ln" id="L374">374</span>    retention: story
+<span class="ln" id="L375">375</span>  PuraExplain:
+<span class="ln" id="L376">376</span>    kind: costume
+<span class="ln" id="L377">377</span>    target: Pura
+<span class="ln" id="L378">378</span>    name: PuraExplain
+<span class="ln" id="L379">379</span>  MokoThink:
+<span class="ln" id="L380">380</span>    kind: costume
+<span class="ln" id="L381">381</span>    target: Moko
+<span class="ln" id="L382">382</span>    name: MokoThink
+<span class="ln" id="L383">383</span>  MokoCelebrate:
+<span class="ln" id="L384">384</span>    kind: costume
+<span class="ln" id="L385">385</span>    target: Moko
+<span class="ln" id="L386">386</span>    name: MokoCelebrate
+<span class="ln" id="L387">387</span>  board:
+<span class="ln" id="L388">388</span>    kind: backdrop
+<span class="ln" id="L389">389</span>    name: board
+<span class="ln" id="L390">390</span>  Heading:
+<span class="ln" id="L391">391</span>    kind: costume
+<span class="ln" id="L392">392</span>    target: Heading
+<span class="ln" id="L393">393</span>    name: Heading
+<span class="ln" id="L394">394</span>actors:
+<span class="ln" id="L395">395</span>  Pura: PuraExplain
+<span class="ln" id="L396">396</span>  Moko: MokoThink
+<span class="ln" id="L397">397</span>  Heading: Heading
+<span class="ln" id="L398">398</span>cover:
+<span class="ln" id="L399">399</span>  backdrop: board
+<span class="ln" id="L400">400</span>controls:
+<span class="ln" id="L401">401</span>  keymaps:
+<span class="ln" id="L402">402</span>    tutorial:
+<span class="ln" id="L403">403</span>      ArrowLeft: history.previousAction
+<span class="ln" id="L404">404</span>      ArrowRight: navigation.nextAction
+<span class="ln" id="L405">405</span>      ArrowUp: history.previousScene
+<span class="ln" id="L406">406</span>      ArrowDown: navigation.nextScene
 </pre><script>const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView({block:"center"});</script></main></html>

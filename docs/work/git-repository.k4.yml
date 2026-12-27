@@ -190,6 +190,52 @@ scenes:
       anchor: how
       text: "なるほど。まずは自分だけの記録場所を作るんだね。"
       waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      anchor: simulator-0
+      text: "作品を初めて保存するときは、会話のそばの「練習 ↗」からシミュレーターを開いてみよう。別のタブで試せるよ。"
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      anchor: simulator-1
+      text: "練習で「保存」を押すと、ぼくの作品も変わるの？"
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      anchor: simulator-2
+      text: "変わらないよ。シミュレーターは、ボタンを押したら何が起こるかを画面の中でまねする道具なんだ。「解説」の「練習」で、どこに残るかを図で見てみよう。"
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      anchor: simulator-3
+      text: "「プロジェクトのコピーを保存…」を選んでみよう。保存のあと、どちらの作品を開くか選べるよ。"
+      figure:
+        asset: result_repository_practice_1
+        alt: "保存後に元の作品と保存したコピーのどちらを開くか選ぶ画面"
+        caption: "練習で選び方を確かめ、本当の保存は Plus Editor で行おう"
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      anchor: simulator-4
+      text: "「保存したコピーを開く」を選んだよ。これで明日もそのコピーを開ける？"
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      anchor: simulator-5
+      text: "練習で作ったコピーは画面の中だけ。残るのは練習の完了マークだよ。自分の作品を残すには、このタブに戻って Plus Editor で保存しよう。"
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      anchor: simulator-6
+      text: "自分の端末だけで使う Git も本物なんだね。練習のあとで、実際に履歴を作る準備をしてみるよ。"
+      waitFor: advance
   - goto: practice
   practice:
   - stage: board

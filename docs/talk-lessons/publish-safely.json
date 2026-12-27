@@ -448,6 +448,7 @@
       ]
     }
   ],
+  "simulator": "../practice-lab.html#safety",
   "diagrams": [
     {
       "category": "Gitの機能",

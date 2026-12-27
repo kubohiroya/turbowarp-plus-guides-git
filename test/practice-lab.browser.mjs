@@ -188,6 +188,20 @@ try {
                     await page.goto(origin+prefix+file);
                     for (const u of units.filter(u=>u.file===file)) {
                         const card=prefix?'#chapter-'+String(u.n).padStart(2,'0'):'#unit-'+u.unit;
+                        if(prefix){
+                            const trigger=page.locator(card+' .sim-action a');
+                            assert.equal(await trigger.getAttribute('target'),'_blank');
+                            assert.equal(await trigger.evaluate(a=>a.href),origin+u.exercise);
+                            const intro=page.locator(card+' .sim-compare');
+                            if([1,8,11,16].includes(u.n)){
+                                assert.equal(await intro.locator('.frames button').count(),3);
+                                await intro.locator('.frames button').last().click();
+                                assert.equal(await intro.getAttribute('data-step'),'2');
+                                await intro.locator('.play').click();
+                                await intro.locator('.play').click();
+                                assert.equal(await intro.getAttribute('data-step'),'0');
+                            } else assert.equal(await intro.count(),0);
+                        }
                         for(const url of [u.exercise,u.fileCheck].filter(Boolean)){
                             const href=await page.locator(card+' a[href$="'+url+'"]').first().evaluate(a=>a.href);
                             assert.equal(href,origin+url);

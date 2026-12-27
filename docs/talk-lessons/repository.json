@@ -286,6 +286,111 @@
               "side": "bottom"
             }
           }
+        },
+        {
+          "id": "simulator-0",
+          "actor": "pura",
+          "text": "作品を初めて保存するときは、会話のそばの「練習 ↗」からシミュレーターを開いてみよう。別のタブで試せるよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-1",
+          "actor": "moko",
+          "text": "練習で「保存」を押すと、ぼくの作品も変わるの？",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-2",
+          "actor": "pura",
+          "text": "変わらないよ。シミュレーターは、ボタンを押したら何が起こるかを画面の中でまねする道具なんだ。「解説」の「練習」で、どこに残るかを図で見てみよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-3",
+          "actor": "pura",
+          "text": "「プロジェクトのコピーを保存…」を選んでみよう。保存のあと、どちらの作品を開くか選べるよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-4",
+          "actor": "moko",
+          "text": "「保存したコピーを開く」を選んだよ。これで明日もそのコピーを開ける？",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-5",
+          "actor": "pura",
+          "text": "練習で作ったコピーは画面の中だけ。残るのは練習の完了マークだよ。自分の作品を残すには、このタブに戻って Plus Editor で保存しよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-6",
+          "actor": "moko",
+          "text": "自分の端末だけで使う Git も本物なんだね。練習のあとで、実際に履歴を作る準備をしてみるよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
         }
       ]
     },
@@ -633,6 +738,7 @@
       ]
     }
   ],
+  "simulator": "../practice-lab.html#start",
   "diagrams": [
     {
       "category": "Gitの機能",
@@ -676,6 +782,17 @@
         "端末内の作品",
         "ローカルGit",
         "接続なしで学習"
+      ]
+    },
+    {
+      "category": "練習",
+      "title": "「保存」を押したら、どこに残る？",
+      "description": "練習のコピーは画面内だけ。Plus Editor で実際に保存すると、自分のフォルダからもう一度開けます。",
+      "src": "assets/simulator-repository.gif",
+      "captions": [
+        "元の作品を選ぶ",
+        "練習でコピーを保存",
+        "本当に残すなら実習で保存"
       ]
     }
   ]

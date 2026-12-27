@@ -459,6 +459,7 @@
       ]
     }
   ],
+  "simulator": "../story-lab.html?unit=14#review",
   "diagrams": [
     {
       "category": "Gitの機能",
