@@ -9,8 +9,6 @@
         stopMotion();
     });
     const chapters = ['branch','merge','conflict','clone','remote'];
-    const titles = ['枝分かれ','統合','競合','複製','同期'];
-    const num = n => String(n).padStart(2,'0');
     const step = (view,result,title,prompt,choices=[],pick=[]) => ({view,result,title,prompt,choices,pick});
     const local = (main,experiment,head='main',extra={}) => ({main,experiment,head,...extra});
     const copies = (rows,focus,flow) => ({rows,focus,flow});
@@ -427,8 +425,8 @@
         if(done) {
             const quiz=node('a','','第'+unit+'単元の確認問題を解く');
             quiz.href='progress.html#lesson-'+unit;
-            const next=node('a','',unit===12?'第13単元の図解へ →':'次の練習へ　'+titles[unit-7]+' →');
-            next.href=unit===12?'github.html#unit-pr-review':'#'+chapters[unit-7];
+            const next=node('a','','第'+(unit+1)+'単元へ進む →');
+            next.href=gitUnits[unit].exercise;
             $('actions').append(quiz,next);
         }
         draw(previous);
@@ -450,17 +448,8 @@
         history.length=0;
         command='練習コピーを開く';
         gitLearning.enter(unit);
-        const file=unit<=10?'local.html':'github.html';
-        $('story').href='talk-lessons/'+file+'#chapter-'+num(unit);
-        $('story').textContent='第'+unit+'単元の会話と解説';
-        $('diagram').href=file+'#unit-'+key;
-        $('diagram').textContent='第'+unit+'単元の図解';
         $('help').textContent=unit<11?'main は本編、experiment は試作。枝の名前は先端の版につきます。HEAD はいま作業している枝を指します。':
             '各行の一番右がその履歴の先端です。同じ文字は同じ版。点線は受け渡しを示します。origin/main は、手元で把握している共有先の main の位置です。';
-        for(const link of $('units').children) {
-            if(link.hash==='#'+key)link.setAttribute('aria-current','page');
-            else link.removeAttribute('aria-current');
-        }
         render(focus);
     }
     $('back').onclick=()=>{

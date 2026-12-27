@@ -10,9 +10,10 @@
 <div id="simulator">
 <h3>シミュレーターはいつ使う？</h3>
 <p>保存先を間違えそうなとき、Git を使えない端末で学ぶとき、班の仲間がいないときに、操作の結果を先に確かめられます。全25単元で使えます。ブラウザーの JavaScript を有効にしてください。GitHub へのサインインは不要です。</p>
-<ol><li><a href="practice-lab.html#start" target="_blank" rel="noopener">第1単元の練習画面</a>の「練習を選ぶ」で単元を指定します。図解目次の「シミュレーター」からも直接開けます。</li>
+<ol><li><a href="practice-lab.html#start" target="_blank" rel="noopener">第1単元の練習画面</a>を開き、画面上部の単元名を押して練習を選びます。左右の矢印で前後の単元に進めます。図解目次の「シミュレーター」からも直接開けます。</li>
 <li>プラとモコの会話では「練習 ↗」を押します。別のタブでその単元が開きます。見つからないときは<a href="progress.html">学習の進み具合</a>で単元を選び、「模擬練習を開く」を押しましょう。</li>
-<li>結果を予想し、ボタンや図を操作して答え合わせをします。やり直しても実際の作品は変わりません。練習が終わったら元のタブで会話を続けます。</li></ol>
+<li>結果を予想し、ボタンや図を操作して答え合わせをします。「この単元をやり直す」で最初から試せます。実際の作品や、単元一覧の完了マーク（✓）は変わりません。</li>
+<li>「進捗と確認問題」で3問に挑戦しましょう。説明を読み返すときは「図解に戻る」か「会話と解説」を押します。元のタブで会話を続けることもできます。</li></ol>
 <h3>画面で試したことは、どこに残る？</h3>
 <ul><li><strong>シミュレーター</strong>では、共有先（リモートリポジトリ）と仲間の手元の動きも一つのブラウザーで再現します。練習で保存や送信をしても、作品ファイルや本物の Git 履歴は作られず、仲間にも届きません。</li>
 <li><strong>ローカル Git</strong>は、インターネットにつながなくても作品の履歴を実際に記録します。<a href="history-lab.html#clone">第11単元のシミュレーター</a>での複製と、実習用 ZIP を展開して同じ端末の <code>shared.git</code> から本物の Git で複製する操作を区別しましょう。</li>
@@ -94,7 +95,7 @@
 <p>各単元に確認問題が3問あります。<a href="progress.html">学習の進み具合</a>で「誤答を解き直す」を押すと、間違えた問題から再開できます。後でもう一度試したい単元は「復習に追加」に印を付けます。自分で付けた印は正解後も残ります。</p>
 <p>模擬練習では手元のファイルや共有先は変わりません。実機で試せなかった場合は実操作の欄を空けておきます。</p>
 </section>
-<section id="preparation"><h2>練習の準備</h2><p><strong>第1単元はGitの準備から。</strong> <a href="examples/star-start.sb3" download>星集めの練習SB3</a>（星5個・間隔60、履歴なし）をダウンロードするか、<a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fexamples%2Fstar-start.sb3">Plus Editorで開く</a>。</p><ol><li>練習作品の「ファイル」→「プロジェクトのコピーを保存…」を選びます。講座のタブはそのまま残します。</li><li>「ブラウザー内のプロジェクトフォルダ（Git 有効化）」を選び、「ブラウザー内に保存…」を押します。対応端末ではデバイス内のフォルダ（Git 有効化）も選べます。</li><li>保存後に<strong>「保存したコピーを開く」</strong>を選びます。元の作品に未保存の変更があるときは、新しいタブにコピーが開きます。</li><li>コピーの「ローカル Git」→「Git 履歴」で、コミットがまだないことを確認します。第2単元で最初のコミットを作ります。</li></ol><p>「元のプロジェクトで続ける」を選んだり、確認画面を閉じたりしたときもコピーは残ります。「ファイル」から保存したフォルダを開いてください。</p><p>第2〜5単元は自分の練習履歴を引き継げます。第6単元で過去版を実行・復元し、第7単元では独立したクリーンな練習コピーで安全な回復を学びます。</p><p><a href="examples/practice-repositories.zip" download>練習用リポジトリZIP</a>を空の場所に展開します。隠しフォルダ .git を残し、自分の作品ではなく使い捨ての練習フォルダを開きます。単元ごとに独立したフォルダを選べます。</p><p>操作の詳しい手順は<a href="https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/main/docs/examples/GIT-PRACTICE.md">練習手順とフォルダ対応表</a>。実際の操作ができない場合はシミュレーターや図解を使い、実技は「未実施」と記録します。</p>
+<section id="preparation"><h2>練習の準備</h2><p><strong>第1単元はGitの準備から。</strong> <a href="examples/star-start.sb3?v=6f89020e50ea6a8f" download>星集めの練習SB3</a>（星5個・間隔60、履歴なし）をダウンロードするか、<a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fexamples%2Fstar-start.sb3%3Fv%3D6f89020e50ea6a8f">Plus Editorで開く</a>。</p><ol><li>練習作品の「ファイル」→「プロジェクトのコピーを保存…」を選びます。講座のタブはそのまま残します。</li><li>「ブラウザー内のプロジェクトフォルダ（Git 有効化）」を選び、「ブラウザー内に保存…」を押します。対応端末ではデバイス内のフォルダ（Git 有効化）も選べます。</li><li>保存後に<strong>「保存したコピーを開く」</strong>を選びます。元の作品に未保存の変更があるときは、新しいタブにコピーが開きます。</li><li>コピーの「ローカル Git」→「Git 履歴」で、コミットがまだないことを確認します。第2単元で最初のコミットを作ります。</li></ol><p>「元のプロジェクトで続ける」を選んだり、確認画面を閉じたりしたときもコピーは残ります。「ファイル」から保存したフォルダを開いてください。</p><p>第2〜5単元は自分の練習履歴を引き継げます。第6単元で過去版を実行・復元し、第7単元では独立したクリーンな練習コピーで安全な回復を学びます。</p><p><a href="examples/practice-repositories.zip" download>練習用リポジトリZIP</a>を空の場所に展開します。隠しフォルダ .git を残し、自分の作品ではなく使い捨ての練習フォルダを開きます。単元ごとに独立したフォルダを選べます。</p><p>操作の詳しい手順は<a href="https://github.com/kubohiroya/turbowarp-plus-guides-git/blob/main/docs/examples/GIT-PRACTICE.md">練習手順とフォルダ対応表</a>。実際の操作ができない場合はシミュレーターや図解を使い、実技は「未実施」と記録します。</p>
 <div class="table"><table><thead><tr><th>環境</th><th>できること</th><th>注意</th></tr></thead><tbody>
 <tr><td>公開Web版（認証なし）</td><td>会話、図解、SB3実行。フォルダアクセスに対応するブラウザーではローカル履歴の閲覧・記録・復元。</td><td>端末・ブラウザーの権限に依存。GitHubへの書き込みは行わない。</td></tr>
 <tr><td>認証付きWeb版／対応Desktop版</td><td>対応機能と権限の範囲でローカル操作・共有リポジトリの取得、送信、PR。</td><td>対象リポジトリと権限を確認。許可済みの練習先のみ使用。画面が違えば機能ガイドを確認。</td></tr>

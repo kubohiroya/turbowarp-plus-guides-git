@@ -95,17 +95,18 @@ npm run check:dsl
 ```sh
 npm ci --ignore-scripts
 npm run prepare:app
-npm run build:talk
+npm run build
 npm run check:talk
-npm run build:dsl
 npm run check:dsl
 ```
 
 公式Appベースは `app-release.json` で固定し、公開成果物のサイズとSHA-256を照合します。依存するnpmパッケージも同じ版に固定します。自動開始と標準▼には `direct-story-start-v1` を持つAppランタイムを使用します。SB3には台本と版付きのランタイムURL・SHA-256を保存します。Plus Editor が初回に取得・照合し、以後は検証済みのキャッシュを利用できます。
 
-`npm run build` は会話データと全SB3を順に生成します。会話文や表示の実装をEditor本体へ追加していません。講座はこのリポジトリ、台本の実行・自動開始・▼は既存のKamishibai App、実操作の案内は既存のEditor Guideが所有します。
+`npm run build` は全SB3を生成し、各ファイルのSHA-256の先頭16桁を教材URLの `?v=` に付けます。Plus Editor に渡す `project_url` の中に版が入ります。`npm run build:talk` は既存のSB3からリンクを再生成します。会話文や表示の実装をEditor本体へ追加していません。講座はこのリポジトリ、台本の実行・自動開始・▼は既存のKamishibai App、実操作の案内は既存のEditor Guideが所有します。
 
 ## 検証と切り戻し
+
+`node test/simulator-nav.browser.mjs` は全25単元の移動、やり直し、完了記録を確認します。`node test/quiz.browser.mjs` は全75問を誤答してから再読み込みし、復習で正解して解説と記録を確かめます。どちらも Course CI で実行します。設問を変更する際は正解を確認し、必要に応じて `test/quiz-answers.json` の該当する単元と問の正解文を更新してください。
 
 `check:talk` は各単元の4区分、実際の練習コード、画像と参照先を検査します。`check:dsl` は編集・発話の追加、場面の接続、実操作待ち、保存された台本、起動設定、全SB3の構造とハッシュを検査します。ブラウザー検証はヘッドレスで行います。会話を進める操作は、練習の成功や実操作の完了を意味しません。実操作待ちを中断した場合は紙芝居も停止します。
 

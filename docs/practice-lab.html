@@ -8,19 +8,19 @@
 <link rel="stylesheet" href="story-lab/lab.css">
 <link rel="stylesheet" href="story-lab/sim.css">
 <script defer src="learning.js"></script>
-<script defer src="story-lab/fixture.js"></script>
 <script defer src="progress-units.js"></script>
+<script defer src="simulator-nav.js"></script>
+<script defer src="story-lab/fixture.js"></script>
 <link rel="stylesheet" href="practice-lab.css">
 <script defer src="practice-lab.js"></script>
+<link rel="stylesheet" href="simulator-nav.css">
 </head>
 <body><turbowarp-plus-header family-only data-guide-family><a href="https://kubohiroya.github.io/turbowarp-plus-packages/" style="display:block;padding:.5rem 1rem;font:600 .92rem/1.6 system-ui,sans-serif">TurboWarp Plus</a></turbowarp-plus-header><script type="module" data-guide-family src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js"></script>
 <main class="sim"><div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="index.html">講座トップ</a></div>
-<div class="lab-bar"><a id="diagram"></a><a data-learning href="progress.html">学習の進み具合</a></div>
-<div class="lab-bar"><h1 id="title">ひとりで模擬練習</h1>
-<label class="switcher">練習を選ぶ<select id="all"></select></label></div>
+<div id="simulator-nav" role="navigation" aria-label="模擬練習の操作"></div>
+<h1 id="title">ひとりで模擬練習</h1>
 <p class="fine">画面の中だけで試せます。実際の作品や履歴は変わらず、GitHubへの送信もありません。</p>
 <noscript>模擬練習には JavaScript が必要です。</noscript>
-<div class="toolbar"><a id="lesson">会話と解説を読む</a><button id="reset">この単元をやり直す</button></div>
 <section aria-labelledby="task">
 <ol id="steps" aria-label="練習の進み具合"></ol>
 <h2 id="task" tabindex="-1"></h2>

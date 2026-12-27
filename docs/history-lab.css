@@ -10,18 +10,13 @@ main {
 }
 main * { box-sizing:border-box; min-width:0; overflow-wrap:anywhere }
 main :focus-visible { outline:3px solid #eb9c1a; outline-offset:3px }
-.heading,.tools,.motion,.legend,footer,.speech,.summary,h1,#units a { display:flex; align-items:center; gap:10px }
+.heading,.tools,.motion,.legend,footer,.speech,.summary,h1 { display:flex; align-items:center; gap:10px }
 .heading,.legend,.motion,.summary { justify-content:space-between }
 .heading,.motion,footer,.summary { flex-wrap:wrap }
 h1 { font-size:clamp(1.38rem,3.2vw,2.05rem); margin:0; letter-spacing:.015em }
 h1 svg { width:1.26em; flex:none }
 .heading a,footer a { font-weight:650; font-size:.92rem }
 .intro { color:var(--muted); font-size:.92rem; margin:8px 0 18px }
-#units { display:grid; grid-template-columns:repeat(5,1fr); gap:4px; padding:5px }
-#units a { padding:11px 4px; justify-content:center; color:var(--muted); font-weight:700; text-decoration:none; border-radius:10px }
-#units span { font-size:.84em; font-variant-numeric:tabular-nums; opacity:.9 }
-#units a:hover { background:var(--tint) }
-#units a[aria-current] { color:white; background:var(--violet) }
 .workspace { display:grid; grid-template-columns:1.6fr 1fr; gap:18px; align-items:start }
 main section { margin:0; box-shadow:0 5px 18px #202c6908 }
 .panel { padding:0; overflow:hidden }
@@ -105,8 +100,6 @@ footer { gap:10px 24px }
  #task { margin:9px 0; font-size:1.1rem }
 }
 @media(max-width:560px){
- #units { gap:2px; margin-bottom:12px }
- #units a { flex-direction:column; gap:1px; padding:7px 0; font-size:.79rem }
  .heading { gap:4px }
  .intro,.heading a { font-size:.81rem }
  .tools { gap:5px }

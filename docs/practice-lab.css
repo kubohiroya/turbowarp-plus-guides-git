@@ -1,9 +1,5 @@
 /* SPDX-License-Identifier: MPL-2.0 */
-.lab-bar,.branches,.frames { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap }
-.lab-bar { font-size:.94rem; font-weight:650 }
-.lab-bar h1 { margin:.35em 0 }
-.sim .switcher { display:flex; gap:8px; align-items:center; font-size:.89rem; margin:0; max-width:100% }
-.sim .switcher select { margin:0; width:21rem; flex:1 1 auto; min-width:0; text-overflow:ellipsis }
+.branches,.frames { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap }
 .sim section { border-top:4px solid #7362d9; scroll-margin-top:10px }
 #steps li { display:grid; align-items:center; background:var(--page); padding:6px 3px; border-radius:7px }
 #steps li[aria-current] { background:#4a3eb3; color:white; border:0 }
@@ -41,9 +37,6 @@
  #viewer .twins .stage { aspect-ratio:4/3 }
 }
 @media(max-width:720px){
- .lab-bar { font-size:.85rem; gap:5px }
- .sim .switcher { width:100%; justify-content:space-between; white-space:nowrap }
- .sim .switcher select { font-size:.85rem; padding:5px }
  .sim .window>div,.sim fieldset { padding:8px }
  #desk { gap:12px }
  #viewer .stage { max-width:380px; margin:8px auto }

@@ -6,9 +6,8 @@ main h1 { margin:.32em 0 .55em }
 main h2 { font-size:clamp(1.3rem,3.6vw,1.75rem); margin:4px 0 8px; line-height:1.45 }
 main h3 { font-size:1.05rem; margin:14px 0 6px }
 main p { margin:8px 0 14px }
-main nav, #progress { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; padding:5px; text-align:center }
-main nav a, #progress li { display:grid; place-items:center; line-height:1.4; font-weight:bold; padding:12px 2px; border-radius:10px; text-decoration:none }
-main nav a:hover { text-decoration:underline }
+#progress { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; padding:5px; text-align:center }
+#progress li { display:grid; place-items:center; line-height:1.4; font-weight:bold; padding:12px 2px; border-radius:10px; text-decoration:none }
 main [aria-current],main .primary { background:#4536ac; color:white; border-color:#4536ac }
 main small { font-size:.9rem; font-weight:bold; color:var(--link); letter-spacing:.04em }
 .pair { display:grid; grid-template-columns:1fr 1fr; gap:20px }
@@ -48,7 +47,6 @@ main ol { padding-left:1.45em }
 #missing, #rights, #review-task { margin:18px 0 }
 @media(max-width:720px) {
   .pair { grid-template-columns:1fr; gap:6px }
-  main nav { font-size:.88rem }
   .note { align-items:start; padding:12px; gap:9px }
   .note img { width:44px }
   .selectors label { flex-basis:114px }

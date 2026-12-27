@@ -46,7 +46,7 @@ try {
         const opened = page.waitForEvent('popup');
         await first.locator('.git-gif').press('Enter');
         const editor = await opened;
-        assert.match(new URL(editor.url()).searchParams.get('project_url'), /git-repository-4\.0\.sb3$/);
+        assert.match(new URL(editor.url()).searchParams.get('project_url'), /git-repository-4\.0\.sb3\?v=[0-9a-f]{16}$/);
         await editor.close();
         await first.locator('.git-details').press('Enter');
         await page.waitForURL('**/talk-lessons/local.html#chapter-01');
