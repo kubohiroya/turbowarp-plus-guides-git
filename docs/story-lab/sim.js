@@ -2,6 +2,10 @@
 (() => {
     const $ = id => document.getElementById(id);
     const units = {
+        home: {n:17, title:'リポジトリ複製', steps:['班を選ぶ','複製','照合','上演'],
+            prompt:'同じ作品名でも、どこを見て班の作品だと確かめた？'},
+        issues: {n:20, title:'Issue作成・分担', steps:['相談','担当','順番','確認'],
+            prompt:'先に終わらせる仕事と、確認役を決めた理由を書こう。'},
         conflict: {n:23, title:'競合解消', steps:['枝を比べる','競合','解消','再確認'],
             prompt:'二人が残したいことは何だった？　合意した文を選んだ理由を書こう。'},
         checks: {n:24, title:'自動検査', steps:['変更','ログを読む','修正','上演'],
@@ -52,14 +56,18 @@
         $('controls').innerHTML = controls;
     }
     function finish(title,summary,view) {
-        const next = {conflict:'checks',checks:'release'}[mode];
-        panel('練習完了　'+title,summary,view,`<h3>ふりかえり</h3><p>下の記録に自分の考えを書き足して、保存しておこう。</p>
+        if (!state.completed) {
+            gitLearning.simulated(units[mode].n);
+            state.completed=true;
+        }
+        const next = {home:'issues',issues:'conflict',conflict:'checks',checks:'release'}[mode];
+        panel('練習完了　'+title,summary,view,`<h3>ふりかえり</h3><p>下の記録に自分の考えを書き足して、保存しておこう。</p><p><a href="progress.html#lesson-${units[mode].n}">第${units[mode].n}単元の確認問題を解く</a></p>
             ${next?`<a class="primary" href="#${next}">第${units[next].n}単元へ進む →</a>`:'<a href="practice-guide.html#applied">応用編の確認票へ</a>'}`,4);
     }
     function render(focus=false) {
         if (audio) { audio.pause(); audio = null; }
         $('feedback').textContent = '';
-        ({conflict,checks,release})[mode]();
+        exercises[mode](state);
         drawLog();
         if (focus) {
             $('task').focus({preventScroll:true});
@@ -75,6 +83,7 @@
         state = states[mode];
         $('memo').value = state.memo;
         $('prompt').textContent = unit.prompt;
+        gitLearning.enter(unit.n);
         $('lesson').href = 'talk-lessons/applied.html#chapter-'+unit.n;
         $('lesson').textContent = '第'+unit.n+'単元の会話と解説';
         $('return').href = 'applied.html#unit-story-'+(mode==='release'?'publish':mode);
@@ -420,6 +429,8 @@ Process completed with exit code 1</pre>`;
             });
         } else finish('履歴を残して復帰できたよ',s.private?'班内だけで配布と復帰を確かめたね。今回は一般公開を見送ったよ。':'いまの配布版はR。AとBの履歴も残して、文化祭の版を探せたね。',preview('R',true));
     }
+    const exercises = {conflict,checks,release,
+        ...teamExercises({$,action,button,escape,stage,panel,advance,record,hint,finish,render})};
     window.addEventListener('hashchange',()=>navigate());
     navigate();
 })();

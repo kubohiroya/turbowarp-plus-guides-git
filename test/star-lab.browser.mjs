@@ -67,8 +67,11 @@ try {
         await result('差がありません');
         await file('restored','02-uninitialized');
         await result('個数も変わっています');
+        assert.deepEqual(await page.evaluate(()=>[2,3,4,5,6,7].map(n=>gitLearning.get(n).sim)),[true,false,true,false,false,true]);
+        assert.equal(await page.evaluate(()=>gitLearning.get(7).task),'');
         await file('restored','01-history');
         await result('数値の確認は完了');
+        assert.equal(await page.evaluate(()=>gitLearning.get(7).task),'files');
         await page.locator('#restored').setInputFiles({...input('01-history'),buffer:Buffer.from('{}')});
         await result('読み取れません');
         await fit();
