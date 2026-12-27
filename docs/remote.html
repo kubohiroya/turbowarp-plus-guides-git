@@ -10,6 +10,8 @@
 <script defer src="learning.js"></script>
 <script defer src="workshop-model.js"></script>
 <script defer src="remote-model.js"></script>
+<script defer src="remote-practice.js"></script>
+<script defer src="remote-motion.js"></script>
 <script defer src="remote.js"></script>
 </head>
 <body><turbowarp-plus-header family-only data-guide-family><a href="https://kubohiroya.github.io/turbowarp-plus-packages/" style="display:block;padding:.5rem 1rem;font:600 .92rem/1.6 system-ui,sans-serif">TurboWarp Plus</a></turbowarp-plus-header><script type="module" data-guide-family src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js"></script>
@@ -18,20 +20,40 @@
 <p>共有先も公開先も、このブラウザーの中で再現します。実際の GitHub や作品には影響しません。</p></div>
 <div class="jump"><a href="workshop.html#free">手元の実験室</a><a href="report.html">学習成果レポート</a></div></div>
 <div class="modes" role="navigation" aria-label="練習を選ぶ">
-<a id="sync" href="#sync">自由操作</a><a id="pair" href="#pair">一人二役</a><b>総合演習</b>
+<a id="sync" href="#sync">自由操作</a><a id="predict" href="#predict">結果を予想</a><a id="pair" href="#pair">一人二役</a><b>総合演習</b>
 <a id="wrong" href="#wrong">4　誤送信</a><a id="behind" href="#behind">5　取り込み忘れ</a><a id="publish" href="#publish">6　公開版の復旧</a>
 </div>
 <noscript>練習には JavaScript が必要です。</noscript>
-<div class="mission"><div><strong id="goal"></strong><span id="win"></span></div><button class="primary" id="check">結果を判定</button></div>
+<section id="prediction" hidden>
+<div class="row"><strong id="question-no"></strong><span id="correct-count"></span></div>
+<form id="guess"><fieldset><legend id="prompt"></legend><div id="answers"></div></fieldset>
+<button class="primary" id="execute">予想して実行</button></form>
+<div id="outcome" hidden>
+<p id="your-guess"></p><p id="verdict" tabindex="-1" role="status"></p><p id="reason"></p>
+<div class="actions"><button id="compare"></button><button id="retry">もう一度考える</button>
+<button class="primary" id="next-question">次の問題へ →</button></div></div>
+</section>
+<div class="mission" id="mission"><div><strong id="goal"></strong><span id="win"></span></div><button class="primary" id="check">結果を判定</button></div>
+<div class="row" id="graph-heading"><strong id="action-label"></strong>
+<label class="motion-option"><input type="checkbox" id="motion" checked> 動きを表示</label></div>
 <div class="places">
 <section class="person" id="pura"><div class="row"><img src="talk-lessons/assets/pura-explain.svg" alt="" width="48" height="48"><button id="as-pura">プラを操作</button></div><div class="info"></div></section>
 <section id="origin"><div class="row"><h2>共有先</h2><span class="pill">模擬リモート</span></div><div class="info"></div></section>
 <section class="person" id="moko"><div class="row"><img src="talk-lessons/assets/moko-think.svg" alt="" width="48" height="48"><button id="as-moko">モコを操作</button></div><div class="info"></div></section>
 </div>
 <div id="feedback" role="status"></div>
-<div class="controls">
+<div id="timeline">
+<div class="actions"><button id="rewind" aria-label="最初の手順まで巻き戻す">⏮ 最初へ</button>
+<button id="back">↶ 一手戻す</button><button id="redo">↷ 一手進む</button>
+<button class="primary" id="play">▶ 再生</button>
+<label>速さ <select id="speed"><option value="2400">ゆっくり</option><option value="1400" selected>標準</option><option value="700">速く</option></select></label>
+</div>
+<div class="row"><input id="seek" type="range" min="0" value="0" aria-label="表示する手順"><output id="position" for="seek"></output></div>
+<small id="future" hidden>ここで別の操作をすると、この先の手順が置き換わります。</small>
+</div>
+<div class="controls" id="controls">
 <section>
-<div class="row"><h2 id="working"></h2><button id="back">一手戻す</button></div>
+<div class="row"><h2 id="working"></h2></div>
 <div class="params"><label>星の数<select id="stars"></select></label><label>間隔<select id="space"></select></label></div>
 <div class="actions"><button id="commit" class="primary">コミット</button><button id="discard">変更を取り消す</button><button id="revert">B の内容を新しく記録</button></div>
 </section>
@@ -46,8 +68,9 @@
 </section>
 <section id="publication"><h2>練習用の公開ページ</h2><p id="release"></p>
 <div class="actions"><button id="test">共有先を点検</button><button id="deploy">点検した版を公開</button></div></section>
-<div class="row foot"><span id="storage"></span><button id="reset">この練習を初めから</button></div>
+<div class="row foot" id="foot"><span id="storage"></span><button id="reset">この練習を初めから</button></div>
 <details><summary>グラフの読み方と練習のヒント</summary>
+<p>「結果を予想」では操作前と操作後を切り替えられます。ほかの練習では「最初へ」と「再生」で二人の操作を見直せます。途中で別の操作をすると、その先の手順が置き換わります。実際の送信が取り消されることはありません。</p>
 <p>同じ記号は同じ記録です。太枠は作業中の枝の先端です。手元の点線は、取得してもまだ取り込んでいない記録を示します。origin/main は最後に確認した共有先の main です。共有先の点線は、まだ main に統合していない提案の記録です。</p>
 <p>この練習では pull は共有先の main を取得して作業中の枝に統合します。両方が同じ設定を異なる値に変えたら、残したい値を決めましょう。</p>
 <p>一人二役ではプラが stars に送信して提案し、モコが確認します。修正したら同じ枝に送り直します。統合後はプラも main に戻ります。総合演習では二人の手元と共有先を比べ、取り込んでいない記録がないか確かめましょう。</p>

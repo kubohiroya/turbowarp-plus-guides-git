@@ -5,7 +5,8 @@
     const {label}=gitWorkshop;
     const summary=n=>'星'+n.stars+'個・間隔'+n.space;
     const key=mode=>'remote-'+mode;
-    let mode,s,log;
+    const {questions,example,describe}=gitRemotePractice;
+    let mode,s,log,position,timer,correct,question,showingAfter;
     const record=id=>label(id)+'　'+summary(s.nodes[id]);
     const status=(message,error=false)=>{
         $('feedback').textContent=message;
@@ -23,7 +24,7 @@
                 const p=points.get(parent);
                 lines.push(`<path d="M${p.x} ${p.y} C${p.x+25} ${p.y} ${x-25} ${y} ${x} ${y}" ${solid.has(id)?'':'stroke-dasharray="5 4"'}/>`);
             }
-            dots.push(`<g transform="translate(${x},${y})"><title>${record(id)}</title>${head===id?'<circle r="20" class="tip"/>':''}<circle r="15" fill="${['#6047bb','#0b796b','#3c6490'][n.owner]}"/><text y="5">${label(id)}</text></g>`);
+            dots.push(`<g data-node="${id}" transform="translate(${x},${y})"><title>${record(id)}</title>${head===id?'<circle r="20" class="tip"/>':''}<circle class="commit-dot" r="15" fill="${['#6047bb','#0b796b','#3c6490'][n.owner]}"/><text y="5">${label(id)}</text></g>`);
         }
         return `<div class="tree" tabindex="0"><svg viewBox="0 0 ${width} 106" width="${width}" height="106" role="img" aria-label="履歴 ${ids.map(label).join('、')}　先端 ${label(head)}">${lines.join('')}${dots.join('')}</svg></div>`;
     }
@@ -35,11 +36,12 @@
         return `<svg class="stars" viewBox="0 0 310 24" aria-hidden="true">${stars.join('')}</svg>`;
     }
     function cards(){
+        gitRemoteMotion.stop();
         s.people.forEach((p,i)=>{
             const card=$(i?'moko':'pura'),active=s.actor===i;
             const button=card.querySelector('button');
             button.setAttribute('aria-pressed',String(active));
-            button.textContent=names[i]+(active?' 操作中':'に交代');
+            button.textContent=names[i]+(active?' 操作中':mode==='predict'?'':'に交代');
             card.classList.toggle('active',active);
             const changed=!clean(s,p);
             card.querySelector('.info').innerHTML=`<strong>${p.feature?'stars':'main'}　${label(p.head)}</strong>
@@ -69,10 +71,8 @@
         const p=s.people[s.actor];
         $('goal').textContent=modes[mode][1];
         $('win').textContent=gitLearning.workshop(key(mode)).passed?'　✓ 達成済み':'';
-        for(const a of document.querySelectorAll('.modes a')){
-            a.textContent=(gitLearning.workshop(key(a.id)).passed?'✓ ':'')+modes[a.id][0];
-            if(a.id===mode)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
-        }
+        $(mode).textContent=(gitLearning.workshop(key(mode)).passed?'✓ ':'')+modes[mode][0];
+        timeline();
         $('check').hidden=mode==='sync';
         $('working').textContent=names[s.actor]+'の手元　'+(p.feature?'stars':'main');
         $('stars').value=p.draft.stars;
@@ -82,7 +82,6 @@
             $(id).disabled=!!p.feature&&s.pr==='merged';
         }
         $('revert').hidden=!['wrong','publish'].includes(mode);
-        $('back').disabled=!log.length;
         $('target').textContent=p.feature&&s.pr==='merged'?'統合済みです。「main に戻る」を押してから pull しましょう。':
             p.feature?'送信先は stars。pull は共有先の main を stars に取り込みます。':'送信先・取得元は共有先の main です。';
         $('publication').hidden=mode!=='publish';
@@ -93,11 +92,13 @@
         cards();
     }
     function save(ok=false){
-        gitLearning.saveWorkshop(key(mode),log,ok);
+        const future=position<log.length?{future:log.slice(position)}:undefined;
+        gitLearning.saveWorkshop(key(mode),log.slice(0,position),ok,future);
         render();
     }
     function act(...action){
-        if(log.length>=3000){
+        pause();
+        if(position>=3000){
             render();
             status('履歴が3000手に達しました。一手戻すか、この練習を初めからやり直してください。',true);
             return;
@@ -107,11 +108,15 @@
         try {message=apply(next,action);}
         catch(e){status(e.message,true);return;}
         const conflict=action[0]==='pull'&&plan(s,s.people[s.actor].head,s.shared).conflicts?.length;
+        const previous=s;
         s=next;
-        log=[...log,action];
+        log=log.slice(0,position);
+        log.push(action);
+        position=log.length;
         save();
         status(message);
         if(conflict) openConflict();
+        else gitRemoteMotion.draw(previous,s,action[0]);
     }
     function openConflict(){
         const h=s.people[s.actor].head, m=plan(s,h,s.shared);
@@ -138,13 +143,169 @@
     const aborted=()=>status('取り込みを中止しました。取得した情報は残っています。');
     $('abort').onclick=()=>{$('conflict').close();aborted();};
     $('conflict').oncancel=aborted;
+    function pause(){
+        clearTimeout(timer);
+        timer=null;
+        if(mode&&mode!=='predict')timeline();
+    }
+    function caption(action){
+        const actor=names[s.actor],p=s.people[s.actor];
+        switch(action[0]){
+        case 'actor':return describe(action);
+        case 'push':return 'push　'+actor+' → 共有先　'+(p.feature?'stars':'main')+' '+label(p.head);
+        case 'fetch':return 'fetch　共有先 → '+actor+'　取得済み '+label(p.seen)+' ／ 手元 '+label(p.head);
+        case 'pull':return 'pull　共有先 → '+actor+'　手元 '+label(p.head);
+        default:return actor+'　'+describe(action);
+        }
+    }
+    function timeline(){
+        const total=log.length;
+        $('rewind').disabled=$('back').disabled=!position;
+        $('redo').disabled=position===total;
+        $('seek').disabled=$('play').disabled=!total;
+        $('seek').max=total;
+        $('seek').value=position;
+        $('position').textContent=position+' / '+total+' 手';
+        $('play').textContent=timer?'Ⅱ 一時停止':total&&position===total?'▶ 最初から再生':'▶ 再生';
+        $('future').hidden=position===total;
+        $('action-label').textContent=position?
+            position+'手目　'+caption(log[position-1]):'開始時の履歴';
+    }
+    function jump(index,animate=false){
+        if(index<0||index>log.length)return;
+        const old=s;
+        const forward=index===position+1;
+        const current=forward?structuredClone(s):replay(mode,log.slice(0,Math.max(0,index-1)));
+        const last=log[index-1];
+        const message=index?apply(current,last):'開始時の状態です。';
+        position=index;
+        s=current;
+        if(position===log.length)pause();
+        save();
+        status(message);
+        if(animate&&forward)gitRemoteMotion.draw(old,s,last[0]);
+    }
+    function schedule(){
+        timer=setTimeout(()=>{
+            if(position<log.length)jump(position+1,true);
+            if(position<log.length)schedule();
+        },+$('speed').value);
+        timeline();
+    }
+    $('play').onclick=()=>{
+        if(timer){pause();return;}
+        if(position===log.length)jump(0);
+        // Keep the three graphs and playback controls together on narrow screens.
+        const top=$('graph-heading').getBoundingClientRect().top;
+        const bottom=$('timeline').getBoundingClientRect().bottom;
+        if(top<0&&bottom-top<innerHeight)$('graph-heading').scrollIntoView({block:'start'});
+        schedule();
+    };
+    $('speed').onchange=()=>{if(timer){pause();schedule();}};
+    $('seek').oninput=e=>{const index=+e.target.value;pause();jump(index);};
+    $('rewind').onclick=()=>{pause();jump(0);};
+    $('back').onclick=()=>{pause();jump(position-1);};
+    $('redo').onclick=()=>{pause();jump(position+1,true);};
+    function interrupt(e){
+        if(timer&&e.target.closest('button,select,input,a,summary')&&!e.target.closest('#play,#speed'))pause();
+    }
+    document.addEventListener('pointerdown',interrupt,true);
+    document.addEventListener('click',interrupt,true);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
+    window.addEventListener('pagehide',pause);
+
+    // Predictions use a separate example and never append to a learner's log.
+    function compare(after){
+        const q=questions[question];
+        const before=example(question,false);
+        showingAfter=after;
+        s=after?example(question,true):before;
+        cards();
+        $('compare').textContent=after?'操作前を見る':'操作後を見る';
+        $('action-label').textContent=after?
+            '操作後　'+(q.rejected?'push　送信拒否・履歴は変化なし':caption([q.op])):
+            '操作前　'+names[s.actor]+'　'+describe([q.op]);
+        if(after)gitRemoteMotion.draw(before,s,q.op);
+    }
+    function score(){
+        $('correct-count').textContent='正解済み '+correct.size+' / '+questions.length;
+    }
+    function ask(index){
+        question=index;
+        const q=questions[index];
+        $('question-no').textContent='予想問題 '+(index+1)+' / '+questions.length;
+        score();
+        $('guess').hidden=false;
+        if($('prediction').getBoundingClientRect().top<0)$('prediction').scrollIntoView({block:'start'});
+        $('outcome').hidden=true;
+        $('prompt').textContent=q.prompt;
+        $('answers').replaceChildren();
+        q.options.forEach((text,i)=>{
+            const label=document.createElement('label'),input=document.createElement('input');
+            input.type='radio';
+            input.name='prediction';
+            input.value=i;
+            input.required=true;
+            label.append(input,text);
+            $('answers').append(label);
+        });
+        compare(false);
+    }
+    $('guess').onsubmit=e=>{
+        e.preventDefault();
+        const q=questions[question],answer=Number(new FormData(e.target).get('prediction'));
+        const ok=answer===q.correct;
+        if(ok){
+            correct.add(question);
+            gitLearning.saveWorkshop('remote-predict',{correct:[...correct]},false);
+            score();
+        }
+        $('guess').hidden=true;
+        $('outcome').hidden=false;
+        $('your-guess').textContent='あなたの予想　'+q.options[answer];
+        $('verdict').textContent=(ok?'✓ 正解！　':'正解は　')+q.options[q.correct];
+        $('verdict').classList.toggle('miss',!ok);
+        $('reason').textContent=q.why;
+        $('next-question').textContent=question+1<questions.length?'次の問題へ →':
+            correct.size===questions.length?'最初の問題へ':'未正解の問題へ';
+        $('verdict').focus({preventScroll:true});
+        compare(true);
+        if(document.querySelector('.places').getBoundingClientRect().bottom>innerHeight){
+            $('outcome').scrollIntoView({block:'start'});
+        }
+    };
+    $('compare').onclick=()=>compare(!showingAfter);
+    $('retry').onclick=()=>ask(question);
+    $('next-question').onclick=()=>{
+        const next=question+1<questions.length?question+1:questions.findIndex((q,i)=>!correct.has(i));
+        ask(Math.max(0,next));
+        $('answers').querySelector('input').focus();
+    };
     function load(){
+        pause();
         const id=location.hash.slice(1);
-        mode=Object.hasOwn(modes,id)?id:'sync';
+        const predicting=id==='predict';
+        mode=predicting||Object.hasOwn(modes,id)?id:'sync';
         $('conflict').close();
         $('confirm').close();
-        log=gitLearning.workshop(key(mode)).state||[];
-        s=replay(mode,log);
+        for(const a of document.querySelectorAll('.modes a')){
+            if(a.id!=='predict')a.textContent=(gitLearning.workshop(key(a.id)).passed?'✓ ':'')+modes[a.id][0];
+            if(a.id===mode)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+        }
+        $('prediction').hidden=!predicting;
+        for(const id of ['controls','mission','timeline','feedback','foot'])$(id).hidden=predicting;
+        $('as-pura').disabled=$('as-moko').disabled=predicting;
+        const item=gitLearning.workshop(key(mode));
+        if(predicting){
+            $('review').hidden=$('publication').hidden=true;
+            correct=new Set(item.state?.correct||[]);
+            const first=questions.findIndex((q,i)=>!correct.has(i));
+            ask(Math.max(first,0));
+            return;
+        }
+        position=item.state?.length||0;
+        log=[...(item.state||[]),...(item.timeline?.future||[])];
+        s=replay(mode,log.slice(0,position));
         render();
         status('太枠は今いる記録です。交代しても相手の作業はそのまま残ります。');
     }
@@ -167,14 +328,9 @@
             status('まだ途中です。'+hint+'　共有先と二人の main の記号も確認しよう。',true);
         }
     };
-    $('back').onclick=()=>{
-        log=log.slice(0,-1);
-        s=replay(mode,log);
-        save();
-        status('練習全体を一手戻しました。実際の送信はこの方法で取り消せません。');
-    };
     $('reset').onclick=()=>$('confirm').showModal();
     $('restart').onclick=()=>{
+        position=0;
         log=[];
         s=replay(mode,log);
         save();

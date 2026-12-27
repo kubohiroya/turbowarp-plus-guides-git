@@ -77,6 +77,7 @@ ${home ? `<section class="sim-intro" aria-labelledby="sim-heading">
 <a href="${base}workshop.html#free">履歴の自由操作</a>
 <a href="${base}workshop.html#misplaced">トラブル解決</a>
 <a href="${base}workshop.html#branch">総合演習に挑戦</a>
+<a href="${base}remote.html#predict">リモートGitの結果を予想</a>
 <a href="${base}remote.html#sync">リモートGitの自由操作</a>
 <a href="${base}remote.html#pair">一人二役で共同制作</a>
 <a href="${base}practice-guide.html#simulator">使い方と実習との違い</a></div></section>` :

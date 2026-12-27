@@ -42,8 +42,9 @@
             ['実操作・自己申告',r=>r.task==='manual'],['実操作・ファイル確認',r=>r.task==='files']]
             .map(([name,filter])=>meter(name,rows.filter(filter).length,'25')).join('');
         const answered=gitLearning.workshop('predict').state?.correct?.length||0;
+        const remote=gitLearning.workshop('remote-predict').state?.correct?.length||0;
         const solved=[['misplaced','枝を間違えた'],['extra','余計な変更'],['rescue','一部だけ復旧']];
-        $('practice-results').textContent='予想問題 '+answered+' / 6 問正解済み　／　'+solved.map(([key,title])=>
+        $('practice-results').textContent='手元の予想問題 '+answered+' / 6 問正解済み　／　リモートの予想問題 '+remote+' / 6 問正解済み　／　'+solved.map(([key,title])=>
             title+' '+(gitLearning.workshop(key).passed?'✓ 達成':'未達成')).join('　／　');
         $('achievements').innerHTML=exercises.map(e=>`<a href="${gitStudy.exerciseUrl(e)}">${gitLearning.workshop(e.mode).passed?'✓ 達成':'未達成'}　${e.title}</a>`).join('');
         paint($('advice'));
