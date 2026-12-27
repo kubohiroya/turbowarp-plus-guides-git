@@ -14,7 +14,7 @@ export async function withCourse(width, test) {
         page.setDefaultTimeout(6000);
         const errors = [];
         page.on('pageerror',e => errors.push(e.message));
-        await page.route('**/*',route => {
+        await page.context().route('**/*',route => {
             const url = new URL(route.request().url());
             const file = new URL(url.pathname.slice(1),docs);
             if (url.origin+'/' !== origin || !file.href.startsWith(docs.href)) return route.abort();

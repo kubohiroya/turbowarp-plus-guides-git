@@ -34,7 +34,7 @@ const transcript = (n: number, lesson: any, terms: {glossary: Glossary; analysis
             return `<li${id}><strong>${step.actor === 'pura' ? 'プラ' : 'モコ'}</strong>：${text}${figure}${links ? '<p>' + links + '</p>' : ''}</li>`;
         });
         const simulation = section.id === 'feature' ? simulatorIntro(entry.unit) +
-            `<p class="sim-action"><a href="../${exercise(n)!.url}" target="_blank" rel="noopener noreferrer">練習 ↗　この単元のシミュレーターを開く</a><small>別のタブで練習したら、この会話に戻ろう。</small></p>` : '';
+            `<p class="sim-action"><a href="../${exercise(n)!.url}" target="_blank" rel="noopener noreferrer">練習 ↗　この単元のシミュレーターを開く</a><small>別のタブで課題を達成すると、ここにプラとモコの続きが届きます。</small></p>` : '';
         const sequence = section.id === 'feature' ? walkthrough(entry.unit) : '';
         const movie = entry.unit === 'repository' && section.id === 'practice' ? `
             <figure id="first-save" class="first-save">
@@ -258,7 +258,8 @@ export async function recordTalkBuild(root: string, course: any, lessons: any[])
         ...(course.id === 'intro' ? ['story/specialist-courses.json', 'exercises/talk/functions-practice.sprite3', 'exercises/talk/keyword-search.sprite3'] :
             ['scripts/simulator-intro.ts', 'scripts/render-simulator-gifs.ts', 'scripts/talk-sprite-builder.ts', 'scripts/talk-star-practice.ts', 'exercises/talk/practice.ts', ...course.extraSources])];
     const glossary = await readGlossary(root);
-    const files = ['../remote.html', '../remote.css', '../remote-model.js', '../remote-practice.js', '../remote-motion.js', '../remote.js',
+    const files = ['../classroom.html', '../classroom.js', '../classroom.css', '../learning-file.js', '../questions.js',
+        '../practice-coach.js', '../remote.html', '../remote.css', '../remote-model.js', '../remote-practice.js', '../remote-motion.js', '../remote.js',
         '../transfer.html', '../transfer.css', '../transfer.js',
         '../workshop.html', '../workshop.css', '../workshop-model.js', '../workshop-practice.js', '../workshop.js',
         '../report.html', '../report.css', '../report.js', '../study.js', '../practice-guide.html', '../practice-lab.html', '../practice-lab.js', '../practice-lab.css',

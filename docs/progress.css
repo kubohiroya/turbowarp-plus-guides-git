@@ -73,3 +73,5 @@ summary { cursor:pointer; font-weight:700 }
 .route,.study-links {display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;font-size:.92rem;font-weight:650}
 .route a:first-child {background:#5142b6;color:white;border-radius:8px;text-decoration:none;padding:7px 12px}
 .study-links a:last-child {margin-left:auto}
+#coaching {padding:14px;margin:12px 0;border-radius:12px;background:var(--page);border-left:4px solid var(--link)}
+.practice-tip {display:block;font-weight:600;margin:6px 0}

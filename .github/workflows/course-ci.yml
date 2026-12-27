@@ -69,3 +69,4 @@ jobs:
       - run: node test/remote.browser.mjs
       - run: node test/remote-replay.browser.mjs
       - run: node test/transfer.browser.mjs
+      - run: node test/linked-practice.browser.mjs

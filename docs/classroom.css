@@ -1,0 +1,20 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+.studio section {margin:16px 0}
+.load {border-top:4px solid var(--accent)}
+.load label {font-weight:bold}
+.load input {display:block;font:inherit;max-width:100%;margin:6px 0 12px}
+#status {font-weight:bold;color:var(--good)}
+#errors {color:var(--bad);margin-bottom:10px}
+#totals {display:grid;gap:10px;grid-template-columns:repeat(4,1fr)}
+#totals div {padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+#totals b {display:block;font-size:1.75rem;color:var(--link)}
+#questions details {border-top:1px solid var(--line);padding:12px 0}
+#questions summary {color:var(--ink);font-size:1rem;font-weight:bold;cursor:pointer}
+#questions summary span {display:block;font-weight:500;color:var(--muted);font-size:.9rem}
+#questions p {padding:7px 12px;background:var(--page);border-radius:8px}
+.scroll {overflow:auto}
+table {width:100%;border-collapse:collapse;min-width:800px;font-variant-numeric:tabular-nums}
+th,td {padding:10px 6px;border-bottom:1px solid var(--line);text-align:center}
+th:first-child {width:32%;text-align:left}
+thead {background:var(--page)}
+@media(max-width:680px){#totals{grid-template-columns:repeat(2,1fr)}#totals b{font-size:1.35rem}.studio #pick{margin:6px 0}}

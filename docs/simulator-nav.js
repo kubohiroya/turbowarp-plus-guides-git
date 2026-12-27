@@ -43,3 +43,44 @@
         lesson.textContent = '第'+n+'単元の会話と解説';
     });
 })();
+
+// Each tab may only reply to the launch for its original unit.
+(() => {
+    const url=new URL(location.href);
+    if(!window.BroadcastChannel)return;
+    const slot='git-practice-return';
+    let attempt=url.searchParams.get('practice'),route=url.pathname+url.hash;
+    // Return from another unit in the same tab without forwarding the token in every link.
+    try{
+        if(attempt)sessionStorage.setItem(slot,JSON.stringify({attempt,route}));
+        else ({attempt,route}=JSON.parse(sessionStorage.getItem(slot)||'{}'));
+    }catch{/* A direct launch still works when storage is blocked. */}
+    if(typeof attempt!=='string'||!/^[a-f0-9-]{36}$/.test(attempt))return;
+    const unit=gitUnits.find(u=>{
+        const target=new URL(u.exercise,url);
+        return target.pathname+target.hash===route;
+    });
+    if(!unit)return;
+    const status=document.createElement('div');
+    status.className='practice-return';
+    status.setAttribute('role','status');
+    document.getElementById('simulator-nav').after(status);
+    let done=false;
+    function show(){
+        status.hidden=location.pathname+location.hash!==route;
+        status.textContent=done?'✓ 練習完了。元のタブに戻って、二人の会話の続きを読もう。':
+            '第'+unit.n+'単元の会話と連動中。今回の練習を最後まで進めよう。';
+    }
+    show();
+    window.addEventListener('hashchange',show);
+    window.addEventListener('git-practice-complete',({detail:n})=>{
+        if(done||n!==unit.n||location.pathname+location.hash!==route)return;
+        const channel=new BroadcastChannel('git-practice-'+attempt);
+        channel.postMessage({route,n,prompt:gitCoach.prompt(n)});
+        try{sessionStorage.removeItem(slot);}catch{/* Storage is optional. */}
+        channel.close();
+        done=true;
+        show();
+        status.scrollIntoView({block:'nearest'});
+    });
+})();

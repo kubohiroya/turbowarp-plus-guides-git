@@ -36,6 +36,10 @@ await withCourse(390, async page => {
                 check(feedback.matches(retry?'.correct':'.wrong') && feedback.textContent.startsWith(prefix),'feedback');
                 const why = feedback.textContent.slice(prefix.length).split('　この単元は全問正解！')[0].trim();
                 check(why && $('#answers .correct')?.textContent===right && !$('#answers button:enabled'),'missing explanation or incorrect key');
+                check($('#coaching').hidden===retry,'coaching visibility');
+                if(!retry)check($('#coaching').textContent.includes(options.find(o=>o!==right)) &&
+                    $('#coaching a').getAttribute('href')===gitUnits[n-1].exercise,'exercise feedback');
+                if(!retry)check($('#coaching .practice-tip').textContent.includes(gitCoach.prompt(n,i)),'specific prompt');
                 const row = gitLearning.get(n);
                 check([row.quiz,...row.followup][i]===(retry?'pass':'retry'),'wrong stored answer');
                 log.push({unit,question,why});

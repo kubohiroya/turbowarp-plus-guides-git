@@ -64,6 +64,7 @@
         choices(id,prompt,answers,i => {
             if(i===correct)mediaDone(id);
             status.textContent = (i === correct ? '✓ ' : '') + tips[i];
+            if(i!==correct)gitCoach.explain(status,19);
         });
         el(id).append(status);
     }
@@ -139,11 +140,12 @@
 
     const play = el('play'), actor = el('actor'), speech = el('speech');
     let step, replay, frame;
-    function feedback(message) {
+    function feedback(message,review=false) {
         const face = document.createElement('img');
         face.alt = 'プラ';
         face.src = 'talk-lessons/assets/pura-explain.svg';
         el('feedback').replaceChildren(face, message);
+        if(review)gitCoach.explain(el('feedback'),22);
     }
     function review(n) {
         step = n;
@@ -169,13 +171,13 @@
             feedback('再生したら「次へ」で最後まで見よう。絵とセリフは合っているかな？');
             choices('review-task','レビュアーとして、どの指摘を送る？',
                 ['セリフが目的に合っているので承認する','最後の絵で箱が開いている。持ち帰るセリフに合わせ、閉じた箱にしてほしい','なんとなく変だから直してほしい'],i => {
-                    if (!replay) return feedback('差分だけで決めず、提案版を最後まで再生してみよう。');
-                    if (i !== 1) return feedback(i === 0 ? '言葉は合っているね。箱のふたと煙を見てみよう。' : 'どの場面で何が起きたか、どうなってほしいかを伝えよう。');
+                    if (!replay) return feedback('差分だけで決めず、提案版を最後まで再生してみよう。',true);
+                    if (i !== 1) return feedback(i === 0 ? '言葉は合っているね。箱のふたと煙を見てみよう。' : 'どの場面で何が起きたか、どうなってほしいかを伝えよう。',true);
                     choices('review-task','提案者が同じ現象を確かめられるように、指摘に添える情報を選ぼう。',[
                         '提案版1の浜辺で「持って帰ろう」の絵を確認。差分ではセリフだけ変わり、姿は開けるまま',
                         '修正版のことは作者に任せる'
                     ],j=>{
-                        if(j!==0)return feedback('どの版のどの場面か、差分と上演の両方を伝えよう。');
+                        if(j!==0)return feedback('どの版のどの場面か、差分と上演の両方を伝えよう。',true);
                         review(1);
                     });
                 });
@@ -183,15 +185,15 @@
             feedback('届いた指摘　「最後の絵では箱が開いています。持ち帰るなら閉じたままにしてください」');
             choices('review-task','今度は作者だよ。修正を選んで記録しよう。',
                 ['セリフを「絶対に開けないよ」に変更','背景を竜宮城に変更','最後の姿を Urashima-box-1 に変更'],i => {
-                    if (i !== 2) return feedback('箱を開けた姿が残るよ。最後の Urashima.show で指定する絵を見直そう。');
+                    if (i !== 2) return feedback('箱を開けた姿が残るよ。最後の Urashima.show で指定する絵を見直そう。',true);
                     review(2);
                 });
         } else if (step === 2) {
             feedback('作者が修正版を記録したよ。新しい差分と上演の両方を確認しよう。');
             choices('review-task','レビュアーに戻ろう。指摘は解決した？',
                 ['箱が閉じたまま、持ち帰ると言った。指摘を解決する','まだ煙が出ているので再修正を頼む'],i => {
-                    if (!replay) return feedback('前に見たのは提案版。修正版も最後まで再生してから判断しよう。');
-                    if (i !== 0) return feedback('修正版の最後の姿をもう一度見よう。箱のふたはどうなっているかな？');
+                    if (!replay) return feedback('前に見たのは提案版。修正版も最後まで再生してから判断しよう。',true);
+                    if (i !== 0) return feedback('修正版の最後の姿をもう一度見よう。箱のふたはどうなっているかな？',true);
                     review(3);
                 });
         } else {

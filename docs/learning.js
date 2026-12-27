@@ -77,6 +77,12 @@ window.gitLearning = (() => {
         cached=raw;
         refresh();
     }
+    // A new channel belongs to one launch, never to previously saved progress.
+    function simulated(n) {
+        if(!valid(n))return;
+        set(n,{sim:true});
+        if(active===n)window.dispatchEvent(new CustomEvent('git-practice-complete',{detail:n}));
+    }
     function enter(n) {
         if(!valid(n))return;
         active=n;
@@ -109,6 +115,6 @@ window.gitLearning = (() => {
         }
     });
     target();
-    return {get,set,enter,clear,workshop,saveWorkshop,snapshot,replace,temporary:()=>temporary,simulated:n=>set(n,{sim:true}),
+    return {get,set,enter,clear,workshop,saveWorkshop,snapshot,replace,temporary:()=>temporary,simulated,
         files:n=>set(n,{task:'files'})};
 })();
