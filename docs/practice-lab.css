@@ -1,0 +1,57 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+.lab-bar,.branches,.frames { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap }
+.lab-bar { font-size:.94rem; font-weight:650 }
+.lab-bar h1 { margin:.35em 0 }
+.sim .switcher { display:flex; gap:8px; align-items:center; font-size:.89rem; margin:0; max-width:100% }
+.sim .switcher select { margin:0; width:21rem; flex:1 1 auto; min-width:0; text-overflow:ellipsis }
+.sim section { border-top:4px solid #7362d9; scroll-margin-top:10px }
+#steps li { display:grid; align-items:center; background:var(--page); padding:6px 3px; border-radius:7px }
+#steps li[aria-current] { background:#4a3eb3; color:white; border:0 }
+#viewer { align-self:start }
+#viewer .stage { aspect-ratio:4/3 }
+#viewer .stage .person { height:49%; bottom:5%; right:14%; object-fit:contain }
+.stage .princess { position:absolute; height:56%; bottom:5%; left:6%; max-width:50%; object-fit:contain }
+.stage .balloon { font-size:clamp(.9rem,1.45vw,1.07rem); top:5%; box-shadow:0 4px 10px #11234420 }
+.stage .balloon b { color:#463ca0 }
+.frames { flex-wrap:nowrap; gap:4px; margin-bottom:14px }
+.frames span { padding:6px 0; flex:1; font-size:.91rem; font-weight:700; text-align:center; border-bottom:4px solid var(--line) }
+.frames .now { color:var(--good); border-color:currentColor }
+.branches { margin-bottom:10px; font:650 .94rem/1.6 ui-monospace,monospace }
+.branches span { border-left:4px solid #836be0; padding-left:6px }
+.branches span+span { border-color:#24b797 }
+.twins { display:grid; grid-template-columns:1fr 1fr; gap:12px }
+#viewer .twins .stage { aspect-ratio:1/1.13 }
+.twins .balloon { padding:6px; font-size:.82rem; line-height:1.35 }
+#viewer .twins .person { height:43% }
+.mini,.window { background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden }
+.mini .bar,.window h3 { background:#4c40b0; color:white; margin:0; padding:10px 14px; font-weight:700 }
+.mini .night { background:linear-gradient(#162452,#6850a9); aspect-ratio:16/8; display:grid; place-items:center; font-size:clamp(1.4rem,3vw,2.3rem); color:#ffe175; text-shadow:0 0 14px #fff4ba70 }
+.mini .info,.window>div { padding:12px }
+.window h3 { background:#be3f38; font-size:1rem; text-align:center }
+.sim fieldset { margin:12px 0; border:1px solid var(--line); border-radius:10px; padding:6px 12px }
+.sim fieldset label { display:flex; gap:6px; align-items:baseline; cursor:pointer; font-size:.92rem }
+.sim input[type=radio],.sim input[type=checkbox] { flex:none; accent-color:#5146c7 }
+.sim [aria-pressed=true] { box-shadow:inset 0 0 0 2px var(--good); color:var(--good) }
+.diff del,.diff ins { display:block; font-weight:650; padding:10px 0; text-decoration:none }
+.diff del { color:var(--warn) }
+.diff ins { color:var(--good); border-top:1px dashed var(--line) }
+.sim footer { margin-top:18px; font-size:.81rem }
+@media(max-width:860px) {
+ .twins { grid-template-columns:1fr }
+ #viewer .twins .stage { aspect-ratio:4/3 }
+}
+@media(max-width:720px){
+ .lab-bar { font-size:.85rem; gap:5px }
+ .sim .switcher { width:100%; justify-content:space-between }
+ .sim .switcher select { font-size:.85rem; padding:5px }
+ .sim .window>div,.sim fieldset { padding:8px }
+ #desk { gap:12px }
+ #viewer .stage { max-width:380px; margin:8px auto }
+ #viewer .twins .stage { aspect-ratio:16/10 }
+ .sim .stage .balloon { font-size:.82rem; padding:7px }
+ .sim .stack button,.sim .primary { font-size:.91rem }
+}
+@media(prefers-reduced-motion:no-preference){
+ .stage .balloon { animation:appear .24s ease-out }
+ @keyframes appear { from { opacity:0; transform:translateY(4px) } }
+}

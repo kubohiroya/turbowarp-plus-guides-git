@@ -132,7 +132,10 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
     const version = JSON.parse(await readFile(path.join(root, 'app-release.json'), 'utf8')).version;
     const progressUnits = routes.flatMap(route => route.items.map(item => {
         const n = chapterOf(item.id);
-        return {n, title: item.title.replace(/^Git：/, ''), file: route.file, unit: item.unit, exercise: exercise(n)?.url};
+        const practice = exercise(n);
+        if (!practice) throw new Error('Missing practice for unit ' + n);
+        return {n, title: item.title.replace(/^Git：/, ''), file: route.file, unit: item.unit,
+            exercise: practice.url, fileCheck: practice.fileCheck};
     })).sort((a,b) => a.n - b.n);
     await writeFile(path.join(root, 'docs/progress-units.js'), '// Generated from the lesson index.\nwindow.gitUnits = ' +
         JSON.stringify(progressUnits, null, 2) + ';\n');
@@ -188,7 +191,8 @@ export async function recordTalkBuild(root: string, course: any, lessons: any[])
         ...(course.id === 'intro' ? ['story/specialist-courses.json', 'exercises/talk/functions-practice.sprite3', 'exercises/talk/keyword-search.sprite3'] :
             ['scripts/talk-sprite-builder.ts', 'scripts/talk-star-practice.ts', 'exercises/talk/practice.ts', ...course.extraSources])];
     const glossary = await readGlossary(root);
-    const files = ['../history-lab.html', '../history-lab.js', '../history-lab.css',
+    const files = ['../practice-lab.html', '../practice-lab.js', '../practice-lab.css',
+        '../story-lab/311db3d89b8655e93fab1cee54f44702.png', '../history-lab.html', '../history-lab.js', '../history-lab.css',
         '../progress.html', '../progress.css', '../progress-units.js', '../progress.js', '../learning.js',
         '../git-sim.html', '../story-lab/team.js', '../story-lab/sim.js', '../story-lab/sim.css',
         '../story-lab.html', '../story-lab/lab.css', '../story-lab/lab.js', '../story-lab/check.js', '../story-lab/fixture.js', '../examples/tamatebako.zip',
