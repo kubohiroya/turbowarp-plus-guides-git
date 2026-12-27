@@ -78,6 +78,7 @@ type LessonLink = {id: string; project: string; href: string};
 export function exercise(n: number) {
     const lab = new Map([
         [1, ['start', 'コピー保存とGitの準備']], [15, ['safety', '公開前の点検']],
+        [13, ['proposal', 'PRの作成']], [14, ['integrate', '検査と統合']],
         [16, ['tour', '二つの上演の比較']], [18, ['lines', 'セリフの記録と復元']],
         [21, ['ending', '結末の枝分かれ']]
     ]).get(n);
@@ -93,14 +94,13 @@ export function exercise(n: number) {
         [23, ['conflict', '競合解消']], [24, ['checks', '自動検査']], [25, ['release', '公開・復帰']]
     ]).get(n);
     if (sim) return {style:'git-simulator', url:'git-sim.html#' + sim[0], label:sim[1] + 'を試す'};
-    const query = [3, 5, 6, 13, 14].includes(n) ? '?unit=' + n : '';
     const story = n === 19 ? ['media', '背景と音を比べる'] :
-        [13, 14, 22].includes(n) ? ['review', 'レビューをひとりで試す'] : null;
-    if (story) return {style:'story-practice', url:'story-lab.html' + query + '#' + story[0], label:story[1]};
+        n === 22 ? ['review', '指摘・修正・再確認を試す'] : null;
+    if (story) return {style:'story-practice', url:'story-lab.html#' + story[0], label:story[1]};
     if (n < 2 || n > 7) return null;
-    const [step, label] = n === 2 ? ['save', '保存先を選ぶ'] :
-        n <= 4 ? ['commit', '差分を見て記録する'] : ['restore', '履歴から復元する'];
-    return {style:'git-practice', url:'star-lab.html' + query + '#' + step, label};
+    const [step, label] = [['save','保存先を選ぶ'],['diff','予定外の差分を探す'],['commit','理由を添えて記録する'],
+        ['history','過去のコードを読む'],['run','過去版を動かして戻す'],['restore','コピーで安全に復元する']][n-2]!;
+    return {style:'git-practice', url:'star-lab.html#' + step, label};
 }
 
 export function practiceLink(n: number, prefix = '') {

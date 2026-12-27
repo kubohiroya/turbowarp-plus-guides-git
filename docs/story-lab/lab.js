@@ -1,5 +1,10 @@
 // SPDX-License-Identifier: MPL-2.0
 (() => {
+    const legacy = new URLSearchParams(location.search).get('unit');
+    if (location.hash==='#review' && ['13','14'].includes(legacy)) {
+        location.replace('practice-lab.html#'+(legacy==='13'?'proposal':'integrate'));
+        return;
+    }
     const el = id => document.getElementById(id);
     const asset = name => 'story-lab/' + storyFixture.media[name].file;
     for (const img of document.querySelectorAll('[data-image]')) img.src = asset(img.dataset.image);
@@ -166,7 +171,13 @@
                 ['セリフが目的に合っているので承認する','最後の絵で箱が開いている。持ち帰るセリフに合わせ、閉じた箱にしてほしい','なんとなく変だから直してほしい'],i => {
                     if (!replay) return feedback('差分だけで決めず、提案版を最後まで再生してみよう。');
                     if (i !== 1) return feedback(i === 0 ? '言葉は合っているね。箱のふたと煙を見てみよう。' : 'どの場面で何が起きたか、どうなってほしいかを伝えよう。');
-                    review(1);
+                    choices('review-task','提案者が同じ現象を確かめられるように、指摘に添える情報を選ぼう。',[
+                        '提案版1の浜辺で「持って帰ろう」の絵を確認。差分ではセリフだけ変わり、姿は開けるまま',
+                        '修正版のことは作者に任せる'
+                    ],j=>{
+                        if(j!==0)return feedback('どの版のどの場面か、差分と上演の両方を伝えよう。');
+                        review(1);
+                    });
                 });
         } else if (step === 1) {
             feedback('届いた指摘　「最後の絵では箱が開いています。持ち帰るなら閉じたままにしてください」');
@@ -184,7 +195,7 @@
                     review(3);
                 });
         } else {
-            gitLearning.simulated(gitLearning.fromLink([13,14,22],22));
+            gitLearning.simulated(22);
             el('review-task').textContent = '✓ レビュー完了　絵とセリフの食い違いを伝え、作者が絵を変更。修正版の上演で約束を守る結末を確認しました。';
             feedback('差分では変更した場所、上演では見え方を確認できたね。実際の共同作業でも、直ったことを確かめてから返事をしよう。');
         }
@@ -205,7 +216,7 @@
         if (mode) memos[mode] = el('memo').value;
         const hash = location.hash.slice(1);
         mode = ['lines','review'].includes(hash) ? hash : 'media';
-        gitLearning.enter(mode==='lines'?18:mode==='media'?19:gitLearning.fromLink([13,14,22],22));
+        gitLearning.enter(mode==='lines'?18:mode==='media'?19:22);
         el('memo').value = memos[mode] || '';
         el('question').textContent = prompts[mode];
         for (const link of document.querySelectorAll('main nav a')) {

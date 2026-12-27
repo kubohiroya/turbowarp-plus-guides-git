@@ -88,6 +88,37 @@ try {
         await complete(1);
         await click('reset');
         assert.equal((await state(1)).sim,true);
+        await enter(13);
+        await reject('local',/届かない/);
+        await click('push');
+        await reject('compare',/逆/);
+        await choose('head','stars');
+        await reject('compare',/同じ/);
+        await choose('base','main');
+        await click('compare');
+        await reject('draft',/番号/);
+        await choose('subject',{index:1});
+        await reject('draft',/間隔/);
+        await choose('change',{index:1});
+        await reject('draft',/キー/);
+        await choose('how',{index:1});
+        await click('draft');
+        await reject('skip',/統合/);
+        assert.equal((await state(13)).sim,false);
+        await click('create-pr');
+        await complete(13);
+        await enter(14);
+        await reject('force',/失敗/);
+        await click('fix');
+        await reject('old',/最新/);
+        await click('review');
+        await reject('close-pr',/閉じるだけ/);
+        await click('merge');
+        await reject('test',/手元/);
+        assert.equal((await state(14)).sim,false);
+        await click('pull','test');
+        await complete(14);
+        assert.equal((await state(22)).sim,false);
         await enter(15);
         await choose('repo','other');
         await reject('check',/権限/);
@@ -173,9 +204,9 @@ try {
         await page.reload();
         await page.click('a[data-learning]');
         await page.waitForURL(origin+'progress.html#lesson-21');
-        await check('totals',/5\s*\/\s*25/);
+        await check('totals',/7\s*\/\s*25/);
         await choose('filter','sim');
-        assert.equal(await page.locator('#rows button').count(),20);
+        assert.equal(await page.locator('#rows button').count(),18);
         await choose('filter','all');
         for (const u of units){
             await page.click('[data-lesson="'+u.n+'"]');
@@ -211,7 +242,7 @@ try {
             }
         }
         assert.deepEqual(errors,[]);
-        console.log('PASS',width,'five simulations, recovery, separate file checks, 25 routes and progress');
+        console.log('PASS',width,'seven simulations, recovery, separate file checks, 25 routes and progress');
         await page.close();
     }
 } finally {await browser.close();}

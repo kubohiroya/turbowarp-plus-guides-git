@@ -19,7 +19,7 @@ window.gitUnits = [
     "title": "何が変わったのかな？",
     "file": "local.html",
     "unit": "diff",
-    "exercise": "star-lab.html?unit=3#commit"
+    "exercise": "star-lab.html#diff"
   },
   {
     "n": 4,
@@ -33,14 +33,14 @@ window.gitUnits = [
     "title": "昨日のコードを読んでみよう",
     "file": "local.html",
     "unit": "history",
-    "exercise": "star-lab.html?unit=5#restore"
+    "exercise": "star-lab.html#history"
   },
   {
     "n": 6,
     "title": "昨日の作品を実行して取り戻そう",
     "file": "local.html",
     "unit": "history-intro",
-    "exercise": "star-lab.html?unit=6#restore"
+    "exercise": "star-lab.html#run"
   },
   {
     "n": 7,
@@ -89,14 +89,14 @@ window.gitUnits = [
     "title": "変更を提案して相談しよう",
     "file": "github.html",
     "unit": "pr-review",
-    "exercise": "story-lab.html?unit=13#review"
+    "exercise": "practice-lab.html#proposal"
   },
   {
     "n": 14,
     "title": "完成した変更を取り込もう",
     "file": "github.html",
     "unit": "pr-merge",
-    "exercise": "story-lab.html?unit=14#review"
+    "exercise": "practice-lab.html#integrate"
   },
   {
     "n": 15,

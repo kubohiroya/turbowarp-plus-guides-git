@@ -19,7 +19,10 @@ window.gitLearning = (() => {
     };
     function get(n) {
         const row=storage()[n] || {};
-        return {view:row.view===true, sim:row.sim===true,
+        // Keep the original quiz field for question one in existing records.
+        const extra = Array.isArray(row.followup) ? {followup:[0,1].map(i=>
+            ['pass','retry'].includes(row.followup[i])?row.followup[i]:'')} : {};
+        return {...extra,view:row.view===true, sim:row.sim===true,
             task:['manual','files'].includes(row.task)?row.task:'',
             quiz:['pass','retry'].includes(row.quiz)?row.quiz:'', flag:row.flag===true};
     }
@@ -58,10 +61,6 @@ window.gitLearning = (() => {
         try { localStorage.removeItem(key); } catch { temporary=true; }
         refresh();
     }
-    const fromLink = (allowed,fallback) => {
-        const n=Number(new URLSearchParams(location.search).get('unit'));
-        return allowed.includes(n)?n:fallback;
-    };
     function visit(element) {
         const item=element?.closest('[data-unit], article[id^="chapter-"]');
         if(item)enter(Number(item.dataset.unit || item.id.slice(8)));
@@ -82,6 +81,6 @@ window.gitLearning = (() => {
         }
     });
     target();
-    return {get,set,enter,clear,fromLink,temporary:()=>temporary,simulated:n=>set(n,{sim:true}),
+    return {get,set,enter,clear,temporary:()=>temporary,simulated:n=>set(n,{sim:true}),
         files:n=>set(n,{task:'files'})};
 })();

@@ -36,3 +36,11 @@ input::file-selector-button { padding: .6rem; margin-right: .5rem; }
   .strip svg { grid-column: 1/3; grid-row: 2; width: 100%; max-width: 210px; }
   #actions > * { flex: 1 1 100%; }
 }
+
+nav {display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+#board pre {padding:12px;white-space:pre-wrap;border-left:4px solid #8075e4;background:var(--page);font:inherit}
+@media (max-width:650px){nav {grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (prefers-reduced-motion:no-preference){
+ .running svg {animation: collect .85s steps(6,end)}
+ @keyframes collect {from {clip-path:inset(0 100% 0 0)} to {clip-path:inset(0)}}
+}

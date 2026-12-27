@@ -444,7 +444,7 @@
       ]
     }
   ],
-  "simulator": "../star-lab.html?unit=5#restore",
+  "simulator": "../star-lab.html#history",
   "diagrams": [
     {
       "category": "Gitの機能",

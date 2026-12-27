@@ -18,8 +18,9 @@
 <div id="totals"></div>
 <div class="bar">
 <label>表示する編<select id="part"><option value="all">全編</option><option value="local">前編</option><option value="github">後編</option><option value="applied">応用編</option></select></label>
-<label>絞り込み<select id="filter"><option value="all">すべて</option><option value="retry">復習する</option><option value="todo">確認問題が未回答</option><option value="sim">模擬練習が未完了</option><option value="task">実操作が未記録</option></select></label>
-<button id="next">次の復習へ</button>
+<label>絞り込み<select id="filter"><option value="all">すべて</option><option value="retry">復習する</option><option value="todo">未回答の問題あり</option><option value="sim">模擬練習が未完了</option><option value="task">実操作が未記録</option></select></label>
+<button id="next">復習する</button>
+<button id="mistakes">誤答を解き直す</button>
 </div>
 <div class="columns">
 <section class="focus" aria-labelledby="lesson-title">
@@ -33,11 +34,14 @@
 </div>
 <p class="muted" id="evidence"></p>
 <div class="quiz">
-<h3>理解度を確認</h3>
-<p id="question"></p>
+<h3>理解度を確認　<span id="score"></span></h3>
+<div id="items" role="group" aria-label="問題を選ぶ"></div>
+<p id="question" tabindex="-1"></p>
 <div id="answers"></div>
-<p id="feedback" role="status"></p>
+<p id="feedback" tabindex="-1" role="status"></p>
 <button id="again" hidden>もう一度解く</button>
+<button id="advance" hidden>次の問題へ</button>
+<button id="review-item" hidden>次の誤答へ</button>
 </div>
 <p id="action-status" role="status"></p>
 <button id="continue">次の単元へ</button>
@@ -51,9 +55,9 @@
 <section class="settings">
 <details><summary>記録の見方と管理</summary>
 <p>「閲覧」は単元への直接移動や教材のリンク操作、練習画面の表示で記録します。スクロールして読んだ場合は「閲覧した」にチェックを入れられます。</p>
-<p>全25単元で「模擬練習」を最後まで進めると自動で記録します。第18単元の模擬練習と実ファイルの確認は別の記録です。共通の練習では入口の単元だけに記録します。第19単元は背景のみと背景・音の両方を試し、二つの問いに正解すると記録されます。</p>
+<p>全25単元で「模擬練習」を最後まで進めると自動で記録します。第18単元の模擬練習と実ファイルの確認は別の記録です。第19単元は背景のみと背景・音の両方を試し、二つの問いに正解すると記録されます。</p>
 <p>「実操作」は本人の申告とファイル確認を区別します。第7単元は2作品の数値、第18単元はセリフと復元履歴、第19単元は台本と素材を確認します。ファイル確認だけでは、本人の操作手順や班での実習まではわかりません。</p>
-<p>「確認問題」は1単元につき1問です。最後に間違えた単元と「復習に追加」した単元は「復習する」で探せます。正解しても自分で追加した印は残ります。</p>
+<p>「確認問題」は各単元3問です。以前の回答は問1に引き継ぎます。3問とも正解した単元を集計します。「誤答を解き直す」で未解決の問題だけを順に復習できます。「復習する」には誤答のある単元と「復習に追加」した単元が並びます。正解しても自分で追加した印は残ります。</p>
 <p>このブラウザーの同じサイト内で共有します。共用端末では利用後に記録を消してください。作品・入力した文章は進捗に含めません。</p>
 <button id="export">記録をCSVで保存</button>
 <button id="clear">進捗を消去する</button>
