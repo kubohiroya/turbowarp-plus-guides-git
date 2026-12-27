@@ -133,9 +133,8 @@
     const $=id=>document.getElementById(id);
     const units=window.gitUnits;
     const {get,set}=window.gitLearning;
-    const results=r=>[r.quiz,...(r.followup||['',''])];
-    const score=r=>results(r).filter(v=>v==='pass').length;
-    const review=r=>r.flag||results(r).includes('retry');
+    const {results,score,review}=gitStudy;
+    const quizFor=u=>[questions[u.unit],...followups[u.unit]];
     const mistakes=()=>units.flatMap(u=>results(get(u.n)).flatMap((v,i)=>v==='retry'?[{u,i}]:[]));
     function firstQuestion(r) {
         const answers=results(r);
@@ -143,7 +142,7 @@
     }
     const order=new Map();
     let questionIndex;
-    const requested=()=>Number(location.hash.match(/^#lesson-(\d+)$/)?.[1]);
+    const requested=()=>Number(location.hash.match(/^#lesson-(\d+)(?:-q[123])?$/)?.[1]);
     let current = units.find(u=>u.n===requested()) || units.find(u=>review(get(u.n))) ||
         units.find(u=>results(get(u.n)).includes('')) || units[0];
     const parts={'local.html':'前編','github.html':'後編','applied.html':'応用編'};
@@ -156,6 +155,7 @@
         });
     }
     function rows() {
+        gitStudy.paint($('advice'),quizFor);
         const records=units.map(u=>get(u.n));
         const counts=[['閲覧',records.filter(r=>r.view).length,units.length],
             ['模擬練習',records.filter(r=>r.sim).length,units.length],
@@ -214,7 +214,7 @@
         $('evidence').textContent=(r.sim?'模擬練習は完了。':'模擬練習は未完了。')+
             (r.task==='files'?'実操作はファイルから結果を確認済み。':r.task?'実操作は自己申告で記録済み。':'教材を読んだだけでは実操作は記録されません。手元で試したら自分でも記録できます。');
         questionIndex=index;
-        const bank=[questions[u.unit],...followups[u.unit]];
+        const bank=quizFor(u);
         const [q,right,wrong,why]=bank[index];
         const answers=results(r);
         $('score').textContent=score(r)+' / 3 正解';
@@ -338,7 +338,15 @@
     };
     window.addEventListener('git-learning-change',update);
     window.addEventListener('pageshow',e=>{if(e.persisted)update();});
-    window.addEventListener('hashchange',()=>choose(units.find(u=>u.n===requested())||current));
+    function followLink(){
+        const unit=units.find(u=>u.n===requested());
+        if (!unit) return;
+        const q=location.hash.match(/-q([123])$/);
+        $('part').value=$('filter').value='all';
+        choose(unit);
+        if (q) openQuestion(Number(q[1])-1,true);
+    }
+    window.addEventListener('hashchange',followLink);
     update();
-    if(requested()) choose(current);
+    if(requested()) followLink();
 })();

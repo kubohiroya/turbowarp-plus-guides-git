@@ -42,6 +42,9 @@ window.gitLearning = (() => {
         if(!valid(n))return;
         const row = {...get(n),...patch};
         memory[n]=row;
+        persist();
+    }
+    function persist() {
         try {
             if(!temporary){
                 cached=JSON.stringify(memory);
@@ -50,6 +53,15 @@ window.gitLearning = (() => {
         }
         catch { temporary=true; }
         refresh();
+    }
+    // Workshop snapshots contain fixed choices and commit indexes only.
+    function workshop(mode) {
+        return storage().workshop?.[mode] || {};
+    }
+    function saveWorkshop(mode, state, passed) {
+        const data=storage();
+        data.workshop={...data.workshop,[mode]:{state,passed:passed || workshop(mode).passed===true}};
+        persist();
     }
     function enter(n) {
         if(!valid(n))return;
@@ -83,6 +95,6 @@ window.gitLearning = (() => {
         }
     });
     target();
-    return {get,set,enter,clear,temporary:()=>temporary,simulated:n=>set(n,{sim:true}),
+    return {get,set,enter,clear,workshop,saveWorkshop,temporary:()=>temporary,simulated:n=>set(n,{sim:true}),
         files:n=>set(n,{task:'files'})};
 })();

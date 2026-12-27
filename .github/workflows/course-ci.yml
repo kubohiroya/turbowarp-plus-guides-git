@@ -64,3 +64,4 @@ jobs:
       - run: node test/course-progress.browser.mjs
       - run: node test/simulator-nav.browser.mjs
       - run: node test/quiz.browser.mjs
+      - run: node test/workshop.browser.mjs

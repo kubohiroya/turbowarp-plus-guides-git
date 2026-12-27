@@ -73,9 +73,11 @@ ${home ? `<section class="sim-intro" aria-labelledby="sim-heading">
 <p>初めての保存から仲間との共同制作まで、全25単元をブラウザーで練習できます。GitHub のアカウントも、練習相手もいりません。</p>
 <p>共有先も仲間の手元も画面の中で再現します。本物の作品や Git の履歴は変わりません。作品を残したり、仲間に届けたりするときは実際の Git を使いましょう。</p></div>
 <div><a href="${base}practice-lab.html#start">第1単元から練習する →</a>
+<a href="${base}workshop.html#free">履歴の自由操作</a>
+<a href="${base}workshop.html#branch">総合演習に挑戦</a>
 <a href="${base}practice-guide.html#simulator">使い方と実習との違い</a></div></section>` :
 `<p class="sim-note">一人で試すなら、各単元の「シミュレーター」へ。<a href="${base}practice-guide.html#simulator">練習と実習の違い</a></p>`}
-<nav class="tools" aria-label="学習の手引き"><a href="${base}practice-guide.html#prerequisites">受講前の確認</a><a href="${base}glossary.html">用語索引</a><a href="${base}learning-path.html">発展学習</a><a href="${base}progress.html" data-learning>学習の進み具合</a></nav>
+<nav class="tools" aria-label="学習の手引き"><a href="${base}practice-guide.html#prerequisites">受講前の確認</a><a href="${base}glossary.html">用語索引</a><a href="${base}learning-path.html">発展学習</a><a href="${base}progress.html" data-learning>学習の進み具合</a>${home ? `<a href="${base}report.html">学習成果レポート</a>` : ''}</nav>
 </header>
 ${content}
 <footer>Hiroya Kubo · Kamishibai App ${version}</footer></main>${scripts}</body></html>\n`;

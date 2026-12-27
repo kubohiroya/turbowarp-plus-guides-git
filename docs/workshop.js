@@ -1,0 +1,225 @@
+// SPDX-License-Identifier: MPL-2.0
+(() => {
+    const {tasks,start,label,apply,mergePlan,tip,dirty,achieved}=gitWorkshop;
+    const $=id=>document.getElementById(id);
+    const name=i=>i===0?'main':'試作'+i;
+    const summary=n=>'星'+n.stars+'個・間隔'+n.space;
+    const undo=[], redo=[];
+    let mode, s, other, pending;
+    const fields={stars:'星の数',space:'間隔'};
+    for (let n=2;n<=10;n++) $('stars').add(new Option(n+'個',n));
+    for (let n=30;n<=70;n+=10) $('space').add(new Option(n,n));
+    const notice=(message,error=false)=>{
+        $('notice').textContent=message;
+        $('notice').classList.toggle('error',error);
+        $('notice').classList.remove('quiet');
+    };
+    function graph(added) {
+        const tracks=$('tracks');
+        const compact=matchMedia('(max-width:480px)').matches;
+        const gap=compact?58:87, margin=compact?40:64;
+        const width=margin*2+(s.nodes.length-1)*gap, height=24+s.refs.length*88;
+        const x=i=>margin+i*gap, y=j=>56+j*88;
+        const ns='http://www.w3.org/2000/svg';
+        const svg=document.createElementNS(ns,'svg');
+        svg.setAttribute('width',width);
+        svg.setAttribute('height',height);
+        svg.setAttribute('aria-hidden','true');
+        tracks.style.width=width+'px';
+        tracks.style.height=height+'px';
+        tracks.replaceChildren(svg);
+        const palette=['#6552ca','#088373','#cc5d17','#386fbf','#b73579'];
+        s.nodes.forEach((node,i)=>{
+            const top=y(node.branch), color=palette[node.branch%palette.length];
+            for (const parent of node.parents) {
+                const bottom=y(s.nodes[parent].branch);
+                const edge=document.createElementNS(ns,'path');
+                edge.setAttribute('d',`M${x(parent)} ${bottom} C${x(parent)+gap*.55} ${bottom} ${x(i)-gap*.55} ${top} ${x(i)} ${top}`);
+                edge.setAttribute('stroke',color);
+                if (added===i) edge.classList.add('new');
+                svg.append(edge);
+            }
+            const b=document.createElement('button');
+            b.type='button';
+            b.textContent=label(i);
+            b.className='dot'+(added===i?' new':'');
+            b.style.cssText=`left:${x(i)}px;top:${top}px;--dot:${color}`;
+            const refs=s.refs.flatMap((id,j)=>id===i?[(j===s.branch?'HEAD → ':'')+name(j)]:[]);
+            b.title=[label(i),...refs,summary(node)].join('　');
+            b.setAttribute('aria-label',b.title);
+            b.setAttribute('aria-pressed',String(i===s.selected));
+            const caption=document.createElement('span');
+            caption.className='caption';
+            caption.textContent=i===tip(s)?'HEAD':node.kind;
+            b.append(caption);
+            if (refs.length) {
+                const tag=document.createElement('span');
+                tag.className='tag';
+                tag.textContent=name(i===tip(s)?s.branch:s.refs.indexOf(i))+(refs.length>1?' +'+(refs.length-1):'');
+                b.append(tag);
+            }
+            b.onclick=()=>{
+                s.selected=i;
+                inspect();
+                notice('表示する記録を選びました。手元の作品は変わりません。');
+            };
+            tracks.append(b);
+        });
+        const view=$('graph'), here=x(s.selected);
+        if (here>view.scrollLeft+view.clientWidth-44 || here<view.scrollLeft+44) view.scrollLeft=here-view.clientWidth/2;
+        view.scrollTop=y(s.nodes[s.selected].branch)-view.clientHeight/2;
+    }
+    function inspect() {
+        const node=s.nodes[s.selected];
+        [...$('tracks').querySelectorAll('button')].forEach((el,i)=>el.setAttribute('aria-pressed',String(i===s.selected)));
+        $('selection').textContent=label(s.selected)+'　'+summary(node);
+        const refs=s.refs.flatMap((id,i)=>id===s.selected?[name(i)]:[]);
+        $('comparison').textContent=[
+            node.parents.length?'親の記録 '+node.parents.map(label).join(' と '):'最初の記録',
+            node.from!==undefined?label(node.from)+' から復元':'',
+            refs.length?'枝の先端 '+refs.join('、'):'',
+            ...Object.keys(fields).filter(k=>s.draft[k]!==node[k]).map(k=>fields[k]+'が手元と違います')
+        ].filter(Boolean).join(' ／ ');
+    }
+    function preview() {
+        const {stars,space}=s.draft;
+        $('stars').value=stars;
+        $('space').value=space;
+        const step=space*.46;
+        $('sky').innerHTML='<path d="M0 122 Q90 71 184 121 T348 102 V148 H0Z" fill="#5750ad"/><path d="M0 120 Q50 155 185 121 T348 122 V148 H0Z" fill="#8c83e4"/>'+
+            Array.from({length:stars},(_,i)=>`<path fill="#ffda62" transform="translate(${170+(i-(stars-1)/2)*step} ${63-15*Math.sin(i*1.35)})" d="M0 -10 L3 -3 10 -3 5 2 6 9 0 5 -6 9 -5 2 -10 -3 -3 -3Z"/>`).join('');
+        $('sky').setAttribute('aria-label',summary(s.draft));
+        $('badge').textContent=dirty(s)?'未記録':'記録済み';
+        $('badge').className=dirty(s)?'changed':'';
+        $('discard').disabled=!dirty(s);
+        const base=s.nodes[tip(s)];
+        $('changes').textContent=dirty(s)?Object.keys(fields).filter(k=>base[k]!==s.draft[k])
+            .map(k=>fields[k]+'　'+base[k]+' → '+s.draft[k]).join(' ／ '):'記録 '+label(tip(s))+' と同じです。';
+    }
+    function render(added) {
+        $('undo').disabled=!undo.length;
+        $('redo').disabled=!redo.length;
+        $('storage').textContent=gitLearning.temporary()?'保存できないため、この画面だけで練習できます。':'練習ごとにこのブラウザーに保存します。';
+        $('win').textContent=gitLearning.workshop(mode).passed?'✓ 達成済み':'';
+        for (const a of document.querySelectorAll('.modes a')){
+            const key=a.hash.slice(1);
+            a.textContent=(gitLearning.workshop(key).passed?'✓ ':'')+tasks[key][0];
+            if(key===mode)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+        }
+        $('op-branch').replaceChildren();
+        $('other').replaceChildren();
+        s.refs.forEach((id,i)=>{
+            const text=name(i)+'（'+label(id)+'）';
+            $('op-branch').add(new Option(text,i));
+            if (i!==s.branch) $('other').add(new Option(text,i));
+        });
+        $('op-branch').value=s.branch;
+        if (s.refs[other]===undefined || other===s.branch) other=s.refs.findIndex((_,i)=>i!==s.branch);
+        $('other').disabled=$('op-merge').disabled=other<0;
+        $('other').value=other;
+        $('head').textContent='HEAD → '+name(s.branch);
+        direction();
+        graph(added);
+        inspect();
+        preview();
+    }
+    function direction(){
+        $('direction').textContent=other<0?'記録を選んで新しい枝を作れます。':name(other)+' の変更を '+name(s.branch)+' に取り込みます。';
+    }
+    function load(){
+        mode=Object.hasOwn(tasks,location.hash.slice(1))?location.hash.slice(1):'free';
+        s=gitLearning.workshop(mode).state || start(mode);
+        undo.length=redo.length=0;
+        other=-1;
+        $('conflict').close();
+        $('confirm').close();
+        $('title').textContent=mode==='free'?'星を増やしたり、間隔を変えたりしよう':'総合演習 '+tasks[mode][0];
+        $('goal').textContent=tasks[mode][1];
+        $('check').hidden=mode==='free';
+        render();
+        notice('HEAD は今いる枝を示します。丸を選んで内容を比べよう。');
+        $('notice').classList.add('quiet');
+    }
+    function save(message,added,passed=false){
+        gitLearning.saveWorkshop(mode,s,passed);
+        render(added);
+        notice(message);
+    }
+    function act(op,arg){
+        const next=structuredClone(s);
+        let message;
+        try { message=apply(next,op,arg); }
+        catch (e) {
+            $('op-branch').value=s.branch;
+            notice(e.message,true);
+            return;
+        }
+        undo.push(s);
+        if (undo.length>60) undo.shift();
+        redo.length=0;
+        const added=next.nodes.length>s.nodes.length?tip(next):undefined;
+        s=next;
+        save(message,added);
+    }
+    $('stars').onchange=$('space').onchange=()=>act('edit',{stars:+$('stars').value,space:+$('space').value});
+    $('op-branch').onchange=()=>act('switch',+$('op-branch').value);
+    $('other').onchange=()=>{other=+$('other').value;direction();};
+    $('op-restore').onclick=()=>act('restore');
+    for (const op of ['fork','commit','discard']) $(op).onclick=()=>act(op);
+    $('undo').onclick=()=>{redo.push(s);s=undo.pop();save('一手戻しました。');};
+    $('redo').onclick=()=>{undo.push(s);s=redo.pop();save('一手進めました。');};
+    $('op-merge').onclick=()=>{
+        const plan=mergePlan(s,other);
+        if (dirty(s)||!plan.conflicts?.length) return act('merge',{other});
+        pending=plan.conflicts;
+        $('base').textContent='共通の記録 '+label(plan.base)+' は'+summary(s.nodes[plan.base])+'。残す値を選ぼう。';
+        $('conflict-fields').replaceChildren();
+        for (const k of pending) {
+            const field=document.createElement('fieldset');
+            field.innerHTML='<legend>'+fields[k]+'</legend>';
+            for (const branch of [s.branch,other]) {
+                const value=s.nodes[s.refs[branch]][k];
+                const choice=document.createElement('label');
+                const radio=document.createElement('input');
+                radio.type='radio';
+                radio.name=k;
+                radio.value=value;
+                radio.required=true;
+                choice.append(radio,' '+name(branch)+' の '+value);
+                field.append(choice);
+            }
+            $('conflict-fields').append(field);
+        }
+        $('conflict').showModal();
+    };
+    $('abort').onclick=()=>{
+        $('conflict').close();
+        notice('統合を中止しました。両方の枝が残っています。');
+    };
+    $('conflict').oncancel=()=>notice('統合を中止しました。両方の枝が残っています。');
+    $('resolve').onsubmit=e=>{
+        e.preventDefault();
+        const data=new FormData(e.target);
+        $('conflict').close();
+        act('merge',{other,choices:Object.fromEntries(pending.map(k=>[k,Number(data.get(k))]))});
+    };
+    $('reset').onclick=()=>$('confirm').showModal();
+    $('restart').onclick=()=>{
+        s=start(mode);
+        undo.length=redo.length=0;
+        other=-1;
+        save('この練習の最初の状態に戻しました。');
+    };
+    $('check').onclick=()=>{
+        if (achieved(s,mode)) save('✓ 達成！　'+({branch:'本編を残して別の枝で試せました。',merge:'二つの変更履歴を残して合意した版にできました。',restore:'失敗した記録も残し、前の内容を復元できました。'})[mode],undefined,true);
+        else notice(dirty(s)?'未記録の変更があります。記録した内容で判定します。':({
+            branch:'main は B のままですか？　別の枝が B を引き継ぎ、星8個・間隔50か見てみよう。',
+            merge:'main の履歴に C と D の両方がありますか？　星の数と間隔も確認しよう。',
+            restore:'main に C を残して、以前の版から復元した記録を作ろう。'
+        })[mode],true);
+    };
+    matchMedia('(max-width:480px)').addEventListener('change',()=>{graph();inspect();});
+    window.addEventListener('hashchange',load);
+    window.addEventListener('git-learning-change',load);
+    load();
+})();
