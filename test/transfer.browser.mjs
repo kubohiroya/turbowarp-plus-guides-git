@@ -9,6 +9,10 @@ let file,expected;
 await withCourse(1080,async page=>{
     await page.goto(origin+'remote.html#pair');
     for(const id of ['push','pr','as-moko','request'])await page.click('#'+id);
+    await page.click('#back');
+    await page.goto(origin+'remote.html#predict');
+    await page.check('#answers input[value="1"]');
+    await page.click('#execute');
     // Retain both undo and redo while moving progress to a fresh browser.
     await page.goto(origin+'workshop.html#free');
     await page.selectOption('#stars','9');
@@ -75,6 +79,11 @@ for(const width of [320,390,1080])await withCourse(width,async page=>{
         r=>r.data.workshop.free.timeline.steps[1].selected=100,
         r=>r.data.workshop.free.timeline.first.refs[0]=999,
         r=>r.data.workshop.free.timeline.steps[0].arg.space='bad',
+        r=>r.data.workshop['remote-predict'].state.correct=[6],
+        r=>r.data.workshop['remote-predict'].state.correct=[0,0],
+        r=>r.data.workshop['remote-pair'].timeline.future=[['merge']],
+        r=>r.data.workshop['remote-pair'].timeline.future=null,
+        r=>r.data.workshop['remote-pair'].timeline.future=Array(3000).fill(['fetch']),
         r=>r.data.workshop['remote-pair'].state.push(['deploy']),
         r=>r.data.workshop['remote-pair'].state.push(['actor',3])
     ]){
@@ -112,8 +121,13 @@ for(const width of [320,390,1080])await withCourse(width,async page=>{
     assert.equal(await page.locator('.dot').count(),5);
     assert.equal(await page.inputValue('#stars'),'9');
     await page.goto(origin+'remote.html#pair');
+    assert.equal(await page.textContent('#stage'),'確認待ち');
+    assert.equal(await page.inputValue('#seek'),'3');
+    await page.click('#redo');
     assert.equal(await page.textContent('#stage'),'修正依頼中');
     assert.equal(await page.getAttribute('#as-moko','aria-pressed'),'true');
+    await page.goto(origin+'remote.html#predict');
+    assert.match(await page.textContent('#correct-count'),/1 \/ 6/);
     await page.goto(url);
     await page.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw Error('disabled');}}));
     await page.reload();

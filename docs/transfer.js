@@ -83,13 +83,14 @@
             ensure(r.followup===undefined||(Array.isArray(r.followup)&&r.followup.length===2&&r.followup.every(validAnswer)));
         }
         if(data.workshop!==undefined){
-            ensure(only(data.workshop,[...localModes,...remoteModes]));
+            ensure(only(data.workshop,[...localModes,...remoteModes,'remote-predict']));
             for(const [mode,item] of Object.entries(data.workshop)){
                 ensure(only(item,['state','passed','timeline'])&&typeof item.passed==='boolean'&&Object.hasOwn(item,'state'));
-                if(mode==='predict'){
+                if(mode==='predict'||mode==='remote-predict'){
+                    const questions=mode==='predict'?gitPractice.questions:gitRemotePractice.questions;
                     ensure(item.timeline===undefined&&only(item.state,['correct']));
                     const {correct}=item.state;
-                    ensure(Array.isArray(correct)&&correct.every(i=>integer(i,gitPractice.questions.length))&&
+                    ensure(Array.isArray(correct)&&correct.every(i=>integer(i,questions.length))&&
                         new Set(correct).size===correct.length);
                 }else if(localModes.includes(mode)){
                     if(item.state!==null) validateLocal(mode,item.state);
@@ -98,10 +99,11 @@
                         validateTimeline(mode,item);
                     }
                 }else{
-                    ensure(item.timeline===undefined);
-                    ensure(Array.isArray(item.state)&&item.state.length<=3000);
-                    // Replay only the known operations on a detached model.
-                    gitRemote.replay(mode.slice(7),item.state);
+                    const future=item.timeline===undefined?[]:item.timeline?.future;
+                    ensure(item.timeline===undefined||only(item.timeline,['future']));
+                    ensure(Array.isArray(item.state)&&Array.isArray(future)&&item.state.length+future.length<=3000);
+                    // Check every action, including redo, on a detached model.
+                    gitRemote.replay(mode.slice(7),[...item.state,...future]);
                 }
             }
         }
@@ -115,11 +117,13 @@
             results.filter(v=>v==='pass').length,results.filter(v=>v==='retry').length,
             rows.filter(r=>r.flag).length,d.workshop?.predict?.state?.correct?.length||0,
             d.workshop?.free?.timeline?.steps?.length||0,
-            remoteModes.filter(k=>d.workshop?.[k]?.state?.length).length,tasks.filter(t=>t.passed).length];
+            d.workshop?.['remote-predict']?.state?.correct?.length||0,
+            remoteModes.reduce((n,k)=>n+(d.workshop?.[k]?.state?.length||0)+(d.workshop?.[k]?.timeline?.future?.length||0),0),
+            tasks.filter(t=>t.passed).length];
     }
     function table(){
         const current=counts(snapshot()), file=incoming&&counts(incoming);
-        const names=['閲覧した単元','模擬練習を完了','実操作を記録','正解した問題','再挑戦の問題','手動の復習印','正解済みの予想問題','自由操作の再生手順','共有の練習記録','達成した課題'];
+        const names=['閲覧した単元','模擬練習を完了','実操作を記録','正解した問題','再挑戦の問題','手動の復習印','手元の予想問題の正解数','手元の自由操作の手順数','リモートの予想問題の正解数','リモートの全練習の手順数','達成した課題'];
         $('summary').innerHTML=names.map((label,i)=>`<tr><th scope="row">${label}</th><td>${current[i]}</td><td>${file?file[i]:'―'}</td></tr>`).join('');
     }
     let incoming,before,undo,revision=0;
