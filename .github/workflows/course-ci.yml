@@ -66,3 +66,5 @@ jobs:
       - run: node test/quiz.browser.mjs
       - run: node test/workshop.browser.mjs
       - run: node test/workshop-replay.browser.mjs
+      - run: node test/remote.browser.mjs
+      - run: node test/transfer.browser.mjs

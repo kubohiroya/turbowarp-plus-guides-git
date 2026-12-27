@@ -45,7 +45,7 @@
         const solved=[['misplaced','枝を間違えた'],['extra','余計な変更'],['rescue','一部だけ復旧']];
         $('practice-results').textContent='予想問題 '+answered+' / 6 問正解済み　／　'+solved.map(([key,title])=>
             title+' '+(gitLearning.workshop(key).passed?'✓ 達成':'未達成')).join('　／　');
-        $('achievements').innerHTML=exercises.map(e=>`<a href="workshop.html#${e.mode}">${gitLearning.workshop(e.mode).passed?'✓ 達成':'未達成'}　${e.title}</a>`).join('');
+        $('achievements').innerHTML=exercises.map(e=>`<a href="${gitStudy.exerciseUrl(e)}">${gitLearning.workshop(e.mode).passed?'✓ 達成':'未達成'}　${e.title}</a>`).join('');
         paint($('advice'));
         $('units').innerHTML=gitUnits.map(({title,n},j)=>{
             const r=rows[j];

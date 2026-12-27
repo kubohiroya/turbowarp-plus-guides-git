@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>学習記録の移行｜プラとモコのGit教室</title>
+<link rel="stylesheet" href="guide.css">
+<link rel="stylesheet" href="workshop.css">
+<link rel="stylesheet" href="transfer.css">
+<script defer src="learning.js"></script>
+<script defer src="workshop-model.js"></script>
+<script defer src="workshop-practice.js"></script>
+<script defer src="remote-model.js"></script>
+<script defer src="transfer.js"></script>
+</head>
+<body><turbowarp-plus-header family-only data-guide-family><a href="https://kubohiroya.github.io/turbowarp-plus-packages/" style="display:block;padding:.5rem 1rem;font:600 .92rem/1.6 system-ui,sans-serif">TurboWarp Plus</a></turbowarp-plus-header><script type="module" data-guide-family src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js"></script>
+<main class="studio"><div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="index.html">講座トップ</a></div>
+<div class="mast"><h1>学習記録の移行</h1><div class="jump"><a href="progress.html">学習の進み具合</a><a href="report.html">学習成果レポート</a></div></div>
+<p>端末を替えるときは、今の端末で保存した JSON ファイルを、新しい端末のこの画面で開きます。ファイルはブラウザー内で読み取ります。</p>
+<noscript>移行には JavaScript が必要です。</noscript>
+<div class="steps">
+<section><h2>1　今の端末で保存</h2>
+<p>25単元の進捗、75問の結果、復習印、予想問題の正解記録、実験室の再生手順と達成記録、共同制作の途中経過をまとめます。作品本体やアカウント情報は含みません。</p>
+<button id="download" class="primary">学習記録を保存（JSON）</button>
+</section>
+<section><h2>2　新しい端末で確認</h2>
+<p>自分で保存したファイルを選びます。選んだだけでは記録は変わりません。レポートの HTML や CSV は使えません。</p>
+<label>学習記録のファイル<input type="file" id="file" accept=".json,application/json"></label>
+</section>
+</div>
+<p id="status" role="status"></p>
+<section><h2>記録の確認</h2>
+<table><thead><tr><th>項目</th><th>この端末</th><th>ファイル</th></tr></thead><tbody id="summary"></tbody></table>
+<div id="preview" hidden>
+<h2>3　この端末の記録を置き換える</h2>
+<p>実験室で取り組んだ課題や途中の操作も、ファイルの内容に置き換わります。二つの記録は合算されません。今の記録を残すときは、先に「学習記録を保存」を押してください。</p>
+<label><input type="checkbox" id="agree"> この端末の記録をファイルの内容に置き換えます</label>
+<div class="actions"><button id="cancel">キャンセル</button><button id="apply" class="primary" disabled>取り込む</button></div>
+</div>
+<div id="rollback" hidden><p>このページを離れるか、記録が変わるまでは取り込みを元に戻せます。</p>
+<div class="actions"><button id="undo">取り込みを元に戻す</button><a href="progress.html">学習を再開する →</a></div></div>
+</section>
+<p class="note">共用端末では、移行後に不要なファイルを残さないようにしましょう。記録ファイルには学習結果が入っています。</p>
+</main>
+</body>
+</html>

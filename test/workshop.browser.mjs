@@ -128,6 +128,12 @@ for(const width of [320,390,1080]){
             for (const mode of ['branch','merge','restore']) gitLearning.saveWorkshop(mode,null,true);
         });
         await page.reload();
+        await expect('advice',/一人二役/);
+        assert.equal(await page.locator('#advice a').first().getAttribute('href'),'remote.html#pair');
+        await page.evaluate(()=>{
+            for(const mode of ['pair','wrong','behind','publish']) gitLearning.saveWorkshop('remote-'+mode,[],true);
+        });
+        await page.reload();
         await expect('advice',/自分で課題/);
         await page.goto(origin+'workshop.html#free');
         await page.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw Error('disabled');}}));

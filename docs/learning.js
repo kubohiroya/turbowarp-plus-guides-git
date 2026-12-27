@@ -63,6 +63,20 @@ window.gitLearning = (() => {
         data.workshop={...data.workshop,[mode]:{state,timeline,passed:passed || workshop(mode).passed===true}};
         persist();
     }
+    // Compare the preview with the current progress before replacing the single storage item.
+    function snapshot() {
+        return JSON.parse(JSON.stringify(storage()));
+    }
+    function replace(expected,next) {
+        if (JSON.stringify(storage())!==JSON.stringify(expected)) throw Error('別の画面で記録が変わりました。内容を確認し直してください。');
+        if (temporary) throw Error('この環境では保存できません。');
+        const raw=JSON.stringify(next);
+        try { localStorage.setItem(key,raw); }
+        catch { throw Error('保存できませんでした。端末の空き容量と設定を確認してください。'); }
+        memory=JSON.parse(raw);
+        cached=raw;
+        refresh();
+    }
     function enter(n) {
         if(!valid(n))return;
         active=n;
@@ -95,6 +109,6 @@ window.gitLearning = (() => {
         }
     });
     target();
-    return {get,set,enter,clear,workshop,saveWorkshop,temporary:()=>temporary,simulated:n=>set(n,{sim:true}),
+    return {get,set,enter,clear,workshop,saveWorkshop,snapshot,replace,temporary:()=>temporary,simulated:n=>set(n,{sim:true}),
         files:n=>set(n,{task:'files'})};
 })();
