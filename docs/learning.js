@@ -58,9 +58,9 @@ window.gitLearning = (() => {
     function workshop(mode) {
         return storage().workshop?.[mode] || {};
     }
-    function saveWorkshop(mode, state, passed) {
+    function saveWorkshop(mode, state, passed, timeline) {
         const data=storage();
-        data.workshop={...data.workshop,[mode]:{state,passed:passed || workshop(mode).passed===true}};
+        data.workshop={...data.workshop,[mode]:{state,timeline,passed:passed || workshop(mode).passed===true}};
         persist();
     }
     function enter(n) {

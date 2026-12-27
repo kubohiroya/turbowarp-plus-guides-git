@@ -41,6 +41,10 @@
         $('counts').innerHTML=[['閲覧',r=>r.view],['全問正解',r=>score(r)===3],['模擬練習',r=>r.sim],
             ['実操作・自己申告',r=>r.task==='manual'],['実操作・ファイル確認',r=>r.task==='files']]
             .map(([name,filter])=>meter(name,rows.filter(filter).length,'25')).join('');
+        const answered=gitLearning.workshop('predict').state?.correct?.length||0;
+        const solved=[['misplaced','枝を間違えた'],['extra','余計な変更'],['rescue','一部だけ復旧']];
+        $('practice-results').textContent='予想問題 '+answered+' / 6 問正解済み　／　'+solved.map(([key,title])=>
+            title+' '+(gitLearning.workshop(key).passed?'✓ 達成':'未達成')).join('　／　');
         $('achievements').innerHTML=exercises.map(e=>`<a href="workshop.html#${e.mode}">${gitLearning.workshop(e.mode).passed?'✓ 達成':'未達成'}　${e.title}</a>`).join('');
         paint($('advice'));
         $('units').innerHTML=gitUnits.map(({title,n},j)=>{

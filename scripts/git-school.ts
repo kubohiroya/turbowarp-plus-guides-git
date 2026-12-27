@@ -73,7 +73,9 @@ ${home ? `<section class="sim-intro" aria-labelledby="sim-heading">
 <p>初めての保存から仲間との共同制作まで、全25単元をブラウザーで練習できます。GitHub のアカウントも、練習相手もいりません。</p>
 <p>共有先も仲間の手元も画面の中で再現します。本物の作品や Git の履歴は変わりません。作品を残したり、仲間に届けたりするときは実際の Git を使いましょう。</p></div>
 <div><a href="${base}practice-lab.html#start">第1単元から練習する →</a>
+<a href="${base}workshop.html#predict">操作結果を予想</a>
 <a href="${base}workshop.html#free">履歴の自由操作</a>
+<a href="${base}workshop.html#misplaced">トラブル解決</a>
 <a href="${base}workshop.html#branch">総合演習に挑戦</a>
 <a href="${base}practice-guide.html#simulator">使い方と実習との違い</a></div></section>` :
 `<p class="sim-note">一人で試すなら、各単元の「シミュレーター」へ。<a href="${base}practice-guide.html#simulator">練習と実習の違い</a></p>`}

@@ -8,6 +8,10 @@ window.gitWorkshop = (() => {
     const dirty = s => !same(s.draft,s.nodes[tip(s)]);
     const values = ({stars,space}) => ({stars,space});
     const tasks = {
+        predict: ['結果を予想','実行する前に、どの枝や記録が変わるか考えよう。'],
+        misplaced: ['枝を間違えた','試作用の星9個を main の C に記録してしまった！ C を試作の枝の先端に残し、main には B の内容を復元しよう。'],
+        extra: ['余計な変更','星を8個に増やしたら、間隔も30に変わっていた。間隔は B と同じにして、星の変更だけを main に1回で記録しよう。'],
+        rescue: ['一部だけ復旧','D で星を減らしすぎた。間隔40は残し、星の数だけ C と同じにしよう。D を消さず main に修正版を記録しよう。'],
         free: ['自由操作','好きな順に試そう。丸い記録を選ぶと、その版から枝を作ったり、内容を取り戻したりできます。'],
         branch: ['1　試作','本編 main を B のまま残そう。B から別の枝を伸ばし、星を8個、間隔を50にした版を記録しよう。'],
         merge: ['2　統合','本編の星7個と試作の星8個がぶつかった。班の合意は星8個、間隔50。両方の履歴を main に統合しよう。'],
@@ -29,7 +33,17 @@ window.gitWorkshop = (() => {
             nodes.push({stars:3,space:40,parents:[1],branch:0,kind:'変更'});
             refs[0]=2;
         }
-        return {nodes,refs,branch:0,selected:refs[0],draft:values(nodes[refs[0]])};
+        if (mode==='misplaced') {
+            nodes.push({stars:9,space:50,parents:[1],branch:0,kind:'変更'});
+            refs[0]=2;
+        }
+        if (mode==='rescue') {
+            nodes.push({stars:8,space:50,parents:[1],branch:0,kind:'変更'},
+                {stars:3,space:40,parents:[2],branch:0,kind:'変更'});
+            refs[0]=3;
+        }
+        const draft=mode==='extra'?{stars:8,space:30}:values(nodes[refs[0]]);
+        return {nodes,refs,branch:0,selected:refs[0],draft};
     }
     function ancestors(s,id) {
         const stack=[id], seen=new Set();
@@ -64,7 +78,9 @@ window.gitWorkshop = (() => {
     }
     function append(s,data,kind,parents,from) {
         const id=s.nodes.length;
-        s.nodes.push({...values(data),kind,parents,branch:s.branch,from});
+        const node={...values(data),kind,parents,branch:s.branch};
+        if (from!==undefined) node.from=from;
+        s.nodes.push(node);
         move(s,id);
         return label(id);
     }
@@ -119,6 +135,12 @@ window.gitWorkshop = (() => {
     function achieved(s,mode) {
         if (dirty(s)) return false;
         const main=s.nodes[s.refs[0]];
+        if (mode==='misplaced') return s.refs.slice(1).includes(2) && main.kind==='復元' &&
+            main.from===1 && ancestors(s,s.refs[0]).has(2);
+        if (mode==='extra') return main.kind==='変更' && main.parents[0]===1 &&
+            main.branch===0 && main.stars===8 && main.space===s.nodes[1].space;
+        if (mode==='rescue') return main.stars===s.nodes[2].stars && main.space===s.nodes[3].space &&
+            ancestors(s,s.refs[0]).has(3);
         if (mode==='branch') return s.refs[0]===1 && s.refs.slice(1).some(i=>
             same(s.nodes[i],{stars:8,space:50}) && ancestors(s,i).has(1));
         if (mode==='merge') {

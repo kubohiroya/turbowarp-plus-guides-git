@@ -77,3 +77,37 @@
  .tag {font-size:.7rem!important;bottom:36px}
  .caption {top:36px}
 }
+
+.studio [hidden],.predicting :is(#timeline,#step-buttons,#inspect .actions,.group,#notice,.foot,#live-controls),
+.studio:not(.predicting) #example-state {display:none}
+.troubles {display:flex;flex-wrap:wrap;align-items:center;gap:8px;flex-basis:100%}
+.troubles b {border:0;margin:0;padding:0;color:var(--bad)}
+.troubles a:not([aria-current]) {color:var(--bad)}
+#timeline {background:var(--page);padding:10px 13px;border-radius:12px;margin:0 0 14px}
+#timeline label {margin-left:auto;font-size:.85rem}
+#timeline .row {gap:10px;margin:7px 0 2px}
+#timeline button,#speed {padding:.46em .72em}
+#seek {flex:1;margin:0;accent-color:var(--accent);cursor:pointer;height:26px}
+#position {font-size:.87rem;font-variant-numeric:tabular-nums}
+#action-label,#example-state {font-weight:700;color:var(--link)}
+#future,.studio #verdict.miss {color:var(--bad)}
+#prediction {margin-bottom:14px}
+#prediction fieldset {border:0;padding:0;margin:12px 0}
+#prediction legend {font-weight:bold}
+#prediction #answers {display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+#prediction #answers label {display:flex;gap:8px;align-items:center;margin:0;cursor:pointer;border:2px solid var(--line);
+ border-radius:12px;padding:11px;font-size:.96rem}
+#prediction input {flex:none;accent-color:var(--accent);width:17px;height:17px}
+#answers label:has(input:checked) {border-color:var(--link)!important;background:var(--page)}
+#question-no {color:var(--link)}
+#correct-count,#verdict {font-weight:700;color:var(--good)}
+#outcome .actions {margin-top:12px}
+@media(max-width:650px) {
+ .troubles {gap:5px}
+ .troubles b,.modes b {flex-basis:100%;margin:0;border:0;padding:0}
+ .studio .modes a {padding:7px 9px}
+ #prediction #answers {grid-template-columns:1fr}
+ #timeline label {margin:0}
+ #timeline .actions {gap:5px}
+ #timeline button,#speed {font-size:.81rem}
+}
