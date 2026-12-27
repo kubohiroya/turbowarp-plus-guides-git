@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="progress.css">
 <script defer src="learning.js"></script>
 <script defer src="progress-units.js"></script>
+<script defer src="study.js"></script>
 <script defer src="progress.js"></script>
 </head>
 <body><turbowarp-plus-header family-only data-guide-family><a href="https://kubohiroya.github.io/turbowarp-plus-packages/" style="display:block;padding:.5rem 1rem;font:600 .92rem/1.6 system-ui,sans-serif">TurboWarp Plus</a></turbowarp-plus-header><script type="module" data-guide-family src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js"></script>
@@ -16,6 +17,10 @@
 <noscript>進捗を記録するには JavaScript を有効にしてください。</noscript>
 <p id="storage" role="status"></p>
 <div id="totals"></div>
+<section class="suggestion" aria-labelledby="next-title">
+<h2 id="next-title">次のおすすめ</h2><div id="advice"></div>
+</section>
+<div class="study-links"><a href="workshop.html#free">履歴の自由操作</a><a href="workshop.html#branch">総合演習</a><a href="report.html">学習成果レポート →</a></div>
 <div class="bar">
 <label>表示する編<select id="part"><option value="all">全編</option><option value="local">前編</option><option value="github">後編</option><option value="applied">応用編</option></select></label>
 <label>絞り込み<select id="filter"><option value="all">すべて</option><option value="retry">復習する</option><option value="todo">未回答の問題あり</option><option value="sim">模擬練習が未完了</option><option value="task">実操作が未記録</option></select></label>
@@ -61,7 +66,7 @@
 <p>このブラウザーの同じサイト内で共有します。共用端末では利用後に記録を消してください。作品・入力した文章は進捗に含めません。</p>
 <button id="export">記録をCSVで保存</button>
 <button id="clear">進捗を消去する</button>
-<div id="confirm" hidden><p>全25単元の進捗を消します。元には戻せません。</p><button id="cancel">キャンセル</button> <button id="erase">全単元の進捗を消す</button></div>
+<div id="confirm" hidden><p>全25単元の進捗と自由操作・総合演習の履歴、達成記録を消します。元には戻せません。</p><button id="cancel">キャンセル</button> <button id="erase">全単元の進捗を消す</button></div>
 </details>
 </section>
 </main>

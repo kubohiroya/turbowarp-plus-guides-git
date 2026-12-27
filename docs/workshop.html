@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Git履歴の自由操作と総合演習｜プラとモコのGit教室</title>
+<link rel="stylesheet" href="guide.css">
+<link rel="stylesheet" href="workshop.css">
+<script defer src="learning.js"></script>
+<script defer src="workshop-model.js"></script>
+<script defer src="workshop.js"></script>
+</head>
+<body><turbowarp-plus-header family-only data-guide-family><a href="https://kubohiroya.github.io/turbowarp-plus-packages/" style="display:block;padding:.5rem 1rem;font:600 .92rem/1.6 system-ui,sans-serif">TurboWarp Plus</a></turbowarp-plus-header><script type="module" data-guide-family src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js"></script>
+<main class="studio"><div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="index.html">講座トップ</a></div>
+<div class="mast"><div><h1>Git履歴の実験室</h1>
+<p>「星集め」の模擬練習です。実際のファイルや共有先は変わりません。</p></div>
+<div class="jump"><a href="progress.html">学習の進み具合</a><a href="report.html">学習成果レポート</a></div></div>
+<div class="modes" role="navigation" aria-label="自由操作と総合演習">
+<a id="free" href="#free">自由操作</a><b>総合演習</b>
+<a id="branch" href="#branch">1　試作</a><a id="merge" href="#merge">2　統合</a><a id="restore" href="#restore">3　復旧</a>
+</div>
+<noscript>練習には JavaScript が必要です。</noscript>
+<div class="mission"><img src="talk-lessons/assets/moko-think.svg" alt="モコ" width="64" height="64">
+<div><strong id="title"></strong><p id="goal"></p><span id="win"></span></div>
+<button id="check" class="primary">結果を判定</button></div>
+<div class="workspace">
+<section class="history">
+<div class="row"><h2>履歴グラフ</h2><div class="actions"><button id="undo">↶ 一手戻す</button><button id="redo">↷ やり直す</button></div></div>
+<div id="graph" aria-label="左から右へ新しくなる履歴" tabindex="0"><div id="tracks"></div></div>
+<div id="inspect"><strong id="selection"></strong><p id="comparison"></p>
+<div class="actions"><button id="fork">ここから枝を作る</button><button id="op-restore">この版の内容を復元</button></div></div>
+<div class="group">
+<h2>枝を操作する</h2>
+<div class="actions"><label>作業中の枝 <select id="op-branch"></select></label><span id="head"></span></div>
+<div class="actions"><label>取り込む枝 <select id="other"></select></label><button id="op-merge">統合する</button></div>
+<p id="direction"></p>
+</div>
+</section>
+<section class="work">
+<div class="row"><h2>手元の作品</h2><strong id="badge"></strong></div>
+<svg id="sky" viewBox="0 0 340 148" aria-label="星の並びのプレビュー" role="img"></svg>
+<div class="params"><label>星の数<select id="stars"></select></label><label>星の間隔<select id="space"></select></label></div>
+<p id="changes"></p>
+<button class="primary wide" id="commit">変更をコミット</button>
+<button class="wide" id="discard">手元の変更を取り消す</button>
+<details><summary>何から試せばいい？</summary>
+<p>まず星の数を変えてコミットしよう。古い丸を選んでも、手元の作品は変わらないよ。「ここから枝を作る」でその版から別の試作を始められるよ。</p>
+<p>統合するときは、作業中の枝が受け取る側。復元するときは、選んだ版と同じ内容の記録を作業中の枝に追加するよ。</p>
+<a href="history-lab.html#branch">第8単元から手順を練習する</a></details>
+</section>
+</div>
+<div id="notice" role="status" aria-live="polite"></div>
+<div class="row foot"><span id="storage"></span><button id="reset">この練習を初めから</button></div>
+<dialog id="conflict" aria-labelledby="conflict-title"><form id="resolve">
+<h2 id="conflict-title">同じところを変えたので競合しました</h2>
+<p id="base"></p><div id="conflict-fields"></div>
+<div class="actions"><button type="button" id="abort">統合を中止</button><button class="primary">選んだ内容で統合</button></div>
+</form></dialog>
+<dialog id="confirm" aria-labelledby="reset-title"><h2 id="reset-title">この練習を初めからやり直す？</h2>
+<p>この画面の履歴と手元の変更を消します。達成記録とほかの練習は残ります。</p>
+<form method="dialog" class="actions"><button>キャンセル</button><button id="restart" class="primary">初めから</button></form></dialog>
+</main>
+</body>
+</html>
