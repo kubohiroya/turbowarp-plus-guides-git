@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: MPL-2.0 */
 [hidden] { display:none !important }
 main, main * { box-sizing:border-box; min-width:0 }
-main { max-width:1030px; overflow-wrap:anywhere }
+main { max-width:1760px; overflow-wrap:anywhere }
 main h1 { margin:.32em 0 .55em }
 main h2 { font-size:clamp(1.3rem,3.6vw,1.75rem); margin:4px 0 8px; line-height:1.45 }
 main h3 { font-size:1.05rem; margin:14px 0 6px }

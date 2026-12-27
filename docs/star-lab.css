@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: MPL-2.0 */
-main { max-width: 760px; overflow-wrap: anywhere; }
+main { max-width:1760px; overflow-wrap: anywhere; }
 h1 { font-size: clamp(1.45rem,4vw,2.1rem); margin-top: .5em; }
 main > p { margin: .4rem 0 1rem; }
 #prompt,#feedback,.strip { display: flex; align-items: center; gap: .7rem; }

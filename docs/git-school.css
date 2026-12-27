@@ -14,7 +14,7 @@
     .part-2 {--accent:#84e8d6;--wash:#154745}
 }
 body.school {margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 system-ui,sans-serif}
-.school main {max-width:1080px;margin:auto;padding:16px clamp(16px,4vw,44px) 30px;overflow-wrap:anywhere}
+.school main {max-width:1760px;margin:auto;padding:16px clamp(16px,4vw,44px) 30px;overflow-wrap:anywhere}
 .school main * {box-sizing:border-box}
 .school a {color:var(--accent);text-underline-offset:.22em}
 .school :focus-visible {outline:3px solid var(--accent);outline-offset:4px}

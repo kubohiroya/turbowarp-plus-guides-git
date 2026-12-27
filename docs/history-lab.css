@@ -2,7 +2,7 @@
 main {
     --violet:#5146c7; --accent:#4941b3; --teal:#057363; --tint:#eeebff; --mint:#dcf7f0;
     --board:#f8faff; --dot:#dbe2f5; --warn:#963c16; --soft:#fff0de;
-    max-width:1140px; padding:clamp(12px,3vw,32px); line-height:1.58;
+    max-width:1760px; padding:clamp(12px,3vw,32px); line-height:1.58;
 }
 @media(prefers-color-scheme:dark) {
     main { --accent:#c1baff; --teal:#77e9cb; --tint:#393762; --mint:#164b4e; --board:#18243e;
