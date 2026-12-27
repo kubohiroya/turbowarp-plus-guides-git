@@ -61,6 +61,11 @@ try {
         await wait('#missing p','画像は戻らない');
         await click('#rights button:nth-child(1)');
         await wait('#rights p','✓');
+        const progress = n=>page.evaluate(n=>gitLearning.get(n),n);
+        assert.equal((await progress(19)).sim,false);
+        await click('#missing button:nth-child(2)');
+        assert.equal((await progress(19)).sim,true);
+        assert.equal((await progress(19)).task,'');
         await page.fill('#memo','波の音');
         await click('nav a[href="#review"]');
         await choose(2);
@@ -82,6 +87,7 @@ try {
         await wait('#feedback','もう一度');
         await choose(1);
         await wait('#review-task','レビュー完了');
+        assert.equal((await progress(22)).sim,true);
         assert.equal(await page.locator('#progress .done').count(),3);
         const downloading = page.waitForEvent('download');
         await click('#save-note');
@@ -95,6 +101,7 @@ try {
         await click('#drop summary');
         await page.setInputFiles('#json',join(dir,source));
         await result('台本のみ');
+        assert.equal((await progress(18)).task,'');
         await fit();
         if (width === 1050) {
             const session = await page.context().newCDPSession(page);
@@ -120,11 +127,13 @@ try {
             await check('書き戻すだけ');
             commit('手で書き直した');
             await check('復元した記録が見つかりません');
+            assert.equal((await progress(18)).task,'');
             git('switch','-qc','restored','HEAD^');
             await writeFile(join(dir,source),bytes[record]);
             commit('Restore project from '+start);
             git('branch','-M','main');
             await check('A → B → 復元');
+            assert.equal((await progress(18)).task,'files');
             await click('nav a[href="#media"]');
             await page.locator('#media').waitFor();
             assert.equal(await page.inputValue('#memo'),'波の音');
@@ -132,8 +141,10 @@ try {
             await save(beach);
             await drop();
             await result('背景だけ替わりました');
+            assert.equal((await progress(19)).task,'');
             await save(text=>beach(text).replace('sound: Gong','sound: Ocean Wave'));
             await check('背景と音が替わり');
+            assert.equal((await progress(19)).task,'files');
             const file = await page.evaluate(()=>storyFixture.media.Beach1.file);
             await writeFile(join(dir,'assets',file),'wrong');
             await check('Beach1 のファイル');

@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: MPL-2.0 */
 main.sim { max-width:1080px; line-height:1.65; --good:#076654; --warn:#9d4415; --shadow:0 5px 20px #253b7c0a }
 .sim h1 { margin-bottom:4px; font-size:clamp(1.55rem,4vw,2.25rem) }
-.sim nav { margin:16px 0 8px; box-shadow:var(--shadow) }
+.sim nav { grid-template-columns:repeat(5,1fr); margin:16px 0 8px; box-shadow:var(--shadow) }
 .sim nav a { scroll-margin-top:390px; display:flex; justify-content:center; gap:8px }
 .sim nav span { font:700 .9em ui-monospace,monospace; opacity:.86 }
 .sim section { box-shadow:var(--shadow) }
@@ -53,6 +53,7 @@ main.sim { max-width:1080px; line-height:1.65; --good:#076654; --warn:#9d4415; -
 }
 @media(max-width:720px) {
   #desk { grid-template-columns:1fr }
+  .sim nav { grid-template-columns:repeat(3,1fr) }
   .sim nav a { flex-direction:column; gap:3px; font-size:.94em }
   .sim section { padding:14px }
   #steps li { font-size:.79rem }

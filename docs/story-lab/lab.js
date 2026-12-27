@@ -7,8 +7,14 @@
     ending.src = asset('Ocean Wave');
     audio.onplay = () => ending.pause();
     ending.onplay = () => audio.pause();
+    const mediaSteps = new Set();
+    function mediaDone(step) {
+        mediaSteps.add(step);
+        if(mediaSteps.size===4)gitLearning.simulated(19);
+    }
     function compare() {
         const beach = stage.value === 'Beach1', wave = sound.value === 'Ocean Wave';
+        if(beach) mediaDone(wave?'both':'background');
         el('backdrop').src = asset(stage.value);
         el('backdrop').alt = beach ? '浜辺から始まる' : '竜宮城から始まる';
         if (audio.getAttribute('src') !== asset(sound.value)) audio.src = asset(sound.value);
@@ -51,6 +57,7 @@
         const status = document.createElement('p');
         status.setAttribute('role','status');
         choices(id,prompt,answers,i => {
+            if(i===correct)mediaDone(id);
             status.textContent = (i === correct ? '✓ ' : '') + tips[i];
         });
         el(id).append(status);
@@ -90,7 +97,9 @@
         root = directory;
         el('again').hidden = !root;
         el('result').textContent = '練習作品を確認しています…';
-        const message = await practiceCheck(mode,directory,file);
+        let verified=false;
+        const message = await practiceCheck(mode,directory,file,()=>{verified=true;});
+        if (request===token && verified) gitLearning.files(mode==='lines'?18:19);
         if (request === token) el('result').textContent = message;
     }
     el('again').onclick = () => inspect(root);
@@ -175,6 +184,7 @@
                     review(3);
                 });
         } else {
+            gitLearning.simulated(gitLearning.fromLink([13,14,22],22));
             el('review-task').textContent = '✓ レビュー完了　絵とセリフの食い違いを伝え、作者が絵を変更。修正版の上演で約束を守る結末を確認しました。';
             feedback('差分では変更した場所、上演では見え方を確認できたね。実際の共同作業でも、直ったことを確かめてから返事をしよう。');
         }
@@ -195,6 +205,7 @@
         if (mode) memos[mode] = el('memo').value;
         const hash = location.hash.slice(1);
         mode = ['lines','review'].includes(hash) ? hash : 'media';
+        gitLearning.enter(mode==='lines'?18:mode==='media'?19:gitLearning.fromLink([13,14,22],22));
         el('memo').value = memos[mode] || '';
         el('question').textContent = prompts[mode];
         for (const link of document.querySelectorAll('main nav a')) {

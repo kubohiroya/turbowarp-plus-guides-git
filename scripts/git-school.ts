@@ -58,7 +58,7 @@ export function school(routes: Route[], talk: boolean, scripts: string, version:
         return `<!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${home ? '' : parts[current].label + '　' + title + ' ｜ '}${talk ? '会話と解説 ｜ ' : ''}${name}</title>
-<link rel="stylesheet" href="${base}git-school.css">${talk && !home ? '<link rel="stylesheet" href="assets/git-diagram.css"><script defer src="../conversation.js"></script>' : ''}</head>
+<link rel="stylesheet" href="${base}git-school.css"><script defer src="${base}learning.js"></script>${talk && !home ? '<link rel="stylesheet" href="assets/git-diagram.css"><script defer src="../conversation.js"></script>' : ''}</head>
 <body class="school ${home ? 'portal':'part-'+current}"><main>
 <header class="school-head">
 <div class="hero">
@@ -68,7 +68,7 @@ export function school(routes: Route[], talk: boolean, scripts: string, version:
 <img src="${assets}moko-${home?'celebrate':'think'}.svg" width="328" height="300" alt="モコ">
 </div>
 ${nav}
-<nav class="tools" aria-label="学習の手引き"><a href="${base}practice-guide.html#prerequisites">受講前の確認</a><a href="${base}glossary.html">用語索引</a><a href="${base}learning-path.html">発展学習</a></nav>
+<nav class="tools" aria-label="学習の手引き"><a href="${base}practice-guide.html#prerequisites">受講前の確認</a><a href="${base}glossary.html">用語索引</a><a href="${base}learning-path.html">発展学習</a><a href="${base}progress.html" data-learning>学習の進み具合</a></nav>
 </header>
 ${content}
 <footer>Hiroya Kubo · Kamishibai App ${version}</footer></main>${scripts}</body></html>\n`;

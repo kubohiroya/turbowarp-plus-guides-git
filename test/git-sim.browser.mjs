@@ -28,9 +28,9 @@ try {
         for (const file of ['talk-lessons/applied.html','applied.html']) {
             await page.goto(new URL('../docs/'+file,import.meta.url).href);
             assert.deepEqual(await page.locator('.git-simulator').evaluateAll(links=>links.map(a=>a.hash)),
-                ['#conflict','#checks','#release']);
+                ['#home','#issues','#conflict','#checks','#release']);
         }
-        await page.locator('.git-simulator').first().click();
+        await page.locator('.git-simulator[href$="#conflict"]').click();
         await click('merge-b');
         await check('feedback','先に');
         await click('merge-a','merge-b','abort');

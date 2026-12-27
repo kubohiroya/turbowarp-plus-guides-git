@@ -70,7 +70,7 @@ const practiceCheck = (() => {
         }
         throw new Error('Missing project');
     }
-    async function history(root, current) {
+    async function history(root, current, verified) {
         const notRecorded = 'Bの記録を確認できません。練習用の開始版Aからセリフだけを変え、理由を書いてコミットしよう。';
         const unavailable = '履歴は判定できません。ZIPを展開した main の練習フォルダーを使ってね。履歴を圧縮した場合は対象外です。';
         try {
@@ -90,13 +90,14 @@ const practiceCheck = (() => {
                 'Bが最新です。セリフを書き戻すだけでは復元の記録は残りません。未記録の変更を確認しよう。';
             if (tip.tree !== a.tree || tip.message !== 'Restore project from ' + start)
                 return 'Bのあとに開始版Aを復元した記録が見つかりません。手で書き直した記録と、履歴からの復元は区別します。';
+            if(current === text) verified();
             return current === text ? '✓ A → B → 復元を確認。Bを残して、Aと同じ内容の版が増えました。乙姫と浦島のやりとりを上演してみよう。' :
                 'Aの復元記録はありますが、作業中のセリフが違います。保存先と最新の差分を確認しよう。';
         } catch {
             return unavailable;
         }
     }
-    async function check(mode, root, file) {
+    async function check(mode, root, file, verified=()=>{}) {
         let current;
         try {
             if (file) requireValue(file.size <= 256000);
@@ -115,6 +116,7 @@ const practiceCheck = (() => {
                     }
                 }
             }
+            if(root && current===wave) verified();
             const status = current === text ? '開始版です。まず welcome の背景だけ替えてみよう。' :
                 current === beach ? '✓ 背景だけ替わりました。Gong を聞いてから音も替えよう。' :
                 current === wave ? '✓ 背景と音が替わり、ending は元のままです。場面が変わる合図は分かるかな？' :
@@ -123,7 +125,7 @@ const practiceCheck = (() => {
         }
         if (current !== text && current !== changed) return '練習の台本と違います。welcome の Princess.say だけを変更し、句読点やほかの行も確かめよう。';
         return (current === text ? 'Aのセリフです。' : '✓ Bのセリフです。ほかの台本は同じです。') +
-            (root ? await history(root,current) : ' 台本のみ確認。コミットと復元はフォルダーを選ぶと判定できます。');
+            (root ? await history(root,current,verified) : ' 台本のみ確認。コミットと復元はフォルダーを選ぶと判定できます。');
     }
     return check;
 })();

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>学習の進み具合｜プラとモコのGit教室</title>
+<link rel="stylesheet" href="guide.css">
+<link rel="stylesheet" href="progress.css">
+<script defer src="learning.js"></script>
+<script defer src="progress-units.js"></script>
+<script defer src="progress.js"></script>
+</head>
+<body><turbowarp-plus-header family-only data-guide-family><a href="https://kubohiroya.github.io/turbowarp-plus-packages/" style="display:block;padding:.5rem 1rem;font:600 .92rem/1.6 system-ui,sans-serif">TurboWarp Plus</a></turbowarp-plus-header><script type="module" data-guide-family src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js"></script>
+<main><div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="index.html">講座トップ</a></div>
+<div class="lead"><div><h1>学習の進み具合</h1><p>全25単元の中から、次に確かめたいことを選ぼう。</p></div><img src="talk-lessons/assets/moko-celebrate.svg" alt="モコ"></div>
+<noscript>進捗を記録するには JavaScript を有効にしてください。</noscript>
+<p id="storage" role="status"></p>
+<div id="totals"></div>
+<div class="bar">
+<label>表示する編<select id="part"><option value="all">全編</option><option value="local">前編</option><option value="github">後編</option><option value="applied">応用編</option></select></label>
+<label>絞り込み<select id="filter"><option value="all">すべて</option><option value="retry">復習する</option><option value="todo">確認問題が未回答</option><option value="sim">模擬練習が未完了</option><option value="task">実操作が未記録</option></select></label>
+<button id="next">次の復習へ</button>
+</div>
+<div class="columns">
+<section class="focus" aria-labelledby="lesson-title">
+<div id="num"></div>
+<h2 id="lesson-title" tabindex="-1"></h2>
+<div id="links"></div>
+<div class="flags">
+<label><input type="checkbox" id="view"> 閲覧した</label>
+<label><input type="checkbox" id="task"> 実操作を行った</label>
+<label><input type="checkbox" id="flag"> 復習に追加</label>
+</div>
+<p class="muted" id="evidence"></p>
+<div class="quiz">
+<h3>理解度を確認</h3>
+<p id="question"></p>
+<div id="answers"></div>
+<p id="feedback" role="status"></p>
+<button id="again" hidden>もう一度解く</button>
+</div>
+<p id="action-status" role="status"></p>
+<button id="continue">次の単元へ</button>
+</section>
+<section class="list" aria-label="単元一覧">
+<h2 id="count"></h2>
+<p id="legend" class="muted">閲覧 ／ 模擬練習 ／ 実操作 ／ 確認問題</p>
+<div id="rows"></div>
+</section>
+</div>
+<section class="settings">
+<details><summary>記録の見方と管理</summary>
+<p>「閲覧」は単元への直接移動や教材のリンク操作、練習画面の表示で記録します。スクロールして読んだ場合は「閲覧した」にチェックを入れられます。</p>
+<p>「模擬練習」は対応する練習の完了時に自動で記録します。共通の練習では入口の単元だけに記録します。第19単元は背景のみと背景・音の両方を試し、二つの問いに正解すると記録されます。</p>
+<p>「実操作」は本人の申告とファイル確認を区別します。第7単元は2作品の数値、第18単元はセリフと復元履歴、第19単元は台本と素材を確認します。ファイル確認だけでは、本人の操作手順や班での実習まではわかりません。</p>
+<p>「確認問題」は1単元につき1問です。最後に間違えた単元と「復習に追加」した単元は「復習する」で探せます。正解しても自分で追加した印は残ります。</p>
+<p>このブラウザーの同じサイト内で共有します。共用端末では利用後に記録を消してください。作品・入力した文章は進捗に含めません。</p>
+<button id="export">記録をCSVで保存</button>
+<button id="clear">進捗を消去する</button>
+<div id="confirm" hidden><p>全25単元の進捗を消します。元には戻せません。</p><button id="cancel">キャンセル</button> <button id="erase">全単元の進捗を消す</button></div>
+</details>
+</section>
+</main>
+</body>
+</html>

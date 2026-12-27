@@ -72,19 +72,26 @@ export function unitDiagrams(unit: string) {
 
 type LessonLink = {id: string; project: string; href: string};
 
-export function practiceLink(n: number, prefix = '') {
-    if (n >= 23 && n <= 25) {
-        const [page, title] = [['conflict', '競合解消'], ['checks', '自動検査'], ['release', '公開・復帰']][n - 23]!;
-        return `<a class="git-simulator" href="${prefix}git-sim.html#${page}">${title}を模擬練習する</a>`;
-    }
+export function exercise(n: number) {
+    const sim = new Map([
+        [17, ['home', 'リポジトリ複製']], [20, ['issues', 'Issue作成・分担']],
+        [23, ['conflict', '競合解消']], [24, ['checks', '自動検査']], [25, ['release', '公開・復帰']]
+    ]).get(n);
+    if (sim) return {style:'git-simulator', url:'git-sim.html#' + sim[0], label:sim[1] + 'を模擬練習する'};
+    const query = [3, 5, 6, 13, 14].includes(n) ? '?unit=' + n : '';
     const story = n === 19 ? ['media', '背景と音を比べる'] :
         n === 18 ? ['lines', 'セリフの変更と復元を確かめる'] :
         [13, 14, 22].includes(n) ? ['review', 'レビューをひとりで試す'] : null;
-    if (story) return `<a class="story-practice" href="${prefix}story-lab.html#${story[0]}">玉手箱の約束で${story[1]}</a>`;
-    if (n < 2 || n > 7) return '';
+    if (story) return {style:'story-practice', url:'story-lab.html' + query + '#' + story[0], label:'玉手箱の約束で' + story[1]};
+    if (n < 2 || n > 7) return null;
     const [step, label] = n === 2 ? ['save', '保存先を選ぶ'] :
         n <= 4 ? ['commit', '差分を見て記録する'] : ['restore', '履歴から復元する'];
-    return `<a class="git-practice" href="${prefix}star-lab.html#${step}">模擬練習で${label}</a>`;
+    return {style:'git-practice', url:'star-lab.html' + query + '#' + step, label:'模擬練習で' + label};
+}
+
+export function practiceLink(n: number, prefix = '') {
+    const item = exercise(n);
+    return item ? `<a class="${item.style}" href="${prefix}${item.url}">${item.label}</a>` : '';
 }
 
 function card(links: LessonLink[], item: typeof topics[number]['items'][number], conversation: string, first: boolean) {
@@ -95,7 +102,7 @@ function card(links: LessonLink[], item: typeof topics[number]['items'][number],
     const {project, href} = links[index]!;
     const practice = first ? practiceLink(index + 1) : '';
     const launch = `href="${href}" data-project="${escape(project)}" target="_blank" rel="noopener"`;
-    return `<li class="git-card" data-scene="${scene}"${first ? ` id="unit-${unit}"` : ''}>
+    return `<li class="git-card" data-scene="${scene}" data-unit="${index + 1}"${first ? ` id="unit-${unit}"` : ''}>
         <div class="git-sub"><span class="git-number">${number}</span>Git</div>
         <h3>${escape(title)}</h3>
         <a class="git-gif" ${launch} title="単元を開く" aria-label="${escape(title)}の単元を開く"><img src="talk-lessons/${gifPath(scene)}" width="640" height="328" loading="lazy" decoding="async" alt="${escape(title)}の図解：${captions.map(escape).join('→')}"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
@@ -104,6 +111,7 @@ function card(links: LessonLink[], item: typeof topics[number]['items'][number],
         <div class="git-links">
             <a class="git-open" ${launch} aria-label="単元${number}をエディターで始める（新しいタブ）">エディターで始める ↗</a>
             <a class="git-details" href="talk-lessons/${conversation}#chapter-${number}" aria-label="単元${number}の会話と解説を読む">会話と解説を読む</a>${practice ? '\n            ' + practice : ''}
+            <a href="progress.html#lesson-${index + 1}">理解度を確認</a>
         </div>
     </li>`;
 }

@@ -65,6 +65,7 @@ function progress() {
 
 function done(summary, reason) {
     completed.add(stage);
+    gitLearning.simulated(practiceUnit(stage));
     progress();
     ask(summary, []);
     explain(reason, true);
@@ -198,9 +199,15 @@ function restoredHistory() {
     ]);
 }
 
+function practiceUnit(key) {
+    if (key === 'commit') return gitLearning.fromLink([3,4],4);
+    if (key === 'restore') return gitLearning.fromLink([5,6,7],7);
+    return 2;
+}
 function start(focus) {
     stage = stages.find(key => location.hash === '#' + key) || 'save';
-    const chapter = {save:'02', commit:'04', restore:'07'}[stage];
+    const chapter = String(practiceUnit(stage)).padStart(2,'0');
+    gitLearning.enter(location.hash==='#practice'?7:Number(chapter));
     $('chapter').href = 'talk-lessons/local.html#chapter-' + chapter;
     $('chapter').textContent = '第' + Number(chapter) + '単元の解説';
     progress();
@@ -208,7 +215,8 @@ function start(focus) {
 }
 for (const link of document.querySelectorAll('nav a')) link.dataset.label = link.textContent;
 window.addEventListener('hashchange', () => {
-    if (location.hash !== '#practice') {
+    if (location.hash === '#practice') gitLearning.enter(7);
+    else {
         start(true);
         $('lesson').scrollIntoView({block: 'nearest'});
     }
@@ -248,6 +256,7 @@ async function compareFiles() {
     try {
         const [[count, gap], [now, spacing]] = await Promise.all(files.map(readProject));
         if (request !== comparison) return;
+        if(count===6 && gap===50 && now===6 && spacing===60)gitLearning.files(7);
         const report = '元は' + count + '個・間隔' + gap + '、コピーは' + now + '個・間隔' + spacing + '。';
         $('result').textContent = report + (count !== 6 || gap !== 50 ?
             '元のファイルには、変更していない07-recoveryのCを選びましょう。' :
