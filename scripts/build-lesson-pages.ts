@@ -188,7 +188,8 @@ export async function recordTalkBuild(root: string, course: any, lessons: any[])
         ...(course.id === 'intro' ? ['story/specialist-courses.json', 'exercises/talk/functions-practice.sprite3', 'exercises/talk/keyword-search.sprite3'] :
             ['scripts/talk-sprite-builder.ts', 'scripts/talk-star-practice.ts', 'exercises/talk/practice.ts', ...course.extraSources])];
     const glossary = await readGlossary(root);
-    const files = ['../progress.html', '../progress.css', '../progress-units.js', '../progress.js', '../learning.js',
+    const files = ['../history-lab.html', '../history-lab.js', '../history-lab.css',
+        '../progress.html', '../progress.css', '../progress-units.js', '../progress.js', '../learning.js',
         '../git-sim.html', '../story-lab/team.js', '../story-lab/sim.js', '../story-lab/sim.css',
         '../story-lab.html', '../story-lab/lab.css', '../story-lab/lab.js', '../story-lab/check.js', '../story-lab/fixture.js', '../examples/tamatebako.zip',
         '../star-lab.html', '../star-lab.css', '../star-lab.js', '../examples/first-save.mp4', '../conversation.js', '../git-school.css', 'index.json', 'index.html', '../glossary.html', ...glossary.scope.units.map(unit => 'scripts/' + unit + '.html'), ...(course.id === 'intro' ? ['specialists.html'] : ['../index.html', '../local.html', '../github.html', '../applied.html', 'applied.html', 'local.html', 'github.html', 'practice-checks.json']),

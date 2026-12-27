@@ -73,6 +73,11 @@ export function unitDiagrams(unit: string) {
 type LessonLink = {id: string; project: string; href: string};
 
 export function exercise(n: number) {
+    if (n >= 8 && n <= 12) {
+        const [step, name] = [['branch','枝分かれ'], ['merge','統合'], ['conflict','競合解消'],
+            ['clone','複製'], ['remote','送信・取得・取り込み']][n - 8]!;
+        return {style:'git-simulator', url:'history-lab.html#' + step, label:'グラフで' + name + 'を試す'};
+    }
     const sim = new Map([
         [17, ['home', 'リポジトリ複製']], [20, ['issues', 'Issue作成・分担']],
         [23, ['conflict', '競合解消']], [24, ['checks', '自動検査']], [25, ['release', '公開・復帰']]

@@ -52,31 +52,36 @@ window.gitUnits = [
     "n": 8,
     "title": "作品の未来を枝分かれさせよう",
     "file": "local.html",
-    "unit": "branch"
+    "unit": "branch",
+    "exercise": "history-lab.html#branch"
   },
   {
     "n": 9,
     "title": "二つの未来を一つにしよう",
     "file": "local.html",
-    "unit": "merge"
+    "unit": "merge",
+    "exercise": "history-lab.html#merge"
   },
   {
     "n": 10,
     "title": "二つの変更がぶつかった！",
     "file": "local.html",
-    "unit": "conflict"
+    "unit": "conflict",
+    "exercise": "history-lab.html#conflict"
   },
   {
     "n": 11,
     "title": "離れていても同じ作品を作る",
     "file": "github.html",
-    "unit": "clone"
+    "unit": "clone",
+    "exercise": "history-lab.html#clone"
   },
   {
     "n": 12,
     "title": "仲間に変更を届けよう",
     "file": "github.html",
-    "unit": "remote"
+    "unit": "remote",
+    "exercise": "history-lab.html#remote"
   },
   {
     "n": 13,
