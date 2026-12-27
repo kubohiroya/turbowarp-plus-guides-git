@@ -218,7 +218,7 @@ try {
         assert.equal((await state(12)).sim,true);
         await p.click('a[data-learning]');
         await p.waitForURL(site+'progress.html#lesson-12');
-        await match('#totals',/5\s*\/\s*20/);
+        await match('#totals',/5\s*\/\s*25/);
         for(let n=8;n<=12;n++){
             await p.click('[data-lesson="'+n+'"]');
             await match('#evidence',/模擬練習は完了/);

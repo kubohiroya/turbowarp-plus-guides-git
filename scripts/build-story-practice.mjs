@@ -37,7 +37,7 @@ try {
         const bytes = source('assets/' + asset.md5ext);
         assert.equal(hash(bytes), entry.sha256);
         writeFileSync(join(dir,'assets',asset.md5ext), bytes);
-        if (entry.name !== 'Princess') writeFileSync(join('docs/story-lab', asset.md5ext), bytes);
+        writeFileSync(join('docs/story-lab', asset.md5ext), bytes);
         media[entry.name] = {...entry, file:asset.md5ext};
     }
     writeFileSync(join(dir,'README.md'), '# 玉手箱の約束 / Git教室の練習専用コピー\n\nhttps://kubohiroya.github.io/turbowarp-plus-guides-git/story-lab.html#lines\n\n配布元 https://github.com/kubohiroya/turbowarp-kamishibai-starter/tree/' + revision + '\n\n作品の出典と利用条件は CREDITS.json と LICENSE を参照してください。台本は project.source.json に含まれます。送信先の設定はありません。\n');

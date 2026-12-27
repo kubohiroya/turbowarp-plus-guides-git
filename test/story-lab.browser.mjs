@@ -134,6 +134,7 @@ try {
             git('branch','-M','main');
             await check('A → B → 復元');
             assert.equal((await progress(18)).task,'files');
+            assert.equal((await progress(18)).sim,false);
             await click('nav a[href="#media"]');
             await page.locator('#media').waitFor();
             assert.equal(await page.inputValue('#memo'),'波の音');

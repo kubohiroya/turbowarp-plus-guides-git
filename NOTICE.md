@@ -10,4 +10,4 @@ SB3は公式の [Kamishibai App 4.0.124](https://github.com/kubohiroya/turbowarp
 
 教材で使うプラとモコの絵は、原画のPNGをパスだけのSVGに変換したものです（AI支援を使用）。原画と同じ条件で利用できます。
 
-「玉手箱の約束」の練習用ZIPと比較・レビュー画面の絵・効果音は [紙芝居スターターの固定版](https://github.com/kubohiroya/turbowarp-kamishibai-starter/tree/bebfa0f1fd2707d5a3131989c33e4e62b9188396) から収録しました。Copyright 2026 Hiroya Kubo。素材は変更せず、配布用の履歴・説明を練習用に作成しました。ZIP内の Princess は [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)、ほかの素材と台本は MPL-2.0 です。各素材の出典と加工履歴は ZIP 内の CREDITS.json に記載しています。
+「玉手箱の約束」の練習用ZIPと模擬練習・比較・レビュー画面の絵・効果音は [紙芝居スターターの固定版](https://github.com/kubohiroya/turbowarp-kamishibai-starter/tree/bebfa0f1fd2707d5a3131989c33e4e62b9188396) から収録しました。Copyright 2026 Hiroya Kubo。素材は変更せず、配布用の履歴・説明を練習用に作成しました。ZIPと模擬練習で使う Princess は [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)、ほかの素材と台本は MPL-2.0 です。各素材の出典と加工履歴は ZIP 内の CREDITS.json に記載しています。

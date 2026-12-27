@@ -4,7 +4,8 @@ window.gitUnits = [
     "n": 1,
     "title": "Gitって何？ 作品の履歴を作ろう",
     "file": "local.html",
-    "unit": "repository"
+    "unit": "repository",
+    "exercise": "practice-lab.html#start"
   },
   {
     "n": 2,
@@ -101,13 +102,15 @@ window.gitUnits = [
     "n": 15,
     "title": "作品を安全に公開しよう",
     "file": "github.html",
-    "unit": "publish-safely"
+    "unit": "publish-safely",
+    "exercise": "practice-lab.html#safety"
   },
   {
     "n": 16,
     "title": "みんなで紙芝居を作ろう！",
     "file": "applied.html",
-    "unit": "story-tour"
+    "unit": "story-tour",
+    "exercise": "practice-lab.html#tour"
   },
   {
     "n": 17,
@@ -121,7 +124,8 @@ window.gitUnits = [
     "title": "セリフを書き替えてみよう",
     "file": "applied.html",
     "unit": "story-lines",
-    "exercise": "story-lab.html#lines"
+    "exercise": "practice-lab.html#lines",
+    "fileCheck": "story-lab.html#lines"
   },
   {
     "n": 19,
@@ -141,7 +145,8 @@ window.gitUnits = [
     "n": 21,
     "title": "もう一つの結末を作ろう",
     "file": "applied.html",
-    "unit": "story-ending"
+    "unit": "story-ending",
+    "exercise": "practice-lab.html#ending"
   },
   {
     "n": 22,

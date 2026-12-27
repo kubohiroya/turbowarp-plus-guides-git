@@ -31,7 +31,6 @@
     const $=id=>document.getElementById(id);
     const units=window.gitUnits;
     const {get,set}=window.gitLearning;
-    const simulation=u=>Boolean(u.exercise && u.n!==18);
     const review=r=>r.flag||r.quiz==='retry';
     const requested=()=>Number(location.hash.match(/^#lesson-(\d+)$/)?.[1]);
     let current = units.find(u=>u.n===requested()) || units.find(u=>review(get(u.n))) ||
@@ -42,13 +41,13 @@
         return units.filter(u=>{
             if(part!=='all'&&u.file!==part+'.html')return false;
             const r=get(u.n);
-            return {all:true,retry:review(r),todo:!r.quiz,sim:simulation(u)&&!r.sim,task:!r.task}[f];
+            return {all:true,retry:review(r),todo:!r.quiz,sim:!r.sim,task:!r.task}[f];
         });
     }
     function rows() {
         const records=units.map(u=>get(u.n));
         const counts=[['閲覧',records.filter(r=>r.view).length,units.length],
-            ['模擬練習',units.filter(u=>simulation(u)&&get(u.n).sim).length,units.filter(simulation).length],
+            ['模擬練習',records.filter(r=>r.sim).length,units.length],
             ['実操作の記録',records.filter(r=>r.task).length,units.length],
             ['確認問題に正解',records.filter(r=>r.quiz==='pass').length,units.length]];
         $('totals').innerHTML=counts.map(([label,count,total])=>`<div>${label}<strong>${count} / ${total}</strong><progress aria-label="${label}" value="${count}" max="${total}"></progress></div>`).join('');
@@ -62,7 +61,7 @@
             if(u===current)button.setAttribute('aria-current','true');
             const labels=[
                 [r.view?'✓ 閲覧':'未閲覧',r.view],
-                [!simulation(u)?'模擬対象外':r.sim?'✓ 模擬':'模擬未完',r.sim],
+                [r.sim?'✓ 模擬':'模擬未完',r.sim],
                 [r.task==='files'?'✓ ファイル確認':r.task?'✓ 自己申告':'実操作未記録',r.task],
                 [r.quiz==='pass'?'✓ 正解':r.quiz==='retry'?'再挑戦':'未回答',r.quiz==='pass']
             ];
@@ -83,14 +82,14 @@
         if(!filtered.length)$('rows').textContent='該当する単元はありません。絞り込みを変えてみよう。';
         $('next').textContent='復習する（'+records.filter(review).length+'）';
         $('storage').className=gitLearning.temporary()?'warn':'';
-        $('storage').textContent=gitLearning.temporary()?'保存領域を使えないため、記録はこの画面限りです。':'このブラウザーに自動保存します。模擬練習の分母は対応する単元数です。';
+        $('storage').textContent=gitLearning.temporary()?'保存領域を使えないため、記録はこの画面限りです。':'このブラウザーに自動保存します。全25単元の模擬練習と実操作を別々に記録します。';
     }
     function detail(retry=false) {
         const u=current,r=get(u.n);
         $('num').textContent=parts[u.file]+'　／　第'+u.n+'単元';
         $('lesson-title').textContent=u.title;
         $('links').replaceChildren();
-        for(const [label,url] of [['図解',u.file+'#unit-'+u.unit],['会話と解説','talk-lessons/'+u.file+'#chapter-'+String(u.n).padStart(2,'0')],[u.n===18?'復元の練習':'練習を開く',u.exercise]]){
+        for(const [label,url] of [['図解',u.file+'#unit-'+u.unit],['会話と解説','talk-lessons/'+u.file+'#chapter-'+String(u.n).padStart(2,'0')],['実ファイルを確認',u.fileCheck],['模擬練習を開く',u.exercise]]){
             if(!url)continue;
             const a=document.createElement('a');
             a.href=url;
@@ -98,7 +97,7 @@
             $('links').append(a);
         }
         for(const field of ['view','task','flag']) $(field).checked=Boolean(r[field]);
-        $('evidence').textContent=(simulation(u)?r.sim?'模擬練習は完了。':'模擬練習は未完了。':'模擬練習の集計対象外。')+
+        $('evidence').textContent=(r.sim?'模擬練習は完了。':'模擬練習は未完了。')+
             (r.task==='files'?'実操作はファイルから結果を確認済み。':r.task?'実操作は自己申告で記録済み。':'教材を読んだだけでは実操作は記録されません。手元で試したら自分でも記録できます。');
         const [q,right,wrong,why]=questions[u.unit];
         $('question').textContent=q;
@@ -175,7 +174,7 @@
         const data=[['単元','題名','閲覧','模擬練習','実操作','確認問題','復習']];
         for(const u of units){
             const r=get(u.n);
-            data.push([String(u.n),u.title,r.view?'閲覧':'未閲覧',!simulation(u)?'対象外':r.sim?'完了':'未完了',
+            data.push([String(u.n),u.title,r.view?'閲覧':'未閲覧',r.sim?'完了':'未完了',
                 r.task==='files'?'ファイル確認':r.task?'自己申告':'未記録',r.quiz==='pass'?'正解':r.quiz==='retry'?'再挑戦':'未回答',review(r)?'復習':'']);
         }
         const csv=data.map(row=>row.map(cell=>'"'+cell.replaceAll('"','""')+'"').join(',')).join('\r\n');

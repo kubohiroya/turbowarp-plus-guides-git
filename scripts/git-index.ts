@@ -73,6 +73,13 @@ export function unitDiagrams(unit: string) {
 type LessonLink = {id: string; project: string; href: string};
 
 export function exercise(n: number) {
+    const lab = new Map([
+        [1, ['start', 'コピー保存とGitの準備']], [15, ['safety', '公開前の点検']],
+        [16, ['tour', '二つの上演の比較']], [18, ['lines', 'セリフの記録と復元']],
+        [21, ['ending', '結末の枝分かれ']]
+    ]).get(n);
+    if (lab) return {style:'lab-practice', url:'practice-lab.html#' + lab[0], label:lab[1] + 'を模擬練習する',
+        fileCheck:n === 18 ? 'story-lab.html#lines' : undefined};
     if (n >= 8 && n <= 12) {
         const [step, name] = [['branch','枝分かれ'], ['merge','統合'], ['conflict','競合解消'],
             ['clone','複製'], ['remote','送信・取得・取り込み']][n - 8]!;
@@ -85,7 +92,6 @@ export function exercise(n: number) {
     if (sim) return {style:'git-simulator', url:'git-sim.html#' + sim[0], label:sim[1] + 'を模擬練習する'};
     const query = [3, 5, 6, 13, 14].includes(n) ? '?unit=' + n : '';
     const story = n === 19 ? ['media', '背景と音を比べる'] :
-        n === 18 ? ['lines', 'セリフの変更と復元を確かめる'] :
         [13, 14, 22].includes(n) ? ['review', 'レビューをひとりで試す'] : null;
     if (story) return {style:'story-practice', url:'story-lab.html' + query + '#' + story[0], label:'玉手箱の約束で' + story[1]};
     if (n < 2 || n > 7) return null;
@@ -96,7 +102,9 @@ export function exercise(n: number) {
 
 export function practiceLink(n: number, prefix = '') {
     const item = exercise(n);
-    return item ? `<a class="${item.style}" href="${prefix}${item.url}">${item.label}</a>` : '';
+    if (!item) return '';
+    const check = item.fileCheck ? ` <a class="story-practice" href="${prefix}${item.fileCheck}">実ファイルで変更と復元を確認する</a>` : '';
+    return `<a class="${item.style}" href="${prefix}${item.url}">${item.label}</a>` + check;
 }
 
 function card(links: LessonLink[], item: typeof topics[number]['items'][number], conversation: string, first: boolean) {
