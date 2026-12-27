@@ -7,8 +7,13 @@ window.gitStudy = (() => {
     const exercises=[
         {mode:'branch',title:'試作',lessons:[3,4,8]},
         {mode:'merge',title:'統合',lessons:[8,9,10]},
-        {mode:'restore',title:'復旧',lessons:[5,6,7]}
+        {mode:'restore',title:'復旧',lessons:[5,6,7]},
+        {mode:'remote-pair',title:'一人二役',lessons:[13,14,22]},
+        {mode:'remote-wrong',title:'誤送信',lessons:[7,11]},
+        {mode:'remote-behind',title:'取り込み忘れ',lessons:[11,12,23]},
+        {mode:'remote-publish',title:'公開版の復旧',lessons:[24,25]}
     ];
+    const exerciseUrl=e=>e.mode.startsWith('remote-')?'remote.html#'+e.mode.slice(7):'workshop.html#'+e.mode;
     const question=(n,i)=>'progress.html#lesson-'+n+'-q'+(i+1);
     function advice(){
         const all=gitUnits.map(u=>({u,r:gitLearning.get(u.n)}));
@@ -20,7 +25,7 @@ window.gitStudy = (() => {
         const chosen=retry[0] || flagged || pending || all.find(a=>!a.r.sim);
         if (!chosen){
             const task=exercises.find(e=>!gitLearning.workshop(e.mode).passed);
-            return task?{title:'総合演習「'+task.title+'」に挑戦',reason:'75問に正解し、全単元の模擬練習を終えました。今度は操作を組み合わせよう。',links:[['課題を開く','workshop.html#'+task.mode]]}:
+            return task?{title:'総合演習「'+task.title+'」に挑戦',reason:'75問に正解し、全単元の模擬練習を終えました。今度は操作を組み合わせよう。',links:[['課題を開く',exerciseUrl(task)]]}:
                 {title:'次は自分で課題を作ろう',reason:'総合演習も達成しました。違う順序で統合すると、履歴はどう変わるかな？',links:[['自由操作へ','workshop.html#free']]};
         }
         const {u,r}=chosen;
@@ -57,5 +62,5 @@ window.gitStudy = (() => {
         }
         container.replaceChildren(title,message,actions);
     }
-    return {results,score,review,exercises,question,paint};
+    return {results,score,review,exercises,exerciseUrl,question,paint};
 })();

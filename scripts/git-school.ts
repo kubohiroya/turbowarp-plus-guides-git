@@ -77,9 +77,11 @@ ${home ? `<section class="sim-intro" aria-labelledby="sim-heading">
 <a href="${base}workshop.html#free">履歴の自由操作</a>
 <a href="${base}workshop.html#misplaced">トラブル解決</a>
 <a href="${base}workshop.html#branch">総合演習に挑戦</a>
+<a href="${base}remote.html#sync">リモートGitの自由操作</a>
+<a href="${base}remote.html#pair">一人二役で共同制作</a>
 <a href="${base}practice-guide.html#simulator">使い方と実習との違い</a></div></section>` :
 `<p class="sim-note">一人で試すなら、各単元の「シミュレーター」へ。<a href="${base}practice-guide.html#simulator">練習と実習の違い</a></p>`}
-<nav class="tools" aria-label="学習の手引き"><a href="${base}practice-guide.html#prerequisites">受講前の確認</a><a href="${base}glossary.html">用語索引</a><a href="${base}learning-path.html">発展学習</a><a href="${base}progress.html" data-learning>学習の進み具合</a>${home ? `<a href="${base}report.html">学習成果レポート</a>` : ''}</nav>
+<nav class="tools" aria-label="学習の手引き"><a href="${base}practice-guide.html#prerequisites">受講前の確認</a><a href="${base}glossary.html">用語索引</a><a href="${base}learning-path.html">発展学習</a><a href="${base}progress.html" data-learning>学習の進み具合</a>${home ? `<a href="${base}report.html">学習成果レポート</a><a href="${base}transfer.html">学習記録の移行</a>` : ''}</nav>
 </header>
 ${content}
 <footer>Hiroya Kubo · Kamishibai App ${version}</footer></main>${scripts}</body></html>\n`;

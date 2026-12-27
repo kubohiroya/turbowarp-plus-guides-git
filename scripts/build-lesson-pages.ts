@@ -258,7 +258,9 @@ export async function recordTalkBuild(root: string, course: any, lessons: any[])
         ...(course.id === 'intro' ? ['story/specialist-courses.json', 'exercises/talk/functions-practice.sprite3', 'exercises/talk/keyword-search.sprite3'] :
             ['scripts/simulator-intro.ts', 'scripts/render-simulator-gifs.ts', 'scripts/talk-sprite-builder.ts', 'scripts/talk-star-practice.ts', 'exercises/talk/practice.ts', ...course.extraSources])];
     const glossary = await readGlossary(root);
-    const files = ['../workshop.html', '../workshop.css', '../workshop-model.js', '../workshop-practice.js', '../workshop.js',
+    const files = ['../remote.html', '../remote.css', '../remote-model.js', '../remote.js',
+        '../transfer.html', '../transfer.css', '../transfer.js',
+        '../workshop.html', '../workshop.css', '../workshop-model.js', '../workshop-practice.js', '../workshop.js',
         '../report.html', '../report.css', '../report.js', '../study.js', '../practice-guide.html', '../practice-lab.html', '../practice-lab.js', '../practice-lab.css',
         '../story-lab/311db3d89b8655e93fab1cee54f44702.png', '../history-lab.html', '../history-lab.js', '../history-lab.css',
         '../progress.html', '../progress.css', '../progress-units.js', '../progress.js', '../learning.js', '../simulator-nav.js', '../simulator-nav.css',

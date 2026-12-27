@@ -1,0 +1,101 @@
+// SPDX-License-Identifier: MPL-2.0
+import assert from 'node:assert/strict';
+import {origin,withCourse} from './course-page.mjs';
+
+for(const width of [320,390,1080]) await withCourse(width,async page=>{
+    const click=async ids=>{
+        for(const id of ids.split(' ')) await page.click('#'+id);
+    };
+    const stars=n=>page.selectOption('#stars',String(n));
+    const expect=async re=>assert.match(await page.textContent('#feedback'),re);
+    const state=()=>page.evaluate(()=>{
+        const mode=location.hash.slice(1);
+        return gitRemote.replay(mode,gitLearning.workshop('remote-'+mode).state||[]);
+    });
+    const fit=async()=>assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+    const go=async mode=>{
+        await click(mode);
+        await page.waitForSelector('#'+mode+'[aria-current="page"]');
+        await fit();
+        await click('check');
+        await expect(/まだ途中/);
+    };
+    const passed=async()=>{
+        await click('check');
+        await expect(/達成/);
+        await page.reload();
+        assert.match(await page.textContent('#win'),/達成済み/);
+        assert.ok(await page.evaluate(()=>gitRemote.passed(gitRemote.replay(location.hash.slice(1),
+            gitLearning.workshop('remote-'+location.hash.slice(1)).state))));
+        await fit();
+    };
+    await page.goto(origin+'remote.html#sync');
+    await fit();
+    await stars(8);
+    await click('pull');
+    await expect(/未記録/);
+    await click('commit push as-moko fetch');
+    const fetched=await state();
+    assert.equal(fetched.people[1].head,1);
+    assert.equal(fetched.people[1].seen,2);
+    await click('pull');
+    assert.equal((await state()).people[1].head,2);
+    await stars(7);
+    await click('commit push as-pura');
+    await stars(9);
+    await click('commit push');
+    await expect(/送信できません/);
+    await click('pull abort');
+    await expect(/中止/);
+    await click('pull');
+    await page.check('#choices input[name=stars][value="9"]');
+    await page.click('#resolve button.primary');
+    assert.deepEqual((await state()).nodes.at(-1).parents,[4,3]);
+    await click('push back');
+    assert.equal((await state()).shared,3);
+    await click('push');
+    await go('pair');
+    await click('push pr as-moko approve');
+    await expect(/依頼/);
+    await click('request as-pura');
+    await stars(8);
+    await click('commit push as-moko approve');
+    assert.equal((await state()).pr,'approved');
+    // A subsequent change on main invalidates the approval.
+    await stars(9);
+    await click('commit push merge');
+    await expect(/承認/);
+    await click('as-pura pull');
+    await page.check('#choices input[name=stars][value="8"]');
+    await page.click('#resolve button.primary');
+    await click('push as-moko approve merge pull as-pura main pull');
+    await passed();
+    await go('wrong');
+    await click('revert push as-moko pull');
+    await passed();
+    await go('behind');
+    await click('push');
+    await expect(/送信できません/);
+    await click('pull push as-moko pull');
+    await passed();
+    await go('publish');
+    await click('deploy');
+    await expect(/点検/);
+    await click('test');
+    await expect(/失敗/);
+    await click('revert push test');
+    assert.equal((await state()).release,2);
+    await click('deploy as-moko pull');
+    await passed();
+    await click('reset restart');
+    assert.equal((await state()).release,2);
+    assert.match(await page.textContent('#win'),/達成済み/);
+    await click('sync');
+    await page.waitForSelector('#sync[aria-current="page"]');
+    assert.equal((await state()).shared,5);
+    assert.deepEqual(await page.evaluate(()=>Object.keys(gitLearning.snapshot())),['workshop']);
+    await page.goto(origin+'report.html');
+    assert.equal(await page.locator('#achievements a[href^="remote.html#"]').filter({hasText:'✓'}).count(),4);
+    await fit();
+    console.log('PASS',width,'fetch vs pull, rejected push, conflicts, pair review, three challenges, resume and report');
+});

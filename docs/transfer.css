@@ -1,0 +1,15 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+.studio {max-width:930px}
+.steps {display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.steps section {border-top:4px solid var(--link)}
+.steps section+section {border-color:var(--good)}
+.steps p {margin:10px 0}
+input[type=file] {display:block;width:100%;font:inherit;font-size:.9rem}
+#status {color:var(--good);font-weight:700;margin:12px 0}
+#status.error {color:var(--bad)}
+table {width:100%;border-collapse:collapse;margin:.7rem 0;font-variant-numeric:tabular-nums}
+th,td {padding:8px;border-bottom:1px solid var(--line);text-align:center}
+th:first-child {text-align:left;width:50%}
+thead {background:var(--page)}
+#preview .actions,#rollback .actions {margin-top:12px}
+@media(max-width:700px){.steps{grid-template-columns:1fr}table{font-size:.88rem}th,td{padding:6px 2px}}
