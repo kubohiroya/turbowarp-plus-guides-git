@@ -48,7 +48,8 @@ try {
         await check('task','練習完了');
         await element('memo').fill('二人の意図');
         assert.match(await download(),/統合を中止[\s\S]+二人の意図/);
-        await click('checks','remove');
+        await page.selectOption('#all','git-sim.html#checks');
+        await click('remove');
         await check('feedback','先に記録');
         await click('copy-path','remove','merge');
         await check('feedback','止めた');
@@ -73,10 +74,10 @@ try {
         await click('during','after');
         await check('task','練習完了');
         assert.match(await download(),/ENOENT[\s\S]+C3[\s\S]+Gong の後/);
-        await click('conflict');
+        await page.selectOption('#all','git-sim.html#conflict');
         await check('task','二人の版が一致');
         assert.equal(await element('memo').inputValue(),'二人の意図');
-        await click('release');
+        await page.selectOption('#all','git-sim.html#release');
         await check('task','文化祭');
         for (const internal of [true,false]) {
             await click('public');

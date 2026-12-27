@@ -67,7 +67,7 @@ try {
         assert.equal((await progress(19)).sim,true);
         assert.equal((await progress(19)).task,'');
         await page.fill('#memo','波の音');
-        await click('nav a[href="#review"]');
+        await page.selectOption('#all','story-lab.html#review');
         await choose(2);
         await wait('#feedback','最後まで再生');
         await play();
@@ -97,9 +97,9 @@ try {
         const notes = await readFile(await (await downloading).path(),'utf8');
         assert.match(notes,/模擬レビュー.*\n✓ 指摘\n✓ 修正\n✓ 再確認/);
         assert.ok(!notes.includes('波の音'));
-        await click('#restart');
+        await click('#reset');
         assert.equal(await page.locator('#progress .done').count(),0);
-        await click('nav a[href="#lines"]');
+        await click('a[href="#lines"]');
         await page.locator('#lines').waitFor();
         await click('#drop summary');
         await page.setInputFiles('#json',join(dir,source));
@@ -138,7 +138,7 @@ try {
             await check('A → B → 復元');
             assert.equal((await progress(18)).task,'files');
             assert.equal((await progress(18)).sim,false);
-            await click('nav a[href="#media"]');
+            await page.selectOption('#all','story-lab.html#media');
             await page.locator('#media').waitFor();
             assert.equal(await page.inputValue('#memo'),'波の音');
             const beach = text => text.replace('stage: Dragon Castle','stage: Beach1');

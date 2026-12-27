@@ -60,9 +60,9 @@
             gitLearning.simulated(units[mode].n);
             state.completed=true;
         }
-        const next = {home:'issues',issues:'conflict',conflict:'checks',checks:'release'}[mode];
+        const next = gitUnits[units[mode].n];
         panel('練習完了　'+title,summary,view,`<h3>ふりかえり</h3><p>下の記録に自分の考えを書き足して、保存しておこう。</p><p><a href="progress.html#lesson-${units[mode].n}">第${units[mode].n}単元の確認問題を解く</a></p>
-            ${next?`<a class="primary" href="#${next}">第${units[next].n}単元へ進む →</a>`:'<a href="practice-guide.html#applied">応用編の確認票へ</a>'}`,4);
+            ${next?`<a class="primary" href="${next.exercise}">第${next.n}単元へ進む →</a>`:'<a href="practice-guide.html#applied">応用編の確認票へ</a>'}`,4);
     }
     function render(focus=false) {
         if (audio) { audio.pause(); audio = null; }
@@ -79,18 +79,11 @@
         const hash = location.hash.slice(1);
         mode = Object.hasOwn(units,hash) ? hash : 'conflict';
         const unit = units[mode];
-        if (reset || !states[mode]) states[mode] = {step:0,log:[],memo:''};
+        if (reset || !states[mode]) states[mode] = {step:0,log:[],memo:states[mode]?.memo || ''};
         state = states[mode];
         $('memo').value = state.memo;
         $('prompt').textContent = unit.prompt;
         gitLearning.enter(unit.n);
-        $('lesson').href = 'talk-lessons/applied.html#chapter-'+unit.n;
-        $('lesson').textContent = '第'+unit.n+'単元の会話と解説';
-        $('return').href = 'applied.html#unit-story-'+(mode==='release'?'publish':mode);
-        for (const link of document.querySelectorAll('.sim nav a')) {
-            if (link.id===mode) link.setAttribute('aria-current','page');
-            else link.removeAttribute('aria-current');
-        }
         render();
         window.scrollTo(0,0);
     }

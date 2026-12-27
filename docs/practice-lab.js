@@ -434,19 +434,12 @@
         gitLearning.enter(n);
         $('title').textContent=title;
         document.title=title+'｜プラとモコのGit教室';
-        $('all').value=unit.exercise;
-        $('diagram').href=unit.file+'#unit-'+unit.unit;
-        $('diagram').textContent='第'+n+'単元の図解';
-        $('lesson').href='talk-lessons/'+unit.file+'#chapter-'+String(n).padStart(2,'0');
-        $('lesson').textContent='第'+n+'単元の会話と解説';
         $('credits').hidden=n<16;
         $('real').hidden=!unit.fileCheck;
         render(false);
         window.scrollTo(0,0);
     }
     $('princess').href=storyFixture.media.Princess.source;
-    for(const u of gitUnits)$('all').add(new Option(u.n+'　'+u.title,u.exercise));
-    $('all').onchange=()=>{location.href=$('all').value;};
     on('reset',enter);
     window.addEventListener('hashchange',enter);
     enter();

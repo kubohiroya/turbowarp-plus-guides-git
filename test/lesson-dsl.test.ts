@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: MPL-2.0
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {readFile} from 'node:fs/promises';
+import {readFile, readdir} from 'node:fs/promises';
+import {projectRevision} from '../scripts/build-lesson-pages.ts';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import YAML from 'yaml';
@@ -132,7 +133,8 @@ test('the three diagram indexes explain each unit from four angles with three se
                 const url = new URL(href.replaceAll('&amp;', '&'));
                 assert.equal(url.pathname, '/turbowarp-plus-editor/editor.html');
                 assert.equal(url.searchParams.get('project_url'),
-                    'https://kubohiroya.github.io/turbowarp-plus-guides-git/work/' + lessons[i].entry.id + '-4.0.sb3');
+                    'https://kubohiroya.github.io/turbowarp-plus-guides-git/work/' + lessons[i].entry.id + '-4.0.sb3?v=' +
+                    sha(await readFile(path.join(root, 'docs/work', lessons[i].entry.id + '-4.0.sb3'))).slice(0,16));
             }
             assert.ok(card.includes(`<img src="talk-lessons/assets/${file}"`), scene);
             diagrams.add(file);
@@ -437,5 +439,44 @@ test('every unit has concrete cues and an illustrated dialogue within the App bu
             assert.deepEqual(await readFile(path.join(root, 'docs/talk-lessons', src)),
                 await readFile(path.join(root, 'story/lessons', file)));
         }
+    }
+});
+
+test('every editor launch pins the nested project URL to the matching SB3 contents', async () => {
+    const base = 'https://kubohiroya.github.io/turbowarp-plus-guides-git/';
+    const expected = new Map<string,string>();
+    for (const name of [...lessons.map(({entry}) => entry.id), course.legacyName, 'git-rally', 'star-start']) {
+        const file = name === 'star-start' ? 'examples/star-start.sb3' : 'work/'+name+'-4.0.sb3';
+        const bytes = await readFile(path.join(root, 'docs', file));
+        const hash = sha(bytes).slice(0,16);
+        assert.equal(projectRevision(bytes), hash);
+        assert.notEqual(projectRevision(bytes.subarray(1)), hash);
+        expected.set(base+file, base+file+'?v='+hash);
+    }
+    const seen = new Set<string>();
+    for (const dir of ['', 'work/', 'talk-lessons/', 'talk-lessons/scripts/']) {
+        for (const file of await readdir(path.join(root, 'docs', dir))) {
+            if (!file.endsWith('.html')) continue;
+            const html = await readFile(path.join(root, 'docs', dir, file), 'utf8');
+            for (const [,href] of html.matchAll(/href="([^"]+\.sb3(?:\?[^"]*)?)" download/g)) {
+                const fileUrl = new URL(href,base+dir+file);
+                assert.equal(fileUrl.href,expected.get(fileUrl.origin+fileUrl.pathname));
+            }
+            for (const [tag] of html.matchAll(/<a\b[^>]*\bhref="[^"]*project_url=[^"]*"[^>]*>/g)) {
+                const href = tag.match(/\bhref="([^"]*)"/)![1].replaceAll('&amp;', '&');
+                const editor = new URL(href, base+dir+file);
+                const project = new URL(editor.searchParams.get('project_url')!);
+                const key = project.origin+project.pathname;
+                assert.equal(project.href, expected.get(key), dir+file+' '+key);
+                const local = tag.match(/data-project="([^"]+)"/)?.[1];
+                if (local) assert.equal(new URL(local, base+dir+file).href, project.href);
+                seen.add(key);
+            }
+        }
+    }
+    assert.equal(expected.size,28);
+    assert.deepEqual(seen,new Set(expected.keys()));
+    for (const item of (await readJSON('docs/talk-lessons/index.json')).lessons) {
+        assert.equal(new URL(item.project,base+'talk-lessons/').href,expected.get(base+'work/'+item.id+'-4.0.sb3'));
     }
 });

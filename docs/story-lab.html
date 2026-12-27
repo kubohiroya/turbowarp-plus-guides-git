@@ -7,18 +7,17 @@
 <link rel="stylesheet" href="guide.css">
 <link rel="stylesheet" href="story-lab/lab.css">
 <script defer src="learning.js"></script>
+<script defer src="progress-units.js"></script>
+<script defer src="simulator-nav.js"></script>
 <script defer src="story-lab/fixture.js"></script>
 <script defer src="story-lab/check.js"></script>
 <script defer src="story-lab/lab.js"></script>
+<link rel="stylesheet" href="simulator-nav.css">
 </head>
 <body><turbowarp-plus-header family-only data-guide-family><a href="https://kubohiroya.github.io/turbowarp-plus-packages/" style="display:block;padding:.5rem 1rem;font:600 .92rem/1.6 system-ui,sans-serif">TurboWarp Plus</a></turbowarp-plus-header><script type="module" data-guide-family src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js"></script>
 <main><div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="index.html">講座トップ</a></div>
-<a href="applied.html">応用編に戻る</a>
+<div id="simulator-nav" role="navigation" aria-label="模擬練習の操作"></div>
 <h1>玉手箱の約束で練習</h1>
-<a data-learning href="progress.html">学習の進み具合</a>
-<nav aria-label="練習の切り替え">
-<a href="#lines">セリフを戻す</a><a href="#media">素材を替える</a><a href="#review">レビューする</a>
-</nav>
 <noscript>この練習には JavaScript が必要です。</noscript>
 <div id="media" hidden>
 <section>
@@ -108,7 +107,7 @@
 </div>
 <div id="review-task"></div>
 <div id="feedback" class="note" role="status"></div>
-<button id="restart">最初からやり直す</button>　<a href="solo-review.html">レビューの記録用紙へ</a>
+<a href="solo-review.html">レビューの記録用紙へ</a>
 </section>
 </div>
 <section>
@@ -120,6 +119,7 @@
 </section>
 <p><a href="git-sim.html#conflict">第23〜25単元へ　競合解消・自動検査・公開と復帰を模擬練習する</a></p>
 <footer>素材・台本　Hiroya Kubo ／ <a href="https://github.com/kubohiroya/turbowarp-kamishibai-starter">紙芝居スターター</a>　<a href="https://www.mozilla.org/MPL/2.0/">MPL-2.0</a>（ZIP内の乙姫は <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>）</footer>
+<p><a id="line-practice" href="#lines">第18単元のセリフを実ファイルで確認する</a></p>
 </main>
 </body>
 </html>

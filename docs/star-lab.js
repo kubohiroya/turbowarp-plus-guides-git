@@ -7,7 +7,6 @@ const oldRoutes = {'3#commit':'diff', '5#restore':'history', '6#restore':'run'};
 if (Object.hasOwn(oldRoutes,oldUnit+location.hash)) {
     history.replaceState(null,'',location.pathname+'#'+oldRoutes[oldUnit+location.hash]);
 }
-const completed = new Set();
 const A = [5, 60], B = [6, 60], C = [6, 50];
 let stage;
 
@@ -59,27 +58,30 @@ function ask(question, choices, focus = true) {
 }
 
 function progress() {
-    $('progress').textContent = '模擬練習　' + completed.size + ' / ' + stages.length + ' 完了';
-    for (const link of document.querySelectorAll('nav a')) {
-        const key = link.hash.slice(1);
-        if (key === stage) link.setAttribute('aria-current', 'step');
-        else link.removeAttribute('aria-current');
-        link.textContent = (completed.has(key) ? '✓ ' : '') + link.dataset.label;
-    }
+    const count = stages.filter(key => gitLearning.get(practiceUnit(key)).sim).length;
+    $('progress').textContent = '第2〜7単元の模擬練習　' + count + ' / ' + stages.length + ' 完了';
 }
 
 function done(summary, reason) {
-    completed.add(stage);
     gitLearning.simulated(practiceUnit(stage));
     progress();
     ask(summary, []);
     explain(reason, true);
     const link = document.createElement('a');
     link.className = 'next';
-    const next = stages[stages.indexOf(stage)+1];
-    link.href = '#' + (next || 'practice');
-    link.textContent = next ? '次の練習へ　' + document.querySelector('nav a[href="#'+next+'"]').dataset.label : '実際の作品で試す ↓';
-    $('actions').append(link);
+    const n = practiceUnit(stage);
+    link.href = gitUnits[n].exercise;
+    link.textContent = '第'+(n+1)+'単元へ進む →';
+    const quiz = document.createElement('a');
+    quiz.href = 'progress.html#lesson-'+n;
+    quiz.textContent = '確認問題を解く';
+    $('actions').append(quiz,link);
+    if (n===7) {
+        const practice = document.createElement('a');
+        practice.href = '#practice';
+        practice.textContent = '実際の作品で試す ↓';
+        $('actions').append(practice);
+    }
 }
 
 function save(focus) {
@@ -302,14 +304,10 @@ function practiceUnit(key) {
 }
 function start(focus) {
     stage = location.hash==='#practice' ? 'restore' : stages.find(key => location.hash === '#' + key) || 'save';
-    const chapter = String(practiceUnit(stage)).padStart(2,'0');
-    gitLearning.enter(Number(chapter));
-    $('chapter').href = 'talk-lessons/local.html#chapter-' + chapter;
-    $('chapter').textContent = '第' + Number(chapter) + '単元の解説';
+    gitLearning.enter(practiceUnit(stage));
     progress();
     ({save, diff, commit, run, restore, history:historyLab})[stage](focus);
 }
-for (const link of document.querySelectorAll('nav a')) link.dataset.label = link.textContent;
 window.addEventListener('hashchange', () => {
     if (location.hash === '#practice') {
         if(stage!=='restore')start(false);
@@ -317,10 +315,10 @@ window.addEventListener('hashchange', () => {
     }
     else {
         start(true);
-        $('lesson').scrollIntoView({block: 'nearest'});
+        $('star-lesson').scrollIntoView({block: 'nearest'});
     }
 });
-$('reset').onclick = () => {completed.delete(stage); start(true);};
+$('reset').onclick = () => {start(true);};
 start(false);
 
 // Read only literal arguments of the G-key stack in the supplied practice project.

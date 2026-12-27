@@ -48,7 +48,7 @@ try {
         assert.equal(await page.evaluate(()=>gitLearning.get(4).sim),false);
         await page.locator('.next').click();
         for (const first of [true,false]) {
-            if (!first) await click('この練習をやり直す');
+            if (!first) await page.click('#reset');
             const compare = ['差分を見る','個数だけ'];
             const run = ['Gキーで試す','6個・間隔60'];
             await click('コミットする', ...(first ? compare : run), 'コミットする');
@@ -76,7 +76,7 @@ try {
             'Bを選ぶ','6個から5個に戻る','6個のまま、間隔が50から60になる','A → B','A → B → C → R');
         await hint('新しいR');
         assert.match(await page.locator('#progress').innerText(),/6 \/ 6 完了/);
-        await page.locator('.next').click();
+        await page.locator('#actions a[href="#practice"]').click();
         await file('original','07-recovery');
         await file('restored','07-recovery');
         await result('差がありません');

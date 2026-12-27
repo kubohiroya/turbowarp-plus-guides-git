@@ -210,7 +210,17 @@
         play.textContent = frame === 1 ? '次へ　結末を見る' : 'もう一度再生';
         replay = frame === 2;
     };
-    el('restart').onclick = () => review(0);
+    el('reset').onclick = () => {
+        if (mode === 'review') review(0);
+        if (mode === 'media') {
+            mediaSteps.clear();
+            el('original').click();
+            audio.currentTime = ending.currentTime = 0;
+            for (const id of ['missing','rights']) el(id).querySelector('[role=status]').textContent = '';
+        }
+        el('json').value = '';
+        navigate();
+    };
     review(0);
     function navigate() {
         if (mode) memos[mode] = el('memo').value;
@@ -219,18 +229,14 @@
         gitLearning.enter(mode==='lines'?18:mode==='media'?19:22);
         el('memo').value = memos[mode] || '';
         el('question').textContent = prompts[mode];
-        for (const link of document.querySelectorAll('main nav a')) {
-            const active = link.hash === '#'+mode;
-            if (active) link.setAttribute('aria-current','page');
-            else link.removeAttribute('aria-current');
-            el(link.hash.slice(1)).hidden = !active;
-        }
+        for (const id of ['lines','media','review']) el(id).hidden = mode !== id;
         audio.pause();
         ending.pause();
         ++request;
         root = null;
         el('again').hidden = true;
         el('result').textContent = '';
+        el('line-practice').hidden = mode === 'lines';
         el('files').hidden = mode === 'review';
         el('line-help').hidden = mode !== 'lines';
         el('line-steps').hidden = mode !== 'lines';

@@ -7,19 +7,16 @@
 <link rel="stylesheet" href="guide.css">
 <link rel="stylesheet" href="star-lab.css">
 <script defer src="learning.js"></script>
+<script defer src="progress-units.js"></script>
+<script defer src="simulator-nav.js"></script>
 <script defer src="star-lab.js"></script>
+<link rel="stylesheet" href="simulator-nav.css">
 </head>
 <body><turbowarp-plus-header family-only data-guide-family><a href="https://kubohiroya.github.io/turbowarp-plus-packages/" style="display:block;padding:.5rem 1rem;font:600 .92rem/1.6 system-ui,sans-serif">TurboWarp Plus</a></turbowarp-plus-header><script type="module" data-guide-family src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js"></script><main><div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="index.html">講座トップ</a></div>
-<div class="trail"><a href="index.html">Git教室</a>　›　<a href="local.html">前編</a>　›　ひとりで練習</div>
+<div id="simulator-nav" role="navigation" aria-label="模擬練習の操作"></div>
 <h1>星集めの変更を記録しよう</h1>
-<a data-learning href="progress.html">学習の進み具合</a>
 <p>画面の中だけで試せる模擬練習です。実際の作品やGitの履歴は変わりません。</p>
-<nav aria-label="練習を選ぶ">
-  <a href="#save">2　保存</a><a href="#diff">3　差分</a><a href="#commit">4　記録</a>
-  <a href="#history">5　履歴</a><a href="#run">6　実行</a><a href="#restore">7　復旧</a>
-</nav>
-<section id="lesson">
-  <div class="row"><a id="chapter"></a><button id="reset">この練習をやり直す</button></div>
+<section id="star-lesson">
   <div id="prompt"><img src="talk-lessons/assets/moko-think.svg" alt="モコ"><h2 id="question" tabindex="-1"></h2></div>
   <div id="board"></div>
   <div id="actions"></div>

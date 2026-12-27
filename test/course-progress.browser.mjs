@@ -57,7 +57,7 @@ try {
         await click('confirm');
         assert.deepEqual(await get(17),{view:true,sim:true,task:'',quiz:'',flag:false});
 
-        await click('issues');
+        await page.selectOption('#all','git-sim.html#issues');
         await reject('submit',/自分の言葉/);
         await page.fill('#title','<b>班の相談</b>');
         await page.fill('#reason','約束を大切にしたい');
