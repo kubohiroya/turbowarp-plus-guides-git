@@ -108,10 +108,22 @@ try {
         await click('again');
         await page.getByRole('button',{name:'最後に箱が閉じていて煙が出ない'}).click();
         assert.equal((await get(20)).quiz,'pass');
+        assert.match(await page.innerText('#score'),/1 \/ 3/);
+        await click('advance');
+        await page.getByRole('button',{name:'完成後のファイル名だけ'}).click();
+        await click('advance');
+        await page.getByRole('button',{name:'文字数を増やす'}).click();
+        assert.deepEqual((await get(20)).followup,['retry','retry']);
+        await page.reload();
+        await click('mistakes');
+        await page.getByRole('button',{name:'順序と確認役'}).click();
+        await click('review-item');
+        await page.getByRole('button',{name:'変更が必要な背景を共有する'}).click();
+        assert.ok(await page.isDisabled('#mistakes'));
         assert.equal(await page.locator('#rows button').count(),1);
         await click('task');
         await page.reload();
-        assert.deepEqual(await get(20),{view:true,sim:true,task:'manual',quiz:'pass',flag:true});
+        assert.deepEqual(await get(20),{view:true,sim:true,task:'manual',quiz:'pass',followup:['pass','pass'],flag:true});
         assert.match(await page.innerText('#evidence'),/自己申告/);
         await click('next');
         await click('flag');
@@ -120,7 +132,13 @@ try {
         for (let n=1;n<=25;n++) {
             await page.click('[data-lesson="'+n+'"]');
             assert.match(await page.innerText('#num'),new RegExp('第'+n+'単元'));
-            assert.equal(await page.locator('#answers button').count(),2);
+            assert.equal(await page.locator('#items button').count(),3);
+            for(const tab of await page.locator('#items button').all()){
+                await tab.click();
+                assert.equal(await page.locator('#answers button').count(),2);
+                assert.ok((await page.innerText('#question')).length>4);
+                await fit();
+            }
             await fit();
         }
         assert.equal((await get(25)).view,false);
@@ -130,7 +148,7 @@ try {
         assert.equal((await get(24)).view,false);
         await page.goto(origin+'progress.html#lesson-3');
         await page.click('#links a:last-child');
-        await page.waitForURL('**/star-lab.html?unit=3#commit');
+        await page.waitForURL('**/star-lab.html#diff');
         assert.equal((await get(3)).view,true);
         assert.equal((await get(4)).view,false);
         await page.goto(origin+'progress.html');
@@ -139,7 +157,7 @@ try {
         await click('export');
         const csv=await readFile(await (await download).path(),'utf8');
         assert.equal(csv.split('\r\n').length,26);
-        assert.match(csv,/"20".*"完了","自己申告","正解"/);
+        assert.match(csv,/"20".*"完了","自己申告","全問正解","","正解","正解","正解"/);
         await click('clear');
         await click('cancel');
         assert.equal((await get(20)).quiz,'pass');
@@ -148,13 +166,26 @@ try {
         await page.reload();
         assert.equal((await get(20)).quiz,'');
         assert.equal((await get(17)).sim,false);
+        await page.evaluate(()=>localStorage.setItem('kubohiroya.git-course.progress.v1',JSON.stringify({
+            1:{quiz:'pass',sim:true,task:'files'},2:{quiz:'retry',flag:true}
+        })));
+        await page.reload();
+        assert.match(await page.innerText('#score'),/1 \/ 3/);
+        assert.match(await page.innerText('#items [aria-current]'),/問2/);
+        assert.equal((await get(1)).task,'files');
+        await click('mistakes');
+        assert.match(await page.innerText('#num'),/第2単元/);
+        await page.getByRole('button',{name:'コミットすると増える'}).click();
+        assert.ok((await get(2)).flag);
         await page.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw Error('disabled');}}));
         await page.reload();
         await page.waitForSelector('#storage.warn');
         await click('flag');
-        assert.equal((await get(1)).flag,true);
+        assert.match(await page.innerText('#num'),/第2単元/);
+        assert.equal((await get(2)).flag,true);
+        assert.equal((await get(1)).flag,false);
         assert.deepEqual(errors,[]);
         await page.close();
-        console.log('PASS',width,'team simulations, 25 quizzes, storage, review, export and reset');
+        console.log('PASS',width,'team simulations, 75 questions, storage, review, export and reset');
     }
 } finally {await browser.close();}

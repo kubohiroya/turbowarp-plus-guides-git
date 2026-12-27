@@ -1,7 +1,12 @@
 // SPDX-License-Identifier: MPL-2.0
 'use strict';
 const $ = id => document.getElementById(id);
-const stages = ['save', 'commit', 'restore'];
+const stages = ['save', 'diff', 'commit', 'history', 'run', 'restore'];
+const oldUnit = new URLSearchParams(location.search).get('unit');
+const oldRoutes = {'3#commit':'diff', '5#restore':'history', '6#restore':'run'};
+if (Object.hasOwn(oldRoutes,oldUnit+location.hash)) {
+    history.replaceState(null,'',location.pathname+'#'+oldRoutes[oldUnit+location.hash]);
+}
 const completed = new Set();
 const A = [5, 60], B = [6, 60], C = [6, 50];
 let stage;
@@ -54,7 +59,7 @@ function ask(question, choices, focus = true) {
 }
 
 function progress() {
-    $('progress').textContent = '模擬練習　' + completed.size + ' / 3 完了';
+    $('progress').textContent = '模擬練習　' + completed.size + ' / ' + stages.length + ' 完了';
     for (const link of document.querySelectorAll('nav a')) {
         const key = link.hash.slice(1);
         if (key === stage) link.setAttribute('aria-current', 'step');
@@ -71,9 +76,9 @@ function done(summary, reason) {
     explain(reason, true);
     const link = document.createElement('a');
     link.className = 'next';
-    const next = stages.find(s => !completed.has(s));
+    const next = stages[stages.indexOf(stage)+1];
     link.href = '#' + (next || 'practice');
-    link.textContent = next ? '次の練習へ　' + ({save:'保存', commit:'コミット', restore:'復元'})[next] : '実際の作品で試す ↓';
+    link.textContent = next ? '次の練習へ　' + document.querySelector('nav a[href="#'+next+'"]').dataset.label : '実際の作品で試す ↓';
     $('actions').append(link);
 }
 
@@ -100,6 +105,85 @@ function save(focus) {
     ask('星を5個から6個にしたよ。元のファイルを5個のままにして、別名で6個を残すには？', actions, focus);
 }
 
+function codePanel(text) {
+    const code=document.createElement('pre');
+    code.textContent=text;
+    $('board').append(code);
+}
+
+function diff(focus) {
+    show(['記録 A',A],['保存した作品',C]);
+    ask('依頼は「間隔を保って星を1個増やす」。保存したコードを調べよう。',[
+        ['タイトルを比べる','同じタイトルでもコードは変わるよ。'],
+        ['Aとの差分を開く',()=>{
+            codePanel('− 星の数を 5 にする\n＋ 星の数を 6 にする\n− 間隔を 60 にする\n＋ 間隔を 50 にする');
+            ask('− は前の行、＋ は今の行。予定にない変更は？',[
+                ['5 → 6','星を増やすのは依頼どおりだよ。'],
+                ['60 → 50',()=>{
+                    ask('間隔の変更だけを取り消したらどう並ぶ？',[
+                        ['5個・間隔60','個数の変更は残そう。'],
+                        ['6個・間隔60',()=>{
+                            show(['記録 A',A],['直した作品',B]);
+                            codePanel('− 星の数を 5 にする\n＋ 星の数を 6 にする\n　 間隔を 60 にする');
+                            done('差分を個数だけに絞れたね。','星の右端が伸びたね。間隔は60のまま、個数だけが変わったよ。まだコミットはしていないよ。');
+                        }]
+                    ]);
+                }]
+            ]);
+        }]
+    ],focus);
+}
+
+function historyLab(focus) {
+    const entries=[['A','星を並べる',A],['B','ゴールに届くよう1個増やす',B],['C','間隔を縮める',C]];
+    const visited=new Set();
+    function inspect(i){
+        const [id,title,values]=entries[i];
+        visited.add(id);
+        show(['閲覧中 '+id,values],['現在 C',C]);
+        codePanel(id+'　'+title+'\n星の数を '+values[0]+' にする\n間隔を '+values[1]+' にする');
+        const links=entries.map(([key,reason],j)=>[(visited.has(key)?'✓ ':'')+key+'　'+reason,()=>inspect(j)]);
+        ask('昨日のBと今日のCを順に開いて、どの命令が変わったか報告しよう。',[
+            ...links, ['星の数が変わった','AからBで変わったのが個数。BとCの個数も読もう。'],
+            ['間隔が60から50になった',()=>{
+                if(!visited.has('B')||!visited.has('C'))return explain('BとCのコードを両方開いて確かめよう。');
+                show(['昨日 B',B],['今日 C',C]);
+                done('変わった命令を特定できたね。','BもCも星は6個。昔のコードを読んでも、今の作品はCのままだよ。');
+            }]
+        ],visited.size>1||focus);
+    }
+    inspect(0);
+}
+
+function run(focus) {
+    show(['作業中 C',C]);
+    ask('保存済みの練習コピーで、昨日のBを試してから戻そう。最初は見るだけだよ。',[
+        ['この版に戻す…','先に別プレイヤーで確かめよう。まだ今の作品は変えないよ。'],
+        ['Bを別プレイヤーで開く',()=>{
+            show(['プレイヤー B（停止中）',[0,60]],['作業中 C',C]);
+            ask('別プレイヤーを開いたよ。Gキーの動きを試そう。',[
+                ['Gキーで実行',()=>{
+                    show(['プレイヤー B',B],['作業中 C',C]);
+                    $('board').firstChild.classList.add('running');
+                    ask('プレイヤーの方が右まで届くね。閉じた直後の作品は？',[
+                        ['Bに切り替わる','見ただけでは作業中のCは変わらないよ。'],
+                        ['Cのまま閉じる',()=>{
+                            show(['作業中 C',C],['戻したい版 B',B]);
+                            ask('今度は間隔を60に戻そう。作業中の変更はなく、復元先は練習コピーだよ。',[
+                                ['Bをもう一度開く','開くだけでは間隔は変わらないよ。'],
+                                ['Bを選んで「この版に戻す…」',()=>{
+                                    show(['復元前 C',C],['復元後 R',B]);
+                                    done('実行と復元を使い分けたね。','別プレイヤーで試す間は手元はCのまま。復元した今はBと同じ間隔60で、新しい記録Rが増えたよ。');
+                                }]
+                            ]);
+                        }]
+                    ]);
+                }]
+            ]);
+        }]
+    ],focus);
+}
+
 function commit(focus) {
     let compared = false, tested = false;
     show(['保存した作品', B], ['履歴 A', A]);
@@ -108,7 +192,7 @@ function commit(focus) {
         button.textContent = '✓ ' + button.textContent;
     };
     const compare = () => {
-        ask('差分を見よう。今回変えたのはどこ？', [
+        ask('星を並べるコードを比べよう。変わったのはどこ？', [
             ['間隔だけ', '間隔はどちらも60。左端をそろえて星の数を比べよう。'],
             ['個数だけ', () => { compared = true; ready(); }],
             ['両方', '右端の星は増えたけれど、隣り合う星の間隔は変わったかな？']
@@ -132,13 +216,10 @@ function commit(focus) {
                         !tested ? '差分は確認済み。Gキーでも試そう。' : '実行結果は確認済み。保存した差分も見よう。'));
                     return;
                 }
-                ask('ゴールに届くように星を増やしたよ。後から読んで理由が分かる記録は？', [
-                    ['間隔を広げてゴールまで並べた', '間隔は60のままだね。差分に合う言葉を選ぼう。'],
-                    ['ゴールまで届くよう星を5個から6個に増やした', () => {
-                        show(['履歴 A', A], ['新しい履歴 B', B]);
-                        done('Aを残してBを記録できたね。', '差分の確認と実行はどちらが先でも大丈夫。変更の内容と理由を一緒に残せたね。');
-                    }],
-                    ['修正した', 'どこを直したかも、なぜ直したかも分からないね。あとで履歴から探せる言葉にしよう。']
+                codePanel('保存済みの変更\n① 星の数　5 → 6\n② 背景の色　昼 → 夜（別の試作）');
+                ask('背景の試作も保存してあったよ。星の変更だけをまとめるには、記録に何を含める？',[
+                    ['①と②を一緒に記録する','背景の試作は別の理由だよ。今回の記録から外そう。'],
+                    ['① 星の数だけを選ぶ', message]
                 ]);
             }]
         ], move);
@@ -147,6 +228,18 @@ function commit(focus) {
         if (compared || tested) explain(compared && tested ? '個数の差分と実行結果が一致したよ。記録に進もう。' :
             compared ? '個数だけが変わったね。次は動かしてみよう。' : '予定どおり6個だね。次は差分を確認しよう。', true);
     }
+    function message(){
+        show(['記録する変更',B],['履歴 A',A]);
+        codePanel('選択中　星の数　5 → 6\n次回に残す　背景の色');
+        ask('ゴールに届くように星を増やしたよ。後から読んで理由が分かる記録は？', [
+            ['間隔を広げてゴールまで並べた', '間隔は60のままだね。差分に合う言葉を選ぼう。'],
+            ['ゴールまで届くよう星を5個から6個に増やした', () => {
+                show(['履歴 A', A], ['新しい履歴 B', B]);
+                done('Aを残してBを記録できたね。', '差分の確認と実行はどちらが先でも大丈夫。今回は個数と理由だけを記録し、背景は次の変更に残せたね。');
+            }],
+            ['修正した', 'どこを直したかも、なぜ直したかも分からないね。あとで履歴から探せる言葉にしよう。']
+        ]);
+    }
     ready(focus);
 }
 
@@ -154,7 +247,12 @@ function restore(focus) {
     show(['A', A], ['B', B], ['C（現在）', C]);
     ask('今のCを残して、星が6個・間隔60だった版を試したい。最初にどうする？', [
         ['今の作品を直接書き換える', '編集中の作業が失われないように、元の作品を残してから試そう。'],
-        ['未保存の作業を保護し、フォルダを複製する', choosePreview]
+        ['未保存の作業を保護し、フォルダを複製する', () => {
+            ask('元の作品は保管したよ。復元を試す場所を確認しよう。', [
+                ['元のフォルダで復元','元の作品をそのまま残せる作業場所を選ぼう。'],
+                ['複製したフォルダで試す', choosePreview]
+            ]);
+        }]
     ], focus);
 }
 
@@ -191,7 +289,7 @@ function confirmRestore() {
 }
 
 function restoredHistory() {
-    show(['元の作品 C', C], ['コピー C', C], ['コピーの復元版 R', B]);
+    show(['元の作品 C', C], ['コピーの復元前 C', C], ['コピーの復元版 R', B]);
     ask('復元を確定したよ。コピーの履歴はどうなった？', [
         ['A → B', 'Cは消えないよ。Bと同じ内容をもう一度記録するんだ。'],
         ['A → B → C → R', () => done('元の作品を保護して復元できたね。',
@@ -200,22 +298,23 @@ function restoredHistory() {
 }
 
 function practiceUnit(key) {
-    if (key === 'commit') return gitLearning.fromLink([3,4],4);
-    if (key === 'restore') return gitLearning.fromLink([5,6,7],7);
-    return 2;
+    return stages.indexOf(key)+2;
 }
 function start(focus) {
-    stage = stages.find(key => location.hash === '#' + key) || 'save';
+    stage = location.hash==='#practice' ? 'restore' : stages.find(key => location.hash === '#' + key) || 'save';
     const chapter = String(practiceUnit(stage)).padStart(2,'0');
-    gitLearning.enter(location.hash==='#practice'?7:Number(chapter));
+    gitLearning.enter(Number(chapter));
     $('chapter').href = 'talk-lessons/local.html#chapter-' + chapter;
     $('chapter').textContent = '第' + Number(chapter) + '単元の解説';
     progress();
-    ({save, commit, restore})[stage](focus);
+    ({save, diff, commit, run, restore, history:historyLab})[stage](focus);
 }
 for (const link of document.querySelectorAll('nav a')) link.dataset.label = link.textContent;
 window.addEventListener('hashchange', () => {
-    if (location.hash === '#practice') gitLearning.enter(7);
+    if (location.hash === '#practice') {
+        if(stage!=='restore')start(false);
+        else gitLearning.enter(7);
+    }
     else {
         start(true);
         $('lesson').scrollIntoView({block: 'nearest'});

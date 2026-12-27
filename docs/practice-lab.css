@@ -42,7 +42,7 @@
 }
 @media(max-width:720px){
  .lab-bar { font-size:.85rem; gap:5px }
- .sim .switcher { width:100%; justify-content:space-between }
+ .sim .switcher { width:100%; justify-content:space-between; white-space:nowrap }
  .sim .switcher select { font-size:.85rem; padding:5px }
  .sim .window>div,.sim fieldset { padding:8px }
  #desk { gap:12px }

@@ -469,7 +469,7 @@
       ]
     }
   ],
-  "simulator": "../star-lab.html?unit=3#commit",
+  "simulator": "../star-lab.html#diff",
   "diagrams": [
     {
       "category": "Gitの機能",

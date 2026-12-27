@@ -142,6 +142,48 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
     })).sort((a,b) => a.n - b.n);
     await writeFile(path.join(root, 'docs/progress-units.js'), '// Generated from the lesson index.\nwindow.gitUnits = ' +
         JSON.stringify(progressUnits, null, 2) + ';\n');
+    // Both handouts use the same exercise routes as the course and progress tracker.
+    const practiceGoals = [
+        ['練習用コピーを開き、履歴を調べる','保存先と編集中の作品を指し、履歴が空の理由を言える'],
+        ['コピー保存と上書きを比べる','保存先が変わってもコミット数が増えないと予測する'],
+        ['星の個数と間隔の差分を読む','＋と−から予定外の間隔変更を見つける'],
+        ['変更の理由を添えて記録する','背景の試作を外し、個数の変更とゴールとの関係を述べる'],
+        ['過去のコードを読み比べる','BとCで異なる命令を指し、現在の版を答える'],
+        ['別プレイヤーで試してから復元する','閉じた直後と復元後で間隔がどう違うか示す'],
+        ['元の作品を守ってコピーで復旧する','復元先を確認し、元のCとコピーのRを区別する'],
+        ['試作の枝を作りHEADを追う','本編が動かない理由をグラフ上で説明する'],
+        ['早送りと二つの親を比べる','どの枝で統合し、何が親になるか示す'],
+        ['競合を中止し、合意した数で解決する','中止したときに残る版と解決後の数を示す'],
+        ['履歴ごと複製する','片方だけに保存した変更がどこから見えるか説明する'],
+        ['送信・取得・取り込みを試す','取得後と取り込み後で動いた先端を指す'],
+        ['星を増やすPRを組み立てる','枝の向き、相談番号、変更理由、再現手順を確認する'],
+        ['検査と承認を照合し本編を更新する','失敗や古い承認で止まり、最新の版を手元で試す'],
+        ['公開前の履歴と利用条件を点検する','履歴の情報と班内限定の許可を指して公開を見送る'],
+        ['開始版と完成見本を上演する','約束の場面と結末の言葉・絵の違いを示す'],
+        ['班のリポジトリを複製する','所有者と開始版を確認し、両方で素材を確認する'],
+        ['乙姫の一言を記録して戻す','自動更新された値と画面設定を区別し、元のBとコピーのRを比べる'],
+        ['背景と効果音を一つずつ替える','背景だけの変更と音を加えた効果を説明する'],
+        ['相談をIssueにして分担する','二人が同じ場面に触れる順序と確認役を決める'],
+        ['枝を使って別の結末を作る','二つの枝で衣装とセリフが合うか上演で確認する'],
+        ['レビューで指摘し、修正版を再確認する','版と場面を示して矛盾を伝え、修正版の煙と箱を確かめる'],
+        ['二つのセリフの競合を解消する','両者の意図が残る文を作り、それぞれのコピーを更新する'],
+        ['検査ログを読み、素材を直して再検査する','失敗の原因と修正版の結果を示し、演出も確かめる'],
+        ['配布範囲を選び、以前の版に復帰する','許可と版の目印を照合し、取得後に上演する']
+    ];
+    for (const teacher of [false,true]) {
+        const file = path.join(root,'docs',teacher?'teacher-guide.html':'practice-guide.html');
+        const source = await readFile(file,'utf8');
+        const marker = /<!-- practice-map -->[\s\S]*?<!-- end-practice-map -->/;
+        if (!marker.test(source)) throw new Error('Missing practice map in '+file);
+        const groups = ['前編','後編','応用編'].map((name,i)=>{
+            const cards = progressUnits.filter(u=>u.file===['local.html','github.html','applied.html'][i]).map(u=>{
+                const [task,evidence] = practiceGoals[u.n-1]!;
+                return `<li><a href="${u.exercise}">${u.n}　${task}</a>${teacher?'<p>'+evidence+'。</p>':'　<a href="progress.html#lesson-'+u.n+'">確認問題</a>'}</li>`;
+            });
+            return `<details><summary>${name}　${cards.length}単元</summary><ul>${cards.join('\n')}</ul></details>`;
+        });
+        await writeFile(file,source.replace(marker,'<!-- practice-map -->\n'+groups.join('\n')+'\n<!-- end-practice-map -->'));
+    }
     const catalog = school(routes, false, localLinks, version);
     const talk = school(routes, true, localLinks + targetScript, version);
     for (const [i, route] of routes.entries()) {

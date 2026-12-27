@@ -28,7 +28,7 @@ try {
         for (const route of ['local.html', 'talk-lessons/local.html']) {
             await page.goto(new URL('../docs/' + route, import.meta.url).href);
             const steps = await page.locator('.git-practice').evaluateAll(links => links.map(a => a.hash));
-            assert.deepEqual(steps, ['#save', '#commit', '#commit', '#restore', '#restore', '#restore']);
+            assert.deepEqual(steps, ['#save', '#diff', '#commit', '#history', '#run', '#restore']);
         }
         await page.locator('.git-practice').first().click();
         await page.waitForSelector('#actions button');
@@ -42,32 +42,47 @@ try {
         await click('コピー元','6個の版が増える','5個の版のまま');
         await hint('履歴の最後はA');
         await page.locator('.next').click();
+        await click('タイトルを比べる','Aとの差分を開く','5 → 6','60 → 50','5個・間隔60');
+        assert.equal(await page.evaluate(()=>gitLearning.get(3).sim),false);
+        await click('6個・間隔60');
+        assert.equal(await page.evaluate(()=>gitLearning.get(4).sim),false);
+        await page.locator('.next').click();
         for (const first of [true,false]) {
             if (!first) await click('この練習をやり直す');
             const compare = ['差分を見る','個数だけ'];
             const run = ['Gキーで試す','6個・間隔60'];
             await click('コミットする', ...(first ? compare : run), 'コミットする');
             await hint(first ? 'Gキー' : '差分');
-            await click(...(first ? run : compare), 'コミットする', '修正した');
+            await click(...(first ? run : compare), 'コミットする', '①と②を一緒に記録する', '① 星の数だけを選ぶ', '修正した');
             await hint('履歴から探せる');
             await click('ゴールまで届くよう星を5個から6個に増やした');
             await hint('どちらが先でも');
         }
         await page.locator('.next').click();
+        await click('間隔が60から50になった');
+        await hint('両方');
+        await click('B　ゴールに届くよう1個増やす','C　間隔を縮める','星の数が変わった','間隔が60から50になった');
+        assert.equal(await page.evaluate(()=>gitLearning.get(6).sim),false);
+        await page.locator('.next').click();
+        await click('この版に戻す…','Bを別プレイヤーで開く','Gキーで実行','Bに切り替わる','Cのまま閉じる','Bをもう一度開く');
+        await hint('開くだけ');
+        await click('Bを選んで「この版に戻す…」');
+        assert.equal(await page.evaluate(()=>gitLearning.get(7).sim),false);
+        await page.locator('.next').click();
         const protect = '未保存の作業を保護し、フォルダを複製する';
-        await click('今の作品を直接書き換える', protect, 'Aを開く', 'Bを開く', 'Bに変わった');
+        await click('今の作品を直接書き換える', protect, '元のフォルダで復元', '複製したフォルダで試す', 'Aを開く', 'Bを開く', 'Bに変わった');
         await hint('見るだけ');
         await click('Cのまま','Bを選ぶ','キャンセルして選び直す','Cを選ぶ',
             'Bを選ぶ','6個から5個に戻る','6個のまま、間隔が50から60になる','A → B','A → B → C → R');
         await hint('新しいR');
-        assert.match(await page.locator('#progress').innerText(),/3 \/ 3 完了/);
+        assert.match(await page.locator('#progress').innerText(),/6 \/ 6 完了/);
         await page.locator('.next').click();
         await file('original','07-recovery');
         await file('restored','07-recovery');
         await result('差がありません');
         await file('restored','02-uninitialized');
         await result('個数も変わっています');
-        assert.deepEqual(await page.evaluate(()=>[2,3,4,5,6,7].map(n=>gitLearning.get(n).sim)),[true,false,true,false,false,true]);
+        assert.deepEqual(await page.evaluate(()=>[2,3,4,5,6,7].map(n=>gitLearning.get(n).sim)),[true,true,true,true,true,true]);
         assert.equal(await page.evaluate(()=>gitLearning.get(7).task),'');
         await file('restored','01-history');
         await result('数値の確認は完了');

@@ -76,6 +76,9 @@ try {
         await choose(1);
         await wait('#feedback','ふた');
         await choose(2);
+        await choose(2);
+        await wait('#feedback','どの版');
+        await choose(1);
         await choose(1);
         await wait('#feedback','姿が残る');
         await choose(3);

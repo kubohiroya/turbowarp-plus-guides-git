@@ -58,3 +58,11 @@ summary { cursor:pointer; font-weight:700 }
  .lead img { width:48px }
  .settings { margin-top:16px }
 }
+
+#items {display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+#items button {font-size:.85rem;padding:6px 9px}
+#items [aria-current],#advance {background:#4638a9;color:white}
+#score {color:var(--good);font-size:.94rem}
+#question {font-weight:650;scroll-margin-top:80px}
+#mistakes:disabled {color:var(--muted);cursor:default}
+#advance,#review-item,#again {margin:4px 0}

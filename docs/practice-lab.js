@@ -4,6 +4,8 @@
     const media = name => 'story-lab/' + storyFixture.media[name].file;
     const lessons = {
         start: [1,'Gitで最初の作品を準備しよう',['コピー','保存先','開く','履歴'],start],
+        proposal: [13,'変更を提案しよう',['送信','枝','説明','提案'],proposal],
+        integrate: [14,'最新の提案を取り込もう',['検査','承認','統合','更新'],integrate],
         safety: [15,'公開前に点検しよう',['共有先','履歴','素材','判断'],safety],
         tour: [16,'玉手箱の約束を見比べよう',['作品','開始版','見本','比較'],tour],
         lines: [18,'乙姫の一言を変えて戻そう',['編集','上演','記録','復元'],lines],
@@ -111,6 +113,77 @@
                 on('zero',()=>go(4));
             }
         } else finish('Git の準備ができた！','元の作品とコピーは別々だよ。次は保存とコミットの違いを比べよう。',project(true)+sheet('Git 履歴','main　／　0件'));
+    }
+
+    const goalStars = () => sheet('班の相談 #3','星がゴールに届かない。間隔を保って1個増やそう。');
+    const patchStars = '<div class="diff"><del>− ★ ★ ★ ★ ★　5個</del><ins>＋ ★ ★ ★ ★ ★ ★　6個</ins>間隔　60（変更なし）</div>';
+    function proposal(){
+        if(step===0){
+            panel('仲間に変更を見せよう','提案をまとめて相談する場所がプルリクエスト（PR）だよ。手元の枝 stars でコミット B を作った。仲間にも見えるようにするには？',
+                goalStars()+sheet('手元　stars','B　星を1個増やした',true)+sheet('班の共有先　main','A　星は5個'),
+                stack(button('local','手元でもう一度保存する'),button('push','班の共有先に stars を送信する')));
+            on('local',()=>hint('保存だけでは仲間に届かないよ。作業用の枝を送ろう。'));
+            on('push',()=>go(1));
+        } else if(step===1){
+            panel('どちらへ取り込む？','班の本編は main、試作は stars。本編に試作を提案しよう。矢印の先が受け取る側だよ。',
+                sheet('班の共有先','main　A　★★★★★<br>stars　B　★★★★★★',true)+'<h3 id="direction"></h3>',
+                `<label>変更を送る枝（head）<select id="head"><option>main</option><option>stars</option></select></label>
+                <label>受け取る枝（base）<select id="base"><option>stars</option><option>main</option></select></label>${button('compare','差分を確認',true)}`);
+            const direction=()=>$('direction').textContent=$('head').value+' → '+$('base').value;
+            $('head').onchange=$('base').onchange=direction;
+            direction();
+            on('compare',()=>{
+                if($('head').value===$('base').value)return hint('同じ枝同士だよ。別の枝を選ぼう。');
+                if($('head').value!=='stars')return hint('向きが逆だよ。受け取る本編を右側にしよう。');
+                go(2);
+            });
+        } else if(step===2){
+            panel('PRの説明を組み立てよう','相談の番号と、実際に変えた内容、仲間が試せる手順を選んでね。',goalStars()+patchStars,
+                `<label>題名<select id="subject"><option>修正しました</option><option>#3 ゴールまで届くよう星を6個に</option></select></label>
+                <label>変更点<select id="change"><option>間隔を広げた</option><option>個数だけを5から6に変えた</option></select></label>
+                <label>確認手順<select id="how"><option>見てください</option><option>Gキーで6個目がゴールに届くか確認</option></select></label>${button('draft','提案をプレビュー',true)}`);
+            on('draft',()=>{
+                if(!$('subject').selectedIndex)return hint('どの相談に応えたのかな？ 番号と目的を入れよう。');
+                if(!$('change').selectedIndex)return hint('間隔は60のまま。差分を読み直そう。');
+                if(!$('how').selectedIndex)return hint('初めて見る人にもキーと期待する動きが伝わる手順を選ぼう。');
+                state.draft=['subject','change','how'].map(id=>$(id).value).join('\n');
+                go(3);
+            });
+        } else if(step===3){
+            panel('提案を作って相談しよう','この班では、取り込む前に別の人に見てもらうよ。',sheet('stars　B → main　A','変更の提案',true)+'<pre id="draft-text"></pre>',
+                stack(button('skip','すぐに main に取り込む'),button('create-pr','PRを作成してレビューを依頼する')));
+            $('draft-text').textContent=state.draft;
+            on('skip',()=>hint('提案と統合は別の操作。先に確認役を呼ぼう。'));
+            on('create-pr',()=>go(4));
+        } else finish('提案を送れたね','PRを作った段階では本編は5個のまま。次は確認役の返事と検査を見よう。',sheet('模擬PR #4　確認待ち','stars　B → main　A<br>班の相談 #3',true)+patchStars);
+    }
+    function integrate(){
+        const status=(version,test,review)=>sheet('模擬PR #4　stars → main','提案の版　'+version+'<br>自動検査　'+test+'<br>レビュー　'+review,true)+patchStars;
+        if(step===0){
+            panel('取り込む前に検査を読もう','班のルールは「最新の版で検査に成功し、別の人の承認を得る」。星を増やす提案が届いたよ。',
+                status('B','失敗　ゴール判定が5個のまま','B を承認済み'),
+                stack(button('force','承認済みなので統合する'),button('fix','作者にゴール判定の修正を依頼')));
+            on('force',()=>hint('検査が失敗しているよ。星の数とゴール判定が合っていないね。'));
+            on('fix',()=>go(1));
+        } else if(step===1){
+            panel('修正が届いたよ','作者がゴール判定を直して、新しい版 C を送ったよ。承認されたのはどの版かな？',
+                status('C','C で成功','B を承認済み')+sheet('追加の差分','ゴール判定　5個 → 6個'),
+                stack(button('old','前の承認で進める'),button('review','C を再生して再レビューを依頼')));
+            on('old',()=>hint('承認されたBの後に変更があるよ。最新のCも確認してもらおう。'));
+            on('review',()=>go(2));
+        } else if(step===2){
+            panel('最新の版を取り込もう','確認役もGキーで6個集めてゴールできたよ。班の本編に反映しよう。',
+                status('C','C で成功','C を承認済み')+sheet('本編 main　A','星もゴール判定も5個'),
+                stack(button('close-pr','取り込まずにPRを閉じる'),button('merge','確認した C を main に統合する')));
+            on('close-pr',()=>hint('閉じるだけでは本編に変更が入らないよ。'));
+            on('merge',()=>go(3));
+        } else if(step===3){
+            panel('手元にも届いたかな？','班の main に統合版 M ができたよ。手元は main で未保存の変更はないよ。',
+                sheet('共有先　main　M','★★★★★★　6個でゴール',true)+sheet('手元　main　'+(state.updated?'M':'A'),state.updated?'★★★★★★　6個でゴール':'★★★★★　5個でゴール'),
+                stack(button('pull','手元の main を更新する'),button('test','Gキーで試す')));
+            on('pull',()=>{state.updated=true;render();});
+            on('test',()=>state.updated?go(4):hint('5個でゴールしたね。手元はまだAだよ。共有先から取り込もう。'));
+        } else finish('手元も本編とそろったね','検査と承認を同じ版で確認し、統合後に手元の main も更新したよ。',sheet('共有先も手元も M','★★★★★★　6個でゴール！',true));
     }
 
     function safety() {
