@@ -2,8 +2,8 @@
 type Route = {file: string; title: string; items: {id: string; title: string; unit: string}[]};
 const parts = [
     {label: '前編', title: 'Gitで履歴を残す', goal: '作品の変更を記録し、違いを比べて、前の状態に戻してみよう。', note: 'GitHubアカウント不要'},
-    {label: '後編', title: 'GitHubで協力する', goal: '仲間に変更を送り、レビューを通して一つの作品にまとめよう。', note: '実習にはGitHubアカウントが必要'},
-    {label: '応用編', title: '紙芝居を共同制作する', goal: '班でセリフや絵を分担し、別の結末を作って上演しよう。', note: '後編を終えた人向け・班で実習'}
+    {label: '後編', title: 'GitHubで協力する', goal: '仲間に変更を送り、レビューを通して一つの作品にまとめよう。', note: '一人で練習可・共同実習にはアカウントが必要'},
+    {label: '応用編', title: '紙芝居を共同制作する', goal: '班でセリフや絵を分担し、別の結末を作って上演しよう。', note: '一人で予習してから、班で実習'}
 ];
 const illustrations = [
     `<g transform="rotate(-10 120 60)"><rect x="66" y="21" width="85" height="85" rx="9" fill="#96baff"/></g>
@@ -64,10 +64,17 @@ export function school(routes: Route[], talk: boolean, scripts: string, version:
 <div class="hero">
 <img src="${assets}pura-explain.svg" width="328" height="300" alt="プラ">
 <div>${home && !talk ? '' : `<div class="eyebrow"><a data-catalog href="${base}index.html">${name}</a>${home ? '' : '　/　' + parts[current].label + (talk ? 'の会話と解説' : '')}</div>`}
-<h1>${title}</h1><p>${lead}</p></div>
+<h1>${title}</h1><p>${lead}</p>${home ? '<a class="sim-jump" href="#sim-heading">一人で練習するには？ ↓</a>' : ''}</div>
 <img src="${assets}moko-${home?'celebrate':'think'}.svg" width="328" height="300" alt="モコ">
 </div>
 ${nav}
+${home ? `<section class="sim-intro" aria-labelledby="sim-heading">
+<div><h2 id="sim-heading">一人で試せる Git シミュレーター</h2>
+<p>初めての保存から仲間との共同制作まで、全25単元をブラウザーで練習できます。GitHub のアカウントも、練習相手もいりません。</p>
+<p>共有先も仲間の手元も画面の中で再現します。本物の作品や Git の履歴は変わりません。作品を残したり、仲間に届けたりするときは実際の Git を使いましょう。</p></div>
+<div><a href="${base}practice-lab.html#start">第1単元から練習する →</a>
+<a href="${base}practice-guide.html#simulator">使い方と実習との違い</a></div></section>` :
+`<p class="sim-note">一人で試すなら、各単元の「シミュレーター」へ。<a href="${base}practice-guide.html#simulator">練習と実習の違い</a></p>`}
 <nav class="tools" aria-label="学習の手引き"><a href="${base}practice-guide.html#prerequisites">受講前の確認</a><a href="${base}glossary.html">用語索引</a><a href="${base}learning-path.html">発展学習</a><a href="${base}progress.html" data-learning>学習の進み具合</a></nav>
 </header>
 ${content}

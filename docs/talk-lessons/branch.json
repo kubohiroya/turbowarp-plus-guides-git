@@ -181,6 +181,96 @@
               "side": "bottom"
             }
           }
+        },
+        {
+          "id": "simulator-0",
+          "actor": "pura",
+          "text": "枝を作った瞬間に新しい版もできるかな？「練習 ↗」のグラフで、まず星が6個の B を選んでみよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-1",
+          "actor": "moko",
+          "text": "試作の枝を作って切り替えたよ。名前は二つなのに、丸は増えていないね。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-2",
+          "actor": "pura",
+          "text": "丸は記録した版だよ。試作で間隔を50にして保存し、それからコミットしてみよう。どの瞬間に D が現れるかな？",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-3",
+          "actor": "moko",
+          "text": "コミットしたときだ！　本編は B に残っているよ。ぼくの作品にも試作の枝ができたの？",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-4",
+          "actor": "pura",
+          "text": "グラフの中だけだよ。「解説」の「練習」で、本物の履歴と比べよう。実際の枝を作るには、練習用の作品を開いて Git で操作しよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-5",
+          "actor": "moko",
+          "text": "先にグラフで結果を予想して、次は作品の履歴で確かめるんだね。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
         }
       ]
     },
@@ -428,6 +518,7 @@
       ]
     }
   ],
+  "simulator": "../history-lab.html#branch",
   "diagrams": [
     {
       "category": "Gitの機能",
@@ -471,6 +562,17 @@
         "Bは6個・間隔60",
         "試作Dは6個・間隔50",
         "mainに戻ると6個・間隔60"
+      ]
+    },
+    {
+      "category": "練習",
+      "title": "枝を作ると、丸はいくつ増える？",
+      "description": "枝を作るだけでは丸は増えません。練習で D を記録しても、実際の作品に試作の枝はできません。",
+      "src": "assets/simulator-branch.gif",
+      "captions": [
+        "本編は B",
+        "試作も B から出発",
+        "試作に D を記録"
       ]
     }
   ]

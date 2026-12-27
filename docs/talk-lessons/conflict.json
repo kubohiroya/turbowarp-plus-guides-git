@@ -458,6 +458,7 @@
       ]
     }
   ],
+  "simulator": "../history-lab.html#conflict",
   "diagrams": [
     {
       "category": "Gitの機能",

@@ -59,6 +59,8 @@ try {
             for(const prefix of ['','talk-lessons/']){
                 await p.goto(site+prefix+route+'.html');
                 assert.deepEqual(await p.locator('a[href*="history-lab.html#"]').evaluateAll(as=>as.map(a=>a.href)),
+                    hrefs.flatMap(h=>prefix?[site+h,site+h]:[site+h]));
+                if(prefix) assert.deepEqual(await p.locator('.sim-action a[href*="history-lab.html#"]').evaluateAll(as=>as.map(a=>a.href)),
                     hrefs.map(h=>site+h));
             }
         }

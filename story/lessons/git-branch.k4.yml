@@ -148,6 +148,46 @@ scenes:
       anchor: how
       text: "枝を切り替えれば、元の60と試作の50を比べられるんだね。"
       waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      anchor: simulator-0
+      text: "枝を作った瞬間に新しい版もできるかな？「練習 ↗」のグラフで、まず星が6個の B を選んでみよう。"
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      anchor: simulator-1
+      text: "試作の枝を作って切り替えたよ。名前は二つなのに、丸は増えていないね。"
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      anchor: simulator-2
+      text: "丸は記録した版だよ。試作で間隔を50にして保存し、それからコミットしてみよう。どの瞬間に D が現れるかな？"
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      anchor: simulator-3
+      text: "コミットしたときだ！　本編は B に残っているよ。ぼくの作品にも試作の枝ができたの？"
+      figure:
+        asset: figure_git_branch
+        alt: "本編と試作は B で分かれ、試作には間隔を50にした D がある。"
+        caption: "試作の D から親の B まで線をたどろう。本編の E はこのあとの変更だよ"
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      anchor: simulator-4
+      text: "グラフの中だけだよ。「解説」の「練習」で、本物の履歴と比べよう。実際の枝を作るには、練習用の作品を開いて Git で操作しよう。"
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      anchor: simulator-5
+      text: "先にグラフで結果を予想して、次は作品の履歴で確かめるんだね。"
+      waitFor: advance
   - goto: practice
   practice:
   - stage: board

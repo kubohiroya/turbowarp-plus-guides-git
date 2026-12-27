@@ -138,6 +138,46 @@ scenes:
       anchor: how
       text: じゃあ、乙姫の言葉と太郎の返事をメモして、あとで比べよう。
       waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      anchor: simulator-0
+      text: "班の仲間がまだ集まっていなくても、「練習 ↗」で一人で上演を見比べられるよ。開始版と見本で、太郎が箱をどうしたか見てね。「解説」の「練習」でも二つの結末を比べられるよ。"
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      anchor: simulator-1
+      text: "開始版は煙が出た！　見本では箱を閉じたままだよ。セリフだけでなく、絵にも違いがあるね。"
+      figure:
+        asset: figure_git_story_tour
+        alt: "開始版では竜宮城の約束のあと、太郎が浜辺で箱を開ける。"
+        caption: "見本では、浜辺で箱を持つ姿がどう変わるかな？"
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      anchor: simulator-2
+      text: "作る役なら、どのセリフと絵を変えたい？　確かめる役なら、約束を守れたと分かる場面を探してみよう。"
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      anchor: simulator-3
+      text: "両方の役を試したら、班の作品にもこの結末が入るの？"
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
+      anchor: simulator-4
+      text: "練習だけでは班の台本も絵も変わらないよ。実習では班の作品を直し、Git で記録して共有しよう。仲間に上演してもらって初めて、意図が伝わったか分かるよ。"
+      waitFor: advance
+  - Moko.say:
+      styles:
+      - moko
+      anchor: simulator-5
+      text: "まず一人で見る場所を決めて、次は班のみんなと確認するんだね。"
+      waitFor: advance
   - goto: practice
   practice:
   - stage: board

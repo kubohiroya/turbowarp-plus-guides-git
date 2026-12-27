@@ -10,6 +10,7 @@
     "prepare:app": "node scripts/prepare.ts",
     "build": "node scripts/build.ts",
     "preview": "node scripts/preview.mjs",
+    "build:simulator-gifs": "node scripts/render-simulator-gifs.ts",
     "build:git-gifs": "node scripts/render-git-gifs.ts",
     "build:talk": "node scripts/build-talk-lessons.ts",
     "check:talk": "node scripts/check-talk-lessons.ts",

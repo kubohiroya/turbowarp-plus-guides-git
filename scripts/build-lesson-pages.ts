@@ -5,6 +5,7 @@ import {appliedPlan, checkRoutes} from './git-routes.ts';
 import {addGuideNavigation} from './guide-navigation.mjs';
 import {readFile, writeFile, readdir} from 'node:fs/promises';
 import path from 'node:path';
+import {simulatorIntro} from './simulator-intro.ts';
 import {gitIndex, exercise, practiceLink, indexAssets, indexSources, unitDiagrams} from './git-index.ts';
 import {createHash} from 'node:crypto';
 import {analyse, checkGuideAnchors, glossaryPage, lineAnchor, linkTerms, readGlossary, targetScript, targetStyle, writeScriptPages, type Analysis, type Glossary} from './glossary.ts';
@@ -16,7 +17,7 @@ const notesHtml = (note: any, prefix: string) => note ? `<figure><img src="${pre
 const editorHref = (project: string) => 'https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;autoplay=1&amp;screen=editor&amp;project_url=' + encodeURIComponent(project);
 const localLinks = `<script>const editor=new URL(location.href).searchParams.get('editor');if(editor&&['127.0.0.1','localhost'].includes(location.hostname)){const base=new URL(editor,location.href);if(base.protocol==='http:'&&['127.0.0.1','localhost'].includes(base.hostname)){for(const a of document.querySelectorAll('[data-project],[data-lesson]')){const u=new URL(base);u.searchParams.set('lang','ja');if(a.dataset.project){u.searchParams.set('autoplay','1');u.searchParams.set('screen','editor');}u.searchParams.set(a.dataset.project?'project_url':'twPlusLesson',new URL(a.dataset.project||a.dataset.lesson,location.href).href);a.href=u.href;}for(const a of document.querySelectorAll('[data-catalog]')){const u=new URL(a.href);u.searchParams.set('editor',base.href);a.href=u.href;}for(const a of document.querySelectorAll('[data-course]')){const u=new URL('../specialists/'+a.dataset.course+'/talk-lessons/',location.href);u.searchParams.set('editor',base.href);a.href=u.href;}}}</script>`;
 const page = (title: string, body: string) => `<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${escape(title)}</title><style>${style}${targetStyle}</style><main>${body}</main>${localLinks}${targetScript}</html>\n`;
-const transcript = (lesson: any, terms: {glossary: Glossary; analysis: Analysis}, images: Map<string, string>) => {
+const transcript = (n: number, lesson: any, terms: {glossary: Glossary; analysis: Analysis}, images: Map<string, string>) => {
     const {entry, manifest} = lesson;
     const unit = entry.id;
     const inScope = terms.glossary.scope.units.includes(unit);
@@ -30,6 +31,8 @@ const transcript = (lesson: any, terms: {glossary: Glossary; analysis: Analysis}
             const figure = images.get(unit + '/' + step.id) ?? '';
             return `<li${id}><strong>${step.actor === 'pura' ? 'プラ' : 'モコ'}</strong>：${text}${figure}${links ? '<p>' + links + '</p>' : ''}</li>`;
         });
+        const simulation = section.id === 'feature' ? simulatorIntro(entry.unit) +
+            `<p class="sim-action"><a href="../${exercise(n)!.url}" target="_blank" rel="noopener noreferrer">練習 ↗　この単元のシミュレーターを開く</a><small>別のタブで練習したら、この会話に戻ろう。</small></p>` : '';
         const sequence = section.id === 'feature' ? walkthrough(entry.unit) : '';
         const movie = entry.unit === 'repository' && section.id === 'practice' ? `
             <figure id="first-save" class="first-save">
@@ -38,7 +41,7 @@ const transcript = (lesson: any, terms: {glossary: Glossary; analysis: Analysis}
                     aria-label="Git を有効にしたコピーで練習を始める手順" src="../examples/first-save.mp4"></video>
                 <a href="../examples/star-start.sb3" download>星集めの練習SB3をダウンロード</a>
             </figure>` : '';
-        return `<h3>${escape(section.title)}</h3>${movie}<ol>${lines.join('')}</ol>${sequence}`;
+        return `<h3>${escape(section.title)}</h3>${movie}<ol>${lines.join('')}</ol>${simulation}${sequence}`;
     }).join('');
 };
 /** 会話の場面の通し番号（glossary.ts の places と同じ数え方）。 */
@@ -50,11 +53,11 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
     const index = lessons.map(({entry, manifest}: any) => ({...entry, title: manifest.title, summary: manifest.summary,
         project: '../work/' + entry.id + '-4.0.sb3', script: '../work/' + entry.id + '.k4.yml'}));
     await writeFile(path.join(output, 'index.json'), JSON.stringify({version: 1, course: course.id, title: course.title, lessons: index}, null, 2) + '\n');
-    for (const {entry, manifest} of lessons) {
-        const lesson = {...manifest, diagrams: unitDiagrams(entry.unit)};
+    for (const [i, {entry, manifest}] of lessons.entries()) {
+        const lesson = {...manifest, simulator: '../' + exercise(i + 1)!.url, diagrams: unitDiagrams(entry.unit)};
         await writeFile(path.join(output, entry.file), JSON.stringify(lesson, null, 2) + '\n');
     }
-    const instructions = '<p>作品を開くと、練習用スプライトのコードと実行画面が並び、プラとモコの会話が始まります。ステージをクリックして次のセリフへ進みます。ステージにポインターを置いて Space キーを押すと、一時停止と再生を切り替えられます。会話の指示に沿って、練習用スプライトのコードで操作を試してください。プラとモコはPlus Editorの新レイアウトで案内します。旧レイアウトで開いたときは「切り替えて続ける」を選びます。初回から、左右の矢印キーで説明を、上下の矢印キーで場面を行き来できます。コードの編集中は、ステージをクリックして会話を進めてください。説明を飛ばしても、練習の操作は完了になりません。</p>';
+    const instructions = '<p>作品を開くと、練習用スプライトのコードと実行画面が並び、プラとモコの会話が始まります。ステージをクリックして次のセリフへ進みます。ステージにポインターを置いて Space キーを押すと、一時停止と再生を切り替えられます。会話の指示に沿って、練習用スプライトのコードで操作を試してください。プラとモコはPlus Editorの新レイアウトで案内します。旧レイアウトで開いたときは「切り替えて続ける」を選びます。初回から、左右の矢印キーで説明を、上下の矢印キーで場面を行き来できます。コードの編集中は、ステージをクリックして会話を進めてください。会話の「練習 ↗」から、この単元のシミュレーターを別タブで開けます。元のタブで会話を続けましょう。模擬練習では実際の操作待ちは解除されません。</p>';
     const native = (item: any) => `<a data-project="${escape(item.project)}" href="${editorHref(publicRoot + '/work/' + item.id + '-4.0.sb3')}">${escape(item.title)}を開いて始める</a>`;
     const diagramLinks = index.map(item => ({
         id: item.id, project: `work/${item.id}-4.0.sb3`, href: editorHref(publicRoot + '/work/' + item.id + '-4.0.sb3')
@@ -72,7 +75,7 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
     const pending = appliedPlan.slice(applied.length);
     const status = pending.length ? (applied.length ? '（一部準備中）' : '（準備中）') : '';
     const preview = pending.length ? `<section data-planned><h2>これから公開する単元</h2><ol start="${16 + applied.length}">${pending.map(([,title]) => '<li>' + escape(title) + '（準備中）</li>').join('')}</ol></section>` : '';
-    const appliedGuide = '<p><strong>実習前の確認</strong>　会話と図解は自分で読めます。班の作品は先生から受け取ってください。認証を伴う共同操作と公開は実機確認中です。</p>' +
+    const appliedGuide = '<p><strong>実習前の確認</strong>　一人で学ぶときはシミュレーターで上演や役割分担を試せます。班の作品は先生から受け取ってください。認証を伴う共同操作と公開は実機確認中です。</p>' +
         '<p>後編を終えた人、または同じ操作ができる人向けです。講座の会話は講座用SB3で読みます。セリフや絵を変えるときは、班で複製した練習用の作品フォルダを開いてください。</p>' +
         '<p><a href="practice-guide.html#applied">応用編の準備・実習の記録</a> · <a href="https://kubohiroya.github.io/turbowarp-plus-guides-kamishibai-authoring/talk-lessons/">紙芝居の作り方を学ぶ</a></p>';
     const routes = [
@@ -111,9 +114,9 @@ export async function buildLessonPages(root: string, course: any, lessons: any[]
     const practiceLinks = (n: number, part: number) => {
         if (n === 1) return '<p><a href="#first-save">コピー保存を動画で見る</a> · <a href="../practice-guide.html#prerequisites">星集めの練習を準備する</a></p>';
         if (n === 13 || n === 14) return '<p><a href="../practice-guide.html#mock-pr">模擬PRとレビューの練習を開く</a></p>';
-        return part === 4 ? solo(n) : '<p><a href="../practice-guide.html">練習用の履歴を準備する</a>（<a href="../examples/practice-repositories.zip" download>練習フォルダZIP</a>）。実操作ができない場合は図解で予測し、実技は未実施として記録してください。</p>';
+        return part === 4 ? solo(n) : '<p><a href="../practice-guide.html">練習用の履歴を準備する</a>（<a href="../examples/practice-repositories.zip" download>練習フォルダZIP</a>）。実操作ができない場合はシミュレーターや図解を使い、実技は未実施として記録してください。</p>';
     };
-    const cards = index.map((item: any, i: number) => `<article id="chapter-${String(i + 1).padStart(2, '0')}"><h2>${i + 1}　${escape(item.title)}</h2><p>${escape(item.summary)}</p>${native(item)}<details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="${escape(item.script)}">DSL台本</a></li><li><a href="${escape(item.project)}" download>作品を保存</a></li><li><a data-lesson="${escape(item.file)}" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=${encodeURIComponent(publicRoot + '/talk-lessons/' + item.file)}">今の作品で会話ガイドを開く</a></li></ul></details><dl><dt>所要時間の目安</dt><dd>${item.minutes}分</dd><dt>開始条件</dt><dd>${escape(item.start)}</dd><dt>終了条件</dt><dd>${escape(item.end)}</dd></dl>${practiceLink(i + 1, '../')}${practiceLinks(i + 1, item.part)}<details class="transcript" open><summary>会話と操作手順を読む</summary>${transcript(lessons[i], terms, images)}</details>${item.part === 4 ? practicePanel(i) : ''}<nav class="chapter-links"><a href="../progress.html#lesson-${i+1}">理解度を確認</a><a href="#units">単元一覧に戻る</a><a data-catalog href="../${conversation(item.id)}#unit-${escape(item.unit)}">この単元の図解を見る</a></nav></article>`);
+    const cards = index.map((item: any, i: number) => `<article id="chapter-${String(i + 1).padStart(2, '0')}"><h2>${i + 1}　${escape(item.title)}</h2><p>${escape(item.summary)}</p>${native(item)}<details class="alt-use"><summary>この教材を別の形で利用する</summary><ul><li><a href="${escape(item.script)}">DSL台本</a></li><li><a href="${escape(item.project)}" download>作品を保存</a></li><li><a data-lesson="${escape(item.file)}" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;twPlusLesson=${encodeURIComponent(publicRoot + '/talk-lessons/' + item.file)}">今の作品で会話ガイドを開く</a></li></ul></details><dl><dt>所要時間の目安</dt><dd>${item.minutes}分</dd><dt>開始条件</dt><dd>${escape(item.start)}</dd><dt>終了条件</dt><dd>${escape(item.end)}</dd></dl>${practiceLink(i + 1, '../')}${practiceLinks(i + 1, item.part)}<details class="transcript" open><summary>会話と操作手順を読む</summary>${transcript(i + 1, lessons[i], terms, images)}</details>${item.part === 4 ? practicePanel(i) : ''}<nav class="chapter-links"><a href="../progress.html#lesson-${i+1}">理解度を確認</a><a href="#units">単元一覧に戻る</a><a data-catalog href="../${conversation(item.id)}#unit-${escape(item.unit)}">この単元の図解を見る</a></nav></article>`);
     // Terms may be defined again in another scene. Preserve the first definition anchor,
     // but don't duplicate the ID when a conversation is repeated on a route page.
     const uniqueDefinitions = (html: string) => {
@@ -189,9 +192,9 @@ export async function recordTalkBuild(root: string, course: any, lessons: any[])
         ...['build-talk-lessons.ts', 'build-talk-assets.ts', 'cast-art.ts', 'build-lesson-pages.ts', 'lesson-dsl.ts'].map(s => 'scripts/' + s),
         ...['pura-explain.svg', 'moko-think.svg', 'moko-celebrate.svg'].map(s => 'story/assets/' + s),
         ...(course.id === 'intro' ? ['story/specialist-courses.json', 'exercises/talk/functions-practice.sprite3', 'exercises/talk/keyword-search.sprite3'] :
-            ['scripts/talk-sprite-builder.ts', 'scripts/talk-star-practice.ts', 'exercises/talk/practice.ts', ...course.extraSources])];
+            ['scripts/simulator-intro.ts', 'scripts/render-simulator-gifs.ts', 'scripts/talk-sprite-builder.ts', 'scripts/talk-star-practice.ts', 'exercises/talk/practice.ts', ...course.extraSources])];
     const glossary = await readGlossary(root);
-    const files = ['../practice-lab.html', '../practice-lab.js', '../practice-lab.css',
+    const files = ['../practice-guide.html', '../practice-lab.html', '../practice-lab.js', '../practice-lab.css',
         '../story-lab/311db3d89b8655e93fab1cee54f44702.png', '../history-lab.html', '../history-lab.js', '../history-lab.css',
         '../progress.html', '../progress.css', '../progress-units.js', '../progress.js', '../learning.js',
         '../git-sim.html', '../story-lab/team.js', '../story-lab/sim.js', '../story-lab/sim.css',

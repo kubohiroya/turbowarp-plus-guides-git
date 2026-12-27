@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-for (const figure of document.querySelectorAll('.walkthrough')) {
+for (const figure of document.querySelectorAll('.walkthrough, .sim-compare')) {
     const frames = Array.from(figure.querySelectorAll('.frames button'));
     const play = figure.querySelector('.play');
     let timer;

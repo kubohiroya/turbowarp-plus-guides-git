@@ -7,7 +7,7 @@ import path from 'node:path';
 import YAML from 'yaml';
 import omggif from 'omggif';
 import {appliedPlan, checkRoutes} from '../scripts/git-routes.ts';
-import {unitDiagrams} from '../scripts/git-index.ts';
+import {exercise, unitDiagrams} from '../scripts/git-index.ts';
 import {gifDigest, gifTiming} from '../scripts/git-gifs.ts';
 import {createHash} from 'node:crypto';
 import {unzipSync, strFromU8} from 'fflate';
@@ -72,8 +72,8 @@ test('all unit conversations are generated from the editable DSL', async () => {
         assert.equal(page.split('href="#chapter-' + String(i).padStart(2, '0') + '"').length - 1, 1);
     }
     assert.equal((page + catalog).match(/autoplay=1&amp;screen=editor&amp;project_url=/g)?.length, lessons.length * 9 + 1);
-    for (const {entry, document, manifest} of lessons) {
-        assert.deepEqual(await readJSON('docs/talk-lessons/' + entry.file), {...manifest, diagrams: unitDiagrams(entry.unit)});
+    for (const [i, {entry, document, manifest}] of lessons.entries()) {
+        assert.deepEqual(await readJSON('docs/talk-lessons/' + entry.file), {...manifest, simulator: '../' + exercise(i + 1)!.url, diagrams: unitDiagrams(entry.unit)});
         assert.deepEqual(document.controls.keymaps.tutorial, navigation);
         assert.deepEqual(Object.keys(document.actors), ['Pura', 'Moko', 'Heading']);
         for (const id of sectionIds) {
@@ -92,7 +92,17 @@ test('the three diagram indexes explain each unit from four angles with three se
     const talk = await sections('talk-lessons');
     const catalog = await sections('');
     const units = await Promise.all(lessons.map(({entry}) => readJSON('docs/talk-lessons/' + entry.file)));
-    for (const {diagrams} of units) assert.equal(diagrams.length, 4);
+    for (const [index, {diagrams}] of units.entries()) {
+        const hasComparison = [1,8,11,16].includes(index + 1);
+        assert.equal(diagrams.length, hasComparison ? 5 : 4);
+        if (hasComparison) {
+            const item = diagrams[4];
+            assert.equal(item.category, '練習');
+            const gif = new omggif.GifReader(await readFile(path.join(root, 'docs/talk-lessons', item.src)));
+            assert.equal(gif.numFrames(), item.captions.length);
+            assert.equal(gif.numFrames(), 3);
+        }
+    }
     const panels = [...catalog.matchAll(/<ul id="git-index(?:-github|-applied)?-panel-\d" class="git-grid" aria-label="([^"]+)">([\s\S]+?)<\/ul>/g)];
     assert.deepEqual(panels.map(match => match[1]), routeCounts.flatMap(() => ['Gitの機能', 'Git・GitHubの用語', 'Plus Editorの機能', 'FAQ']));
     const scenes = new Set<string>();

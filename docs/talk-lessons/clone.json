@@ -181,6 +181,126 @@
               "side": "bottom"
             }
           }
+        },
+        {
+          "id": "simulator-0",
+          "actor": "pura",
+          "text": "友達と共有するとき、二人の手元とは別に、履歴を受け渡す場所を用意するよ。それがリモートリポジトリだ。GitHub などに置けるよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-1",
+          "actor": "moko",
+          "text": "一人で練習するときは、友達のパソコンや共有先をどうやって用意するの？",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-2",
+          "actor": "pura",
+          "text": "「練習 ↗」を開いてみて。シミュレーターは、一つのブラウザーの中に、共有先とプラとモコの手元をまとめて再現するんだ。「解説」の「練習」で、複製の動きを見てみよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-3",
+          "actor": "pura",
+          "text": "共有先から複製して、新しい手元だけを星7個に変えて保存しよう。モコの B を選ぶと、星はいくつかな？",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-4",
+          "actor": "moko",
+          "text": "6個のままだ！　じゃあ、練習で送信したら、本当の友達にも届く？",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-5",
+          "actor": "pura",
+          "text": "届かないよ。練習で動くのは図の中だけ。実際に共有するには、本物の Git で記録し、許可された共有先に送る。友達はそこから変更を受け取るんだ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-6",
+          "actor": "pura",
+          "text": "このあと使う ZIP の shared.git は、同じ端末に置いた本物の共有用リポジトリだよ。ここでの Git 操作はファイルに残るよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-7",
+          "actor": "moko",
+          "text": "一台でも本物の Git を使えるんだね。ブラウザーで手順を試すのとは違うんだ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
         }
       ]
     },
@@ -443,6 +563,7 @@
       ]
     }
   ],
+  "simulator": "../history-lab.html#clone",
   "diagrams": [
     {
       "category": "Gitの機能",
@@ -486,6 +607,17 @@
         "SB3だけ取得",
         "cloneは履歴も",
         "別々に作業できる"
+      ]
+    },
+    {
+      "category": "練習",
+      "title": "複製した作品を編集すると、誰に届く？",
+      "description": "保存しただけでは共有先も仲間の作品も変わりません。練習では三つともブラウザーの中にあり、実際の共有先には接続しません。",
+      "src": "assets/simulator-clone.gif",
+      "captions": [
+        "共有先は星6個",
+        "二人が複製する",
+        "片方だけ7個にして保存"
       ]
     }
   ]

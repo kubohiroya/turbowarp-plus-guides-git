@@ -394,6 +394,7 @@
       ]
     }
   ],
+  "simulator": "../git-sim.html#home",
   "diagrams": [
     {
       "category": "Gitの機能",

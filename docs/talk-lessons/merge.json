@@ -473,6 +473,7 @@
       ]
     }
   ],
+  "simulator": "../history-lab.html#merge",
   "diagrams": [
     {
       "category": "Gitの機能",

@@ -151,6 +151,96 @@
               "side": "bottom"
             }
           }
+        },
+        {
+          "id": "simulator-0",
+          "actor": "pura",
+          "text": "班の仲間がまだ集まっていなくても、「練習 ↗」で一人で上演を見比べられるよ。開始版と見本で、太郎が箱をどうしたか見てね。「解説」の「練習」でも二つの結末を比べられるよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-1",
+          "actor": "moko",
+          "text": "開始版は煙が出た！　見本では箱を閉じたままだよ。セリフだけでなく、絵にも違いがあるね。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-2",
+          "actor": "pura",
+          "text": "作る役なら、どのセリフと絵を変えたい？　確かめる役なら、約束を守れたと分かる場面を探してみよう。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-3",
+          "actor": "moko",
+          "text": "両方の役を試したら、班の作品にもこの結末が入るの？",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-4",
+          "actor": "pura",
+          "text": "練習だけでは班の台本も絵も変わらないよ。実習では班の作品を直し、Git で記録して共有しよう。仲間に上演してもらって初めて、意図が伝わったか分かるよ。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-5",
+          "actor": "moko",
+          "text": "まず一人で見る場所を決めて、次は班のみんなと確認するんだね。",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
         }
       ]
     },
@@ -394,6 +484,7 @@
       ]
     }
   ],
+  "simulator": "../practice-lab.html#tour",
   "diagrams": [
     {
       "category": "Gitの機能",
@@ -437,6 +528,17 @@
         "メニューだけ",
         "改作用を選ぶ",
         "二場面を確認"
+      ]
+    },
+    {
+      "category": "練習",
+      "title": "二つの結末、どこが変わった？",
+      "description": "一人で上演を比較できます。班の作品に反映するには、実際に台本と絵を直して記録を共有しましょう。",
+      "src": "assets/simulator-story-tour.gif",
+      "captions": [
+        "開始版を見る",
+        "見本と比べる",
+        "班の作品を確認する"
       ]
     }
   ]
