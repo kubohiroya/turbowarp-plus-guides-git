@@ -1,10 +1,113 @@
 // SPDX-License-Identifier: MPL-2.0
 (() => {
-    const {tasks,start,label,apply,mergePlan,tip,dirty,achieved}=gitWorkshop;
+    const {tasks,start,label,mergePlan,tip,dirty,achieved}=gitWorkshop;
     const $=id=>document.getElementById(id);
     const name=i=>i===0?'main':'試作'+i;
     const summary=n=>'星'+n.stars+'個・間隔'+n.space;
-    const undo=[], redo=[];
+    let timeline,timer,question,correct,showAfter;
+    const {Timeline,questions,example,describe}=gitPractice;
+    function drawTimeline() {
+        const {steps,position}=timeline;
+        $('undo').disabled=$('rewind').disabled=position===0;
+        $('redo').disabled=position===steps.length;
+        $('play').disabled=$('seek').disabled=!steps.length;
+        $('seek').max=steps.length;
+        $('seek').value=position;
+        $('position').textContent=position+' / '+steps.length+' 手';
+        $('action-label').textContent=describe(s,steps[position-1]);
+        $('future').hidden=position===steps.length||Boolean(timer);
+        $('play').textContent=timer?'Ⅱ 一時停止':steps.length&&position===steps.length?'▶ 最初から再生':'▶ 再生';
+    }
+    function pause() {
+        if (!timer) return;
+        clearInterval(timer);
+        timer=null;
+        drawTimeline();
+    }
+    function jump(index) {
+        const previous=s.nodes.length;
+        s=timeline.seek(index);
+        if (timeline.position===timeline.steps.length) pause();
+        save(describe(s,timeline.steps[timeline.position-1]),s.nodes.length>previous?tip(s):undefined);
+    }
+    function play() {
+        if (timer) return pause();
+        if (timeline.position===timeline.steps.length) jump(0);
+        timer=setInterval(()=>jump(timeline.position+1),Number($('speed').value));
+        drawTimeline();
+    }
+    $('play').onclick=play;
+    $('speed').onchange=()=>{if(timer){pause();play();}};
+    $('seek').oninput=()=>{pause();jump(+$('seek').value);};
+    $('rewind').onclick=()=>{pause();jump(0);};
+    $('undo').onclick=()=>{pause();jump(timeline.position-1);};
+    $('redo').onclick=()=>{pause();jump(timeline.position+1);};
+    // Stop playback before the learner inspects a node or starts an edit.
+    function interrupt(e) {
+        if (!e.target.closest('#play,#speed') && e.target.closest('button,select,input,a')) pause();
+    }
+    document.addEventListener('pointerdown',interrupt,true);
+    document.addEventListener('focusin',interrupt);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
+    window.addEventListener('pagehide',pause);
+
+    function showExample(after) {
+        showAfter=after;
+        s=example(question,after);
+        render(after&&s.nodes.length>4?tip(s):undefined);
+        $('compare').textContent=after?'操作前を見る':'操作後を見る';
+        $('example-state').textContent=(after?'操作後　':'操作前　')+name(s.branch)+'　'+summary(s.draft);
+    }
+    function countCorrect() {
+        $('correct-count').textContent='正解済み '+correct.size+' / '+questions.length;
+    }
+    function ask(index) {
+        question=index;
+        const q=questions[index];
+        $('question-no').textContent='予想問題 '+(index+1)+' / '+questions.length;
+        $('prompt').textContent=q.prompt;
+        $('answers').replaceChildren();
+        for (const [i,option] of q.options.entries()) {
+            const label=document.createElement('label'),input=document.createElement('input');
+            input.type='radio';
+            input.required=true;
+            input.name='prediction';
+            input.value=i;
+            label.append(input,' '+option);
+            $('answers').append(label);
+        }
+        $('outcome').hidden=true;
+        $('guess').hidden=false;
+        $('next-question').textContent='次の問題へ →';
+        countCorrect();
+        showExample(false);
+    }
+    $('guess').onsubmit=e=>{
+        e.preventDefault();
+        const q=questions[question];
+        const answer=Number(new FormData(e.target).get('prediction'));
+        const ok=answer===q.correct;
+        if (ok) correct.add(question);
+        gitLearning.saveWorkshop(mode,{correct:[...correct]},correct.size===questions.length);
+        $('guess').hidden=true;
+        $('outcome').hidden=false;
+        $('your-guess').textContent=q.prompt+'　あなたの予想：'+q.options[answer];
+        $('verdict').textContent=(ok?'✓ 予想どおり！':'予想と違ったね。')+'　'+q.options[q.correct];
+        $('verdict').classList.toggle('miss',!ok);
+        $('reason').textContent=q.why;
+        $('next-question').textContent=question+1<questions.length?'次の問題へ →':
+            correct.size<questions.length?'未正解の問題へ →':'自由操作で試す →';
+        countCorrect();
+        showExample(true);
+        $('verdict').focus({preventScroll:true});
+    };
+    $('compare').onclick=()=>showExample(!showAfter);
+    $('retry').onclick=()=>ask(question);
+    $('next-question').onclick=()=>{
+        if (question+1<questions.length) ask(question+1);
+        else if(correct.size<questions.length) ask(questions.findIndex((_,i)=>!correct.has(i)));
+        else location.hash='free';
+    };
     let mode, s, other, pending;
     const fields={stars:'星の数',space:'間隔'};
     for (let n=2;n<=10;n++) $('stars').add(new Option(n+'個',n));
@@ -97,8 +200,7 @@
             .map(k=>fields[k]+'　'+base[k]+' → '+s.draft[k]).join(' ／ '):'記録 '+label(tip(s))+' と同じです。';
     }
     function render(added) {
-        $('undo').disabled=!undo.length;
-        $('redo').disabled=!redo.length;
+        if(mode!=='predict')drawTimeline();
         $('storage').textContent=gitLearning.temporary()?'保存できないため、この画面だけで練習できます。':'練習ごとにこのブラウザーに保存します。';
         $('win').textContent=gitLearning.workshop(mode).passed?'✓ 達成済み':'';
         for (const a of document.querySelectorAll('.modes a')){
@@ -127,47 +229,54 @@
         $('direction').textContent=other<0?'記録を選んで新しい枝を作れます。':name(other)+' の変更を '+name(s.branch)+' に取り込みます。';
     }
     function load(){
+        pause();
         mode=Object.hasOwn(tasks,location.hash.slice(1))?location.hash.slice(1):'free';
-        s=gitLearning.workshop(mode).state || start(mode);
-        undo.length=redo.length=0;
+        const saved=gitLearning.workshop(mode);
+        const predicting=mode==='predict';
+        document.querySelector('.studio').classList.toggle('predicting',predicting);
+        $('prediction').hidden=!predicting;
         other=-1;
         $('conflict').close();
         $('confirm').close();
-        $('title').textContent=mode==='free'?'星を増やしたり、間隔を変えたりしよう':'総合演習 '+tasks[mode][0];
+        const trouble=['extra','misplaced','rescue'].includes(mode);
+        $('title').textContent=mode==='free'?'星を増やしたり、間隔を変えたりしよう':
+            (trouble?'トラブル解決　':predicting?'':'総合演習 ')+tasks[mode][0];
         $('goal').textContent=tasks[mode][1];
-        $('check').hidden=mode==='free';
+        $('check').hidden=mode==='free'||predicting;
+        if(predicting) {
+            correct=new Set(saved.state?.correct||[]);
+            ask(Math.max(0,questions.findIndex((_,i)=>!correct.has(i))));
+            return;
+        }
+        s=saved.state || start(mode);
+        timeline=new Timeline(s,saved.timeline);
         render();
         notice('HEAD は今いる枝を示します。丸を選んで内容を比べよう。');
         $('notice').classList.add('quiet');
     }
     function save(message,added,passed=false){
-        gitLearning.saveWorkshop(mode,s,passed);
+        gitLearning.saveWorkshop(mode,s,passed,timeline);
         render(added);
         notice(message);
     }
     function act(op,arg){
-        const next=structuredClone(s);
-        let message;
-        try { message=apply(next,op,arg); }
+        pause();
+        let next,text;
+        try { ({next,text}=timeline.record(s,op,arg)); }
         catch (e) {
             $('op-branch').value=s.branch;
             notice(e.message,true);
             return;
         }
-        undo.push(s);
-        if (undo.length>60) undo.shift();
-        redo.length=0;
         const added=next.nodes.length>s.nodes.length?tip(next):undefined;
         s=next;
-        save(message,added);
+        save(text,added);
     }
     $('stars').onchange=$('space').onchange=()=>act('edit',{stars:+$('stars').value,space:+$('space').value});
     $('op-branch').onchange=()=>act('switch',+$('op-branch').value);
     $('other').onchange=()=>{other=+$('other').value;direction();};
     $('op-restore').onclick=()=>act('restore');
     for (const op of ['fork','commit','discard']) $(op).onclick=()=>act(op);
-    $('undo').onclick=()=>{redo.push(s);s=undo.pop();save('一手戻しました。');};
-    $('redo').onclick=()=>{undo.push(s);s=redo.pop();save('一手進めました。');};
     $('op-merge').onclick=()=>{
         const plan=mergePlan(s,other);
         if (dirty(s)||!plan.conflicts?.length) return act('merge',{other});
@@ -206,13 +315,20 @@
     $('reset').onclick=()=>$('confirm').showModal();
     $('restart').onclick=()=>{
         s=start(mode);
-        undo.length=redo.length=0;
+        timeline=new Timeline(s);
         other=-1;
         save('この練習の最初の状態に戻しました。');
     };
     $('check').onclick=()=>{
-        if (achieved(s,mode)) save('✓ 達成！　'+({branch:'本編を残して別の枝で試せました。',merge:'二つの変更履歴を残して合意した版にできました。',restore:'失敗した記録も残し、前の内容を復元できました。'})[mode],undefined,true);
-        else notice(dirty(s)?'未記録の変更があります。記録した内容で判定します。':({
+        if (achieved(s,mode)) save('✓ 達成！　'+({
+            misplaced:'試作の記録を別の枝に残し、main の内容を戻せました。',
+            extra:'間隔を変えずに星だけを増やせました。',
+            rescue:'新しい間隔を保ちながら星の数を取り戻せました。',
+            branch:'本編を残して別の枝で試せました。',merge:'二つの変更履歴を残して合意した版にできました。',restore:'失敗した記録も残し、前の内容を復元できました。'})[mode],undefined,true);
+        else notice(dirty(s)&&mode!=='extra'?'未記録の変更があります。記録した内容で判定します。':({
+            misplaced:'C から試作の枝を作ると、その枝に C を残せます。復元する前に main に戻ったか確かめよう。',
+            extra:'B と手元の間隔を比べよう。余計な変更を記録した場合は、一手戻してから直せます。',
+            rescue:'C の星の数と D の間隔を組み合わせます。C を丸ごと復元した場合は間隔も見直そう。',
             branch:'main は B のままですか？　別の枝が B を引き継ぎ、星8個・間隔50か見てみよう。',
             merge:'main の履歴に C と D の両方がありますか？　星の数と間隔も確認しよう。',
             restore:'main に C を残して、以前の版から復元した記録を作ろう。'
