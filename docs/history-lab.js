@@ -361,6 +361,7 @@
                 key==='branch'?'A は5個の版。6個を記録した B から始めよう。':
                 key==='clone'?'モコの行のいちばん右の丸を選ぼう。':
                 'モコの origin/main は取得した情報だよ。作業中の版は一番下の main の行で見てね。';
+                gitCoach.explain($('feedback'),unit);
             return;
         }
         found.add(id);
@@ -416,6 +417,7 @@
             button.onclick=()=>{
                 if(typeof target==='string'){
                     $('feedback').textContent=target;
+                gitCoach.explain($('feedback'),unit);
                     return;
                 }
                 move(target??index+1,cmd||label);

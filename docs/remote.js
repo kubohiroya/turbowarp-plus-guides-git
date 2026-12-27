@@ -11,6 +11,19 @@
     const status=(message,error=false)=>{
         $('feedback').textContent=message;
         $('feedback').classList.toggle('error',error);
+        if(error&&s&&mode!=='predict'){
+            const p=s.people[s.actor];
+            const detail=message.includes('送信できません')?
+                '手元の '+label(p.head)+' と共有先の '+label(s.shared)+' を比較しよう。相手の変更を取り込んでから送り直そう。':
+                message.includes('未記録')?'手元は'+summary(p.draft)+'、最後の記録は'+summary(s.nodes[p.head])+'だよ。':
+                mode==='publish'?'公開中は '+label(s.release)+'、共有先は '+label(s.shared)+'。点検と公開は別の操作だよ。':
+                mode==='pair'?'確認役はモコ、提案者はプラだよ。提案欄で最新の版と依頼内容を比べよう。':'';
+            if(detail){
+                const tip=document.createElement('small');
+                tip.textContent=detail;
+                $('feedback').append(tip);
+            }
+        }
     };
     function graph(head,second){
         const solid=reachable(s,head);
@@ -97,6 +110,7 @@
         render();
     }
     function act(...action){
+        if(reflecting)return;
         pause();
         if(position>=3000){
             render();
@@ -158,6 +172,28 @@
         default:return actor+'　'+describe(action);
         }
     }
+    // Scrubbing in reflection mode never changes the saved cursor or redo history.
+    let reflecting=false;
+    function setReflection(enabled){
+        reflecting=enabled;
+        $('reflect').hidden=enabled;
+        $('live').hidden=!enabled;
+        $('review-status').textContent=enabled?'振り返り中です。練習の記録は変わりません。':
+            '振り返り中は練習の記録を変更しません。';
+        for(const id of ['controls','review','publication','foot'])$(id).inert=enabled;
+        for(const id of ['as-pura','as-moko','check'])$(id).disabled=enabled;
+    }
+    $('reflect').onclick=()=>{
+        pause();
+        setReflection(true);
+        jump(0);
+        $('play').focus({preventScroll:true});
+    };
+    $('live').onclick=()=>{
+        load();
+        status('振り返る前の状態に戻りました。練習を続けよう。');
+        $('reflect').focus({preventScroll:true});
+    };
     function timeline(){
         const total=log.length;
         $('rewind').disabled=$('back').disabled=!position;
@@ -167,7 +203,8 @@
         $('seek').value=position;
         $('position').textContent=position+' / '+total+' 手';
         $('play').textContent=timer?'Ⅱ 一時停止':total&&position===total?'▶ 最初から再生':'▶ 再生';
-        $('future').hidden=position===total;
+        $('reflect').disabled=!total;
+        $('future').hidden=reflecting||position===total;
         $('action-label').textContent=position?
             position+'手目　'+caption(log[position-1]):'開始時の履歴';
     }
@@ -181,7 +218,7 @@
         position=index;
         s=current;
         if(position===log.length)pause();
-        save();
+        if(reflecting)render();else save();
         status(message);
         if(animate&&forward)gitRemoteMotion.draw(old,s,last[0]);
     }
@@ -282,6 +319,7 @@
         $('answers').querySelector('input').focus();
     };
     function load(){
+        setReflection(false);
         pause();
         const id=location.hash.slice(1);
         const predicting=id==='predict';

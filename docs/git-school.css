@@ -143,3 +143,7 @@ body.school {margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 sy
 .sim-note {text-align:center}
 .sim-compare svg {margin:1em auto}
 @media(max-width:740px){.school .sim-intro{grid-template-columns:1fr}}
+.practice-conversation {border:1px solid var(--line);background:var(--surface);border-radius:16px;margin:12px 0;padding:14px 18px;overflow-wrap:anywhere}
+.practice-conversation p {padding:10px 15px;margin:6px 0;background:color-mix(in srgb,#0c9a77 14%,var(--surface));border-radius:14px}
+.practice-conversation p+p {background:color-mix(in srgb,#5763da 13%,var(--surface))}
+.practice-conversation button {background:#175b53;color:white;font:inherit;font-weight:700;cursor:pointer;padding:7px 14px;border:none;border-radius:9px;margin:6px 10px 6px 0}

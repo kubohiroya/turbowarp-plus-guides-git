@@ -41,6 +41,7 @@ function explain(message, good = false) {
     face.alt = good ? 'できた！' : 'プラのヒント';
     $('feedback').classList.toggle('good', good);
     $('feedback').replaceChildren(face, document.createTextNode(message));
+    if(!good)gitCoach.explain($('feedback'),practiceUnit(stage));
     $('feedback').scrollIntoView({block: 'nearest'});
 }
 

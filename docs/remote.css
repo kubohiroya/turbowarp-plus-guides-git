@@ -90,3 +90,8 @@
  .studio .transfers small {font-size:.76rem}
  .transfers {gap:4px}
 }
+
+#timeline .review-tools {margin-bottom:8px;justify-content:flex-start;gap:10px}
+.review-tools small,#feedback small {display:block;color:var(--muted);font-size:.86rem;font-weight:500}
+#live {background:var(--accent);color:white}
+.studio [inert] {opacity:.6}

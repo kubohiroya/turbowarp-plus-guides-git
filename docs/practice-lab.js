@@ -20,6 +20,7 @@
     const on = (id,fn) => { $(id).onclick=fn; };
     function hint(message) {
         $('feedback').textContent=message;
+        gitCoach.explain($('feedback'),unit.n);
         $('feedback').scrollIntoView({block:'nearest'});
     }
     function panel(title,description,scene,actions) {

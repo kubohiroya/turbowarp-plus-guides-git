@@ -38,6 +38,7 @@
     }
     function hint(message) {
         $('feedback').textContent = message;
+        gitCoach.explain($('feedback'),units[mode].n);
         $('feedback').scrollIntoView({block:'nearest'});
     }
     function advance(step,message) {

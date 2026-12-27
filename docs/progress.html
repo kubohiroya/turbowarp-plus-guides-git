@@ -7,8 +7,10 @@
 <link rel="stylesheet" href="guide.css">
 <link rel="stylesheet" href="progress.css">
 <script defer src="learning.js"></script>
+<script defer src="practice-coach.js"></script>
 <script defer src="progress-units.js"></script>
 <script defer src="study.js"></script>
+<script defer src="questions.js"></script>
 <script defer src="progress.js"></script>
 </head>
 <body><turbowarp-plus-header family-only data-guide-family><a href="https://kubohiroya.github.io/turbowarp-plus-packages/" style="display:block;padding:.5rem 1rem;font:600 .92rem/1.6 system-ui,sans-serif">TurboWarp Plus</a></turbowarp-plus-header><script type="module" data-guide-family src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js"></script>
@@ -43,7 +45,7 @@
 <div id="items" role="group" aria-label="問題を選ぶ"></div>
 <p id="question" tabindex="-1"></p>
 <div id="answers"></div>
-<p id="feedback" tabindex="-1" role="status"></p>
+<p id="feedback" tabindex="-1" role="status"></p><div id="coaching" hidden></div>
 <button id="again" hidden>もう一度解く</button>
 <button id="advance" hidden>次の問題へ</button>
 <button id="review-item" hidden>次の誤答へ</button>
