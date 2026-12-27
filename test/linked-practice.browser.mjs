@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {origin,withCourse} from './course-page.mjs';
 
-// Exercise every conversation's channel independently of the per-simulator tests.
+import {completePractice} from './complete-practice.mjs';
+
+// Exercise the launch, actual completion and return path together for every unit.
 await withCourse(1080,async page=>{
     await page.goto(origin+'progress.html');
     const units=await page.evaluate(()=>gitUnits);
@@ -21,6 +23,7 @@ await withCourse(1080,async page=>{
             await tab.waitForSelector('.practice-return');
             return tab;
         };
+        // A previous completion must not advance a newly opened practice.
         await page.evaluate(n=>gitLearning.set(n,{sim:true}),u.n);
         const tab=await launch();
         const reply=article.locator('.practice-conversation');
@@ -39,16 +42,18 @@ await withCourse(1080,async page=>{
             if(u.n===2){
                 await tab.click('#next-unit');
                 await tab.waitForURL(/#diff$/);
-                await tab.evaluate(()=>gitLearning.simulated(3));
+                await completePractice(tab,3);
                 assert.equal(await reply.count(),0);
                 await tab.click('#previous-unit');
                 await tab.waitForURL(/#save$/);
                 await tab.waitForFunction(()=>document.querySelector('#all').value.endsWith('#save'));
                 await tab.waitForSelector('.practice-return');
             }
-            await tab.evaluate(n=>gitLearning.simulated(n),u.n);
+            await completePractice(tab,u.n);
         }
         await reply.waitFor({timeout:3500});
+        assert.equal(await tab.evaluate(n=>gitLearning.get(n).task,u.n),'');
+        assert.ok((await reply.innerText()).includes(await tab.evaluate(n=>gitCoach.prompt(n),u.n)));
         assert.equal(await reply.locator('a').getAttribute('href'),'../progress.html#lesson-'+u.n);
         await reply.locator('button').click();
         assert.equal(await page.evaluate(()=>document.activeElement.tagName),'H3');
@@ -83,12 +88,14 @@ for(const width of [320,390,1080])await withCourse(width,async page=>{
     assert.match(await page.textContent('#moko .info'),/main　C/);
     assert.deepEqual(await page.evaluate(()=>gitLearning.snapshot()),saved);
     await page.click('#back');
-    const middle=await page.evaluate(()=>gitLearning.snapshot());
+    const resumed=await page.evaluate(()=>gitLearning.snapshot());
+    await page.reload();
     await page.click('#reflect');
     await page.locator('#seek').fill('2');
     await page.click('#live');
     assert.equal(await page.inputValue('#seek'),'5');
-    assert.deepEqual(await page.evaluate(()=>gitLearning.snapshot()),middle);
+    assert.deepEqual(await page.evaluate(()=>gitLearning.snapshot()),resumed);
+    await page.reload();
     await page.click('#redo');
     assert.match(await page.textContent('#moko .info'),/main　C/);
     await fit();
@@ -98,11 +105,13 @@ for(const width of [320,390,1080])await withCourse(width,async page=>{
     await page.waitForSelector('#result');
     assert.match(await page.textContent('#status'),/見本/);
     assert.match(await page.locator('#questions summary').first().innerText(),/第8単元・問1[\s\S]*再挑戦 2/);
-    const files=[record({1:{sim:true,quiz:'retry',followup:['pass',''],task:'files'}}),
-        record({1:{quiz:'pass',task:'manual'}}),Buffer.from('{"invalid":true}')];
+    const replay={...resumed.workshop,'remote-predict':{state:{correct:[1,3]},passed:false}};
+    const invalid={...replay,'remote-sync':{...replay['remote-sync'],timeline:{future:[['merge']]}}};
+    const files=[record({workshop:replay,1:{sim:true,quiz:'retry',followup:['pass',''],task:'files'}}),
+        record({1:{quiz:'pass',task:'manual'}}),record({workshop:invalid}),Buffer.from('{"invalid":true}')];
     await page.setInputFiles('#files',files.map((buffer,i)=>({buffer,name:'private-'+i+'.json',mimeType:'application/json'})));
     await page.waitForSelector('#result');
-    assert.match(await page.textContent('#status'),/2件を集計、1件を除外/);
+    assert.match(await page.textContent('#status'),/2件を集計、2件を除外/);
     assert.deepEqual(await page.locator('#rows tr:first-child td').allTextContents(),['67%','2','1','3','1','1','1']);
     assert.equal(await page.locator('#questions details').count(),1);
     await page.click('#questions summary');
