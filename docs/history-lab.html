@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gitの履歴を動かそう｜プラとモコのGit教室</title>
+<link rel="stylesheet" href="guide.css">
+<link rel="stylesheet" href="history-lab.css">
+<script defer src="learning.js"></script>
+<script defer src="history-lab.js"></script>
+</head>
+<body><turbowarp-plus-header family-only data-guide-family><a href="https://kubohiroya.github.io/turbowarp-plus-packages/" style="display:block;padding:.5rem 1rem;font:600 .92rem/1.6 system-ui,sans-serif">TurboWarp Plus</a></turbowarp-plus-header><script type="module" data-guide-family src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js"></script><main><div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="index.html">講座トップ</a></div>
+<div class="heading">
+<h1><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#5146c7"/><g stroke="white" stroke-width="2.4" fill="#5146c7"><path d="M13 10V30M13 25C13 17 27 23 27 12"/><circle cx="13" cy="10" r="3"/><circle cx="13" cy="30" r="3"/><circle cx="27" cy="12" r="3" fill="#ffd65a"/></g></svg>Gitの履歴を動かそう</h1>
+<a data-learning href="progress.html">学習の進み具合</a>
+</div>
+<p class="intro">星集めの作品で試す模擬練習です。実際のファイルや共有先は変わりません。</p>
+<nav id="units" aria-label="練習する単元">
+<a href="#branch"><span>08</span>枝分かれ</a>
+<a href="#merge"><span>09</span>統合</a>
+<a href="#conflict"><span>10</span>競合</a>
+<a href="#clone"><span>11</span>複製</a>
+<a href="#remote"><span>12</span>同期</a>
+</nav>
+<noscript>グラフの操作には JavaScript が必要です。</noscript>
+<div class="workspace">
+<section class="panel" aria-label="版のつながりと作品">
+<div class="tools">
+<h2 id="graph-title">コミットの履歴</h2>
+<button id="back" type="button">← 一手戻る</button>
+<button id="reset" type="button">やり直す</button>
+</div>
+<div id="graph" role="group" aria-label="履歴のグラフ。丸を選んでその版を確認できます"></div>
+<div class="legend"><span>古い版 → 新しい版</span><span>丸を選ぶと作品を表示</span></div>
+<div class="preview">
+<div class="snapshot" aria-live="polite"><span id="source"></span><strong id="values"></strong><span id="note"></span></div>
+<svg id="sky" viewBox="0 0 480 145" role="img" aria-label="星の並び">
+<defs>
+<linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#162255"/><stop offset="1" stop-color="#6751ac"/></linearGradient>
+<path id="star" d="M0 -16L5 -5L17 -4L8 4L10 16L0 10L-10 16L-8 4L-17 -4L-5 -5Z" fill="#ffdd62" stroke="#fff4a6" stroke-width="2" stroke-linejoin="round"/>
+</defs>
+<rect width="480" height="145" fill="url(#dusk)"/>
+<path d="M0 102L53 72L121 107L194 84L271 116L395 76L480 98V145H0Z" fill="#736fc4"/>
+<path d="M0 89L76 115L166 99L271 137L403 103L480 122V145H0Z" fill="#424695"/>
+<path d="M0 134Q87 111 152 128T327 130T480 119V145H0Z" fill="#232954"/>
+<path d="M400 11A14 14 0 1 0 419 27A17 17 0 0 1 400 11" fill="#fcebc3"/>
+<g id="stars"></g>
+</svg>
+</div>
+<div class="motion">
+<button id="replay" type="button">↻ 動きを再生</button>
+<label><input type="checkbox" id="still"> 動きを減らす</label>
+</div>
+</section>
+<section class="coach" aria-label="操作と解説">
+<div id="step"></div>
+<div class="result" aria-live="polite"><code id="command"></code><p id="result"></p></div>
+<h2 id="task" tabindex="-1"></h2>
+<div class="speech"><img id="face" alt="プラ" src="talk-lessons/assets/pura-explain.svg"><p id="prompt"></p></div>
+<div id="actions"></div>
+<p id="feedback" role="status"></p>
+</section>
+</div>
+<div class="summary">
+<details><summary>グラフの読み方</summary><p id="help"></p><p>一つの丸が、記録した一つの版（コミット）です。実線を左へたどると親の版に戻れます。A や B は練習用の呼び名で、単元ごとに別の作品コピーを使います。</p></details>
+</div>
+<footer><a id="diagram"></a><a id="story"></a><a href="practice-guide.html">練習用ZIPと操作手順</a></footer>
+</main>
+</body>
+</html>
