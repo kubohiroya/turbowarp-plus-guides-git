@@ -1,0 +1,624 @@
+{
+  "version": 1,
+  "id": "git-clone",
+  "sprite": "assets/clone.sprite3",
+  "isolateBroadcasts": true,
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Git: Work on the same project from different places",
+  "summary": "Explain how separate working copies relate to a shared repository.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I want to edit Pura's project, too. If we email the SB3, can we share the history as well?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "An SB3 alone doesn't pass on the Git history. Let's use clone, which makes a copy of the repository.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "With a clone, can I look at the same history, too?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "Yes. It makes another local repository, with the history included.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-0",
+          "actor": "pura",
+          "text": "A repository that you set up to exchange records with your friends is called a shared repository. If we both clone the same shared repository, we can each work separately from the same B.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-1",
+          "actor": "moko",
+          "text": "Origin? Whose name is that?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-2",
+          "actor": "pura",
+          "text": "By convention, origin is the name for the place you cloned from. A remote is a repository somewhere other than your own copy. GitHub is one example of a shared place.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "clone-rights",
+          "actor": "moko",
+          "text": "If I can read a remote, can I always send changes to it, too?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "clone-rights-answer",
+          "actor": "pura",
+          "text": "Permission to read and permission to write are different. Even if you can get it, you aren't always allowed to send to it.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "First, without an account, I want to see whether the two copies are independent! I wish the copy of me would do my homework… but we're independent, so I guess not.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-0",
+          "actor": "pura",
+          "text": "When you share with a friend, you set up a place to exchange the history, apart from both of your devices. That's a remote repository. You can put it on GitHub, for example.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-1",
+          "actor": "moko",
+          "text": "When I practice alone, how do I get a friend's computer and a remote?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-2",
+          "actor": "pura",
+          "text": "Open \"Practice ↗\". The simulator acts out the remote, Pura's copy and Moko's copy, all inside one browser. In \"Explanation\", look at how cloning works under \"Practice\".",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-3",
+          "actor": "pura",
+          "text": "Clone from the remote, change only the new copy to 7 stars, and save. When you choose Moko's B, how many stars does it have?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-4",
+          "actor": "moko",
+          "text": "Still 6! So if I send it in the practice, does it reach my real friend?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-5",
+          "actor": "pura",
+          "text": "No, it doesn't. In the practice, only what's in the diagram moves. To really share, record with real Git and send to a remote you're allowed to use. Your friend gets the changes from there.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-6",
+          "actor": "pura",
+          "text": "shared.git, in the ZIP we'll use next, is a real repository for sharing, kept on the same device. What you do with Git there stays in the files.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-7",
+          "actor": "moko",
+          "text": "So even with one computer, I can use real Git. That's different from trying the steps in the browser.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Let's see whether the code for the G key reaches a new place, too. Extract pura, moko and shared.git from the practice ZIP into the same place.",
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Practice ZIP, and which folder goes with which unit (in Japanese)",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-git/practice-guide.html"
+            },
+            {
+              "label": "Detailed steps and checks for this unit",
+              "url": "github.html#chapter-11"
+            },
+            {
+              "label": "Feature guide: 11.2 Open a remote Git repository",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/git/index.en.html#open-remote"
+            }
+          ]
+        },
+        {
+          "id": "locations",
+          "actor": "pura",
+          "text": "pura and moko are where the two of us work. shared.git is for exchanging changes, so we don't edit it here. This time you can try it all on your own device.",
+          "point": "tutorial.notes",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-0",
+          "actor": "pura",
+          "text": "In external Git, go to the folder where you extracted it, and make a new copy with git clone shared.git practice-clone.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "enter-copy",
+          "actor": "pura",
+          "text": "Move into the new practice-clone. If you can't close the list from git log, press the q key.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-1",
+          "actor": "moko",
+          "text": "In practice-clone, I run git log and git remote -v, and check the history up to B and where the remote is.",
+          "placement": {
+            "pura": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-2",
+          "actor": "pura",
+          "text": "Check that all three copies, pura, moko and practice-clone, have B (6 stars, gap 60).",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "predict-clone",
+          "actor": "moko",
+          "text": "The number on the left is 6 everywhere. If I change just one to 7 in the practice, what will the others be?",
+          "point": {
+            "block": "call",
+            "input": "count"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-3",
+          "actor": "moko",
+          "text": "I check that editing one copy doesn't change the other copies by itself.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-4",
+          "actor": "pura",
+          "text": "If you have a practice repository on GitHub that you're allowed to use, you can also try \"Open Remote Git Repository…\".",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "question",
+          "actor": "pura",
+          "text": "Is downloading an SB3 from GitHub the same as cloning?\nThink of your answer, then go on.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "explanation",
+          "actor": "pura",
+          "text": "No. A clone also gets the Git history and the branches, so you can work in another local repository.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution-0",
+          "actor": "pura",
+          "text": "Don't change who can see or write to other people's repositories without asking. For accounts, follow the age requirements and the rules of your school and family.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution-1",
+          "actor": "moko",
+          "text": "Explain how Pura's copy and Moko's copy are independent of each other.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "takeaway",
+          "actor": "moko",
+          "text": "What to check at the end: Pura and Moko each have a separate copy with B.\nI'll record the parts I couldn't do as not done.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps and checks for this unit",
+              "url": "github.html#chapter-11"
+            },
+            {
+              "label": "Feature guide: 11.2 Open a remote Git repository",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/git/index.en.html#open-remote"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "simulator": "../history-lab.html#clone",
+  "diagrams": [
+    {
+      "category": "What Git does",
+      "title": "Separate working copies",
+      "description": "Two people get independent working copies from the shared repository.",
+      "src": "assets/git-clone-0.gif",
+      "captions": [
+        "The remote has B",
+        "Pura clones",
+        "Moko clones, too"
+      ]
+    },
+    {
+      "category": "Git and GitHub words",
+      "title": "remote and origin",
+      "description": "By convention, origin is the name of the remote you share through.",
+      "src": "assets/git-clone-1.gif",
+      "captions": [
+        "URL of the remote",
+        "Name it origin",
+        "A separate history on your device"
+      ]
+    },
+    {
+      "category": "Plus Editor features",
+      "title": "Open a remote",
+      "description": "In an environment that can connect, open the practice repository.",
+      "src": "assets/git-clone-2.gif",
+      "captions": [
+        "Practice URL",
+        "Choose where to save",
+        "Check history and project"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Getting an SB3, and cloning",
+      "description": "A clone also gets the project's history.",
+      "src": "assets/git-clone-3.gif",
+      "captions": [
+        "Get only the SB3",
+        "A clone has the history, too",
+        "You can work separately"
+      ]
+    },
+    {
+      "category": "Practice",
+      "title": "When you edit a project you cloned, who gets the change?",
+      "description": "Saving alone doesn't change the remote or your friend's project. In the practice, all three are inside the browser, and nothing connects to a real remote.",
+      "src": "assets/simulator-clone.gif",
+      "captions": [
+        "The remote has 6 stars",
+        "Two people clone it",
+        "Only one changes it to 7 and saves"
+      ]
+    }
+  ]
+}

@@ -195,7 +195,7 @@
       "end": "レビューコメントと修正・再レビューの記録。",
       "title": "Git：変更を提案して相談しよう",
       "summary": "PRの目的、差分、素材と動作を確認し、根拠のあるレビューができます。",
-      "project": "../work/git-pr-review-4.0.sb3?v=8d5622042615949b",
+      "project": "../work/git-pr-review-4.0.sb3?v=6c2303169390be60",
       "script": "../work/git-pr-review.k4.yml"
     },
     {
@@ -210,7 +210,7 @@
       "end": "マージ済み、両コピーのmainと作品が一致。",
       "title": "Git：完成した変更を取り込もう",
       "summary": "レビュー・検査を確認してから統合し、手元に反映した版を検証できます。",
-      "project": "../work/git-pr-merge-4.0.sb3?v=4a21a610751472db",
+      "project": "../work/git-pr-merge-4.0.sb3?v=2bc7ae6eafd1d789",
       "script": "../work/git-pr-merge.k4.yml"
     },
     {
@@ -225,7 +225,7 @@
       "end": "公開可否を理由付きで判断。実公開は任意。",
       "title": "Git：作品を安全に公開しよう",
       "summary": "共有先・権限・追跡対象・秘密・素材のライセンスを確認できます。",
-      "project": "../work/git-publish-safely-4.0.sb3?v=9732b9438a0ae08b",
+      "project": "../work/git-publish-safely-4.0.sb3?v=aca894d219c343e4",
       "script": "../work/git-publish-safely.k4.yml"
     },
     {

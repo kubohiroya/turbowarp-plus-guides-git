@@ -91,3 +91,5 @@ jobs:
       - run: node --import ./test/locale-mirror.mjs test/practice-lab.browser.mjs
       - run: node --import ./test/locale-mirror.mjs test/workshop.browser.mjs
       - run: node --import ./test/locale-mirror.mjs test/workshop-replay.browser.mjs
+      - run: node --import ./test/locale-mirror.mjs test/remote.browser.mjs
+      - run: node --import ./test/locale-mirror.mjs test/remote-replay.browser.mjs

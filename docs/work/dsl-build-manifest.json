@@ -215,8 +215,8 @@
     },
     {
       "filename": "git-pr-review-4.0.sb3",
-      "bytes": 88327,
-      "sha256": "8d5622042615949b63c89cbb8c84bdd882a8eb61b508180192676a73991f4830",
+      "bytes": 88280,
+      "sha256": "6c2303169390be600868fb4ad74ff843d5e51891ad5ba55d2ecf6c72ea18cfb6",
       "source": "story/lessons/git-pr-review.k4.yml",
       "sourceSha256": "f3b2c031e87344517c95a036810e32d82cd6c50e5149d6e360b6163a9f503817",
       "sections": 4,
@@ -232,8 +232,8 @@
     },
     {
       "filename": "git-pr-merge-4.0.sb3",
-      "bytes": 88353,
-      "sha256": "4a21a610751472db4807877bdb6049c1a02bb30c5ce346bd3bf0c507da5b3a03",
+      "bytes": 88310,
+      "sha256": "2bc7ae6eafd1d789cbcc3068e6c8f0dd07e5e58715270b9b4a7ba4a7a965e9e8",
       "source": "story/lessons/git-pr-merge.k4.yml",
       "sourceSha256": "6b908ece658935e36b74c5e225cb669c57c20be1c3b71cfbd9a68581fd5eff3e",
       "sections": 4,
@@ -249,8 +249,8 @@
     },
     {
       "filename": "git-publish-safely-4.0.sb3",
-      "bytes": 90474,
-      "sha256": "9732b9438a0ae08b4145bf75bcbcdafc668b93eb539f9b56c22b18b3047cb395",
+      "bytes": 90427,
+      "sha256": "aca894d219c343e4219273e483ef63a5048581bb962bcfec95eaa175ae793f64",
       "source": "story/lessons/git-publish-safely.k4.yml",
       "sourceSha256": "642575425bf799c8f088955ceee3563174cb917f6f5e234f2814d8c49681e6b4",
       "sections": 4,
@@ -436,8 +436,8 @@
     },
     {
       "filename": "git-4.0.sb3",
-      "bytes": 441675,
-      "sha256": "7fbe7b1513145e3744bad94390e18313ce4ad9fff07407604be493da7552db85",
+      "bytes": 441581,
+      "sha256": "7652347249c9a3cc7ba9e8c11cb354662f2efef48f42b9d9fbebd9c1d748cfa8",
       "source": "story/git.k4.yml",
       "sourceSha256": "63989cfec60b10da3bfc7821331754d4eecb348833ba0d7d098698bafb870843",
       "sections": 100,

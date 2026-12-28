@@ -1,15 +1,5 @@
-# まだ英語の会話がない単元（第11〜25単元）の題の英訳。シミュレーターの単元の一覧で使います。
+# まだ英語の会話がない単元（第16〜25単元）の題の英訳。シミュレーターの単元の一覧で使います。
 strings:
-  - ja: 離れていても同じ作品を作る
-    en: Work on the same project from different places
-  - ja: 仲間に変更を届けよう
-    en: Get your changes to your friends
-  - ja: 変更を提案して相談しよう
-    en: Propose a change and talk it over
-  - ja: 完成した変更を取り込もう
-    en: Take in the finished change
-  - ja: 作品を安全に公開しよう
-    en: Publish your project safely
   - ja: みんなで紙芝居を作ろう！
     en: Let's make a kamishibai together!
   - ja: 作品のおうちを作ろう

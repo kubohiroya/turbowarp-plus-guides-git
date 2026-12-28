@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 390" width="600" height="390" font-family="sans-serif" font-weight="bold"><rect width="600" height="390" rx="20" fill="#f5f8ff"/>
+<g transform="translate(0 0)"><text x="32" y="37" font-size="24" fill="#24499c">For real: pass on the history with Git</text>
+<rect x="32" y="65" width="140" height="60" rx="11" fill="#24499c"/><text x="102" y="103" fill="white" text-anchor="middle" font-size="22">Pura</text>
+<path d="M182 95h38m-10 -10l10 10-10 10m-18 -20l-10 10 10 10" stroke="#24499c" stroke-width="4" fill="none"/>
+<rect x="230" y="65" width="140" height="60" rx="11" fill="#24499c"/><text x="300" y="103" fill="white" text-anchor="middle" font-size="22">Remote</text>
+<path d="M380 95h38m-10 -10l10 10-10 10m-18 -20l-10 10 10 10" stroke="#24499c" stroke-width="4" fill="none"/>
+<rect x="428" y="65" width="140" height="60" rx="11" fill="#24499c"/><text x="498" y="103" fill="white" text-anchor="middle" font-size="22">Moko</text>
+<text x="300" y="173" text-anchor="middle" font-size="22" fill="#24499c">Real records stay in each place</text></g>
+<g transform="translate(0 190)"><text x="32" y="37" font-size="24" fill="#08645d">Practice: inside one browser</text>
+<rect x="17" y="49" width="566" height="92" rx="14" fill="#d4f6ed" stroke="#08645d" stroke-width="3" stroke-dasharray="7 5"/>
+<rect x="32" y="65" width="140" height="60" rx="11" fill="#08645d"/><text x="102" y="103" fill="white" text-anchor="middle" font-size="22">Pura</text>
+<path d="M182 95h38m-10 -10l10 10-10 10m-18 -20l-10 10 10 10" stroke="#08645d" stroke-width="4" fill="none"/>
+<rect x="230" y="65" width="140" height="60" rx="11" fill="#08645d"/><text x="300" y="103" fill="white" text-anchor="middle" font-size="22">Remote</text>
+<path d="M380 95h38m-10 -10l10 10-10 10m-18 -20l-10 10 10 10" stroke="#08645d" stroke-width="4" fill="none"/>
+<rect x="428" y="65" width="140" height="60" rx="11" fill="#08645d"/><text x="498" y="103" fill="white" text-anchor="middle" font-size="22">Moko</text>
+<text x="300" y="173" text-anchor="middle" font-size="22" fill="#08645d">Only the screen changes. Nothing is sent out</text></g>
+</svg>

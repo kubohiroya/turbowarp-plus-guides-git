@@ -1,0 +1,398 @@
+# Git: Get your changes to your friends
+# Generated from the Japanese source story/lessons/git-remote.k4.yml and story/locales/en/git-remote.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: "Git: Get your changes to your friends"
+  summary: Tell fetch, pull and push apart, and see the difference between your own copy and the remote.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Try it
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: Pura sent the change, but my screen still shows the old one. Mine is the only screen still living in yesterday.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: Sending and receiving are separate steps. Let's tell the records in your own copy from the records on the remote.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: So I have to go and get the record that Pura sent?
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text:
+          - "Yes. Sending commits to the remote is a "
+          - span:
+              text: push
+              style: keyword
+          - ". Going to get information about the remote is a "
+          - span:
+              text: fetch
+              style: keyword
+          - .
+        figure:
+          asset: figure_git_remote
+          alt: A push sends main from Pura's copy to the remote. A fetch updates Moko's origin/main with the information from the remote. A pull is a fetch, plus taking the changes into Moko's main and project.
+          caption: Send, get information, take in
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-0
+        text: When you fetch, a marker called origin/main is updated. It shows where main on the remote was when you last fetched.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: feature-1
+        text: When I fetch, does my own project become new right away, too?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-2
+        text: A fetch alone doesn't change your main or your project. A pull takes the changes you got into your own copy.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: remote-diverged
+        text: What if I've committed a different change? Can I still take it in as it is?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: remote-diverged-answer
+        text: When the history has split, it can't fast-forward. In Plus Editor, a pull works only when it can fast-forward. In external Git, too, you can add --ff-only and see that it stops.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: Send, get information, and take it into the project. I'll check the three separately.
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        point:
+          block: key
+        text: Let's compare the gap under the G key in our two versions. Extract the ZIP again and use pura, moko and shared.git. Both copies start from B.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: send-from
+        point:
+          block: call
+          input: gap
+        text: We start in pura. Let's call the version where the gap on the right is 60 B, and the version recorded after changing it to 50 C.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: local-target
+        text: With git remote -v, check that origin points to shared.git, for practice. If it doesn't, don't send anything. Check the practice ZIP.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-0
+        text: In pura, change the gap to 50, save, and commit. Then send it to the remote on your device with git push origin main.
+        figure:
+          asset: result_remote_practice_0
+          alt: The output of git push origin main. It says main went to main, and moved from B to C.
+          caption: "After sending from pura: main on shared.git moves from B to C"
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-1
+        text: In moko, I run git fetch origin. With git log --graph --all --oneline, I check that only origin/main has moved.
+        figure:
+          asset: result_remote_practice_1
+          alt: In the history, origin/main is on the line of C, and HEAD and main are on the line of B.
+          caption: "After a fetch in moko: only origin/main moved. main is still at B"
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: fetch-pause
+        point: tutorial.notes
+        text: In "Explanation", follow what happens after sending. moko now knows that C exists, but its own project is still at B.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-2
+        text: Check the state of your work in moko, then take it in with git pull --ff-only origin main.
+        figure:
+          asset: result_remote_practice_2
+          alt: The output of git pull --ff-only says Fast-forward. In the history, HEAD, main and origin/main are all on the line of C.
+          caption: "After taking it in: main in moko is at C, too"
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-3
+        text: I open the project again in Plus Editor, and use the G key to check for 6 stars and a gap of 50.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-4
+        text: When both of us have moved ahead separately, look at the diagram to see why it stops. We never force a push that overwrites the remote.
+        figure:
+          asset: result_remote_practice_4
+          alt: The result of git pull --ff-only in moko. It says Not possible to fast-forward, aborting. and has stopped.
+          caption: "When both have moved ahead, it stops: talk it over without overwriting the remote"
+        waitFor: advance
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: question
+        text: |-
+          GitHub has 5 stars, your own commit has 6, and the project you only saved has 7. How many does a normal push send?
+          Think of your answer, then go on.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: explanation
+        text: 6. The 7 is saved, but it isn't committed, so it isn't sent.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: caution-0
+        text: Being connected doesn't mean that sending worked. Do it for real only with your shared practice repository. With the published editor, use external Git or the mock practice.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: caution-1
+        text: "Look at the three diagrams: your copy is ahead, your copy is behind, and both have moved so they've split (diverged). Explain which steps are possible in each."
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: takeaway
+        text: |-
+          What to check at the end: the version in each copy after sending, fetching and taking in.
+          I'll record the parts I couldn't do as not done.
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_remote_practice_4:
+    kind: image
+    file: figures/results/remote-practice-4.svg
+    delivery: embedded
+  result_remote_practice_2:
+    kind: image
+    file: figures/results/remote-practice-2.svg
+    delivery: embedded
+  result_remote_practice_1:
+    kind: image
+    file: figures/results/remote-practice-1.svg
+    delivery: embedded
+  result_remote_practice_0:
+    kind: image
+    file: figures/results/remote-practice-0.svg
+    delivery: embedded
+  figure_git_remote:
+    kind: image
+    file: figures/remote.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

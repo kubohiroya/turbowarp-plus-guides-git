@@ -1,0 +1,121 @@
+# 「Git：変更を提案して相談しよう」の会話と図の英訳。ja は story/lessons の原文と一致しなければならず、違えばビルドが止まります。
+strings:
+  - ja: Git：変更を提案して相談しよう
+    en: 'Git: Propose a change and talk it over'
+  - ja: PRの目的、差分、素材と動作を確認し、根拠のあるレビューができます。
+    en: Check a PR's purpose, diff, assets and behavior, and write a review with reasons.
+  - ja: 機能ガイド：12. プルリクエストを作る
+    en: 'Feature guide: 12. Make a pull request'
+  - ja: 機能ガイド：11.6 プルリクエストをスクリプト単位でレビューする
+    en: 'Feature guide: 11.6 Review a pull request script by script'
+figures:
+  figures/pr-review.svg:
+    - ja: 変更を提案して相談しよう
+      en: Propose a change and talk it over
+    - ja: 提案元：head
+      en: 'From: head'
+    - ja: PR：変更の差分と確認結果
+      en: 'PR: the diff and what was checked'
+    - ja: 取り込み先：base
+      en: 'Into: base'
+lines:
+  want:
+    ja: 変更を送ったから、もうmainに入れていいよね？
+    en: I've sent my change, so it can go into main now, right?
+  clarify:
+    ja: 共同制作では、mainに取り込む前に変更を提案し、仲間に見て確かめてもらうと安心だよ。これをレビューと呼ぶんだ。
+    en: When we make things together, it's safer to propose a change and have a friend look at it before it goes into main. That's called a review.
+  answer:
+    ja: その提案はGitHubではどうやって出すの？
+    en: How do I make that proposal on GitHub?
+  capability:
+    ja: Pull Request（プルリクエスト）、略してPRを使うよ。変更を取り込んでほしいという提案なんだ。
+    en:
+      - 'You use a '
+      - span:
+          text: pull request
+          style: keyword
+      - ', or '
+      - span:
+          text: PR
+          style: keyword
+      - ' for short. It''s a '
+      - span:
+          text: proposal asking others to take in your change
+          style: keyword
+      - .
+    figure:
+      alt:
+        ja: 変更を提案して相談しよう：提案元：head、PR：変更の差分と確認結果、取り込み先：base
+        en: 'Propose a change and talk it over: from head, a PR with the diff and what was checked, into base'
+      caption:
+        ja: 変更を提案して相談しよう
+        en: Propose a change and talk it over
+  feature-0:
+    ja: Issueは取り組む課題の記録。PRはそのために作った変更の提案。baseは取り込み先、headは提案元だよ。
+    en: An issue is a record of something to work on. A PR proposes the change you made for it. The base is the branch that takes in the change, and the head is the branch it comes from.
+  feature-1:
+    ja: 変更行が一つなら、レビューはなくてもいい？
+    en: If only one line changed, can we skip the review?
+  feature-2:
+    ja: 変更の目的と差分を読み、実際に動かして確かめよう。レビューは単に賛成することではないよ。
+    en: Read the purpose of the change and the diff, and really run it to check. A review isn't just about agreeing.
+  review-example:
+    ja: 「よさそう！」より「星6個を確認したけど、50の間隔で遊べるか試した？」の方が役に立つね。ぼくが今まで書いた『よさそう！』、全部書き直したくなってきた。
+    en: '"I checked that there are 6 stars, but did you try playing with a gap of 50?" is more useful than "Looks good!" Now I want to rewrite every "Looks good!" I''ve ever written.'
+  review-ai:
+    ja: その通り。AIが作った変更でも、何を確かめたかと分からない点を伝えるのが大事だよ。
+    en: That's right. Even when AI made the change, it's important to say what you checked and what you aren't sure about.
+  how:
+    ja: 作者とレビューする人（レビュアー）の役を交代して、具体的な質問を出す練習をしよう。
+    en: Let's take turns as the author and the person who reviews (the reviewer), and practice asking specific questions.
+  prepare:
+    ja: Gキーのコードを変えたら、どの数を確認する？練習ガイドの模擬PRを開こう。許可済みGitHub練習先がなくてもレビューの練習はできるよ。
+    en: If you change the code for the G key, which number do you check? Open the mock PR in the practice guide. You can practice reviews even without a GitHub repository you're allowed to use.
+  mock-first:
+    ja: まずは紙の上で試そう。「解説」の図で、提案を出す人と読む人を指でたどってみよう。
+    en: Let's try it on paper first. In the picture in "Explanation", follow with your finger the person who makes the proposal and the person who reads it.
+  practice-0:
+    ja: 模擬PRの課題、base=main、head=experiment、目的を読む。
+    en: In the mock PR, read the task, base = main, head = experiment, and the purpose.
+  direction:
+    ja: 取り込み先のbaseがmain。変更を出す側のheadがexperiment。どちらを変えたいかを先に読むんだね。
+    en: The base, which takes in the change, is main. The head, where the change comes from, is experiment. So I first read which one we want to change.
+  practice-1:
+    ja: 作者役は何をなぜ変えたか、確認した結果とまだ確認していないことを書く。
+    en: As the author, I write what I changed and why, what I checked, and what I haven't checked yet.
+  review-gap:
+    ja: たとえば「間隔だけを変えた」と書かれていたら、左の個数は6のままかな？ 実行して確かめるところを決めよう。
+    en: For example, if it says "I only changed the gap", is the number on the left still 6? Decide what to check by running it.
+  practice-2:
+    ja: レビュアー役は差分と実行の観察結果を比べ、目的に合っているか判断する。
+    en: As the reviewer, compare the diff with what you see when you run it, and judge whether it fits the purpose.
+  practice-3:
+    ja: 具体的な疑問を一つ書く。作者が改善案を返し、更新した差分を読む。
+    en: I write one specific question. The author answers with an improvement, and I read the updated diff.
+  practice-4:
+    ja: 許可済み練習先がある場合だけ実PRを作成し、修正をコミット・pushして再レビューする。
+    en: Only if you have a practice repository you're allowed to use, make a real PR, commit and push a fix, and ask for another review.
+  question:
+    ja: '『よさそう！』だけのレビューと、確認結果を書いたレビューの違いは？
+
+      答えを考えてから次へ進もう。'
+    en: 'What''s the difference between a review that only says "Looks good!" and one that says what was checked?
+
+      Think of your answer, then go on.'
+  explanation:
+    ja: 後者はどこを見て何を試したか伝えられる。問題が残っていれば具体的に指摘できる。
+    en: The second one tells others where you looked and what you tried. If there's still a problem, you can point it out exactly.
+  caution-0:
+    ja: 書込権限がない場合は公開PRの閲覧や模擬レビューを使う。承認される前に勝手にマージしない。
+    en: If you don't have permission to write, read public PRs or use the mock review. Don't merge on your own before it's approved.
+  caution-1:
+    ja: 自分の変更について、相手が再現できる確認方法を書いてみよう。
+    en: For your own change, write how to check it so that the other person can do the same.
+  takeaway:
+    ja: '終了時に確かめること：レビューコメントと修正・再レビューの記録。
+
+      操作できなかった部分は未実施として記録するね。'
+    en: 'What to check at the end: a record of the review comments, the fix and the second review.
+
+      I''ll record the parts I couldn''t do as not done.'

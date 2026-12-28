@@ -98,5 +98,55 @@
       "last count": 6,
       "last gap": 60
     }
+  },
+  {
+    "id": "git-clone",
+    "fixture": "assets/clone.sprite3",
+    "key": "g",
+    "variables": {
+      "stars shown": 6,
+      "last count": 6,
+      "last gap": 60
+    }
+  },
+  {
+    "id": "git-remote",
+    "fixture": "assets/remote.sprite3",
+    "key": "g",
+    "variables": {
+      "stars shown": 6,
+      "last count": 6,
+      "last gap": 60
+    }
+  },
+  {
+    "id": "git-pr-review",
+    "fixture": "assets/pr-review.sprite3",
+    "key": "g",
+    "variables": {
+      "stars shown": 6,
+      "last count": 6,
+      "last gap": 60
+    }
+  },
+  {
+    "id": "git-pr-merge",
+    "fixture": "assets/pr-merge.sprite3",
+    "key": "g",
+    "variables": {
+      "stars shown": 6,
+      "last count": 6,
+      "last gap": 60
+    }
+  },
+  {
+    "id": "git-publish-safely",
+    "fixture": "assets/publish-safely.sprite3",
+    "key": "g",
+    "variables": {
+      "stars shown": 6,
+      "last count": 6,
+      "last gap": 60
+    }
   }
 ]

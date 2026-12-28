@@ -1,4 +1,4 @@
-# 講座名と、第1〜10単元の会話に出てくる用語の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+# 講座名と、第1〜15単元の会話に出てくる用語の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
 title:
   ja: プラとモコのGit講座
   en: Pura and Moko's Git Course
@@ -279,3 +279,115 @@ terms:
     definition:
       ja: 二つの変更が同じところを別々に変えていて、Gitがどちらを採るか決められない状態。人が相談して解消します。
       en: When two changes edit the same place in different ways and Git can't decide which one to take. People talk it over and resolve it.
+  clone:
+    term:
+      ja: clone（クローン）
+      en: clone
+    definition:
+      ja: リポジトリを履歴ごとコピーして、別のローカルリポジトリを作る操作。
+      en: Copying a repository together with its history, to make another local repository.
+  shared-repository:
+    term:
+      ja: 共有リポジトリ
+      en: shared repository
+    definition:
+      ja: 仲間と記録をやりとりするために置くリポジトリ。直接は編集せず、各自のコピーから送ったり受け取ったりします。
+      en: A repository you set up to exchange records with your friends. Nobody edits it directly. Each person sends from and receives into their own copy.
+  origin:
+    term:
+      ja: origin
+      en: origin
+    definition:
+      ja: クローンした取得元のリモートに付ける、慣例の名前。
+      en: By convention, the name given to the remote you cloned from.
+  remote:
+    term:
+      ja: リモート
+      en: remote
+    definition:
+      ja: 手元とは別の場所にあるリポジトリ。GitHubのリポジトリはその一例です。
+      en: A repository somewhere other than your own copy. A repository on GitHub is an example.
+  fetch:
+    term:
+      ja: fetch（フェッチ）
+      en: fetch
+    definition:
+      ja: 共有先の新しい記録の情報を取りに行く操作。手元のブランチや作品はまだ変わりません。
+      en: Going to get information about new records on the remote. Your branches and your project don't change yet.
+  origin-main:
+    term:
+      ja: origin/main
+      en: origin/main
+    definition:
+      ja: 最後にfetchしたときの、共有先のmainの位置を表す目印。
+      en: A marker for where main on the remote was when you last fetched.
+  pull:
+    term:
+      ja: pull（プル）
+      en: pull
+    definition:
+      ja: 共有先の変更を取得して、手元のブランチと作品に取り込む操作。
+      en: Getting the changes on the remote and taking them into your branch and your project.
+  pull-request:
+    term:
+      ja: PR（プルリクエスト）
+      en: PR (pull request)
+    definition:
+      ja: 自分の変更を取り込んでほしいと提案するGitHubの仕組み。差分を見ながら相談し、レビューを受けてからマージします。
+      en: A way on GitHub to propose that your changes be taken in. You talk while looking at the diff, get a review, and then merge.
+  issue:
+    term:
+      ja: Issue
+      en: issue
+    definition:
+      ja: 取り組む課題を記録するGitHubの仕組み。PRは、その課題のために作った変更の提案です。
+      en: A way on GitHub to record something to work on. A PR proposes a change made for that task.
+  base-head:
+    term:
+      ja: baseとhead
+      en: base and head
+    definition:
+      ja: PRで、変更を取り込む先のブランチがbase、提案する変更のあるブランチがhead。HEAD（今の作業位置）とは別のものです。
+      en: In a PR, the base is the branch that takes in the changes, and the head is the branch with the changes you propose. This head isn't the same as HEAD, the place you're working at now.
+  review:
+    term:
+      ja: レビュー
+      en: review
+    definition:
+      ja: 取り込む前に、変更の目的と差分を読み、実際に動かして確かめてもらうこと。
+      en: Before a change is taken in, having someone read its purpose and diff, and really run it to check.
+  reviewer:
+    term:
+      ja: レビュアー
+      en: reviewer
+    definition:
+      ja: レビューする人。
+      en: The person who does a review.
+  ci:
+    term:
+      ja: CI（シーアイ）
+      en: CI
+    definition:
+      ja: 変更のたびに、決められた検査を自動で実行する仕組み。合格（緑）でも、遊びやすさまでは保証しません。
+      en: A way to run a fixed set of checks automatically every time there's a change. Passing (green) doesn't promise that the game is fun to play.
+  gitignore:
+    term:
+      ja: .gitignore（ギットイグノア）
+      en: .gitignore
+    definition:
+      ja: まだ追跡していないファイルを、記録の候補から外す設定ファイル。すでに記録したファイルや過去の履歴は消しません。
+      en: A settings file that keeps files that aren't tracked yet out of the list to record. It doesn't erase files that are already recorded, or the past history.
+  tracking:
+    term:
+      ja: 追跡
+      en: tracking
+    definition:
+      ja: Gitがファイルを記録の対象にしていること。追跡していないファイルはコミットに入りません。
+      en: When Git keeps a record of a file, it's tracking it. Files that aren't tracked don't go into a commit.
+  tag:
+    term:
+      ja: タグ
+      en: tag
+    definition:
+      ja: 完成した版などのコミットに付ける名前。
+      en: A name you give to a commit, such as a finished version.

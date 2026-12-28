@@ -46,8 +46,8 @@ window.gitRemotePractice=(()=>{
         return s;
     }
     function describe([op,a,b]){
-        if(op==='actor')return gitRemote.names[a]+'に交代';
-        if(op==='edit'||op==='resolve')return (op==='edit'?'変更':'競合解消')+'　星'+a+'個・間隔'+b;
+        if(op==='actor')return `${gitRemote.names[a]}に交代`;
+        if(op==='edit'||op==='resolve')return `${op==='edit'?'変更':'競合解消'}　星${a}個・間隔${b}`;
         return {commit:'コミット',discard:'変更を取り消す',revert:'B の内容を新しく記録',
             push:'push　送信',fetch:'fetch　取得',pull:'pull　取得して統合',pr:'提案を作成',
             request:'修正を依頼',approve:'再確認して承認',merge:'main に統合',main:'main に戻る',

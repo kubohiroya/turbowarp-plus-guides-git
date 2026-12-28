@@ -1,0 +1,438 @@
+# Git: Work on the same project from different places
+# Generated from the Japanese source story/lessons/git-clone.k4.yml and story/locales/en/git-clone.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: "Git: Work on the same project from different places"
+  summary: Explain how separate working copies relate to a shared repository.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Try it
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: I want to edit Pura's project, too. If we email the SB3, can we share the history as well?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: An SB3 alone doesn't pass on the Git history. Let's use clone, which makes a copy of the repository.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: With a clone, can I look at the same history, too?
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text: Yes. It makes another local repository, with the history included.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-0
+        text:
+          - "A repository that you set up to exchange records with your friends is called a shared repository. If we both "
+          - span:
+              text: clone
+              style: keyword
+          - " the same shared repository, we can each "
+          - span:
+              text: work separately
+              style: keyword
+          - " from the same B."
+        figure:
+          asset: figure_git_clone
+          alt: Pura and Moko each clone the history A and B from the shared repository. The two copies are independent, and an edit to one doesn't reach the other by itself.
+          caption: Separate copies with the same history
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: feature-1
+        text: Origin? Whose name is that?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-2
+        text: By convention, origin is the name for the place you cloned from. A remote is a repository somewhere other than your own copy. GitHub is one example of a shared place.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: clone-rights
+        text: If I can read a remote, can I always send changes to it, too?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clone-rights-answer
+        text: Permission to read and permission to write are different. Even if you can get it, you aren't always allowed to send to it.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: First, without an account, I want to see whether the two copies are independent! I wish the copy of me would do my homework… but we're independent, so I guess not.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: simulator-0
+        text: When you share with a friend, you set up a place to exchange the history, apart from both of your devices. That's a remote repository. You can put it on GitHub, for example.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: simulator-1
+        text: When I practice alone, how do I get a friend's computer and a remote?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: simulator-2
+        text: Open "Practice ↗". The simulator acts out the remote, Pura's copy and Moko's copy, all inside one browser. In "Explanation", look at how cloning works under "Practice".
+        figure:
+          asset: sim_remote
+          alt: For real, the history goes between each person's own copy and a real remote. In the practice, all three are inside one browser.
+          caption: "Compare the outlines: how much of it is the practice screen?"
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: simulator-3
+        text: Clone from the remote, change only the new copy to 7 stars, and save. When you choose Moko's B, how many stars does it have?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: simulator-4
+        text: Still 6! So if I send it in the practice, does it reach my real friend?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: simulator-5
+        text: No, it doesn't. In the practice, only what's in the diagram moves. To really share, record with real Git and send to a remote you're allowed to use. Your friend gets the changes from there.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: simulator-6
+        text: shared.git, in the ZIP we'll use next, is a real repository for sharing, kept on the same device. What you do with Git there stays in the files.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: simulator-7
+        text: So even with one computer, I can use real Git. That's different from trying the steps in the browser.
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        point:
+          block: key
+        text: Let's see whether the code for the G key reaches a new place, too. Extract pura, moko and shared.git from the practice ZIP into the same place.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: locations
+        point: tutorial.notes
+        text: pura and moko are where the two of us work. shared.git is for exchanging changes, so we don't edit it here. This time you can try it all on your own device.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-0
+        text: In external Git, go to the folder where you extracted it, and make a new copy with git clone shared.git practice-clone.
+        figure:
+          asset: result_clone_practice_0
+          alt: The output of git clone shared.git practice-clone, and a list of the folders. practice-clone has been added.
+          caption: There's a new copy, practice-clone
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: enter-copy
+        text: Move into the new practice-clone. If you can't close the list from git log, press the q key.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-1
+        text: In practice-clone, I run git log and git remote -v, and check the history up to B and where the remote is.
+        figure:
+          asset: result_clone_practice_1
+          alt: git log shows B and A, and git remote -v shows origin and shared.git.
+          caption: The history we got goes up to B. The remote is named origin
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-2
+        text: Check that all three copies, pura, moko and practice-clone, have B (6 stars, gap 60).
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: predict-clone
+        point:
+          block: call
+          input: count
+        text: The number on the left is 6 everywhere. If I change just one to 7 in the practice, what will the others be?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-3
+        text: I check that editing one copy doesn't change the other copies by itself.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-4
+        text: If you have a practice repository on GitHub that you're allowed to use, you can also try "Open Remote Git Repository…".
+        waitFor: advance
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: question
+        text: |-
+          Is downloading an SB3 from GitHub the same as cloning?
+          Think of your answer, then go on.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: explanation
+        text: No. A clone also gets the Git history and the branches, so you can work in another local repository.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: caution-0
+        text: Don't change who can see or write to other people's repositories without asking. For accounts, follow the age requirements and the rules of your school and family.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: caution-1
+        text: Explain how Pura's copy and Moko's copy are independent of each other.
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: takeaway
+        text: |-
+          What to check at the end: Pura and Moko each have a separate copy with B.
+          I'll record the parts I couldn't do as not done.
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  sim_remote:
+    kind: image
+    file: figures/sim-remote.svg
+    delivery: embedded
+  result_clone_practice_1:
+    kind: image
+    file: figures/results/clone-practice-1.svg
+    delivery: embedded
+  result_clone_practice_0:
+    kind: image
+    file: figures/results/clone-practice-0.svg
+    delivery: embedded
+  figure_git_clone:
+    kind: image
+    file: figures/clone.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

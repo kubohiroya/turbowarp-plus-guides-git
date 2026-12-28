@@ -40,6 +40,26 @@ strings:
     en: Record D on the trial
   - ja: 枝を作るだけでは丸は増えません。練習で D を記録しても、実際の作品に試作の枝はできません。
     en: Making a branch doesn't add a circle. Even if you record D in the practice, no trial branch appears in your real project.
+  - ja: 複製した作品を編集すると、誰に届く？
+    en: When you edit a project you cloned, who gets the change?
+  - ja: 共有先
+    en: Remote
+  - ja: 新しい手元
+    en: New copy
+  - ja: モコ
+    en: Moko
+  - ja: 練習の変更は届かない
+    en: Practice changes don't get there
+  - ja: 本当に共有するには Git で送信
+    en: To really share, push with Git
+  - ja: 共有先は星6個
+    en: The remote has 6 stars
+  - ja: 二人が複製する
+    en: Two people clone it
+  - ja: 片方だけ7個にして保存
+    en: Only one changes it to 7 and saves
+  - ja: 保存しただけでは共有先も仲間の作品も変わりません。練習では三つともブラウザーの中にあり、実際の共有先には接続しません。
+    en: Saving alone doesn't change the remote or your friend's project. In the practice, all three are inside the browser, and nothing connects to a real remote.
   - ja: 練習
     en: Practice
   - ja: 順に再生

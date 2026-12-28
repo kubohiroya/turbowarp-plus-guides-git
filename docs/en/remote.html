@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Remote Git Lab | Pura and Moko's Git Course</title>
+<link rel="stylesheet" href="../guide.css">
+<link rel="stylesheet" href="../workshop.css">
+<link rel="stylesheet" href="../remote.css">
+<script defer src="learning.js"></script>
+<script defer src="workshop-model.js"></script>
+<script defer src="remote-model.js"></script>
+<script defer src="remote-practice.js"></script>
+<script defer src="../remote-motion.js"></script>
+<script defer src="remote.js"></script>
+</head>
+<body><turbowarp-plus-header family-only data-guide-family><a href="https://kubohiroya.github.io/turbowarp-plus-packages/" style="display:block;padding:.5rem 1rem;font:600 .92rem/1.6 system-ui,sans-serif">TurboWarp Plus</a></turbowarp-plus-header><script type="module" data-guide-family src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js"></script>
+<main class="studio"><div role="navigation" aria-label="Pages above this one" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">All courses (Japanese)</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="index.html">Course top</a></div><p data-language style="margin:0 0 1rem;font:600 .92rem/1.6 system-ui,sans-serif"><a href="../remote.html" hreflang="ja" lang="ja">日本語</a></p>
+<div class="mast"><div><h1>Remote Git Lab</h1>
+<p>The remote and the published page are all acted out in this browser. Nothing changes on the real GitHub or in your projects.</p></div>
+<div class="jump"><a href="workshop.html#free">Local lab</a> <a href="../report.html">Learning report (in Japanese)</a></div></div>
+<div class="modes" role="navigation" aria-label="Choose a practice">
+<a id="sync" href="#sync">Try freely</a><a id="predict" href="#predict">Predict</a><a id="pair" href="#pair">Two roles</a><b>Full exercises</b> <a id="wrong" href="#wrong">4. Wrong push</a><a id="behind" href="#behind">5. Forgot to pull</a><a id="publish" href="#publish">6. Fix the published version</a>
+</div>
+<noscript>You need JavaScript for the practice.</noscript>
+<section id="prediction" hidden>
+<div class="row"><strong id="question-no"></strong><span id="correct-count"></span></div>
+<form id="guess"><fieldset><legend id="prompt"></legend><div id="answers"></div></fieldset>
+<button class="primary" id="execute">Predict and run</button></form>
+<div id="outcome" hidden>
+<p id="your-guess"></p><p id="verdict" tabindex="-1" role="status"></p><p id="reason"></p>
+<div class="actions"><button id="compare"></button><button id="retry">Think again</button>
+<button class="primary" id="next-question">Next question →</button></div></div>
+</section>
+<div class="mission" id="mission"><div><strong id="goal"></strong><span id="win"></span></div><button class="primary" id="check">Check the result</button></div>
+<div class="row" id="graph-heading"><strong id="action-label"></strong>
+<label class="motion-option"><input type="checkbox" id="motion" checked> Show the motion</label></div>
+<div class="places">
+<section class="person" id="pura"><div class="row"><img src="talk-lessons/assets/pura-explain.svg" alt="" width="48" height="48"><button id="as-pura">Work as Pura</button></div><div class="info"></div></section>
+<section id="origin"><div class="row"><h2>Remote</h2><span class="pill">Mock remote</span></div><div class="info"></div></section>
+<section class="person" id="moko"><div class="row"><img src="talk-lessons/assets/moko-think.svg" alt="" width="48" height="48"><button id="as-moko">Work as Moko</button></div><div class="info"></div></section>
+</div>
+<div id="feedback" role="status"></div>
+<div id="timeline">
+<div class="row review-tools">
+<button id="reflect" type="button" disabled>Look back</button>
+<button id="live" type="button" hidden>Back to the practice</button>
+<small id="review-status">While you look back, the practice records don't change.</small>
+</div>
+<div class="actions"><button id="rewind" aria-label="Rewind to the first step">⏮ To the start</button>
+<button id="back">↶ Undo one step</button><button id="redo">↷ Redo one step</button>
+<button class="primary" id="play">▶ Play</button>
+<label>Speed <select id="speed"><option value="2400">Slow</option><option value="1400" selected>Normal</option><option value="700">Fast</option></select></label>
+</div>
+<div class="row"><input id="seek" type="range" min="0" value="0" aria-label="Step to show"><output id="position" for="seek"></output></div>
+<small id="future" hidden>If you do something else here, it replaces the steps after this.</small>
+</div>
+<div class="controls" id="controls">
+<section>
+<div class="row"><h2 id="working"></h2></div>
+<div class="params"><label>Number of stars<select id="stars"></select></label><label>Gap<select id="space"></select></label></div>
+<div class="actions"><button id="commit" class="primary">Commit</button><button id="discard">Undo the changes</button><button id="revert">Record the content of B again</button></div>
+</section>
+<section><h2>Exchange with the remote</h2>
+<div class="transfers"><button id="push">↑ push<small>Send records</small></button><button id="fetch">↓ fetch<small>Get information</small></button><button id="pull">↓ pull<small>Get and merge</small></button></div>
+<p id="target" class="note"></p></section>
+</div>
+<section id="review">
+<div class="row"><h2>Proposed change (PR)</h2><strong id="stage"></strong></div>
+<p id="diff"></p><p id="review-note"></p>
+<div class="actions"><button id="pr">Make a proposal</button><button id="request">Ask for a fix</button><button id="approve">Check again and approve</button><button id="merge">Merge into main</button><button id="main">Back to main</button></div>
+</section>
+<section id="publication"><h2>Published page for practice</h2><p id="release"></p>
+<div class="actions"><button id="test">Check the remote</button><button id="deploy">Publish the checked version</button></div></section>
+<div class="row foot" id="foot"><span id="storage"></span><button id="reset">Start this practice again</button></div>
+<details><summary>How to read the graphs, and tips</summary>
+<p>In "Predict", you can switch between before and after the step. In the other practices, "To the start" and "Play" let you look back at what the two people did. If you do something else partway, it replaces the steps after that point. A real push is never undone.</p>
+<p>The same letter is the same record. The thick ring marks the tip of the branch you're working on. In your own copy, dotted lines show records you've fetched but not merged yet. origin/main is main on the remote when you last checked it. On the remote, dotted lines show records in the proposal that aren't merged into main yet.</p>
+<p>In this practice, a pull gets main from the remote and merges it into the branch you're working on. If both people changed the same setting to different values, decide which value to keep.</p>
+<p>In "Two roles", Pura pushes to stars and makes a proposal, and Moko checks it. After a fix, push to the same branch again. After the merge, Pura goes back to main, too. In the full exercises, compare the two copies with the remote, and check that no record is left unmerged.</p>
+<p>To try a conflict in "Two roles", too: after Moko approves and before merging, change to 9 stars on main, commit and push. Then switch to Pura and pull on stars, and you can compare the numbers of stars the two people chose.</p>
+<a href="../practice-guide.html#remote">See the steps (in Japanese)</a> <a href="history-lab.html#remote">Practice sending and receiving in Unit 12</a> <a href="../progress.html">Your progress (in Japanese)</a></details>
+<dialog id="conflict" aria-labelledby="ctitle"><form id="resolve"><h2 id="ctitle">There's a conflict in the same item</h2>
+<p id="base"></p><div id="choices"></div><div class="actions"><button type="button" id="abort">Stop the merge</button><button class="primary">Merge with these choices</button></div></form></dialog>
+<dialog id="confirm" aria-labelledby="rtitle"><h2 id="rtitle">Start this practice over from the beginning?</h2>
+<p>This clears only the history of this practice. Your achievements and the other practices stay.</p><form method="dialog" class="actions"><button>Cancel</button><button id="restart">Start again</button></form></dialog>
+</main>
+</body>
+</html>

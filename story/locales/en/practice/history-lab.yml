@@ -7,7 +7,7 @@ strings:
   - ja: Gitの履歴を動かそう
     en: Move the Git history
   - ja: 星集めの作品で試す模擬練習です。実際のファイルや共有先は変わりません。<1>自由に枝を作って試す →</1>　<2>リモートGitの自由操作</2>
-    en: This is mock practice with the Star Collecting project. Your real files and remotes don't change. <1>Make branches freely →</1> <2>Try remote Git freely (in Japanese)</2>
+    en: This is mock practice with the Star Collecting project. Your real files and remotes don't change. <1>Make branches freely →</1> <2>Try remote Git freely</2>
   - ja: グラフの操作には JavaScript が必要です。
     en: You need JavaScript to work with the graph.
   - ja: 版のつながりと作品

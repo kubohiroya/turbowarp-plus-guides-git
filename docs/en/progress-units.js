@@ -73,42 +73,37 @@ window.gitUnits = [
   {
     "n": 11,
     "title": "Work on the same project from different places",
-    "file": "../github.html",
+    "file": "github.html",
     "unit": "clone",
-    "exercise": "history-lab.html#clone",
-    "talk": "../talk-lessons/github.html"
+    "exercise": "history-lab.html#clone"
   },
   {
     "n": 12,
     "title": "Get your changes to your friends",
-    "file": "../github.html",
+    "file": "github.html",
     "unit": "remote",
-    "exercise": "history-lab.html#remote",
-    "talk": "../talk-lessons/github.html"
+    "exercise": "history-lab.html#remote"
   },
   {
     "n": 13,
     "title": "Propose a change and talk it over",
-    "file": "../github.html",
+    "file": "github.html",
     "unit": "pr-review",
-    "exercise": "practice-lab.html#proposal",
-    "talk": "../talk-lessons/github.html"
+    "exercise": "practice-lab.html#proposal"
   },
   {
     "n": 14,
     "title": "Take in the finished change",
-    "file": "../github.html",
+    "file": "github.html",
     "unit": "pr-merge",
-    "exercise": "practice-lab.html#integrate",
-    "talk": "../talk-lessons/github.html"
+    "exercise": "practice-lab.html#integrate"
   },
   {
     "n": 15,
     "title": "Publish your project safely",
-    "file": "../github.html",
+    "file": "github.html",
     "unit": "publish-safely",
-    "exercise": "practice-lab.html#safety",
-    "talk": "../talk-lessons/github.html"
+    "exercise": "practice-lab.html#safety"
   },
   {
     "n": 16,

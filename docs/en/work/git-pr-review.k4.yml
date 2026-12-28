@@ -1,0 +1,370 @@
+# Git: Propose a change and talk it over
+# Generated from the Japanese source story/lessons/git-pr-review.k4.yml and story/locales/en/git-pr-review.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: "Git: Propose a change and talk it over"
+  summary: Check a PR's purpose, diff, assets and behavior, and write a review with reasons.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Try it
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: I've sent my change, so it can go into main now, right?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: When we make things together, it's safer to propose a change and have a friend look at it before it goes into main. That's called a review.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: How do I make that proposal on GitHub?
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text:
+          - "You use a "
+          - span:
+              text: pull request
+              style: keyword
+          - ", or "
+          - span:
+              text: PR
+              style: keyword
+          - " for short. It's a "
+          - span:
+              text: proposal asking others to take in your change
+              style: keyword
+          - .
+        figure:
+          asset: figure_git_pr_review
+          alt: "Propose a change and talk it over: from head, a PR with the diff and what was checked, into base"
+          caption: Propose a change and talk it over
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-0
+        text: An issue is a record of something to work on. A PR proposes the change you made for it. The base is the branch that takes in the change, and the head is the branch it comes from.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: feature-1
+        text: If only one line changed, can we skip the review?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-2
+        text: Read the purpose of the change and the diff, and really run it to check. A review isn't just about agreeing.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: review-example
+        text: "\"I checked that there are 6 stars, but did you try playing with a gap of 50?\" is more useful than \"Looks good!\" Now I want to rewrite every \"Looks good!\" I've ever written."
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: review-ai
+        text: That's right. Even when AI made the change, it's important to say what you checked and what you aren't sure about.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: Let's take turns as the author and the person who reviews (the reviewer), and practice asking specific questions.
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        point:
+          block: key
+        text: If you change the code for the G key, which number do you check? Open the mock PR in the practice guide. You can practice reviews even without a GitHub repository you're allowed to use.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: mock-first
+        point: tutorial.notes
+        text: Let's try it on paper first. In the picture in "Explanation", follow with your finger the person who makes the proposal and the person who reads it.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-0
+        text: In the mock PR, read the task, base = main, head = experiment, and the purpose.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: direction
+        text: The base, which takes in the change, is main. The head, where the change comes from, is experiment. So I first read which one we want to change.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-1
+        text: As the author, I write what I changed and why, what I checked, and what I haven't checked yet.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: review-gap
+        point:
+          block: call
+          input: count
+        text: For example, if it says "I only changed the gap", is the number on the left still 6? Decide what to check by running it.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-2
+        text: As the reviewer, compare the diff with what you see when you run it, and judge whether it fits the purpose.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-3
+        text: I write one specific question. The author answers with an improvement, and I read the updated diff.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-4
+        text: Only if you have a practice repository you're allowed to use, make a real PR, commit and push a fix, and ask for another review.
+        waitFor: advance
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: question
+        text: |-
+          What's the difference between a review that only says "Looks good!" and one that says what was checked?
+          Think of your answer, then go on.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: explanation
+        text: The second one tells others where you looked and what you tried. If there's still a problem, you can point it out exactly.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: caution-0
+        text: If you don't have permission to write, read public PRs or use the mock review. Don't merge on your own before it's approved.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: caution-1
+        text: For your own change, write how to check it so that the other person can do the same.
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: takeaway
+        text: |-
+          What to check at the end: a record of the review comments, the fix and the second review.
+          I'll record the parts I couldn't do as not done.
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  figure_git_pr_review:
+    kind: image
+    file: figures/pr-review.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

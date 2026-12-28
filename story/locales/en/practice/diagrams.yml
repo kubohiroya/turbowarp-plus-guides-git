@@ -128,3 +128,23 @@ strings:
     en: main and experiment
   - ja: 元の位置 E
     en: was at E
+  - ja: 仲間
+    en: Friend
+  - ja: 仲間の枝
+    en: Friend's
+  - ja: 手元の枝
+    en: Yours
+  - ja: 取得済み
+    en: Fetched
+  - ja: 送信後も A のまま
+    en: Still A after a push
+  - ja: fetch で取得
+    en: Fetch gets it
+  - ja: pull で統合
+    en: Pull merges it
+  - ja: push で送信
+    en: Push sends it
+  - ja: プラ
+    en: Pura
+  - ja: モコ
+    en: Moko

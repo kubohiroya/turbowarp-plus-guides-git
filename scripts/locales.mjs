@@ -109,7 +109,8 @@ export async function buildLocale(locale, {draft = false} = {}) {
             title: manifest.title, summary: manifest.summary, project: '../' + await versioned(`work/${entry.id}-4.0.sb3`), script: `../work/${entry.id}.k4.yml`})))}, null, 2) + '\n');
 
     // 用語：どの台詞で使うかは、日本語版の会話のリンクをそのまま使う。
-    const original = await text(path.join(docs, 'talk-lessons/local.html'));
+    const talkPages = Object.keys(localePages).filter(page => /^talk-lessons\/(?!index\.)/.test(page));
+    const original = Object.fromEntries(await Promise.all(talkPages.map(async page => [page, await text(path.join(docs, page))])));
     const glossary = await localeGlossary(root, locale, original, lessons);
     const {images} = await visuals(root, lessons, true, {story: path.relative(root, storyRoot).replaceAll('\\', '/'), output: path.join(talk, 'assets'), enlarge: ' ' + say('（図を選ぶと別タブで拡大）')});
 
@@ -158,6 +159,7 @@ export async function buildLocale(locale, {draft = false} = {}) {
         versions.set(file, await revision(path.join(output, file)));
     const pageCatalog = new Catalog(locale + ' links');
 
+    const chapters = new Map(lessons.map(lesson => [source.findIndex(l => l.entry.id === lesson.entry.id) + 1, lesson]));
     const problems = [], groups = new Map();
     for (const [, group] of [...Object.entries(localePages), ...localeScripts]) if (!groups.has(group)) groups.set(group, table(`${locale}/practice/${group}.yml`, await read(group)));
     const finish = (html, page) => {
@@ -173,8 +175,7 @@ export async function buildLocale(locale, {draft = false} = {}) {
         // 共通の案内は最後に英語で付け直す。会話は訳した台本から作る。
         html = html.replace(/<div role="navigation" aria-label="[^"]*" data-guide-up[^>]*>.*?<\/div>/gs, '')
             .replace(/<turbowarp-plus-header family-only.*?<\/turbowarp-plus-header><script type="module" data-guide-family[^>]*><\/script>/gs, '').replace(/<p data-language[^>]*>.*?<\/p>/g, '');
-        if (page === 'talk-lessons/local.html') {
-            const chapters = new Map(lessons.map(lesson => [source.findIndex(l => l.entry.id === lesson.entry.id) + 1, lesson]));
+        if (talkPages.includes(page)) {
             html = html.replace(/(<article id="chapter-(\d+)">[\s\S]*?<details class="transcript" open><summary>[^<]*<\/summary>)[\s\S]*?(<\/details><nav class="chapter-links">)/g,
                 (_, before, n, after) => {
                     assert.ok(chapters.has(+n), `${locale}: no translation for unit ${n}`);
@@ -182,12 +183,12 @@ export async function buildLocale(locale, {draft = false} = {}) {
                     chapters.delete(+n);
                     return `${before}<div hidden data-transcript="${kept.push(body) - 1}"></div>${after}`;
                 });
-            assert.equal(chapters.size, 0, `${locale}: units without a chapter`);
         }
         html = translateHtml(html, words, script => translateScript(script, words));
         html = html.replace(/<div hidden data-transcript="(\d+)"><\/div>/g, (_, i) => kept[i]);
         await writeFile(path.join(output, page), finish(links(html, page), page));
     }
+    assert.equal(chapters.size, 0, `${locale}: units without a chapter`);
 
     // シミュレーターの一覧。英語版のない単元は日本語版を開く。
     const list = JSON.parse((await text(path.join(docs, 'progress-units.js'))).replace(/^[\s\S]*?=\s*/, '').replace(/;\s*$/, ''));

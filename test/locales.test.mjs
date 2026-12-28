@@ -17,11 +17,14 @@ test('no Japanese is left in the English pages, scripts and lessons', async () =
     for (const page of pages) {
         const html = await text('en/' + page);
         assert.match(html, /<html lang="en"/, page);
+        assert.ok(!html.includes('⏎'), page);
         assert.ok(!hasJapanese(html.replace(/<[^>]*lang="ja"[^>]*>[^<]*/g, '')), page);
     }
     // 学習記録に保存する履歴の種類だけは、日本語版と共通の値のまま。
-    for (const file of ['progress-units.js', ...localeScripts.map(([file]) => file)])
+    for (const file of ['progress-units.js', ...localeScripts.map(([file]) => file)]) {
+        assert.ok(!(await text('en/' + file)).includes('⏎'), file);
         assert.ok(!hasJapanese((await text('en/' + file)).replace(/'(?:開始|変更|統合|復元)'|(?:開始|変更|統合|復元):/g, '')), file);
+    }
     for (const {file} of index.lessons) assert.ok(!hasJapanese(await text('en/talk-lessons/' + file)), file);
 });
 

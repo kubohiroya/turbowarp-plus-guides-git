@@ -178,6 +178,91 @@
         "Heading"
       ],
       "operationWaits": 0
+    },
+    {
+      "filename": "git-clone-4.0.sb3",
+      "bytes": 92601,
+      "sha256": "be113ab0e2312c73a66a5f984672a9534660a3cead0f5a9955557292532c2210",
+      "source": "docs/en/work/git-clone.k4.yml",
+      "sourceSha256": "5631abe981ccdff959e502702da937f4cc168047010d2d203265da0d1d7727d1",
+      "sections": 4,
+      "speeches": 32,
+      "targets": [
+        "Stage",
+        "Lesson: Work on the same project from different places",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "git-remote-4.0.sb3",
+      "bytes": 91856,
+      "sha256": "35228c764274af6ea52173198d483881e20277fc7bd5f2bdbb9d2e69b8586da7",
+      "source": "docs/en/work/git-remote.k4.yml",
+      "sourceSha256": "37b214a07f3e858dfd57607c73490734da456783746fc174249a83619d688c0c",
+      "sections": 4,
+      "speeches": 24,
+      "targets": [
+        "Stage",
+        "Lesson: Get your changes to your friends",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "git-pr-review-4.0.sb3",
+      "bytes": 87337,
+      "sha256": "333aa86d07c58863c1658b1b15cf703d8c389a13d56e29089cc487869c6779d2",
+      "source": "docs/en/work/git-pr-review.k4.yml",
+      "sourceSha256": "39b2b753ed925a6e4ce62ff12216af2499a911cd8209f2cbd2aedcaeac45cefb",
+      "sections": 4,
+      "speeches": 24,
+      "targets": [
+        "Stage",
+        "Lesson: Propose a change and talk it over",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "git-pr-merge-4.0.sb3",
+      "bytes": 87284,
+      "sha256": "5e77084539f867e53c364cf6712c49c8537e6332c332e402b53e3e8daa733afa",
+      "source": "docs/en/work/git-pr-merge.k4.yml",
+      "sourceSha256": "80c2de9820060462041030561268286ac4ad8c910d5042367ca8d6bf942dde71",
+      "sections": 4,
+      "speeches": 24,
+      "targets": [
+        "Stage",
+        "Lesson: Take in the finished change",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "git-publish-safely-4.0.sb3",
+      "bytes": 89313,
+      "sha256": "59eabb3325e9e0571948ec970307a1be346b3a7afd94513bdb48eff26620629d",
+      "source": "docs/en/work/git-publish-safely.k4.yml",
+      "sourceSha256": "f02454d9e5c335465f971ac21e239351000d36911225162a1cac4c73a3c78a60",
+      "sections": 4,
+      "speeches": 24,
+      "targets": [
+        "Stage",
+        "Lesson: Publish your project safely",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
     }
   ]
 }

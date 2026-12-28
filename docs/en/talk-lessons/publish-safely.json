@@ -1,0 +1,498 @@
+{
+  "version": 1,
+  "id": "git-publish-safely",
+  "sprite": "assets/publish-safely.sprite3",
+  "isolateBroadcasts": true,
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Git: Publish your project safely",
+  "summary": "Check the remote, permissions, tracked files, secrets and asset licenses.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "Just before publishing, I found a work memo, something like a password, and a borrowed picture in there!",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Before you publish, check not only the project but also the files and the history. You can't always send secrets or borrowed assets to a place anyone can see.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "If I delete them from the current project, will the older versions be hidden, too?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "Git keeps the earlier records, so looking only at the current files isn't enough.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-0",
+          "actor": "pura",
+          "text": "Check who can see the remote, the permissions, the author information, the files you record, the earlier history, and the terms for using the assets.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-1",
+          "actor": "moko",
+          "text": "If I write them in .gitignore, will the old secrets all disappear, too?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-2",
+          "actor": "pura",
+          "text": ".gitignore mainly keeps files that aren't tracked yet (files Git doesn't record yet) out of the list to record. It doesn't erase files that are already tracked or earlier records.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "safety-exposure",
+          "actor": "moko",
+          "text": "What if I've published a real secret?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "safety-exposure-answer",
+          "actor": "pura",
+          "text": "First make it useless: cancel it and get a new one. Then tell the people involved, and ask for help with the history. Restoring an old version alone doesn't fix a leak.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "Let's not use real secrets. We'll see the difference with dummy files. My only real secret is where I hide my snacks, though.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "What gets published along with the code for the G key? Use 15-safety from the ZIP. We practice only with dummy text, one file tracked and one untracked.",
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Practice ZIP, and which folder goes with which unit (in Japanese)",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-git/practice-guide.html"
+            },
+            {
+              "label": "Detailed steps and checks for this unit",
+              "url": "github.html#chapter-15"
+            },
+            {
+              "label": "Feature guide: 12. Release and share your project",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/github/index.en.html#release"
+            },
+            {
+              "label": "Feature guide: 12. Set the author of your commits",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/github/index.en.html#commit-author"
+            }
+          ]
+        },
+        {
+          "id": "practice-0",
+          "actor": "pura",
+          "text": "Check where you'd publish, the permissions, who can see it, and the author name and email. You don't need to really send anything.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "safety-locations",
+          "actor": "pura",
+          "text": "In \"Explanation\", follow the checks before publishing. Besides the current screen, watch for things that can be read from old records.",
+          "point": "tutorial.notes",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "terminal-dummy",
+          "actor": "pura",
+          "text": "From here we use external Git. In 15-safety, write the two file names, one on each line.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-1",
+          "actor": "moko",
+          "text": "I write untracked-dummy.txt and tracked-dummy.txt in .gitignore, and see the difference with git status and git ls-files.",
+          "placement": {
+            "pura": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "predict-hidden",
+          "actor": "pura",
+          "text": "Can the one that's in the history be hidden later? Remember that there are places where you can read earlier versions, like \"Git history\".",
+          "point": "drawer.gitHistory",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-2",
+          "actor": "pura",
+          "text": "With git show HEAD:tracked-dummy.txt, see that the dummy text you've already recorded is still there.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-3",
+          "actor": "moko",
+          "text": "In README and NOTICE, I check the terms for using the assets and how to credit the authors. A tag can be used as a name that points to a finished version.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-4",
+          "actor": "pura",
+          "text": "Check that you have permission to publish. Disconnecting is different from taking back the authorization on the service. You can also choose not to publish.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "question",
+          "actor": "pura",
+          "text": "You delete a secret from a published file and make a new commit. Is it safe now?\nThink of your answer, then go on.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "explanation",
+          "actor": "pura",
+          "text": "No. It stays in the earlier history. Cancel it and get a new one, and talk with the people involved about what to do with the history.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution-0",
+          "actor": "pura",
+          "text": "Follow the age requirements for accounts, the rules of your school and family, and the terms for using assets. Even for things made by AI, you need to check rights and secrets.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution-1",
+          "actor": "moko",
+          "text": "Explain the checks before publishing in your own words. You can finish learning without publishing.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "takeaway",
+          "actor": "moko",
+          "text": "What to check at the end: decide whether to publish, with reasons. Really publishing is optional.\nI'll record the parts I couldn't do as not done.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps and checks for this unit",
+              "url": "github.html#chapter-15"
+            },
+            {
+              "label": "Feature guide: 12. Release and share your project",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/github/index.en.html#release"
+            },
+            {
+              "label": "Feature guide: 12. Set the author of your commits",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/github/index.en.html#commit-author"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "simulator": "../practice-lab.html#safety",
+  "diagrams": [
+    {
+      "category": "What Git does",
+      "title": "Publish safely",
+      "description": "Before you publish, check where it goes, who can see it, and any secrets or terms for assets.",
+      "src": "assets/git-publish-safely-0.gif",
+      "captions": [
+        "What, and who can see it",
+        "Check history and assets",
+        "Publish only if allowed"
+      ]
+    },
+    {
+      "category": "Git and GitHub words",
+      "title": "Tracking and .gitignore",
+      "description": ".gitignore alone doesn't remove files that are already tracked, or earlier records.",
+      "src": "assets/git-publish-safely-1.gif",
+      "captions": [
+        "Memo, not tracked",
+        "Leave it out with ignore",
+        "Tracked files stay"
+      ]
+    },
+    {
+      "category": "Plus Editor features",
+      "title": "Check before publishing",
+      "description": "Check the author, where you connect to and what you share, then decide.",
+      "src": "assets/git-publish-safely-2.gif",
+      "captions": [
+        "Remote and author",
+        "Secrets, assets, history",
+        "Decide to connect or publish"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Is it safe once I delete a secret?",
+      "description": "Even if you delete the current file, the old secret stays.",
+      "src": "assets/git-publish-safely-3.gif",
+      "captions": [
+        "A secret in the history",
+        "Delete the current file",
+        "It stays in the history"
+      ]
+    }
+  ]
+}

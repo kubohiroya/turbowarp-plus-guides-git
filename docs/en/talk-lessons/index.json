@@ -112,6 +112,61 @@
       "summary": "Compare both of the conflicting changes, and resolve them after checking what each was for.",
       "project": "../work/git-conflict-4.0.sb3?v=f2674490ea249485",
       "script": "../work/git-conflict.k4.yml"
+    },
+    {
+      "id": "git-clone",
+      "unit": "clone",
+      "file": "clone.json",
+      "part": 3,
+      "minutes": 12,
+      "title": "Git: Work on the same project from different places",
+      "summary": "Explain how separate working copies relate to a shared repository.",
+      "project": "../work/git-clone-4.0.sb3?v=be113ab0e2312c73",
+      "script": "../work/git-clone.k4.yml"
+    },
+    {
+      "id": "git-remote",
+      "unit": "remote",
+      "file": "remote.json",
+      "part": 3,
+      "minutes": 15,
+      "title": "Git: Get your changes to your friends",
+      "summary": "Tell fetch, pull and push apart, and see the difference between your own copy and the remote.",
+      "project": "../work/git-remote-4.0.sb3?v=35228c764274af6e",
+      "script": "../work/git-remote.k4.yml"
+    },
+    {
+      "id": "git-pr-review",
+      "unit": "pr-review",
+      "file": "pr-review.json",
+      "part": 3,
+      "minutes": 20,
+      "title": "Git: Propose a change and talk it over",
+      "summary": "Check a PR's purpose, diff, assets and behavior, and write a review with reasons.",
+      "project": "../work/git-pr-review-4.0.sb3?v=333aa86d07c58863",
+      "script": "../work/git-pr-review.k4.yml"
+    },
+    {
+      "id": "git-pr-merge",
+      "unit": "pr-merge",
+      "file": "pr-merge.json",
+      "part": 3,
+      "minutes": 18,
+      "title": "Git: Take in the finished change",
+      "summary": "Check the review and the tests before merging, then check the version you brought to your own device.",
+      "project": "../work/git-pr-merge-4.0.sb3?v=5e77084539f867e5",
+      "script": "../work/git-pr-merge.k4.yml"
+    },
+    {
+      "id": "git-publish-safely",
+      "unit": "publish-safely",
+      "file": "publish-safely.json",
+      "part": 3,
+      "minutes": 18,
+      "title": "Git: Publish your project safely",
+      "summary": "Check the remote, permissions, tracked files, secrets and asset licenses.",
+      "project": "../work/git-publish-safely-4.0.sb3?v=59eabb3325e9e057",
+      "script": "../work/git-publish-safely.k4.yml"
     }
   ]
 }
