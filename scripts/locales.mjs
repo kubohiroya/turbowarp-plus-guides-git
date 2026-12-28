@@ -22,6 +22,7 @@ import {lessonManifest, readCourse} from './lesson-dsl.ts';
 import {localeGlossary} from './locale-glossary.mjs';
 import {diagramWording, translatedUnits} from './locale-diagrams.mjs';
 import {localePages, localeScripts} from './locale-pages.mjs';
+import {localePractice} from './locale-practice.mjs';
 import {translateHtml, translateScript} from './locale-text.mjs';
 import {wording} from './locale.mjs';
 import {simulatorIntro} from './simulator-intro.ts';
@@ -88,6 +89,8 @@ export async function buildLocale(locale, {draft = false} = {}) {
     assert.deepEqual(spriteNames.unused(sprites), [], `${locale}/practice/sprites.yml: unused translations`);
     await buildDslLessons({locale, draft});
     execFileSync(process.execPath, [path.join(root, 'scripts/build-practice-starter.ts'), '--locale=' + locale], {cwd: root, stdio: 'inherit'});
+
+    await localePractice(root, locale);
 
     // 動く図は、訳や絵を変えたときに npm run build:git-gifs -- --locale=en で作り直す。
     const gifs = JSON.parse(await text(path.join(root, `scripts/git-gifs.${locale}.json`)));
@@ -157,7 +160,8 @@ export async function buildLocale(locale, {draft = false} = {}) {
     const versions = new Map();
     for (const file of [...(await readdir(path.join(output, 'work'))).filter(name => name.endsWith('.sb3')).map(name => 'work/' + name), 'examples/star-start.sb3'])
         versions.set(file, await revision(path.join(output, file)));
-    const pageCatalog = new Catalog(locale + ' links');
+    // 英語版のある外部のページ。会話のリンクは、単元ごとの訳で変える。
+    const outside = await read('links'), pageCatalog = new Catalog(locale + ' links', outside);
 
     const chapters = new Map(lessons.map(lesson => [source.findIndex(l => l.entry.id === lesson.entry.id) + 1, lesson]));
     const problems = [], groups = new Map();
@@ -176,7 +180,7 @@ export async function buildLocale(locale, {draft = false} = {}) {
         html = html.replace(/<div role="navigation" aria-label="[^"]*" data-guide-up[^>]*>.*?<\/div>/gs, '')
             .replace(/<turbowarp-plus-header family-only.*?<\/turbowarp-plus-header><script type="module" data-guide-family[^>]*><\/script>/gs, '').replace(/<p data-language[^>]*>.*?<\/p>/g, '');
         if (talkPages.includes(page)) {
-            html = html.replace(/(<article id="chapter-(\d+)">[\s\S]*?<details class="transcript" open><summary>[^<]*<\/summary>)[\s\S]*?(<\/details><nav class="chapter-links">)/g,
+            html = html.replace(/(<article id="chapter-(\d+)">[\s\S]*?<details class="transcript" open><summary>[^<]*<\/summary>)[\s\S]*?(<\/details>(?:<nav class="chapter-links">|<section id="work-))/g,
                 (_, before, n, after) => {
                     assert.ok(chapters.has(+n), `${locale}: no translation for unit ${n}`);
                     const body = transcript(chapters.get(+n), +n, {t: say, images, glossary, starter});
@@ -214,6 +218,7 @@ export async function buildLocale(locale, {draft = false} = {}) {
     for (const [group, {unused}] of groups) problems.push(...unused().map(key => `practice/${group}.yml: unused: ${key}`));
     for (const [name, words] of [['transcript', more], ['simulator-intro', more]]) problems.push(...words.catalog.unused(await read(name)).map(key => `practice/${name}.yml: unused: ${key}`));
     problems.push(...labels.catalog.unused(await read('diagrams')).map(key => `practice/diagrams.yml: unused: ${key}`));
+    problems.push(...pageCatalog.unused(outside).map(key => `practice/links.yml: unused: ${key}`));
     if (problems.length) throw new Error(problems.join('\n'));
 
     await writeFile(path.join(output, 'glossary.html'), finish(links(glossary.page(title.title), 'glossary.html'), 'glossary.html'));
@@ -221,7 +226,7 @@ export async function buildLocale(locale, {draft = false} = {}) {
 
     // どの原文から作ったかと、できたファイルの一覧。
     const sources = [...(await readdir(folder, {recursive: true})).filter(file => file.endsWith('.yml') || file.endsWith('.svg')).map(file => `story/locales/${locale}/${file.replaceAll('\\', '/')}`),
-        ...['locales', 'locale', 'locale-text', 'locale-glossary', 'locale-diagrams', 'locale-pages'].map(name => `scripts/${name}.mjs`), `scripts/git-gifs.${locale}.json`].sort();
+        ...['locales', 'locale', 'locale-text', 'locale-glossary', 'locale-diagrams', 'locale-pages', 'locale-practice'].map(name => `scripts/${name}.mjs`), `scripts/git-gifs.${locale}.json`].sort();
     const made = (await readdir(output, {recursive: true, withFileTypes: true})).filter(file => file.isFile() && file.name !== 'build-manifest.json')
         .map(file => path.relative(output, path.join(file.parentPath, file.name)).replaceAll('\\', '/')).sort();
     const digests = async (list, base) => Object.fromEntries(await Promise.all(list.map(async file => [file, await digest(path.join(base, file))])));

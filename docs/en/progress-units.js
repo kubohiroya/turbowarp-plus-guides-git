@@ -108,82 +108,72 @@ window.gitUnits = [
   {
     "n": 16,
     "title": "Let's make a kamishibai together!",
-    "file": "../applied.html",
+    "file": "applied.html",
     "unit": "story-tour",
-    "exercise": "practice-lab.html#tour",
-    "talk": "../talk-lessons/applied.html"
+    "exercise": "practice-lab.html#tour"
   },
   {
     "n": 17,
-    "title": "Make a home for your project (in Japanese)",
-    "file": "../applied.html",
+    "title": "Make a home for your project",
+    "file": "applied.html",
     "unit": "story-home",
-    "exercise": "../git-sim.html#home",
-    "talk": "../talk-lessons/applied.html"
+    "exercise": "git-sim.html#home"
   },
   {
     "n": 18,
     "title": "Rewrite a line",
-    "file": "../applied.html",
+    "file": "applied.html",
     "unit": "story-lines",
     "exercise": "practice-lab.html#lines",
-    "fileCheck": "../story-lab.html#lines",
-    "talk": "../talk-lessons/applied.html"
+    "fileCheck": "../story-lab.html#lines"
   },
   {
     "n": 19,
-    "title": "Change the pictures and sounds (in Japanese)",
-    "file": "../applied.html",
+    "title": "Change the pictures and sounds",
+    "file": "applied.html",
     "unit": "story-assets",
-    "exercise": "../story-lab.html#media",
-    "talk": "../talk-lessons/applied.html"
+    "exercise": "story-lab.html#media"
   },
   {
     "n": 20,
-    "title": "Who makes what? (in Japanese)",
-    "file": "../applied.html",
+    "title": "Who makes what?",
+    "file": "applied.html",
     "unit": "story-issues",
-    "exercise": "../git-sim.html#issues",
-    "talk": "../talk-lessons/applied.html"
+    "exercise": "git-sim.html#issues"
   },
   {
     "n": 21,
     "title": "Make another ending",
-    "file": "../applied.html",
+    "file": "applied.html",
     "unit": "story-ending",
-    "exercise": "practice-lab.html#ending",
-    "talk": "../talk-lessons/applied.html"
+    "exercise": "practice-lab.html#ending"
   },
   {
     "n": 22,
-    "title": "Look at a friend's project (in Japanese)",
-    "file": "../applied.html",
+    "title": "Look at a friend's project",
+    "file": "applied.html",
     "unit": "story-review",
-    "exercise": "../story-lab.html#review",
-    "talk": "../talk-lessons/applied.html"
+    "exercise": "story-lab.html#review"
   },
   {
     "n": 23,
-    "title": "We both changed the same line! (in Japanese)",
-    "file": "../applied.html",
+    "title": "We both changed the same line!",
+    "file": "applied.html",
     "unit": "story-conflict",
-    "exercise": "../git-sim.html#conflict",
-    "talk": "../talk-lessons/applied.html"
+    "exercise": "git-sim.html#conflict"
   },
   {
     "n": 24,
-    "title": "Check automatically before publishing (in Japanese)",
-    "file": "../applied.html",
+    "title": "Check automatically before publishing",
+    "file": "applied.html",
     "unit": "story-checks",
-    "exercise": "../git-sim.html#checks",
-    "talk": "../talk-lessons/applied.html"
+    "exercise": "git-sim.html#checks"
   },
   {
     "n": 25,
-    "title": "Bring the finished kamishibai to the world (in Japanese)",
-    "file": "../applied.html",
+    "title": "Bring the finished kamishibai to the world",
+    "file": "applied.html",
     "unit": "story-publish",
-    "exercise": "../git-sim.html#release",
-    "talk": "../talk-lessons/applied.html"
+    "exercise": "git-sim.html#release"
   }
 ];

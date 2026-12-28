@@ -263,6 +263,217 @@
         "Heading"
       ],
       "operationWaits": 0
+    },
+    {
+      "filename": "git-story-tour-4.0.sb3",
+      "bytes": 88095,
+      "sha256": "1273d2e75dc822f0fea1c4ca128be0e38b8675c872d9aeaaa4c315ea8f263a0e",
+      "source": "docs/en/work/git-story-tour.k4.yml",
+      "sourceSha256": "cdaa9144b04572aec06c400f3716ab7a594931d7d5769f3212a8f164c4d28829",
+      "sections": 4,
+      "speeches": 28,
+      "targets": [
+        "Stage",
+        "Lesson: Let's make a kamishibai together!",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "git-story-home-4.0.sb3",
+      "bytes": 86154,
+      "sha256": "bc971611dbbfae09c9a3b1d9340287c73fc66e964fd2f9eb289c2435e23a9482",
+      "source": "docs/en/work/git-story-home.k4.yml",
+      "sourceSha256": "e453d5b94f583cbdb5592db12a4c4d4fb1f44cbf5b779dace2720fb3a506ca03",
+      "sections": 4,
+      "speeches": 22,
+      "targets": [
+        "Stage",
+        "Lesson: Make a home for your project",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "git-story-lines-4.0.sb3",
+      "bytes": 85956,
+      "sha256": "a132fd9bb9383a603e2b49dd9dcec2ac6308789d36b7d69de78fb6390c5499b3",
+      "source": "docs/en/work/git-story-lines.k4.yml",
+      "sourceSha256": "a6ac1f4a99fa7217b7fbb2fd76e066fa1ac2d94cbc99cb6e37252e1875d728ab",
+      "sections": 4,
+      "speeches": 22,
+      "targets": [
+        "Stage",
+        "Lesson: Rewrite a line",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "git-story-assets-4.0.sb3",
+      "bytes": 86132,
+      "sha256": "f2a40a13cc97289ebfafb3bafc5d7eb8321fd6805bac32d51eec8144fb6a3c89",
+      "source": "docs/en/work/git-story-assets.k4.yml",
+      "sourceSha256": "21d2f21a46b19cb3e58a1f9adabaa28aee8300558784f035bfafca9c2c809c49",
+      "sections": 4,
+      "speeches": 22,
+      "targets": [
+        "Stage",
+        "Lesson: Change the pictures and sounds",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "git-story-issues-4.0.sb3",
+      "bytes": 86278,
+      "sha256": "e9fb370b91b38d0368145cc487f9c5c232fd67b523315acc3b3d7303dd41e6d4",
+      "source": "docs/en/work/git-story-issues.k4.yml",
+      "sourceSha256": "5d4eb7d13bb762d81fe80b1a38472b989ce47b650023e7ae51a490e65133111b",
+      "sections": 4,
+      "speeches": 22,
+      "targets": [
+        "Stage",
+        "Lesson: Who makes what?",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "git-story-ending-4.0.sb3",
+      "bytes": 86014,
+      "sha256": "318f8dca082be45df81a257e3d896137aa1dd06fea0a7c905370338067de07a2",
+      "source": "docs/en/work/git-story-ending.k4.yml",
+      "sourceSha256": "11f32cf68cb123407947675f4d17c0feb601f94a9af96cde167b76ebe3181be1",
+      "sections": 4,
+      "speeches": 22,
+      "targets": [
+        "Stage",
+        "Lesson: Make another ending",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "git-story-review-4.0.sb3",
+      "bytes": 86268,
+      "sha256": "c5e6444949e5d0f03c31a52fc0470f24cbb58adf41843e76676e8c7d7f071999",
+      "source": "docs/en/work/git-story-review.k4.yml",
+      "sourceSha256": "7dcc76b951dc5a2644469d9d17eb4d45584e5899ab8a3cf9de84b7d70576e5da",
+      "sections": 4,
+      "speeches": 22,
+      "targets": [
+        "Stage",
+        "Lesson: Look at a friend's project",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "git-story-conflict-4.0.sb3",
+      "bytes": 86037,
+      "sha256": "284b4037d03c38f06ccae649f7908494bcead05d95856eaac9c761cb37f9822a",
+      "source": "docs/en/work/git-story-conflict.k4.yml",
+      "sourceSha256": "a4b90ede53b51fc8680c9e668e2d9c0dedea4c6791d62f96bc475b583d30c0c1",
+      "sections": 4,
+      "speeches": 22,
+      "targets": [
+        "Stage",
+        "Lesson: We both changed the same line!",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "git-story-checks-4.0.sb3",
+      "bytes": 86070,
+      "sha256": "b37e580ff5256b60828bb63990f6b5077ee6052ae36c75a689e74ffd8a903401",
+      "source": "docs/en/work/git-story-checks.k4.yml",
+      "sourceSha256": "ee56fa716263bcd0d28e449e04cdc0d922ceb4e7a8f6d01a1900fb717606c7e3",
+      "sections": 4,
+      "speeches": 22,
+      "targets": [
+        "Stage",
+        "Lesson: Check automatically before publishing",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "git-story-publish-4.0.sb3",
+      "bytes": 86423,
+      "sha256": "a4b19497b7ec37d042925230abe75588e86c280381bd8d5a62f429309921d032",
+      "source": "docs/en/work/git-story-publish.k4.yml",
+      "sourceSha256": "fc1f4359537e29162cca90eb5c7b35d2af01265ee54f1387e6de7e5495e7a8f7",
+      "sections": 4,
+      "speeches": 22,
+      "targets": [
+        "Stage",
+        "Lesson: Bring the finished kamishibai to the world",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "git-4.0.sb3",
+      "bytes": 435642,
+      "sha256": "1b8e367f80643b14456a64ca741f8a46d376509ff1ae806ff59dc87044c48d5c",
+      "source": "docs/en/work/git.k4.yml",
+      "sourceSha256": "df995fc665494c2fa38f44cb6983247ce56c1e8a52d3f44f3df43e6b4c2bb075",
+      "sections": 100,
+      "speeches": 623,
+      "targets": [
+        "Stage",
+        "Lesson: What is Git? Start a history of your project",
+        "Lesson: How are saving and committing different?",
+        "Lesson: What changed?",
+        "Lesson: Leave records that mean something",
+        "Lesson: Read yesterday's code",
+        "Lesson: Run yesterday's project and get it back",
+        "Lesson: What if I make a mistake? Restore safely",
+        "Lesson: Branch out your project's future",
+        "Lesson: Bring two futures together",
+        "Lesson: Two changes clashed!",
+        "Lesson: Work on the same project from different places",
+        "Lesson: Get your changes to your friends",
+        "Lesson: Propose a change and talk it over",
+        "Lesson: Take in the finished change",
+        "Lesson: Publish your project safely",
+        "Lesson: Let's make a kamishibai together!",
+        "Lesson: Make a home for your project",
+        "Lesson: Rewrite a line",
+        "Lesson: Change the pictures and sounds",
+        "Lesson: Who makes what?",
+        "Lesson: Make another ending",
+        "Lesson: Look at a friend's project",
+        "Lesson: We both changed the same line!",
+        "Lesson: Check automatically before publishing",
+        "Lesson: Bring the finished kamishibai to the world",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
     }
   ]
 }

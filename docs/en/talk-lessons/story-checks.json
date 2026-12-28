@@ -1,0 +1,444 @@
+{
+  "version": 1,
+  "id": "git-story-checks",
+  "sprite": "assets/story-checks.sprite3",
+  "isolateBroadcasts": true,
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Git: Check automatically before publishing",
+  "summary": "Find the cause from the log of a failed check, and compare it with the result after the fix.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "There's a red mark. Does that mean the whole script is bad?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Which check failed? Let's look at the first error.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "It says Gong can't be found in welcome. Oh, it's because I took out the sound file!",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "GitHub Actions can run things like the checks you've set up, whenever you send a change.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-0",
+          "actor": "moko",
+          "text": "Once I've put the Gong file back, I look at the check of the new commit.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-1",
+          "actor": "pura",
+          "text": "Yes. Even with a green mark, you have to listen to find out whether the gong is so loud that it drowns the lines.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "look-closely",
+          "actor": "pura",
+          "text": "Whether the sound can be found can be checked automatically. Whether it's too loud to hear the lines, you decide by performing it.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "Then I'll add what I heard to the records of the failed version and the fixed version.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "diagram-pause",
+          "actor": "pura",
+          "text": "In the moving picture in \"Explanation\", follow it until the sound comes back.",
+          "point": "tutorial.notes",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "First, click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.",
+          "point": {
+            "block": "preview"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Getting ready for the Advanced part, and practice records",
+              "url": "../practice-guide.html#applied"
+            },
+            {
+              "label": "Practice and sample answers for this unit",
+              "url": "applied.html#work-24"
+            }
+          ]
+        },
+        {
+          "id": "preview-result",
+          "actor": "pura",
+          "text": "Look at the last step. After a fix, run the same check again. Don't put the failed version into the main line.",
+          "point": {
+            "block": "finish"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "ready",
+          "actor": "moko",
+          "text": "Now it's time to practice with the group. In a practice repository where the checks run, I found a version that passed.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-0",
+          "actor": "pura",
+          "text": "On a branch just for practice, let's try taking out the Gong sound file for a while. Before you remove it, write down the file name and the commit just before.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-1",
+          "actor": "pura",
+          "text": "From Checks on the practice PR, open the step that failed, and record the first error and the missing asset. Don't merge the failed version.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "compare-result",
+          "actor": "moko",
+          "text": "First I read just one place that failed. If it's Gong, I check the name of that sound and where it's kept.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-2",
+          "actor": "pura",
+          "text": "Put the same sound back where it was, and send it to the same PR. When the check passes, perform it and listen to the sound at Dragon Castle and the timing of the lines.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "check",
+          "actor": "moko",
+          "text": "Let me make sure what to record. I can explain the log of the failure and the success after the fix in the same PR.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "question",
+          "actor": "pura",
+          "text": "If the check is green, is the volume of the sound right, too? Think of your answer, then go on.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "explanation",
+          "actor": "moko",
+          "text": "Even when all the files are there, it can't judge how loud a sound is or when it plays. Ask someone to listen.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "recovery",
+          "actor": "pura",
+          "text": "If the check itself doesn't start, look at the permissions and at what makes it run. Don't change the settings on your own. Just read your teacher's logs of a failure and a success.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "reflection",
+          "actor": "moko",
+          "text": "I'll write what I could really do apart from what I worked out from the sample.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution",
+          "actor": "pura",
+          "text": "Tell a check that didn't run apart from a check that ran and failed. Practice on a branch other than the main line.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "simulator": "../git-sim.html#checks",
+  "diagrams": [
+    {
+      "category": "What Git does",
+      "title": "Fix a failure",
+      "description": "Read the error you get when you take out a sound file, and put the same file back.",
+      "src": "assets/git-story-checks-0.gif",
+      "captions": [
+        "Take Gong out",
+        "Reference error",
+        "Put Gong back"
+      ]
+    },
+    {
+      "category": "Git and GitHub words",
+      "title": "Log of automatic checks",
+      "description": "Narrow down where it failed.",
+      "src": "assets/git-story-checks-1.gif",
+      "captions": [
+        "Name of the check",
+        "Name of the scene",
+        "Name of the sound"
+      ]
+    },
+    {
+      "category": "Plus Editor features",
+      "title": "Check by performing",
+      "description": "Combine the checks by the machine with what the audience thinks.",
+      "src": "assets/git-story-checks-2.gif",
+      "captions": [
+        "The asset is there",
+        "The sound plays",
+        "Is the volume right?"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "If it's green, can I publish?",
+      "description": "You need permission even when the checks pass.",
+      "src": "assets/git-story-checks-3.gif",
+      "captions": [
+        "The checks passed",
+        "Check the rights",
+        "Decide whether to publish"
+      ]
+    }
+  ]
+}

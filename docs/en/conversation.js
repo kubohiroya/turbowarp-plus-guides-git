@@ -62,8 +62,8 @@ for(const link of document.querySelectorAll('.sim-action a')){
             const advice=document.createElement('p');
             advice.textContent='Pura: '+gitCoach.prompt(n);
             const quiz=document.createElement('a');
-            quiz.textContent='Take the quiz → (in Japanese)';
-            quiz.href='../../progress.html#lesson-'+n;
+            quiz.textContent='Take the quiz →';
+            quiz.href='../progress.html#lesson-'+n;
             const next=document.createElement('button');
             next.type='button';
             next.textContent='Read the rest of the conversation ↓';

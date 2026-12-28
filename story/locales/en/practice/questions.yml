@@ -1,0 +1,590 @@
+# 確認問題の英訳。タグは <1>…</1> の番号、値は {0} の印で表す。訳が足りないときと、使わなくなったときはビルドが止まります。
+strings:
+  - ja: Gitで最初の版を残す準備は？
+    en: How do you get ready to keep the first version with Git?
+  - ja: Gitを有効にしたコピーを開く
+    en: Open a copy with Git turned on
+  - ja: 元の作品で作業を続ける
+    en: Go on working in the original project
+  - ja: コピー保存後に「保存したコピーを開く」を選ぶと、履歴を作る側へ移れるよ。
+    en: After you save the copy, choose "Open the saved copy" to move to the one where you make the history.
+  - ja: 作品を保存した。Gitの履歴も増えた？
+    en: You saved the project. Did the Git history grow, too?
+  - ja: コミットすると増える
+    en: It grows when you commit
+  - ja: 保存のたびに必ず増える
+    en: It always grows each time you save
+  - ja: 保存は作業中の作品を更新する操作。コミットで履歴に残すよ。
+    en: Saving updates the project you're working on. Committing leaves it in the history.
+  - ja: 星の数を5から6に直した。意図しない変更はどこで探す？
+    en: You changed the number of stars from 5 to 6. Where do you look for changes you didn't mean to make?
+  - ja: 変更前後の差分
+    en: The diff between before and after
+  - ja: 作品のタイトル
+    en: The title of the project
+  - ja: 前と今を比べると、間隔などの別の変更も見つけられるよ。
+    en: When you compare before and now, you also find other changes, such as the gap.
+  - ja: 個数と間隔を別々の理由で変えた。個数だけ記録するには？
+    en: You changed the count and the gap for different reasons. How do you record just the count?
+  - ja: 個数の変更だけを選んでコミット
+    en: Choose only the change to the count, and commit
+  - ja: すべてを選んで個数とだけ書く
+    en: Choose everything, and write only "count"
+  - ja: 記録に含める変更と理由をそろえよう。
+    en: Make the changes you record match the reason.
+  - ja: 似た名前の版から昨日の修正を探すには？
+    en: How do you find yesterday's fix among versions with similar names?
+  - ja: 記録の説明と差分を比べる
+    en: Compare the descriptions and the diffs
+  - ja: 最新の版を選べばよい
+    en: Just choose the latest version
+  - ja: 何を直したかに加え、どの版かをIDでも区別できるよ。
+    en: Besides what was fixed, the ID also tells you which version it is.
+  - ja: 今の作品を変えずに過去の動きを見るには？
+    en: How do you see how it used to move, without changing the project now?
+  - ja: この版を開く
+    en: '"Open This Version"'
+  - ja: この版に戻す
+    en: '"Restore This Version"'
+  - ja: まず別の画面で動きを確認し、戻すかどうかを決めよう。
+    en: First check how it moves on another screen, then decide whether to go back.
+  - ja: CからBに復元した。Cの記録は？
+    en: You restored B from C. What about the record of C?
+  - ja: 残り、その後に復元の記録が増える
+    en: It stays, and a record of the restore is added after it
+  - ja: Cの記録は消える
+    en: The record of C is gone
+  - ja: 作業中の変更を保護してから、復元前後の履歴を比べよう。
+    en: Protect the changes you're working on, then compare the history before and after the restore.
+  - ja: 本編を保って新しい演出を試すには？
+    en: How do you try a new effect and keep the main line?
+  - ja: 開始版から試作用の枝を作る
+    en: Make a trial branch from the starting version
+  - ja: 本編の名前だけを変える
+    en: Change only the name of the main line
+  - ja: ブランチを分けると、試作の記録を本編と分けて進められるよ。
+    en: With a branch, the records of the trial go on separately from the main line.
+  - ja: 試作を本編に取り込む。受け取る側は？
+    en: You're merging the trial into the main line. Which side receives it?
+  - ja: 本編
+    en: The main line
+  - ja: 試作の枝
+    en: The trial branch
+  - ja: 取り込む先を確認してから、取り込む枝を選ぼう。
+    en: Check where you're merging into, then choose the branch to merge.
+  - ja: 同じ場所を二人が変更し競合した。どうする？
+    en: Two people changed the same place, and there's a conflict. What do you do?
+  - ja: 両方の意図を確認して解消する
+    en: Check what both people meant, then resolve it
+  - ja: 新しい方を無条件で残す
+    en: Always keep the newer one
+  - ja: 同じ場所でも変更理由は違うかもしれないね。
+    en: Even in the same place, the reasons for the changes may differ.
+  - ja: 作業コピーの送信先はどこで見分ける？
+    en: Where can you tell where a working copy sends to?
+  - ja: 所有者とリポジトリ名を含むURL
+    en: The URL with the owner and the repository name
+  - ja: 作品名だけ
+    en: The project's name alone
+  - ja: 同名の作品があっても、所有者が違えば別の送信先だよ。
+    en: Even if projects share a name, it's a different place when the owner is different.
+  - ja: 手元のコミットを仲間に届けるには？
+    en: How do you get your commit to a friend?
+  - ja: 送信先を確認してプッシュ
+    en: Check where it goes, then push
+  - ja: 手元で保存するだけ
+    en: Just save it on your device
+  - ja: プッシュで共有先に記録を送り、仲間はそこから変更を取得するよ。
+    en: A push sends the record to the remote, and your friend gets the change from there.
+  - ja: レビューの指摘として役立つのは？
+    en: What makes a review comment useful?
+  - ja: 場所・実際の動き・期待した動きを伝える
+    en: Say where, what really happened and what you expected
+  - ja: 変だったとだけ伝える
+    en: Say only that it was odd
+  - ja: 相手が同じ状態を再現できると、直した後も比べやすいよ。
+    en: When the other person can see the same thing happen, it's easier to compare after the fix, too.
+  - ja: 承認後に修正が加わった。統合前に見るのは？
+    en: A fix was added after the approval. What do you look at before merging?
+  - ja: 最新の差分と検査・承認の状態
+    en: The latest diff, and the state of the checks and approval
+  - ja: 修正前の承認だけ
+    en: Only the approval from before the fix
+  - ja: 確認した版と取り込む版が一致するか見よう。
+    en: See whether the version that was checked is the one you merge.
+  - ja: 履歴に秘密情報を見つけたら？
+    en: What if you find secret information in the history?
+  - ja: 公開を止めて管理者に相談する
+    en: Stop publishing and talk to the administrator
+  - ja: 最新版から消してすぐ公開する
+    en: Delete it from the latest version and publish right away
+  - ja: 過去の記録にも残るよ。必要な失効や再発行を相談しよう。
+    en: It stays in earlier records, too. Ask about canceling it and having a new one made.
+  - ja: 紙芝居の結末を改作するのはどちら？
+    en: Which one do you remake with a new ending?
+  - ja: 班の練習用作品
+    en: Your group's practice project
+  - ja: プラとモコの講座そのもの
+    en: Pura and Moko's lesson itself
+  - ja: 講座を読む場所と、作品を編集する場所を分けよう。
+    en: Keep the place where you read the lesson apart from the place where you edit the project.
+  - ja: 同じ班の二人の開始版が一致するか確かめるには？
+    en: How do you make sure two people in a group have the same starting version?
+  - ja: 班の送信先とコミットIDを照合
+    en: Compare the group's remote and the commit IDs
+  - ja: 二人のフォルダー名だけを照合
+    en: Compare only the names of the two folders
+  - ja: 同じ作品名でも中身は異なることがあるよ。上演して結果も比べよう。
+    en: The content can differ even with the same project name. Perform it and compare the results, too.
+  - ja: 一言だけ変えたのに台本のバイト数や整合性情報も変化した。なぜ？
+    en: You changed just one line, but the script's byte count and integrity value changed, too. Why?
+  - ja: 台本に合わせて自動更新された
+    en: They were updated automatically to match the script
+  - ja: 別の人が必ず書き換えた
+    en: Someone else must have rewritten them
+  - ja: 実際のセリフの差と、自動更新された情報を区別しよう。
+    en: Tell the real change to the line apart from the information that's updated automatically.
+  - ja: 背景を替えたとき、差分のほかに見るのは？
+    en: You changed the backdrop. What do you look at besides the diff?
+  - ja: 場面の変化と音の間を上演で確認
+    en: Perform it to check the scene change and the timing of the sound
+  - ja: 変更した行数だけを確認
+    en: Check only how many lines changed
+  - ja: 絵と音で印象が変わるよ。出典と利用条件も調べよう。
+    en: Pictures and sounds change how it feels. Look up the sources and terms of use, too.
+  - ja: 担当者以外にも判定できる完了条件は？
+    en: Which condition for finishing can people other than the one doing it judge, too?
+  - ja: 最後に箱が閉じていて煙が出ない
+    en: At the end, the box is closed and there's no smoke
+  - ja: 結末をもっとよくする
+    en: Make the ending better
+  - ja: 場面と目で見える変化を書くと、別の人も同じ条件で確かめられるよ。
+    en: When you write the scene and a change you can see, others can check the same condition.
+  - ja: 元の結末と新しい結末を比べる準備は？
+    en: How do you get ready to compare the original ending and the new one?
+  - ja: 同じ開始版から別の枝で改作
+    en: Remake it on another branch from the same starting version
+  - ja: 元の結末の履歴を消す
+    en: Delete the history of the original ending
+  - ja: 元の作品を残せば、変更の効果を同じ条件で比べられるよ。
+    en: If you keep the original project, you can compare the effect of the change under the same conditions.
+  - ja: 持ち帰ると言うのに箱から煙が出た。修正後の確認は？
+    en: Urashima says it goes home, but smoke comes out of the box. How do you check after the fix?
+  - ja: 修正版を取得して最後まで上演
+    en: Get the fixed version and perform it to the end
+  - ja: 最初の提案の画面を再確認
+    en: Look again at the screen of the first proposal
+  - ja: 指摘した箇所が実際に直ったか、新しい版を見よう。
+    en: Look at the new version to see whether the place you commented on is really fixed.
+  - ja: 競合を解消した後、二人の作品もそろえるには？
+    en: After a conflict is resolved, how do both people's projects match, too?
+  - ja: 両方で統合版を取得して上演
+    en: Both get the merged version and perform it
+  - ja: 片方で保存したら終了
+    en: It's done when one of them saves
+  - ja: 本編が変わっても、各自の手元は更新が必要だよ。
+    en: Even when the main line changes, each person has to update their own copy.
+  - ja: 検査が成功したら音のタイミングも適切？
+    en: If the checks pass, is the timing of the sound right, too?
+  - ja: 上演して順番や大きさを確かめる
+    en: Perform it to check the order and the volume
+  - ja: 成功していれば必ず適切
+    en: If they pass, it's always right
+  - ja: ファイルがあることと、聞きやすいことは別々に確かめよう。
+    en: Check separately that the file is there and that it's easy to hear.
+  - ja: 改訂後に文化祭で上演した版を探すには？
+    en: After an update, how do you find the version performed at the festival?
+  - ja: 文化祭のタグとコミットIDを照合
+    en: Compare the festival's tag with the commit ID
+  - ja: 今の公開URLだけを見る
+    en: Look only at the public URL now
+  - ja: 公開先が同じでも内容は更新されるよ。タグでその日の版を探そう。
+    en: The content is updated even at the same address. Use the tag to find that day's version.
+  - ja: コピーで履歴を開くと0件。失敗した？
+    en: You opened the history in the copy, and it has 0 records. Did it fail?
+  - ja: まだ最初の記録を作っていない
+    en: You haven't made the first record yet
+  - ja: 保存先が必ず間違っている
+    en: It must be saved in the wrong place
+  - ja: Gitを有効にした直後は、最初のコミットを作る準備ができたところだよ。
+    en: Right after you turn Git on, you're just ready to make the first commit.
+  - ja: 元の作品で続ける方を選んだ。コピーは？
+    en: You chose to go on with the original project. What about the copy?
+  - ja: 保存先にあるので開き直せる
+    en: It's where you saved it, so you can open it again
+  - ja: 自動的に取り消された
+    en: It was canceled automatically
+  - ja: 保存が済んだ後で選ぶのは、どちらを編集するかだよ。
+    en: What you choose after saving is just which one to edit.
+  - ja: 5個の版を残し、6個の作品を保存。履歴の先頭は？
+    en: You recorded the version with 5, and saved the project with 6. What's at the top of the history?
+  - ja: 5個のまま
+    en: Still 5
+  - ja: 6個に入れ替わる
+    en: It changes to 6
+  - ja: 履歴にはコミットした時点の内容が残るよ。
+    en: The history keeps what was there when you committed.
+  - ja: 元のファイルを保ったまま別名を付けたい。どれを使う？
+    en: You want to keep the original file and give a new one another name. Which do you use?
+  - ja: コピーを保存
+    en: Save a copy
+  - ja: 元のファイルに上書き
+    en: Overwrite the original file
+  - ja: コピーなら元と別の保存先を指定できるよ。
+    en: With a copy, you can choose a place other than the original.
+  - ja: 差分に「− 間隔60」「＋ 間隔50」。今の値は？
+    en: The diff shows "− gap 60" and "+ gap 50". What's the value now?
+  - ja: −は変更前、＋は変更後の値だよ。
+    en: − is the value before the change, and + is the value after.
+  - ja: 星を1個増やす依頼で、間隔も狭まった。次は？
+    en: You were asked to add one star, but the gap got smaller, too. What's next?
+  - ja: 間隔を元に戻して再比較する
+    en: Put the gap back and compare again
+  - ja: 個数が合うのでそのまま記録
+    en: The count is right, so record it as it is
+  - ja: 意図した変更だけが残ったかもう一度見よう。
+    en: Look once more to see that only the change you meant is left.
+  - ja: 後から探しやすい説明は？
+    en: Which description is easy to find later?
+  - ja: ゴールに届くよう星を1個増やす
+    en: Add one star to reach the goal
+  - ja: いろいろ修正
+    en: Fixed various things
+  - ja: 目的と変更点の両方を書くと、似た記録から探せるよ。
+    en: When you write both the purpose and the change, you can find it among similar records.
+  - ja: 差分の数字が合った。ゴールに届くかを確かめるには？
+    en: The numbers in the diff are right. How do you check that the stars reach the goal?
+  - ja: Gキーで実行する
+    en: Run it with the G key
+  - ja: コミットの名前を読み直す
+    en: Read the name of the commit again
+  - ja: コードの値と画面上の結果を両方確かめよう。
+    en: Check both the values in the code and the result on the screen.
+  - ja: Bの個数6、Cの個数6。変わったのは間隔だけ。個数が増えた版を探すには？
+    en: B has 6, and C has 6, too. Only the gap changed. How do you find the version where the count went up?
+  - ja: Bとその前のAを比べる
+    en: Compare B with A, just before it
+  - ja: Cだけをもう一度開く
+    en: Open only C once more
+  - ja: 増えた直後と直前の組を見つけよう。
+    en: Find the pair of the version just after it went up and the one just before.
+  - ja: 過去のコードを読んで閉じた。今のコードは？
+    en: You read earlier code and closed it. What about the code now?
+  - ja: そのまま
+    en: It's the same
+  - ja: 過去の版になる
+    en: It becomes the earlier version
+  - ja: 見る操作では作業中の版は変わらないよ。
+    en: Looking doesn't change the version you're working on.
+  - ja: 現在はC。別プレイヤーでBを実行して閉じた直後は？
+    en: It's C now. You ran B in a separate player and closed it. What now?
+  - ja: Cを編集している
+    en: You're editing C
+  - ja: Bを編集している
+    en: You're editing B
+  - ja: プレイヤーと編集画面を区別しよう。
+    en: Tell the player apart from the editing screen.
+  - ja: 試したBを作業コピーにも反映するには？
+    en: How do you put B, which you tried, into your working copy, too?
+  - ja: 作業を保護して「この版に戻す」
+    en: Protect your work, then "Restore This Version"
+  - ja: もう一度「この版を開く」
+    en: Choose "Open This Version" once more
+  - ja: 復元先と未保存の変更を確かめてから戻そう。
+    en: Check what you're restoring to and any unsaved changes, then go back.
+  - ja: 復元したいが、今の作業が未保存。まずどうする？
+    en: You want to restore, but your work isn't saved. What do you do first?
+  - ja: 今の作業を保護する
+    en: Protect the work you're doing
+  - ja: そのまま復元を確定
+    en: Go ahead with the restore
+  - ja: 記録されていない作業は、履歴だけでは救えないよ。
+    en: The history alone can't save work that hasn't been recorded.
+  - ja: 個数6のまま間隔だけ60に戻したい。確認画面は5個。どうする？
+    en: You want to keep the count at 6 and put only the gap back to 60. The confirmation shows 5. What do you do?
+  - ja: 取り消して対象の版を選び直す
+    en: Cancel, and choose the version again
+  - ja: 間隔が合っているので確定
+    en: The gap is right, so go ahead
+  - ja: 意図しない変更があれば、確定前に止まろう。
+    en: If there's a change you don't mean, stop before you confirm.
+  - ja: 試作の枝でコミットした直後、本編は？
+    en: You just committed on the trial branch. What about the main line?
+  - ja: 元の版のまま
+    en: It's still at the earlier version
+  - ja: 同じ変更が自動で入る
+    en: The same change goes in automatically
+  - ja: 記録は作業中の枝で進むよ。
+    en: The record moves on along the branch you're working on.
+  - ja: 今どの枝にいるか確かめる目印は？
+    en: What tells you which branch you're on now?
+  - ja: 現在の枝を指すHEAD
+    en: HEAD, which points to the current branch
+  - ja: 一番長い枝の名前
+    en: The name of the longest branch
+  - ja: このグラフのHEADは今作業している位置を示すよ。
+    en: HEAD in this graph shows where you're working now.
+  - ja: 分岐後に本編は進んでいない。早送りでは？
+    en: The main line hasn't moved since the branch was made. What does a fast-forward do?
+  - ja: 本編の先端を試作の先端に進める
+    en: It moves the end of the main line to the end of the trial
+  - ja: 必ず両方の版を消す
+    en: It always deletes both versions
+  - ja: 本編の続きに試作が並ぶときは先端を移動できるよ。
+    en: When the trial comes right after the main line, its end can just move along.
+  - ja: 統合コミットMに親が二つある理由は？
+    en: Why does merge commit M have two parents?
+  - ja: 別々に進んだ履歴を結んだ
+    en: It joined two histories that went on separately
+  - ja: 同じ作業を二度保存した
+    en: The same work was saved twice
+  - ja: 二つの親からそれぞれの変更をたどれるよ。
+    en: You can follow each change from its own parent.
+  - ja: どちらの数を残すか合意できない。どうする？
+    en: You can't agree on which number to keep. What do you do?
+  - ja: 統合を中止して相談する
+    en: Cancel the merge and talk it over
+  - ja: 競合印ごと記録する
+    en: Record it with the conflict markers
+  - ja: 中止すると統合前の状態に戻して考え直せるよ。
+    en: If you cancel, you go back to before the merge and can think again.
+  - ja: 競合印を消したら、実行しなくてもいい？
+    en: Once the conflict markers are gone, is it OK not to run it?
+  - ja: 実行して合意した動作か確認する
+    en: Run it, and check that it does what you agreed on
+  - ja: 印がなければ必ず正しい
+    en: Without markers, it's always right
+  - ja: 印が消えても、意図と違うコードが残ることはあるよ。
+    en: Even without markers, code you didn't mean may be left.
+  - ja: 仲間の手元で保存しただけの変更は、自分の複製にも届く？
+    en: A friend only saved a change on their device. Does it reach your clone, too?
+  - ja: 届かない
+    en: It doesn't
+  - ja: すぐ届く
+    en: It does right away
+  - ja: 作業コピーは別々。共有先に送ってから受け取るよ。
+    en: Working copies are separate. It's sent to the remote first, and then you receive it.
+  - ja: 履歴をたどって作業を始めたい。どちらを選ぶ？
+    en: You want to start work with the history. Which do you choose?
+  - ja: リポジトリを複製する
+    en: Clone the repository
+  - ja: 最新ファイルだけを取得する
+    en: Get only the latest files
+  - ja: 複製では履歴も一緒に取得できるよ。
+    en: With a clone, you get the history, too.
+  - ja: fetchで取得しただけで作業中の枝に入る？
+    en: You only got it with fetch. Is it in the branch you're working on?
+  - ja: 取り込みは別に必要
+    en: You still need to merge it
+  - ja: 必ず入る
+    en: It's always in
+  - ja: 取得した共有先の状態と手元の枝を見比べよう。
+    en: Compare the state of the remote you got with your own branch.
+  - ja: 双方で別々の変更を記録し、送信が止まった。まずは？
+    en: Both of you recorded different changes, and your push was stopped. What's first?
+  - ja: 取得して分岐点を確認する
+    en: Get the changes and check where the histories split
+  - ja: 相手の変更を上書きする
+    en: Overwrite the other person's change
+  - ja: 仲間の履歴を確認し、両方を残す方法を考えよう。
+    en: Look at your friend's history, and think about how to keep both.
+  - ja: 試作starsを本編に提案する。受け取る側のbaseは？
+    en: You propose the trial stars into the main line. What's the base, the side that receives it?
+  - ja: headは変更を持つ枝、baseは受け取る枝だよ。
+    en: head is the branch with the changes, and base is the branch that receives them.
+  - ja: 提案を作成した直後、本編は？
+    en: You just made a proposal. What about the main line?
+  - ja: 統合するまでは変わらない
+    en: It doesn't change until you merge
+  - ja: すぐに試作に置き換わる
+    en: It's replaced by the trial right away
+  - ja: 提案を読んで確認する時間があるよ。
+    en: There's time to read the proposal and check it.
+  - ja: 承認はあるが必須の検査が失敗。どうする？
+    en: It's approved, but a required check failed. What do you do?
+  - ja: 修正と再検査を待つ
+    en: Wait for a fix and a new check
+  - ja: 承認があるので統合
+    en: Merge it, because it's approved
+  - ja: 何が失敗したかを読み、直した版で検査しよう。
+    en: Read what failed, and check the fixed version.
+  - ja: 共有先で統合した後、自分のmainで試すには？
+    en: It's merged on the remote. How do you try it on your own main?
+  - ja: 手元の作業を保護して更新する
+    en: Protect your work, then update
+  - ja: 共有先での統合と手元の更新は別の操作だよ。
+    en: Merging on the remote and updating your copy are separate steps.
+  - ja: 追跡済みのファイルを.gitignoreに追加した。過去の版は？
+    en: You added a tracked file to .gitignore. What about earlier versions?
+  - ja: 引き続き読める
+    en: You can still read it there
+  - ja: すべて消える
+    en: They're all gone
+  - ja: 未追跡ファイルを無視する設定で過去の記録は消えないよ。
+    en: Setting Git to ignore untracked files doesn't remove earlier records.
+  - ja: 素材の作者名を記載した。班内限定の作品を一般公開できる？
+    en: You wrote the authors of the assets. Can you publish a project that's only for the group?
+  - ja: 公開範囲の許可も確認する
+    en: Also check that you're allowed to show it to everyone
+  - ja: 作者名を書けば公開できる
+    en: You can, if you write the authors' names
+  - ja: 素材の利用条件と班の許可をそれぞれ確認しよう。
+    en: Check both the terms of use of the assets and the group's permission.
+  - ja: 開始版で開けないように頼む場面は？
+    en: In the starting version, in which scene is someone asked not to open the box?
+  - ja: 竜宮城の乙姫
+    en: The Princess, at Dragon Castle
+  - ja: 浜辺の浦島
+    en: Urashima, on the beach
+  - ja: どこで誰が約束を交わしたか、最初の場面を見直そう。
+    en: 'Look at the first scene again: where was the promise made, and who made it?'
+  - ja: 完成見本と開始版の結末をどう比べる？
+    en: How do you compare the endings of the finished sample and the starting version?
+  - ja: 最後の言葉と箱の絵を見比べる
+    en: Compare the last words and the picture of the box
+  - ja: 題名だけを見る
+    en: Look only at the title
+  - ja: 同じ作品名でも演出や結末は変えられるよ。
+    en: The staging and the ending can change even with the same project name.
+  - ja: 原作を保ったまま班で改作する。送信先は？
+    en: Your group remakes a project and keeps the original. Where do you send it?
+  - ja: 許可された班のリポジトリ
+    en: The group's repository you're allowed to use
+  - ja: 原作者のリポジトリ
+    en: The original author's repository
+  - ja: 所有者と送信先をペアで確認しよう。
+    en: Check the owner and the remote as a pair.
+  - ja: 開始版が同じでも絵が欠ける。次に見るのは？
+    en: The starting version is the same, but a picture is missing. What do you look at next?
+  - ja: 素材ファイルの有無
+    en: Whether the asset file is there
+  - ja: フォルダの表示色
+    en: The color of the folder
+  - ja: 台本が参照する素材がそろって初めて上演できるよ。
+    en: It can only be performed when all the assets the script refers to are there.
+  - ja: 一言だけ変えた。次の場面も見るのはなぜ？
+    en: You changed just one line. Why look at the next scene, too?
+  - ja: 意図しない変更を見つけるため
+    en: To find changes you didn't mean
+  - ja: コミット数を増やすため
+    en: To add more commits
+  - ja: 続く返事や演出が変わっていないか確認しよう。
+    en: Check that the answers and staging that follow haven't changed.
+  - ja: コピーだけをAに戻した。元の作品の最新記録は？
+    en: You went back to A only in the copy. What's the latest record in the original project?
+  - ja: 変更を残したB
+    en: B, with the change
+  - ja: 復元版R
+    en: The restored version R
+  - ja: 復元したのはコピーだけ。二つの作品を別々に上演して確かめよう。
+    en: You restored only the copy. Perform the two projects separately and check.
+  - ja: 背景と音を替えた。音だけの効果を知るには？
+    en: You changed the backdrop and the sound. How do you find out the effect of the sound alone?
+  - ja: 同じ背景で音を切り替える
+    en: Switch the sound with the same backdrop
+  - ja: 背景と音を同時に変える
+    en: Change the backdrop and the sound at the same time
+  - ja: 一つずつ条件を変えると違いを説明しやすいよ。
+    en: When you change one thing at a time, it's easier to explain the difference.
+  - ja: 素材名だけを記録すれば仲間も再生できる？
+    en: If you record just the name of an asset, can your friends play it, too?
+  - ja: 参照先の実ファイルも必要
+    en: The real file it refers to is needed, too
+  - ja: 名前が合えば必ず再生できる
+    en: If the name matches, it always plays
+  - ja: 共有先から別のコピーを取得して確かめよう。
+    en: Get another copy from the remote and check.
+  - ja: 二人が同じ場面を編集する。着手前に決めるのは？
+    en: Two people edit the same scene. What do you decide before starting?
+  - ja: 順序と確認役
+    en: The order, and who checks
+  - ja: 完成後のファイル名だけ
+    en: Only the file name once it's finished
+  - ja: 先の変更を受け取ってから次の作業に入ろう。
+    en: Get the earlier change first, then start the next work.
+  - ja: 班のIssueに理由を書く目的は？
+    en: Why do you write the reason in the group's issue?
+  - ja: 変更が必要な背景を共有する
+    en: To share why the change is needed
+  - ja: 文字数を増やす
+    en: To make it longer
+  - ja: 担当が替わっても判断の根拠をたどれるよ。
+    en: Even if someone else takes over, they can follow why it was decided.
+  - ja: 持ち帰るセリフなのに煙が出た。次に見るのは？
+    en: The line says it goes home, but there's smoke. What do you look at next?
+  - ja: 最後の衣装
+    en: The last costume
+  - ja: 開けた姿が指定されたままかもしれないよ。
+    en: The pose with the open box may still be the one named there.
+  - ja: 枝を二つ作ると観客も途中で結末を選べる？
+    en: If you make two branches, can the audience choose the ending along the way, too?
+  - ja: 台本に選択と行き先が必要
+    en: The script needs a choice and where it leads
+  - ja: 自動で選べる
+    en: They can choose automatically
+  - ja: 制作者が切り替える枝と、観客が使う選択肢は別だよ。
+    en: The branches the makers switch and the choices the audience uses are different things.
+  - ja: 相手が再現できる指摘は？
+    en: Which comment lets the other person see the same thing?
+  - ja: 提案版の浜辺で最後の絵に煙が出る
+    en: In the proposed version, smoke comes out in the last picture on the beach
+  - ja: なんとなく違う
+    en: It's somehow not right
+  - ja: 版、場面、観察した動きを伝えよう。
+    en: Tell the version, the scene and the movement you saw.
+  - ja: セリフの差分だけで承認していい？
+    en: Can you approve it from the diff of the lines alone?
+  - ja: 上演して絵との組み合わせも見る
+    en: Perform it, and look at how it goes with the pictures, too
+  - ja: 文章が合えば十分
+    en: It's enough if the words are right
+  - ja: 変えていない絵と新しい言葉が食い違う場合があるよ。
+    en: The new words may not match a picture that didn't change.
+  - ja: セリフの競合で二つの案を残すには？
+    en: How do you keep both ideas when lines are in conflict?
+  - ja: それぞれの意図を聞いて一文にまとめる
+    en: Ask what each one is for, and put them into one line
+  - ja: 長い方を採用する
+    en: Use the longer one
+  - ja: 両方の目的を説明できるかが判断の手掛かりだよ。
+    en: Decide by whether you can explain the purpose of both.
+  - ja: 競合解消を記録する前に確かめるのは？
+    en: What do you check before you record the resolved conflict?
+  - ja: 競合印の残りと台本の構文
+    en: Leftover conflict markers, and the script's syntax
+  - ja: ファイルの更新日時だけ
+    en: Only the date the file was updated
+  - ja: 印を消す作業で記号を消しすぎると台本が読めなくなるよ。
+    en: If you remove too many symbols along with the markers, the script can't be read.
+  - ja: 検査が素材不足で止まった。最初に見るのは？
+    en: A check stopped because an asset is missing. What do you look at first?
+  - ja: 失敗した検査のログとパス
+    en: The log and the path of the check that failed
+  - ja: 成功した別の版の画面
+    en: The screen of another version that passed
+  - ja: 不足したファイルの名前と場所を探そう。
+    en: Look for the name and the place of the missing file.
+  - ja: 修正を記録した後に確かめる結果は？
+    en: Which result do you check after you record the fix?
+  - ja: 修正した版での再検査
+    en: The new check of the fixed version
+  - ja: 修正前の成功結果
+    en: The pass from before the fix
+  - ja: 結果に付いた版の番号も照合しよう。
+    en: Match the ID of the version on the result, too.
+  - ja: 一般公開の許可を確認できない。どうする？
+    en: You can't confirm that you're allowed to publish to everyone. What do you do?
+  - ja: 許可された班内だけで試す
+    en: Try it only inside the group, where it's allowed
+  - ja: 先に一般公開してから聞く
+    en: Publish it first, then ask
+  - ja: 誰に届けてよいかを確認してから配布しよう。
+    en: Check who it may go to before you release it.
+  - ja: 改訂で不具合が出た。元の版に復帰した後は？
+    en: An update had a problem. What do you do after you go back to the earlier version?
+  - ja: 配布先から取り直して上演する
+    en: Get it again from where it's released, and perform it
+  - ja: 手元で直したら終了
+    en: It's done once your own copy is fixed
+  - ja: 見ている人にも修正版が届くか確かめ、再発防止策を残そう。
+    en: Check that the fixed version reaches the people watching, too, and write down how to keep it from happening again.

@@ -1,0 +1,444 @@
+{
+  "version": 1,
+  "id": "git-story-conflict",
+  "sprite": "assets/story-conflict.sprite3",
+  "isolateBroadcasts": true,
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Git: We both changed the same line!",
+  "summary": "Read two changes made to the same line, and turn them into one that keeps both ideas.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I changed what the Princess says, and you changed the same place, Pura?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "I wanted to make the promise clear. What about you, Moko?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "I wanted to put in the name of the box. Does one of us have to give up?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "When it stops with a conflict, put the line before the change next to our two ideas.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-0",
+          "actor": "moko",
+          "text": "We could put \"promise\" and \"tamatebako\" together in one.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-1",
+          "actor": "pura",
+          "text": "Yes. Remove the markers and leave just one line, and check where the spaces and brackets are, too.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "look-closely",
+          "actor": "pura",
+          "text": "So we both changed the same line of the Princess. Before we decide which words to keep, let's hear what each of us was aiming for.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "When it's performed, if the Princess speaks just once, both ideas come across.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "diagram-pause",
+          "actor": "pura",
+          "text": "In the moving picture in \"Explanation\", follow where the merge stops.",
+          "point": "tutorial.notes",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "First, click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.",
+          "point": {
+            "block": "preview"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Getting ready for the Advanced part, and practice records",
+              "url": "../practice-guide.html#applied"
+            },
+            {
+              "label": "Practice and sample answers for this unit",
+              "url": "applied.html#work-23"
+            }
+          ]
+        },
+        {
+          "id": "preview-result",
+          "actor": "pura",
+          "text": "Look at where the merge stops. To cancel a merge in external Git, use git merge --abort before you record it.",
+          "point": {
+            "block": "finish"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "ready",
+          "actor": "moko",
+          "text": "Now it's time to practice with the group. We can make two practice branches from the same starting commit.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-0",
+          "actor": "pura",
+          "text": "From a starting point just for practice, make promise-a and promise-b. Change the same line of the Princess to \"Please don't open the tamatebako.\" and \"Please don't forget your promise to me.\", and record them separately.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-1",
+          "actor": "pura",
+          "text": "Merge A into the practice branch, then merge B. Use external Git if you need to, and look at the line in conflict and at both ideas.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "compare-result",
+          "actor": "moko",
+          "text": "\"You promised. Please don't open it.\" would tell both of our feelings. Let's talk it over, then make it one line.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-2",
+          "actor": "pura",
+          "text": "In the editor, put the line you agreed on into the working script from the side you chose, and save it again. Check that there are no conflict markers, run the checks and perform it. Then record the merge, and both of you update.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "check",
+          "actor": "moko",
+          "text": "Let me make sure what to record. I explained both ideas, and we both saw the same result in the merged version.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "question",
+          "actor": "pura",
+          "text": "Is it OK to take the line from one side and the integrity value from the other? Think of your answer, then go on.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "explanation",
+          "actor": "moko",
+          "text": "They wouldn't match any more. Start from one side that works, edit it to \"You promised. Please don't open the tamatebako.\", save it, and check that the other changes are still there, too.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "recovery",
+          "actor": "pura",
+          "text": "If you can't agree, cancel the practice merge and check the starting point. If you can't open the JSON during a conflict, read both ideas in separate copies, and resolve it with your teacher.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "reflection",
+          "actor": "moko",
+          "text": "I'll write what I could really do apart from what I worked out from the sample.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution",
+          "actor": "pura",
+          "text": "If you aren't sure, don't finish the merge. Talk it over. Before you start other work, check the state you're in now.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "simulator": "../git-sim.html#conflict",
+  "diagrams": [
+    {
+      "category": "What Git does",
+      "title": "Make a conflict happen",
+      "description": "Two people change a shared line in different ways.",
+      "src": "assets/git-story-conflict-0.gif",
+      "captions": [
+        "The same line",
+        "Two changes",
+        "The merge stops"
+      ]
+    },
+    {
+      "category": "Git and GitHub words",
+      "title": "Read both ideas",
+      "description": "Think about what is asked and how it's said separately.",
+      "src": "assets/git-story-conflict-1.gif",
+      "captions": [
+        "Protect the box",
+        "Say it kindly",
+        "Both in one line"
+      ]
+    },
+    {
+      "category": "Plus Editor features",
+      "title": "Check after resolving",
+      "description": "Check the form of the script and how it performs.",
+      "src": "assets/git-story-conflict-2.gif",
+      "captions": [
+        "Remove the markers",
+        "Check the indents",
+        "Speaks just once"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Not sure what to do?",
+      "description": "Keep the original idea and talk it over again.",
+      "src": "assets/git-story-conflict-3.gif",
+      "captions": [
+        "During the merge",
+        "Cancel it",
+        "Look at both ideas again"
+      ]
+    }
+  ]
+}

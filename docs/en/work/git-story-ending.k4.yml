@@ -1,0 +1,344 @@
+# Git: Make another ending
+# Generated from the Japanese source story/lessons/git-story-ending.k4.yml and story/locales/en/git-story-ending.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: "Git: Make another ending"
+  summary: Keep the original ending, and try the idea of not opening the box on another branch.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Try it
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: What if Urashima took the box home without opening it?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: Shall we perform that ending, too?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: But I want to keep the ending we had, too.
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text:
+          - "Let's separate the trial on a "
+          - span:
+              text: branch
+              style: keyword
+          - . You can start from the current version and record a different ending.
+        waitFor: advance
+        figure:
+          asset: figure_git_story_ending
+          caption: Perform different endings on two branches
+          alt: On main the box is opened, and on ending-keep it stays closed. The box opens on main → make a branch → it stays closed on the trial
+    - Moko.say:
+        styles:
+          - moko
+        anchor: feature-0
+        text: Will the audience be able to choose "open" or "don't open"?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-1
+        text: This time, the people who make it choose the version. For the audience to choose, the script itself needs choices.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: look-closely
+        text: The one who chooses the branch is the person making the project. The audience doesn't get a way to choose the ending during the performance.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: Then on the trial, Urashima keeps holding the box and says "I'll take it home just as it is."
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: diagram-pause
+        point: tutorial.notes
+        text: In the moving picture in "Explanation", follow the branch where the original ending stays.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        text: First, click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.
+        waitFor: advance
+        point:
+          block: preview
+    - Pura.say:
+        styles:
+          - pura
+        anchor: preview-result
+        point:
+          block: finish
+        text: The last one is the trial's ending. In your group's project, check the name of the branch before you edit.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: ready
+        text: Now it's time to practice with the group. We have the issue from Unit 20 and main with the starting version.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-0
+        text: Write down the commit ID of main, and make ending-keep. Check the name of the current branch.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-1
+        text: In ending, have Urashima hesitate with "I want to look inside but I promised." Change the last costume to Urashima-box-1, and finish with "I'll take it home just as it is."
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: compare-result
+        text: On the trial, the box is closed. On the original branch, there's smoke. Let's look at the two in turn.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-2
+        text: Perform it and check the condition in the issue. Add the issue's number to the record, and send it. Switch to main and see that the original ending is still there, too.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: check
+        text: Let me make sure what to record. I kept the original ending, and recorded another ending on a branch.
+        waitFor: advance
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: question
+        text: Can the audience change the ending by choosing a branch during the performance? Think of your answer, then go on.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: explanation
+        text: The people who make it choose the branch. For the audience to choose during the performance, the script needs choices and scenes they lead to.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: recovery
+        text: If you've been editing on main, don't throw the changes away. Carry them over to a working branch. If the switch is refused, save a spare copy under another name, then ask for help.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: reflection
+        text: I'll write what I could really do apart from what I worked out from the sample.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: caution
+        text: Save and commit the trial before you go back to the main line. When you perform it, check which branch you're on.
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+  figure_git_story_ending:
+    kind: image
+    file: figures/story-ending.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

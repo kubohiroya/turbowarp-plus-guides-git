@@ -1,0 +1,343 @@
+# Git: Bring the finished kamishibai to the world
+# Generated from the Japanese source story/lessons/git-story-publish.k4.yml and story/locales/en/git-story-publish.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: "Git: Bring the finished kamishibai to the world"
+  summary: Decide what's needed to publish, and leave a record that takes you back to the version you performed.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Try it
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: I want my family to see the version we showed at the school festival, too.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: We changed the sound of the waves this morning. Which version do you want to show?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: The one from the festival. Good thing I put a tag on it!
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text:
+          - span:
+              text: GitHub Pages
+              style: keyword
+          - " can publish things like a page about your project on the web."
+        waitFor: advance
+        figure:
+          asset: figure_git_story_publish
+          caption: How to check depends on who can see it
+          alt: If permission isn't checked yet, perform it in the group. If it's OK to publish, match the number of the released version. Try the merged version → add a tag → match the released version
+    - Moko.say:
+        styles:
+          - moko
+        anchor: feature-0
+        text: Only the group has seen our project so far. Once we publish it, other people can see it, too.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-1
+        text: That's why we all check the terms of the assets, the names, the earlier records and where it will be published.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: look-closely
+        text: For example, if you don't know whether a borrowed picture may be shared, keep it inside the group. Record what you found out and who to ask, and you can move on.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: If we're allowed to, I'll play it from the same place the audience will use, and compare it with the tagged version.
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: diagram-pause
+        point: tutorial.notes
+        text: In the moving picture in "Explanation", follow which version is released.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        text: First, click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.
+        waitFor: advance
+        point:
+          block: preview
+    - Pura.say:
+        styles:
+          - pura
+        anchor: preview-result
+        point:
+          block: finish
+        text: Look at the last step, matching. Groups that don't publish match the version of the saved files with the performance.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: ready
+        text: Now it's time to practice with the group. We have a merged version that passed the checks, and someone who can decide who gets to see it.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-0
+        text: In your group, check the names, the history, any secrets, and the sources and terms of the assets. If you don't publish, check the files inside the group and record why you decided that.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-1
+        text: Only if you have permission, mark the version on the commit that passed the checks, and have the administrator do the publishing steps. In another browser, try to play it, download it and edit it from the published place.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: compare-result
+        text: I write down the number of the version we release. Even if I change it tomorrow, I want to find the project we performed today.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-2
+        text: After you've updated it, too, find the original project from the ID of the earlier version. To practice going back, make a record in the practice repository that cancels the change, and check it again. Then make an issue for the next improvement.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: check
+        text: Let me make sure what to record. I wrote down what we decided about publishing, the version of the project, the results of the checks and what to improve next.
+        waitFor: advance
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: question
+        text: The version used at the festival differs from the current one. Which one do you hand to your teacher? Think of your answer, then go on.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: explanation
+        text: Match the festival's tag with the commit ID, and hand over the files from that time. With only the latest URL, the content may change later.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: recovery
+        text: If you need to stop publishing, contact the administrator and take it down. If a secret got out, don't stop at deleting it from the history. Ask to have it canceled and a new one made.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: reflection
+        text: I'll write what I could really do apart from what I worked out from the sample.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: caution
+        text: Even if you decide not to publish, you can record the version and look back on it inside the group. Put your next ideas in a new issue.
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+  figure_git_story_publish:
+    kind: image
+    file: figures/story-publish.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

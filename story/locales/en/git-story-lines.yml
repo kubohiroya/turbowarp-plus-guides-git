@@ -1,0 +1,104 @@
+# 「Git：セリフを書き替えてみよう」の会話と図の英訳。ja は story/lessons の原文と一致しなければならず、違えばビルドが止まります。
+strings:
+  - ja: Git：セリフを書き替えてみよう
+    en: 'Git: Rewrite a line'
+  - ja: 乙姫の一言だけを書き替え、別の作業コピーから確認します。
+    en: Rewrite just one thing the Princess says, and check it from another working copy.
+figures:
+  figures/story-lines.svg:
+    - ja: 元の書き出し
+      en: Before
+    - ja: この箱は
+      en: "Don't open"
+    - ja: 開けないでくださいね。
+      en: this box.
+    - ja: 書き直した後
+      en: After
+    - ja: この玉手箱は
+      en: "Don't open"
+    - ja: 開けないでね。
+      en: this tamatebako.
+    - ja: 1 この箱は
+      en: 1 this box
+    - ja: 2 この玉手箱は
+      en: 2 this tamatebako
+    - ja: 3 意図を記録
+      en: 3 Record the reason
+lines:
+  want:
+    ja: 「この箱は開けないでくださいね。」って、ちょっとよそよそしいかな。
+    en: '"Please don''t open this box." Isn''t that a little vague? Which box?'
+  clarify:
+    ja: 箱の名前を入れてみる？　どこを変えたか、あとから分かるようにしよう。
+    en: Shall we put in the name of the box? Let's make sure we can see later what we changed.
+  answer:
+    ja: うん。返事のほうはそのままにしたいな。
+    en: Yes. I want to leave the answer as it is.
+  capability:
+    ja: YAMLは、行の先頭の空白などで、項目のまとまりを表す書き方だよ。
+    en:
+      - span:
+          text: YAML
+          style: keyword
+      - ' is a way of writing that shows which items belong together, with things like the spaces at the start of a line.'
+    figure:
+      alt:
+        ja: 「この箱は開けないでくださいね。」から「この玉手箱は、開けないでね。」に変える。 この箱は → この玉手箱は → 意図を記録
+        en: Change "Please don't open this box." to "Please don't open this tamatebako." this box → this tamatebako → record the reason
+      caption:
+        ja: 乙姫の一言で変える場所
+        en: What to change in the Princess's line
+  look-closely:
+    ja: welcome は場面の名前、Princess.say は乙姫が話す合図。まず text の右にあるせりふを探そう。行頭の空白はそのままだよ。
+    en: welcome is the name of the scene, and Princess.say is the cue for the Princess to speak. First, find the line to the right of text. Leave the spaces at the start of the line as they are.
+  feature-0:
+    ja: Princess.sayのtextを「この玉手箱は、開けないでね。」にしてみるね。
+    en: I'll change text in Princess.say to "Please don't open this tamatebako."
+  feature-1:
+    ja: 次の返事と表示時間も見て。意図した一言だけが変わったかな？
+    en: Look at the answer that follows and how long it's shown, too. Did only the line you meant change?
+  how:
+    ja: 保存したら差分を見て、どうして変えたかをコミットに書くよ。
+    en: After saving, I look at the diff and write in the commit why I changed it.
+  diagram-pause:
+    ja: 「解説」の動く図で、台本の差分で残す部分を追ってみよう。
+    en: In the moving picture in "Explanation", follow which part of the script's diff to keep.
+  prepare:
+    ja: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。
+    en: First, click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.
+  preview-result:
+    ja: 最後の手順を見て。箱の名前を足した理由を、後から読む人に一言で伝えよう。
+    en: Look at the last step. Tell the people who read it later, in a few words, why you added the name of the box.
+  ready:
+    ja: ここからは班の実習だね。班の開始版を開いたよ。編集前に変更一覧が空か確認しよう。
+    en: Now it's time to practice with the group. I opened the group's starting version. Before editing, I check that the list of changes is empty.
+  practice-0:
+    ja: 練習用ブランチ lines でステージの組込台本を開き、welcome の「この箱は開けないでくださいね。」を「この玉手箱は、開けないでね。」に変えよう。
+    en: On the practice branch lines, open the script embedded in the Stage. In welcome, change "Please don't open this box." to "Please don't open this tamatebako."
+  practice-1:
+    ja: 保存して上演し、返事と結末を確かめよう。差分で台本の一言と自動更新の情報を見分けよう。画面設定は今回の記録に含めないよ。
+    en: Save and perform it, and check the answer and the ending. In the diff, tell the line of the script apart from the information that's updated automatically. Don't put the screen settings in this record.
+  compare-result:
+    ja: 箱の名前が分かるようになったよ。次の浦島の返事まで変わっていないかな？
+    en: Now you can tell what the box is called. The answer that follows from Urashima hasn't changed too, has it?
+  practice-2:
+    ja: 「箱の名前を初めて聞く人にも伝える」と記録して班の lines に送ろう。別コピーで同じブランチを更新し、乙姫の言葉を確認しよう。
+    en: Record it with "Give the name of the box to people who hear it for the first time", and send it to the group's lines. Update the same branch in the other copy, and check what the Princess says.
+  check:
+    ja: 記録に残すことを確かめるね。乙姫の一言を変え、別のコピーで変更を確認した。
+    en: Let me make sure what to record. I changed one thing the Princess says, and checked the change in another copy.
+  question:
+    ja: セリフは一つしか変えていないのに、なぜバイト数や整合性情報が変わる？　自分の答えを考えてから進もう。
+    en: You changed only one line. Why do the number of bytes and the integrity value change, too? Think of your answer, then go on.
+  explanation:
+    ja: 保存時に台本の長さと内容を確かめる値も計算し直されるから。画像と音に変更がないことも確認する。
+    en: When you save, the length of the script and the value that checks its content are worked out again. Also check that the pictures and sounds haven't changed.
+  recovery:
+    ja: 台本のタブが見つからないときはステージを選び直そう。JSON内の整合性情報は手で直さず、変更前のコピーから編集をやり直そう。
+    en: If you can't find the script tab, select the Stage again. Don't fix the integrity value in the JSON by hand. Start the edit over from the copy before the change.
+  reflection:
+    ja: 実際にできた操作と、見本で考えたことは分けて書くね。
+    en: I'll write what I could really do apart from what I worked out from the sample.
+  caution:
+    ja: 受け取った人は、手元を更新してから開き直してね。古い画面を見たまま判断しないようにしよう。
+    en: When you receive a change, update your copy, then open it again. Don't judge while you're still looking at the old screen.

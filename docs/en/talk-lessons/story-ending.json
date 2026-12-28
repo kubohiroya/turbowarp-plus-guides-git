@@ -1,0 +1,444 @@
+{
+  "version": 1,
+  "id": "git-story-ending",
+  "sprite": "assets/story-ending.sprite3",
+  "isolateBroadcasts": true,
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Git: Make another ending",
+  "summary": "Keep the original ending, and try the idea of not opening the box on another branch.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "What if Urashima took the box home without opening it?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Shall we perform that ending, too?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "But I want to keep the ending we had, too.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "Let's separate the trial on a branch. You can start from the current version and record a different ending.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-0",
+          "actor": "moko",
+          "text": "Will the audience be able to choose \"open\" or \"don't open\"?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-1",
+          "actor": "pura",
+          "text": "This time, the people who make it choose the version. For the audience to choose, the script itself needs choices.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "look-closely",
+          "actor": "pura",
+          "text": "The one who chooses the branch is the person making the project. The audience doesn't get a way to choose the ending during the performance.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "Then on the trial, Urashima keeps holding the box and says \"I'll take it home just as it is.\"",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "diagram-pause",
+          "actor": "pura",
+          "text": "In the moving picture in \"Explanation\", follow the branch where the original ending stays.",
+          "point": "tutorial.notes",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "First, click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.",
+          "point": {
+            "block": "preview"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Getting ready for the Advanced part, and practice records",
+              "url": "../practice-guide.html#applied"
+            },
+            {
+              "label": "Practice and sample answers for this unit",
+              "url": "applied.html#work-21"
+            }
+          ]
+        },
+        {
+          "id": "preview-result",
+          "actor": "pura",
+          "text": "The last one is the trial's ending. In your group's project, check the name of the branch before you edit.",
+          "point": {
+            "block": "finish"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "ready",
+          "actor": "moko",
+          "text": "Now it's time to practice with the group. We have the issue from Unit 20 and main with the starting version.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-0",
+          "actor": "pura",
+          "text": "Write down the commit ID of main, and make ending-keep. Check the name of the current branch.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-1",
+          "actor": "pura",
+          "text": "In ending, have Urashima hesitate with \"I want to look inside but I promised.\" Change the last costume to Urashima-box-1, and finish with \"I'll take it home just as it is.\"",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "compare-result",
+          "actor": "moko",
+          "text": "On the trial, the box is closed. On the original branch, there's smoke. Let's look at the two in turn.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-2",
+          "actor": "pura",
+          "text": "Perform it and check the condition in the issue. Add the issue's number to the record, and send it. Switch to main and see that the original ending is still there, too.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "check",
+          "actor": "moko",
+          "text": "Let me make sure what to record. I kept the original ending, and recorded another ending on a branch.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "question",
+          "actor": "pura",
+          "text": "Can the audience change the ending by choosing a branch during the performance? Think of your answer, then go on.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "explanation",
+          "actor": "moko",
+          "text": "The people who make it choose the branch. For the audience to choose during the performance, the script needs choices and scenes they lead to.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "recovery",
+          "actor": "pura",
+          "text": "If you've been editing on main, don't throw the changes away. Carry them over to a working branch. If the switch is refused, save a spare copy under another name, then ask for help.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "reflection",
+          "actor": "moko",
+          "text": "I'll write what I could really do apart from what I worked out from the sample.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution",
+          "actor": "pura",
+          "text": "Save and commit the trial before you go back to the main line. When you perform it, check which branch you're on.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "simulator": "../practice-lab.html#ending",
+  "diagrams": [
+    {
+      "category": "What Git does",
+      "title": "Try another ending",
+      "description": "Split the trial off from the version you compare with.",
+      "src": "assets/git-story-ending-0.gif",
+      "captions": [
+        "The box opens on main",
+        "Make a branch",
+        "Stays closed on the trial"
+      ]
+    },
+    {
+      "category": "Git and GitHub words",
+      "title": "Two kinds of branching",
+      "description": "Tell choices while making it apart from choices during the performance.",
+      "src": "assets/git-story-ending-1.gif",
+      "captions": [
+        "Makers choose a branch",
+        "Start performing",
+        "The audience watches"
+      ]
+    },
+    {
+      "category": "Plus Editor features",
+      "title": "Make the pose match",
+      "description": "Compare the action and the line at the ending.",
+      "src": "assets/git-story-ending-2.gif",
+      "captions": [
+        "Holds the box",
+        "Take out the open pose",
+        "Says it goes home"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Want to go back?",
+      "description": "Save the trial, then go back to the main line.",
+      "src": "assets/git-story-ending-3.gif",
+      "captions": [
+        "Record the trial",
+        "Choose the main line",
+        "Check the first ending"
+      ]
+    }
+  ]
+}

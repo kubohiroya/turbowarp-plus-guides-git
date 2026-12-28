@@ -55,8 +55,8 @@
         panel('Practice finished: '+title,why,scene,
             `<h3>Recorded your mock practice for Unit ${unit.n}</h3>
             <p>What you do for real is recorded separately.</p>${stack(
-                `<a class="primary" href="../progress.html#lesson-${unit.n}">Take the quiz (in Japanese)</a>`,
-                unit.fileCheck?`<a href="${unit.fileCheck}">Check the line and the restored history in real files (in Japanese)</a>`:'',
+                `<a class="primary" href="progress.html#lesson-${unit.n}">Take the quiz</a>`,
+                unit.fileCheck?`<a href="${unit.fileCheck}">Check the line and the restored history in real files</a>`:'',
                 `<a href="${next.exercise}">Next practice: ${next.n}. ${next.title}</a>`
             )}`);
     }

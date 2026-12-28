@@ -35,7 +35,7 @@ strings:
   - ja: 一つの丸が、記録した一つの版（コミット）です。実線を左へたどると親の版に戻れます。A や B は練習用の呼び名で、単元ごとに別の作品コピーを使います。
     en: Each circle is one recorded version (a commit). Follow a solid line to the left to go back to its parent. A and B are names for this practice. Each unit uses a separate copy of the project.
   - ja: 練習用ZIPと操作手順
-    en: Practice ZIP and steps (in Japanese)
+    en: Practice ZIP and steps
   - ja: 試作を本編に取り込む
     en: Merge the trial into the main line
   - ja: 統合を中止して元に戻す
@@ -459,7 +459,7 @@ strings:
   - ja: グラフに移動 ↑
     en: To the graph ↑
   - ja: 第{0}単元の確認問題を解く
-    en: Take the quiz for Unit {0} (in Japanese)
+    en: Take the quiz for Unit {0}
   - ja: 第{0}単元へ進む →
     en: Go on to Unit {0} →
   - ja: 練習コピーを開く

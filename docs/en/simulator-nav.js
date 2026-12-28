@@ -7,7 +7,7 @@
         <a id="next-unit" aria-label="Next unit"><span>Next unit</span> →</a>
     </div>
     <div class="unit-links">
-        <a id="diagram">Back to the pictures</a> <a id="lesson"></a> <a data-learning href="../progress.html">Progress and quiz (in Japanese)</a>
+        <a id="diagram">Back to the pictures</a> <a id="lesson"></a> <a data-learning href="progress.html">Progress and quiz</a>
         <button type="button" id="reset" title="Your saved learning record stays"><span aria-hidden="true">↺</span> Start this unit again</button>
     </div>`;
     const select = bar.querySelector('#all');

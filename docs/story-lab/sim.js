@@ -62,7 +62,7 @@
             state.completed=true;
         }
         const next = gitUnits[units[mode].n];
-        panel('練習完了　'+title,summary,view,`<h3>ふりかえり</h3><p>下の記録に自分の考えを書き足して、保存しておこう。</p><p><a href="progress.html#lesson-${units[mode].n}">第${units[mode].n}単元の確認問題を解く</a></p>
+        panel(`練習完了　${title}`,summary,view,`<h3>ふりかえり</h3><p>下の記録に自分の考えを書き足して、保存しておこう。</p><p><a href="progress.html#lesson-${units[mode].n}">第${units[mode].n}単元の確認問題を解く</a></p>
             ${next?`<a class="primary" href="${next.exercise}">第${next.n}単元へ進む →</a>`:'<a href="practice-guide.html#applied">応用編の確認票へ</a>'}`,4);
     }
     function render(focus=false) {
@@ -91,7 +91,7 @@
     action('reset',()=>navigate(true));
     action('save',()=>{
         const unit = units[mode];
-        const lines = ['Git教室　第'+unit.n+'単元　'+unit.title+'（模擬練習）',
+        const lines = [`Git教室　第${unit.n}単元　${unit.title}（模擬練習）`,
             'GitHubへの送信・公開や班の実技は含みません。', $('task').textContent,
             ...state.log,unit.prompt,$('memo').value];
         const link = document.createElement('a');
@@ -125,7 +125,7 @@
                 <div class="stack">${button('merge-a','① Aを本編に取り込む',true)}${button('merge-b','② Bも本編に取り込む')}</div>`);
             action('merge-a',()=>{
                 s.merged = true;
-                record('プラの案Aを本編に統合。乙姫が「'+aLine+'」と伝える。');
+                record(`プラの案Aを本編に統合。乙姫が「${aLine}」と伝える。`);
                 render();
                 $('merge-b').focus();
             });
@@ -167,7 +167,7 @@ ${bLine}
                 if (!['約束','玉手箱','開けない'].every(word=>line.includes(word))) return hint('箱の名前、開けないこと、約束の三つが伝わるかな？　合意例も参考にしよう。');
                 s.line=line;
                 s.synced=[false,false];
-                advance(3,'競合印なし。セリフを「'+line+'」にそろえ、統合版を記録。');
+                advance(3,`競合印なし。セリフを「${line}」にそろえ、統合版を記録。`);
             });
         } else if (s.step===3) {
             const copies = ['プラ','モコ'].map((name,i)=>`<div class="sheet ${i?'alt':''}"><b>${name}の手元　${s.synced[i]?'✓ 統合版':'更新前'}</b>${escape(s.synced[i]?s.line:[aLine,bLine][i])}</div>`).join('');
@@ -175,7 +175,7 @@ ${bLine}
                 graph(2)+copies,`<div class="stack">${button('pura','プラの手元を更新')+button('moko','モコの手元を更新')+button('compare','二人の版を上演する',true)}</div>`);
             ['pura','moko'].forEach((id,i)=>{
                 $(id).disabled=s.synced[i];
-                action(id,()=>{s.synced[i]=true;record((i?'モコ':'プラ')+'が統合版を取得。');render();});
+                action(id,()=>{s.synced[i]=true;record(`${i?'モコ':'プラ'}が統合版を取得。`);render();});
             });
             action('compare',()=>{
                 if (!s.synced.every(Boolean)) return hint('更新前のコピーがあるよ。まだ取り込んでいない人の手元を更新しよう。');
@@ -185,7 +185,7 @@ ${bLine}
                 action('ending',()=>advance(4,'両方で乙姫の一言が一致。最後はどちらも箱を開ける結末。'));
             });
         } else finish('二人の版が一致したよ','本編に残ったのは二人で考えた一言。変えていない最後の場面もそろったね。',
-            stage('Beach1','しまった！　開けちゃった！',true)+'<b>プラ・モコ共通の結末</b>');
+            `${stage('Beach1','しまった！　開けちゃった！',true)}<b>プラ・モコ共通の結末</b>`);
     }
 
     const gong = storyFixture.media.Gong.file;
@@ -198,7 +198,7 @@ ${bLine}
             const revision='C'+(s.runs.length+1);
             const ok=file===gong;
             s.runs.push({revision,ok});
-            s.log.push('練習 PR #2・'+revision+'　Check project / npm run check　'+(ok?'成功。元のGongを復元。':'失敗。'+(file?'別の音を追加しても':'')+path+' がない。'));
+            s.log.push(`練習 PR #2・${revision}　Check project / npm run check　${ok?'成功。元のGongを復元。':`失敗。${file?'別の音を追加しても':''}${path} がない。`}`);
             advance(ok?3:1);
         }
         if (s.step===0) {
@@ -209,7 +209,7 @@ ${bLine}
                 <p class="fine">この練習では画面上の素材一覧を使います。実際のファイルは消えません。</p>`);
             $('copy-path').disabled=!!s.copied;
             if (s.copied) $('copy-path').textContent='✓ C0 の場所を記録済み';
-            action('copy-path',()=>{s.copied=true;record('C0　welcome の Gong を記録　'+path);render();});
+            action('copy-path',()=>{s.copied=true;record(`C0　welcome の Gong を記録　${path}`);render();});
             action('remove',()=>{
                 if(!s.copied) return hint('元に戻せるように、ファイル名と成功した版を先に記録しよう。');
                 s.runs=[];
@@ -290,7 +290,7 @@ Process completed with exit code 1</pre>`;
             action('during',()=>hint('Gong が鳴っている間は効果音の表示だよ。終わったときにどんな言葉が出るかな？'));
             action('after',()=>{
                 if (!witnessed) return hint('まず上演を最後まで見よう。音なしでも順番を確かめられるよ。');
-                advance(4,'上演で Gong の後に乙姫のセリフを確認（'+(audio?'音あり':'音なしの順番表示')+'）。');
+                advance(4,`上演で Gong の後に乙姫のセリフを確認（${audio?'音あり':'音なしの順番表示'}）。`);
             });
         } else finish('同じPRで検査が成功','ログをたどって素材を戻し、上演でも確かめられたね。検査の成功と本編への統合は別の操作だよ。',pr+runs());
     }
@@ -333,7 +333,7 @@ Process completed with exit code 1</pre>`;
                 if(!s.privacy||!s.rights)return hint('班内で見せる場合も、履歴と素材の両方を確かめよう。');
                 if(!privateOnly&&!s.allowed)return hint('一般公開には管理者の許可が必要だよ。相談するか、班内で確認しよう。');
                 s.private=privateOnly;
-                advance(1,'作品・履歴・素材を点検。'+(s.private?'一般公開を見送り、班内に限定。':'許可を得て文化祭版の模擬公開を選択。'));
+                advance(1,`作品・履歴・素材を点検。${s.private?'一般公開を見送り、班内に限定。':'許可を得て文化祭版の模擬公開を選択。'}`);
             }
             action('internal',()=>decide(true));
             action('public',()=>decide(false));
@@ -348,7 +348,7 @@ Process completed with exit code 1</pre>`;
             action('deliver',()=>{
                 if($('version').value!=='A') return hint('下書きは検査待ちだよ。main の a12f401 と同じ版を選ぼう。');
                 s.confirmed=[];
-                advance(2,'A　festival-1 ／ a12f401 を'+audience+'に用意。');
+                advance(2,`A　festival-1 ／ a12f401 を${audience}に用意。`);
             });
         } else if (s.step===2) {
             const labels=['再生','取得','編集'];
@@ -379,10 +379,10 @@ Process completed with exit code 1</pre>`;
                     });
                 });
             });
-            if (s.copy) $('copy').textContent='編集したコピー　「'+s.copy+'」';
+            if (s.copy) $('copy').textContent=`編集したコピー　「${s.copy}」`;
             action('revise',()=>{
                 if(s.confirmed.length!==3)return hint('先に文化祭版の再生・取得・編集をすべて試そう。');
-                advance(3,'別の改訂版B　revision-2 ／ b73ca02 を検査後に'+audience+'へ反映。');
+                advance(3,`別の改訂版B　revision-2 ／ b73ca02 を検査後に${audience}へ反映。`);
             });
         } else if (s.step===3) {
             const reverted=s.reverted;
@@ -399,11 +399,11 @@ Process completed with exit code 1</pre>`;
                 action('retag',()=>hint('タグを動かすと、文化祭の版が探しにくくなるよ。配布したBの絵も直らないよ。'));
                 action('revert',()=>{s.reverted=true;record('Bの変更を打ち消し、Aと同じ内容のRを記録。A・Bの履歴を保持。');render();});
             } else {
-                if(checked)$('replay').innerHTML='<b>R の上演</b>'+stage('Beach1',versions.R.line);
+                if(checked)$('replay').innerHTML=`<b>R の上演</b>${stage('Beach1',versions.R.line)}`;
                 else action('recheck',()=>{s.checked=true;record('Rを再検査し、閉じた箱とセリフを上演で確認。');render();});
                 action('send-back',()=>{
                     if(!s.checked)return hint('Rを記録しただけでは配布版はBのまま。Rの検査と上演を先に行おう。');
-                    advance(4,'R　repair-3 ／ c82db03 を'+audience+'に反映。文化祭のタグはAのまま。');
+                    advance(4,`R　repair-3 ／ c82db03 を${audience}に反映。文化祭のタグはAのまま。`);
                 });
             }
         } else if(s.step===4) {
@@ -418,7 +418,7 @@ Process completed with exit code 1</pre>`;
                 action('log-issue',()=>{
                     const idea=$('idea').value.trim();
                     if (!idea) return hint('再発を防ぐために、どこを確かめたいかな？');
-                    advance(5,'文化祭の版Aを特定。次の改善（模擬Issue）　'+idea);
+                    advance(5,`文化祭の版Aを特定。次の改善（模擬Issue）　${idea}`);
                 });
             });
         } else finish('履歴を残して復帰できたよ',s.private?'班内だけで配布と復帰を確かめたね。今回は一般公開を見送ったよ。':'いまの配布版はR。AとBの履歴も残して、文化祭の版を探せたね。',preview('R',true));

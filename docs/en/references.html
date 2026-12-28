@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>References for starting with GitHub | Pura and Moko's Git Course</title>
+<link rel="stylesheet" href="../guide.css">
+<style>
+main{max-width:1760px} a{overflow-wrap:anywhere} .scroll-table{overflow-x:auto} table{width:100%;border-collapse:collapse;min-width:600px} th,td{padding:.65rem;vertical-align:top;border:1px solid var(--line);text-align:left} th{background:color-mix(in srgb,var(--line) 35%,var(--card))} td.state{white-space:nowrap;font-weight:700}
+.refs{padding-left:2.2em} .refs>li{margin:0 0 1.4rem;scroll-margin:16px} .refs h3{font-size:1.05rem;margin:0} .refs p{margin:.25rem 0} .meta{color:var(--muted);font-size:.9rem} .first{display:inline-block;border:1px solid currentColor;border-radius:6px;padding:0 .4rem;margin-right:.4rem;font-weight:700;font-size:.8rem}
+</style>
+</head>
+<body><turbowarp-plus-header family-only data-guide-family><a href="https://kubohiroya.github.io/turbowarp-plus-packages/" style="display:block;padding:.5rem 1rem;font:600 .92rem/1.6 system-ui,sans-serif">TurboWarp Plus</a></turbowarp-plus-header><script type="module" data-guide-family src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js"></script><main><div role="navigation" aria-label="Pages above this one" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">All courses (Japanese)</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="index.html">Course top</a></div><p data-language style="margin:0 0 1rem;font:600 .92rem/1.6 system-ui,sans-serif"><a href="../references.html" hreflang="ja" lang="ja">日本語</a></p><header>
+<p class="series">Pura and Moko's Git Course</p>
+<h1>References for starting with GitHub</h1>
+<p>Summaries and comments on outside documents, for the setup and features of GitHub that the course can't cover</p>
+<p><a href="index.html">Back to the course contents</a> · <a href="learning-path.html">A guide to learning Git</a></p>
+</header>
+<nav aria-label="On this page"><p><a href="#coverage">What the courses cover</a></p>
+<ol>
+<li><a href="#repository">Make a repository and start developing</a></li>
+<li><a href="#flow">From an issue to a PR, CI and a merge</a></li>
+<li><a href="#publish">Wiki, Pages and releases</a></li>
+<li><a href="#ssh">Setting up SSH keys</a></li>
+<li><a href="#education">Applying for student benefits (GitHub Education)</a></li>
+</ol></nav>
+<article>
+<section id="coverage"><h2>What the courses cover</h2>
+<p>Where this "Git Course" and our sister course <a href="https://kubohiroya.github.io/turbowarp-plus-guides-github/en/">GitHub in Practice</a> explain each topic, and what to read to go further. The practice in GitHub in Practice shows how things work in a simplified way, and doesn't connect to GitHub.</p>
+<div class="scroll-table"><table>
+<thead><tr><th scope="col">Topic</th><th scope="col">In the courses</th><th scope="col">What's covered</th><th scope="col">To go further</th></tr></thead><tbody>
+<tr><th scope="row">Make a repository and choose its name and visibility</th><td class="state">Yes</td><td>In <a href="https://kubohiroya.github.io/turbowarp-plus-guides-github/en/talk-lessons/index.html#chapter-01">GitHub in Practice 1, "Make a repository"</a>, you learn how to choose a name, how to choose between Public and Private, and how to make an empty repository. In <a href="talk-lessons/applied.html#chapter-17">Unit 17</a> of the Git Course, you make your group's practice repository from a template.</td><td><a href="#repository">Chapter 1</a></td></tr>
+<tr><th scope="row">Write a README in Markdown</th><td class="state">Yes</td><td>In <a href="https://kubohiroya.github.io/turbowarp-plus-guides-github/en/talk-lessons/index.html#chapter-02">GitHub in Practice 2, "Write a README"</a>, you learn what to write, and how to write headings and lists. For links, pictures and so on, see the references. In <a href="talk-lessons/github.html#chapter-15">Unit 15</a> of the Git Course, you read a README to check the terms of use of the assets.</td><td><a href="#repository">Chapter 1</a></td></tr>
+<tr><th scope="row">Prepare a license document</th><td class="state">Yes</td><td>In <a href="https://kubohiroya.github.io/turbowarp-plus-guides-github/en/talk-lessons/index.html#chapter-03">GitHub in Practice 3, "Choose a license"</a>, you learn what it means when there's no license, how MIT and MPL-2.0 differ, and where to put the LICENSE file. In <a href="talk-lessons/github.html#chapter-15">Unit 15</a> and <a href="talk-lessons/applied.html#chapter-25">Unit 25</a> of the Git Course, you check the terms of use of the assets before publishing.</td><td><a href="#repository">Chapter 1</a></td></tr>
+<tr><th scope="row">Start developing with the structure and settings of a template</th><td class="state">Partly</td><td>In <a href="https://kubohiroya.github.io/turbowarp-plus-guides-github/en/talk-lessons/index.html#chapter-04">GitHub in Practice 4, "Start from a template"</a>, you learn how it differs from a fork, how to use one and how to make one. In <a href="talk-lessons/applied.html#chapter-17">Unit 17</a> of the Git Course, you use "Use this template". The folder structure and settings files are explained in <a href="https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/github/index.en.html#migrate">Feature guide 12.1</a>.</td><td><a href="#repository">Chapter 1</a></td></tr>
+<tr><th scope="row">Issue → branch → PR → CI → merge</th><td class="state">Yes</td><td>In the Git Course, you learn these in order in <a href="talk-lessons/applied.html#chapter-20">Unit 20</a> (issues), <a href="talk-lessons/applied.html#chapter-21">Unit 21</a> (branches), <a href="talk-lessons/applied.html#chapter-22">Unit 22</a> (PRs and reviews) and <a href="talk-lessons/applied.html#chapter-24">Unit 24</a> (automatic checks). <a href="talk-lessons/github.html#chapter-13">Unit 13</a> and <a href="talk-lessons/github.html#chapter-14">Unit 14</a> in Part 2, and <a href="https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/github/index.en.html">Feature guide 12</a>, explain them, too. You learn how to require approval and checks before a merge in <a href="https://kubohiroya.github.io/turbowarp-plus-guides-github/en/talk-lessons/index.html#chapter-08">GitHub in Practice 8, "Set rules with your team"</a>.</td><td><a href="#flow">Chapter 2</a></td></tr>
+<tr><th scope="row">Wiki</th><td class="state">Yes</td><td>In <a href="https://kubohiroya.github.io/turbowarp-plus-guides-github/en/talk-lessons/index.html#chapter-07">GitHub in Practice 7, "Collect it in a wiki"</a>, you learn when to use a README, a wiki or an issue, how to make the first page, and who can edit it.</td><td><a href="#publish">Chapter 3</a></td></tr>
+<tr><th scope="row">GitHub Pages</th><td class="state">Yes</td><td>In <a href="https://kubohiroya.github.io/turbowarp-plus-guides-github/en/talk-lessons/index.html#chapter-06">GitHub in Practice 6, "Show it with Pages"</a>, you learn how to choose the branch and folder to publish. In <a href="talk-lessons/applied.html#chapter-25">Unit 25</a> of the Git Course, you decide whether a project may be published. <a href="https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/github/index.en.html#release">Feature guide 12.10</a> has the steps for the settings, too.</td><td><a href="#publish">Chapter 3</a></td></tr>
+<tr><th scope="row">Releases</th><td class="state">Yes</td><td>In <a href="https://kubohiroya.github.io/turbowarp-plus-guides-github/en/talk-lessons/index.html#chapter-05">GitHub in Practice 5, "Share it with a release"</a>, you learn how to decide version numbers, and how to share a version with a description and an SB3. In <a href="talk-lessons/applied.html#chapter-25">Unit 25</a> of the Git Course, you put a tag on the version you performed. The detailed steps are in <a href="https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/github/index.en.html#release">Feature guide 12.10</a>.</td><td><a href="#publish">Chapter 3</a></td></tr>
+<tr><th scope="row">Setting up SSH keys</th><td class="state">Yes</td><td>In <a href="https://kubohiroya.github.io/turbowarp-plus-guides-github/en/talk-lessons/index.html#chapter-09">GitHub in Practice 9, "Use an SSH key"</a>, you learn what the public and private keys are for, how to register a key and how to check the connection. For the detailed steps for each OS, see the references.</td><td><a href="#ssh">Chapter 4</a></td></tr>
+<tr><th scope="row">Apply for student benefits</th><td class="state">Yes</td><td>In <a href="https://kubohiroya.github.io/turbowarp-plus-guides-github/en/talk-lessons/index.html#chapter-10">GitHub in Practice 10, "Apply for student benefits"</a>, you learn the conditions, the documents to prepare and how to apply. It doesn't cover applications for teachers, so see the references.</td><td><a href="#education">Chapter 5</a></td></tr>
+</tbody></table></div>
+</section>
+<section><h2>How to read this list</h2>
+<ul>
+<li>Start with the ones marked <span class="first">Read first</span>. It's enough to open the others when you need them.</li>
+<li>The titles on this page follow the English GitHub Docs. If a document opens in another language, change the language code in the URL, such as <code>/ja/</code>, to <code>/en/</code>.</li>
+<li>A GitHub account is for people aged 13 or older (<a href="https://docs.github.com/en/site-policy/github-terms/github-terms-of-service">GitHub Terms of Service</a>). Check the rules at school and at home, too.</li>
+<li>Screens, prices and benefits may change. The links were checked on December 27, 2026.</li>
+</ul>
+</section>
+<section id="repository"><h2>1. Make a repository and start developing</h2>
+<p>From deciding the name and visibility and preparing a README, a license and .gitignore, to starting from a template.</p>
+<ol class="refs" start="1">
+<li id="ref-1"><h3><span class="first">Read first</span><a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories">Quickstart for repositories</a></h3>
+<p class="meta">GitHub Docs · English</p>
+<p><strong>Summary:</strong> The steps for choosing a name and visibility, making a repository with a README, and editing the README to make the first commit. It covers both the web pages and GitHub CLI.</p>
+<p><strong>Comment:</strong> The one for your very first repository. It's short, and guides you when you try what you learned in Unit 1 of GitHub in Practice on the real pages.</p></li>
+<li id="ref-2"><h3><a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository">Creating a new repository</a></h3>
+<p class="meta">GitHub Docs · English</p>
+<p><strong>Summary:</strong> Explains the items on the creation page in order: owner, name, visibility, template, README, .gitignore, license and so on.</p>
+<p><strong>Comment:</strong> Use it like a dictionary when you're unsure about an item on the page. You can also make a URL with the items filled in, which helps teachers who want to hand out the same settings in class.</p></li>
+<li id="ref-3"><h3><a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility">Setting repository visibility</a></h3>
+<p class="meta">GitHub Docs · English</p>
+<p><strong>Summary:</strong> How to switch between public and private later, and what happens when you do.</p>
+<p><strong>Comment:</strong> Read it before you make a repository public. It points out things that are easy to miss: not only the code but also the history and logs of Actions become visible.</p></li>
+<li id="ref-4"><h3><span class="first">Read first</span><a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template">Creating a repository from a template</a></h3>
+<p class="meta">GitHub Docs · English</p>
+<p><strong>Summary:</strong> The steps for making a repository that takes over the folder structure and files with "Use this template". It also explains how this differs from a fork.</p>
+<p><strong>Comment:</strong> It backs up what you do in Unit 17. Remember the difference: a template starts with a new history, and a fork takes over the original history.</p></li>
+<li id="ref-5"><h3><a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-template-repository">Creating a template repository</a></h3>
+<p class="meta">GitHub Docs · English</p>
+<p><strong>Summary:</strong> The setting that lets you use your own repository as a template.</p>
+<p><strong>Comment:</strong> For people who hand out a template to a group or class. Files stored with Git LFS can't be included, so take care with projects that have large assets.</p></li>
+<li id="ref-6"><h3><span class="first">Read first</span><a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes">About the repository README file</a></h3>
+<p class="meta">GitHub Docs · English</p>
+<p><strong>Summary:</strong> Explains what to write in a README, where to put it, which one is shown first, and how to use relative links.</p>
+<p><strong>Comment:</strong> The list of what to write, such as "what the project does" and "how to get started", can serve as the headings of your draft.</p></li>
+<li id="ref-7"><h3><a href="https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax">Basic writing and formatting syntax</a></h3>
+<p class="meta">GitHub Docs · English</p>
+<p><strong>Summary:</strong> How to write the Markdown used on GitHub: headings, lists, links, pictures, task lists and so on.</p>
+<p><strong>Comment:</strong> Works for READMEs, issues and PRs. You don't need to read it all. Look up what you need as you write.</p></li>
+<li id="ref-8"><h3><a href="https://github.com/skills/communicate-using-markdown">Communicate using Markdown</a></h3>
+<p class="meta">GitHub Skills · English</p>
+<p><strong>Summary:</strong> Practice where you write headings, pictures, code examples and task lists, and merge a PR. It's said to take less than an hour.</p>
+<p><strong>Comment:</strong> For people who'd rather do than read. You need to know the basics of branches and PRs first.</p></li>
+<li id="ref-9"><h3><span class="first">Read first</span><a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository">Licensing a repository</a></h3>
+<p class="meta">GitHub Docs · English</p>
+<p><strong>Summary:</strong> What it means when there's no license, where to put the LICENSE file, and a list of common licenses.</p>
+<p><strong>Comment:</strong> You'll see that "published" doesn't mean "free to use". A must-read once you start thinking about publishing.</p></li>
+<li id="ref-10"><h3><a href="https://choosealicense.com/">Choose an open source license</a></h3>
+<p class="meta">GitHub · English</p>
+<p><strong>Summary:</strong> A guide site for choosing an open source license that fits your purpose. You can compare licenses such as MIT and GPLv3 briefly.</p>
+<p><strong>Comment:</strong> Good for choosing a license for a program. If your project is mainly pictures and sounds, also look at <a href="https://choosealicense.com/non-software/">Non-Software Licenses</a> on the same site and the CC licenses below.</p></li>
+<li id="ref-11"><h3><a href="https://creativecommons.org/share-your-work/cclicenses/">About CC Licenses</a></h3>
+<p class="meta">Creative Commons · English</p>
+<p><strong>Summary:</strong> Explains the idea and the kinds of CC licenses, which let people use a work under certain conditions while the author keeps the copyright.</p>
+<p><strong>Comment:</strong> Especially useful for projects with pictures, sounds and text. Creative Commons itself doesn't recommend them for software. Think about the code and the assets separately.</p></li>
+<li id="ref-12"><h3><a href="https://opensource.guide/legal/">The Legal Side of Open Source</a></h3>
+<p class="meta">Open Source Guides · English</p>
+<p><strong>Summary:</strong> Explains, as questions and answers, what copyright is like by default, how publishing and licensing differ, and what to watch for when you choose or change a license.</p>
+<p><strong>Comment:</strong> Read it to understand why you need a license. It doesn't replace legal advice about your own case.</p></li>
+<li id="ref-13"><h3><a href="https://docs.github.com/en/get-started/git-basics/ignoring-files">Ignoring files</a></h3>
+<p class="meta">GitHub Docs · English</p>
+<p><strong>Summary:</strong> How to make a .gitignore, and how to stop tracking files that are already tracked.</p>
+<p><strong>Comment:</strong> Goes well with a review of Unit 15. You can find example settings by language and environment in <a href="https://github.com/github/gitignore">github/gitignore</a>.</p></li>
+</ol>
+</section>
+<section id="flow"><h2>2. From an issue to a PR, CI and a merge</h2>
+<p>The flow of writing an issue, working on a branch, checking the results and the review, and merging.</p>
+<ol class="refs" start="14">
+<li id="ref-14"><h3><span class="first">Read first</span><a href="https://docs.github.com/en/get-started/using-github/hello-world">Hello World</a></h3>
+<p class="meta">GitHub Docs · English</p>
+<p><strong>Summary:</strong> A tutorial where you go through 5 steps on the web pages alone: making a repository, a branch, a commit, a PR and a merge.</p>
+<p><strong>Comment:</strong> You don't need commands or an installed Git. It's the best way to get used to the GitHub pages before Part 2, but it doesn't cover issues or CI.</p></li>
+<li id="ref-15"><h3><span class="first">Read first</span><a href="https://docs.github.com/en/get-started/using-github/github-flow">GitHub flow</a></h3>
+<p class="meta">GitHub Docs · English</p>
+<p><strong>Summary:</strong> The standard way to work: making a branch, changing things, opening a PR, answering the review, merging, and deleting the branch.</p>
+<p><strong>Comment:</strong> It isn't a list of steps. It tells you why they come in that order. It makes more sense if you've practiced once.</p></li>
+<li id="ref-16"><h3><a href="https://github.com/skills/introduction-to-github">Introduction to GitHub</a></h3>
+<p class="meta">GitHub Skills · English</p>
+<p><strong>Summary:</strong> Practice where you copy the material to your own account and really make a branch, a commit, a PR and a merge. It's said to take less than an hour.</p>
+<p><strong>Comment:</strong> You can practice alone on the real GitHub. If it feels hard, choose Hello World above.</p></li>
+<li id="ref-17"><h3><span class="first">Read first</span><a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/quickstart">Quickstart for GitHub Issues</a></h3>
+<p class="meta">GitHub Docs · English</p>
+<p><strong>Summary:</strong> How to use the title and description of an issue, task lists, assignees, labels and milestones.</p>
+<p><strong>Comment:</strong> Useful when you share out the roles of Unit 20 on the real pages. At first, a title, a description and an assignee are enough.</p></li>
+<li id="ref-18"><h3><a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-a-branch-for-an-issue">Creating a branch to work on an issue</a></h3>
+<p class="meta">GitHub Docs · English</p>
+<p><strong>Summary:</strong> The steps for making a branch linked to an issue, from the page of that issue.</p>
+<p><strong>Comment:</strong> This is where an issue gets connected to work. It's described as a preview feature that may change, so your screen may look different.</p></li>
+<li id="ref-19"><h3><a href="https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue">Linking a pull request to an issue</a></h3>
+<p class="meta">GitHub Docs · English</p>
+<p><strong>Summary:</strong> How to close an issue when you merge, by writing something like "Closes #10" in the PR's description.</p>
+<p><strong>Comment:</strong> A few characters record what the change was for. Note that it only works for PRs into the default branch.</p></li>
+<li id="ref-20"><h3><a href="https://github.com/skills/review-pull-requests">Review pull requests</a></h3>
+<p class="meta">GitHub Skills · English</p>
+<p><strong>Summary:</strong> With a PR for a simple game, you practice asking for a review, commenting, suggesting changes and approving. It's said to take less than 30 minutes.</p>
+<p><strong>Comment:</strong> It's about a game, so it follows on easily from Units 13 and 22.</p></li>
+<li id="ref-21"><h3><span class="first">Read first</span><a href="https://docs.github.com/en/pull-requests/reference/status-checks">Status checks</a></h3>
+<p class="meta">GitHub Docs · English</p>
+<p><strong>Summary:</strong> Explains the kinds of check results shown on a PR and what they mean, and what you can see in the Checks tab.</p>
+<p><strong>Comment:</strong> Goes with Units 14 and 24. It warns that skipped jobs are also reported as "Success", which is a good reason not to trust a green mark blindly.</p></li>
+<li id="ref-22"><h3><a href="https://docs.github.com/en/actions/get-started/quickstart">Quickstart for GitHub Actions</a></h3>
+<p class="meta">GitHub Docs · English</p>
+<p><strong>Summary:</strong> An introduction, from adding a workflow file to reading the log of a run.</p>
+<p><strong>Comment:</strong> Use it when you go from reading check results to making checks. It's a little hard if you aren't used to YAML indents.</p></li>
+<li id="ref-23"><h3><a href="https://github.com/skills/hello-github-actions">Hello GitHub Actions</a></h3>
+<p class="meta">GitHub Skills · English</p>
+<p><strong>Summary:</strong> Practice where you make a workflow that adds a comment when a PR is opened. It's said to take less than 30 minutes.</p>
+<p><strong>Comment:</strong> Good practice after the quickstart above. It expects you to have finished Introduction to GitHub.</p></li>
+<li id="ref-24"><h3><a href="https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/merging-a-pull-request">Merging a pull request</a></h3>
+<p class="meta">GitHub Docs · English</p>
+<p><strong>Summary:</strong> How to do a regular merge, a squash and a rebase, and how to delete the branch after merging.</p>
+<p><strong>Comment:</strong> You can compare the three ways. You won't get lost if your group decides on one before reading.</p></li>
+</ol>
+</section>
+<section id="publish"><h2>3. Wiki, Pages and releases</h2>
+<p>Features for collecting documents, publishing on the web and sharing a fixed version.</p>
+<ol class="refs" start="25">
+<li id="ref-25"><h3><span class="first">Read first</span><a href="https://docs.github.com/en/communities/documenting-your-project-with-wikis/about-wikis">About wikis</a></h3>
+<p class="meta">GitHub Docs · English</p>
+<p><strong>Summary:</strong> Explains what a wiki is for, who can see it, who can edit it, and how search engines treat it.</p>
+<p><strong>Comment:</strong> Read this one first. A good way to think about it: the README is a short guide at the entrance, and the wiki holds the long explanations.</p></li>
+<li id="ref-26"><h3><a href="https://docs.github.com/en/communities/documenting-your-project-with-wikis/adding-or-editing-wiki-pages">Adding or editing wiki pages</a></h3>
+<p class="meta">GitHub Docs · English</p>
+<p><strong>Summary:</strong> How to add and edit pages on the web, and how to clone the wiki and edit it on your device.</p>
+<p><strong>Comment:</strong> It's easy to start with notes on the setting of the story or on who does what.</p></li>
+<li id="ref-27"><h3><span class="first">Read first</span><a href="https://docs.github.com/en/pages/quickstart">Quickstart for GitHub Pages</a></h3>
+<p class="meta">GitHub Docs · English</p>
+<p><strong>Summary:</strong> The steps for making a "username.github.io" repository and publishing your own website.</p>
+<p><strong>Comment:</strong> An introduction where you see results right away. On the free plan, you use it with a public repository. To make a site for each project, go on to the next document.</p></li>
+<li id="ref-28"><h3><span class="first">Read first</span><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">Configuring a publishing source for your GitHub Pages site</a></h3>
+<p class="meta">GitHub Docs · English</p>
+<p><strong>Summary:</strong> Sets which branch or folder to publish from, or publishing with GitHub Actions.</p>
+<p><strong>Comment:</strong> The main one for publishing the HTML of a project. Be sure to read the warning that the site is public even if the repository is private.</p></li>
+<li id="ref-29"><h3><a href="https://github.com/skills/github-pages">GitHub Pages (practice)</a></h3>
+<p class="meta">GitHub Skills · English</p>
+<p><strong>Summary:</strong> Practice where you turn Pages on and make a simple site with a blog in Jekyll. It's said to take less than an hour.</p>
+<p><strong>Comment:</strong> You go through making a whole site. If you only put up the HTML of a Scratch project, you don't have to know Jekyll.</p></li>
+<li id="ref-30"><h3><span class="first">Read first</span><a href="https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases">About releases</a></h3>
+<p class="meta">GitHub Docs · English</p>
+<p><strong>Summary:</strong> Explains how releases relate to Git tags, the ZIP of the source code that's added automatically, and the limits on files you attach.</p>
+<p><strong>Comment:</strong> It connects "mark the version you performed" in Unit 25 to how versions are shared.</p></li>
+<li id="ref-31"><h3><a href="https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository">Managing releases in a repository</a></h3>
+<p class="meta">GitHub Docs · English</p>
+<p><strong>Summary:</strong> The steps for choosing a tag, adding a title and description, and creating, editing and deleting a release.</p>
+<p><strong>Comment:</strong> Open this one when you really publish. For the steps to attach an SB3, read it together with <a href="https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/github/index.en.html#release">Feature guide 12.10</a>.</p></li>
+<li id="ref-32"><h3><a href="https://semver.org/">Semantic Versioning 2.0.0</a></h3>
+<p class="meta">semver.org · English</p>
+<p><strong>Summary:</strong> Rules for raising the three numbers of a version such as "1.2.3" according to the kind of change.</p>
+<p><strong>Comment:</strong> These are strict rules for software components. For projects, it's useful even if you only borrow the idea "fixes at the end, new features in the middle".</p></li>
+</ol>
+</section>
+<section id="ssh"><h2>4. Setting up SSH keys</h2>
+<p>Getting ready to connect safely from external Git to GitHub with a key.</p>
+<ol class="refs" start="33">
+<li id="ref-33"><h3><span class="first">Read first</span><a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent">Generating a new SSH key and adding it to the ssh-agent</a></h3>
+<p class="meta">GitHub Docs · English</p>
+<p><strong>Summary:</strong> The steps for making an Ed25519 key, giving it a passphrase and adding it to the ssh-agent. You can switch between Mac, Windows and Linux.</p>
+<p><strong>Comment:</strong> The first step. Choose the tab for your OS first. If you made a key before, check that you don't overwrite it.</p></li>
+<li id="ref-34"><h3><span class="first">Read first</span><a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account">Adding a new SSH key to your GitHub account</a></h3>
+<p class="meta">GitHub Docs · English</p>
+<p><strong>Summary:</strong> The steps for registering the public key you made with your GitHub account.</p>
+<p><strong>Comment:</strong> The second step. You register only the public key, which ends in ".pub". Never give the other one, the private key, to anyone, and never put it in a repository.</p></li>
+<li id="ref-35"><h3><span class="first">Read first</span><a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh/testing-your-ssh-connection">Testing your SSH connection</a></h3>
+<p class="meta">GitHub Docs · English</p>
+<p><strong>Summary:</strong> How to check the connection with <code>ssh -T git@github.com</code>, and what you see when it works.</p>
+<p><strong>Comment:</strong> The third step. When you're asked to confirm the first time, don't answer "yes" right away. Compare the fingerprint with the next list.</p></li>
+<li id="ref-36"><h3><a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints">GitHub's SSH key fingerprints</a></h3>
+<p class="meta">GitHub Docs · English</p>
+<p><strong>Summary:</strong> The official list of fingerprints for checking that you're connected to the real GitHub.</p>
+<p><strong>Comment:</strong> It's enough to open it when you test the connection. Check the fingerprint here, not in a copy on another site.</p></li>
+<li id="ref-37"><h3><a href="https://docs.github.com/en/authentication/troubleshooting-ssh">Troubleshooting SSH</a></h3>
+<p class="meta">GitHub Docs · English</p>
+<p><strong>Summary:</strong> Guides for each error, such as "Permission denied (publickey)" and "Key already in use".</p>
+<p><strong>Comment:</strong> You can look it up from the words of the error you see. Teachers may want to look through it before class.</p></li>
+<li id="ref-38"><h3><a href="https://git-scm.com/book/en/v2/GitHub-Account-Setup-and-Configuration">Pro Git: Account Setup and Configuration</a></h3>
+<p class="meta">Pro Git, 2nd edition · English</p>
+<p><strong>Summary:</strong> Explains everything from creating a GitHub account to registering an SSH public key as one continuous text.</p>
+<p><strong>Comment:</strong> An easy chapter to read for the overall flow. The screens and the kind of key (RSA in the example) are old, so follow GitHub Docs for the real steps.</p></li>
+</ol>
+</section>
+<section id="education"><h2>5. Applying for student benefits (GitHub Education)</h2>
+<p>What people often call a "student license" is a set of benefits you get when GitHub Education verifies that you're a student.</p>
+<ol class="refs" start="39">
+<li id="ref-39"><h3><span class="first">Read first</span><a href="https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student">Apply to GitHub Education as a student</a></h3>
+<p class="meta">GitHub Docs · English</p>
+<p><strong>Summary:</strong> Who is eligible (13 or older, enrolled in a course that grants a degree or diploma, and so on), the documents you can use, the requirements for school email, and the steps to apply.</p>
+<p><strong>Comment:</strong> A must-read if you apply. Before you open the application, get a dated proof of enrollment and your school email address ready.</p></li>
+<li id="ref-40"><h3><a href="https://docs.github.com/en/education/about-github-education/github-education-for-students/about-github-education-for-students">About GitHub Education for students</a></h3>
+<p class="meta">GitHub Docs · English</p>
+<p><strong>Summary:</strong> An overview of the benefits verified students can use, such as the Student Developer Pack, Copilot and Codespaces.</p>
+<p><strong>Comment:</strong> Helps you decide whether it's worth applying. You can make repositories and work together on the free plan, too, so you don't need to apply to take this course.</p></li>
+<li id="ref-41"><h3><a href="https://education.github.com/pack">GitHub Student Developer Pack</a></h3>
+<p class="meta">GitHub Education · English</p>
+<p><strong>Summary:</strong> The list of benefits available now, such as partner companies' tools and learning courses.</p>
+<p><strong>Comment:</strong> The benefits change, so check this official list rather than individual articles.</p></li>
+<li id="ref-42"><h3><span class="first">Read first</span><a href="https://docs.github.com/en/education/about-github-education/github-education-for-students/solving-problems-with-your-github-education-access">Solving problems with your GitHub Education access</a></h3>
+<p class="meta">GitHub Docs · English</p>
+<p><strong>Summary:</strong> The main reasons why an application isn't accepted, what to do about them, and how to apply again.</p>
+<p><strong>Comment:</strong> It lists reasons you can prevent: a blurry photo, a date that can't be read, an email that's already used, and so on. We recommend reading it before you apply.</p></li>
+<li id="ref-43"><h3><a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students">Access GitHub Copilot for free as a student</a></h3>
+<p class="meta">GitHub Docs · English</p>
+<p><strong>Summary:</strong> The steps for turning on the Copilot plan for students after you've been verified.</p>
+<p><strong>Comment:</strong> Being approved and turning it on are separate steps. If you only see paid options, it tells you not to buy, and to wait a few days.</p></li>
+<li id="ref-44"><h3><a href="https://docs.github.com/en/education/about-github-education/github-education-for-teachers/apply-to-github-education-as-a-teacher">Apply to GitHub Education as a teacher</a></h3>
+<p class="meta">GitHub Docs · English</p>
+<p><strong>Summary:</strong> The conditions and steps for educators, school staff and researchers.</p>
+<p><strong>Comment:</strong> For teachers who use it in class. The conditions differ from those for students.</p></li>
+</ol>
+</section>
+<section><h2>About this list</h2>
+<p>We wrote the summaries and comments for this course ourselves. No text or figures are copied from the linked pages. If you translate or share the material, check each site's terms of use.</p>
+</section>
+</article></main></body></html>

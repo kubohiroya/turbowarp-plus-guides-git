@@ -7,7 +7,7 @@ strings:
   - ja: 「星集め」の模擬練習です。実際のファイルや共有先は変わりません。
     en: This is mock practice with Star Collecting. Your real files and remotes don't change.
   - ja: <1>リモートGit・演習4〜6</1><2>学習の進み具合</2><3>学習成果レポート</3>
-    en: <1>Remote Git, exercises 4–6</1> <2>Your progress (in Japanese)</2> <3>Learning report (in Japanese)</3>
+    en: <1>Remote Git, exercises 4–6</1> <2>Your progress</2> <3>Learning report</3>
   - ja: 自由操作と総合演習
     en: Free practice and full exercises
   - ja: '<1>自由操作</1><2>結果を予想</2><3>総合演習</3>

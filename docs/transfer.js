@@ -67,7 +67,7 @@
             incoming=read(text);
             before=snapshot();
             refresh();
-            message(file.name+' の内容を確認してください。まだ取り込んでいません。');
+            message(`${file.name} の内容を確認してください。まだ取り込んでいません。`);
         }catch(e){
             if(token!==revision)return;
             cancel();

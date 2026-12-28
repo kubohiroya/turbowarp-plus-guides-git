@@ -1,0 +1,462 @@
+# 実習ガイドの英訳。タグは <1>…</1> の番号、値は {0} の印で表す。訳が足りないときと、使わなくなったときはビルドが止まります。
+strings:
+  - ja: 練習環境・受講経路・確認票｜プラとモコのGit講座
+    en: Practice setup, learning paths and checklist | Pura and Moko's Git Course
+  - ja: 練習環境・受講経路・確認票
+    en: Practice setup, learning paths and checklist
+  - ja: <1>単元別の練習と復習</1> · <2>練習の準備</2> · <3>第8〜12単元の履歴をグラフで練習</3> · <4>玉手箱の約束で素材・セリフ・レビューを練習</4> · <5>第17・20・23〜25単元のチーム制作を練習</5> · <6>学習の進み具合</6> · <7>星集めで保存・コミット・復元を練習</7> · <8>一人で試すレビュー</8> · <9>受講者の確認票</9> · <10>教員用評価表・実機の点検</10>
+    en: <1>Practice and review by unit</1> · <2>Getting ready to practice</2> · <3>Practice the history of Units 8–12 with a graph</3> · <4>Practice assets, lines and reviews with The Promise of the Tamatebako</4> · <5>Practice the team project of Units 17, 20 and 23–25</5> · <6>Your progress</6> · <7>Practice saving, committing and restoring with Star Collecting</7> · <8>Try a review alone</8> · <9>Checklist for learners</9> · <10>Rubric and device checks for teachers</10>
+  - ja: <1>講座の目次</1> · <2>補完学習ガイド</2>
+    en: <1>Course contents</1> · <2>Guide to further learning</2>
+  - ja: 受講前に確認すること
+    en: Check before you start
+  - ja: シミュレーターはいつ使う？
+    en: When do you use the simulator?
+  - ja: 保存先を間違えそうなとき、Git を使えない端末で学ぶとき、班の仲間がいないときに、操作の結果を先に確かめられます。全25単元で使えます。ブラウザーの JavaScript を有効にしてください。GitHub へのサインインは不要です。
+    en: You can see the result of a step in advance when you might save to the wrong place, when you learn on a device that can't use Git, or when your group isn't there. It works for all 25 units. Turn on JavaScript in your browser. You don't need to sign in to GitHub.
+  - ja: <1>第1単元の練習画面</1>を開き、画面上部の単元名を押して練習を選びます。左右の矢印で前後の単元に進めます。図解目次の「シミュレーター」からも直接開けます。
+    en: Open the <1>practice screen of Unit 1</1>, and press the unit name at the top of the screen to choose a practice. The left and right arrows go to the previous and next units. You can also open it straight from "Simulator" in the picture index.
+  - ja: プラとモコの会話では「練習 ↗」を押します。別のタブでその単元が開きます。会話のタブはそのまま残してください。「練習完了」が表示されたら元のタブに戻り、プラとモコの問いかけを読んでから続きを進めます。見つからないときは<1>学習の進み具合</1>で単元を選び、「模擬練習を開く」を押しましょう。
+    en: In the conversation of Pura and Moko, press "Practice ↗". The unit opens in another tab. Leave the conversation's tab open. When you see "Practice finished", go back to the first tab, read what Pura and Moko ask, and go on. If you can't find it, choose the unit in <1>Your progress</1> and press "Open the mock practice".
+  - ja: 結果を予想し、ボタンや図を操作して答え合わせをします。「この単元をやり直す」で最初から試せます。実際の作品や、単元一覧の完了マーク（✓）は変わりません。
+    en: Predict the result, then work the buttons and diagrams to check your answer. "Start this unit again" lets you try from the beginning. Your real project and the finished marks (✓) in the list of units don't change.
+  - ja: 「進捗と確認問題」で3問に挑戦しましょう。説明を読み返すときは「図解に戻る」か「会話と解説」を押します。元のタブで会話を続けることもできます。
+    en: Try the 3 questions in "Progress and quiz". To read the explanation again, press "Back to the pictures" or "Conversations and explanations". You can also go on with the conversation in the first tab.
+  - ja: 画面で試したことは、どこに残る？
+    en: Where does what you tried on the screen stay?
+  - ja: <1>シミュレーター</1>では、共有先（リモートリポジトリ）と仲間の手元の動きも一つのブラウザーで再現します。練習で保存や送信をしても、作品ファイルや本物の Git 履歴は作られず、仲間にも届きません。
+    en: The <1>simulator</1> also shows how the remote (remote repository) and your friend's copy move, all in one browser. Even if you save or push in the practice, no project files or real Git history are made, and nothing reaches your friends.
+  - ja: <1>ローカル Git</1>は、インターネットにつながなくても作品の履歴を実際に記録します。<2>第11単元のシミュレーター</2>での複製と、実習用 ZIP を展開して同じ端末の <3>shared.git</3> から本物の Git で複製する操作を区別しましょう。
+    en: <1>Local Git</1> really records the history of your project, even without the internet. Tell cloning in the <2>Unit 11 simulator</2> apart from unpacking the practice ZIP and cloning with real Git from <3>shared.git</3> on the same device.
+  - ja: <1>共同実習</1>では、許可された共有先に自分の記録を送り、仲間が取り込んで動作を確かめます。認証や実際の受け渡しはシミュレーターでは経験できません。
+    en: In <1>practice with the group</1>, you send your records to a remote you're allowed to use, and your friends merge them and check how they run. You can't experience signing in or a real handover in the simulator.
+  - ja: 最後まで進めると、このブラウザーの「模擬練習」に完了が記録されます。単元ごとに異なる課題を用意しています。模擬練習だけなら実技は未実施です。例えば第18単元の<1>セリフの変更と復元の練習</1>と<2>実ファイルの確認</2>は別々に記録します。
+    en: When you go to the end, "Mock practice" is recorded as finished in this browser. Each unit has a different task. If you've only done the mock practice, the real practice isn't done yet. For example, <1>practicing a change to a line and restoring it</1> and <2>checking the real files</2> in Unit 18 are recorded separately.
+  - ja: <1>前編ではGitHubアカウントやGitの予備知識は不要です。後編の実践にはGitHubアカウントと許可済みの練習先が必要です。</1> Scratchの基本操作（数値の変更、実行・停止、保存・読み込み）ができれば始められます。ファイルとフォルダの違い、Plus Editorの基本画面に慣れておくとスムーズです。
+    en: '<1>For Part 1, you don''t need a GitHub account or any knowledge of Git. To really do Part 2, you need a GitHub account and a practice repository you''re allowed to use.</1> You can start if you know the basics of Scratch: changing numbers, running and stopping, saving and loading. It goes smoothly if you know the difference between files and folders, and the basic screens of Plus Editor.'
+  - ja: 基本受講：インターネット接続、対応ブラウザーまたはDesktop、作品を保存できる領域。練習用SB3とZIPを使い、自分の大切な作品とは分けます。
+    en: 'Basic course: an internet connection, a supported browser or Desktop, and a place where you can save projects. Use the practice SB3 and ZIP, and keep them apart from the projects that matter to you.'
+  - ja: 第1〜7単元：GitHubへのサインイン不要。Git有効の作品フォルダを使います。端末の機能や学校の設定によって使えないときはシミュレーターと図解で学び、実技を未実施とします。
+    en: 'Units 1–7: no need to sign in to GitHub. You use a project folder with Git enabled. If you can''t use it because of your device or your school''s settings, learn with the simulator and the pictures, and record the real practice as not done.'
+  - ja: 第8〜10単元：分岐とローカルの統合・競合。外部Gitが必要となる実習は対応するPCで行うか、<1>グラフのシミュレーター</1>や紙上演習を選びます。CLIの知識は必須ではありません。
+    en: 'Units 8–10: branches, and local merges and conflicts. For practice that needs external Git, use a computer that supports it, or choose the <1>graph simulator</1> or the exercises on paper. You don''t have to know the command line.'
+  - ja: 第11〜12単元：外部Gitやローカル共有先でclone・同期を学べます。公開されたリポジトリの読取・取得には通常サインイン不要ですが、実際の送信は認証が必要です。
+    en: 'Units 11–12: you can learn cloning and syncing with external Git or a local remote. You usually don''t need to sign in to read or get a public repository, but you need to sign in to really push.'
+  - ja: 第13〜15単元：模擬PR、公開PRの読解、安全な公開判断はアカウント不要。実際のGitHubへの送信・PR・レビュー・公開は、利用条件を満たした本人のアカウントと許可済みの練習先、適切な権限が必要です。<1>GitHubの利用規約</1>や学校・家庭のルールを確認し、アカウントの作成を強制しません。
+    en: 'Units 13–15: the mock PR, reading a public PR, and deciding how to publish safely don''t need an account. To really push to GitHub, open a PR, review or publish, you need your own account that meets the terms of use, a practice repository you''re allowed to use, and the right permissions. Check the <1>GitHub Terms of Service</1> and the rules at school and at home. Nobody is made to create an account.'
+  - ja: Gitのコミットに使う作者名・メールはGitHubのログインとは別です。練習では架空の名前と example.invalid のアドレスを使用し、実際に共有する場合だけ公開される情報を確認します。
+    en: The author's name and email for Git commits are separate from your GitHub login. In practice, use a made-up name and an example.invalid address. Check what becomes public only when you really share.
+  - ja: 後編（11〜15単元）の必須条件と実習
+    en: What Part 2 (Units 11–15) requires, and its practice
+  - ja: 後編はGitHubを実際に使った共同制作を学ぶ講座です。<1>前編</1>の内容に加え、以下の準備を済ませてください。
+    en: Part 2 teaches working together with real GitHub. Besides what's in <1>Part 1</1>, get the following ready.
+  - ja: 本人のGitHubアカウント（有効なメールアドレス、認証手段、ログインできること）。GitHubの<1>利用規約</1>では13歳以上が必要で、居住国の条件や学校・家庭の規則も確認します。13歳未満は前編を受講し、後編の概念は教員が用意したローカル教材で学びます。アカウントの共有はしません。
+    en: Your own GitHub account (a working email address, a way to sign in, and being able to log in). GitHub's <1>Terms of Service</1> require you to be 13 or older. Also check the conditions in your country and the rules at school and at home. If you're under 13, take Part 1, and learn the ideas of Part 2 with local material your teacher prepared. Don't share accounts.
+  - ja: GitHubへの接続が使えるPlus Editor、またはGitHubのWeb画面と外部Gitを使えるPC。後編の認証・権限の設定を事前に確認します。実際の認証付きEditor操作は環境により異なり、対応しない場合はWeb＋外部Git経路を使います。
+    en: Plus Editor with a connection to GitHub, or a computer where you can use GitHub's web pages and external Git. Check the sign-in and permission settings for Part 2 in advance. Signing in from the editor differs by environment. If yours doesn't support it, use the web and external Git.
+  - ja: 教員・管理者が用意した使い捨ての練習リポジトリ。読み取り、作業ブランチへの書き込み、PR作成、レビュー、マージについて担当者ごとの権限を確認します。二人の独立したアカウントで協力し、実際の作品や秘密情報は使用しません。
+    en: A throwaway practice repository prepared by a teacher or administrator. Check each person's permission to read, write to the working branch, open PRs, review and merge. Work together with two separate accounts, and don't use real projects or secret information.
+  - ja: 単元
+    en: Unit
+  - ja: アカウントなしで可能な代替
+    en: What you can do without an account
+  - ja: アカウント・権限が必要な実技
+    en: Practice that needs an account and permission
+  - ja: 11 取得・複製
+    en: 11 Getting and cloning
+  - ja: ローカル共有先のclone。利用条件を満たす場合は公開リポジトリを読む・取得する。
+    en: Clone from a local remote. If you meet the terms of use, read and get a public repository.
+  - ja: 自分の練習リポジトリを用意する、非公開リポジトリへ接続する、認証・権限を確認する。
+    en: Get your own practice repository ready, connect to a private repository, and check signing in and permissions.
+  - ja: 12 同期
+    en: 12 Syncing
+  - ja: ローカルbareリポジトリでfetch/pull/pushを模擬する。
+    en: Simulate fetch, pull and push with a local bare repository.
+  - ja: GitHubの許可済みブランチにpushし、仲間がfetch・pullして作品を実行する。
+    en: Push to a branch you're allowed to use on GitHub, and have your friend fetch, pull and run the project.
+  - ja: 13 PRとレビュー
+    en: 13 PRs and reviews
+  - ja: 変更する枝と受け取る枝を選び、目的と確認手順を添えて提案する。
+    en: Choose the branch with the changes and the branch that receives them, and propose it with the purpose and the steps to check.
+  - ja: GitHubでPRを作る、別アカウントから実レビューを送信する、修正をpushする。
+    en: Open a PR on GitHub, send a real review from another account, and push a fix.
+  - ja: 14 統合
+    en: 14 Merging
+  - ja: 最新の検査・承認を照合して統合し、手元で試す。
+    en: Match the latest checks and approval, merge, and try it on your device.
+  - ja: 実PRのCIと最新差分を確認し、必要な承認・マージ権限を満たして統合する。
+    en: Check the CI and latest diff of a real PR, meet the required approvals and merge permission, and merge it.
+  - ja: 15 安全な公開
+    en: 15 Publishing safely
+  - ja: ダミー素材で公開前点検と公開可否を判断する。
+    en: Do the checks before publishing with made-up assets, and decide whether to publish.
+  - ja: 実際の公開・設定変更・送信を行う場合は所有者の許可と権限が必要。公開自体は必須ではない。
+    en: To really publish, change settings or push, you need the owner's OK and permission. You don't have to publish.
+  - ja: 実GitHubの実習順（後編の標準経路）
+    en: The order of practice on real GitHub (the standard path for Part 2)
+  - ja: 第11単元：教員が用意した星6個・間隔60の練習リポジトリのURLを確認し、本人のアカウントで接続する。各自が別の作業コピーを作り、開いた作品を確認する。<1>GitHubで共同作業する機能ガイド</1>。
+    en: 'Unit 11: Check the URL of the practice repository with 6 stars and gap 60 that your teacher prepared, and connect with your own account. Each person makes a separate working copy and checks the project that opens. <1>Feature guide to working together with GitHub</1>.'
+  - ja: 第12単元：作業用ブランチを作り、間隔の変更を保存・コミット・push。仲間がfetchして差分を確認し、同じブランチをpullして再読込・実行する。許可されていないmainには送信しない。
+    en: 'Unit 12: Make a working branch, save and commit a change to the gap, and push it. Your friend fetches it, checks the diff, pulls the same branch, reloads and runs it. Don''t push to main if you aren''t allowed to.'
+  - ja: 第13単元：作業ブランチからPRを作成し、差分・目的・検証結果を説明する。別アカウントのレビュアーがコメントを送り、修正・再レビューする。<1>公開された実例</1>を参考にする。
+    en: 'Unit 13: Open a PR from the working branch, and explain the diff, the purpose and what you checked. A reviewer on another account sends comments. Fix it and have it reviewed again. See the <1>public example</1>.'
+  - ja: 第14単元：最新の差分、CI、承認とマージ権限を確認し、許可された練習PRを統合する。両者がmainに切り替えてfetch・pullし、練習作品の表示を再確認する。
+    en: 'Unit 14: Check the latest diff, CI, approval and merge permission, and merge the practice PR you''re allowed to merge. Both switch to main, fetch and pull, and check again how the practice project looks.'
+  - ja: 第15単元：秘密情報、作者情報、素材の条件、公開範囲を確認し、公開の可否を判断する。公開が許可されない場合は送信や設定変更を行わない。
+    en: 'Unit 15: Check secret information, author information, the terms of the assets and who can see it, and decide whether to publish. If publishing isn''t allowed, don''t push or change settings.'
+  - ja: 前編の修了に後編のアカウント作成は必要ありません。後編を模擬経路だけで学んだ場合は、概念理解と実際のGitHub操作を分けて記録します。<1>後編の単元一覧</1>
+    en: You don't have to create the account for Part 2 to finish Part 1. If you learned Part 2 only with the simulated path, record understanding the ideas and really using GitHub separately. <1>List of units in Part 2</1>
+  - ja: <1>応用編（16〜25単元）</1>の準備
+    en: Getting ready for the <1>Advanced part (Units 16–25)</1>
+  - ja: <1>後編の受講条件</1>を確認し、本人のアカウントと許可された練習先を使います。紙芝居が初めてなら、<2>紙芝居制作講座</2>でセリフの変更と上演を試しましょう。
+    en: Check <1>what Part 2 requires</1>, and use your own account and a practice repository you're allowed to use. If kamishibai is new to you, try changing lines and performing in <2>the Kamishibai Course</2>.
+  - ja: 「玉手箱の約束」の開始版は先生から受け取ります。先生は<1>紙芝居作品テンプレート</1>で検査済みの版を確認し、Actions の成果物 <2>checked-lesson</2> にある <3>lesson.sb3</3> を使ってください。まだ成果物が用意されていない場合は、<4>開始版の台本</4>と<5>完成見本の台本</5>を比べます。台本だけでは絵や音を含めた上演はできません。練習先への書き込み・レビュー・公開の実機確認は進行中です。用意できない場合は、まず各単元の会話と図解を読み、確認問題に自分の言葉で答えましょう。
+    en: 'Get the starting version of "The Promise of the Tamatebako" from your teacher. Teachers: check the version that passed in the <1>kamishibai project template</1>, and use <3>lesson.sb3</3> in <2>checked-lesson</2>, the files made by Actions. If they aren''t ready yet, compare the <4>script of the starting version</4> and the <5>script of the finished sample</5>. The template and these scripts are in Japanese. The script alone can''t be performed with its pictures and sounds. Writing to the practice repository, reviewing and publishing are still being tested on real devices. If you can''t get it ready, first read the conversation and diagrams of each unit, and answer the questions in your own words.'
+  - ja: 途中参加の人と先生へ
+    en: For people joining partway, and for teachers
+  - ja: 始めたい単元の準備を確認し、単元番号を選んで会話と実習を開きましょう。班の準備が整うまでは、図解と確認問題に取り組めます。実際に操作したことは別に記録します。
+    en: Check what the unit you want to start with needs, choose its number, and open the conversation and the practice. Until your group is ready, you can work on the pictures and the questions. Record separately what you really did.
+  - ja: <1>第16単元</1>　開始版と完成見本を別々に開きます。上演できないときは、上の二つの台本で浜辺の場面を比べます。
+    en: '<1>Unit 16</1>: Open the starting version and the finished sample separately. If you can''t perform them, compare the beach scene in the two scripts above.'
+  - ja: <1>第17単元</1>　先生に、班で使える練習先と、誰が作品を見られる設定にするかを確認します。先生が用意した場合はそのURLを使います。
+    en: '<1>Unit 17</1>: Check with your teacher which practice repository the group may use, and who can see the project. If your teacher has made one, use its URL.'
+  - ja: <1>第18単元</1>　班の開始版を取得します。未保存の変更がないことを確認し、<2>lines</2> で乙姫のセリフを変えます。保存前後の変更一覧を比べ、<3>project.source.json</3> の台本と、自動更新されるバイト数・整合性情報を確認します。旧版の班で <4>.tw-plus/workspace.json</4> も表示されたら、それは手元の画面設定です。今回の記録から外しましょう。
+    en: '<1>Unit 18</1>: Get the group''s starting version. Make sure there are no unsaved changes, and change the Princess''s line on <2>lines</2>. Compare the list of changes before and after saving, and check the script in <3>project.source.json</3> and the byte count and integrity value that are updated automatically. If your group has an older version and <4>.tw-plus/workspace.json</4> shows up, too, that''s the screen settings of your device. Leave it out of this record.'
+  - ja: <1>第19単元</1>　第18単元の <2>lines</2> を使います。ここから始める人は開始版のコピーで背景と音を試せます。次に進む前に変更を記録します。
+    en: '<1>Unit 19</1>: Use <2>lines</2> from Unit 18. If you start here, you can try the backdrop and sound in a copy of the starting version. Record your changes before you go on.'
+  - ja: <1>第20単元</1>　班の <2>main</2> に戻り、浦島が箱を開ける結末を確認します。変更を相談するIssueを班で一つ作ります。
+    en: '<1>Unit 20</1>: Go back to the group''s <2>main</2>, and check the ending where Urashima opens the box. Make one issue for the group to talk over the change.'
+  - ja: <1>第21単元</1>　班のIssueで完成の条件を確認します。開始版の <2>main</2> から <3>ending-keep</3> を作ります。
+    en: '<1>Unit 21</1>: Check the conditions for finishing in the group''s issue. Make <3>ending-keep</3> from <2>main</2> with the starting version.'
+  - ja: <1>第22単元</1>　班の元の版 <2>main</2> と提案版 <3>ending-keep</3>、Issue番号を用意し、作者と確認役を決めます。
+    en: '<1>Unit 22</1>: Get the group''s original version <2>main</2>, the proposed version <3>ending-keep</3> and the issue number ready, and decide who''s the author and who checks.'
+  - ja: <1>第23単元</1>　統合前の同じコミットから <2>promise-a</2>、<3>promise-b</3> と練習用の統合先を用意します。班の <4>main</4> は使いません。
+    en: '<1>Unit 23</1>: From the same commit, before the merge, get <2>promise-a</2>, <3>promise-b</3> and a practice branch to merge into ready. Don''t use the group''s <4>main</4>.'
+  - ja: <1>第24単元</1>　検査が成功したコミットのIDを控えます。練習専用の枝で <2>Gong</2> を外し、失敗を確認したら同じファイルを元の位置に戻します。
+    en: '<1>Unit 24</1>: Write down the ID of a commit that passed the checks. Take out <2>Gong</2> on a branch just for practice, see it fail, and put the same file back where it was.'
+  - ja: <1>第25単元</1>　検査に合格した統合版を使い、責任者と素材の利用条件や公開範囲を確認します。許可がない場合は班内で確認し、公開を見送った理由を残します。
+    en: '<1>Unit 25</1>: Use the merged version that passed the checks, and check the terms of the assets and who can see it with the person in charge. If you don''t have permission, check it inside the group, and record why you decided not to publish.'
+  - ja: 講座用SB3でプラとモコの説明を読み、班で複製した作品フォルダを別に開きます。作業前に、送信先が自分たちの練習先か確かめましょう。
+    en: Read what Pura and Moko explain in the course SB3, and open the project folder your group copied separately. Before you work, check that it sends to your own practice repository.
+  - ja: 第18単元で編集するのは練習用の改作台本です。公式のMy-Urashima通常版SB3に入っているのはメニュー用の短い台本で、物語の本体は別にあります。セリフが見つからないときは開いた作品と台本を確認しましょう。
+    en: What you edit in Unit 18 is the script of the remake for practice. The official regular SB3 of My-Urashima holds a short script for the menu, and the story itself is somewhere else. If you can't find the lines, check the project and the script you opened.
+  - ja: 途中から始めるときは、指定された開始版を新しい作業場所に用意し、班の変更を残します。結末まで上演してから編集を始めます。
+    en: When you join partway, get the starting version you were given ready in a new place, and keep your group's changes. Perform it to the ending before you start editing.
+  - ja: 実習の記録
+    en: Practice records
+  - ja: 各単元で「開始版と終了版」「変えた場面と理由」「上演で確かめたこと」「次の人への申し送り」を残します。図解の読解・模擬演習と、自分で行った送信・レビュー・統合を分け、実技にはコミットやPRを添えましょう。
+    en: In each unit, record "the starting and the finished version", "the scene you changed and why", "what you checked in the performance" and "what the next person should know". Keep reading the pictures and mock practice apart from pushing, reviewing and merging you did yourself, and add commits and PRs to the real practice.
+  - ja: 公開は任意です。素材の利用条件や個人情報、公開範囲に不明点があるときは非公開のまま成果物を確認し、公開を見送った理由を記録します。
+    en: Publishing is optional. If anything is unclear about the terms of the assets, personal information or who can see it, check the files while they're private, and record why you decided not to publish.
+  - ja: 会話に戻って結果を振り返る
+    en: Go back to the conversation and look back on the result
+  - ja: <1>第1単元の会話</1>から「練習 ↗」を押し、Git を有効にしたコピーを開いて履歴を確かめます。途中で元の作品を開いたら、画面のヒントを読んでやり直しましょう。練習を終えると、元の会話に、どの作品を開いているかを振り返る問いが届きます。
+    en: In the <1>conversation of Unit 1</1>, press "Practice ↗", open a copy with Git enabled, and check its history. If you open the original project along the way, read the hint on the screen and try again. When you finish the practice, a question arrives in the first conversation about which project you have open.
+  - ja: 同じブラウザーで元のタブを開いたままにしてください。別の単元の完了や前回の記録では続きは届きません。新しいタブが開けない場合や通知が届かない場合も、会話の本文は読み進められます。
+    en: Keep the first tab open in the same browser. Finishing another unit, or a record from an earlier time, doesn't bring the next part. If a new tab can't open or nothing arrives, you can still go on reading the conversation.
+  - ja: <1>確認問題</1>で間違えたら、選んだ答えと解説を見比べます。「練習で確かめる」から同じ単元を試し、もう一度答えましょう。
+    en: If you get a <1>quiz</1> question wrong, compare the answer you chose with the explanation. Try the same unit from "Check it in the practice", and answer once more.
+  - ja: 一人で共有と共同制作を練習する
+    en: Practice sharing and working together alone
+  - ja: まず<1>リモートGitの予想問題（全6問）</1>で、どの場所の何が変わるか考えましょう。「予想して実行」を押したら、操作前と操作後を切り替えて、点線、太枠、星の数を比べます。予想問題で自由操作の記録は変わりません。
+    en: First, with the <1>prediction questions for remote Git (6 in all)</1>, think about what changes, and where. After you press "Predict and run", switch between before and after, and compare the dotted lines, the thick frames and the number of stars. The prediction questions don't change your records of "Try freely".
+  - ja: 自由操作・一人二役・総合演習では、送受信の向きと太枠の移動を追えます。「最初へ」で巻き戻し、「再生」で操作を順番に見直します。途中で止めて「一手戻す」「一手進む」やスライダーで比べましょう。「速さ」は3段階です。「動きを表示」を外すか端末の設定で動きを減らすと、図と説明だけで確認できます。
+    en: In "Try freely", two roles and the full exercises, you can follow the direction of pushes and pulls and how the thick frame moves. Rewind with "To the start", and go over the steps in order with "Play". Stop along the way and compare with "Undo one step", "Redo one step" or the slider. "Speed" has 3 levels. If you uncheck "Show the motion" or reduce motion on your device, you can check with the pictures and explanations alone.
+  - ja: 途中から別の操作をすると、その先の手順は置き換わります。送信を拒否されたときは元の手順に進めます。再生位置と続きの手順は学習記録の移行でも引き継げます。
+    en: If you do something else along the way, the steps after it are replaced. When a push is refused, you can go on to the original steps. Your place in the replay and the steps after it are carried over when you move your learning records, too.
+  - ja: 手順を消さずに確かめたいときは「振り返る」を押します。編集を止めて最初から読み取り専用で再生できます。「練習に戻る」を押すと、振り返る前の手順と、その先の記録に戻ります。
+    en: To check without erasing steps, press "Look back". Editing stops, and you can replay from the start, read only. Press "Back to the practice" to return to the steps from before, and to the records after them.
+  - ja: このシミュレーターでは、プラの手元・共有先・モコの手元を同じブラウザーに用意します。送信に失敗する理由を試したいときや、相手の画面で何が変わるか知りたいときに使いましょう。実際の GitHub に作品は届きません。
+    en: This simulator puts Pura's copy, the remote and Moko's copy in the same browser. Use it when you want to try why a push fails, or to know what changes on the other person's screen. No project reaches the real GitHub.
+  - ja: <1>リモートGitの自由操作</1>で、プラの星を8個に変え、「コミット」を押します。手元にだけ C ができましたか？
+    en: In <1>trying remote Git freely</1>, change Pura's stars to 8 and press "Commit". Is there a C only in that copy?
+  - ja: 「push」で共有先にも C を送ります。「モコに交代」を押して、モコの main がまだ B を指していることを確かめます。
+    en: Send C to the remote, too, with "push". Press "Switch to Moko", and check that Moko's main still points to B.
+  - ja: 「fetch」で共有先の情報を取得します。モコの origin/main は C、手元の main は B のままです。「pull」で取り込むと、手元の星も8個になります。
+    en: Get the information from the remote with "fetch". Moko's origin/main is at C, and Moko's own main is still at B. When you merge it with "pull", that copy has 8 stars, too.
+  - ja: <1>一人二役</1>では、プラが試作の枝 stars を push し、変更を提案します。モコが修正を依頼したらプラに交代し、直した版をコミットして送ります。モコが再確認して統合したら、二人の main を更新しましょう。プラは先に「main に戻る」を押します。
+    en: In <1>two roles</1>, Pura pushes the trial branch stars and proposes the change. When Moko asks for a fix, switch to Pura, and commit and send the fixed version. When Moko has checked again and merged, update main in both copies. For Pura, press "Back to main" first.
+  - ja: 一人二役でも競合を起こしてみよう
+    en: Make a conflict happen while two roles
+  - ja: モコが星8個の修正版を承認したら、まだ「main に統合」は押しません。モコの main で星を9個にして、コミットしてから push します。
+    en: When Moko has approved the fixed version with 8 stars, don't press "Merge into main" yet. On Moko's main, change it to 9 stars, commit, and push.
+  - ja: プラに交代し、stars で pull します。同じ項目を二人が違う値に変えたので、どちらを残すか聞かれます。星8個を選び、「選んだ内容で統合」を押して push しましょう。
+    en: Switch to Pura, and pull on stars. Two people changed the same item to different values, so you're asked which one to keep. Choose 8 stars, press "Merge with these choices", and push.
+  - ja: 承認したときと内容が変わったので、モコに戻ってもう一度確認し、承認してから統合します。二人の main をそれぞれ pull して、最後に星の数を比べましょう。
+    en: It's different now from when it was approved, so go back to Moko, check once more, approve, and then merge. Pull main in both copies, and compare the number of stars at the end.
+  - ja: 共有の総合演習は、4 <1>誤送信</1>、5 <2>取り込み忘れ</2>、6 <3>公開版の復旧</3>です。どの記録を残すか考え、最後に「結果を判定」を押します。「一手戻す」は練習全体の操作を戻します。実際に送った記録はこのボタンでは取り消せません。
+    en: The full exercises for sharing are 4 <1>Wrong push</1>, 5 <2>Forgot to pull</2> and 6 <3>Fix the published version</3>. Think about which records to keep, and press "Check the result" at the end. "Undo one step" undoes a step of the whole practice. It can't take back records you've really sent.
+  - ja: 別の端末で続きを学ぶ
+    en: Go on learning on another device
+  - ja: 今の端末で<1>学習記録の移行</1>を開き、JSON を保存します。新しい端末でも同じページを開き、保存したファイルを選びます。表で件数を比べ、置き換えてよければチェックして「取り込む」を押します。
+    en: Open <1>Moving learning records</1> on the old device and save the JSON. Open the same page on the new device, and choose the file you saved. Compare the numbers in the table, and if it's OK to replace them, check the box and press "Replace".
+  - ja: 二つの記録は合算されません。新しい端末にも記録がある場合は、先にその記録も保存しましょう。取り込み後はページを離れたり記録が変わったりするまで元に戻せます。実際の作品やリポジトリは別に移します。
+    en: The two records aren't added together. If the new device has records, too, save them first. After replacing, you can undo it until you leave the page or the records change. Move your real projects and repositories separately.
+  - ja: 手順を離れて試す
+    en: Try it without following the steps
+  - ja: 最初に<1>操作結果を予想する6問</1>で、操作後の作品や枝を想像します。答えを選んで「予想して実行」を押し、操作前後を切り替えて星とグラフを見比べましょう。間違えた問題は「もう一度考える」でやり直せます。
+    en: First, with <1>6 questions where you predict the result</1>, imagine the project and the branches after the step. Choose an answer and press "Predict and run", then switch between before and after, and compare the stars and the graph. You can try a question you got wrong again with "Think again".
+  - ja: <1>Git履歴の自由操作</1>で二つの枝の丸を選び、星の数と間隔を比べよう。片方の枝に変更を記録すると、もう一方の星も変わるかな？　予想してから枝を切り替えてみよう。
+    en: In <1>trying Git history freely</1>, choose the circles of two branches, and compare the number of stars and the gap. When you record a change on one branch, do the stars on the other change, too? Predict, then switch branches.
+  - ja: HEAD は作業中の枝を示します。統合ではその枝が変更を受け取ります。共通の版から同じ項目を異なる値に変えると競合します。復元すると、過去の内容を現在の枝に新しく記録します。実際の作品やリモートリポジトリに影響はありません。
+    en: HEAD shows the branch you're working on. In a merge, that branch receives the changes. If the same item is changed to different values from a shared version, there's a conflict. When you restore, the earlier content is recorded anew on the current branch. Your real project and the remote repository aren't affected.
+  - ja: 星を9個に変更し、コミットしてみよう。「最初へ」で巻き戻し、「再生」で星が増える瞬間とグラフに記録が増える瞬間を確かめます。再生中は一時停止できます。バーで前の手順を選び、別の操作をすると、その先の手順は置き換わります。練習ごとに直近60手を残します。
+    en: Change it to 9 stars and commit. Rewind with "To the start", and use "Play" to see the moment the stars increase and the moment a record is added to the graph. You can pause while it plays. If you choose an earlier step on the bar and do something else, the steps after it are replaced. Each practice keeps the latest 60 steps.
+  - ja: 巻き戻しは練習の時間を戻す操作です。「この版の内容を復元」は履歴を残したまま新しい記録を加えます。<1>枝を間違えた</1>、<2>余計な変更</2>、<3>一部だけ復旧</3>で、何を残すか考えて直し、「結果を判定」を押しましょう。
+    en: Rewinding turns back the time of the practice. "Restore the content of this version" keeps the history and adds a new record. In <1>Wrong branch</1>, <2>Extra change</2> and <3>Recover one part</3>, think about what to keep, fix it, and press "Check the result".
+  - ja: 手元の総合演習は <1>試作</1>、<2>統合</2>、<3>復旧</3> の3課題です。ゴールを読んで自分で手順を考え、「結果を判定」で確かめましょう。手元の実験室では、再読み込み後も保存済みの手順を再生できます。
+    en: The local full exercises are <1>Trial</1>, <2>Merge</2> and <3>Recovery</3>. Read the goal, work out the steps yourself, and check with "Check the result". In the local lab, you can replay your saved steps even after reloading.
+  - ja: <1>次のおすすめ</1>は誤答の多い単元、復習印、未回答、未完了の模擬練習の順で案内します。<2>学習成果レポート</2>はブラウザー内の記録をまとめます。提出前にファイルの内容を確認してください。
+    en: '<1>Suggested next</1> guides you in this order: units with many wrong answers, review marks, unanswered questions, and mock practice you haven''t finished. The <2>Learning report</2> puts together the records in your browser. Check what''s in the file before you hand it in.'
+  - ja: 単元別の練習と復習
+    en: Practice and review by unit
+  - ja: どの練習も、前の単元の記録やGitHubアカウントがなくても始められます。練習前に結果を予想し、練習後に「何が変わって、何が残ったか」を自分の言葉で説明してみましょう。
+    en: You can start any practice without records from earlier units or a GitHub account. Predict the result before you practice, and explain "what changed and what stayed" in your own words afterwards.
+  - ja: 前編　10単元
+    en: 'Part 1: 10 units'
+  - ja: <1>1　練習用コピーを開き、履歴を調べる</1>　<2>確認問題</2>
+    en: <1>1 Open a practice copy and look at its history</1> <2>Quiz</2>
+  - ja: <1>2　コピー保存と上書きを比べる</1>　<2>確認問題</2>
+    en: <1>2 Compare saving a copy and overwriting</1> <2>Quiz</2>
+  - ja: <1>3　星の個数と間隔の差分を読む</1>　<2>確認問題</2>
+    en: <1>3 Read the diff of the number of stars and the gap</1> <2>Quiz</2>
+  - ja: <1>4　変更の理由を添えて記録する</1>　<2>確認問題</2>
+    en: <1>4 Record a change with its reason</1> <2>Quiz</2>
+  - ja: <1>5　過去のコードを読み比べる</1>　<2>確認問題</2>
+    en: <1>5 Read and compare earlier code</1> <2>Quiz</2>
+  - ja: <1>6　別プレイヤーで試してから復元する</1>　<2>確認問題</2>
+    en: <1>6 Try it in a separate player, then restore</1> <2>Quiz</2>
+  - ja: <1>7　元の作品を守ってコピーで復旧する</1>　<2>確認問題</2>
+    en: <1>7 Keep the original project safe and recover in a copy</1> <2>Quiz</2>
+  - ja: <1>8　試作の枝を作りHEADを追う</1>　<2>確認問題</2>
+    en: <1>8 Make a trial branch and follow HEAD</1> <2>Quiz</2>
+  - ja: <1>9　早送りと二つの親を比べる</1>　<2>確認問題</2>
+    en: <1>9 Compare a fast-forward and two parents</1> <2>Quiz</2>
+  - ja: <1>10　競合を中止し、合意した数で解決する</1>　<2>確認問題</2>
+    en: <1>10 Cancel a conflict, then resolve it with a number you agree on</1> <2>Quiz</2>
+  - ja: 後編　5単元
+    en: 'Part 2: 5 units'
+  - ja: <1>11　履歴ごと複製する</1>　<2>確認問題</2>
+    en: <1>11 Clone it with its history</1> <2>Quiz</2>
+  - ja: <1>12　送信・取得・取り込みを試す</1>　<2>確認問題</2>
+    en: <1>12 Try pushing, fetching and merging</1> <2>Quiz</2>
+  - ja: <1>13　星を増やすPRを組み立てる</1>　<2>確認問題</2>
+    en: <1>13 Put together a PR that adds stars</1> <2>Quiz</2>
+  - ja: <1>14　検査と承認を照合し本編を更新する</1>　<2>確認問題</2>
+    en: <1>14 Match the checks and approval, and update the main line</1> <2>Quiz</2>
+  - ja: <1>15　公開前の履歴と利用条件を点検する</1>　<2>確認問題</2>
+    en: <1>15 Check the history and terms of use before publishing</1> <2>Quiz</2>
+  - ja: 応用編　10単元
+    en: 'Advanced: 10 units'
+  - ja: <1>16　開始版と完成見本を上演する</1>　<2>確認問題</2>
+    en: <1>16 Perform the starting version and the finished sample</1> <2>Quiz</2>
+  - ja: <1>17　班のリポジトリを複製する</1>　<2>確認問題</2>
+    en: <1>17 Clone the group's repository</1> <2>Quiz</2>
+  - ja: <1>18　乙姫の一言を記録して戻す</1>　<2>確認問題</2>
+    en: <1>18 Record a change to the Princess's line and go back</1> <2>Quiz</2>
+  - ja: <1>19　背景と効果音を一つずつ替える</1>　<2>確認問題</2>
+    en: <1>19 Change the backdrop and the sound one at a time</1> <2>Quiz</2>
+  - ja: <1>20　相談をIssueにして分担する</1>　<2>確認問題</2>
+    en: <1>20 Turn what you discussed into issues and share them out</1> <2>Quiz</2>
+  - ja: <1>21　枝を使って別の結末を作る</1>　<2>確認問題</2>
+    en: <1>21 Make another ending with a branch</1> <2>Quiz</2>
+  - ja: <1>22　レビューで指摘し、修正版を再確認する</1>　<2>確認問題</2>
+    en: <1>22 Comment in a review, and check the fixed version again</1> <2>Quiz</2>
+  - ja: <1>23　二つのセリフの競合を解消する</1>　<2>確認問題</2>
+    en: <1>23 Resolve a conflict between two lines</1> <2>Quiz</2>
+  - ja: <1>24　検査ログを読み、素材を直して再検査する</1>　<2>確認問題</2>
+    en: <1>24 Read the check log, fix the asset and check again</1> <2>Quiz</2>
+  - ja: <1>25　配布範囲を選び、以前の版に復帰する</1>　<2>確認問題</2>
+    en: <1>25 Choose who gets it, and go back to an earlier version</1> <2>Quiz</2>
+  - ja: 各単元に確認問題が3問あります。<1>学習の進み具合</1>で「誤答を解き直す」を押すと、間違えた問題から再開できます。後でもう一度試したい単元は「復習に追加」に印を付けます。自分で付けた印は正解後も残ります。
+    en: Each unit has 3 questions. In <1>Your progress</1>, press "Answer the ones you got wrong again" to start again from the questions you missed. Mark units you want to try again later with "Add to review". A mark you added yourself stays even after you answer correctly.
+  - ja: 模擬練習では手元のファイルや共有先は変わりません。実機で試せなかった場合は実操作の欄を空けておきます。
+    en: Mock practice doesn't change files on your device or the remote. If you couldn't try it on a real device, leave the real practice column empty.
+  - ja: 練習の準備
+    en: Getting ready to practice
+  - ja: <1>第1単元はGitの準備から。</1> <2>星集めの練習SB3</2>（星5個・間隔60、履歴なし）をダウンロードするか、<3>Plus Editorで開く</3>。
+    en: <1>In Unit 1, you start by getting Git ready.</1> Download the <2>Star Collecting practice SB3</2> (5 stars, gap 60, no history) or <3>open it in Plus Editor</3>.
+  - ja: 練習作品の「ファイル」→「プロジェクトのコピーを保存…」を選びます。講座のタブはそのまま残します。
+    en: In the practice project, choose "File" → "Save a Copy of the Project…". Leave the lesson's tab as it is.
+  - ja: 「ブラウザー内のプロジェクトフォルダ（Git 有効化）」を選び、「ブラウザー内に保存…」を押します。対応端末ではデバイス内のフォルダ（Git 有効化）も選べます。
+    en: Choose "Project folder in this browser (Git enabled)" and press "Save in This Browser…". On devices that support it, you can also choose a folder on the device (Git enabled).
+  - ja: 保存後に<1>「保存したコピーを開く」</1>を選びます。元の作品に未保存の変更があるときは、新しいタブにコピーが開きます。
+    en: After saving, choose <1>"Open the saved copy"</1>. If the original project has unsaved changes, the copy opens in a new tab.
+  - ja: コピーの「ローカル Git」→「Git 履歴」で、コミットがまだないことを確認します。第2単元で最初のコミットを作ります。
+    en: In the copy, open "Local Git" → "Git history" and check that there are no commits yet. You make the first commit in Unit 2.
+  - ja: 「元のプロジェクトで続ける」を選んだり、確認画面を閉じたりしたときもコピーは残ります。「ファイル」から保存したフォルダを開いてください。
+    en: The copy stays even if you choose to go on with the original project or close the confirmation. Open the saved folder from "File".
+  - ja: 第2〜5単元は自分の練習履歴を引き継げます。第6単元で過去版を実行・復元し、第7単元では独立したクリーンな練習コピーで安全な回復を学びます。
+    en: In Units 2–5, you can carry on with your own practice history. In Unit 6, you run and restore an earlier version, and in Unit 7, you learn to recover safely in a separate, clean practice copy.
+  - ja: <1>練習用リポジトリZIP</1>を空の場所に展開します。隠しフォルダ .git を残し、自分の作品ではなく使い捨ての練習フォルダを開きます。単元ごとに独立したフォルダを選べます。
+    en: Unpack the <1>practice repositories ZIP</1> in an empty place. Keep the hidden .git folder, and open a throwaway practice folder, not your own project. You can choose a separate folder for each unit.
+  - ja: 操作の詳しい手順は<1>練習手順とフォルダ対応表</1>。実際の操作ができない場合はシミュレーターや図解を使い、実技は「未実施」と記録します。
+    en: For the detailed steps, see <1>the practice steps and which folder to use</1>. If you can't really do it, use the simulator and the pictures, and record the real practice as "not done".
+  - ja: 環境
+    en: Environment
+  - ja: できること
+    en: What you can do
+  - ja: 注意
+    en: Notes
+  - ja: 公開Web版（認証なし）
+    en: Public web version (no sign-in)
+  - ja: 会話、図解、SB3実行。フォルダアクセスに対応するブラウザーではローカル履歴の閲覧・記録・復元。
+    en: Conversations, diagrams and running SB3s. In browsers that support folder access, viewing, recording and restoring local history.
+  - ja: 端末・ブラウザーの権限に依存。GitHubへの書き込みは行わない。
+    en: Depends on the permissions of the device and browser. Doesn't write to GitHub.
+  - ja: 認証付きWeb版／対応Desktop版
+    en: Web version with sign-in / supported Desktop version
+  - ja: 対応機能と権限の範囲でローカル操作・共有リポジトリの取得、送信、PR。
+    en: 'Within the supported features and permissions: local work, getting from and pushing to shared repositories, and PRs.'
+  - ja: 対象リポジトリと権限を確認。許可済みの練習先のみ使用。画面が違えば機能ガイドを確認。
+    en: Check the repository and your permissions. Use only a practice repository you're allowed to use. If the screen is different, see the feature guide.
+  - ja: 外部Git（CLI）
+    en: External Git (command line)
+  - ja: 作業ツリー、index、commit、branch、merge、fetch等を使った実習。
+    en: Practice with the working tree, index, commit, branch, merge, fetch and so on.
+  - ja: Plus Editorの選択コミットUIとindexは同じ操作ではない。作品の再読込と内容・素材の確認を別途行う。
+    en: Choosing files to commit in Plus Editor isn't the same as the index. Reload the project and check its content and assets separately.
+  - ja: 第13・14単元：模擬PRとレビュー・CI
+    en: 'Units 13 and 14: mock PR, review and CI'
+  - ja: <1>第13単元でPRを作る</1> → <2>第14単元で検査・承認を見て取り込む</2>。<3>第22単元</3>では確認役と作者を交代し、修正版を上演します。
+    en: <1>Make a PR in Unit 13</1> → <2>look at the checks and approval and merge in Unit 14</2>. In <3>Unit 22</3>, you take turns as the reviewer and the author, and perform the fixed version.
+  - ja: 以下はアカウント不要の紙上演習です。実際のGitHubには送信しません。二人で作者とレビュアーを交代し、回答を確認票に記録します。一人なら、応用編の<1>玉手箱で試す Issue・PR・レビュー</1>で役を交代して練習できます。
+    en: The following is an exercise on paper that doesn't need an account. Nothing is sent to the real GitHub. Two people take turns as the author and the reviewer, and write their answers on the checklist. If you're alone, you can practice by switching roles in <1>Issues, PRs and reviews with the tamatebako</1> in the Advanced part.
+  - ja: 課題：星6個の重なりを減らそう
+    en: 'Task: make 6 stars overlap less'
+  - ja: Issue：星の間隔を見直す。画面からはみ出さず、6個すべて表示すること。base は main（B）、head は experiment。
+    en: 'Issue: look again at the gap between the stars. All 6 are shown, without going off the screen. base is main (B), and head is experiment.'
+  - ja: 提案の版
+    en: Proposed version
+  - ja: ブロック設定の差分
+    en: Diff of the block settings
+  - ja: 模擬検査・観察
+    en: Mock checks and what was seen
+  - ja: 提案D
+    en: Proposal D
+  - ja: 個数 6 → 6、間隔 60 → 80
+    en: Count 6 → 6, gap 60 → 80
+  - ja: 個数の検査は成功、画面内の検査は失敗（右端がはみ出す）
+    en: The count check passed. The on-screen check failed (it goes off the right edge)
+  - ja: 修正D2
+    en: Fix D2
+  - ja: 個数 6 → 6、間隔 60 → 50
+    en: Count 6 → 6, gap 60 → 50
+  - ja: 両検査成功。6個表示を確認。遊びやすさは要レビュー
+    en: Both checks passed. 6 are shown. How easy it is to play still needs a review
+  - ja: 検査なしの例
+    en: An example without checks
+  - ja: 同じD2
+    en: The same D2
+  - ja: CI未設定。合格を意味しない
+    en: No CI set up. That doesn't mean it passed
+  - ja: 作者：目的・変更・検証方法・結果をPR説明として書く。
+    en: 'Author: write the purpose, the change, how you checked it and the result as the PR''s description.'
+  - ja: レビュアー：Dを取り込めるか判断し、具体的な質問や修正提案を書く。
+    en: 'Reviewer: decide whether D can be merged, and write a specific question or suggestion.'
+  - ja: 作者：D2へ修正した理由を説明する。レビュアー：最新の差分と検査を再確認する。
+    en: 'Author: explain why you changed it to D2. Reviewer: check the latest diff and checks again.'
+  - ja: 統合担当：実際なら必要な承認・検査・権限を確かめ、mainに取り込む。両者の手元はfetch・pullまで古いことを図にする。
+    en: 'Person who merges: for real, check the required approvals, checks and permissions, and merge into main. Draw a diagram showing that both copies are old until they fetch and pull.'
+  - ja: 判断例を見る
+    en: See how you might decide
+  - ja: Dは画面内の検査が失敗したので取り込まない。D2は検査に加え実際の表示・遊びやすさを確認して判断する。CI未設定なら必要な検査を教員・管理者と相談する。通常のマージとスカッシュの履歴は異なる。どちらでも、統合後の共有先mainと各自の手元のmainを区別する。
+    en: D isn't merged, because the on-screen check failed. For D2, besides the checks, look at how it's really shown and how easy it is to play, then decide. If CI isn't set up, talk to your teacher or administrator about the checks you need. A regular merge and a squash leave different histories. With either, tell main on the remote apart from main in each copy after the merge.
+  - ja: 表の検査結果は演習用の架空の結果であり、実際のCI結果ではありません。実PRや実際のレビュー・CI・マージは利用許可のある練習先で行い、ここでは実技未実施として記録します。
+    en: The check results in the table are made up for the exercise. They aren't real CI results. Do real PRs, reviews, CI and merges in a practice repository you're allowed to use. Here, record the real practice as not done.
+  - ja: 第13・14単元：実際のPRとCIを読む
+    en: 'Units 13 and 14: read a real PR and its CI'
+  - ja: '閲覧専用の実例：<1>練習PR #1（星の間隔の変更）</1>。模擬演習とは別の例です。GitHubアカウントを作成せずに公開情報を読む経路として利用できます。このリポジトリへの書き込みは管理者の許可を得た場合に限定してください。'
+    en: 'A real example, for reading only: <1>practice PR #1 (a change to the star gap)</1>. It''s a different example from the mock exercise, and it''s in Japanese. You can use it to read public information without creating a GitHub account. Write to this repository only with the administrator''s permission.'
+  - ja: PRのbase（main）とhead（lesson-13/adjust-star-spacing）、目的を確認します。
+    en: Check the PR's base (main), head (lesson-13/adjust-star-spacing) and purpose.
+  - ja: <1>最初のCI失敗</1>：間隔が60から0に変わり、設定範囲20〜100を外れています。なぜ失敗なのか、レビューコメントと差分から説明します。
+    en: '<1>The first CI failure</1>: the gap changed from 60 to 0, which is outside the set range of 20–100. Explain why it failed, from the review comments and the diff.'
+  - ja: 追加コミットを確認し、最終差分が60→50であること、<1>再検査の成功</1>を確認します。CIは個数・間隔・素材ファイルを検査しますが、画面表示や遊びやすさの全てを保証しません。
+    en: Check the added commit. See that the final diff is 60→50 and that <1>the new check passed</1>. CI checks the count, the gap and the asset files, but it doesn't guarantee everything about how it looks or how easy it is to play.
+  - ja: 統合後のmainを調べ、手元のmainが自動的には更新されない理由と、fetch・pull・作品の再読込が必要なことを説明します。
+    en: Look at main after the merge, and explain why main in your copy isn't updated automatically, and why you need to fetch, pull and reload the project.
+  - ja: この実例のコメントは同一の管理アカウントが作者役とレビュアー役を模擬したものです。第三者の承認を意味しません。実際の演習では、学校等の規則に従って用意した各自の使い捨てリポジトリで操作し、作者とレビュアーが交代します。実例の閲覧だけなら実技は未実施と記録してください。
+    en: The comments in this example were made by one administrator account that played both the author and the reviewer. They don't mean that a third person approved it. In real practice, follow the rules of your school and so on, use throwaway repositories you've each prepared, and take turns as the author and the reviewer. If you only read the example, record the real practice as not done.
+  - ja: 時間が限られている場合：旧6単元に対応する短縮経路
+    en: 'If you''re short of time: a shorter path that matches the old 6 units'
+  - ja: 以前の6単元のIDを維持しています。初めての人は第1単元を先に読み、以下の6単元を選択してください。分岐・統合・共有を実際に行う際は、それぞれの前提単元も補ってください。
+    en: The IDs of the earlier 6 units are kept. If you're new, read Unit 1 first, then choose the 6 units below. If you're going to really branch, merge and share, also do the units each one builds on.
+  - ja: <1>保存とコミットはどう違う？（旧 snapshot）</1>／前提：1
+    en: '<1>How are saving and committing different? (formerly snapshot)</1> / builds on: 1'
+  - ja: 何が変わったのかな？（旧 diff）
+    en: What changed? (formerly diff)
+  - ja: 意味のある記録を残そう（旧 stage）
+    en: Leave records that mean something (formerly stage)
+  - ja: 作品の未来を枝分かれさせよう（旧 branch）
+    en: Branch your project's future (formerly branch)
+  - ja: <1>二つの未来を一つにしよう（旧 merge）</1>／競合は10
+    en: <1>Join two futures into one (formerly merge)</1> / conflicts are in 10
+  - ja: <1>仲間に変更を届けよう（旧 remote）</1>／前提：11、PRは13・14、安全な公開は15
+    en: '<1>Get your changes to a friend (formerly remote)</1> / builds on: 11. PRs are in 13 and 14, and publishing safely is in 15'
+  - ja: 旧6単元のSB3・会話JSONのURLは現在も同じIDで利用できます。旧番号付き章アンカーは新しい順番です。
+    en: You can still use the SB3 and conversation JSON URLs of the old 6 units with the same IDs. The old numbered chapter anchors follow the new order.
+  - ja: 実技と理解の確認票
+    en: Checklist for practice and understanding
+  - ja: 単元ごとに記入・印刷して使用します。会話を最後まで読んだだけでは実技完了としません。記録はこのページに送信されません。
+    en: Fill it in and print it for each unit. Reading the conversation to the end doesn't count as finishing the real practice. What you write isn't sent to this page.
+  - ja: 単元番号・所要時間<1/>
+    en: Unit number, time taken<1/>
+  - ja: 単元番号・所要時間
+    en: Unit number, time taken
+  - ja: 実施環境（Web／Desktop／外部Git／図解・模擬）、途中開始・連続受講、ヒント回数<1/>
+    en: Environment (web / Desktop / external Git / pictures or simulator), joined partway or in order, number of hints<1/>
+  - ja: 操作前の予想（作品の値、履歴、現在の位置）<1/>
+    en: What you predicted (the project's values, the history, where you are now)<1/>
+  - ja: 実技結果：
+    en: 'Result of the real practice:'
+  - ja: 成功
+    en: Worked
+  - ja: 失敗・中断
+    en: Failed or stopped
+  - ja: 未実施（図解・模擬のみ）
+    en: Not done (pictures or simulator only)
+  - ja: 観察した証拠（値、コミット・親、作業状態、エラーなど。個人情報や秘密を書かない）<1/>
+    en: Evidence you saw (values, commits and parents, working state, errors and so on. Don't write personal information or secrets)<1/>
+  - ja: 予想と違った点、理由、次の応用<1/>
+    en: What differed from your prediction, why, and what you'd try next<1/>
+  - ja: 採点基準（各0～2点、全項目を評価した場合は計8点）
+    en: Scoring (0–2 points each, 8 in all when every item is scored)
+  - ja: 予想：0 不明、1 一部正しい、2 操作後の状態を具体的に予測。
+    en: 'Prediction: 0 unknown, 1 partly right, 2 predicted the state after the step in detail.'
+  - ja: 実技：0 実施したが失敗、1 一部成功、2 期待状態を証拠で確認。未実施は「―」（評価なし）として記録し、失敗と区別。
+    en: 'Real practice: 0 tried but failed, 1 partly worked, 2 confirmed the expected state with evidence. If it wasn''t done, record "―" (no score), and keep it apart from a failure.'
+  - ja: 説明：0 不明、1 結果のみ、2 仕組みと理由を説明。
+    en: 'Explanation: 0 unknown, 1 the result only, 2 explained how it works and why.'
+  - ja: 応用：0 不明、1 ヒント付き、2 別の状態でも自分で判断。
+    en: 'Using it: 0 unknown, 1 with hints, 2 decided on your own in a different situation, too.'
+  - ja: 未評価の項目があれば合計点を算出せず、各項目の評価と実技結果を記録します。
+    en: If any item isn't scored, don't add up a total. Record each item's score and the result of the real practice.
+  - ja: 確認票を印刷
+    en: Print the checklist
+  - ja: 操作の対応
+    en: Which steps match
+  - ja: Plus Editorで学ぶ概念
+    en: Idea you learn in Plus Editor
+  - ja: 外部Gitで状態を確認
+    en: Check the state in external Git
+  - ja: 保存後の変更・履歴
+    en: Changes after saving, and the history
+  - ja: <1>git status</1>、<2>git diff</2>、<3>git log --graph --all --oneline</3>
+    en: <1>git status</1>, <2>git diff</2>, <3>git log --graph --all --oneline</3>
+  - ja: 次のコミットに含むファイル
+    en: Files that go into the next commit
+  - ja: <1>git add</1>、<2>git diff --staged</2>、<3>git restore --staged</3>（CLIのindex）
+    en: <1>git add</1>, <2>git diff --staged</2>, <3>git restore --staged</3> (the index on the command line)
+  - ja: 過去版の閲覧
+    en: Viewing an earlier version
+  - ja: <1>git show</1>（読む操作）、別コピーで実行
+    en: <1>git show</1> (to read it), or run it in another copy
+  - ja: 過去版の復元
+    en: Restoring an earlier version
+  - ja: 対象ファイルを過去の版から取り出し、新しいコミットにする。公開済み履歴の書換えとは別。
+    en: Take the file out of the earlier version and make a new commit. This isn't the same as rewriting published history.
+  - ja: ブランチ・統合
+    en: Branching and merging
+  - ja: <1>git branch</1>、<2>git switch</2>、<3>git merge</3>（外部Gitで実習）
+    en: <1>git branch</1>, <2>git switch</2>, <3>git merge</3> (practice with external Git)

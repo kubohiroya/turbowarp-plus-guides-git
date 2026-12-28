@@ -1,0 +1,545 @@
+{
+  "version": 1,
+  "id": "git-story-tour",
+  "sprite": "assets/story-tour.sprite3",
+  "isolateBroadcasts": true,
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Git: Let's make a kamishibai together!",
+  "summary": "Perform two scenes, and explain how the lines and assets match the script.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "Wait, Urashima said \"I promise\", and then opened the box on the beach!",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "So that's what you want to change. First, do you remember which pictures and sounds led up to this ending?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "I remember the sound of the sea. But when did it start?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "The script says, scene by scene, the order of the pictures, the lines and the names of the sounds.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "look-closely",
+          "actor": "pura",
+          "text": "Performing means running the project and watching it. Write down one thing you hear about the promise at Dragon Castle, then one picture you see on the beach.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-0",
+          "actor": "moko",
+          "text": "In the first scene, welcome, a gong sounds. When it moves to the last scene, ending, there's the sound of waves on the beach.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-1",
+          "actor": "pura",
+          "text": "Yes. The pictures and sounds we use are called assets. Look for each one as a pair: the name in the script, and the real thing.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "Then I'll write down what the Princess says and how Urashima answers, and compare them later.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-0",
+          "actor": "pura",
+          "text": "Even before your group gets together, you can compare performances on your own with \"Practice ↗\". See what Urashima does with the box in the starting version and in the sample. You can also compare the two endings under \"Practice\" in \"Explanation\".",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-1",
+          "actor": "moko",
+          "text": "In the starting version, smoke came out! In the sample, the box stays closed. So the pictures differ, too, not only the lines.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-2",
+          "actor": "pura",
+          "text": "If you're the one who makes it, which line and which picture would you change? If you're the one who checks it, find the scene that shows the promise was kept.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-3",
+          "actor": "moko",
+          "text": "Once I've tried both roles, will our group's project have this ending, too?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-4",
+          "actor": "pura",
+          "text": "The practice alone doesn't change your group's script or pictures. For real, edit your group's project, record it with Git and share it. Only when your friends perform it do you find out whether your idea came across.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-5",
+          "actor": "moko",
+          "text": "So first I decide on my own where to look, and then I check it with everyone in the group.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "diagram-pause",
+          "actor": "pura",
+          "text": "In the moving picture in \"Explanation\", follow which scenes to record.",
+          "point": "tutorial.notes",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "First, click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.",
+          "point": {
+            "block": "preview"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Getting ready for the Advanced part, and practice records",
+              "url": "../practice-guide.html#applied"
+            },
+            {
+              "label": "Practice and sample answers for this unit",
+              "url": "applied.html#work-16"
+            }
+          ]
+        },
+        {
+          "id": "preview-result",
+          "actor": "pura",
+          "text": "Look at the last one, \"Record version and result\". Write the name of the version together with the picture you saw, and you won't mix it up with the sample.",
+          "point": {
+            "block": "finish"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "ready",
+          "actor": "moko",
+          "text": "Now it's time to practice with the group. We can open the starting version and the finished sample separately.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-0",
+          "actor": "pura",
+          "text": "Perform the starting version of \"The Promise of the Tamatebako\", and write what the Princess asked for at Dragon Castle.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-1",
+          "actor": "pura",
+          "text": "Record the last thing Urashima says on the beach, and the picture of what Urashima is holding. Stop the finished sample at the same place.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "compare-result",
+          "actor": "moko",
+          "text": "The last picture alone almost tells you how the story ends. Which line in the script decides the picture?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-2",
+          "actor": "pura",
+          "text": "Compare ending in the two scripts, and point to the line that decided the picture and the line that decided the words.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "check",
+          "actor": "moko",
+          "text": "Let me make sure what to record. I can explain how the two endings differ, and one place I want to change.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "question",
+          "actor": "pura",
+          "text": "If you change only the last line to \"I'll take it home just as it is.\", what looks wrong? Think of your answer, then go on.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "explanation",
+          "actor": "moko",
+          "text": "In the picture, the box is opened and smoke comes out. Change skin in the last Urashima.show to Urashima-box-1, too, and Urashima keeps holding the closed box.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "recovery",
+          "actor": "pura",
+          "text": "If the story doesn't start, check the name of the project. The official SB3 for the menu and the starting version for practice are different files.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "reflection",
+          "actor": "moko",
+          "text": "I'll write what I could really do apart from what I worked out from the sample.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution",
+          "actor": "pura",
+          "text": "If the script is short and you can't find the lines, check that you haven't mixed up the official one for the menu with the one for remaking.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "simulator": "../practice-lab.html#tour",
+  "diagrams": [
+    {
+      "category": "What Git does",
+      "title": "Keep a performance to compare with",
+      "description": "Link the record from before the remake with how the performance went.",
+      "src": "assets/git-story-tour-0.gif",
+      "captions": [
+        "Open the starting version",
+        "Play up to the beach",
+        "Record version and result"
+      ]
+    },
+    {
+      "category": "Git and GitHub words",
+      "title": "What are assets?",
+      "description": "The script calls the backdrops and sounds by name.",
+      "src": "assets/git-story-tour-1.gif",
+      "captions": [
+        "Gong in the script",
+        "Look it up in the sound list",
+        "Sounds at Dragon Castle"
+      ]
+    },
+    {
+      "category": "Plus Editor features",
+      "title": "Find it in the script",
+      "description": "Follow what happens from the name of a scene.",
+      "src": "assets/git-story-tour-2.gif",
+      "captions": [
+        "welcome",
+        "The Princess's line",
+        "Go to ending"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Is the script short?",
+      "description": "Tell the official menu apart from the script for remaking.",
+      "src": "assets/git-story-tour-3.gif",
+      "captions": [
+        "Only the menu",
+        "Choose the one to remake",
+        "Check both scenes"
+      ]
+    },
+    {
+      "category": "Practice",
+      "title": "What changed between the two endings?",
+      "description": "You can compare the performances on your own. To put it in your group's project, really change the script and the picture, and share the record.",
+      "src": "assets/simulator-story-tour.gif",
+      "captions": [
+        "Look at the starting version",
+        "Compare it with the sample",
+        "Check your group's project"
+      ]
+    }
+  ]
+}

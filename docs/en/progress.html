@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your progress | Pura and Moko's Git Course</title>
+<link rel="stylesheet" href="../guide.css">
+<link rel="stylesheet" href="../progress.css">
+<script defer src="learning.js"></script>
+<script defer src="practice-coach.js"></script>
+<script defer src="progress-units.js"></script>
+<script defer src="study.js"></script>
+<script defer src="questions.js"></script>
+<script defer src="progress.js"></script>
+</head>
+<body><turbowarp-plus-header family-only data-guide-family><a href="https://kubohiroya.github.io/turbowarp-plus-packages/" style="display:block;padding:.5rem 1rem;font:600 .92rem/1.6 system-ui,sans-serif">TurboWarp Plus</a></turbowarp-plus-header><script type="module" data-guide-family src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js"></script>
+<main><div role="navigation" aria-label="Pages above this one" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">All courses (Japanese)</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="index.html">Course top</a></div><p data-language style="margin:0 0 1rem;font:600 .92rem/1.6 system-ui,sans-serif"><a href="../progress.html" hreflang="ja" lang="ja">日本語</a></p>
+<div class="lead"><div><h1>Your progress</h1><p>Choose what you want to check next from all 25 units.</p></div><img src="talk-lessons/assets/moko-celebrate.svg" alt="Moko"></div>
+<noscript>Please turn on JavaScript to record your progress.</noscript>
+<p id="storage" role="status"></p>
+<div id="totals"></div>
+<section class="suggestion" aria-labelledby="next-title">
+<h2 id="next-title">Suggested next</h2><div id="advice"></div>
+</section>
+<div class="study-links"><a href="remote.html#sync">Try remote Git freely</a><a href="transfer.html">Moving learning records</a><a href="workshop.html#free">Try history freely</a><a href="workshop.html#branch">Full exercises</a><a href="report.html">Learning report →</a></div>
+<div class="bar">
+<label>Parts to show<select id="part"><option value="all">All parts</option><option value="local">Part 1</option><option value="github">Part 2</option><option value="applied">Advanced</option></select></label>
+<label>Filter<select id="filter"><option value="all">All</option><option value="retry">To review</option><option value="todo">With unanswered questions</option><option value="sim">Mock practice not finished</option><option value="task">Real practice not recorded</option></select></label>
+<button id="next">To review</button>
+<button id="mistakes">Answer the ones you got wrong again</button>
+</div>
+<div class="columns">
+<section class="focus" aria-labelledby="lesson-title">
+<div id="num"></div>
+<h2 id="lesson-title" tabindex="-1"></h2>
+<div id="links"></div>
+<div class="flags">
+<label><input type="checkbox" id="view"> Viewed</label>
+<label><input type="checkbox" id="task"> Did the real practice</label>
+<label><input type="checkbox" id="flag"> Add to review</label>
+</div>
+<p class="muted" id="evidence"></p>
+<div class="quiz">
+<h3>Check what you learned <span id="score"></span></h3>
+<div id="items" role="group" aria-label="Choose a question"></div>
+<p id="question" tabindex="-1"></p>
+<div id="answers"></div>
+<p id="feedback" tabindex="-1" role="status"></p><div id="coaching" hidden></div>
+<button id="again" hidden>Answer again</button>
+<button id="advance" hidden>Next question</button>
+<button id="review-item" hidden>Next one you got wrong</button>
+</div>
+<p id="action-status" role="status"></p>
+<button id="continue">Next unit</button>
+</section>
+<section class="list" aria-label="List of units">
+<h2 id="count"></h2>
+<p id="legend" class="muted">Viewed / Mock practice / Real practice / Quiz</p>
+<div id="rows"></div>
+</section>
+</div>
+<section class="settings">
+<details><summary>How to read and manage the records</summary>
+<p>"Viewed" is recorded when you go straight to a unit, use a link in the material, or open a practice screen. If you scrolled there and read it, you can check "Viewed" yourself.</p>
+<p>In all 25 units, "Mock practice" is recorded automatically when you do it to the end. In Unit 18, the mock practice and the check of real files are separate records. In Unit 19, it's recorded when you've tried changing just the backdrop and then both the backdrop and the sound, and answered the two questions correctly.</p>
+<p>"Real practice" keeps your own report apart from a check of the files. Unit 7 checks the numbers in 2 projects, Unit 18 the line and the history of the restore, and Unit 19 the script and the assets. The file check alone can't tell what steps you took, or whether you practiced with your group.</p>
+<p>"Quiz" has 3 questions per unit. Answers from before are carried over to question 1. Units with all 3 right are counted. With "Answer the ones you got wrong again", you go through just the questions you haven't solved. "To review" lists the units with wrong answers and the ones you marked with "Add to review". A mark you added yourself stays even after you answer correctly.</p>
+<p>The records are shared within this site in this browser. On a shared device, clear them when you're done. Projects and what you write aren't included in your progress.</p>
+<button id="export">Save the records as CSV</button>
+<button id="clear">Clear your progress</button>
+<div id="confirm" hidden><p>This clears your progress in all 25 units, the results of the prediction questions, and the steps and achievements in the local and remote labs. You can't get them back.</p><button id="cancel">Cancel</button> <button id="erase">Clear progress in all units</button></div>
+</details>
+</section>
+</main>
+</body>
+</html>

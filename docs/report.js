@@ -13,13 +13,13 @@
         ['検査と公開',[15,24,25]]
     ];
     const count=(a,v)=>a.filter(i=>i===v).length;
-    const meter=(title,correct,total,retry=0)=>`<div class="meter"><div class="row"><strong>${title}</strong><span>${correct} / ${total}${retry?'　再挑戦 '+retry:''}</span></div>
+    const meter=(title,correct,total,retry=0)=>`<div class="meter"><div class="row"><strong>${title}</strong><span>${correct} / ${total}${retry?`　再挑戦 ${retry}`:''}</span></div>
         <div class="scale"><i style="width:${100*correct/total}%"></i><i style="width:${100*retry/total}%"></i></div></div>`;
     function render(){
         const rows=gitUnits.map(u=>gitLearning.get(u.n));
         const items=rows.flatMap(results);
         const pass=count(items,'pass'), retry=count(items,'retry');
-        $('stamp').textContent='プラとモコのGit教室　／　'+new Date().toLocaleDateString('ja-JP')+' 時点';
+        $('stamp').textContent=`プラとモコのGit教室　／　${new Date().toLocaleDateString('ja-JP')} 時点`;
         $('source').textContent=gitLearning.temporary()?'保存領域にアクセスできません。この画面で確認できる記録だけを表示しています。':
             'このブラウザーの記録です。保存すると、今の結果を HTML ファイルで残せます。';
         $('total').textContent=pass;
@@ -44,8 +44,8 @@
         const answered=gitLearning.workshop('predict').state?.correct?.length||0;
         const remote=gitLearning.workshop('remote-predict').state?.correct?.length||0;
         const solved=[['misplaced','枝を間違えた'],['extra','余計な変更'],['rescue','一部だけ復旧']];
-        $('practice-results').textContent='手元の予想問題 '+answered+' / 6 問正解済み　／　リモートの予想問題 '+remote+' / 6 問正解済み　／　'+solved.map(([key,title])=>
-            title+' '+(gitLearning.workshop(key).passed?'✓ 達成':'未達成')).join('　／　');
+        $('practice-results').textContent=`手元の予想問題 ${answered} / 6 問正解済み　／　リモートの予想問題 ${remote} / 6 問正解済み　／　${solved.map(([key,title])=>
+            title+' '+(gitLearning.workshop(key).passed?'✓ 達成':'未達成')).join('　／　')}`;
         $('achievements').innerHTML=exercises.map(e=>`<a href="${gitStudy.exerciseUrl(e)}">${gitLearning.workshop(e.mode).passed?'✓ 達成':'未達成'}　${e.title}</a>`).join('');
         paint($('advice'));
         $('units').innerHTML=gitUnits.map(({title,n},j)=>{
@@ -63,7 +63,7 @@
         main.querySelectorAll('[data-guide-up],.jump,.route,#source').forEach(n=>n.remove());
         main.querySelectorAll('a').forEach(a=>a.replaceWith(a.textContent.replace(' ↗','')));
         const css=[...document.querySelectorAll('link[rel=stylesheet]')].flatMap(link=>[...link.sheet.cssRules].map(rule=>rule.cssText)).join('\n');
-        const snapshot='<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Git教室の学習成果</title><style>'+css+'</style>'+main.outerHTML+'</html>';
+        const snapshot=`<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Git教室の学習成果</title><style>${css}</style>${main.outerHTML}</html>`;
         const a=document.createElement('a');
         a.download='git-report-'+new Date().toLocaleDateString('sv-SE')+'.html';
         a.href=URL.createObjectURL(new Blob([snapshot],{type:'text/html;charset=utf-8'}));

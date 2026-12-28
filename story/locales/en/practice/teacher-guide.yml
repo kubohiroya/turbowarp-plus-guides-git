@@ -1,0 +1,316 @@
+# 教員用の手引きの英訳。タグは <1>…</1> の番号、値は {0} の印で表す。訳が足りないときと、使わなくなったときはビルドが止まります。
+strings:
+  - ja: 教員用評価表と試用・実機の記録票｜プラとモコのGit講座
+    en: Rubric for teachers, and record sheets for trials and devices | Pura and Moko's Git Course
+  - ja: 先生・観察者用　｜　授業の準備と記録
+    en: For teachers and observers | Getting a class ready, and records
+  - ja: どこで迷い、何を見て判断したか
+    en: Where did they get stuck, and what did they base their decisions on?
+  - ja: <1>星集めの模擬練習</1>では、保存先の選択、差分と実行結果の確認、過去版の復元を別々に観察できます。差分の確認と実行はどちらが先でも構いません。実技では、本人に元の版とコピーの数値、履歴に残った版を示してもらいます。模擬練習の完了数だけで実技の合否を決めないでください。
+    en: In the <1>Star Collecting mock practice</1>, you can observe choosing where to save, checking the diff and the result, and restoring an earlier version separately. It doesn't matter whether they check the diff or run it first. In the real practice, have the learner show you the numbers in the original version and the copy, and the versions left in the history. Don't decide whether they pass the real practice from the number of finished mock practices alone.
+  - ja: 始める前に、今日確かめたいことを一つ選びます。たとえば「過去の版を見ても、今の作品が変わらないと分かるか」。正解を急がず、本人が画面のどこを根拠にしたかを聞いてください。
+    en: Before you start, choose one thing you want to find out today. For example, "Do they know that the project now doesn't change when they look at an earlier version?" Don't hurry to the right answer. Ask what on the screen they based it on.
+  - ja: <1>試用の進め方</1> · <2>評価表</2> · <3>全25単元の観察ポイント</3> · <4>実機の点検</4> · <5>印刷用の記録票</5>
+    en: <1>Running a trial</1> · <2>Rubric</2> · <3>What to observe in all 25 units</3> · <4>Device checks</4> · <5>Record sheet for printing</5>
+  - ja: 受講条件と練習の準備に戻る
+    en: Back to what you need and getting ready to practice
+  - ja: クラスで復習する問題を選ぶ
+    en: Choose questions to review with the class
+  - ja: 本人の同意を得た学習記録を一人につき最新の1ファイルずつ用意し、<1>教員用の学習記録集計</1>でまとめて開きます。「見本3人分で試す」では、第8単元の問1で再挑戦が2人になる例を確認できます。同じ人のファイルも別々に数えるため、重複を避け、氏名を含まないファイル名にしてください。集計は端末内で行い、元の記録を変更しません。
+    en: With each learner's agreement, prepare the latest learning record, one file per person, and open them together in the <1>class summary of learning records for teachers</1>. With "Try it with 3 sample people", you can see an example where 2 people have "Try again" for question 1 of Unit 8. Files from the same person are counted separately, too, so avoid duplicates, and use file names without people's names. The files are counted on your device, and the original records don't change.
+  - ja: 未回答が多ければ練習時間や入口を確認します。再挑戦が多ければ問題を開き、理由を説明してもらってから、操作の前後を見比べましょう。集計は直近の回答です。実際の共同制作は別途観察します。
+    en: If many are unanswered, check the practice time and how people get in. If there are many "Try again", open the question, ask them to explain why, and then compare before and after the step. The summary uses the latest answers. Observe real work together separately.
+  - ja: 共有と共同制作を観察する
+    en: Observing sharing and working together
+  - ja: <1>自由操作</1>　相手が送信した後、fetch と pull でどの先端が動くか予想し、三つの履歴で示せる。
+    en: '<1>Try freely</1>: After the other person pushes, they can predict which end moves with fetch and with pull, and show it in the three histories.'
+  - ja: <1>一人二役</1>　レビューで指摘された版と修正版を指し、統合後に二人の手元を更新する理由を説明できる。
+    en: '<1>Two roles</1>: They can point to the version commented on in the review and to the fixed version, and explain why both copies are updated after the merge.'
+  - ja: <1>誤送信</1>　送信した記録を残しながら正しい内容を取り戻せる。
+    en: '<1>Wrong push</1>: They can get the right content back and keep the record that was pushed.'
+  - ja: <1>取り込み忘れ</1>　送信できない理由を述べ、二人の変更を両方残せる。
+    en: '<1>Forgot to pull</1>: They can say why the push isn''t possible, and keep both people''s changes.'
+  - ja: <1>公開版の復旧</1>　共有先の修正、点検、再公開の各段階で公開中の版を指せる。
+    en: '<1>Fix the published version</1>: They can point to the version being published at each stage: the fix on the remote, the check, and publishing again.'
+  - ja: これらはブラウザー内の模擬練習です。実際の共同実習とは分けて評価します。端末を替えるときは<1>学習記録の移行</1>で本人の JSON を使います。共用端末では別の人の記録を上書きしないよう、保存先と利用者を確認してください。
+    en: These are mock practices in the browser. Assess them separately from real practice with the group. When changing devices, use the learner's own JSON in <1>Moving learning records</1>. On shared devices, check where it's saved and who is using it, so that nobody's records are overwritten.
+  - ja: 総合演習の観察
+    en: Observing the full exercises
+  - ja: <1>リモートGitの予想問題</1>の第3・4問では、取得済みの記録と作業中の枝の違いを自分の言葉で説明してもらいます。自由操作を fetch の直後で止め、モコの星の数を予想してから、一手進めて pull の結果と比べましょう。正解数は手元の6問、各単元の確認問題、認証付き実習と分けて扱います。
+    en: In questions 3 and 4 of the <1>prediction questions for remote Git</1>, ask them to explain in their own words how the fetched records differ from the branch they're working on. Stop "Try freely" right after a fetch, have them predict Moko's number of stars, then go one step on and compare it with the result of the pull. Treat the number of right answers separately from the 6 local questions, the quiz in each unit and practice with signing in.
+  - ja: <1>予想問題</1>では、選んだ理由を実行前に聞きます。<2>自由操作</2>を巻き戻して再生し、どの手順で作品と履歴がそれぞれ変わったかを指してもらいましょう。<3>トラブル解決</3>では、残したい変更と取り消す変更を説明できるか観察します。
+    en: In the <1>prediction questions</1>, ask why they chose an answer before they run it. Rewind and replay <2>Try freely</2>, and have them point to the steps where the project changed and where the history changed. In <3>Solve a problem</3>, observe whether they can explain which changes to keep and which to undo.
+  - ja: 操作前の予想と操作後に根拠にした記録を尋ねます。次の3課題も下の記録票と同じ基準で評価できます。
+    en: Ask for their prediction before a step, and which record they based it on afterwards. You can assess the next 3 exercises with the same scale as the record sheet below, too.
+  - ja: <1>試作</1>　試作後も main が B を指している理由を、枝の先端を示しながら説明できる。
+    en: '<1>Trial</1>: They can explain why main still points to B after the trial, showing the ends of the branches.'
+  - ja: <1>統合</1>　二つの案がぶつかった理由と、統合後も両方の記録をたどれることを説明できる。
+    en: '<1>Merge</1>: They can explain why the two ideas clashed, and that you can still follow both records after the merge.'
+  - ja: <1>復旧</1>　過去版を選んだだけの状態と復元後の違いを説明し、変更前の C も示せる。
+    en: '<1>Recovery</1>: They can explain how just choosing an earlier version differs from after restoring it, and also show C, from before the change.'
+  - ja: <1>学習成果レポート</1>は各問の最新の結果と総合演習の達成を示します。未回答は誤答に含めません。授業前後を比べるときはその都度保存します。模擬練習の達成だけで実際の共同制作や理解度を判定しないでください。
+    en: The <1>learning report</1> shows the latest result of each question and which full exercises are done. Unanswered ones don't count as wrong. To compare before and after a class, save it each time. Don't judge real work together or understanding from finished mock practices alone.
+  - ja: 全25単元の観察ポイント
+    en: What to observe in all 25 units
+  - ja: 編を開き、今日の単元の行動を一つ観察します。操作の前に予想を聞き、後で「画面のどこで分かった？」と尋ねてください。<1>記録票</1>には自力で根拠も示せたら2、ヒントで進めたら1、試したが未達なら0、未実施なら「―」を記入します。
+    en: Open a part, and observe one thing learners do in today's unit. Ask for a prediction before the step, and ask afterwards, "Where on the screen did you see that?" On the <1>record sheet</1>, write 2 if they did it alone and showed why, 1 if they got there with hints, 0 if they tried but didn't get there, and "―" if it wasn't done.
+  - ja: 前編　10単元
+    en: 'Part 1: 10 units'
+  - ja: 1　練習用コピーを開き、履歴を調べる
+    en: 1 Open a practice copy and look at its history
+  - ja: 保存先と編集中の作品を指し、履歴が空の理由を言える。
+    en: They can point to where it's saved and the project being edited, and say why the history is empty.
+  - ja: 2　コピー保存と上書きを比べる
+    en: 2 Compare saving a copy and overwriting
+  - ja: 保存先が変わってもコミット数が増えないと予測する。
+    en: They predict that the number of commits doesn't increase even when it's saved in another place.
+  - ja: 3　星の個数と間隔の差分を読む
+    en: 3 Read the diff of the number of stars and the gap
+  - ja: ＋と−から予定外の間隔変更を見つける。
+    en: They find an unplanned change to the gap from the + and −.
+  - ja: 4　変更の理由を添えて記録する
+    en: 4 Record a change with its reason
+  - ja: 背景の試作を外し、個数の変更とゴールとの関係を述べる。
+    en: They leave out the trial backdrop, and say how the change to the count relates to the goal.
+  - ja: 5　過去のコードを読み比べる
+    en: 5 Read and compare earlier code
+  - ja: BとCで異なる命令を指し、現在の版を答える。
+    en: They point to the instruction that differs between B and C, and say which version is the current one.
+  - ja: 6　別プレイヤーで試してから復元する
+    en: 6 Try it in a separate player, then restore
+  - ja: 閉じた直後と復元後で間隔がどう違うか示す。
+    en: They show how the gap differs right after closing it and after restoring.
+  - ja: 7　元の作品を守ってコピーで復旧する
+    en: 7 Keep the original project safe and recover in a copy
+  - ja: 復元先を確認し、元のCとコピーのRを区別する。
+    en: They check what they're restoring to, and tell C in the original apart from R in the copy.
+  - ja: 8　試作の枝を作りHEADを追う
+    en: 8 Make a trial branch and follow HEAD
+  - ja: 本編が動かない理由をグラフ上で説明する。
+    en: They explain on the graph why the main line doesn't move.
+  - ja: 9　早送りと二つの親を比べる
+    en: 9 Compare a fast-forward and two parents
+  - ja: どの枝で統合し、何が親になるか示す。
+    en: They show on which branch they merge, and what the parents become.
+  - ja: 10　競合を中止し、合意した数で解決する
+    en: 10 Cancel a conflict, then resolve it with a number you agree on
+  - ja: 中止したときに残る版と解決後の数を示す。
+    en: They show which version is left when they cancel, and the number after it's resolved.
+  - ja: 後編　5単元
+    en: 'Part 2: 5 units'
+  - ja: 11　履歴ごと複製する
+    en: 11 Clone it with its history
+  - ja: 片方だけに保存した変更がどこから見えるか説明する。
+    en: They explain from where a change saved in only one copy can be seen.
+  - ja: 12　送信・取得・取り込みを試す
+    en: 12 Try pushing, fetching and merging
+  - ja: 取得後と取り込み後で動いた先端を指す。
+    en: They point to the ends that moved after fetching and after merging.
+  - ja: 13　星を増やすPRを組み立てる
+    en: 13 Put together a PR that adds stars
+  - ja: 枝の向き、相談番号、変更理由、再現手順を確認する。
+    en: They check the direction of the branches, the issue number, the reason for the change and the steps to see it.
+  - ja: 14　検査と承認を照合し本編を更新する
+    en: 14 Match the checks and approval, and update the main line
+  - ja: 失敗や古い承認で止まり、最新の版を手元で試す。
+    en: They stop at a failure or an old approval, and try the latest version on their device.
+  - ja: 15　公開前の履歴と利用条件を点検する
+    en: 15 Check the history and terms of use before publishing
+  - ja: 履歴の情報と班内限定の許可を指して公開を見送る。
+    en: They point to the information in the history and the permission that's only for the group, and decide not to publish.
+  - ja: 応用編　10単元
+    en: 'Advanced: 10 units'
+  - ja: 16　開始版と完成見本を上演する
+    en: 16 Perform the starting version and the finished sample
+  - ja: 約束の場面と結末の言葉・絵の違いを示す。
+    en: They show the scene with the promise, and how the words and pictures of the endings differ.
+  - ja: 17　班のリポジトリを複製する
+    en: 17 Clone the group's repository
+  - ja: 所有者と開始版を確認し、両方で素材を確認する。
+    en: They check the owner and the starting version, and check the assets in both copies.
+  - ja: 18　乙姫の一言を記録して戻す
+    en: 18 Record a change to the Princess's line and go back
+  - ja: 自動更新された値と画面設定を区別し、元のBとコピーのRを比べる。
+    en: They tell the values that were updated automatically apart from the screen settings, and compare B in the original with R in the copy.
+  - ja: 19　背景と効果音を一つずつ替える
+    en: 19 Change the backdrop and the sound one at a time
+  - ja: 背景だけの変更と音を加えた効果を説明する。
+    en: They explain the effect of changing only the backdrop, and of adding the sound.
+  - ja: 20　相談をIssueにして分担する
+    en: 20 Turn what you discussed into issues and share them out
+  - ja: 二人が同じ場面に触れる順序と確認役を決める。
+    en: They decide in which order two people work on the same scene, and who checks.
+  - ja: 21　枝を使って別の結末を作る
+    en: 21 Make another ending with a branch
+  - ja: 二つの枝で衣装とセリフが合うか上演で確認する。
+    en: They check in a performance whether the costume and the lines match on both branches.
+  - ja: 22　レビューで指摘し、修正版を再確認する
+    en: 22 Comment in a review, and check the fixed version again
+  - ja: 版と場面を示して矛盾を伝え、修正版の煙と箱を確かめる。
+    en: They name the version and the scene, say what doesn't match, and check the smoke and the box in the fixed version.
+  - ja: 23　二つのセリフの競合を解消する
+    en: 23 Resolve a conflict between two lines
+  - ja: 両者の意図が残る文を作り、それぞれのコピーを更新する。
+    en: They make a line that keeps what both wanted, and update each copy.
+  - ja: 24　検査ログを読み、素材を直して再検査する
+    en: 24 Read the check log, fix the asset and check again
+  - ja: 失敗の原因と修正版の結果を示し、演出も確かめる。
+    en: They show the cause of the failure and the result of the fixed version, and check the staging, too.
+  - ja: 25　配布範囲を選び、以前の版に復帰する
+    en: 25 Choose who gets it, and go back to an earlier version
+  - ja: 許可と版の目印を照合し、取得後に上演する。
+    en: They match the permission with the mark on the version, and perform it after getting it.
+  - ja: <1>学習の進み具合</1>では各単元3問です。問番号と最初に迷った理由を控え、模擬練習の後に「誤答を解き直す」を試します。CSVの問1〜3は最新の結果です。初回と再挑戦の変化、模擬と実操作は別々に記録します。
+    en: <1>Your progress</1> has 3 questions per unit. Write down the question number and why they first got stuck, and try "Answer the ones you got wrong again" after the mock practice. Q1–Q3 in the CSV are the latest results. Record the change from the first try to the next, and mock and real practice, separately.
+  - ja: 初めて学ぶ人と、小さく試す
+    en: Try it on a small scale with first-time learners
+  - ja: <1>実施前</1>　まずは初めてGitを使う3〜5人程度を想定します。学校・家庭の方針に従って目的と記録の扱いを説明し、必要な同意を得ます。断っても途中でやめても不利益がないと伝えます。
+    en: '<1>Before</1>: Start with about 3–5 people who use Git for the first time. Follow the policies at school and at home, explain the purpose and how the records are handled, and get the agreement you need. Tell them that nothing bad happens if they say no or stop partway.'
+  - ja: <1>入口</1>　「作品を保存したことは？」「フォルダを選んだことは？」と聞きます。下の問いから一組を選び、左の問いで予想を聞きます。答えはまだ教えません。
+    en: '<1>Start</1>: Ask, "Have you ever saved a project?" and "Have you ever chosen a folder?" Choose a pair of questions below, and ask for a prediction with the one on the left. Don''t tell them the answer yet.'
+  - ja: <1>練習中</1>　本人のペースで一つの課題を試します。迷ったら「今、何が起きると思った？」と聞き、必要なら図やとびだすガイドを案内します。最初に迷った箇所、ヒント、再試行を分けて記録します。
+    en: '<1>During practice</1>: They try one task at their own pace. If they get stuck, ask, "What did you think would happen now?" and point to a picture or the Pop-up Guide if needed. Record separately where they first got stuck, the hints and the new tries.'
+  - ja: <1>練習後</1>　右の問いで別の場面に置き換えます。「そう思った手がかりは？」と聞き、最初の答えと比べます。困った説明を一つだけ挙げてもらいます。
+    en: '<1>After practice</1>: Move to a different situation with the question on the right. Ask, "What makes you think so?" and compare it with the first answer. Have them name just one explanation that gave them trouble.'
+  - ja: 練習前後の問いの比較
+    en: Comparing questions before and after practice
+  - ja: 単元に合う一組を選ぶ
+    en: Choose a pair that fits the unit
+  - ja: 単元
+    en: Unit
+  - ja: 練習前
+    en: Before practice
+  - ja: 練習後
+    en: After practice
+  - ja: 1〜4
+    en: 1–4
+  - ja: 星を増やして保存した。友達の画面も変わる？
+    en: You added stars and saved. Does your friend's screen change, too?
+  - ja: 間隔を直してコミットした。友達の手元に届くまでに何が必要？
+    en: You fixed the gap and committed. What else is needed before it reaches your friend's device?
+  - ja: 5〜7
+    en: 5–7
+  - ja: 昨日の動きだけ、見たい。どの版を開く？
+    en: You just want to see how it moved yesterday. Which version do you open?
+  - ja: 今日の変更を失わずに一昨日の動きを取り戻したい。何を先に確かめる？
+    en: You want to get back the movement from the day before yesterday without losing today's changes. What do you check first?
+  - ja: 8〜10
+    en: 8–10
+  - ja: 元の作品を保って新しい動きを試すには？
+    en: How do you try a new movement and keep the original project?
+  - ja: 試した星の動きを元の枝に加えたい。どちらに取り込む？
+    en: You want to add the star movement you tried to the original branch. Which one do you merge into?
+  - ja: 11〜15
+    en: 11–15
+  - ja: 自動検査が成功した。すぐ公開してよい？
+    en: The automatic checks passed. Can you publish right away?
+  - ja: せりふを直したあと、前の版の検査結果が緑。あと何を見る？
+    en: You fixed a line, and the check result of the earlier version is green. What else do you look at?
+  - ja: 16〜25
+    en: 16–25
+  - ja: 結末のせりふが変わった。約束を守ったと言える？
+    en: The last line changed. Can you say the promise was kept?
+  - ja: 新しい衣装が届いた。どの版を上演し、何を照らし合わせる？
+    en: A new costume arrived. Which version do you perform, and what do you compare?
+  - ja: 先生用の見取り例を開く
+    en: Open examples of what to look for (for teachers)
+  - ja: 保存は手元のファイル、コミットは手元の履歴に残ります。共有先へ送り、友達もその変更を取り込んで初めて手元に届きます。
+    en: Saving stays in the file on your device, and a commit stays in the history on your device. It only reaches your friend's device when you push it to the remote and your friend merges the change.
+  - ja: 見るだけなら過去版を開きます。復元の前には未保存・未記録の変更を守り、対象と影響を確かめます。
+    en: To just look, open the earlier version. Before restoring, protect unsaved and unrecorded changes, and check what it affects.
+  - ja: 別の枝で試し、元の枝に試作を取り込みます。取り込み先と提案元を指せるかを見ます。
+    en: Try it on another branch, and merge the trial into the original one. See whether they can point to where it's merged into and where the proposal comes from.
+  - ja: 自動検査（CI）は対象の版と検査内容に限られます。最新の版での結果、動き、素材の利用条件と公開許可も確認します。
+    en: Automatic checks (CI) only cover the version and the things they check. Also check the result for the latest version, how it moves, the terms of use of the assets and the permission to publish.
+  - ja: 最新の提案を上演し、Issueに書いた条件と最後のせりふ・箱・煙を比べます。<1>確認役の紙上演習</1>も使えます。
+    en: Perform the latest proposal, and compare the conditions in the issue with the last line, the box and the smoke. You can also use the <1>exercise on paper for reviewers</1>.
+  - ja: 同じ課題と実施方法ごとに、試した人数、迷った人数、ヒント後に進めた人数、未実施の理由をまとめます。所要時間は休憩を除き、件数と中央値を添えます。少人数の変化を教材だけの効果とは断定せず、次に直す箇所を一つ選びます。
+    en: For each task and way of doing it, put together how many tried, how many got stuck, how many went on after a hint, and why it wasn't done. Leave breaks out of the time taken, and give the number of people and the median. Don't conclude that a change in a small group comes from the material alone, and choose one thing to fix next.
+  - ja: 教員用評価表　応用編で見る四つの行動
+    en: 'Rubric for teachers: four things to look for in the Advanced part'
+  - ja: 観察できた行だけを記録します。試す機会がない、端末が対応しない、本人が中止した場合は「―（未実施）」です。紙上で理由を説明できた場合も実機での成功とは分けます。
+    en: Record only the rows you could observe. If there was no chance to try, the device doesn't support it, or the learner stopped, write "― (not done)". Keep explaining the reason on paper apart from doing it on a real device.
+  - ja: 評価基準
+    en: Scale
+  - ja: 今日の目標に近い行を一つ選ぶ
+    en: Choose one row close to today's goal
+  - ja: 見る行動
+    en: What you look at
+  - ja: 0　試したが未達
+    en: 0 Tried, didn't get there
+  - ja: 1　途中まで
+    en: 1 Partway
+  - ja: 2　自力で根拠を示す
+    en: 2 Did it alone and showed why
+  - ja: 上演
+    en: Performance
+  - ja: 対象の場面を見つけられない。
+    en: Can't find the scene.
+  - ja: 案内を受け、最後まで再生する。
+    en: Plays it to the end with guidance.
+  - ja: 同じ手順で二つの版を上演し、せりふと絵の違いを示す。
+    en: Performs the two versions with the same steps, and shows how the lines and pictures differ.
+  - ja: 履歴
+    en: History
+  - ja: 変更した版を取り違える。
+    en: Mixes up the changed version.
+  - ja: 手がかりを得て対象の版を開く。
+    en: Opens the right version with a clue.
+  - ja: 枝とコミットIDを指し、どの変更が結果につながったかを説明する。
+    en: Points to the branch and the commit ID, and explains which change led to the result.
+  - ja: 共同レビュー
+    en: Reviewing together
+  - ja: 条件に合わない点を見落とす。
+    en: Misses what doesn't meet the conditions.
+  - ja: 変更点を指摘する。
+    en: Points out what changed.
+  - ja: 条件と上演を比べて修正を頼み、相手の修正後に新しい版を再確認する。
+    en: Compares the conditions with the performance, asks for a fix, and checks the new version after the other person fixes it.
+  - ja: 公開判断
+    en: Deciding whether to publish
+  - ja: 検査の成功だけで公開を選ぶ。
+    en: Chooses to publish because the checks passed.
+  - ja: 確認すべきことを一つ挙げる。
+    en: Names one thing to check.
+  - ja: 対象の版・検査・素材・公開範囲・許可を確認し、見送る場合も理由を言える。
+    en: Checks the version, the checks, the assets, who can see it and the permission, and can give the reason when deciding not to publish, too.
+  - ja: 実際の公開は不要です。一人で役を交代した場合は「紙上」と明記し、二人で行う共同レビューは未実施とします。<1>受講者の確認票</1>の予想・実技・説明・応用とは別に記録し、点を合算しません。
+    en: They don't have to really publish. If one person switched roles, write "on paper", and mark reviewing together as not done. Record it separately from prediction, real practice, explanation and using it on the <1>checklist for learners</1>, and don't add up the points.
+  - ja: 授業前に、使う端末で確かめる
+    en: Before class, check on the devices you'll use
+  - ja: 端末・ブラウザーの組み合わせごとに記録票を一枚使います。画面幅を変えただけの試験は「模擬」とし、実機の欄は未実施にします。
+    en: Use one record sheet for each combination of device and browser. A test where you only changed the width of the screen is "mock". Leave the real device column as not done.
+  - ja: <1>iPad</1>　Safari と Chrome で縦横の向き、指で押せる範囲、外付けキーボードの有無、VoiceOver の読み順を確認します。
+    en: '<1>iPad</1>: In Safari and Chrome, check both directions of the screen, whether you can press everything with a finger, with and without a keyboard, and the order VoiceOver reads in.'
+  - ja: <1>iPhone</1>　Safari で文字を大きくし、図や吹き出しの端、画面下のボタン、VoiceOver での移動を確認します。
+    en: '<1>iPhone</1>: Make the text larger in Safari, and check the edges of pictures and speech bubbles, the buttons at the bottom of the screen, and moving with VoiceOver.'
+  - ja: <1>パソコン</1>　授業で使う Chrome・Edge・Safari・Firefox で、キーボードだけで開く・次へ進む・戻る操作を試します。使う読み上げ機能も記録します。
+    en: '<1>Computer</1>: In the Chrome, Edge, Safari or Firefox you use in class, try opening, going on and going back with the keyboard alone. Also record the screen reader you use.'
+  - ja: <1>講座トップ</1>から各編へ進み、対象単元の図解、会話、Plus Editor を順に開きます。単元番号と練習作品が一致し、同じ単元へ戻れるか見ます。
+    en: Go from the <1>course top</1> to each part, and open the pictures, the conversation and Plus Editor for the unit in order. See whether the unit number and the practice project match, and whether you can get back to the same unit.
+  - ja: 説明を進め、文字や図の重なり、ガイドで操作先が隠れないか、GIFに気を取られないかを確認します。動きを減らす設定でも試し、静止した図や文章で同じ手順を追えるかを記録します。
+    en: Go through the explanation, and check whether text and pictures overlap, whether the guide hides what you need to press, and whether GIFs are distracting. Also try it with reduced motion, and record whether you can follow the same steps with still pictures and text.
+  - ja: 第1単元では空の練習用フォルダを使います。選択を取り消せるか、許可後にコピー先を開き直せるかを確認します。第5〜7単元では過去版を見たあとと復元を取り消したあとに、現在の作品が残っているか確かめます。
+    en: In Unit 1, use an empty practice folder. Check whether you can cancel the choice, and whether you can open the copy again after giving permission. In Units 5–7, check that the current project is still there after looking at an earlier version and after canceling a restore.
+  - ja: フォルダを使えない場合は図解に切り替えます。認証を伴う実習は<1>後編の条件</1>がそろった場合だけ行い、それ以外は<2>模擬PR</2>を使います。
+    en: If you can't use folders, switch to the pictures. Do practice that needs signing in only when <1>the requirements of Part 2</1> are met, and otherwise use the <2>mock PR</2>.
+  - ja: 観察・点検の記録票
+    en: Record sheet for observation and checks
+  - ja: 一枚につき一課題。名前・アカウント・秘密情報は記録しません。記入内容をこのページから送信・保存する機能はありません。必要な記録は印刷し、決めた保管先で扱い、期限後に廃棄します。
+    en: One task per sheet. Don't record names, accounts or secret information. This page can't send or save what you write. Print the records you need, keep them in the place you decided on, and throw them away after the time limit.
+  - ja: ブラウザーの印刷画面で、この記録票のページを選べます。
+    en: You can choose this record sheet's page in your browser's print dialog.
+  - ja: 単元・教材の版・課題・実施方法（紙上／読解／模擬／実機／共同）
+    en: Unit / version of the material / task / how it was done (on paper / reading / mock / real device / together)
+  - ja: 端末・OS・ブラウザーの版・画面の向き・入力方法・支援設定
+    en: Device / OS / browser version / direction of the screen / how you type and point / assistive settings
+  - ja: 事前の経験・最初の予想・期待した結果
+    en: Earlier experience / first prediction / expected result
+  - ja: 試した手順・実際の表示や動き・最初に迷った箇所
+    en: Steps tried / what was really shown and how it moved / where they first got stuck
+  - ja: 使ったヒント・再試行の結果・所要時間
+    en: Hints used / result of new tries / time taken
+  - ja: 練習後の答えと根拠・観察項目と評価・未実施の理由
+    en: Answer after practice and why / what was observed and the score / why it wasn't done
+  - ja: 次に直す点・担当・再確認の手順と結果・廃棄期限
+    en: What to fix next / who / steps and result of checking again / when to throw it away

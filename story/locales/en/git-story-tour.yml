@@ -1,0 +1,126 @@
+# 「Git：みんなで紙芝居を作ろう！」の会話と図の英訳。ja は story/lessons の原文と一致しなければならず、違えばビルドが止まります。
+strings:
+  - ja: Git：みんなで紙芝居を作ろう！
+    en: 'Git: Let''s make a kamishibai together!'
+  - ja: 二つの場面を上演し、セリフ・素材と台本の対応を説明します。
+    en: Perform two scenes, and explain how the lines and assets match the script.
+figures:
+  figures/story-tour.svg:
+    - ja: 竜宮城
+      en: Dragon Castle
+    - ja: 乙姫が約束を頼む
+      en: A promise is asked for
+    - ja: 浜辺
+      en: The beach
+    - ja: 浦島が箱を開ける
+      en: Urashima opens the box
+    - ja: 1 開始版を開く
+      en: 1 Open the start
+    - ja: 2 浜辺まで上演
+      en: 2 Play to the beach
+    - ja: 3 版と結果を記録
+      en: 3 Record the result
+lines:
+  want:
+    ja: あれっ、太郎は「約束します」って言ったのに、浜辺で箱を開けちゃった！
+    en: Wait, Urashima said "I promise", and then opened the box on the beach!
+  clarify:
+    ja: そこを変えたいんだね。まず、今の結末まで、どんな絵と音が続いたか覚えてる？
+    en: So that's what you want to change. First, do you remember which pictures and sounds led up to this ending?
+  answer:
+    ja: 海の音は覚えてる。でも、いつから聞こえたっけ？
+    en: I remember the sound of the sea. But when did it start?
+  capability:
+    ja: 台本には、場面ごとに、絵を出す順番やセリフ、音の名前が書いてあるよ。
+    en:
+      - 'The '
+      - span:
+          text: script
+          style: keyword
+      - ' says, scene by scene, the order of the pictures, the lines and the names of the sounds.'
+    figure:
+      alt:
+        ja: 竜宮城で乙姫が約束を頼み、浜辺で浦島が箱を開ける。 開始版を開く → 浜辺まで上演 → 版と結果を記録
+        en: At Dragon Castle, the Princess asks for a promise. On the beach, Urashima opens the box. Open the starting version → play up to the beach → record the version and the result
+      caption:
+        ja: 上演中に見る二つの手がかり
+        en: Two clues to look for during the performance
+  look-closely:
+    ja: 上演は作品を動かして見ること。まずは竜宮城で聞こえた約束を一言、次に浜辺で見えた絵を一つ、メモしよう。
+    en: Performing means running the project and watching it. Write down one thing you hear about the promise at Dragon Castle, then one picture you see on the beach.
+  feature-0:
+    ja: 最初の場面 welcome で銅鑼が鳴るね。最後の場面 ending に移ると、浜辺で波の音がするよ。
+    en: In the first scene, welcome, a gong sounds. When it moves to the last scene, ending, there's the sound of waves on the beach.
+  feature-1:
+    ja: そう。使う絵や音を素材と呼ぶよ。台本の名前と実物を一組にして探そう。
+    en: 'Yes. The pictures and sounds we use are called assets. Look for each one as a pair: the name in the script, and the real thing.'
+  how:
+    ja: じゃあ、乙姫の言葉と太郎の返事をメモして、あとで比べよう。
+    en: Then I'll write down what the Princess says and how Urashima answers, and compare them later.
+  simulator-0:
+    ja: 班の仲間がまだ集まっていなくても、「練習 ↗」で一人で上演を見比べられるよ。開始版と見本で、太郎が箱をどうしたか見てね。「解説」の「練習」でも二つの結末を比べられるよ。
+    en: Even before your group gets together, you can compare performances on your own with "Practice ↗". See what Urashima does with the box in the starting version and in the sample. You can also compare the two endings under "Practice" in "Explanation".
+  simulator-1:
+    ja: 開始版は煙が出た！　見本では箱を閉じたままだよ。セリフだけでなく、絵にも違いがあるね。
+    en: In the starting version, smoke came out! In the sample, the box stays closed. So the pictures differ, too, not only the lines.
+    figure:
+      alt:
+        ja: 開始版では竜宮城の約束のあと、太郎が浜辺で箱を開ける。
+        en: In the starting version, after the promise at Dragon Castle, Urashima opens the box on the beach.
+      caption:
+        ja: 見本では、浜辺で箱を持つ姿がどう変わるかな？
+        en: In the sample, how does Urashima hold the box on the beach?
+  simulator-2:
+    ja: 作る役なら、どのセリフと絵を変えたい？　確かめる役なら、約束を守れたと分かる場面を探してみよう。
+    en: If you're the one who makes it, which line and which picture would you change? If you're the one who checks it, find the scene that shows the promise was kept.
+  simulator-3:
+    ja: 両方の役を試したら、班の作品にもこの結末が入るの？
+    en: Once I've tried both roles, will our group's project have this ending, too?
+  simulator-4:
+    ja: 練習だけでは班の台本も絵も変わらないよ。実習では班の作品を直し、Git で記録して共有しよう。仲間に上演してもらって初めて、意図が伝わったか分かるよ。
+    en: The practice alone doesn't change your group's script or pictures. For real, edit your group's project, record it with Git and share it. Only when your friends perform it do you find out whether your idea came across.
+  simulator-5:
+    ja: まず一人で見る場所を決めて、次は班のみんなと確認するんだね。
+    en: So first I decide on my own where to look, and then I check it with everyone in the group.
+  diagram-pause:
+    ja: 「解説」の動く図で、どの場面を記録するかを追ってみよう。
+    en: In the moving picture in "Explanation", follow which scenes to record.
+  prepare:
+    ja: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。
+    en: First, click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.
+  preview-result:
+    ja: 最後の「版と結果を記録」を見てね。版の名前と見た絵を対にして書くと、見本と混ざらないよ。
+    en: Look at the last one, "Record version and result". Write the name of the version together with the picture you saw, and you won't mix it up with the sample.
+  ready:
+    ja: ここからは班の実習だね。開始版と完成見本を別々に開ける。
+    en: Now it's time to practice with the group. We can open the starting version and the finished sample separately.
+  practice-0:
+    ja: 「玉手箱の約束」の開始版を上演し、竜宮城で乙姫が何を頼んだか書こう。
+    en: Perform the starting version of "The Promise of the Tamatebako", and write what the Princess asked for at Dragon Castle.
+  practice-1:
+    ja: 浜辺で、浦島の最後の一言と手元の絵を記録しよう。完成見本も同じ場所で止めよう。
+    en: Record the last thing Urashima says on the beach, and the picture of what Urashima is holding. Stop the finished sample at the same place.
+  compare-result:
+    ja: 最後の絵だけでも話の結末が分かりそう。次はどの行で絵が決まるのかな。
+    en: The last picture alone almost tells you how the story ends. Which line in the script decides the picture?
+  practice-2:
+    ja: 二つの台本の ending を比べ、絵を決めた行とセリフを決めた行を指そう。
+    en: Compare ending in the two scripts, and point to the line that decided the picture and the line that decided the words.
+  check:
+    ja: 記録に残すことを確かめるね。二つの結末の違いと、変えたい箇所を一つ説明できる。
+    en: Let me make sure what to record. I can explain how the two endings differ, and one place I want to change.
+  question:
+    ja: 最後のセリフだけ「持って帰ろう」に変えると、どこがおかしい？　自分の答えを考えてから進もう。
+    en: If you change only the last line to "I'll take it home just as it is.", what looks wrong? Think of your answer, then go on.
+  explanation:
+    ja: 絵では箱を開けて煙が出る。最後の Urashima.show の skin も Urashima-box-1 にすると、手に持ったままになる。
+    en: In the picture, the box is opened and smoke comes out. Change skin in the last Urashima.show to Urashima-box-1, too, and Urashima keeps holding the closed box.
+  recovery:
+    ja: 話が始まらなければ作品名を確認しよう。公式のメニュー用SB3と、実習用の開始版は別のファイルだよ。
+    en: If the story doesn't start, check the name of the project. The official SB3 for the menu and the starting version for practice are different files.
+  reflection:
+    ja: 実際にできた操作と、見本で考えたことは分けて書くね。
+    en: I'll write what I could really do apart from what I worked out from the sample.
+  caution:
+    ja: 台本が短くてセリフが見つからないときは、公式のメニュー用と改作用を取り違えていないか調べよう。
+    en: If the script is short and you can't find the lines, check that you haven't mixed up the official one for the menu with the one for remaking.

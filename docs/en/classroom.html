@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Class summary of learning records for teachers | Pura and Moko's Git Course</title>
+<link rel="stylesheet" href="../guide.css">
+<link rel="stylesheet" href="../workshop.css">
+<link rel="stylesheet" href="../classroom.css">
+<script defer src="workshop-model.js"></script>
+<script defer src="workshop-practice.js"></script>
+<script defer src="remote-model.js"></script>
+<script defer src="remote-practice.js"></script>
+<script defer src="learning-file.js"></script>
+<script defer src="progress-units.js"></script>
+<script defer src="questions.js"></script>
+<script defer src="practice-coach.js"></script>
+<script defer src="classroom.js"></script>
+</head>
+<body><turbowarp-plus-header family-only data-guide-family><a href="https://kubohiroya.github.io/turbowarp-plus-packages/" style="display:block;padding:.5rem 1rem;font:600 .92rem/1.6 system-ui,sans-serif">TurboWarp Plus</a></turbowarp-plus-header><script type="module" data-guide-family src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js"></script><main class="studio"><div role="navigation" aria-label="Pages above this one" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">All courses (Japanese)</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="index.html">Course top</a></div><p data-language style="margin:0 0 1rem;font:600 .92rem/1.6 system-ui,sans-serif"><a href="../classroom.html" hreflang="ja" lang="ja">日本語</a></p>
+<div class="mast"><h1>Class summary of learning records for teachers</h1><div class="jump"><a href="teacher-guide.html#classroom">How to use it in class</a><a href="transfer.html">Moving learning records</a></div></div>
+<p>Find the questions you want to go over again with the class, from all 25 units and 75 questions. With each person's agreement, choose the JSON they saved in "Moving learning records", only the latest one per person.</p>
+<section class="load">
+<label>Choose the learning records together<input type="file" id="files" multiple accept=".json,application/json"></label>
+<p>When you choose again, the summary switches. The files are counted only on this device, and are neither saved nor sent. The learning record in this browser doesn't change.</p>
+<p id="status" role="status">Choose files to see the results.</p>
+<div id="errors"></div>
+<div class="actions"><button id="sample">Try it with 3 sample people</button><button id="clear" disabled>Clear the summary</button><button id="export" class="primary" disabled>Save the summary table (CSV)</button></div>
+</section>
+<noscript>The summary needs JavaScript.</noscript>
+<div id="result" hidden>
+<div id="totals"></div>
+<section><div class="row"><h2>Questions to go over again</h2><label>Filter <select id="pick"><option value="retry">Most "Try again"</option><option value="empty">Most unanswered</option><option value="all">All 75 questions</option></select></label></div>
+<p>Uses each person's latest answer. Open a question to see the choices and a prompt for class.</p>
+<div id="questions"></div></section>
+<section><h2>Understanding and practice by unit</h2>
+<p>The rate is the number of right answers divided by the number of answers. Unanswered ones aren't counted, and units with no answers show "―". Mock practice and real practice are counted separately.</p>
+<div tabindex="0" class="scroll" role="region" aria-label="Summary by unit"><table><thead><tr><th>Unit</th><th>Right (%)</th><th>Right</th><th>Try again</th><th>Unanswered</th><th>Mock</th><th>Real practice<br>(own report)</th><th>Real practice<br>(files checked)</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+</div>
+</main></body></html>

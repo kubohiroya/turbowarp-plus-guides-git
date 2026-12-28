@@ -74,8 +74,8 @@ function done(summary, reason) {
     link.href = gitUnits[n].exercise;
     link.textContent = `Go on to Unit ${n+1} →`;
     const quiz = document.createElement('a');
-    quiz.href = '../progress.html#lesson-'+n;
-    quiz.textContent = 'Take the quiz (in Japanese)';
+    quiz.href = 'progress.html#lesson-'+n;
+    quiz.textContent = 'Take the quiz';
     $('actions').append(quiz,link);
     if (n===7) {
         const practice = document.createElement('a');

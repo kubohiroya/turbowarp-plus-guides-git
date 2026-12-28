@@ -13,7 +13,7 @@ strings:
   - ja: 練習の進み具合
     en: Practice progress
   - ja: <1>練習の準備と確認票</1><2>第18単元の実ファイルを確認する</2>
-    en: <1>Getting ready, and the checklist (in Japanese)</1> <2>Check the real files of Unit 18 (in Japanese)</2>
+    en: <1>Getting ready, and the checklist</1> <2>Check the real files of Unit 18</2>
   - ja: '「玉手箱の約束」 © 2026 Hiroya Kubo ／
 
       <1>乙姫の絵</1>（原画を720pxに縮小） <2>CC BY-SA 4.0</2> ／
@@ -91,9 +91,9 @@ strings:
   - ja: 練習完了　
     en: 'Practice finished: '
   - ja: 確認問題を解く
-    en: Take the quiz (in Japanese)
+    en: Take the quiz
   - ja: 実ファイルでセリフと復元履歴を確かめる
-    en: Check the line and the restored history in real files (in Japanese)
+    en: Check the line and the restored history in real files
   - ja: 次の練習へ　{1}　{2}
     en: 'Next practice: {1}. {2}'
   - ja: 第{0}単元の模擬練習を記録しました

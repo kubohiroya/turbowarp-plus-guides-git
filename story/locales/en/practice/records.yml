@@ -1,0 +1,522 @@
+# 進み具合・レポート・記録の移行・教員用集計の英訳。タグは <1>…</1> の番号、値は {0} の印で表す。訳が足りないときと、使わなくなったときはビルドが止まります。
+strings:
+  - ja: 学習の進み具合｜プラとモコのGit教室
+    en: Your progress | Pura and Moko's Git Course
+  - ja: 学習の進み具合
+    en: Your progress
+  - ja: 全25単元の中から、次に確かめたいことを選ぼう。
+    en: Choose what you want to check next from all 25 units.
+  - ja: モコ
+    en: Moko
+  - ja: 進捗を記録するには JavaScript を有効にしてください。
+    en: Please turn on JavaScript to record your progress.
+  - ja: 次のおすすめ
+    en: Suggested next
+  - ja: <1>リモートGitの自由操作</1><2>学習記録の移行</2><3>履歴の自由操作</3><4>総合演習</4><5>学習成果レポート →</5>
+    en: <1>Try remote Git freely</1><2>Moving learning records</2><3>Try history freely</3><4>Full exercises</4><5>Learning report →</5>
+  - ja: 表示する編
+    en: Parts to show
+  - ja: 全編
+    en: All parts
+  - ja: 前編
+    en: Part 1
+  - ja: 後編
+    en: Part 2
+  - ja: 応用編
+    en: Advanced
+  - ja: 絞り込み
+    en: Filter
+  - ja: すべて
+    en: All
+  - ja: 復習する
+    en: To review
+  - ja: 未回答の問題あり
+    en: With unanswered questions
+  - ja: 模擬練習が未完了
+    en: Mock practice not finished
+  - ja: 実操作が未記録
+    en: Real practice not recorded
+  - ja: 誤答を解き直す
+    en: Answer the ones you got wrong again
+  - ja: 閲覧した
+    en: Viewed
+  - ja: 実操作を行った
+    en: Did the real practice
+  - ja: 復習に追加
+    en: Add to review
+  - ja: 理解度を確認　<1></1>
+    en: Check what you learned <1></1>
+  - ja: 問題を選ぶ
+    en: Choose a question
+  - ja: もう一度解く
+    en: Answer again
+  - ja: 次の問題へ
+    en: Next question
+  - ja: 次の誤答へ
+    en: Next one you got wrong
+  - ja: 次の単元へ
+    en: Next unit
+  - ja: 単元一覧
+    en: List of units
+  - ja: 閲覧 ／ 模擬練習 ／ 実操作 ／ 確認問題
+    en: Viewed / Mock practice / Real practice / Quiz
+  - ja: 記録の見方と管理
+    en: How to read and manage the records
+  - ja: 「閲覧」は単元への直接移動や教材のリンク操作、練習画面の表示で記録します。スクロールして読んだ場合は「閲覧した」にチェックを入れられます。
+    en: '"Viewed" is recorded when you go straight to a unit, use a link in the material, or open a practice screen. If you scrolled there and read it, you can check "Viewed" yourself.'
+  - ja: 全25単元で「模擬練習」を最後まで進めると自動で記録します。第18単元の模擬練習と実ファイルの確認は別の記録です。第19単元は背景のみと背景・音の両方を試し、二つの問いに正解すると記録されます。
+    en: In all 25 units, "Mock practice" is recorded automatically when you do it to the end. In Unit 18, the mock practice and the check of real files are separate records. In Unit 19, it's recorded when you've tried changing just the backdrop and then both the backdrop and the sound, and answered the two questions correctly.
+  - ja: 「実操作」は本人の申告とファイル確認を区別します。第7単元は2作品の数値、第18単元はセリフと復元履歴、第19単元は台本と素材を確認します。ファイル確認だけでは、本人の操作手順や班での実習まではわかりません。
+    en: '"Real practice" keeps your own report apart from a check of the files. Unit 7 checks the numbers in 2 projects, Unit 18 the line and the history of the restore, and Unit 19 the script and the assets. The file check alone can''t tell what steps you took, or whether you practiced with your group.'
+  - ja: 「確認問題」は各単元3問です。以前の回答は問1に引き継ぎます。3問とも正解した単元を集計します。「誤答を解き直す」で未解決の問題だけを順に復習できます。「復習する」には誤答のある単元と「復習に追加」した単元が並びます。正解しても自分で追加した印は残ります。
+    en: '"Quiz" has 3 questions per unit. Answers from before are carried over to question 1. Units with all 3 right are counted. With "Answer the ones you got wrong again", you go through just the questions you haven''t solved. "To review" lists the units with wrong answers and the ones you marked with "Add to review". A mark you added yourself stays even after you answer correctly.'
+  - ja: このブラウザーの同じサイト内で共有します。共用端末では利用後に記録を消してください。作品・入力した文章は進捗に含めません。
+    en: The records are shared within this site in this browser. On a shared device, clear them when you're done. Projects and what you write aren't included in your progress.
+  - ja: 記録をCSVで保存
+    en: Save the records as CSV
+  - ja: 進捗を消去する
+    en: Clear your progress
+  - ja: 全25単元の進捗、予想問題の結果、手元とリモートの実験室の操作履歴・達成記録をすべて消します。元には戻せません。
+    en: This clears your progress in all 25 units, the results of the prediction questions, and the steps and achievements in the local and remote labs. You can't get them back.
+  - ja: キャンセル
+    en: Cancel
+  - ja: 全単元の進捗を消す
+    en: Clear progress in all units
+  - ja: 学習成果レポート｜プラとモコのGit教室
+    en: Learning report | Pura and Moko's Git Course
+  - ja: 学習成果レポート
+    en: Learning report
+  - ja: <1>教員用集計</1><2>学習記録の移行</2><3>進捗に戻る</3>
+    en: <1>Class summary for teachers</1><2>Moving learning records</2><3>Back to your progress</3>
+  - ja: レポートを保存
+    en: Save the report
+  - ja: 印刷・PDF
+    en: Print / PDF
+  - ja: 学習記録の表示には JavaScript が必要です。
+    en: Showing the learning record needs JavaScript.
+  - ja: 確認問題の現在の結果
+    en: Your quiz results now
+  - ja: <1></1>正解 / 75問
+    en: <1></1> right / 75 questions
+  - ja: 学んだことを試す
+    en: Try what you learned
+  - ja: 総合演習と一人二役
+    en: Full exercises and two roles
+  - ja: 予想問題とトラブル解決
+    en: Prediction questions and solving trouble
+  - ja: 実操作は自己申告とファイル確認を分けて集計します。実験室の練習は実操作や単元の75問に含めません。
+    en: Real practice is counted separately as your own report and as checked files. Practice in the labs isn't counted as real practice or in the 75 questions.
+  - ja: どの分野を復習しよう？
+    en: Which topic do you review?
+  - ja: 回答した問題のうち、再挑戦の割合が高い順です。緑は正解、オレンジは再挑戦、灰色は未回答です。
+    en: Sorted by the share of "Try again" among the questions you answered. Green is right, orange is try again, and gray is unanswered.
+  - ja: 単元ごとの結果
+    en: Results by unit
+  - ja: ○ 正解　△ 再挑戦　― 未回答　★ 復習印
+    en: ○ right △ try again ― unanswered ★ marked for review
+  - ja: 単元
+    en: Unit
+  - ja: 問1
+    en: Q1
+  - ja: 問2
+    en: Q2
+  - ja: 問3
+    en: Q3
+  - ja: 模擬
+    en: Mock
+  - ja: 実操作
+    en: Real
+  - ja: 学習記録の移行｜プラとモコのGit教室
+    en: Moving learning records | Pura and Moko's Git Course
+  - ja: 学習記録の移行
+    en: Moving learning records
+  - ja: <1>教員用集計</1><2>学習の進み具合</2><3>学習成果レポート</3>
+    en: <1>Class summary for teachers</1><2>Your progress</2><3>Learning report</3>
+  - ja: 端末を替えるときは、今の端末で保存した JSON ファイルを、新しい端末のこの画面で開きます。ファイルはブラウザー内で読み取ります。
+    en: When you change devices, open the JSON file you saved on the old device on this page on the new one. The file is read inside your browser.
+  - ja: 移行には JavaScript が必要です。
+    en: Moving records needs JavaScript.
+  - ja: 1　今の端末で保存
+    en: 1. Save on the old device
+  - ja: 25単元の進捗、75問の結果、復習印、予想問題の正解記録、実験室の再生手順と達成記録、共同制作の途中経過をまとめます。作品本体やアカウント情報は含みません。
+    en: This puts together your progress in 25 units, the results of the 75 questions, your review marks, the prediction questions you got right, the replay steps and achievements in the labs, and how far you got in the team project. The projects themselves and account information aren't included.
+  - ja: 学習記録を保存（JSON）
+    en: Save the learning record (JSON)
+  - ja: 2　新しい端末で確認
+    en: 2. Check on the new device
+  - ja: 自分で保存したファイルを選びます。選んだだけでは記録は変わりません。レポートの HTML や CSV は使えません。
+    en: Choose a file you saved yourself. Just choosing it doesn't change your records. You can't use the HTML or CSV of the report.
+  - ja: 学習記録のファイル
+    en: Learning record file
+  - ja: 記録の確認
+    en: What's in the records
+  - ja: 項目
+    en: Item
+  - ja: この端末
+    en: This device
+  - ja: ファイル
+    en: File
+  - ja: 3　この端末の記録を置き換える
+    en: 3. Replace the records on this device
+  - ja: 実験室で取り組んだ課題や途中の操作も、ファイルの内容に置き換わります。二つの記録は合算されません。今の記録を残すときは、先に「学習記録を保存」を押してください。
+    en: The challenges you worked on in the labs and any unfinished steps are replaced with what's in the file, too. The two records aren't added together. To keep the records you have now, press "Save the learning record" first.
+  - ja: この端末の記録をファイルの内容に置き換えます
+    en: Replace the records on this device with what's in the file
+  - ja: 取り込む
+    en: Replace
+  - ja: このページを離れるか、記録が変わるまでは取り込みを元に戻せます。
+    en: You can undo this until you leave the page or the records change.
+  - ja: 取り込みを元に戻す
+    en: Undo
+  - ja: 学習を再開する →
+    en: Go on learning →
+  - ja: 共用端末では、移行後に不要なファイルを残さないようにしましょう。記録ファイルには学習結果が入っています。
+    en: On a shared device, don't leave files you don't need after moving. The record file contains your learning results.
+  - ja: 教員用の学習記録集計｜プラとモコのGit教室
+    en: Class summary of learning records for teachers | Pura and Moko's Git Course
+  - ja: 教員用の学習記録集計
+    en: Class summary of learning records for teachers
+  - ja: <1>授業での使い方</1><2>学習記録の移行</2>
+    en: <1>How to use it in class</1><2>Moving learning records</2>
+  - ja: 全25単元・75問から、クラスで見直したい問題を探します。本人の同意を得て「学習記録の移行」で保存した JSON を、一人につき最新の1件ずつ選んでください。
+    en: Find the questions you want to go over again with the class, from all 25 units and 75 questions. With each person's agreement, choose the JSON they saved in "Moving learning records", only the latest one per person.
+  - ja: 学習記録をまとめて選ぶ
+    en: Choose the learning records together
+  - ja: 選び直すと集計が切り替わります。ファイルの内容は端末内だけで集計し、保存も送信もしません。このブラウザーの学習記録は変わりません。
+    en: When you choose again, the summary switches. The files are counted only on this device, and are neither saved nor sent. The learning record in this browser doesn't change.
+  - ja: ファイルを選ぶと結果が表示されます。
+    en: Choose files to see the results.
+  - ja: 見本3人分で試す
+    en: Try it with 3 sample people
+  - ja: 集計を消す
+    en: Clear the summary
+  - ja: 集計表を保存（CSV）
+    en: Save the summary table (CSV)
+  - ja: 集計には JavaScript が必要です。
+    en: The summary needs JavaScript.
+  - ja: 見直したい問題
+    en: Questions to go over again
+  - ja: 再挑戦が多い順
+    en: Most "Try again"
+  - ja: 未回答が多い順
+    en: Most unanswered
+  - ja: 全75問
+    en: All 75 questions
+  - ja: 直近の回答を使います。問題を開くと、選択肢と授業での問いかけを確認できます。
+    en: Uses each person's latest answer. Open a question to see the choices and a prompt for class.
+  - ja: 単元ごとの理解度と実習
+    en: Understanding and practice by unit
+  - ja: 正答率は正解数を回答数で割った値です。未回答を除き、回答がない単元は「―」と表示します。模擬練習と実操作は別々に数えます。
+    en: The rate is the number of right answers divided by the number of answers. Unanswered ones aren't counted, and units with no answers show "―". Mock practice and real practice are counted separately.
+  - ja: 単元別集計表
+    en: Summary by unit
+  - ja: 正答率
+    en: Right (%)
+  - ja: 正解
+    en: Right
+  - ja: 再挑戦
+    en: Try again
+  - ja: 未回答
+    en: Unanswered
+  - ja: 模擬完了
+    en: Mock
+  - ja: 実操作<1/>自己申告
+    en: Real practice<1/>(own report)
+  - ja: 実操作<1/>ファイル確認
+    en: Real practice<1/>(files checked)
+  - ja: 閲覧
+    en: Viewed
+  - ja: 模擬練習
+    en: Mock practice
+  - ja: 実操作の記録
+    en: Real practice recorded
+  - ja: 全3問に正解
+    en: All 3 right
+  - ja: 単元一覧　{0}件
+    en: 'List of units: {0}'
+  - ja: ✓ 閲覧
+    en: ✓ Viewed
+  - ja: 未閲覧
+    en: Not viewed
+  - ja: ✓ 模擬
+    en: ✓ Mock practice
+  - ja: 模擬未完
+    en: No mock practice
+  - ja: ✓ ファイル確認
+    en: ✓ Files checked
+  - ja: ✓ 自己申告
+    en: ✓ Own report
+  - ja: 実操作未記録
+    en: No real practice
+  - ja: ・再挑戦
+    en: ' · try again'
+  - ja: 正解 {0}/3{1}
+    en: Right {0}/3{1}
+  - ja: '{0}　{1}'
+    en: '{0}: {1}'
+  - ja: 復習
+    en: Review
+  - ja: 該当する単元はありません。絞り込みを変えてみよう。
+    en: No units match. Try changing the filter.
+  - ja: 復習する（{0}）
+    en: To review ({0})
+  - ja: 誤答を解き直す（{0}問）
+    en: Answer the ones you got wrong again ({0})
+  - ja: 保存領域を使えないため、記録はこの画面限りです。
+    en: The storage area can't be used, so the records stay only on this screen.
+  - ja: このブラウザーに自動保存します。全25単元の模擬練習と実操作を別々に記録します。
+    en: Saved automatically in this browser. Mock and real practice of all 25 units are recorded separately.
+  - ja: '{0}　／　第{1}単元'
+    en: '{0} / Unit {1}'
+  - ja: 図解
+    en: Pictures
+  - ja: 会話と解説
+    en: Conversations and explanations
+  - ja: 実ファイルを確認
+    en: Check real files
+  - ja: 模擬練習を開く
+    en: Open the mock practice
+  - ja: 模擬練習は完了。
+    en: 'Mock practice: finished. '
+  - ja: 模擬練習は未完了。
+    en: 'Mock practice: not finished. '
+  - ja: 実操作はファイルから結果を確認済み。
+    en: 'Real practice: the result was checked from the files.'
+  - ja: 実操作は自己申告で記録済み。
+    en: 'Real practice: recorded from your own report.'
+  - ja: 教材を読んだだけでは実操作は記録されません。手元で試したら自分でも記録できます。
+    en: Just reading the material doesn't record real practice. When you've tried it yourself, you can record it on your own.
+  - ja: '{0} / 3 正解'
+    en: '{0} / 3 right'
+  - ja: 問{0} {1}
+    en: Q{0} {1}
+  - ja: ' 正解'
+    en: ' right'
+  - ja: ' 再挑戦'
+    en: ' try again'
+  - ja: ' 未回答'
+    en: ' unanswered'
+  - ja: 問{0}{1}
+    en: Question {0}{1}
+  - ja: 次の未回答へ
+    en: Next unanswered one
+  - ja: ✓ 正解。
+    en: '✓ Right. '
+  - ja: 復習に追加しました。正解は「{0}」。
+    en: 'Added to your review. The right answer is "{0}". '
+  - ja: 　この単元は全問正解！
+    en: ' You got everything right in this unit!'
+  - ja: モコ「{0}」と考えたときは、ここに注目してね。
+    en: 'Moko: If you thought "{0}", look here.'
+  - ja: 第{0}単元の練習で確かめる →
+    en: Check it in the practice of Unit {0} →
+  - ja: 復習に追加した単元はありません。
+    en: You haven't added any units to your review.
+  - ja: 選択した条件の単元はすべて確認しました。
+    en: You've checked all the units that match the filter.
+  - ja: 題名
+    en: Title
+  - ja: 確認問題
+    en: Quiz
+  - ja: 完了
+    en: Finished
+  - ja: 未完了
+    en: Not finished
+  - ja: ファイル確認
+    en: Files checked
+  - ja: 自己申告
+    en: Own report
+  - ja: 未記録
+    en: Not recorded
+  - ja: 全問正解
+    en: All right
+  - ja: '{0}/3 正解'
+    en: '{0}/3 right'
+  - ja: 試作
+    en: Trial
+  - ja: 統合
+    en: Merge
+  - ja: 復旧
+    en: Recovery
+  - ja: 一人二役
+    en: Two roles
+  - ja: 誤送信
+    en: Wrong push
+  - ja: 取り込み忘れ
+    en: Forgot to pull
+  - ja: 公開版の復旧
+    en: Fix the published version
+  - ja: 総合演習「{0}」に挑戦
+    en: Try the full exercise "{0}"
+  - ja: 75問に正解し、全単元の模擬練習を終えました。今度は操作を組み合わせよう。
+    en: You answered all 75 questions correctly and finished the mock practice of every unit. Now combine the steps.
+  - ja: 課題を開く
+    en: Open the challenge
+  - ja: 次は自分で課題を作ろう
+    en: Next, make a challenge yourself
+  - ja: 総合演習も達成しました。違う順序で統合すると、履歴はどう変わるかな？
+    en: You finished the full exercises, too. How does the history change if you merge in a different order?
+  - ja: 自由操作へ
+    en: Try freely
+  - ja: 図解を見る
+    en: Look at the pictures
+  - ja: 練習する
+    en: Practice
+  - ja: 第{0}単元　{1}
+    en: 'Unit {0}: {1}'
+  - ja: 問{0}を解き直す
+    en: Answer question {0} again
+  - ja: この単元で{0}問を間違えました。図解と練習で確かめてから、もう一度考えよう。
+    en: You got {0} wrong in this unit. Check with the pictures and the practice, then think again.
+  - ja: 復習印を見る
+    en: See the review mark
+  - ja: 自分で復習に追加した単元です。操作の理由を説明できたら、復習の印を外そう。
+    en: You added this unit to your review yourself. When you can explain why each step is needed, take the mark off.
+  - ja: 問{0}に答える
+    en: Answer question {0}
+  - ja: まず図解を読んで、練習と確認問題に進もう。
+    en: Read the pictures first, then go on to the practice and the questions.
+  - ja: まだ答えていない問題があります。問{0}から続けよう。
+    en: There are questions you haven't answered yet. Go on from question {0}.
+  - ja: 確認問題は全問正解です。次は自分で操作して結果を確かめよう。
+    en: You got all the questions right. Next, do it yourself and check the result.
+  - ja: 　問{0}「{1}」
+    en: ' Question {0}: "{1}"'
+  - ja: 保存・差分・コミット
+    en: Saving, diffs and commits
+  - ja: 履歴の比較と復元
+    en: Comparing and restoring history
+  - ja: 分岐・統合・競合
+    en: Branches, merges and conflicts
+  - ja: 複製と同期
+    en: Cloning and syncing
+  - ja: 分担・提案・レビュー
+    en: Sharing work, proposals and reviews
+  - ja: 紙芝居の制作
+    en: Making a kamishibai
+  - ja: 検査と公開
+    en: Checking and publishing
+  - ja: 　再挑戦 {0}
+    en: ' · try again {0}'
+  - ja: プラとモコのGit教室　／　{0} 時点
+    en: Pura and Moko's Git Course / as of {0}
+  - ja: 保存領域にアクセスできません。この画面で確認できる記録だけを表示しています。
+    en: The storage area can't be reached. Only the records available on this screen are shown.
+  - ja: このブラウザーの記録です。保存すると、今の結果を HTML ファイルで残せます。
+    en: These are the records in this browser. When you save, your results so far are kept as an HTML file.
+  - ja: 正解　{0}問
+    en: 'Right: {0}'
+  - ja: 再挑戦　{1}問
+    en: 'Try again: {1}'
+  - ja: 未回答　{2}問
+    en: 'Unanswered: {2}'
+  - ja: 実操作・自己申告
+    en: 'Real practice: own report'
+  - ja: 実操作・ファイル確認
+    en: 'Real practice: files checked'
+  - ja: 枝を間違えた
+    en: Wrong branch
+  - ja: 余計な変更
+    en: Extra change
+  - ja: 一部だけ復旧
+    en: Recover one part
+  - ja: ✓ 達成
+    en: ✓
+  - ja: 未達成
+    en: (not done)
+  - ja: 　／　
+    en: ' / '
+  - ja: 手元の予想問題 {0} / 6 問正解済み　／　リモートの予想問題 {1} / 6 問正解済み　／　{2}
+    en: 'Local prediction questions: {0} / 6 right · Remote prediction questions: {1} / 6 right · {2}'
+  - ja: '{1}　{2}'
+    en: '{1} {2}'
+  - ja: 第{2}単元 問{3} {4}
+    en: 'Unit {2}, question {3}: {4}'
+  - ja: '{1}{2}　{3}'
+    en: '{1}{2} {3}'
+  - ja: Git教室の学習成果
+    en: Git Course learning results
+  - ja: 閲覧した単元
+    en: Units viewed
+  - ja: 模擬練習を完了
+    en: Mock practice finished
+  - ja: 実操作を記録
+    en: Real practice recorded
+  - ja: 正解した問題
+    en: Questions you got right
+  - ja: 再挑戦の問題
+    en: Questions to try again
+  - ja: 手動の復習印
+    en: Review marks you added
+  - ja: 手元の予想問題の正解数
+    en: Local prediction questions right
+  - ja: 手元の自由操作の手順数
+    en: Steps in trying freely, local
+  - ja: リモートの予想問題の正解数
+    en: Remote prediction questions right
+  - ja: リモートの全練習の手順数
+    en: Steps in all remote practice
+  - ja: 達成した課題
+    en: Challenges done
+  - ja: 保存領域を利用できないため、この画面では移行できません。
+    en: The storage area can't be used, so you can't move records on this screen.
+  - ja: 記録が2MBを超えています。
+    en: The records are over 2 MB.
+  - ja: JSON の保存を開始しました。保存先を確認してください。
+    en: Started saving the JSON. Check where it's saved.
+  - ja: 2MB以下の記録ファイルを選んでください。
+    en: Choose a record file of 2 MB or less.
+  - ja: '{0} の内容を確認してください。まだ取り込んでいません。'
+    en: Check what's in {0}. Nothing has been replaced yet.
+  - ja: JSON を読み取れません。記録は変わっていません。
+    en: The JSON can't be read. Your records haven't changed.
+  - ja: 取り込みを中止しました。
+    en: Stopped. Nothing was replaced.
+  - ja: 取り込みました。学習を再開できます。
+    en: Your records are replaced. You can go on learning.
+  - ja: 取り込み前の記録に戻しました。
+    en: Put back the records from before.
+  - ja: ほかの画面で記録が変わりました。現在の記録を確認してください。
+    en: The records changed on another screen. Check the records you have now.
+  - ja: 該当する問題はありません。
+    en: There are no such questions.
+  - ja: 第{0}単元・問{1}　{2}
+    en: 'Unit {0}, question {1}: {2}'
+  - ja: 再挑戦 {0}　正解 {1}　未回答 {2}
+    en: Try again {0} · Right {1} · Unanswered {2}
+  - ja: 模擬練習を開く →
+    en: Open the practice →
+  - ja: 誤答の選択肢　{0}
+    en: 'Wrong choice: {0}'
+  - ja: 正解　{0}。{1}
+    en: 'Right answer: {0}. {1}'
+  - ja: 問いかけ　{0}
+    en: 'Prompt: {0}'
+  - ja: 記録数
+    en: Records
+  - ja: 確認中　{0} / {1}
+    en: Checking {0} / {1}
+  - ja: 件目を除外しました。
+    en: ': this file was left out. '
+  - ja: 2MBを超えています。
+    en: It's over 2 MB.
+  - ja: 形式または内容を確認してください。
+    en: Check its format and contents.
+  - ja: 見本を表示中です。架空の3人が第1・8・12単元に取り組みました。
+    en: Showing a sample. Three made-up people worked on Units 1, 8 and 12.
+  - ja: '{0}件を集計、{1}件を除外しました。同じ人の記録を複数選ぶと別々に数えます。'
+    en: Counted {0}, left out {1}. If you choose several records of the same person, they're counted separately.
+  - ja: 単元（見本）
+    en: Unit (sample)
+  - ja: 実操作（自己申告）
+    en: Real practice (own report)
+  - ja: 実操作（ファイル確認）
+    en: Real practice (files checked)
+  - ja: 問
+    en: No.
+  - ja: 問題
+    en: Question
+  - ja: 形式や記録の内容が正しくありません。Git教室で保存した JSON を選んでください。
+    en: The format or content of the records isn't right. Choose a JSON file saved in the Git Course.
+  - ja: 移行する学習記録がありません。
+    en: There are no learning records to move.

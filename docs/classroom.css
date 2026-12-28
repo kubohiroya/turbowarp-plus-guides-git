@@ -18,3 +18,5 @@ th,td {padding:10px 6px;border-bottom:1px solid var(--line);text-align:center}
 th:first-child {width:32%;text-align:left}
 thead {background:var(--page)}
 @media(max-width:680px){#totals{grid-template-columns:repeat(2,1fr)}#totals b{font-size:1.35rem}.studio #pick{margin:6px 0}}
+/* 英語の見出しを単語の途中で折り返さない。 */
+.studio thead th {overflow-wrap:break-word}

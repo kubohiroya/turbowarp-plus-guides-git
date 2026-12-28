@@ -33,7 +33,7 @@
             ['全3問に正解',records.filter(r=>score(r)===3).length,units.length]];
         $('totals').innerHTML=counts.map(([label,count,total])=>`<div>${label}<strong>${count} / ${total}</strong><progress aria-label="${label}" value="${count}" max="${total}"></progress></div>`).join('');
         const filtered=list();
-        $('count').textContent='単元一覧　'+filtered.length+'件';
+        $('count').textContent=`単元一覧　${filtered.length}件`;
         $('rows').replaceChildren();
         for(const u of filtered) {
             const r=get(u.n);
@@ -44,9 +44,9 @@
                 [r.view?'✓ 閲覧':'未閲覧',r.view],
                 [r.sim?'✓ 模擬':'模擬未完',r.sim],
                 [r.task==='files'?'✓ ファイル確認':r.task?'✓ 自己申告':'実操作未記録',r.task],
-                ['正解 '+score(r)+'/3'+(results(r).includes('retry')?'・再挑戦':''),score(r)===3]
+                [`正解 ${score(r)}/3${results(r).includes('retry')?'・再挑戦':''}`,score(r)===3]
             ];
-            button.textContent=String(u.n).padStart(2,'0')+'　'+u.title;
+            button.textContent=`${String(u.n).padStart(2,'0')}　${u.title}`;
             const group=document.createElement('span');
             group.className='metrics';
             for(const [label,ok] of labels){
@@ -61,16 +61,16 @@
             $('rows').append(button);
         }
         if(!filtered.length)$('rows').textContent='該当する単元はありません。絞り込みを変えてみよう。';
-        $('next').textContent='復習する（'+records.filter(review).length+'）';
+        $('next').textContent=`復習する（${records.filter(review).length}）`;
         const count=mistakes().length;
         $('mistakes').disabled=!count;
-        $('mistakes').textContent='誤答を解き直す（'+count+'問）';
+        $('mistakes').textContent=`誤答を解き直す（${count}問）`;
         $('storage').className=gitLearning.temporary()?'warn':'';
         $('storage').textContent=gitLearning.temporary()?'保存領域を使えないため、記録はこの画面限りです。':'このブラウザーに自動保存します。全25単元の模擬練習と実操作を別々に記録します。';
     }
     function detail(index=firstQuestion(get(current.n)),retry=false) {
         const u=current,r=get(u.n);
-        $('num').textContent=parts[u.file]+'　／　第'+u.n+'単元';
+        $('num').textContent=`${parts[u.file]}　／　第${u.n}単元`;
         $('lesson-title').textContent=u.title;
         $('links').replaceChildren();
         for(const [label,url] of [['図解',u.file+'#unit-'+u.unit],['会話と解説','talk-lessons/'+u.file+'#chapter-'+String(u.n).padStart(2,'0')],['実ファイルを確認',u.fileCheck],['模擬練習を開く',u.exercise]]){
@@ -87,12 +87,12 @@
         const bank=quizFor(u);
         const [q,right,wrong,why]=bank[index];
         const answers=results(r);
-        $('score').textContent=score(r)+' / 3 正解';
+        $('score').textContent=`${score(r)} / 3 正解`;
         $('items').replaceChildren();
         answers.forEach((value,i)=>{
             const tab=document.createElement('button');
-            tab.textContent='問'+(i+1)+' '+(value==='pass'?'✓':value==='retry'?'再挑戦':'未回答');
-            tab.setAttribute('aria-label','問'+(i+1)+(value==='pass'?' 正解':value==='retry'?' 再挑戦':' 未回答'));
+            tab.textContent=`問${i+1} ${value==='pass'?'✓':value==='retry'?'再挑戦':'未回答'}`;
+            tab.setAttribute('aria-label',`問${i+1}${value==='pass'?' 正解':value==='retry'?' 再挑戦':' 未回答'}`);
             if(i===index)tab.setAttribute('aria-current','step');
             tab.onclick=()=>openQuestion(i,value==='retry');
             $('items').append(tab);
@@ -131,16 +131,16 @@
         if(result){
             const correct=result==='pass';
             $('feedback').className=correct?'correct':'wrong';
-            $('feedback').textContent=(correct?'✓ 正解。':'復習に追加しました。正解は「'+right+'」。')+why+
+            $('feedback').textContent=(correct?'✓ 正解。':`復習に追加しました。正解は「${right}」。`)+why+
                 (score(r)===3?'　この単元は全問正解！':'');
             if(!correct){
                 const host=$('coaching');
                 host.hidden=false;
-                host.textContent='モコ「'+wrong+'」と考えたときは、ここに注目してね。';
+                host.textContent=`モコ「${wrong}」と考えたときは、ここに注目してね。`;
                 gitCoach.explain(host,u.n,index);
                 const link=document.createElement('a');
                 link.href=u.exercise;
-                link.textContent='第'+u.n+'単元の練習で確かめる →';
+                link.textContent=`第${u.n}単元の練習で確かめる →`;
                 host.append(link);
             }
         }
@@ -208,7 +208,7 @@
         for(const u of units){
             const r=get(u.n);
             data.push([String(u.n),u.title,r.view?'閲覧':'未閲覧',r.sim?'完了':'未完了',
-                r.task==='files'?'ファイル確認':r.task?'自己申告':'未記録',score(r)===3?'全問正解':score(r)+'/3 正解',review(r)?'復習':'',
+                r.task==='files'?'ファイル確認':r.task?'自己申告':'未記録',score(r)===3?'全問正解':`${score(r)}/3 正解`,review(r)?'復習':'',
                 ...results(r).map(v=>v==='pass'?'正解':v==='retry'?'再挑戦':'未回答')]);
         }
         const csv=data.map(row=>row.map(cell=>'"'+cell.replaceAll('"','""')+'"').join(',')).join('\r\n');
