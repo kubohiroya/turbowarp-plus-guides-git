@@ -62,14 +62,14 @@ const escape = (value: string) => value.replaceAll('&', '&amp;').replaceAll('<',
 const gifPath = (scene: string) => `assets/git-${scene}.gif`;
 
 // Reuse the four index entries, including their order and embedded captions.
-export function unitDiagrams(unit: string) {
+export function unitDiagrams(unit: string, t: (japanese: string) => string = value => value) {
     const diagrams = topics.map(({name, items}) => {
         const matches = items.filter(([id]) => id === unit);
         if (matches.length !== 1) throw new Error(`Expected one diagram for ${unit} in ${name}`);
         const [, scene, title, description, ...captions] = matches[0]!;
-        return {category: name, title, description, src: gifPath(scene), captions};
+        return {category: t(name), title: t(title), description: t(description), src: gifPath(scene), captions: captions.map(t)};
     });
-    const comparison = simulatorDiagram(unit);
+    const comparison = simulatorDiagram(unit, t);
     return comparison ? [...diagrams, comparison] : diagrams;
 }
 

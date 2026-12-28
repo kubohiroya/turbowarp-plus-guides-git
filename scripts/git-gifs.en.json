@@ -1,0 +1,325 @@
+{
+  "source": "095bfff359ad142258defe39531c970023b8640828cf02547dc1f96182e17753",
+  "files": {
+    "repository-0": {
+      "sha256": "cb79aadac1f01e3dfc968620a93f5cdd3826024f2d972071e79f22ba50b38840",
+      "offsets": [
+        800,
+        44700,
+        88179
+      ]
+    },
+    "record": {
+      "sha256": "b618d32d5cb344d5018aa619cf1cec7284181020c41bb6aaf9ce123718cd0d14",
+      "offsets": [
+        800,
+        37272,
+        75493
+      ]
+    },
+    "diff": {
+      "sha256": "f8acca88a937c3d517e85b675141bc7d159b6f6198cb4ef3e706d14c03447fad",
+      "offsets": [
+        800,
+        46613,
+        90349
+      ]
+    },
+    "stage": {
+      "sha256": "0f7cb4a368a0eff49d3e92edc12eb1014db9e9e7846ce4e67125e40b5c050eb2",
+      "offsets": [
+        800,
+        39334,
+        95476
+      ]
+    },
+    "history-0": {
+      "sha256": "ddc79a22c7330bf03a5bcca769e64c22519906251d51413627ab42866d5f9ad2",
+      "offsets": [
+        800,
+        35908,
+        75017
+      ]
+    },
+    "history-intro-0": {
+      "sha256": "50dabd937fed38746a263aa3955d0424b6a20f6be2b03c3aaf6d1278ed5e9edf",
+      "offsets": [
+        800,
+        28297,
+        81898
+      ]
+    },
+    "recovery-0": {
+      "sha256": "d48972e0c3efb6206fb61bd9c44f78dae175e4ccfd9632fe91d487679fdfd516",
+      "offsets": [
+        800,
+        44969,
+        89947
+      ]
+    },
+    "branch": {
+      "sha256": "221a5a84b4edf51fa3f1a9f84548694e5806b3bf9daf3456f19cf28788be381e",
+      "offsets": [
+        800,
+        24894,
+        74474
+      ]
+    },
+    "merge": {
+      "sha256": "0e31fbd5e9357a20c4d9dd0317a07613f34664b17c84e974ae9a4b6c93864ec7",
+      "offsets": [
+        800,
+        49465,
+        90683
+      ]
+    },
+    "conflict-0": {
+      "sha256": "64d656180123c975cf94d612c458a69f60d230e4da93da105873ae2cea70a989",
+      "offsets": [
+        800,
+        74269,
+        112622
+      ]
+    },
+    "repository-1": {
+      "sha256": "5866ebd024be440d452405a98edab8153884bdbf623a95f0aca70670b3c0e06a",
+      "offsets": [
+        800,
+        51283,
+        101024
+      ]
+    },
+    "repo": {
+      "sha256": "c8854fe2f15b58a0c69694291bc269dd7b9048199c1197efca72066cc6ed32c4",
+      "offsets": [
+        800,
+        34021,
+        65000
+      ]
+    },
+    "patch": {
+      "sha256": "82f9ea7bd15b5e98ee94c0d410bc8b47b92a098c03d60cfc239bbbe0442f3f8a",
+      "offsets": [
+        800,
+        29749,
+        61138
+      ]
+    },
+    "index": {
+      "sha256": "f437423990ce9345baa01bb8a88ce2b83800ae96619d841179a3cde07203ab1a",
+      "offsets": [
+        800,
+        55851,
+        100620
+      ]
+    },
+    "history-1": {
+      "sha256": "fa44f9c508c27b2ee795951d7057611bcb86040bfa4504892cd4beb26399630d",
+      "offsets": [
+        800,
+        44912,
+        90757
+      ]
+    },
+    "history-intro-1": {
+      "sha256": "68771646bc5ad78cee1c2cfcc19a74c8cb6017a5b3f4622d8309ba861d18ae42",
+      "offsets": [
+        800,
+        45730,
+        93242
+      ]
+    },
+    "recovery-1": {
+      "sha256": "9ab7a24a8995d21a75fb560ea744c4e86ff66ccfa36181dff478664d4515f7e0",
+      "offsets": [
+        800,
+        48765,
+        95746
+      ]
+    },
+    "ref": {
+      "sha256": "7d939e6ac85ab49bab590cd7e6d49d0bd0965caea1e6a3d33d2dc2e233f04ed9",
+      "offsets": [
+        800,
+        23763,
+        63972
+      ]
+    },
+    "merge-kinds": {
+      "sha256": "16974b809c2c3e96aefacd6f4810fd046aa172d6566c6f73abc9100614b62673",
+      "offsets": [
+        800,
+        50740,
+        99640
+      ]
+    },
+    "conflict-1": {
+      "sha256": "d3e88e1f2e717ebe69f8f459e60423eb7a60d4ca92a529f7f865fd9caf1c2804",
+      "offsets": [
+        800,
+        49254,
+        97157
+      ]
+    },
+    "repository-2": {
+      "sha256": "fe552bb381bbeeefe97b017f6ebd3977935a5ec15aed7c9e24e314ec3131a858",
+      "offsets": [
+        800,
+        53081,
+        113119
+      ]
+    },
+    "save": {
+      "sha256": "5982512b7b99214fa3fc81b7a6e9171efc4a1aa8bfd5e5dd00b88b7417ee88e7",
+      "offsets": [
+        800,
+        31890,
+        70758
+      ]
+    },
+    "compare": {
+      "sha256": "22fe6133cd8d924ac30a0aaa464749c03eebb67f362e953f495eccfde0ca5dd6",
+      "offsets": [
+        800,
+        42783,
+        84798
+      ]
+    },
+    "select": {
+      "sha256": "6b5fe124ff506ef66cc1de7cf36584fc4a9531deb6d85d9d96d793f1b0657ad8",
+      "offsets": [
+        800,
+        38073,
+        94286
+      ]
+    },
+    "history-2": {
+      "sha256": "6c2e31cbde11a7d8604f81c1d740813ea452fc8dc6e8a912412550aad515488e",
+      "offsets": [
+        800,
+        52525,
+        103313
+      ]
+    },
+    "history-intro-2": {
+      "sha256": "09753a40ad177bdd3f634279ec7d2061a6b5afe059f9199973d8c2d2934cf6ab",
+      "offsets": [
+        800,
+        54883,
+        107792
+      ]
+    },
+    "recovery-2": {
+      "sha256": "38636e99fb42e29212111bbf9b373d264973d9b77199aaed8fe52a449af4c2e5",
+      "offsets": [
+        800,
+        46062,
+        90341
+      ]
+    },
+    "switch": {
+      "sha256": "ac918481e57df5b34a4e34f75c5d144d494cc7356c38e27b30a2c3ad59104ed6",
+      "offsets": [
+        800,
+        61919,
+        106366
+      ]
+    },
+    "inspect": {
+      "sha256": "3f6d0db05f795553fa9c6e828a40ae8c2c2d7e4de4c2ef978bd7f8e260417169",
+      "offsets": [
+        800,
+        62497,
+        130969
+      ]
+    },
+    "conflict-2": {
+      "sha256": "a8cb609b5f3109d517ddc97b9b7c5cf3f3b94ba565627fb5fa80c89630a1169e",
+      "offsets": [
+        800,
+        48257,
+        96635
+      ]
+    },
+    "repository-3": {
+      "sha256": "4fff08b01b05ae14713c9f14be242d80fb21a156ed381dd8c5a5d337d6d52773",
+      "offsets": [
+        800,
+        48144,
+        94794
+      ]
+    },
+    "alone": {
+      "sha256": "db186f6fd74ad8a14a6c4ff9ed181bc2d70f7d462c28caf67bacf678b613925a",
+      "offsets": [
+        800,
+        37743,
+        85133
+      ]
+    },
+    "score": {
+      "sha256": "0ccf283bf9a155b934acee7ffd585e5af048d098244d22efcce99a60b975c2bc",
+      "offsets": [
+        800,
+        41026,
+        99052
+      ]
+    },
+    "omit": {
+      "sha256": "51a1dcf8af963697518eb0956102a498a7e71b2bac895f14104f214463bcf415",
+      "offsets": [
+        800,
+        46872,
+        78218
+      ]
+    },
+    "history-3": {
+      "sha256": "f7dacb80e612c4bb81a4443f91eb9d57e141efdae603ce7cbb5a319fc8270b64",
+      "offsets": [
+        800,
+        44812,
+        88757
+      ]
+    },
+    "history-intro-3": {
+      "sha256": "936324317ed775e752919ecea59d41bc9bf122e0fb4953f76b5797c66426dcf3",
+      "offsets": [
+        800,
+        40144,
+        80426
+      ]
+    },
+    "recovery-3": {
+      "sha256": "5746a2db2e9259e36180c3a2253e968c0e98266fc1de2847c2da26c8806105e3",
+      "offsets": [
+        800,
+        27349,
+        78019
+      ]
+    },
+    "safe": {
+      "sha256": "10349f7faf2c6685a355adfa0572930d8e40b52507f6ac74a7a71b27d7d4ff27",
+      "offsets": [
+        800,
+        69534,
+        136387
+      ]
+    },
+    "merge-direction": {
+      "sha256": "fe8562acbf6f58fa35044fff0c51ed6009b2e3d9add71c82ec2ea1d913220118",
+      "offsets": [
+        800,
+        45756,
+        82718
+      ]
+    },
+    "conflict-3": {
+      "sha256": "dd68cd93e238c3c8b4b3761d227ed07ad496283e71779c12661416d098fcd422",
+      "offsets": [
+        800,
+        48110,
+        97219
+      ]
+    }
+  }
+}

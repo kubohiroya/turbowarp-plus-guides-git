@@ -31,7 +31,7 @@ window.gitLearning = (() => {
             if (active && !document.body.classList.contains('school')) {
                 link.href = 'progress.html#lesson-'+active;
                 const row=get(active);
-                const prefix=link.closest('#simulator-nav')?'':'第'+active+'単元の';
+                const prefix=link.closest('#simulator-nav')?'':`第${active}単元の`;
                 link.textContent=prefix+'進捗と確認問題'+(row.sim?'　✓ 模擬練習': '')+(row.task==='files'?'　✓ ファイル確認':'');
             }
             if (temporary) link.textContent='学習の進み具合（この画面限り）';

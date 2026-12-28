@@ -99,7 +99,7 @@ function score() {
         at('01', tag(173, 94, 128, '最大数   5')) + at('2', tag(173, 94, 128, '最大数   6', mint, green) + mark(104, 75, 138, 38));
 }
 
-function changes(scene: 'stage' | 'select' | 'omit') {
+function changes(scene: 'stage' | 'select' | 'omit', pencil = 'M111 101l11-13') {
     const unfinished = scene === 'omit';
     const saved = unfinished ? '12' : '2';
     const row = (y: number, label: string, selected: boolean) =>
@@ -114,7 +114,7 @@ function changes(scene: 'stage' | 'select' | 'omit') {
             text(246, 94, '1件', green)) +
         row(56, 'コード', true) + row(95, '背景案', false) +
         at('2', mark(20, 78, 108, 34)) +
-        (unfinished ? at('2', path('M111 101l11-13', amber, 5)) : '');
+        (unfinished ? at('2', path(pencil, amber, 5)) : '');
 }
 
 function prepare() {
@@ -268,7 +268,7 @@ const figures: Record<string, () => string> = {
 };
 
 // Three-state diagrams use labeled state boxes, highlighting the active state.
-function stateSequence(scene: string) {
+function stateSequence(scene: string, t?: Translate) {
     const item = topics.flatMap(t => t.items).find(item => item[1] === scene);
     if (!item) throw new Error('Unknown diagram: ' + scene);
     const labels = item.slice(4);
@@ -276,15 +276,31 @@ function stateSequence(scene: string) {
     return labels.map((label, i) => {
         const x = 58 + i * 102;
         const pieces = Array.from(label);
-        const lines = [pieces.slice(0, 7).join(''), pieces.slice(7, 14).join(''), pieces.slice(14).join('')].filter(Boolean);
+        // Translated captions are wrapped between words.
+        const lines = t ? wrap(t(label)) : [pieces.slice(0, 7).join(''), pieces.slice(7, 14).join(''), pieces.slice(14).join('')].filter(Boolean);
         return rect(x-45, 32, 90, 85, paper, '#d9dfef') + at(String(i),rect(x-44,33,88,83,mint)) +
             node(x, 23, String(i+1), violet) +
-            lines.map((line, j) => text(x, 54+j*17, esc(line), ink, 11)).join('') +
+            lines.map((line, j) => text(x, (lines.length > 3 ? 48 : 54)+j*(lines.length > 3 ? 15 : 17), esc(line), ink, 11)).join('') +
             at(String(i), mark(x-45, 31, 90, 86)) +
             (i < 2 ? arrow(x+46, 85, x+56) : '');
     }).join('');
 }
 
-export function diagram(scene: Scene) {
-    return `<svg class="git-diagram" viewBox="0 0 320 132" aria-hidden="true" text-anchor="middle">${figures[scene] ? figures[scene]() : stateSequence(scene)}</svg>`;
+type Translate = (japanese: string) => string;
+function wrap(label: string, limit = 14) {
+    const lines: string[] = [];
+    for (const word of label.split(' ')) {
+        if (lines.length && (lines.at(-1) + ' ' + word).length <= limit) lines[lines.length - 1] += ' ' + word;
+        else lines.push(word);
+    }
+    if (lines.length > 5) throw new Error('Too long for the diagram: ' + label);
+    return lines;
+}
+
+/** t があれば、図の中の文字を訳す（英語版）。 */
+export function diagram(scene: Scene, t?: Translate) {
+    // The English label is longer, so the pencil stands further to the right.
+    const drawing = t && scene === 'omit' ? changes('omit', 'M127 102l9-12') : figures[scene] ? figures[scene]() : stateSequence(scene, t);
+    const translated = t && figures[scene] ? drawing.replace(/(<text\b[^>]*>)([^<]*)(<\/text>)/g, (_, open, label, close) => open + t(label) + close) : drawing;
+    return `<svg class="git-diagram" viewBox="0 0 320 132" aria-hidden="true" text-anchor="middle">${translated}</svg>`;
 }

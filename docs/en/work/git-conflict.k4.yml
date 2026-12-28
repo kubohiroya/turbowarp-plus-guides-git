@@ -1,0 +1,408 @@
+# Git: Two changes clashed!
+# Generated from the Japanese source story/lessons/git-conflict.k4.yml and story/locales/en/git-conflict.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: "Git: Two changes clashed!"
+  summary: Compare both of the conflicting changes, and resolve them after checking what each was for.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Try it
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: You changed it to 7 stars, and I changed it to 8. We both changed the same number. Shall we settle it with rock-paper-scissors? ...No, I guess not.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: When the same count is set to different values, Git can't tell which one is right. This is a conflict.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: So Git doesn't choose the answer, and the two of us talk it over?
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text: Right. A conflict isn't so much a failure as a sign that people need to decide.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-0
+        text:
+          - "It's 6 in "
+          - span:
+              text: B, which they share
+              style: keyword
+          - ". It's 7 on "
+          - span:
+              text: Pura's main
+              style: keyword
+          - " and 8 on "
+          - span:
+              text: Moko's experiment
+              style: keyword
+          - . Both are changes from B.
+        figure:
+          asset: figure_git_conflict
+          alt: The common B has 6. Pura on main changed it to 7, and Moko on experiment changed it to 8. Git can't decide, so it's a conflict, and the two of them talk it over and decide.
+          caption: The same number, changed to different values
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: feature-1
+        text: Is it OK to just pick one of the values and be done?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-2
+        text: Let's say I chose 7 so it wouldn't be too hard, and you chose 8 so people could play longer. Check what we both wanted, then agree.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: conflict-abort
+        text: What if we can't agree?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: conflict-abort-answer
+        text: You can stop the merge and go back to before it started. Don't just delete the conflict markers written in the file (such as <<<<<<<), and don't throw away one side without a reason.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: Let's try 7. If it doesn't work out, we can stop the merge.
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        point:
+          block: key
+        text: What happens when two people change the same number under the G key? Open 10-conflict from the ZIP as a disposable copy. We practice with external Git here.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: before-conflict
+        point:
+          block: call
+          input: count
+        text: The number to compare is the count on the left. It was 6. On the two branches, it's changed to different numbers.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-0
+        text: On main, run git merge experiment. Use git status to check project.source.json, which is in conflict.
+        figure:
+          asset: result_conflict_practice_0
+          alt: The output of git merge experiment says CONFLICT. In git status, project.source.json is "both modified".
+          caption: 'It stops because both changed the same number: the file in conflict is "both modified"'
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-1
+        text: Compare the counts in the common B, main and experiment, and talk about why each was changed to 7 or 8.
+        figure:
+          asset: result_conflict_practice_1
+          alt: The counts taken from project.source.json in the three versions. B has 6, main has 7 and experiment has 8.
+          caption: The common B has 6. main changed it to 7, and experiment changed it to 8
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: stop-here
+        text: To start over, run git merge --abort in the middle of the merge. Once you've stopped it, begin again from the first command. If you're going on, just continue.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: whole-file
+        text: The next command makes the whole file match main. Don't use it on a project that has other edits.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-2
+        text: Let's say you agreed on 7 this time. For this practice only, use git restore --source=HEAD -- project.source.json to take the content of main.
+        figure:
+          asset: result_conflict_practice_2
+          alt: After taking the content of main with git restore, a search for conflict markers finds 0.
+          caption: "After choosing 7: no conflict markers (<<<<<<<) are left"
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-3
+        text: Once the conflict markers are gone, I'll mark it as resolved with git add project.source.json, and record the merge with git commit.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: agreed
+        point: tutorial.notes
+        text: In the picture in "Explanation", follow which one was kept, 7 or 8, then run it to check.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-4
+        text: Check that it has 7 stars and a gap of 60, that there are two parents, and that no conflicts are left. Open it in Plus Editor and try the G key, too.
+        figure:
+          asset: result_conflict_practice_4
+          alt: 'At the top of the history is "Merge, agreeing on 7 stars", connected to both E: 7 stars and D: 8 stars. git status shows no changes.'
+          caption: "After recording: two lines come out of the merge commit, and there are no changes in progress"
+        waitFor: advance
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: question
+        text: |-
+          If the conflict markers are gone, is the project always right?
+          Think of your answer, then go on.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: explanation
+        text: No. Check that it meets both purposes and that it really works.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: caution-0
+        text: You can also choose to stop the conflict and start over. Which side "ours" and "theirs" mean changes with the command, so don't decide by the names alone.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: caution-1
+        text: Think about problems that Git doesn't call a conflict, too, such as the gap getting so wide that stars go off the screen.
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: takeaway
+        text: |-
+          What to check at the end: the conflict is resolved with the 7 stars we agreed on, or we've stopped safely.
+          I'll record the parts I couldn't do as not done.
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_conflict_practice_4:
+    kind: image
+    file: figures/results/conflict-practice-4.svg
+    delivery: embedded
+  result_conflict_practice_2:
+    kind: image
+    file: figures/results/conflict-practice-2.svg
+    delivery: embedded
+  result_conflict_practice_1:
+    kind: image
+    file: figures/results/conflict-practice-1.svg
+    delivery: embedded
+  result_conflict_practice_0:
+    kind: image
+    file: figures/results/conflict-practice-0.svg
+    delivery: embedded
+  figure_git_conflict:
+    kind: image
+    file: figures/conflict.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

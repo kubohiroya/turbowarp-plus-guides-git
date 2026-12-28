@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "course": "git",
+  "title": "Pura and Moko's Git Course",
+  "lessons": [
+    {
+      "id": "git-repository",
+      "unit": "repository",
+      "file": "repository.json",
+      "part": 1,
+      "minutes": 12,
+      "title": "Git: What is Git? Start a history of your project",
+      "summary": "Understand what Git does, and get ready to manage a history by saving the practice SB3 to a project folder with Git enabled.",
+      "project": "../work/git-repository-4.0.sb3?v=f8da0d7f27d56cef",
+      "script": "../work/git-repository.k4.yml"
+    },
+    {
+      "id": "git-snapshot",
+      "unit": "snapshot",
+      "file": "snapshot.json",
+      "part": 1,
+      "minutes": 12,
+      "title": "Git: How are saving and committing different?",
+      "summary": "Tell apart unsaved edits, saved files, commits and sharing.",
+      "project": "../work/git-snapshot-4.0.sb3?v=794cfa4a06d15497",
+      "script": "../work/git-snapshot.k4.yml"
+    },
+    {
+      "id": "git-diff",
+      "unit": "diff",
+      "file": "diff.json",
+      "part": 1,
+      "minutes": 12,
+      "title": "Git: What changed?",
+      "summary": "Tell the changes you meant from the extra ones, using the status list, the diff and the result of running the project.",
+      "project": "../work/git-diff-4.0.sb3?v=80a63bfa52003523",
+      "script": "../work/git-diff.k4.yml"
+    },
+    {
+      "id": "git-stage",
+      "unit": "stage",
+      "file": "stage.json",
+      "part": 1,
+      "minutes": 12,
+      "title": "Git: Leave records that mean something",
+      "summary": "Choose the changes you need, and make a record you can explain and check as one purpose.",
+      "project": "../work/git-stage-4.0.sb3?v=4ac6e214f3b491da",
+      "script": "../work/git-stage.k4.yml"
+    },
+    {
+      "id": "git-history",
+      "unit": "history",
+      "file": "history.json",
+      "part": 1,
+      "minutes": 12,
+      "title": "Git: Read yesterday's code",
+      "summary": "Find out from the history why something changed, and open an earlier version without changing your current project.",
+      "project": "../work/git-history-4.0.sb3?v=8b6099be89348f8a",
+      "script": "../work/git-history.k4.yml"
+    },
+    {
+      "id": "git-history-intro",
+      "unit": "history-intro",
+      "file": "history-intro.json",
+      "part": 1,
+      "minutes": 10,
+      "title": "Git: Run yesterday's project and get it back",
+      "summary": "Run an earlier version of your project, and restore its content while keeping the one you have now.",
+      "project": "../work/git-history-intro-4.0.sb3?v=1258fc589650334c",
+      "script": "../work/git-history-intro.k4.yml"
+    },
+    {
+      "id": "git-recovery",
+      "unit": "recovery",
+      "file": "recovery.json",
+      "part": 1,
+      "minutes": 15,
+      "title": "Git: What if I make a mistake? Restore safely",
+      "summary": "Check the state of your changes, and choose the right way to recover without deleting the history.",
+      "project": "../work/git-recovery-4.0.sb3?v=16238061fb1343e1",
+      "script": "../work/git-recovery.k4.yml"
+    },
+    {
+      "id": "git-branch",
+      "unit": "branch",
+      "file": "branch.json",
+      "part": 2,
+      "minutes": 12,
+      "title": "Git: Branch out your project's future",
+      "summary": "Understand where branches and HEAD are, and try things out while keeping the original version.",
+      "project": "../work/git-branch-4.0.sb3?v=2750b01b1d35f502",
+      "script": "../work/git-branch.k4.yml"
+    },
+    {
+      "id": "git-merge",
+      "unit": "merge",
+      "file": "merge.json",
+      "part": 2,
+      "minutes": 15,
+      "title": "Git: Bring two futures together",
+      "summary": "Explain the direction and the result of a merge from the commit graph.",
+      "project": "../work/git-merge-4.0.sb3?v=9b14a4991c6e00cb",
+      "script": "../work/git-merge.k4.yml"
+    },
+    {
+      "id": "git-conflict",
+      "unit": "conflict",
+      "file": "conflict.json",
+      "part": 2,
+      "minutes": 15,
+      "title": "Git: Two changes clashed!",
+      "summary": "Compare both of the conflicting changes, and resolve them after checking what each was for.",
+      "project": "../work/git-conflict-4.0.sb3?v=f2674490ea249485",
+      "script": "../work/git-conflict.k4.yml"
+    }
+  ]
+}

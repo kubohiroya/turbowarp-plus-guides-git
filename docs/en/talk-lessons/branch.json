@@ -1,0 +1,579 @@
+{
+  "version": 1,
+  "id": "git-branch",
+  "sprite": "assets/branch.sprite3",
+  "isolateBroadcasts": true,
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Git: Branch out your project's future",
+  "summary": "Understand where branches and HEAD are, and try things out while keeping the original version.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I want to try a gap of 50 between the stars, but I want to keep the original 60, too.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "You can try it on a separate line and keep the version you have. In Git, that's called a branch.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "Like the branch of a tree? I can split the future of my project? Maybe I'll meet a Moko from a parallel world.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "Yes. From B, where we are now, let's make two lines of records: main and experiment.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-0",
+          "actor": "pura",
+          "text": "A branch is a name that points to a commit. At first, main and experiment both point to B.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-1",
+          "actor": "moko",
+          "text": "If I make a branch, is the whole folder copied?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-2",
+          "actor": "pura",
+          "text": "It doesn't duplicate the whole project. HEAD shows where you're working now. If you commit on experiment, only experiment moves ahead.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "branch-head-question",
+          "actor": "moko",
+          "text": "If I go back to main, my trial D doesn't disappear?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "branch-head-answer",
+          "actor": "pura",
+          "text": "D stays as the commit that experiment points to. Switching branches is different from restoring an earlier version and recording it anew.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "If I switch branches, I can compare the original 60 with the 50 I'm trying.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-0",
+          "actor": "pura",
+          "text": "Is a new version made the moment you make a branch? In the graph under \"Practice ↗\", first choose B, which has 6 stars.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-1",
+          "actor": "moko",
+          "text": "I made a trial branch and switched to it. There are two names, but no more circles.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-2",
+          "actor": "pura",
+          "text": "A circle is a recorded version. On the trial branch, change the gap to 50, save it, and then commit. At what moment does D appear?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-3",
+          "actor": "moko",
+          "text": "When I committed! The main line is still at B. Is there a trial branch in my own project now, too?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-4",
+          "actor": "pura",
+          "text": "It's only inside the graph. Compare it with a real history under \"Practice\" in \"Explanation\". To make a real branch, open a practice project and use Git.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-5",
+          "actor": "moko",
+          "text": "So first I predict the result in the graph, then check it in my project's history.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Let's follow how the numbers under the G key change on each branch. Open 08-branch from the practice ZIP. main is at B, with 6 stars and a gap of 60, and there are no other branches yet.",
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Practice ZIP, and which folder goes with which unit (in Japanese)",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-git/practice-guide.html"
+            },
+            {
+              "label": "Detailed steps and checks for this unit",
+              "url": "local.html#chapter-08"
+            },
+            {
+              "label": "Feature guide: 12. Make a branch",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/github/index.en.html#branch"
+            }
+          ]
+        },
+        {
+          "id": "practice-0",
+          "actor": "pura",
+          "text": "Check that the current branch is main, that you're at B, and that nothing is unsaved or uncommitted.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-1",
+          "actor": "moko",
+          "text": "From B in the history, make a branch called experiment and switch to it. In external Git, that's git switch -c experiment.",
+          "point": "drawer.gitHistory",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "before-edit",
+          "actor": "pura",
+          "text": "Does it now say you're working on experiment? If it's still main, don't edit yet, and switch again.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-2",
+          "actor": "pura",
+          "text": "Change the gap to 50 and run it with the G key. Save it, read the diff, and commit it as D.",
+          "point": {
+            "block": "call",
+            "input": "gap"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-3",
+          "actor": "moko",
+          "text": "I'll switch to main, reload, and see whether it's back to 6 stars and a gap of 60. My trial D hasn't disappeared.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "edit-e",
+          "actor": "pura",
+          "text": "Next, on main, change only the notes, and record that as E. Which branch was it that changed the gap?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-4",
+          "actor": "pura",
+          "text": "Go back to experiment and check that it has 6 stars and a gap of 50, and that D and E split off from B in the history.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "question",
+          "actor": "pura",
+          "text": "If you commit on experiment, does main move to D, too?\nThink of your answer, then go on.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "explanation",
+          "actor": "pura",
+          "text": "main doesn't change. Only experiment moves to D. HEAD shows where you're working.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution-0",
+          "actor": "pura",
+          "text": "When you switch, uncommitted changes might come along with you, or the switch might be refused. Don't force it. Check the state.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution-1",
+          "actor": "moko",
+          "text": "If you make another branch from B, think about which commit to choose.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "takeaway",
+          "actor": "moko",
+          "text": "What to check at the end: main = E, with the notes changed, and experiment = D, with 6 stars and a gap of 50.\nI'll record the parts I couldn't do as not done.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps and checks for this unit",
+              "url": "local.html#chapter-08"
+            },
+            {
+              "label": "Feature guide: 12. Make a branch",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/github/index.en.html#branch"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "simulator": "../history-lab.html#branch",
+  "diagrams": [
+    {
+      "category": "What Git does",
+      "title": "Try things on a separate branch",
+      "description": "Make a new version on a working branch, and you can try things while the original branch stays as it was.",
+      "src": "assets/git-branch.gif",
+      "captions": [
+        "main points to B",
+        "Make a working branch from B",
+        "Only the trial moves to D"
+      ]
+    },
+    {
+      "category": "Git and GitHub words",
+      "title": "Branches and main",
+      "description": "A branch is a name that points to a version. main is a name often used for the main working branch.",
+      "src": "assets/git-ref.gif",
+      "captions": [
+        "The name main points to A",
+        "Record the next version, B",
+        "main now points to B"
+      ]
+    },
+    {
+      "category": "Plus Editor features",
+      "title": "Switching working branches",
+      "description": "Save and record your changes before you switch branches, then check the current branch and the gap between the stars.",
+      "src": "assets/git-switch.gif",
+      "captions": [
+        "On main, the gap is 60",
+        "Choose the trial branch",
+        "In the trial version, the gap is 50"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Can I go back to the original version?",
+      "description": "Record the changes on the trial branch, then switch to main, and you can open the original version.",
+      "src": "assets/git-safe.gif",
+      "captions": [
+        "B has 6 stars, gap 60",
+        "Trial D has 6 stars, gap 50",
+        "Back on main: 6 stars, gap 60"
+      ]
+    },
+    {
+      "category": "Practice",
+      "title": "When you make a branch, how many circles are added?",
+      "description": "Making a branch doesn't add a circle. Even if you record D in the practice, no trial branch appears in your real project.",
+      "src": "assets/simulator-branch.gif",
+      "captions": [
+        "The main line is at B",
+        "The trial starts from B, too",
+        "Record D on the trial"
+      ]
+    }
+  ]
+}

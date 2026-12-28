@@ -4,7 +4,8 @@ import {createHash} from 'node:crypto';
 import {mkdir, readFile, writeFile, copyFile} from 'node:fs/promises';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {zipSync, strToU8} from 'fflate';
+import {strFromU8, strToU8, unzipSync, zipSync} from 'fflate';
+import {Catalog, localizeSprite} from '@kubohiroya/turbowarp-plus-guides-template/src/i18n.mjs';
 
 export async function buildTalkAssets(root: string, course: any, lessons: any[]) {
     const output = path.join(root, 'docs/talk-lessons'), assets = path.join(output, 'assets');
@@ -41,4 +42,21 @@ export async function buildTalkAssets(root: string, course: any, lessons: any[])
         checks.push({id: manifest.id, fixture: manifest.sprite, ...practice.check});
     }
     await writeFile(path.join(output, 'practice-checks.json'), JSON.stringify(checks, null, 2) + '\n');
+}
+
+/** The same sprites and check table with translated names. The Japanese ones have to be built first. */
+export async function translateTalkAssets(root: string, locale: string, lessons: any[], catalog: Catalog) {
+    const from = path.join(root, 'docs/talk-lessons'), to = path.join(root, 'docs', locale, 'talk-lessons');
+    await mkdir(path.join(to, 'assets'), {recursive: true});
+    const files = ['assets/pura.sprite3', 'assets/moko.sprite3', ...lessons.map(({manifest}) => manifest.sprite)];
+    for (const file of files) {
+        const archive = unzipSync(await readFile(path.join(from, file)));
+        archive['sprite.json'] = strToU8(JSON.stringify(localizeSprite(JSON.parse(strFromU8(archive['sprite.json']!)), catalog)));
+        await writeFile(path.join(to, file), zipSync(archive, {mtime: new Date(1980, 0, 1)}));
+    }
+    for (const file of ['pura-explain.svg', 'moko-think.svg', 'moko-celebrate.svg']) await copyFile(path.join(from, 'assets', file), path.join(to, 'assets', file));
+    const checks = JSON.parse(await readFile(path.join(from, 'practice-checks.json'), 'utf8')).filter((check: any) => lessons.some(l => l.manifest.id === check.id));
+    const translate = (value: any): any => typeof value === 'string' ? catalog.text(value) : Array.isArray(value) ? value.map(translate) :
+        value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).map(([key, child]) => [catalog.text(key), translate(child)])) : value;
+    await writeFile(path.join(to, 'practice-checks.json'), JSON.stringify(translate(checks), null, 2) + '\n');
 }

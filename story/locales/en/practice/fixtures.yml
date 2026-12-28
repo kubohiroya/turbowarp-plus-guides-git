@@ -1,0 +1,46 @@
+# 練習作品（スプライト）と練習用ZIPの英訳。ZIPは node scripts/create-practice-repos.ts --locale=en で作り直します。
+strings:
+  - ja: 講座：星集め
+    en: 'Lesson: Star Collecting'
+  - ja: 表示した数
+    en: stars shown
+  - ja: 最後の個数
+    en: last count
+  - ja: 最後の間隔
+    en: last gap
+  - ja: クローンか
+    en: is a clone
+  - ja: 星を並べる %s %s
+    en: line up stars %s %s
+  - ja: '["個数","間隔"]'
+    en: '["count","gap"]'
+  - ja: 個数
+    en: count
+  - ja: 間隔
+    en: gap
+  - ja: Gのかたまりをコード画面でクリックして実行します。呼び出しの個数と間隔を一つずつ変更して比べます。変数はこのスプライト専用です。
+    en: Click the G stack in the code area to run it. Change the count and the gap in the call one at a time, and compare. The variables belong to this sprite only.
+  - ja: 星
+    en: star
+  - ja: 背景
+    en: backdrop
+  - ja: 'A: 星5個・間隔60'
+    en: 'A: 5 stars, gap 60'
+  - ja: 'B: 星6個・間隔60'
+    en: 'B: 6 stars, gap 60'
+  - ja: 'C: 星6個・間隔50'
+    en: 'C: 6 stars, gap 50'
+  - ja: 'D: 間隔50'
+    en: 'D: gap 50'
+  - ja: 背景案：夕方の空
+    en: 'Backdrop idea: evening sky'
+  - ja: 'E: 背景案の説明'
+    en: 'E: Notes on the backdrop idea'
+  - ja: 'D: 星8個'
+    en: 'D: 8 stars'
+  - ja: 'E: 星7個'
+    en: 'E: 7 stars'
+  - ja: 練習用の追跡済みダミー
+    en: Tracked dummy for practice
+  - ja: 全て使い捨ての練習用フォルダです。展開後、対象のフォルダをPlus Editorで開いてください。隠しフォルダ .git を残してください。pura/moko の origin は ../shared.git（ローカル練習のみ）です。実際のGitHub操作には別途許可された練習リポジトリが必要です。
+    en: All of these are disposable practice folders. After you unzip them, open the folder you need in Plus Editor. Keep the hidden .git folder. The origin of pura and moko is ../shared.git (local practice only). To work with the real GitHub, you need a separate practice repository that you're allowed to use.

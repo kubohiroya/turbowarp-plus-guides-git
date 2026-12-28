@@ -250,7 +250,7 @@
         }
         for(const {id,x,y} of Object.values(nodes)){
             const value=values(id);
-            const label=conflict || ['A','B'].includes(id) ? value[0]+'個' : {D:'間隔50',E:'説明',M:'両方'}[id];
+            const label=conflict || ['A','B'].includes(id) ? `${value[0]}個` : {D:'間隔50',E:'説明',M:'両方'}[id];
             if(id===refs.experiment && id==='B')continue;
             if(id==='D'){
                 if(!linear)labels.push(['caption',40,y,label]);
@@ -370,7 +370,7 @@
             const btn=graph.querySelector(`[data-id="${id}"]`);
             btn.classList.add('found');
             btn.setAttribute('aria-label',btn.title+'、確認済み');
-            $('feedback').textContent=id+' を確認。もう一つの親はどれかな？';
+            $('feedback').textContent=`${id} を確認。もう一つの親はどれかな？`;
         }
     }
     function move(next,label) {
@@ -388,7 +388,7 @@
         $('back').disabled=!history.length;
         $('replay').disabled=$('still').checked;
         $('graph-title').textContent=view.rows?'手元と共有先':'コミットの履歴';
-        $('step').textContent='第'+unit+'単元　／　'+(done?'練習完了':`ステップ ${index+1} / ${frames.length-1}`);
+        $('step').textContent=`第${unit}単元　／　`+(done?'練習完了':`ステップ ${index+1} / ${frames.length-1}`);
         const progress=node('progress','');
         progress.max=frames.length-1;
         progress.value=index;
@@ -425,9 +425,9 @@
             $('actions').append(button);
         }
         if(done) {
-            const quiz=node('a','','第'+unit+'単元の確認問題を解く');
+            const quiz=node('a','',`第${unit}単元の確認問題を解く`);
             quiz.href='progress.html#lesson-'+unit;
-            const next=node('a','','第'+(unit+1)+'単元へ進む →');
+            const next=node('a','',`第${unit+1}単元へ進む →`);
             next.href=gitUnits[unit].exercise;
             $('actions').append(quiz,next);
         }

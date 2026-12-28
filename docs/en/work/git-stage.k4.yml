@@ -1,0 +1,402 @@
+# Git: Leave records that mean something
+# Generated from the Japanese source story/lessons/git-stage.k4.yml and story/locales/en/git-stage.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: "Git: Leave records that mean something"
+  summary: Choose the changes you need, and make a record you can explain and check as one purpose.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Try it
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: I've been told not to put homework and snacks in the same bag... I have work that changes the gap between the stars, and work that makes a backdrop idea I'm not using yet. Can I commit it all together?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: It helps to split the records by purpose, so that you can see later why you made each change.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: But how do I decide which changes to put in a commit?
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text: You can choose which files to commit. Make a set you can explain as one purpose, and that you can check by running it.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-0
+        text: For example, a record that adjusts the gap between the stars and a record that tries out another backdrop can be split. That doesn't mean the smaller, the better.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: feature-1
+        text: So is it always OK to choose only the code?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-2
+        text: Put in the assets the project needs to work, too, such as a new picture or sound that the code uses. What matters is reading the diff of what really goes in.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: what-stage
+        text: What is staging in Git?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: stage-definition
+        text:
+          - "In external Git, preparing what goes into the next commit in the "
+          - span:
+              text: index
+              style: keyword
+          - " is called "
+          - span:
+              text: staging
+              style: keyword
+          - ". The check marks for what to record in Plus Editor are "
+          - span:
+              text: choices on the screen
+              style: keyword
+          - ". Checking a box alone doesn't change the "
+          - span:
+              text: index
+              style: keyword
+          - .
+        figure:
+          asset: figure_git_stage
+          alt: "What to record. What goes into the record: changed files = code and assets, stage = choose only the code, commit = a record of that code"
+          caption: Leave records that mean something
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: A backdrop idea I'm not using can stay on my device without being recorded this time.
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        point:
+          block: key
+        text: The mark you drew on the backdrop in the last unit was part of the project. This time we use a backdrop idea that is a separate file.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-0
+        text: Open 05-select from the practice ZIP afresh. It has code with the gap changed to 50, and a backdrop idea that the project doesn't use yet.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: which-change
+        point:
+          block: call
+          input: gap
+        text: This number on the right is the gap. In the practice folder, I want to record only the change I made here.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-1
+        text: 'Under "Commit", choose the code change of the "Lesson: Star Collecting" sprite. The matching project file is project.source.json.'
+        figure:
+          asset: result_stage_practice_1
+          alt: Under "Select files to commit", the code change is checked, so it goes into the commit. Below it, background-draft.svg is "Untracked" and isn't checked.
+          caption: "Only the code is chosen: leave the box for background-draft.svg empty"
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: skip-draft
+        text: Don't check background-draft.svg, the backdrop idea. But be careful not to leave out assets the project uses.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-2
+        text: Check whether other assets the project needs have changed, too, and look at the files you chose and the diff. What's checked now isn't necessarily the index itself.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-3
+        text: Type the message "Change the gap to 50 so the stars don't overlap", and commit.
+        figure:
+          asset: result_stage_practice_3
+          alt: "One file is selected. The commit message is \"C: Change the gap to 50 so the stars don't overlap\", and \"Run commit\" is in a red frame."
+          caption: Once you type a message, you can press "Run commit"
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: commit-message
+        text: So this message explains the change to people who read the history later.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: check-c
+        point: drawer.gitHistory
+        text: Find that message in the history. We'll call this record C.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-4
+        text: Check that the new C has 6 stars and a gap of 50, and that the backdrop idea isn't recorded. Start the next unit from a clean practice copy, with the backdrop idea kept somewhere else.
+        figure:
+          asset: result_stage_practice_4
+          alt: At the top of the history on the left is the new commit C. In the list on the right, only background-draft.svg is left, as "Untracked".
+          caption: 'After committing: C is added to the history, and the backdrop idea stays "Untracked"'
+        waitFor: advance
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: question
+        text: |-
+          If a record only says "Changed it", what would you be missing later?
+          Think of your answer, then go on.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: explanation
+        text: What you changed, and why. For example, write "Change the gap to 50 so the stars don't overlap" and add how you checked it.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: caution-0
+        text: Choosing by file might not be able to separate changes mixed in the same file. Don't force it. Sort them out as separate work, then record.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: caution-1
+        text: Split changes with different purposes into two commits, and think of a message for each.
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: takeaway
+        text: Only the change to the gap goes into C, and the unused backdrop idea stays on my device. If I couldn't really do it, I'll record it as not done.
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_stage_practice_4:
+    kind: image
+    file: figures/results/stage-practice-4.svg
+    delivery: embedded
+  result_stage_practice_3:
+    kind: image
+    file: figures/results/stage-practice-3.svg
+    delivery: embedded
+  result_stage_practice_1:
+    kind: image
+    file: figures/results/stage-practice-1.svg
+    delivery: embedded
+  figure_git_stage:
+    kind: image
+    file: figures/stage.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

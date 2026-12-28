@@ -1,0 +1,470 @@
+# 履歴を動かす模擬練習（第8〜12単元）の英訳。タグは <1>…</1> の番号、値は {0} の印で表す。訳が足りないときと、使わなくなったときはビルドが止まります。
+strings:
+  - ja: Gitの履歴を動かそう｜プラとモコのGit教室
+    en: Move the Git history | Pura and Moko's Git Course
+  - ja: 模擬練習の操作
+    en: What to do in the mock practice
+  - ja: Gitの履歴を動かそう
+    en: Move the Git history
+  - ja: 星集めの作品で試す模擬練習です。実際のファイルや共有先は変わりません。<1>自由に枝を作って試す →</1>　<2>リモートGitの自由操作</2>
+    en: This is mock practice with the Star Collecting project. Your real files and remotes don't change. <1>Make branches freely →</1> <2>Try remote Git freely (in Japanese)</2>
+  - ja: グラフの操作には JavaScript が必要です。
+    en: You need JavaScript to work with the graph.
+  - ja: 版のつながりと作品
+    en: How versions connect, and the project
+  - ja: コミットの履歴
+    en: Commit history
+  - ja: ← 一手戻る
+    en: ← Back one step
+  - ja: 履歴のグラフ。丸を選んでその版を確認できます
+    en: Graph of the history. Choose a circle to check that version
+  - ja: <1>古い版 → 新しい版</1><2>丸を選ぶと作品を表示</2>
+    en: <1>Older version → newer version</1> <2>Choose a circle to see the project</2>
+  - ja: 星の並び
+    en: How the stars line up
+  - ja: ↻ 動きを再生
+    en: ↻ Play the change
+  - ja: 動きを減らす
+    en: Less motion
+  - ja: 操作と解説
+    en: What to do, and why
+  - ja: プラ
+    en: Pura
+  - ja: グラフの読み方
+    en: How to read the graph
+  - ja: 一つの丸が、記録した一つの版（コミット）です。実線を左へたどると親の版に戻れます。A や B は練習用の呼び名で、単元ごとに別の作品コピーを使います。
+    en: Each circle is one recorded version (a commit). Follow a solid line to the left to go back to its parent. A and B are names for this practice. Each unit uses a separate copy of the project.
+  - ja: 練習用ZIPと操作手順
+    en: Practice ZIP and steps (in Japanese)
+  - ja: 試作を本編に取り込む
+    en: Merge the trial into the main line
+  - ja: 統合を中止して元に戻す
+    en: Stop the merge and go back
+  - ja: 共有先
+    en: Remote
+  - ja: モコ
+    en: Moko
+  - ja: 新しい手元
+    en: New copy
+  - ja: 本編 main は B。星は6個、間隔は60。保存していない変更はありません。
+    en: The main line, main, is at B. 6 stars, gap 60. There are no unsaved changes.
+  - ja: 試作をどこから始める？
+    en: Where do you start the trial?
+  - ja: 丸は作品を記録した版だよ。A は星が5個、B は6個。今の6個を出発点にしたい。グラフで元にする丸を選ぼう。
+    en: A circle is a recorded version of the project. A has 5 stars, and B has 6. You want to start from the 6 you have now. In the graph, choose the circle to start from.
+  - ja: B を確認しました。丸を見ただけでは作業先は変わりません。
+    en: You checked B. Just looking at a circle doesn't change where you're working.
+  - ja: 本編を残して試したい
+    en: Try something and keep the main line
+  - ja: HEAD は今の作業先を示すよ。間隔を試すための新しい枝を作って、そこへ移ろう。
+    en: HEAD shows where you're working now. Make a new branch to try the gap on, and move to it.
+  - ja: main で間隔を変える
+    en: Change the gap on main
+  - ja: そのまま記録すると本編が進むよ。先に試作の枝を作ろう。
+    en: If you record it there, the main line moves ahead. Make a trial branch first.
+  - ja: 試作の枝を作って切り替える
+    en: Make a trial branch and switch to it
+  - ja: 二つの枝が同じ B を指しています。枝を作っただけではコミットは増えません。
+    en: Two branches point to the same B. Just making a branch doesn't add a commit.
+  - ja: 試作だけを変えよう
+    en: Change only the trial
+  - ja: HEAD は experiment に移ったね。星を6個のまま少し近づけたい。間隔を変えて、並びを確かめよう。
+    en: HEAD has moved to experiment. You want to keep 6 stars and bring them a little closer. Change the gap and check how they line up.
+  - ja: 間隔を70にする
+    en: Set the gap to 70
+  - ja: 間隔を広げると星が離れるよ。60より小さくしてみよう。
+    en: A wider gap moves the stars apart. Make it smaller than 60.
+  - ja: 間隔を50にして保存する
+    en: Set the gap to 50 and save
+  - ja: 保存した変更はまだ作業中。main と experiment はどちらも B のままです。
+    en: The saved change is still in progress. main and experiment are both still at B.
+  - ja: この並びを記録しよう
+    en: Record this layout
+  - ja: 星の間隔が60から50になったね。試作の枝の履歴に変更を残すには？
+    en: The gap between the stars went from 60 to 50. How do you keep the change in the history of the trial branch?
+  - ja: 変更を選んでコミットする
+    en: Choose the change and commit
+  - ja: 先に main に戻る
+    en: Go back to main first
+  - ja: 未記録の変更が一緒に移ったり、切り替えが止まったりするよ。先に試作を記録しよう。
+    en: The unrecorded change might come along, or the switch might stop. Record the trial first.
+  - ja: D が増え、experiment だけが進みました。D の親は B です。
+    en: D is added, and only experiment moved ahead. The parent of D is B.
+  - ja: 本編も変わったかな？
+    en: Did the main line change, too?
+  - ja: 試作は D。本編に戻して、間隔がどうなるか確かめよう。
+    en: The trial is at D. Go back to the main line and see what happens to the gap.
+  - ja: 本編に切り替える
+    en: Switch to the main line
+  - ja: 本編は B のまま。切り替えると星の間隔は60に戻ります。D は試作の枝に残っています。
+    en: The main line is still at B. When you switch, the gap goes back to 60. D stays on the trial branch.
+  - ja: 本編には説明を加えよう
+    en: Add notes to the main line
+  - ja: 本編では星を動かさず、背景の説明だけを「夕方の空」にして記録しよう。
+    en: On the main line, don't move the stars. Record only the notes on the backdrop, "Evening sky".
+  - ja: 説明ファイルだけを変更して記録
+    en: Change only the notes file and record
+  - ja: 本編の E と試作の D は、共通の親 B から枝分かれしました。
+    en: E on the main line and D on the trial split from B, the parent they share.
+  - ja: 試作が残っているか見よう
+    en: See if the trial is still there
+  - ja: 本編の E には説明があるね。試作に切り替えて、星の間隔と説明を比べよう。
+    en: E on the main line has notes. Switch to the trial and compare the gap and the notes.
+  - ja: 試作に切り替える
+    en: Switch to the trial
+  - ja: HEAD は experiment、星は6個・間隔50。main は E のままです。
+    en: HEAD is on experiment. 6 stars, gap 50. main is still at E.
+  - ja: 二つの未来ができた！
+    en: Now there are two futures!
+  - ja: E と D の丸を交互に選んでみてね。中身を見比べても HEAD は動かないよ。枝を切り替える操作と区別できたかな？
+    en: Choose the circles E and D in turn. HEAD doesn't move when you compare what's in them. Can you tell that from switching branches?
+  - ja: 練習①　main は B。experiment だけが D に進んでいます。
+    en: 'Practice 1: main is at B. Only experiment has moved on to D.'
+  - ja: 受け取る側はどっち？
+    en: Which side receives?
+  - ja: 今回は試作の間隔50を本編に取り込むよ。HEAD は main。どちらの枝を進めよう？
+    en: This time you bring the trial's gap of 50 into the main line. HEAD is on main. Which branch do you move ahead?
+  - ja: experiment に main を取り込む
+    en: Merge main into experiment
+  - ja: 試作の中には B がもう含まれているよ。進めたいのは本編だね。
+    en: The trial already has B in it. The one you want to move ahead is the main line.
+  - ja: main を D へ早送りする
+    en: Fast-forward main to D
+  - ja: B から D へ線をたどれたので main の位置だけが進みました。新しいコミットはありません。
+    en: There was a line from B to D, so only main's position moved ahead. There's no new commit.
+  - ja: 今度は本編も進んでいたら？
+    en: What if the main line has moved, too?
+  - ja: 両方の枝が D を指しているね。次は別の練習コピーを開こう。こちらは本編にも新しい説明があるよ。
+    en: Both branches point to D. Next, open another practice copy. In this one, the main line has new notes, too.
+  - ja: 枝分かれした練習コピーを開く
+    en: Open the practice copy with split branches
+  - ja: 練習②　本編は E、試作は D。両方とも B から進みました。
+    en: 'Practice 2: the main line is at E, and the trial is at D. Both moved on from B.'
+  - ja: 同じ早送りができるかな？
+    en: Can you fast-forward the same way?
+  - ja: E の変更を残したまま D に進めるか、早送り限定の操作で試そう。
+    en: Try a fast-forward only merge to see if you can move to D and keep the changes in E.
+  - ja: 早送りできるか試す
+    en: Try whether it can fast-forward
+  - ja: 早送りできずに停止。E から D へ進む線がありません。どちらの枝もそのままです。
+    en: It stops, because it can't fast-forward. There's no line from E to D. Both branches stay as they are.
+  - ja: 間隔と説明を両方残そう
+    en: Keep both the gap and the notes
+  - ja: 本編は説明、試作は間隔。別々のファイルを直したので、今回は Git が二つを合わせられるよ。
+    en: The main line has notes, and the trial has the gap. Different files were changed, so Git can combine the two this time.
+  - ja: 本編を D で置き換える
+    en: Replace the main line with D
+  - ja: それでは E の説明を本編に残せないよ。両方の変更を取り込もう。
+    en: Then the notes from E don't stay in the main line. Take in both changes.
+  - ja: 統合コミット M ができました。星は6個・間隔50で、本編の説明も残りました。
+    en: Now there's a merge commit M. 6 stars, gap 50, and the notes from the main line are there, too.
+  - ja: M の親を二つ探そう
+    en: Look for the two parents of M
+  - ja: M から左へ線をたどって、直接つながっている二つの丸を選ぼう。順番はどちらでもいいよ。
+    en: Follow the lines to the left from M, and choose the two circles directly connected to it, in any order.
+  - ja: M の親は E と D。main は M に進み、experiment は D のままです。
+    en: The parents of M are E and D. main moved to M, and experiment is still at D.
+  - ja: 早送りとの違いが見えた！
+    en: You can see how it differs from a fast-forward!
+  - ja: 早送りは枝の目印だけが動いたね。こちらでは二つの変更が合わさった M が一つ増えたよ。
+    en: In a fast-forward, only the branch marker moved. Here there's one more circle, M, which brings the two changes together.
+  - ja: 別の練習コピーです。元の B は6個、本編の E は7個、試作の D は8個。間隔はどれも60です。
+    en: This is another practice copy. The original B has 6 stars, E on the main line has 7, and D on the trial has 8. The gap is 60 in all of them.
+  - ja: 同じ数字を変えたら？
+    en: What if you change the same number?
+  - ja: 二人が同じ場所の星の個数を変えたよ。本編に試作を取り込むと、Git はどちらを選ぶかな？
+    en: Two people changed the number of stars in the same place. When you merge the trial into the main line, which one does Git choose?
+  - ja: project.source.json の個数が競合しました。まだ統合コミットはありません。
+    en: The counts in project.source.json are in conflict. There's no merge commit yet.
+  - ja: 7個と8個、どちらを残す？
+    en: Which one do you keep, 7 or 8?
+  - ja: 元は6個。本編は7個で遊びやすく、試作は8個で難しくしたよ。今回は二人で相談し、7個に決めたよ。
+    en: It was 6. The main line made it 7 so it's easy to play, and the trial made it 8 so it's harder. This time the two of them talked and decided on 7.
+  - ja: 試作の8個を採用する
+    en: Take the 8 from the trial
+  - ja: 8個は試作の案だね。今回は遊びやすさを優先して7個に合意したよ。
+    en: 8 is the trial's idea. This time they agreed on 7, so that it's easier to play.
+  - ja: 本編の7個にそろえ、競合印を消す
+    en: Make it 7 like the main line, and clear the conflict markers
+  - ja: 作業中のファイルを7個にそろえました。まだ解決済みとして登録していません。
+    en: The working file now has 7. It hasn't been marked as resolved yet.
+  - ja: 解決したことを伝えよう
+    en: Tell Git it's resolved
+  - ja: 競合印が消えて、ほかの行も意図どおりか確認したよ。Git に解決したファイルを知らせよう。
+    en: The conflict markers are gone, and you've checked that the other lines are as you want. Tell Git which file is resolved.
+  - ja: すぐにコミットする
+    en: Commit straight away
+  - ja: 未解決のままでは統合を記録できないよ。先にファイルを登録しよう。
+    en: You can't record the merge while it's unresolved. Mark the file first.
+  - ja: 解決済みとして登録する
+    en: Mark it as resolved
+  - ja: 未解決のファイルはゼロ。統合の記録を残せる状態です。
+    en: There are no unresolved files. Now you can record the merge.
+  - ja: 合意した結果を記録しよう
+    en: Record what you agreed on
+  - ja: 本編の星の数は同じでも、両方の枝を統合した記録が必要だよ。
+    en: The main line's number of stars is the same, but you need a record that the two branches were merged.
+  - ja: 統合コミットを作る
+    en: Make the merge commit
+  - ja: M の親は E と D。競合は残っていません。
+    en: The parents of M are E and D. There are no conflicts left.
+  - ja: 最後に作品を確かめよう
+    en: Check the project at the end
+  - ja: M の星を画面で数えてみよう。合意した結果はどれかな？
+    en: Count the stars of M on the screen. Which one is the result they agreed on?
+  - ja: 8個・間隔60
+    en: 8 stars, gap 60
+  - ja: 8個は試作の D。M の並びに戻って数え直そう。
+    en: 8 is D, the trial. Go back to how M lines up, and count again.
+  - ja: 7個・間隔60
+    en: 7 stars, gap 60
+  - ja: 7個・間隔60の統合版を確認しました。
+    en: 'You checked the merged version: 7 stars, gap 60.'
+  - ja: 競合を解決できた！
+    en: You resolved the conflict!
+  - ja: どちらの変更にも理由があるね。実際の作品でも、合意した内容が反映されたか、動かして確かめよう。
+    en: Both changes had a reason. In a real project, too, run it to check that what you agreed on is in it.
+  - ja: shared.git は受け渡し用の共有先。プラとモコの手元に別々のコピーがあります。
+    en: shared.git is the remote used to pass changes on. Pura and Moko each have their own copy.
+  - ja: 自分の作業場所を作ろう
+    en: Make your own place to work
+  - ja: 新しい手元に、ファイルとこれまでの履歴、共有先の情報もそろえたい。どちらを使う？
+    en: In a new copy, you want the files, the history so far, and the information about the remote. Which one do you use?
+  - ja: 作品ファイルだけをダウンロード
+    en: Download only the project file
+  - ja: ファイルだけでは A と B の履歴や送信先が付いてこないよ。
+    en: With only the file, you don't get the history of A and B, or where to send changes.
+  - ja: 共有先から履歴ごと複製する
+    en: Clone from the remote with its history
+  - ja: 新しい手元にも A と B が届きました。複製しても、新しいコミットは増えません。
+    en: A and B have arrived in the new copy, too. Cloning doesn't add a new commit.
+  - ja: 複製元を確認しよう
+    en: Check where you cloned from
+  - ja: 新しいコピーで origin という名前に登録された相手を見てみよう。
+    en: In the new copy, look at what's registered under the name origin.
+  - ja: 取得先と送信先を調べる
+    en: Check where it fetches from and sends to
+  - ja: 取得先・送信先とも origin は shared.git。書き込むには別途許可が必要です。
+    en: origin is shared.git for both fetching and sending. You need separate permission to write.
+  - ja: 一つだけ編集したら？
+    en: What if you edit only one?
+  - ja: 三つの手元がどれも B だね。新しい手元だけで星を7個にして保存してみよう。
+    en: All three copies are at B. Change only the new copy to 7 stars, and save it.
+  - ja: 共有先を直接編集する
+    en: Edit the remote directly
+  - ja: shared.git は受け渡し専用だよ。新しい作業コピーを使おう。
+    en: shared.git is only for passing changes on. Use your new working copy.
+  - ja: practice-clone を7個にして保存
+    en: Set practice-clone to 7 stars and save
+  - ja: 新しい手元の作業中のファイルだけが7個。記録された B は6個のままです。
+    en: Only the working file in the new copy has 7. The recorded B still has 6.
+  - ja: モコの手元を見てみよう
+    en: Look at Moko's copy
+  - ja: モコの作業コピーの最新の版を、グラフの丸から選ぼう。
+    en: In the graph, choose the circle of the latest version in Moko's working copy.
+  - ja: モコが開いた B は6個です。新しい手元だけに未記録の7個があります。
+    en: B, which Moko opened, has 6. Only the new copy has the unrecorded 7.
+  - ja: 別のコピーに届いたかな？
+    en: Did it get to the other copies?
+  - ja: プラと共有先の B も調べよう。新しい手元の編集はどうなった？
+    en: Look at B in Pura's copy and on the remote, too. What happened to the edit in the new copy?
+  - ja: 全員が7個になった
+    en: Everyone now has 7
+  - ja: それぞれの B を見てね。自動的に同期されることはないよ。
+    en: Look at each B. They don't sync by themselves.
+  - ja: 保存した手元だけ7個になった
+    en: Only the copy where it was saved has 7
+  - ja: 作業中のファイルと記録された版は別々です。
+    en: The working file and the recorded version are separate.
+  - ja: コピーを区別できた！
+    en: You can tell the copies apart!
+  - ja: 編集しただけではほかの人に届かないよ。次は記録して、共有先を通して届けよう。
+    en: Editing alone doesn't get it to anyone else. Next, record it and send it through the remote.
+  - ja: 新しい練習コピーで始めます。どの行も星6個・間隔60の B です。
+    en: Start with new practice copies. Every row is at B, with 6 stars and a gap of 60.
+  - ja: 送る相手を確かめよう
+    en: Check who you send to
+  - ja: プラからモコへ変更を届けたい。まずプラの手元で、origin がどこを指すか確認しよう。
+    en: You want to get a change from Pura to Moko. First, in Pura's copy, check where origin points.
+  - ja: プラの送信先を確認する
+    en: Check where Pura sends to
+  - ja: origin は練習用の shared.git です。モコの origin/main は、モコが最後に確認した共有先の位置です。
+    en: origin is shared.git, for practice. Moko's origin/main is where the remote was when Moko last checked.
+  - ja: 間隔を50にして保存しよう
+    en: Set the gap to 50 and save
+  - ja: まずプラだけが編集するよ。どの丸が動くか予想してみよう。
+    en: First, only Pura edits. Predict which circle will move.
+  - ja: プラの間隔を50にして保存
+    en: Set Pura's gap to 50 and save
+  - ja: 保存だけではどの履歴にも変化がありません。プラの手元だけに未記録の変更があります。
+    en: Saving alone doesn't change any of the histories. Only Pura's copy has an unrecorded change.
+  - ja: 送る版を作ろう
+    en: Make a version to send
+  - ja: push で送れるのはコミットした変更だよ。どうする？
+    en: A push sends changes you've committed. What do you do?
+  - ja: 今すぐ送信する
+    en: Send it right now
+  - ja: まだ送るコミットがないよ。間隔50を記録してから送ろう。
+    en: There's no commit to send yet. Record the gap of 50, then send it.
+  - ja: プラの変更をコミットする
+    en: Commit Pura's change
+  - ja: プラだけが C。共有先より一つ先に進んでいます。
+    en: Only Pura has C. That's one ahead of the remote.
+  - ja: 共有先に届けよう
+    en: Get it to the remote
+  - ja: 共有先はまだ B。プラの C を送る操作はどっち？
+    en: The remote is still at B. Which one sends Pura's C?
+  - ja: プラが送信する
+    en: Pura pushes
+  - ja: モコが取得する
+    en: Moko fetches
+  - ja: 共有先にまだ C がないよ。先にプラが送ろう。
+    en: C isn't on the remote yet. Pura sends it first.
+  - ja: 共有先の main が C に進みました。モコの二つの目印はまだ B です。
+    en: main on the remote moved to C. Moko's two markers are still at B.
+  - ja: 新しい版を調べよう
+    en: Look at the new version
+  - ja: モコは自分の作品をまだ変えずに、共有先の情報だけを更新したい。
+    en: Moko wants to update only the information about the remote, without changing the project yet.
+  - ja: 取得して取り込む
+    en: Fetch and merge
+  - ja: pull は取り込みも行うよ。まず情報だけを取得して比べよう。
+    en: A pull merges, too. First, fetch only the information and compare.
+  - ja: モコが情報を取得する
+    en: Moko fetches the information
+  - ja: モコの origin/main は C。モコの main はまだ B です。
+    en: Moko's origin/main is at C. Moko's main is still at B.
+  - ja: モコが今開いている版は？
+    en: Which version does Moko have open now?
+  - ja: 取得した情報と、実際の手元の作品を比べよう。モコの作業中の枝の先端をグラフで選んでね。
+    en: Compare the fetched information with the project Moko really has. In the graph, choose the tip of the branch Moko is working on.
+  - ja: モコの作業中の版は間隔60。共有先の C に向かって早送りできます。
+    en: The version Moko is working on has a gap of 60. It can fast-forward to C on the remote.
+  - ja: 変更を取り込もう
+    en: Take in the change
+  - ja: モコには未保存・未記録の変更がないよ。取得と早送りを行って作品を開き直そう。
+    en: Moko has no unsaved or unrecorded changes. Fetch, fast-forward and open the project again.
+  - ja: モコが取得して取り込む
+    en: Moko pulls
+  - ja: 全員が C。モコの作品も星6個・間隔50になりました。
+    en: Everyone is at C. Moko's project now has 6 stars and a gap of 50, too.
+  - ja: もし二人が別々に進んだら？
+    en: What if the two go separate ways?
+  - ja: C からプラは P、モコは Q を別々に記録。プラだけが送信した場合を試そう。
+    en: From C, Pura records P and Moko records Q separately. Try the case where only Pura has sent.
+  - ja: 別々に進め、モコが情報を取得する
+    en: Move on separately, and Moko fetches the information
+  - ja: C から P と Q に分岐。モコは共有先の P を知っていますが、手元は Q です。
+    en: P and Q split from C. Moko knows about P on the remote, but is at Q.
+  - ja: 今度も早送りできる？
+    en: Can it fast-forward this time, too?
+  - ja: Q は P の親ではなく、別の枝の先だね。早送りだけを許す設定で試してみよう。
+    en: Q isn't a parent of P. It's the tip of another branch. Try with a setting that only allows fast-forwards.
+  - ja: 早送りだけで取り込んでみる
+    en: Try taking it in with a fast-forward only
+  - ja: 早送りできずに停止。共有先の P と手元の Q はどちらも残りました。
+    en: It stops, because it can't fast-forward. Both P on the remote and Q in Moko's copy are still there.
+  - ja: 両方の変更を守ろう
+    en: Protect both changes
+  - ja: ここからはどうする？
+    en: What do you do from here?
+  - ja: 共有先を強制的に上書きする
+    en: Force the remote to be overwritten
+  - ja: P の変更が失われるかもしれないよ。上書きせずに、二人の違いを確認しよう。
+    en: You might lose the change in P. Don't overwrite it. Check how the two differ.
+  - ja: 差分を比べ、統合方法を相談する
+    en: Compare the diffs, and talk about how to merge
+  - ja: 共有先と作業中の版を保護しました。まだ P と Q は統合していません。
+    en: You protected the remote and the version you're working on. P and Q aren't merged yet.
+  - ja: 三つの操作を区別できた！
+    en: You can tell the three steps apart!
+  - ja: push は送信、fetch は共有先の情報の取得、pull は取得と取り込み。分岐したら立ち止まって相談しよう。
+    en: A push sends, a fetch gets information from the remote, and a pull fetches and merges. When they split, stop and talk it over.
+  - ja: はじめの版
+    en: First version
+  - ja: 星を一つ追加
+    en: Added one star
+  - ja: 間隔を変更
+    en: Changed the gap
+  - ja: 試作で間隔を変更
+    en: Changed the gap in the trial
+  - ja: 背景の説明を追加
+    en: Added notes on the backdrop
+  - ja: 間隔と説明を統合
+    en: Merged the gap and the notes
+  - ja: プラの追加記録
+    en: Pura's extra record
+  - ja: モコの追加記録
+    en: Moko's extra record
+  - ja: 試作は8個
+    en: The trial has 8
+  - ja: 本編は7個
+    en: The main line has 7
+  - ja: 合意した7個
+    en: The 7 they agreed on
+  - ja: まだコミットしていません
+    en: Not committed yet
+  - ja: 　
+    en: ' '
+  - ja: 作業中の変更
+    en: Change in progress
+  - ja: '版 '
+    en: 'Version '
+  - ja: 星 {0}個　間隔 {1}
+    en: '{0} stars, gap {1}'
+  - ja: まだコピーなし
+    en: No copy yet
+  - ja: 試作の枝はまだありません
+    en: No trial branch yet
+  - ja: 競合中
+    en: In conflict
+  - ja: '{0}個'
+    en: '{0} stars'
+  - ja: 間隔50
+    en: gap 50
+  - ja: 説明
+    en: Explain
+  - ja: 両方
+    en: Both
+  - ja: 、確認済み
+    en: ', checked'
+  - ja: '{0}版 {1}、星{2}個、間隔{3}{4}'
+    en: '{0}Version {1}, {2} stars, gap {3}{4}'
+  - ja: 未記録
+    en: Not recorded
+  - ja: M から左へ線を一つだけたどろう。M 自身や、二つ以上前の版は選ばないよ。
+    en: From M, follow only one line to the left. Don't choose M itself, or a version two or more steps back.
+  - ja: A は5個の版。6個を記録した B から始めよう。
+    en: A is the version with 5 stars. Start from B, which records 6.
+  - ja: モコの行のいちばん右の丸を選ぼう。
+    en: Choose the rightmost circle in Moko's row.
+  - ja: モコの origin/main は取得した情報だよ。作業中の版は一番下の main の行で見てね。
+    en: Moko's origin/main is the fetched information. See the version Moko is working on in the bottom row, main.
+  - ja: ' と '
+    en: ' and '
+  - ja: ' を確認'
+    en: ' checked'
+  - ja: '{0} を確認。もう一つの親はどれかな？'
+    en: You checked {0}. Which one is the other parent?
+  - ja: 手元と共有先
+    en: Local copies and the remote
+  - ja: 第{0}単元　／　
+    en: 'Unit {0} / '
+  - ja: 練習完了
+    en: Practice finished
+  - ja: ステップ {0} / {1}
+    en: Step {0} / {1}
+  - ja: 完了したステップ
+    en: Finished steps
+  - ja: グラフに移動 ↑
+    en: To the graph ↑
+  - ja: 第{0}単元の確認問題を解く
+    en: Take the quiz for Unit {0} (in Japanese)
+  - ja: 第{0}単元へ進む →
+    en: Go on to Unit {0} →
+  - ja: 練習コピーを開く
+    en: Open the practice copy
+  - ja: main は本編、experiment は試作。枝の名前は先端の版につきます。HEAD はいま作業している枝を指します。
+    en: main is the main line, and experiment is the trial. A branch name is attached to the version at its tip. HEAD shows the branch you're working on now.
+  - ja: 各行の一番右がその履歴の先端です。同じ文字は同じ版。点線は受け渡しを示します。origin/main は、手元で把握している共有先の main の位置です。
+    en: The rightmost circle in each row is the tip of that history. The same letter is the same version. Dotted lines show changes being passed on. origin/main is where this copy last saw main on the remote.

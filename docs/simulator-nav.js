@@ -39,8 +39,8 @@
         adjacent('#next-unit',gitUnits[n]);
         bar.querySelector('#diagram').href = u.file+'#unit-'+u.unit;
         const lesson = bar.querySelector('#lesson');
-        lesson.href = 'talk-lessons/'+u.file+'#chapter-'+String(n).padStart(2,'0');
-        lesson.textContent = '第'+n+'単元の会話と解説';
+        lesson.href = (u.talk||'talk-lessons/'+u.file)+'#chapter-'+String(n).padStart(2,'0');
+        lesson.textContent = `第${n}単元の会話と解説`;
     });
 })();
 

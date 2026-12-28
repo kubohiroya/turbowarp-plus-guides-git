@@ -1,0 +1,130 @@
+# 図解（動く図）の中の文字の英訳。各コマの説明文は pages.yml にあります。変えたら npm run build:git-gifs -- --locale=en で図を作り直します。
+strings:
+  - ja: 星を並べる
+    en: line up stars
+  - ja: 個数  5
+    en: count 5
+  - ja: 個数  6
+    en: count 6
+  - ja: 手元の履歴
+    en: Your history
+  - ja: 6個
+    en: 6 stars
+  - ja: 5個
+    en: 5 stars
+  - ja: 変更前
+    en: Before
+  - ja: 間隔 60
+    en: gap 60
+  - ja: 変更後
+    en: After
+  - ja: 間隔 50
+    en: gap 50
+  - ja: 別の差分　背景の編集
+    en: 'Another diff: the backdrop'
+  - ja: 未記録の変更
+    en: Not recorded
+  - ja: 今回の記録
+    en: This record
+  - ja: 未選択
+    en: Nothing yet
+  - ja: 1件 選択
+    en: 1 selected
+  - ja: 1件
+    en: 1 item
+  - ja: コード
+    en: Code
+  - ja: 背景案
+    en: Backdrop
+  - ja: 5個・60
+    en: 5 stars, 60
+  - ja: 6個・60
+    en: 6 stars, 60
+  - ja: 6個・50
+    en: 6 stars, 50
+  - ja: 間隔60
+    en: gap 60
+  - ja: 間隔50
+    en: gap 50
+  - ja: Aの内容をRに記録
+    en: Record the content of A as R
+  - ja: 作業用
+    en: working
+  - ja: 共通の版　6個・60
+    en: 'Common: 6 stars, 60'
+  - ja: 説明を追加
+    en: notes added
+  - ja: 説明＋50
+    en: notes + 50
+  - ja: 共通の版 B　6個
+    en: 'Common version B: 6'
+  - ja: 試作  8
+    en: trial 8
+  - ja: どちらを残す？
+    en: Which one do you keep?
+  - ja: リポジトリ
+    en: Repository
+  - ja: 履歴はまだ空
+    en: The history is still empty
+  - ja: 間隔
+    en: gap
+  - ja: ＋
+    en: +
+  - ja: 作業中
+    en: Working
+  - ja: ステージ
+    en: Stage
+  - ja: 履歴
+    en: History
+  - ja: 早送り
+    en: Fast-forward
+  - ja: 二親のマージ
+    en: Two parents
+  - ja: スカッシュ
+    en: Squash
+  - ja: まとめる
+    en: combine
+  - ja: 作品
+    en: Project
+  - ja: Git パネル
+    en: Git panel
+  - ja: ファイルの保存
+    en: Save files
+  - ja: コミット
+    en: Commit
+  - ja: 背景の差分は別に見る
+    en: The backdrop diff is separate
+  - ja: 試作
+    en: trial
+  - ja: 6個・間隔60
+    en: 6 stars, gap 60
+  - ja: 切り替え中
+    en: switching…
+  - ja: 6個・間隔50
+    en: 6 stars, gap 50
+  - ja: 説明ファイルあり
+    en: Has the notes file
+  - ja: 試作  D
+    en: Trial D
+  - ja: 説明の追加なし
+    en: No notes added
+  - ja: 統合  M
+    en: Merged M
+  - ja: 手元
+    en: Your device
+  - ja: 保存のみ
+    en: Only saved
+  - ja: 未送信
+    en: Not sent
+  - ja: 集めた星
+    en: Collected
+  - ja: 最大数   5
+    en: maximum 5
+  - ja: 最大数   6
+    en: maximum 6
+  - ja: Bの内容をRに記録
+    en: Record the content of B as R
+  - ja: main と experiment
+    en: main and experiment
+  - ja: 元の位置 E
+    en: was at E

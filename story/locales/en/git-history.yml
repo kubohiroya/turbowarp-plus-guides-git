@@ -1,0 +1,127 @@
+# 「Git：昨日のコードを読んでみよう」の会話と図の英訳。ja は story/lessons の原文と一致しなければならず、違えばビルドが止まります。
+strings:
+  - ja: Git：昨日のコードを読んでみよう
+    en: 'Git: Read yesterday''s code'
+  - ja: 履歴から変更の理由を調べ、現在の作品を変えずに過去版を開けます。
+    en: Find out from the history why something changed, and open an earlier version without changing your current project.
+figures:
+  figures/history.svg:
+    - ja: 昨日のコードを読んでみよう
+      en: Read yesterday's code
+    - ja: 作者：誰が記録したか
+      en: 'Author: who recorded it'
+    - ja: メッセージ：何を記録したか
+      en: 'Message: what was recorded'
+    - ja: コミットID：版の識別子
+      en: 'Commit ID: tells versions apart'
+lines:
+  want:
+    ja: 星の間隔をいつ50にしたのか忘れちゃった。記録はたくさんあるけど、どうやって探すの？
+    en: I forgot when I changed the gap between the stars to 50. There are lots of records. How do I find it?
+  clarify:
+    ja: Gitの履歴を開いて、それぞれのコミットの説明や差分を調べよう。
+    en: Open the Git history and check the message and diff of each commit.
+  answer:
+    ja: 記録を調べるだけなら、今の作品を変更しなくてもいいんだよね？
+    en: If I only look at the records, I don't have to change my current project, right?
+  capability:
+    ja: そう。履歴には一つひとつのコミットが並び、誰が何を記録したかを調べられるよ。
+    en: Right. The commits are listed one by one in the history, so you can find out who recorded what.
+  feature-0:
+    ja: コミットには作者、メッセージ、コミットIDという版を区別する目印がある。IDは同じタイトルのコミットでも識別できるよ。
+    en:
+      - 'A commit has an '
+      - span:
+          text: author
+          style: keyword
+      - ', a '
+      - span:
+          text: message
+          style: keyword
+      - ', and a '
+      - span:
+          text: commit ID
+          style: keyword
+      - ' that tells versions apart. The ID identifies a commit even when another has the same title.'
+    figure:
+      alt:
+        ja: 昨日のコードを読んでみよう：作者：誰が記録したか、メッセージ：何を記録したか、コミットID：版の識別子
+        en: 'Read yesterday''s code. Author: who recorded it. Message: what was recorded. Commit ID: tells versions apart'
+      caption:
+        ja: 昨日のコードを読んでみよう
+        en: Read yesterday's code
+  feature-1:
+    ja: メッセージが「直した」だけだったら、何を直したか分からないな。ぼくの『直した』だけのコミット、たぶん十個はある。
+    en: If the message is only "Fixed it", I can't tell what was fixed. I probably have ten commits that just say "Fixed it".
+  feature-2:
+    ja: 親コミットとの差分を読もう。親はその記録の元になった直前のコミットだよ。
+    en: Then read the diff from the parent commit. The parent is the commit just before, the one this record was made from.
+  parent-question:
+    ja: AからB、BからCへつながっているから、Cの親がBなんだね。
+    en: A leads to B, and B leads to C, so the parent of C is B.
+  parent-answer:
+    ja: そうだね。Cそのものは6個・50の状態、BとCとの差分は間隔60から50への変更だよ。
+    en: That's right. C itself is the state with 6 stars and a gap of 50. The diff between B and C is the change of the gap from 60 to 50.
+  how:
+    ja: 説明、差分、実行結果を合わせれば、いつ何が変わったか説明できるね。
+    en: If I put together the message, the diff and what happens when I run it, I can explain when something changed, and what.
+  prepare:
+    ja: 第4単元で作ったCまでの履歴を、余計な作業のない練習コピーで開こう。途中からなら練習ZIPの06-historyを使う。A=5個・60、B=6個・60、C=6個・50だよ。
+    en: Open the history up to C, which you made in Unit 4, in a practice copy with no extra work in it. If you start partway, use 06-history from the practice ZIP. A = 5 stars, gap 60. B = 6 stars, gap 60. C = 6 stars, gap 50.
+  practice-0:
+    ja: Git履歴を開き、A・B・Cの順序を見よう。最新版はCだね。
+    en: Open the Git history and look at the order of A, B and C. The latest version is C.
+    figure:
+      alt:
+        ja: '履歴に、上から C: 星6個・間隔50、B: 星6個・間隔60、A: 星5個・間隔60 が並ぶ。C の行に「main (現在)」と出ている。'
+        en: 'In the history, from the top, are C: 6 stars, gap 50, B: 6 stars, gap 60 and A: 5 stars, gap 60. The row for C shows "main (current)".'
+      caption:
+        ja: Git履歴：いちばん上が最新の C、下へ行くほど古い
+        en: 'Git history: the latest, C, is at the top, and they get older as you go down'
+  read-up:
+    ja: 一覧で一番上がCなら、下からA、B、Cと読めば時間の順になるんだね。
+    en: C is at the top of the list, so if I read A, B, C from the bottom, that's the order in time.
+  practice-1:
+    ja: BとCを選び、それぞれのID・メッセージ・作者を読む。
+    en: Choose B and C, and read the ID, message and author of each.
+  read-count:
+    ja: まず左の個数だけ比べよう。Aで5、Bで6だよ。
+    en: First, compare only the count on the left. It's 5 in A and 6 in B.
+  practice-2:
+    ja: BはAとの差分、CはBとの差分を調べる。どちらが個数の変更で、どちらが間隔の変更かな？
+    en: Look at the diff from A for B, and from B for C. Which one changes the count, and which one changes the gap?
+  read-gap:
+    ja: 次は右の間隔だね。Bで60、Cで50。星が少し近づくはずだよ。
+    en: Next is the gap on the right. It's 60 in B and 50 in C. The stars should be a little closer together.
+  practice-3:
+    ja: 「この版を開く」でBとCを別プレイヤー（編集せずに動かして見る画面）に開き、Gキーのコードを実行して6個・60と6個・50を比べよう。
+    en: Use "Open This Version" to open B and C in separate players, screens where you run and look at a project without editing it. Run the code for the G key and compare 6 stars with a gap of 60 to 6 stars with a gap of 50.
+    figure:
+      alt:
+        ja: B の行の「⋯」から出たメニュー。「この版を開く」が赤い枠で囲まれている。その下に「この版に戻す…」「ここからブランチを作る…」がある。
+        en: The menu opened from the "⋯" in the row for B. "Open This Version" is in a red frame. Below it are "Restore This Version…" and "Create branch here…".
+      caption:
+        ja: B の右端の「⋯」を押すと出るメニュー：「この版を開く」
+        en: 'The menu that opens from the "⋯" at the right end of B: "Open This Version"'
+  practice-4:
+    ja: プレイヤーを閉じたら、元の作品はCのままで、履歴の最新のコミットも変わっていないか確かめる。
+    en: Close the players, then check that your original project is still C and that the latest commit in the history hasn't changed.
+  question:
+    ja: '間隔を変えたのはA、B、Cのどれ？根拠を二つ示して。
+
+      答えを考えてから次へ進もう。'
+    en: 'Which one changed the gap: A, B or C? Give two pieces of evidence.
+
+      Think of your answer, then go on.'
+  explanation:
+    ja: C。親Bからの差分で60→50を確認でき、Cを実行した結果も50になる。
+    en: C. The diff from its parent B shows 60 → 50, and when you run C, the result is 50, too.
+  caution-0:
+    ja: 昔の版を見るだけなら記録を増やさない。復元とは昔の内容を新しいコミットとして記録する操作で、次の単元で試すよ。
+    en: Just looking at an old version doesn't add a record. Restoring means recording the old content as a new commit. We'll try it in the next unit.
+  caution-1:
+    ja: 外部Gitなら git log --oneline --graph --all と git show で同じ履歴を調べられるよ。
+    en: In external Git, you can look at the same history with git log --oneline --graph --all and git show.
+  takeaway:
+    ja: BとCを比較したけど、今の作品と履歴は変えなかったよ。できなければ実技は未実施と記録するね。
+    en: We compared B and C, but didn't change the current project or the history. If I couldn't do it, I'll record the practical part as not done.

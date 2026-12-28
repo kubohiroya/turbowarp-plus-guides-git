@@ -1,0 +1,18 @@
+# 操作のお手本の動画（first-save.mp4）の字幕の英訳。
+strings:
+  - ja: 星集めの練習
+    en: Star Collecting practice
+  - ja: 1　星集めの作品を開いて「ファイル」を選ぶ
+    en: 1. Open the Star Collecting project and choose "File"
+  - ja: 2　「プロジェクトのコピーを保存…」を選ぶ
+    en: 2. Choose "Save a Copy of the Project…"
+  - ja: 3　コピーに名前を付け「Git 有効化」の付いた保存先を選ぶ
+    en: 3. Name the copy and choose a folder marked "Git enabled"
+  - ja: 4　「ブラウザー内に保存…」を押す
+    en: 4. Press "Save in This Browser…"
+  - ja: 5　「保存したコピーを開く」で、練習する作品に切り替える
+    en: 5. "Open the saved copy" switches to the project you practice with
+  - ja: 6　左の「Git 履歴」を開く
+    en: 6. Open "Git history" on the left
+  - ja: 「Git 履歴」が空なら準備完了。最初の記録は第2単元で作ろう
+    en: If "Git history" is empty, you're ready. Make your first record in unit 2

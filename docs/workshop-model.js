@@ -97,24 +97,24 @@ window.gitWorkshop = (() => {
         }
         if (op==='commit') {
             if (!dirty(s)) throw Error('星の数か間隔を変えてから記録しよう。');
-            return append(s,s.draft,'変更',[now])+' に手元の変更を記録しました。';
+            return `${append(s,s.draft,'変更',[now])} に手元の変更を記録しました。`;
         }
         if (dirty(s)) throw Error('未記録の変更があります。先にコミットするか、変更を取り消してください。');
         if (op==='fork') {
             s.branch=s.refs.length;
             move(s,s.selected);
-            return label(s.selected)+' から新しい枝を作り、切り替えました。';
+            return `${label(s.selected)} から新しい枝を作り、切り替えました。`;
         }
         if (op==='switch') {
             s.branch=arg;
             move(s,tip(s));
-            return label(tip(s))+' に切り替えました。ほかの枝の記録はそのままです。';
+            return `${label(tip(s))} に切り替えました。ほかの枝の記録はそのままです。`;
         }
         if (op==='restore') {
             const src=s.nodes[s.selected];
             if (same(src,s.draft)) throw Error('選んだ版と手元が同じです。別の記録を選んでください。');
             const from=s.selected;
-            return label(from)+' の内容を '+append(s,src,'復元',[now],from)+' に復元しました。'+label(now)+' も残っています。';
+            return `${label(from)} の内容を ${append(s,src,'復元',[now],from)} に復元しました。${label(now)} も残っています。`;
         }
         if (op==='merge') {
             const plan=mergePlan(s,arg.other);
@@ -122,13 +122,13 @@ window.gitWorkshop = (() => {
             if (plan.kind==='ambiguous') throw Error('共通の元が複数ある複雑な統合は、この練習では扱いません。');
             if (plan.kind==='forward') {
                 move(s,s.refs[arg.other]);
-                return '早送りで '+label(tip(s))+' に進みました。新しい記録は増えません。';
+                return `早送りで ${label(tip(s))} に進みました。新しい記録は増えません。`;
             }
             for (const k of plan.conflicts) {
                 if (!Number.isInteger(arg.choices?.[k])) throw Error('競合した項目の値を選んでください。');
                 plan.merged[k]=arg.choices[k];
             }
-            return append(s,plan.merged,'統合',[now,s.refs[arg.other]])+' に二つの枝の履歴をまとめました。';
+            return `${append(s,plan.merged,'統合',[now,s.refs[arg.other]])} に二つの枝の履歴をまとめました。`;
         }
         throw Error('操作を選び直してください。');
     }

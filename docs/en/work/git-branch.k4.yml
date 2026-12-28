@@ -1,0 +1,424 @@
+# Git: Branch out your project's future
+# Generated from the Japanese source story/lessons/git-branch.k4.yml and story/locales/en/git-branch.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: "Git: Branch out your project's future"
+  summary: Understand where branches and HEAD are, and try things out while keeping the original version.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Try it
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: I want to try a gap of 50 between the stars, but I want to keep the original 60, too.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: You can try it on a separate line and keep the version you have. In Git, that's called a branch.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: Like the branch of a tree? I can split the future of my project? Maybe I'll meet a Moko from a parallel world.
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text: "Yes. From B, where we are now, let's make two lines of records: main and experiment."
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-0
+        text:
+          - "A "
+          - span:
+              text: branch
+              style: keyword
+          - " is a "
+          - span:
+              text: name that points to a commit
+              style: keyword
+          - . At first, main and experiment both point to B.
+        figure:
+          asset: figure_git_branch
+          alt: B comes after commit A. From B it splits into E, which changes the notes and is where main points, and D, which changes the gap to 50 and is where experiment points.
+          caption: A branch is a name that points to a commit
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: feature-1
+        text: If I make a branch, is the whole folder copied?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-2
+        text: It doesn't duplicate the whole project. HEAD shows where you're working now. If you commit on experiment, only experiment moves ahead.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: branch-head-question
+        text: If I go back to main, my trial D doesn't disappear?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: branch-head-answer
+        text: D stays as the commit that experiment points to. Switching branches is different from restoring an earlier version and recording it anew.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: If I switch branches, I can compare the original 60 with the 50 I'm trying.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: simulator-0
+        text: Is a new version made the moment you make a branch? In the graph under "Practice ↗", first choose B, which has 6 stars.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: simulator-1
+        text: I made a trial branch and switched to it. There are two names, but no more circles.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: simulator-2
+        text: A circle is a recorded version. On the trial branch, change the gap to 50, save it, and then commit. At what moment does D appear?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: simulator-3
+        text: When I committed! The main line is still at B. Is there a trial branch in my own project now, too?
+        figure:
+          asset: figure_git_branch
+          alt: The main line and the trial branch split at B, and the trial branch has D, with the gap changed to 50.
+          caption: Follow the line from D on the trial branch to its parent, B. E on the main line is a change that comes later
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: simulator-4
+        text: It's only inside the graph. Compare it with a real history under "Practice" in "Explanation". To make a real branch, open a practice project and use Git.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: simulator-5
+        text: So first I predict the result in the graph, then check it in my project's history.
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        point:
+          block: key
+        text: Let's follow how the numbers under the G key change on each branch. Open 08-branch from the practice ZIP. main is at B, with 6 stars and a gap of 60, and there are no other branches yet.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-0
+        text: Check that the current branch is main, that you're at B, and that nothing is unsaved or uncommitted.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-1
+        point: drawer.gitHistory
+        text: From B in the history, make a branch called experiment and switch to it. In external Git, that's git switch -c experiment.
+        figure:
+          asset: result_branch_practice_1
+          alt: The new branch is named experiment, and "Switch to it" is checked. "Create Branch" is in a red frame.
+          caption: '"⋯" of B → "Create branch here…": type a name, leave "Switch to it" checked, and create it'
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: before-edit
+        text: Does it now say you're working on experiment? If it's still main, don't edit yet, and switch again.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-2
+        point:
+          block: call
+          input: gap
+        text: Change the gap to 50 and run it with the G key. Save it, read the diff, and commit it as D.
+        figure:
+          asset: result_branch_practice_2
+          alt: In the history, D at the top is marked "experiment (current)", and B below it is marked "main".
+          caption: "After recording D: experiment moves one ahead, and main stays at B"
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-3
+        text: I'll switch to main, reload, and see whether it's back to 6 stars and a gap of 60. My trial D hasn't disappeared.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: edit-e
+        text: Next, on main, change only the notes, and record that as E. Which branch was it that changed the gap?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-4
+        text: Go back to experiment and check that it has 6 stars and a gap of 50, and that D and E split off from B in the history.
+        figure:
+          asset: result_branch_practice_4
+          alt: In the history, the two commits D and E are on separate lines, and both connect to B.
+          caption: D and E become two branches that split from the same B
+        waitFor: advance
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: question
+        text: |-
+          If you commit on experiment, does main move to D, too?
+          Think of your answer, then go on.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: explanation
+        text: main doesn't change. Only experiment moves to D. HEAD shows where you're working.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: caution-0
+        text: When you switch, uncommitted changes might come along with you, or the switch might be refused. Don't force it. Check the state.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: caution-1
+        text: If you make another branch from B, think about which commit to choose.
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: takeaway
+        text: |-
+          What to check at the end: main = E, with the notes changed, and experiment = D, with 6 stars and a gap of 50.
+          I'll record the parts I couldn't do as not done.
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_branch_practice_4:
+    kind: image
+    file: figures/results/branch-practice-4.svg
+    delivery: embedded
+  result_branch_practice_2:
+    kind: image
+    file: figures/results/branch-practice-2.svg
+    delivery: embedded
+  result_branch_practice_1:
+    kind: image
+    file: figures/results/branch-practice-1.svg
+    delivery: embedded
+  figure_git_branch:
+    kind: image
+    file: figures/branch.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

@@ -1,0 +1,18 @@
+# 会話ページの、会話のまわりに付く文の英訳。会話そのものは git-*.yml にあります。
+strings:
+  - ja: プラ
+    en: Pura
+  - ja: モコ
+    en: Moko
+  - ja: （図を選ぶと別タブで拡大）
+    en: (select the picture to enlarge it in another tab)
+  - ja: 練習 ↗　この単元のシミュレーターを開く
+    en: Practice ↗ Open the simulator for this unit
+  - ja: 別のタブで課題を達成すると、ここにプラとモコの続きが届きます。
+    en: When you finish the task in the other tab, Pura and Moko continue here.
+  - ja: 操作のお手本　星集めをコピーして「Git 履歴」を開く（約19秒・音声なし）
+    en: 'How it''s done: copy Star Collecting and open "Git history" (about 19 seconds, no sound)'
+  - ja: Git を有効にしたコピーで練習を始める手順
+    en: How to start practicing with a copy that has Git enabled
+  - ja: 星集めの練習SB3をダウンロード
+    en: Download the Star Collecting practice SB3

@@ -6,9 +6,16 @@ import path from 'node:path';
 import {tmpdir} from 'node:os';
 import {createHash} from 'node:crypto';
 import {zipSync, strToU8} from 'fflate';
+import {localizeProject} from '@kubohiroya/turbowarp-plus-guides-template/src/i18n.mjs';
+import {fileURLToPath} from 'node:url';
+import {localeArgument, wording} from './locale.mjs';
 import {starPractice} from './talk-star-practice.ts';
 
-const dest = path.resolve(process.argv[2] ?? 'docs/examples/practice-repositories.zip');
+// --locale=en を付けると、同じ履歴を英語の作品とコミットメッセージで作る。
+const locale = localeArgument(process.argv);
+const t: any = await wording(fileURLToPath(new URL('../', import.meta.url)), locale, ['fixtures']);
+
+const dest = path.resolve(process.argv.slice(2).find(a => !a.startsWith('--')) ?? `docs/${locale ? locale + '/' : ''}examples/practice-repositories.zip`);
 const temp = await mkdtemp(path.join(tmpdir(), 'pura-moko-git-'));
 const env = {...process.env, GIT_CONFIG_NOSYSTEM: '1', GIT_CONFIG_GLOBAL: process.platform === 'win32' ? 'NUL' : '/dev/null', GIT_AUTHOR_DATE: '2026-01-01T00:00:00Z', GIT_COMMITTER_DATE: '2026-01-01T00:00:00Z'};
 function git(cwd:string,...args:string[]) {
@@ -22,6 +29,12 @@ const asset = (name:string, svg:string, w:number,h:number) => {
 };
 const costume = asset('星',star,100,100), backdrop=asset('背景',bg,480,360);
 const writeJSON = (file:string,value:unknown) => writeFile(file, JSON.stringify(value,null,2)+'\n');
+/** 名前とメモを訳す。変数のIDにも名前が入っていて、差分で読めるので、IDもそろえる。 */
+function translated(project:any) {
+    const copy=localizeProject(project,t.catalog);
+    const ids=copy.targets.flatMap((target:any)=>Object.entries(target.variables).map(([id,[name]]:any)=>[id,'git-fixture-variable-'+name.replaceAll(' ','-')]));
+    return JSON.parse(ids.reduce((text:string,[from,to]:any)=>text.replaceAll(JSON.stringify(from),JSON.stringify(to)),JSON.stringify(copy)));
+}
 async function writeProject(folder:string,count:number,spacing:number) {
     const {target} = starPractice('git','fixture','星集め',count);
     target.costumes=[costume];
@@ -30,7 +43,8 @@ async function writeProject(folder:string,count:number,spacing:number) {
     call.inputs[args[1]]=[1,[4,String(spacing)]];
     const stage={isStage:true,name:'Stage',variables:{},lists:{},broadcasts:{},blocks:{},comments:{},currentCostume:0,costumes:[backdrop],sounds:[],volume:100,layerOrder:0,tempo:60,videoTransparency:50,videoState:'on',textToSpeechLanguage:null};
     await mkdir(path.join(folder,'assets'),{recursive:true});
-    await writeJSON(path.join(folder,'project.source.json'),{targets:[stage,{...target,layerOrder:1}],monitors:[],extensions:[],meta:{semver:'3.0.0',vm:'0.2.0',agent:''}});
+    const project={targets:[stage,{...target,layerOrder:1}],monitors:[],extensions:[],meta:{semver:'3.0.0',vm:'0.2.0',agent:''}};
+    await writeJSON(path.join(folder,'project.source.json'),locale?translated(project):project);
     await writeFile(path.join(folder,'assets',costume.md5ext),star);
     await writeFile(path.join(folder,'assets',backdrop.md5ext),bg);
     await writeJSON(path.join(folder,'embedded-extensions.json'),{formatVersion:1,extensions:[]});
@@ -43,8 +57,8 @@ async function init(name:string) {
     await writeProject(dir,5,60);return dir;
 }
 function commit(dir:string,msg:string) {git(dir,'add','.');git(dir,'commit','-m',msg);}
-async function ab(name:string) {const dir=await init(name);commit(dir,'A: 星5個・間隔60');await writeProject(dir,6,60);commit(dir,'B: 星6個・間隔60');return dir;}
-async function abc(name:string){const dir=await ab(name);await writeProject(dir,6,50);commit(dir,'C: 星6個・間隔50');return dir;}
+async function ab(name:string) {const dir=await init(name);commit(dir,t('A: 星5個・間隔60'));await writeProject(dir,6,60);commit(dir,t('B: 星6個・間隔60'));return dir;}
+async function abc(name:string){const dir=await ab(name);await writeProject(dir,6,50);commit(dir,t('C: 星6個・間隔50'));return dir;}
 try {
     const empty=path.join(temp,'02-uninitialized');await mkdir(empty);await writeProject(empty,5,60);
     await init('03-start');
@@ -54,17 +68,18 @@ try {
     await abc('06-history');
     await abc('07-recovery');
     await ab('08-branch');
-    const ff=await ab('09-fast-forward');git(ff,'switch','-c','experiment');await writeProject(ff,6,50);commit(ff,'D: 間隔50');git(ff,'switch','main');
-    const merge=await ab('09-merge');git(merge,'switch','-c','experiment');await writeProject(merge,6,50);commit(merge,'D: 間隔50');git(merge,'switch','main');await writeFile(path.join(merge,'background-note.txt'),'背景案：夕方の空\n');commit(merge,'E: 背景案の説明');
-    const conflict=await ab('10-conflict');git(conflict,'switch','-c','experiment');await writeProject(conflict,8,60);commit(conflict,'D: 星8個');git(conflict,'switch','main');await writeProject(conflict,7,60);commit(conflict,'E: 星7個');
+    const ff=await ab('09-fast-forward');git(ff,'switch','-c','experiment');await writeProject(ff,6,50);commit(ff,t('D: 間隔50'));git(ff,'switch','main');
+    const merge=await ab('09-merge');git(merge,'switch','-c','experiment');await writeProject(merge,6,50);commit(merge,t('D: 間隔50'));git(merge,'switch','main');await writeFile(path.join(merge,'background-note.txt'),t('背景案：夕方の空')+'\n');commit(merge,t('E: 背景案の説明'));
+    const conflict=await ab('10-conflict');git(conflict,'switch','-c','experiment');await writeProject(conflict,8,60);commit(conflict,t('D: 星8個'));git(conflict,'switch','main');await writeProject(conflict,7,60);commit(conflict,t('E: 星7個'));
     const origin=await ab('11-12-shared');const bare=path.join(temp,'shared.git');git(temp,'clone','--bare','--no-hardlinks',origin,bare);
     for(const name of ['pura','moko']){git(temp,'clone','--no-hardlinks',bare,name);const dir=path.join(temp,name);git(dir,'remote','set-url','origin','../shared.git');git(dir,'config','user.name',name);git(dir,'config','user.email',name+'@example.invalid');}
-    const safe=await ab('15-safety');await writeFile(path.join(safe,'tracked-dummy.txt'),'DUMMY_NOT_A_SECRET\n');commit(safe,'練習用の追跡済みダミー');await writeFile(path.join(safe,'untracked-dummy.txt'),'DUMMY_NOT_A_SECRET\n');
+    const safe=await ab('15-safety');await writeFile(path.join(safe,'tracked-dummy.txt'),'DUMMY_NOT_A_SECRET\n');commit(safe,t('練習用の追跡済みダミー'));await writeFile(path.join(safe,'untracked-dummy.txt'),'DUMMY_NOT_A_SECRET\n');
     // Store the actual Git directories; all files are disposable. Exclude hooks/sample files and logs.
     const files:Record<string,Uint8Array>={};
     async function walk(dir:string,prefix='') {for(const e of await readdir(dir,{withFileTypes:true})){const rel=prefix+e.name;if(rel.includes('/.git/hooks')||rel.includes('/.git/logs')||rel.includes('shared.git/hooks')||rel.includes('shared.git/logs'))continue;const file=path.join(dir,e.name);if(e.isDirectory()){files[rel+'/']=new Uint8Array();await walk(file,rel+'/');}else if(e.isFile())files[rel]=await readFile(file);}}
     await walk(temp);
-    files['README.txt']=strToU8('全て使い捨ての練習用フォルダです。展開後、対象のフォルダをPlus Editorで開いてください。隠しフォルダ .git を残してください。pura/moko の origin は ../shared.git（ローカル練習のみ）です。実際のGitHub操作には別途許可された練習リポジトリが必要です。\n');
+    files['README.txt']=strToU8(t('全て使い捨ての練習用フォルダです。展開後、対象のフォルダをPlus Editorで開いてください。隠しフォルダ .git を残してください。pura/moko の origin は ../shared.git（ローカル練習のみ）です。実際のGitHub操作には別途許可された練習リポジトリが必要です。')+'\n');
     await mkdir(path.dirname(dest),{recursive:true});await writeFile(dest,zipSync(files,{mtime:new Date(1980,0,1)}));
+    t.finish(['fixtures']);
     console.log(dest,Object.keys(files).length,'files');
 } finally {await rm(temp,{recursive:true,force:true});}

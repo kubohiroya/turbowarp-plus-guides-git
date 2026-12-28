@@ -1,0 +1,46 @@
+# 会話に付く「シミュレーターと実際の作品」の図の英訳。
+strings:
+  - ja: シミュレーターの中
+    en: In the simulator
+  - ja: 実際の作品
+    en: Your real project
+  - ja: 星集め
+    en: Original
+  - ja: コピー
+    en: Copy
+  - ja: コピーはまだない
+    en: No copy yet
+  - ja: また開ける
+    en: You can open it again
+  - ja: 「保存」を押したら、どこに残る？
+    en: When you press "Save", where does it stay?
+  - ja: 元の作品を選ぶ
+    en: Choose the original project
+  - ja: 練習でコピーを保存
+    en: Save a copy in the practice
+  - ja: 本当に残すなら実習で保存
+    en: To really keep it, save it for real
+  - ja: 練習のコピーは画面内だけ。Plus Editor で実際に保存すると、自分のフォルダからもう一度開けます。
+    en: The practice copy only exists on the screen. When you really save it in Plus Editor, you can open it again from your own folder.
+  - ja: 枝を作ると、丸はいくつ増える？
+    en: When you make a branch, how many circles are added?
+  - ja: 本編
+    en: main line
+  - ja: 試作 ↑
+    en: trial ↑
+  - ja: 試作
+    en: trial
+  - ja: 本編だけ
+    en: only the main line
+  - ja: 本編は B
+    en: The main line is at B
+  - ja: 試作も B から出発
+    en: The trial starts from B, too
+  - ja: 試作に D を記録
+    en: Record D on the trial
+  - ja: 枝を作るだけでは丸は増えません。練習で D を記録しても、実際の作品に試作の枝はできません。
+    en: Making a branch doesn't add a circle. Even if you record D in the practice, no trial branch appears in your real project.
+  - ja: 練習
+    en: Practice
+  - ja: 順に再生
+    en: Play in order

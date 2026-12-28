@@ -1,0 +1,519 @@
+{
+  "version": 1,
+  "id": "git-diff",
+  "sprite": "assets/diff.sprite3",
+  "isolateBroadcasts": true,
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Git: What changed?",
+  "summary": "Tell the changes you meant from the extra ones, using the status list, the diff and the result of running the project.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I changed the gap between the stars from 60 to 50. But something in the background might have changed, too. I can't remember everything. My memory is only for where I hide my snacks.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Let's compare the last commit with the project as it is now. What changed is called the diff.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "So the diff shows me where it changed. How do I read it?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "Git has a feature called diff that finds the differences. In Local Git in Plus Editor, you can check changes to blocks and assets, too.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-0",
+          "actor": "pura",
+          "text": "The status list shows the names and kinds of the files that changed. The diff shows exactly where they changed.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "diff-symbol",
+          "actor": "moko",
+          "text": "Why are there pluses and minuses in a text diff?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "diff-symbol-explain",
+          "actor": "pura",
+          "text": "They mark lines that were added and lines that were removed. For blocks, look for added, removed and changed inputs. For assets, check the difference with a preview, for example.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-1",
+          "actor": "moko",
+          "text": "How can I tell what is being compared with what?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-2",
+          "actor": "pura",
+          "text": "Sometimes HEAD, which points to the last record, is compared with your unsaved edits or your saved files. Check on the screen what is compared with what.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "head-question",
+          "actor": "moko",
+          "text": "Is HEAD a marker for the latest record?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "head-explain",
+          "actor": "pura",
+          "text": "Usually HEAD is a marker that points to the line you're working on, and the commit it leads to is what you compare with. You'll see it again in Unit 8, where we split the line of records.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "Let's check not only the numbers but also changes to pictures and sounds, and run the project, too.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Use the practice folder from Unit 2. If you start partway, open 04-history from the practice ZIP. The latest version is B, with 6 stars and a gap of 60, and there are no changes yet.",
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Practice ZIP, and which folder goes with which unit (in Japanese)",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-git/practice-guide.html"
+            },
+            {
+              "label": "Detailed steps and checks for this unit",
+              "url": "local.html#chapter-03"
+            },
+            {
+              "label": "Feature guide: 11.4 Compare project changes as blocks",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/git/index.en.html#block-diff"
+            },
+            {
+              "label": "Feature guide: 11.2 When a folder changes outside the editor",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/git/index.en.html#external-changes"
+            }
+          ]
+        },
+        {
+          "id": "practice-0",
+          "actor": "pura",
+          "text": "Run the code for the G key, check that there are 6 stars with a gap of 60, then stop it.",
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-1",
+          "actor": "moko",
+          "text": "The number on the right is the gap. In the practice project, change 60 to 50. Don't touch the 6, the count.",
+          "point": {
+            "block": "call",
+            "input": "gap"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "second-change",
+          "actor": "pura",
+          "text": "Next, draw a small mark at the edge of the backdrop. Don't save yet. Now there are two changes to find.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-2",
+          "actor": "pura",
+          "text": "Under \"Save files\" in Local Git, look at the diff of the unsaved blocks and backdrop, then save.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-3",
+          "actor": "moko",
+          "text": "In the diff under \"Commit\", read the input that went from 60 to 50, and the change to the backdrop. Don't commit yet.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "same-count",
+          "actor": "moko",
+          "text": "The 6 on the left is the same as before. If I also look at what isn't in the diff, I can be sure I didn't change the count.",
+          "point": {
+            "block": "call",
+            "input": "count"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-4",
+          "actor": "pura",
+          "text": "Check that it works with 6 stars and a gap of 50. Note that changing the gap and changing the backdrop have different purposes.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "question",
+          "actor": "pura",
+          "text": "You changed the gap, but a sound has been deleted, too. Is it OK to record it as it is?\nThink of your answer, then go on.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "explanation",
+          "actor": "pura",
+          "text": "Find out why it changed. If it has nothing to do with the purpose, keep it apart. If the project needs a related asset, handle them together.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution-0",
+          "actor": "pura",
+          "text": "When a file has changed outside the editor, too, make sure you won't lose your unsaved edits before you load that change.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution-1",
+          "actor": "moko",
+          "text": "Sometimes two changes are in the same project file. Then choosing by file might not be able to separate them.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "takeaway",
+          "actor": "moko",
+          "text": "Let's tell the change we meant from the others. We leave it uncommitted here. If you couldn't really do it, record it as not done. Next, we'll record only the change to the gap.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps and checks for this unit",
+              "url": "local.html#chapter-03"
+            },
+            {
+              "label": "Feature guide: 11.4 Compare project changes as blocks",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/git/index.en.html#block-diff"
+            },
+            {
+              "label": "Feature guide: 11.2 When a folder changes outside the editor",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/git/index.en.html#external-changes"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "simulator": "../star-lab.html#diff",
+  "diagrams": [
+    {
+      "category": "What Git does",
+      "title": "Compare changes",
+      "description": "Compare before and after to tell which numbers changed and which stayed the same.",
+      "src": "assets/git-diff.gif",
+      "captions": [
+        "Before: 6 stars, gap 60",
+        "Change the gap from 60 to 50",
+        "Still 6. The backdrop is another change"
+      ]
+    },
+    {
+      "category": "Git and GitHub words",
+      "title": "diff",
+      "description": "A minus marks a line that was removed, and a plus marks a line that was added.",
+      "src": "assets/git-patch.gif",
+      "captions": [
+        "The original line is \"gap 60\"",
+        "A minus marks the old line",
+        "A plus marks the new line"
+      ]
+    },
+    {
+      "category": "Plus Editor features",
+      "title": "Block diffs",
+      "description": "Compare the blocks that line up stars, and check the gap and the backdrop change separately.",
+      "src": "assets/git-compare.gif",
+      "captions": [
+        "The count is still 6",
+        "The gap goes from 60 to 50",
+        "Check the backdrop change, too"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Does the code change when I collect stars?",
+      "description": "How many you've collected during the game is only a running state. You edit the code when you change the maximum number of stars.",
+      "src": "assets/git-score.gif",
+      "captions": [
+        "You collected 2 stars",
+        "One more makes 3/5",
+        "Set the maximum to 6: 3/6"
+      ]
+    }
+  ]
+}

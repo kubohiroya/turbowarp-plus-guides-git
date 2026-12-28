@@ -59,20 +59,22 @@ function box(x:number,open:boolean,offset=0) {
         ${open?'<path d="M49 67q-7-13 9-12t8-16m-1 26q16-7 13-15" stroke="#7c879a" fill="none" stroke-width="5" stroke-linecap="round"/>':''}</g>`;
 }
 export const simulatorUnits = Object.keys(exercises);
-export function simulatorDiagram(unit: string) {
+type Translate = (japanese: string) => string;
+export function simulatorDiagram(unit: string, t: Translate = value => value) {
     if (!Object.hasOwn(exercises, unit)) return;
     const item = exercises[unit]!;
-    return {category:'練習', title:item.title, description:item.result,
-        src:'assets/simulator-' + unit + '.gif', captions:item.frames};
+    return {category:t('練習'), title:t(item.title), description:t(item.result),
+        src:'assets/simulator-' + unit + '.gif', captions:item.frames.map(t)};
 }
-export function simulatorIntro(unit:string) {
+export function simulatorIntro(unit:string, t: Translate = value => value) {
     const item = exercises[unit];
     if (!item) return '';
-    return `<figure class="sim-compare" data-step="0"><figcaption><strong>${item.title}</strong></figcaption>
+    return `<figure class="sim-compare" data-step="0"><figcaption><strong>${t(item.title)}</strong></figcaption>
         <svg class="git-diagram" viewBox="0 0 350 262" text-anchor="middle" aria-hidden="true">
         <rect x="3" y="5" width="344" height="132" rx="12" fill="#dcf8ef" stroke="#218477" stroke-dasharray="5 4"/>
         <rect x="3" y="146" width="344" height="112" rx="12" fill="#e7eeff" stroke="#5272c2"/>
-        ${label(175,26,'シミュレーターの中','#10564e')}${label(175,166,'実際の作品','#24499c')}${item.picture}</svg>
-        <div class="frames">${item.frames.map((text,i)=>`<button type="button" disabled aria-pressed="${i===0}">${i+1}　${text}</button>`).join('')}</div>
-        <button type="button" class="play" hidden>順に再生</button><p>${item.result}</p></figure>`;
+        ${(label(175,26,'シミュレーターの中','#10564e')+label(175,166,'実際の作品','#24499c')+item.picture)
+            .replace(/(<text\b[^>]*>)([^<]*)(<\/text>)/g, (_, open, text, close) => open + t(text) + close)}</svg>
+        <div class="frames">${item.frames.map((text,i)=>`<button type="button" disabled aria-pressed="${i===0}">${i+1}　${t(text)}</button>`).join('')}</div>
+        <button type="button" class="play" hidden>${t('順に再生')}</button><p>${t(item.result)}</p></figure>`;
 }

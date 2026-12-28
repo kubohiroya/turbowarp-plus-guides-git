@@ -1,0 +1,6 @@
+# スプライト名の英訳。練習用スプライトの名前は単元の題から、中の変数などは fixtures.yml から作ります。
+strings:
+  - ja: プラ（講座）
+    en: Pura (lesson)
+  - ja: モコ（講座）
+    en: Moko (lesson)

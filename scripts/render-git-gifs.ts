@@ -6,9 +6,14 @@ import gifenc from 'gifenc';
 import omggif from 'omggif';
 import {diagram} from './git-figures.ts';
 import {topics} from './git-topics.ts';
-import {gifDigest, gifTiming, sha} from './git-gifs.ts';
+import {gifDigest, gifTiming, scenes, sha} from './git-gifs.ts';
+import {localeArgument} from './locale.mjs';
+import {diagramWording} from './locale-diagrams.mjs';
 
-const assets = new URL('../docs/talk-lessons/assets/', import.meta.url);
+// --locale=en draws the diagrams of the translated units.
+const locale = localeArgument(process.argv);
+const {t, units} = await diagramWording(locale);
+const assets = new URL(`../docs/${locale ? locale + '/' : ''}talk-lessons/assets/`, import.meta.url);
 const css = await readFile(new URL('./git-diagram.css', import.meta.url), 'utf8');
 const width = 640, height = 328;
 const {stepMs, tweenMs, frameMs} = gifTiming;
@@ -19,9 +24,9 @@ type Frame = {pixels: Uint8Array; delay: number; key: boolean};
 // samples paused transitions at fixed times, independent of the machine's speed.
 async function capture(page: import('playwright').Page, items: typeof topics[number]['items']) {
     const figures = items.map(([, scene]) =>
-        `<section data-step="0"><div class="git-plot">${diagram(scene)}</div>
+        `<section data-step="0"><div class="git-plot">${diagram(scene, t)}</div>
         <footer><span></span></footer></section>`);
-    await page.setContent(`<!doctype html><html lang="ja"><style>${css}
+    await page.setContent(`<!doctype html><html lang="${locale ?? 'ja'}"><style>${css}
         body { margin: 0; font: 700 14px system-ui, sans-serif; }
         .git-index { --soft: #ede9fc; --purple: #6040c5; --border: #d9dfef; display: grid; grid-template-columns: repeat(3,320px); margin: 0; }
         .git-plot { border-radius: 0; }
@@ -50,7 +55,7 @@ async function capture(page: import('playwright').Page, items: typeof topics[num
                 animation.pause();
                 animation.currentTime = 0;
             }
-        }, {step, captions: items.map(item => item[4 + step])});
+        }, {step, captions: items.map(item => t ? t(item[4 + step]!) : item[4 + step])});
         if (step) {
             for (let sample = 1; sample <= samples; sample++) {
                 await page.evaluate(time => {
@@ -96,12 +101,12 @@ function encode(frames: Frame[]) {
 }
 
 await mkdir(assets, {recursive: true});
-const manifest = {source: await gifDigest(), files: {} as Record<string, unknown>};
+const manifest = {source: await gifDigest(t, units), files: {} as Record<string, unknown>};
 const browser = await chromium.launch({headless: true, ...(process.env.CHROMIUM_PATH ? {executablePath: process.env.CHROMIUM_PATH} : {}), args: ['--disable-background-networking']});
 try {
     const page = await browser.newPage({viewport: {width: 960, height: 328}, deviceScaleFactor: 2,
-        locale: 'ja-JP', colorScheme: 'light', reducedMotion: 'no-preference'});
-    for (const topic of topics) for (let start = 0; start < topic.items.length; start += 6) {
+        locale: locale ?? 'ja-JP', colorScheme: 'light', reducedMotion: 'no-preference'});
+    for (const topic of scenes(units)) for (let start = 0; start < topic.items.length; start += 6) {
         const items = topic.items.slice(start, start + 6);
         const groups = await capture(page, items);
         for (const [i, frames] of groups.entries()) {
@@ -115,4 +120,4 @@ try {
 } finally {
     await browser.close();
 }
-await writeFile(new URL('./git-gifs.json', import.meta.url), JSON.stringify(manifest, null, 2) + '\n');
+await writeFile(new URL(`./git-gifs${locale ? '.' + locale : ''}.json`, import.meta.url), JSON.stringify(manifest, null, 2) + '\n');

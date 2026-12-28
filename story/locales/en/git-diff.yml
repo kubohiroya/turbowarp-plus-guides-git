@@ -1,0 +1,150 @@
+# 「Git：何が変わったのかな？」の会話と図の英訳。ja は story/lessons の原文と一致しなければならず、違えばビルドが止まります。
+strings:
+  - ja: Git：何が変わったのかな？
+    en: 'Git: What changed?'
+  - ja: 状態一覧と差分、実行結果から意図した変更と余計な変更を見分けられます。
+    en: Tell the changes you meant from the extra ones, using the status list, the diff and the result of running the project.
+  - ja: 機能ガイド：11.2 フォルダが外で変わったとき
+    en: 'Feature guide: 11.2 When a folder changes outside the editor'
+figures:
+  figures/diff.svg:
+    - ja: 変更を読む
+      en: Read a change
+    - ja: 変更した引数を読む
+      en: Read the argument that changed
+    - ja: 変更前
+      en: Before
+    - ja: 星を並べる (5) (60)
+      en: line up stars (5) (60)
+    - ja: 変更箇所
+      en: What changed
+    - ja: 2 番目の値だけ
+      en: Only the second value
+    - ja: 変更後
+      en: After
+    - ja: 星を並べる (5) (70)
+      en: line up stars (5) (70)
+lines:
+  want:
+    ja: 星の間隔を60から50にしたよ。でも背景にも何か変化があったかもしれない。全部覚えていられないな。ぼくの記憶力は、おやつの隠し場所専用なんだ。
+    en: I changed the gap between the stars from 60 to 50. But something in the background might have changed, too. I can't remember everything. My memory is only for where I hide my snacks.
+  clarify:
+    ja: 前のコミットと今の作品を比較してみよう。何が変わったかを差分と呼ぶんだ。
+    en: Let's compare the last commit with the project as it is now. What changed is called the diff.
+  answer:
+    ja: 差分を見れば変更した場所が分かるんだね。どうやって読むの？
+    en: So the diff shows me where it changed. How do I read it?
+  capability:
+    ja: Gitには差分を調べるdiff（ディフ）という機能があるよ。Plus EditorのローカルGitではブロックや素材の変更も調べられる。
+    en:
+      - 'Git has a feature called '
+      - span:
+          text: diff
+          style: keyword
+      - ' that finds the '
+      - span:
+          text: differences
+          style: keyword
+      - . In Local Git in Plus Editor, you can check changes to blocks and assets, too.
+    figure:
+      alt:
+        ja: 変更を読む。変更した引数を読む：変更前＝星を並べる (5) (60)、変更箇所＝2 番目の値だけ、変更後＝星を並べる (5) (70)
+        en: 'Read a change. Read the argument that changed: before = line up stars (5) (60), what changed = only the second value, after = line up stars (5) (70)'
+      caption:
+        ja: 何が変わったのかな？
+        en: What changed?
+  feature-0:
+    ja: 状態一覧は変更されたファイルの名前や種類、差分は具体的にどこが変わったかを示すよ。
+    en: The status list shows the names and kinds of the files that changed. The diff shows exactly where they changed.
+  diff-symbol:
+    ja: テキストの差分にプラスとマイナスがあるのは？
+    en: Why are there pluses and minuses in a text diff?
+  diff-symbol-explain:
+    ja: 追加された行と削除された行の印だよ。ブロックなら追加・削除・入力値の変化、素材ならプレビューなどで違いを確かめる。
+    en: They mark lines that were added and lines that were removed. For blocks, look for added, removed and changed inputs. For assets, check the difference with a preview, for example.
+  feature-1:
+    ja: 何と何を比べているかはどこで分かるの？
+    en: How can I tell what is being compared with what?
+  feature-2:
+    ja: 最後の記録を指すHEADと、未保存の編集や保存済みのファイルを比べる場合がある。比較元と比較先を画面で確かめよう。
+    en: Sometimes HEAD, which points to the last record, is compared with your unsaved edits or your saved files. Check on the screen what is compared with what.
+  head-question:
+    ja: HEAD（ヘッド）って、最新の記録の目印なの？
+    en: Is HEAD a marker for the latest record?
+  head-explain:
+    ja: HEADは普段、今の作業の流れを指す目印で、その先のコミットが比較元になるよ。記録の流れを分ける第8単元でもう一度出てくるよ。
+    en: Usually HEAD is a marker that points to the line you're working on, and the commit it leads to is what you compare with. You'll see it again in Unit 8, where we split the line of records.
+  how:
+    ja: 数値だけでなく画像や音の変更も、作品を動かすことと合わせて確認しよう。
+    en: Let's check not only the numbers but also changes to pictures and sounds, and run the project, too.
+  prepare:
+    ja: 第2単元の練習フォルダを使おう。途中からなら練習ZIPの04-historyを開く。B=6個・間隔60が最新版で、まだ変更はないよ。
+    en: Use the practice folder from Unit 2. If you start partway, open 04-history from the practice ZIP. The latest version is B, with 6 stars and a gap of 60, and there are no changes yet.
+  practice-0:
+    ja: Gキーのコードで6個・間隔60を確かめ、停止する。
+    en: Run the code for the G key, check that there are 6 stars with a gap of 60, then stop it.
+    figure:
+      alt:
+        ja: 「gキーが押されたとき」の台本。もしクローンか＝0なら「星を並べる 6 60」。この呼び出しが赤い枠で囲まれています。6が個数、60が間隔で、練習では60を50に変えます。
+        en: The script "when g key pressed". If is a clone = 0, then "line up stars 6 60". This call is in a red frame. 6 is the count and 60 is the gap. In the practice you change 60 to 50.
+      caption:
+        ja: Gキーのコードの「星を並べる 6 60」（赤い枠）。右の60が間隔の入力値です
+        en: '"line up stars 6 60" in the code for the G key (red frame). The 60 on the right is the input for the gap'
+  practice-1:
+    ja: 右の数が間隔だよ。練習用の作品で60を50に直そう。個数の6には触れないでね。
+    en: The number on the right is the gap. In the practice project, change 60 to 50. Don't touch the 6, the count.
+    figure:
+      alt:
+        ja: 「gキーが押されたとき」の台本。もしクローンか＝0なら「星を並べる 6 60」。この呼び出しが赤い枠で囲まれています。6が個数、60が間隔で、練習では60を50に変えます。
+        en: The script "when g key pressed". If is a clone = 0, then "line up stars 6 60". This call is in a red frame. 6 is the count and 60 is the gap. In the practice you change 60 to 50.
+      caption:
+        ja: Gキーのコードの「星を並べる 6 60」（赤い枠）。右の60が間隔の入力値です
+        en: '"line up stars 6 60" in the code for the G key (red frame). The 60 on the right is the input for the gap'
+  second-change:
+    ja: 次に背景の端に小さな印を描こう。まだ保存しないよ。これで見つける変更は二つだね。
+    en: Next, draw a small mark at the edge of the backdrop. Don't save yet. Now there are two changes to find.
+  practice-2:
+    ja: ローカルGitの「ファイルの保存」で、未保存のブロックや背景の差分を見てから保存する。
+    en: Under "Save files" in Local Git, look at the diff of the unsaved blocks and backdrop, then save.
+    figure:
+      alt:
+        ja: ローカル Git の画面。「ファイルの保存」の数が1になり、赤い枠で囲まれている。project.source.json を選び、変更前と変更後のブロックが並んでいる。
+        en: The Local Git view. The number for "Save files" is 1, in a red frame. project.source.json is chosen, and the blocks before and after are side by side.
+      caption:
+        ja: 未保存の変更：「ファイルの保存」に 1 と出て、選ぶと差分が見える
+        en: 'Unsaved changes: "Save files" shows 1, and choosing it shows the diff'
+  practice-3:
+    ja: 「コミット」の差分で、60から50になった入力値と背景の変更を読む。まだコミットしないよ。
+    en: In the diff under "Commit", read the input that went from 60 to 50, and the change to the backdrop. Don't commit yet.
+    figure:
+      alt:
+        ja: '「ファイルの保存」は0、「コミット」は1。「コード: 1 か所」を選び、変更前は「星を並べる 6 60」、変更後は「星を並べる 6 50」のブロックが並んでいる。'
+        en: '"Save files" is 0 and "Commit" is 1. The code change is chosen, with the block "line up stars 6 60" before and "line up stars 6 50" after.'
+      caption:
+        ja: 保存した後：変更は「コミット」の側へ移り、60から50への差分が読める
+        en: 'After saving: the change moves to "Commit", and you can read the diff from 60 to 50'
+  same-count:
+    ja: 左の6は変更前と同じだね。差分に出てこないところも見れば、個数を変えていないと確かめられるよ。
+    en: The 6 on the left is the same as before. If I also look at what isn't in the diff, I can be sure I didn't change the count.
+  practice-4:
+    ja: 6個・50の動作を確認。間隔を変える目的と背景を変える目的が別であることをメモしよう。
+    en: Check that it works with 6 stars and a gap of 50. Note that changing the gap and changing the backdrop have different purposes.
+  question:
+    ja: '間隔を変えたのに音素材が削除されていたら、そのまま記録していい？
+
+      答えを考えてから次へ進もう。'
+    en: 'You changed the gap, but a sound has been deleted, too. Is it OK to record it as it is?
+
+      Think of your answer, then go on.'
+  explanation:
+    ja: なぜ変わったか調べ、目的と無関係なら分ける。関連する素材が必要なら一緒に扱う。
+    en: Find out why it changed. If it has nothing to do with the purpose, keep it apart. If the project needs a related asset, handle them together.
+  caution-0:
+    ja: エディターの外でファイルが変わったときも、その変更を読み込む前に、未保存の編集を失わないか確かめよう。
+    en: When a file has changed outside the editor, too, make sure you won't lose your unsaved edits before you load that change.
+  caution-1:
+    ja: 二つの変更が同じ作品ファイルに入ることもあるね。ファイル単位の選択では分けられない場合があるんだ。
+    en: Sometimes two changes are in the same project file. Then choosing by file might not be able to separate them.
+  takeaway:
+    ja: 狙った変更とそれ以外を見分けよう。ここでは未コミットのまま。実際に操作できなければ未実施と記録し、次は間隔の変更だけを記録するよ。
+    en: Let's tell the change we meant from the others. We leave it uncommitted here. If you couldn't really do it, record it as not done. Next, we'll record only the change to the gap.

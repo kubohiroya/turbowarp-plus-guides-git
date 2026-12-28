@@ -1,0 +1,894 @@
+# 図解の目次と会話のページの英訳。タグは <1>…</1> の番号、値は {0} の印で表す。訳が足りないときと、使わなくなったときはビルドが止まります。
+strings:
+  - ja: プラとモコのGit教室
+    en: Pura and Moko's Git Course
+  - ja: プラ
+    en: Pura
+  - ja: Scratchの作品づくりを通して、変更の記録から仲間との共同制作まで学ぼう。
+    en: Make a Scratch project and learn everything from recording your changes to building something together with friends.
+  - ja: 一人で練習するには？ ↓
+    en: How do I practice on my own? ↓
+  - ja: モコ
+    en: Moko
+  - ja: 前編・後編・応用編の選択
+    en: Choose Part 1, Part 2 or the Advanced part
+  - ja: <1>前編</1> 第01〜10単元
+    en: <1>Part 1</1> Units 01–10
+  - ja: Gitで履歴を残す
+    en: Keep a history with Git
+  - ja: 作品の変更を記録し、違いを比べて、前の状態に戻してみよう。
+    en: Record the changes to your project, compare them, and go back to an earlier state.
+  - ja: "<1>GitHubアカウント不要</1>\n                <2>図解目次を開く <3>→</3></2>"
+    en: <1>No GitHub account needed</1> <2>Open the picture index <3>→</3></2>
+  - ja: <1>後編</1> 第11〜15単元
+    en: <1>Part 2</1> Units 11–15
+  - ja: GitHubで協力する
+    en: Work together on GitHub
+  - ja: 仲間に変更を送り、レビューを通して一つの作品にまとめよう。
+    en: Send your changes to your friends, and bring them into one project through reviews.
+  - ja: "<1>一人で練習可・共同実習にはアカウントが必要</1>\n                <2>図解目次を開く <3>→</3></2>"
+    en: <1>You can practice on your own. You need an account to work together. In Japanese for now.</1> <2>Open the picture index <3>→</3></2>
+  - ja: <1>応用編</1> 第16〜25単元
+    en: <1>Advanced</1> Units 16–25
+  - ja: 紙芝居を共同制作する
+    en: Make a kamishibai together
+  - ja: 班でセリフや絵を分担し、別の結末を作って上演しよう。
+    en: Share out the lines and pictures in your group, make a different ending, and perform it.
+  - ja: "<1>一人で予習してから、班で実習</1>\n                <2>図解目次を開く <3>→</3></2>"
+    en: <1>Prepare on your own, then practice in your group. In Japanese for now.</1> <2>Open the picture index <3>→</3></2>
+  - ja: 一人で試せる Git シミュレーター
+    en: A Git simulator you can try on your own
+  - ja: 初めての保存から仲間との共同制作まで、全25単元をブラウザーで練習できます。GitHub のアカウントも、練習相手もいりません。
+    en: You can practice all 25 units in your browser, from your first save to making something with friends. You don't need a GitHub account or a partner. Units 1–10 are in English. Units 11–25 are in Japanese for now.
+  - ja: 共有先も仲間の手元も画面の中で再現します。本物の作品や Git の履歴は変わりません。作品を残したり、仲間に届けたりするときは実際の Git を使いましょう。
+    en: The remote and your friends' devices are acted out on the screen. Your real projects and Git history don't change. To keep a project or get it to your friends, use real Git.
+  - ja: '<1>第1単元から練習する →</1>
+
+      <2>操作結果を予想</2>
+
+      <3>履歴の自由操作</3>
+
+      <4>トラブル解決</4>
+
+      <5>総合演習に挑戦</5>
+
+      <6>リモートGitの結果を予想</6>
+
+      <7>リモートGitの自由操作</7>
+
+      <8>一人二役で共同制作</8>
+
+      <9>使い方と実習との違い</9>'
+    en: <1>Practice from Unit 1 →</1> <2>Predict the result</2> <3>Try the history freely</3> <4>Solve a problem</4> <5>Take the full exercise</5> <6>Predict remote Git results</6> <7>Try remote Git freely</7> <8>Play both people</8> <9>How to use it, and how it differs from the practice</9>
+  - ja: 学習の手引き
+    en: Learning guides
+  - ja: <1>受講前の確認</1><2>用語索引</2><3>発展学習</3><4>学習の進み具合</4><5>学習成果レポート</5><6>学習記録の移行</6><7>教員用集計</7>
+    en: <1>Before you start</1> <2>Glossary</2> <3>Going further</3> <4>Your progress</4> <5>Learning report</5> <6>Move your learning record</6> <7>Class summary for teachers</7>
+  - ja: 全単元を続けて学ぶ
+    en: Go through the whole course in one project
+  - ja: 作品を開くと、練習用スプライトのコードと実行画面が並び、プラとモコの会話が始まります。ステージをクリックして次のセリフへ進みます。ステージにポインターを置いて Space キーを押すと、一時停止と再生を切り替えられます。会話の指示に沿って、練習用スプライトのコードで操作を試してください。プラとモコはPlus Editorの新レイアウトで案内します。旧レイアウトで開いたときは「切り替えて続ける」を選びます。初回から、左右の矢印キーで説明を、上下の矢印キーで場面を行き来できます。コードの編集中は、ステージをクリックして会話を進めてください。会話の「練習 ↗」から、この単元のシミュレーターを別タブで開けます。元のタブで会話を続けましょう。模擬練習では実際の操作待ちは解除されません。
+    en: When you open a project, you see the practice sprite's code next to the stage, and Pura and Moko start talking. Click the stage to go to the next line. With the pointer over the stage, press Space to pause and play. Follow the conversation and try things out in the practice sprite's code. Pura and Moko guide you in the new layout of Plus Editor. If you opened it in the old layout, choose to switch and continue. From the first time, you can move through the explanations with the left and right arrow keys, and through the scenes with the up and down arrow keys. While you're editing code, click the stage to go on with the conversation. "Practice ↗" in the conversation opens this unit's simulator in another tab. Then carry on with the conversation in the first tab. Mock practice doesn't finish a step that waits for you to do something for real.
+  - ja: 全単元をエディターで開く
+    en: Open the whole course in the editor
+  - ja: 星集めゲームで見るGitHubの流れ
+    en: See how GitHub works with the Star Collecting game
+  - ja: 図解　星を6個に増やした変更を、GitHubを通して届ける
+    en: 'In pictures: getting a change to 6 stars to your friends through GitHub'
+  - ja: 講座と同じ星集めゲームを例にした図解です。「3/5」の3は集めた星の数、5はコードで決めた最大数です。最大数を6にして「3/6」にすると、どの変更がGitHubを通って仲間に届くのかを、プラとモコが説明します。
+    en: These pictures use the same Star Collecting game as the course. In "3/5", 3 is how many stars you've collected and 5 is the maximum set in the code. When the maximum becomes 6 and it says "3/6", Pura and Moko explain which change goes through GitHub to your friends.
+  - ja: 図解を再生
+    en: Play the pictures
+  - ja: この教材を別の形で利用する
+    en: Use this material in another way
+  - ja: 作品を保存
+    en: Save the project
+  - ja: 編集用の台本と素材
+    en: Script and assets for editing
+  - ja: 参考資料
+    en: References
+  - ja: Pro Git 日本語版
+    en: Pro Git
+  - ja: TurboWarp Plus Editorの作品フォルダとGit
+    en: Project folders and Git in TurboWarp Plus Editor
+  - ja: 前編　Gitで履歴を残す ｜ プラとモコのGit教室
+    en: 'Part 1: Keep a history with Git | Pura and Moko''s Git Course'
+  - ja: <1>プラとモコのGit教室</1>　/　前編
+    en: <1>Pura and Moko's Git Course</1> / Part 1
+  - ja: <1>前編<2>第01〜10単元</2></1><3>後編<4>第11〜15単元</4></3><5>応用編<6>第16〜25単元</6></5>
+    en: <1>Part 1 <2>Units 01–10</2></1> <3>Part 2 <4>Units 11–15</4></3> <5>Advanced <6>Units 16–25</6></5>
+  - ja: 一人で試すなら、各単元の「シミュレーター」へ。<1>練習と実習の違い</1>
+    en: To try things on your own, use the simulator of each unit. <1>How the simulator differs from the practice</1>
+  - ja: <1>受講前の確認</1><2>用語索引</2><3>発展学習</3><4>学習の進み具合</4>
+    en: <1>Before you start</1> <2>Glossary</2> <3>Going further</3> <4>Your progress</4>
+  - ja: 準備と練習用の作品
+    en: Getting ready, and the practice projects
+  - ja: 第1〜10単元。自分の作品を記録・比較・復元し、ローカルで分岐・統合する。GitHubのアカウントは不要です。第9・10単元の実操作では外部Gitが必要です。
+    en: Units 1–10. Record, compare and restore your own project, and branch and merge on your own device. You don't need a GitHub account. To really do the steps in Units 9 and 10, you need external Git.
+  - ja: Scratchの基本操作と対応するPlus Editorを用意してください。<1>受講前の確認</1> · <2>練習環境・練習SB3・ZIP</2>
+    en: You need to know the basics of Scratch and have a version of Plus Editor that supports the course. <1>Before you start</1> · <2>Practice environment, SB3 and ZIP</2>
+  - ja: 動く図解目次
+    en: Moving picture index
+  - ja: 図の A や B は、作品を記録した版です。
+    en: A and B in the pictures are recorded versions of the project.
+  - ja: どこから学ぶ？
+    en: Where do you want to start?
+  - ja: Gitの機能
+    en: What Git does
+  - ja: Git・GitHubの用語
+    en: Git and GitHub words
+  - ja: Plus Editorの機能
+    en: Plus Editor features
+  - ja: 履歴管理を始める
+    en: Start managing the history
+  - ja: 単元を開く
+    en: Open the unit
+  - ja: 履歴管理を始めるの単元を開く
+    en: 'Open the unit: Start managing the history'
+  - ja: 履歴管理を始めるの図解：練習SB3→作品フォルダ→Git初期化
+    en: 'Start managing the history: Practice SB3 → Project folder → Initialize Git'
+  - ja: 作品フォルダを用意してGitを初期化します。
+    en: Prepare a project folder and initialize Git.
+  - ja: 練習SB3
+    en: Practice SB3
+  - ja: 作品フォルダ
+    en: Project folder
+  - ja: Git初期化
+    en: Initialize Git
+  - ja: 単元01をエディターで始める（新しいタブ）
+    en: Start Unit 01 in the editor (new tab)
+  - ja: 単元01の会話と解説を読む
+    en: Read the conversation and explanation of Unit 01
+  - ja: "<1>エディターで始める ↗</1>\n            <2>会話と解説を読む</2>\n            <3>シミュレーターでコピー保存とGitの準備を試す</3>\n            <4>理解度を確認</4>"
+    en: '<1>Start in the editor ↗</1> <2>Read the conversation and explanation</2> <3>In the simulator: saving a copy and getting Git ready</3> <4>Check what you learned</4>'
+  - ja: 履歴に残す
+    en: Keep it in the history
+  - ja: 履歴に残すの単元を開く
+    en: 'Open the unit: Keep it in the history'
+  - ja: 履歴に残すの図解：A は星を5個並べる版→個数を6に変えて保存→新しい版 B を記録
+    en: 'Keep it in the history: A is the version with 5 stars → Change the count to 6 and save → Record a new version, B'
+  - ja: 作品の状態と変更の理由を、コミットという単位で履歴に残します。
+    en: Keep the state of your project, and why you changed it, in the history as a commit.
+  - ja: A は星を5個並べる版
+    en: A is the version with 5 stars
+  - ja: 個数を6に変えて保存
+    en: Change the count to 6 and save
+  - ja: 新しい版 B を記録
+    en: Record a new version, B
+  - ja: 単元02をエディターで始める（新しいタブ）
+    en: Start Unit 02 in the editor (new tab)
+  - ja: 単元02の会話と解説を読む
+    en: Read the conversation and explanation of Unit 02
+  - ja: "<1>エディターで始める ↗</1>\n            <2>会話と解説を読む</2>\n            <3>シミュレーターで保存先を選ぶ</3>\n            <4>理解度を確認</4>"
+    en: '<1>Start in the editor ↗</1> <2>Read the conversation and explanation</2> <3>In the simulator: choosing where to save</3> <4>Check what you learned</4>'
+  - ja: 変更を比べる
+    en: Compare changes
+  - ja: 変更を比べるの単元を開く
+    en: 'Open the unit: Compare changes'
+  - ja: 変更を比べるの図解：変更前は6個、間隔は60→間隔を60から50へ変更→6個のまま、背景は別の変更
+    en: 'Compare changes: Before: 6 stars, gap 60 → Change the gap from 60 to 50 → Still 6. The backdrop is another change'
+  - ja: 変更前と変更後を比べると、書き換えた数や残した値を見分けられます。
+    en: Compare before and after to tell which numbers changed and which stayed the same.
+  - ja: 変更前は6個、間隔は60
+    en: 'Before: 6 stars, gap 60'
+  - ja: 間隔を60から50へ変更
+    en: Change the gap from 60 to 50
+  - ja: 6個のまま、背景は別の変更
+    en: Still 6. The backdrop is another change
+  - ja: 単元03をエディターで始める（新しいタブ）
+    en: Start Unit 03 in the editor (new tab)
+  - ja: 単元03の会話と解説を読む
+    en: Read the conversation and explanation of Unit 03
+  - ja: "<1>エディターで始める ↗</1>\n            <2>会話と解説を読む</2>\n            <3>シミュレーターで予定外の差分を探す</3>\n            <4>理解度を確認</4>"
+    en: '<1>Start in the editor ↗</1> <2>Read the conversation and explanation</2> <3>In the simulator: finding a change you didn''t plan</3> <4>Check what you learned</4>'
+  - ja: 記録する範囲を選ぶ
+    en: Choose what to record
+  - ja: 記録する範囲を選ぶの単元を開く
+    en: 'Open the unit: Choose what to record'
+  - ja: 記録する範囲を選ぶの図解：コードと背景を編集中→コードだけを選ぶ→背景の変更は手元に残る
+    en: 'Choose what to record: Editing the code and the backdrop → Choose only the code → The backdrop change stays with you'
+  - ja: 今回の作業に必要な変更だけを選んで、ひとつのコミットにまとめます。
+    en: Choose only the changes this work needs, and put them in one commit.
+  - ja: コードと背景を編集中
+    en: Editing the code and the backdrop
+  - ja: コードだけを選ぶ
+    en: Choose only the code
+  - ja: 背景の変更は手元に残る
+    en: The backdrop change stays with you
+  - ja: 単元04をエディターで始める（新しいタブ）
+    en: Start Unit 04 in the editor (new tab)
+  - ja: 単元04の会話と解説を読む
+    en: Read the conversation and explanation of Unit 04
+  - ja: "<1>エディターで始める ↗</1>\n            <2>会話と解説を読む</2>\n            <3>シミュレーターで理由を添えて記録する</3>\n            <4>理解度を確認</4>"
+    en: '<1>Start in the editor ↗</1> <2>Read the conversation and explanation</2> <3>In the simulator: recording with a reason</3> <4>Check what you learned</4>'
+  - ja: 履歴から理由を探す
+    en: Find the reason in the history
+  - ja: 履歴から理由を探すの単元を開く
+    en: 'Open the unit: Find the reason in the history'
+  - ja: 履歴から理由を探すの図解：A：5個・60→B：6個・60→C：6個・50
+    en: 'Find the reason in the history: A: 5 stars, gap 60 → B: 6 stars, gap 60 → C: 6 stars, gap 50'
+  - ja: 履歴の各版を比べると、いつ値が変わったか分かります。
+    en: Compare the versions in the history to see when a value changed.
+  - ja: A：5個・60
+    en: 'A: 5 stars, gap 60'
+  - ja: B：6個・60
+    en: 'B: 6 stars, gap 60'
+  - ja: C：6個・50
+    en: 'C: 6 stars, gap 50'
+  - ja: 単元05をエディターで始める（新しいタブ）
+    en: Start Unit 05 in the editor (new tab)
+  - ja: 単元05の会話と解説を読む
+    en: Read the conversation and explanation of Unit 05
+  - ja: "<1>エディターで始める ↗</1>\n            <2>会話と解説を読む</2>\n            <3>シミュレーターで過去のコードを読む</3>\n            <4>理解度を確認</4>"
+    en: '<1>Start in the editor ↗</1> <2>Read the conversation and explanation</2> <3>In the simulator: reading earlier code</3> <4>Check what you learned</4>'
+  - ja: 過去版を実行して復元
+    en: Run an earlier version and restore it
+  - ja: 過去版を実行して復元の単元を開く
+    en: 'Open the unit: Run an earlier version and restore it'
+  - ja: 過去版を実行して復元の図解：A→B→C→Aを選択（5個・60）→Cの後にR：5個・60
+    en: 'Run an earlier version and restore it: A→B→C → Choose A (5 stars, gap 60) → After C comes R: 5 stars, gap 60'
+  - ja: 履歴A・B・CからAの内容を新しいRとして復元します。
+    en: From the history A, B, C, restore the content of A as a new R.
+  - ja: Aを選択（5個・60）
+    en: Choose A (5 stars, gap 60)
+  - ja: Cの後にR：5個・60
+    en: 'After C comes R: 5 stars, gap 60'
+  - ja: 単元06をエディターで始める（新しいタブ）
+    en: Start Unit 06 in the editor (new tab)
+  - ja: 単元06の会話と解説を読む
+    en: Read the conversation and explanation of Unit 06
+  - ja: "<1>エディターで始める ↗</1>\n            <2>会話と解説を読む</2>\n            <3>シミュレーターで過去版を動かして戻す</3>\n            <4>理解度を確認</4>"
+    en: '<1>Start in the editor ↗</1> <2>Read the conversation and explanation</2> <3>In the simulator: running an earlier version and going back</3> <4>Check what you learned</4>'
+  - ja: 状況に合う回復
+    en: Recover in the right way
+  - ja: 状況に合う回復の単元を開く
+    en: 'Open the unit: Recover in the right way'
+  - ja: 状況に合う回復の図解：未保存：Undo→保存済み：差分→記録済み：復元
+    en: 'Recover in the right way: Unsaved: Undo → Saved: diff → Recorded: restore'
+  - ja: 変更の保存・記録状態を確かめて回復方法を選びます。
+    en: Check whether the change is saved or recorded, then choose how to recover.
+  - ja: 未保存：Undo
+    en: 'Unsaved: Undo'
+  - ja: 保存済み：差分
+    en: 'Saved: diff'
+  - ja: 記録済み：復元
+    en: 'Recorded: restore'
+  - ja: 単元07をエディターで始める（新しいタブ）
+    en: Start Unit 07 in the editor (new tab)
+  - ja: 単元07の会話と解説を読む
+    en: Read the conversation and explanation of Unit 07
+  - ja: "<1>エディターで始める ↗</1>\n            <2>会話と解説を読む</2>\n            <3>シミュレーターでコピーで安全に復元する</3>\n            <4>理解度を確認</4>"
+    en: '<1>Start in the editor ↗</1> <2>Read the conversation and explanation</2> <3>In the simulator: restoring safely in a copy</3> <4>Check what you learned</4>'
+  - ja: ブランチを分けて試す
+    en: Try things on a separate branch
+  - ja: ブランチを分けて試すの単元を開く
+    en: 'Open the unit: Try things on a separate branch'
+  - ja: ブランチを分けて試すの図解：main は B を指す→B から作業用のブランチを作る→試作側だけ D へ進む
+    en: 'Try things on a separate branch: main points to B → Make a working branch from B → Only the trial moves to D'
+  - ja: 作業用のブランチで新しい版を作ると、元のブランチを保ったまま試せます。
+    en: Make a new version on a working branch, and you can try things while the original branch stays as it was.
+  - ja: main は B を指す
+    en: main points to B
+  - ja: B から作業用のブランチを作る
+    en: Make a working branch from B
+  - ja: 試作側だけ D へ進む
+    en: Only the trial moves to D
+  - ja: 単元08をエディターで始める（新しいタブ）
+    en: Start Unit 08 in the editor (new tab)
+  - ja: 単元08の会話と解説を読む
+    en: Read the conversation and explanation of Unit 08
+  - ja: "<1>エディターで始める ↗</1>\n            <2>会話と解説を読む</2>\n            <3>シミュレーターで枝分かれをグラフで試す</3>\n            <4>理解度を確認</4>"
+    en: '<1>Start in the editor ↗</1> <2>Read the conversation and explanation</2> <3>In the simulator: branching in a graph</3> <4>Check what you learned</4>'
+  - ja: 変更を合わせる
+    en: Combine changes
+  - ja: 変更を合わせるの単元を開く
+    en: 'Open the unit: Combine changes'
+  - ja: 変更を合わせるの図解：同じ版から作業を分ける→説明と間隔を別々に編集→両方を含む版 M ができる
+    en: 'Combine changes: Split the work from the same version → Edit the notes and the gap separately → You get version M, with both'
+  - ja: マージでは、別のブランチで進めた変更を、選んだブランチに取り込みます。
+    en: A merge takes changes made on another branch into the branch you choose.
+  - ja: 同じ版から作業を分ける
+    en: Split the work from the same version
+  - ja: 説明と間隔を別々に編集
+    en: Edit the notes and the gap separately
+  - ja: 両方を含む版 M ができる
+    en: You get version M, with both
+  - ja: 単元09をエディターで始める（新しいタブ）
+    en: Start Unit 09 in the editor (new tab)
+  - ja: 単元09の会話と解説を読む
+    en: Read the conversation and explanation of Unit 09
+  - ja: "<1>エディターで始める ↗</1>\n            <2>会話と解説を読む</2>\n            <3>シミュレーターで統合をグラフで試す</3>\n            <4>理解度を確認</4>"
+    en: '<1>Start in the editor ↗</1> <2>Read the conversation and explanation</2> <3>In the simulator: merging in a graph</3> <4>Check what you learned</4>'
+  - ja: 競合を解消する
+    en: Resolve a conflict
+  - ja: 競合を解消するの単元を開く
+    en: 'Open the unit: Resolve a conflict'
+  - ja: 競合を解消するの図解：共通B：6個→提案：7個／8個→合意：7個
+    en: 'Resolve a conflict: Common B: 6 stars → Proposals: 7 or 8 stars → Agreed: 7 stars'
+  - ja: 二人の変更の意図を読み、合意した結果を記録します。
+    en: Read what both changes were for, and record the result you agreed on.
+  - ja: 共通B：6個
+    en: 'Common B: 6 stars'
+  - ja: 提案：7個／8個
+    en: 'Proposals: 7 or 8 stars'
+  - ja: 合意：7個
+    en: 'Agreed: 7 stars'
+  - ja: 単元10をエディターで始める（新しいタブ）
+    en: Start Unit 10 in the editor (new tab)
+  - ja: 単元10の会話と解説を読む
+    en: Read the conversation and explanation of Unit 10
+  - ja: "<1>エディターで始める ↗</1>\n            <2>会話と解説を読む</2>\n            <3>シミュレーターで競合解消をグラフで試す</3>\n            <4>理解度を確認</4>"
+    en: '<1>Start in the editor ↗</1> <2>Read the conversation and explanation</2> <3>In the simulator: resolving a conflict in a graph</3> <4>Check what you learned</4>'
+  - ja: リポジトリ
+    en: Repository
+  - ja: リポジトリの単元を開く
+    en: 'Open the unit: Repository'
+  - ja: リポジトリの図解：作品データ→履歴の保管場所→まだコミットなし
+    en: 'Repository: The project''s data → Where the history is kept → No commits yet'
+  - ja: 初期化した時点では、まだ作品のコミットはありません。
+    en: When it's just been initialized, there are no commits of the project yet.
+  - ja: 作品データ
+    en: The project's data
+  - ja: 履歴の保管場所
+    en: Where the history is kept
+  - ja: まだコミットなし
+    en: No commits yet
+  - ja: "<1>エディターで始める ↗</1>\n            <2>会話と解説を読む</2>\n            <3>理解度を確認</3>"
+    en: <1>Start in the editor ↗</1> <2>Read the conversation and explanation</2> <3>Check what you learned</3>
+  - ja: リポジトリとコミット
+    en: Repositories and commits
+  - ja: リポジトリとコミットの単元を開く
+    en: 'Open the unit: Repositories and commits'
+  - ja: リポジトリとコミットの図解：リポジトリを用意→最初の版 A を記録→B は1つ前の A に続く
+    en: 'Repositories and commits: Prepare a repository → Record the first version, A → B follows A, the one before'
+  - ja: リポジトリは履歴の保管場所。図の丸1つが、作品を記録したコミットです。
+    en: A repository is where the history is kept. One circle in the picture is one commit, a record of the project.
+  - ja: リポジトリを用意
+    en: Prepare a repository
+  - ja: 最初の版 A を記録
+    en: Record the first version, A
+  - ja: B は1つ前の A に続く
+    en: B follows A, the one before
+  - ja: diff（差分）
+    en: diff
+  - ja: diff（差分）の単元を開く
+    en: 'Open the unit: diff'
+  - ja: diff（差分）の図解：元の行は「間隔 60」→古い行をマイナスで示す→新しい行をプラスで示す
+    en: 'diff: The original line is "gap 60" → A minus marks the old line → A plus marks the new line'
+  - ja: マイナスは取り除いた行、プラスは加えた行を表します。
+    en: A minus marks a line that was removed, and a plus marks a line that was added.
+  - ja: 元の行は「間隔 60」
+    en: The original line is "gap 60"
+  - ja: 古い行をマイナスで示す
+    en: A minus marks the old line
+  - ja: 新しい行をプラスで示す
+    en: A plus marks the new line
+  - ja: ステージとコミット
+    en: Staging and committing
+  - ja: ステージとコミットの単元を開く
+    en: 'Open the unit: Staging and committing'
+  - ja: ステージとコミットの図解：変更はまだ作業中→ステージに内容を用意→用意した内容を記録
+    en: 'Staging and committing: The change is still in progress → Prepare the content on the stage → Record what you prepared'
+  - ja: ステージは次の版に入れる内容を準備する場所。コミットで履歴に残します。
+    en: The stage is where you prepare what goes into the next version. A commit keeps it in the history.
+  - ja: 変更はまだ作業中
+    en: The change is still in progress
+  - ja: ステージに内容を用意
+    en: Prepare the content on the stage
+  - ja: 用意した内容を記録
+    en: Record what you prepared
+  - ja: コミットIDと親
+    en: Commit IDs and parents
+  - ja: コミットIDと親の単元を開く
+    en: 'Open the unit: Commit IDs and parents'
+  - ja: コミットIDと親の図解：AのID→Bの親はA→Cの親はB
+    en: 'Commit IDs and parents: The ID of A → The parent of B is A → The parent of C is B'
+  - ja: コミットIDと親の関係から履歴のつながりを調べます。
+    en: Use commit IDs and parents to see how the history connects.
+  - ja: AのID
+    en: The ID of A
+  - ja: Bの親はA
+    en: The parent of B is A
+  - ja: Cの親はB
+    en: The parent of C is B
+  - ja: 閲覧と復元
+    en: Looking and restoring
+  - ja: 閲覧と復元の単元を開く
+    en: 'Open the unit: Looking and restoring'
+  - ja: 閲覧と復元の図解：Aを選択→閲覧はCのまま→復元はRを追加
+    en: 'Looking and restoring: Choose A → Looking stays at C → Restoring adds R'
+  - ja: 閲覧は今の作品を変えず、復元では新しいコミットを記録します。
+    en: Looking doesn't change your current project. Restoring records a new commit.
+  - ja: Aを選択
+    en: Choose A
+  - ja: 閲覧はCのまま
+    en: Looking stays at C
+  - ja: 復元はRを追加
+    en: Restoring adds R
+  - ja: 復元とrevert
+    en: Restore and revert
+  - ja: 復元とrevertの単元を開く
+    en: 'Open the unit: Restore and revert'
+  - ja: 復元とrevertの図解：Cまで記録→復元先Bを選ぶ→新しいRを記録
+    en: 'Restore and revert: Recorded up to C → Choose B to restore → Record a new R'
+  - ja: 復元は今のブランチに過去版の内容を記録します。
+    en: Restoring records the content of an earlier version on the current branch.
+  - ja: Cまで記録
+    en: Recorded up to C
+  - ja: 復元先Bを選ぶ
+    en: Choose B to restore
+  - ja: 新しいRを記録
+    en: Record a new R
+  - ja: ブランチと main
+    en: Branches and main
+  - ja: ブランチと mainの単元を開く
+    en: 'Open the unit: Branches and main'
+  - ja: ブランチと mainの図解：main という名前が A を指す→次の版 B を記録→main の指す先が B に移る
+    en: 'Branches and main: The name main points to A → Record the next version, B → main now points to B'
+  - ja: ブランチは版を指す名前です。main は主な作業のブランチによく使う名前です。
+    en: A branch is a name that points to a version. main is a name often used for the main working branch.
+  - ja: main という名前が A を指す
+    en: The name main points to A
+  - ja: 次の版 B を記録
+    en: Record the next version, B
+  - ja: main の指す先が B に移る
+    en: main now points to B
+  - ja: マージの種類
+    en: Kinds of merges
+  - ja: マージの種類の単元を開く
+    en: 'Open the unit: Kinds of merges'
+  - ja: マージの種類の図解：早送りは参照を進める→マージコミットは親が二つ→スカッシュは一つにまとめる
+    en: 'Kinds of merges: A fast-forward moves the marker → A merge commit has two parents → A squash makes it one'
+  - ja: Fast-forwardと二親のマージ、スカッシュの違いを理解します。
+    en: Learn how a fast-forward, a merge with two parents and a squash differ.
+  - ja: 早送りは参照を進める
+    en: A fast-forward moves the marker
+  - ja: マージコミットは親が二つ
+    en: A merge commit has two parents
+  - ja: スカッシュは一つにまとめる
+    en: A squash makes it one
+  - ja: 共通祖先と両方の案
+    en: The common ancestor and both ideas
+  - ja: 共通祖先と両方の案の単元を開く
+    en: 'Open the unit: The common ancestor and both ideas'
+  - ja: 共通祖先と両方の案の図解：共通の6個→異なる二案→解消結果7個
+    en: 'The common ancestor and both ideas: The common 6 stars → Two different ideas → Resolved: 7 stars'
+  - ja: 共通祖先と変更された二つの案を比較します。
+    en: Compare the common ancestor with the two changed ideas.
+  - ja: 共通の6個
+    en: The common 6 stars
+  - ja: 異なる二案
+    en: Two different ideas
+  - ja: 解消結果7個
+    en: 'Resolved: 7 stars'
+  - ja: フォルダとGit設定
+    en: Folders and Git settings
+  - ja: フォルダとGit設定の単元を開く
+    en: 'Open the unit: Folders and Git settings'
+  - ja: フォルダとGit設定の図解：練習SB3→Git有効のフォルダへ保存→コピーを開く・履歴は空
+    en: 'Folders and Git settings: Practice SB3 → Save to a folder with Git enabled → Open the copy: the history is empty'
+  - ja: Gitを有効にして保存し、「保存したコピーを開く」を選びます。
+    en: Save with Git enabled, and choose "Open the saved copy".
+  - ja: Git有効のフォルダへ保存
+    en: Save to a folder with Git enabled
+  - ja: コピーを開く・履歴は空
+    en: 'Open the copy: the history is empty'
+  - ja: ファイルの保存
+    en: Saving files
+  - ja: ファイルの保存の単元を開く
+    en: 'Open the unit: Saving files'
+  - ja: ファイルの保存の図解：ブロックの数値を編集→変更をファイルに書き込む→「コミット」で記録
+    en: 'Saving files: Edit a number in a block → Write the change to the file → Record it with "Commit"'
+  - ja: Git パネルでは作品の保存と、保存した内容のコミットを別々に行えます。
+    en: In the Git panel, you save the project and commit what you saved as separate steps.
+  - ja: ブロックの数値を編集
+    en: Edit a number in a block
+  - ja: 変更をファイルに書き込む
+    en: Write the change to the file
+  - ja: 「コミット」で記録
+    en: Record it with "Commit"
+  - ja: ブロックの差分
+    en: Block diffs
+  - ja: ブロックの差分の単元を開く
+    en: 'Open the unit: Block diffs'
+  - ja: ブロックの差分の図解：個数は6のまま→間隔を60から50へ→背景の変更も別に確認
+    en: 'Block diffs: The count is still 6 → The gap goes from 60 to 50 → Check the backdrop change, too'
+  - ja: 星を並べるブロックを見比べ、間隔と背景の変更を分けて確かめます。
+    en: Compare the blocks that line up stars, and check the gap and the backdrop change separately.
+  - ja: 個数は6のまま
+    en: The count is still 6
+  - ja: 間隔を60から50へ
+    en: The gap goes from 60 to 50
+  - ja: 背景の変更も別に確認
+    en: Check the backdrop change, too
+  - ja: コミットの対象
+    en: What to commit
+  - ja: コミットの対象の単元を開く
+    en: 'Open the unit: What to commit'
+  - ja: コミットの対象の図解：変更の一覧を開く→コードだけを選ぶ→背景案を残して1件を記録
+    en: 'What to commit: Open the list of changes → Choose only the code → Record 1 item, leave the backdrop idea'
+  - ja: 変更の一覧でコードと必要な素材を照らし合わせてから、記録する項目を選びます。
+    en: Check the code and the assets it needs in the list of changes, then choose what to record.
+  - ja: 変更の一覧を開く
+    en: Open the list of changes
+  - ja: 背景案を残して1件を記録
+    en: Record 1 item, leave the backdrop idea
+  - ja: 過去版を開く
+    en: Open an earlier version
+  - ja: 過去版を開くの単元を開く
+    en: 'Open the unit: Open an earlier version'
+  - ja: 過去版を開くの図解：履歴でBを選ぶ→Bを別画面で実行→作業中のCは維持
+    en: 'Open an earlier version: Choose B in the history → Run B on another screen → Your work stays at C'
+  - ja: 別画面で過去版を実行し、現在の作品を保持します。
+    en: Run an earlier version on another screen, and keep your current project.
+  - ja: 履歴でBを選ぶ
+    en: Choose B in the history
+  - ja: Bを別画面で実行
+    en: Run B on another screen
+  - ja: 作業中のCは維持
+    en: Your work stays at C
+  - ja: この版を開く・戻す
+    en: Open or restore a version
+  - ja: この版を開く・戻すの単元を開く
+    en: 'Open the unit: Open or restore a version'
+  - ja: この版を開く・戻すの図解：Aを別画面で開く→復元対象を確認→Rを記録・再読込
+    en: 'Open or restore a version: Open A on another screen → Check what will be restored → Record R and reload'
+  - ja: 過去の版を確認してから、対象の変更を読み、復元します。
+    en: Check the earlier version, read what will change, and restore it.
+  - ja: Aを別画面で開く
+    en: Open A on another screen
+  - ja: 復元対象を確認
+    en: Check what will be restored
+  - ja: Rを記録・再読込
+    en: Record R and reload
+  - ja: この版に戻す…
+    en: Restore This Version…
+  - ja: この版に戻す…の単元を開く
+    en: 'Open the unit: Restore This Version…'
+  - ja: この版に戻す…の図解：対象差分を読む→復元してコミット→Rを再読込
+    en: Restore This Version… Read the diff → Restore and Record → Reload R
+  - ja: 復元対象を確認して新しいローカルコミットを作ります。
+    en: Check what will be restored, and make a new local commit.
+  - ja: 対象差分を読む
+    en: Read the diff
+  - ja: 復元してコミット
+    en: Restore and Record
+  - ja: Rを再読込
+    en: Reload R
+  - ja: 作業ブランチの切り替え
+    en: Switching working branches
+  - ja: 作業ブランチの切り替えの単元を開く
+    en: 'Open the unit: Switching working branches'
+  - ja: 作業ブランチの切り替えの図解：main では間隔60→試作用のブランチを選ぶ→試作の版では間隔50
+    en: 'Switching working branches: On main, the gap is 60 → Choose the trial branch → In the trial version, the gap is 50'
+  - ja: 変更を保存・記録してからブランチを切り替え、現在のブランチと星の間隔を確かめます。
+    en: Save and record your changes before you switch branches, then check the current branch and the gap between the stars.
+  - ja: main では間隔60
+    en: On main, the gap is 60
+  - ja: 試作用のブランチを選ぶ
+    en: Choose the trial branch
+  - ja: 試作の版では間隔50
+    en: In the trial version, the gap is 50
+  - ja: マージ前後の確認
+    en: Check before and after a merge
+  - ja: マージ前後の確認の単元を開く
+    en: 'Open the unit: Check before and after a merge'
+  - ja: マージ前後の確認の図解：Eは説明を追加、間隔60→Dは6個、間隔50→Mは説明あり、6個・間隔50
+    en: 'Check before and after a merge: E adds notes, gap 60 → D has 6 stars, gap 50 → M has notes, 6 stars, gap 50'
+  - ja: 取り込み先と取り込み元を確認し、統合後に作品を動かして結果を確かめます。
+    en: Check which branch takes in the changes and which one they come from. After merging, run the project to check the result.
+  - ja: Eは説明を追加、間隔60
+    en: E adds notes, gap 60
+  - ja: Dは6個、間隔50
+    en: D has 6 stars, gap 50
+  - ja: Mは説明あり、6個・間隔50
+    en: M has notes, 6 stars, gap 50
+  - ja: 統合結果を確認
+    en: Check the merged result
+  - ja: 統合結果を確認の単元を開く
+    en: 'Open the unit: Check the merged result'
+  - ja: 統合結果を確認の図解：競合状態を読む→内容を相談・修正→保存・記録・実行
+    en: 'Check the merged result: Read the conflict → Talk it over and edit → Save, record and run'
+  - ja: 競合の解消内容と統合後の動作を確かめます。
+    en: Check how the conflict was resolved and how the merged project works.
+  - ja: 競合状態を読む
+    en: Read the conflict
+  - ja: 内容を相談・修正
+    en: Talk it over and edit
+  - ja: 保存・記録・実行
+    en: Save, record and run
+  - ja: GitHubは必須？
+    en: Do I need GitHub?
+  - ja: GitHubは必須？の単元を開く
+    en: 'Open the unit: Do I need GitHub?'
+  - ja: GitHubは必須？の図解：端末内の作品→ローカルGit→接続なしで学習
+    en: Do I need GitHub? A project on your device → Local Git → Learn without connecting
+  - ja: Gitはネット接続やGitHubのアカウントなしでも学べます。
+    en: You can learn Git without an internet connection or a GitHub account.
+  - ja: 端末内の作品
+    en: A project on your device
+  - ja: ローカルGit
+    en: Local Git
+  - ja: 接続なしで学習
+    en: Learn without connecting
+  - ja: 保存したら共有される？
+    en: Is it shared once I save?
+  - ja: 保存したら共有される？の単元を開く
+    en: 'Open the unit: Is it shared once I save?'
+  - ja: 保存したら共有される？の図解：保存したファイルは手元だけ→コミットもまだ手元だけ→push で初めて共有
+    en: Is it shared once I save? A saved file is only with you → A commit is still only with you → A push shares it at last
+  - ja: 保存だけでは仲間に届きません。手元でコミットし、GitHub に送信します。
+    en: Saving alone doesn't get it to your friends. Commit it on your device, then send it to GitHub.
+  - ja: 保存したファイルは手元だけ
+    en: A saved file is only with you
+  - ja: コミットもまだ手元だけ
+    en: A commit is still only with you
+  - ja: push で初めて共有
+    en: A push shares it at last
+  - ja: 星を集めると、コードも変わる？
+    en: Does the code change when I collect stars?
+  - ja: 星を集めると、コードも変わる？の単元を開く
+    en: 'Open the unit: Does the code change when I collect stars?'
+  - ja: 星を集めると、コードも変わる？の図解：星を2個集めた→もう1つ集めて 3/5→最大数を6にして 3/6
+    en: 'Does the code change when I collect stars? You collected 2 stars → One more makes 3/5 → Set the maximum to 6: 3/6'
+  - ja: ゲーム中に集めた数は実行中の状態です。コードを直すのは、星の最大数を変えるときです。
+    en: How many you've collected during the game is only a running state. You edit the code when you change the maximum number of stars.
+  - ja: 星を2個集めた
+    en: You collected 2 stars
+  - ja: もう1つ集めて 3/5
+    en: One more makes 3/5
+  - ja: 最大数を6にして 3/6
+    en: 'Set the maximum to 6: 3/6'
+  - ja: 途中の作業も記録される？
+    en: Is unfinished work recorded, too?
+  - ja: 途中の作業も記録される？の単元を開く
+    en: 'Open the unit: Is unfinished work recorded, too?'
+  - ja: 途中の作業も記録される？の図解：背景はまだ描きかけ→背景を選ばずに記録→背景の編集を続けられる
+    en: Is unfinished work recorded, too? The backdrop is half drawn → Record without the backdrop → You can keep editing the backdrop
+  - ja: ステージに入れなかった変更はそのまま手元に残り、次の作業を続けられます。
+    en: Changes you didn't put on the stage stay with you, so you can go on working.
+  - ja: 背景はまだ描きかけ
+    en: The backdrop is half drawn
+  - ja: 背景を選ばずに記録
+    en: Record without the backdrop
+  - ja: 背景の編集を続けられる
+    en: You can keep editing the backdrop
+  - ja: 閲覧は履歴を変える？
+    en: Does looking change the history?
+  - ja: 閲覧は履歴を変える？の単元を開く
+    en: 'Open the unit: Does looking change the history?'
+  - ja: 閲覧は履歴を変える？の図解：現在のC→過去のBを閲覧→現在はCのまま
+    en: Does looking change the history? Now at C → Look at the earlier B → Still at C
+  - ja: 過去版の閲覧だけでは現在のコミットは変わりません。
+    en: Just looking at an earlier version doesn't change the current commit.
+  - ja: 現在のC
+    en: Now at C
+  - ja: 過去のBを閲覧
+    en: Look at the earlier B
+  - ja: 現在はCのまま
+    en: Still at C
+  - ja: 以前の履歴は消える？
+    en: Does the old history disappear?
+  - ja: 以前の履歴は消える？の単元を開く
+    en: 'Open the unit: Does the old history disappear?'
+  - ja: 以前の履歴は消える？の図解：A→B→C→Aを復元→A→B→C→R
+    en: Does the old history disappear? A→B→C → Restore A → A→B→C→R
+  - ja: 元の履歴を消さずに新しい復元コミットを作ります。
+    en: It makes a new restoring commit and doesn't delete the original history.
+  - ja: Aを復元
+    en: Restore A
+  - ja: 昔の履歴を消さない
+    en: Don't delete the old history
+  - ja: 昔の履歴を消さないの単元を開く
+    en: 'Open the unit: Don''t delete the old history'
+  - ja: 昔の履歴を消さないの図解：A→B→C→Bと同じ内容へ→A→B→C→R
+    en: 'Don''t delete the old history: A→B→C → Back to the content of B → A→B→C→R'
+  - ja: 復元してもこれまでのコミットは履歴に残ります。
+    en: Even after you restore, the commits so far stay in the history.
+  - ja: Bと同じ内容へ
+    en: Back to the content of B
+  - ja: 元の版に戻れる？
+    en: Can I go back to the original version?
+  - ja: 元の版に戻れる？の単元を開く
+    en: 'Open the unit: Can I go back to the original version?'
+  - ja: 元の版に戻れる？の図解：Bは6個・間隔60→試作Dは6個・間隔50→mainに戻ると6個・間隔60
+    en: 'Can I go back to the original version? B has 6 stars, gap 60 → Trial D has 6 stars, gap 50 → Back on main: 6 stars, gap 60'
+  - ja: 試作用のブランチに変更を記録した後に main へ切り替えると、元の版を開けます。
+    en: Record the changes on the trial branch, then switch to main, and you can open the original version.
+  - ja: Bは6個・間隔60
+    en: B has 6 stars, gap 60
+  - ja: 試作Dは6個・間隔50
+    en: Trial D has 6 stars, gap 50
+  - ja: mainに戻ると6個・間隔60
+    en: 'Back on main: 6 stars, gap 60'
+  - ja: 取り込み先はどちら？
+    en: Which one takes in the changes?
+  - ja: 取り込み先はどちら？の単元を開く
+    en: 'Open the unit: Which one takes in the changes?'
+  - ja: 取り込み先はどちら？の図解：mainとexperiment→mainに取り込む→mainが進む
+    en: Which one takes in the changes? main and experiment → Merge into main → main moves ahead
+  - ja: 取り込み先のブランチが進むことを確認します。
+    en: Check that the branch that takes in the changes moves ahead.
+  - ja: mainとexperiment
+    en: main and experiment
+  - ja: mainに取り込む
+    en: Merge into main
+  - ja: mainが進む
+    en: main moves ahead
+  - ja: 印が消えれば正解？
+    en: Is it right once the markers are gone?
+  - ja: 印が消えれば正解？の単元を開く
+    en: 'Open the unit: Is it right once the markers are gone?'
+  - ja: 印が消えれば正解？の図解：競合の印→印を解消→動作も確認
+    en: Is it right once the markers are gone? Conflict markers → Clear the markers → Check that it works, too
+  - ja: 競合マーカーの解消だけでなく実行して確認します。
+    en: Don't just clear the conflict markers. Run the project to check, too.
+  - ja: 競合の印
+    en: Conflict markers
+  - ja: 印を解消
+    en: Clear the markers
+  - ja: 動作も確認
+    en: Check that it works, too
+  - ja: 会話と解説 ｜ プラとモコのGit教室
+    en: Conversations and explanations | Pura and Moko's Git Course
+  - ja: 会話と解説
+    en: Conversations and explanations
+  - ja: プラとモコの会話で、実習の手順を確かめよう。
+    en: Check the steps of the practice in Pura and Moko's conversations.
+  - ja: "<1>GitHubアカウント不要</1>\n                <2>会話の目次を開く <3>→</3></2>"
+    en: <1>No GitHub account needed</1> <2>Open the list of conversations <3>→</3></2>
+  - ja: "<1>一人で練習可・共同実習にはアカウントが必要</1>\n                <2>会話の目次を開く <3>→</3></2>"
+    en: <1>You can practice on your own. You need an account to work together. In Japanese for now.</1> <2>Open the list of conversations <3>→</3></2>
+  - ja: "<1>一人で予習してから、班で実習</1>\n                <2>会話の目次を開く <3>→</3></2>"
+    en: <1>Prepare on your own, then practice in your group. In Japanese for now.</1> <2>Open the list of conversations <3>→</3></2>
+  - ja: 前編　Gitで履歴を残す ｜ 会話と解説 ｜ プラとモコのGit教室
+    en: 'Part 1: Keep a history with Git | Conversations and explanations | Pura and Moko''s Git Course'
+  - ja: <1>プラとモコのGit教室</1>　/　前編の会話と解説
+    en: '<1>Pura and Moko''s Git Course</1> / Part 1: conversations and explanations'
+  - ja: 単元を選ぶ
+    en: Choose a unit
+  - ja: <1><2>01</2> Gitって何？ 作品の履歴を作ろう</1><3><4>02</4> 保存とコミットはどう違う？</3><5><6>03</6> 何が変わったのかな？</5><7><8>04</8> 意味のある記録を残そう</7><9><10>05</10> 昨日のコードを読んでみよう</9><11><12>06</12> 昨日の作品を実行して取り戻そう</11><13><14>07</14> 間違えたらどうしよう？ 安全な復元</13><15><16>08</16> 作品の未来を枝分かれさせよう</15><17><18>09</18> 二つの未来を一つにしよう</17><19><20>10</20> 二つの変更がぶつかった！</19>
+    en: <1><2>01</2> What is Git? Start a history of your project</1> <3><4>02</4> How are saving and committing different?</3> <5><6>03</6> What changed?</5> <7><8>04</8> Leave records that mean something</7> <9><10>05</10> Read yesterday's code</9> <11><12>06</12> Run yesterday's project and get it back</11> <13><14>07</14> What if I make a mistake? Restore safely</13> <15><16>08</16> Branch out your project's future</15> <17><18>09</18> Bring two futures together</17> <19><20>10</20> Two changes clashed!</19>
+  - ja: 会話の進め方
+    en: How the conversations work
+  - ja: 1　Git：Gitって何？ 作品の履歴を作ろう
+    en: '1. Git: What is Git? Start a history of your project'
+  - ja: Gitの役割を理解し、練習SB3をGit有効の作品フォルダに保存して履歴管理を始める準備をします。
+    en: Understand what Git does, and get ready to manage a history by saving the practice SB3 to a project folder with Git enabled.
+  - ja: Git：Gitって何？ 作品の履歴を作ろうを開いて始める
+    en: 'Open Git: What is Git? Start a history of your project'
+  - ja: DSL台本
+    en: DSL script
+  - ja: 今の作品で会話ガイドを開く
+    en: Open the conversation guide in your current project
+  - ja: 所要時間の目安
+    en: About how long
+  - ja: 12分
+    en: 12 minutes
+  - ja: 開始条件
+    en: To start
+  - ja: 星5個・間隔60の練習SB3（履歴なし）
+    en: Practice SB3 with 5 stars and a gap of 60 (no history)
+  - ja: 終了条件
+    en: To finish
+  - ja: Git有効の練習作品フォルダ、main、コミットなし。
+    en: A practice project folder with Git enabled, on main, with no commits.
+  - ja: シミュレーターでコピー保存とGitの準備を試す
+    en: 'In the simulator: saving a copy and getting Git ready'
+  - ja: <1>コピー保存を動画で見る</1> · <2>星集めの練習を準備する</2>
+    en: <1>Watch how to save a copy (video)</1> · <2>Get Star Collecting ready</2>
+  - ja: 会話と操作手順を読む
+    en: Read the conversation and the steps
+  - ja: <1>理解度を確認</1><2>単元一覧に戻る</2><3>この単元の図解を見る</3>
+    en: <1>Check what you learned</1> <2>Back to the list of units</2> <3>See the pictures for this unit</3>
+  - ja: 2　Git：保存とコミットはどう違う？
+    en: '2. Git: How are saving and committing different?'
+  - ja: 未保存の編集、保存済みのファイル、コミット、共有を区別できます。
+    en: Tell apart unsaved edits, saved files, commits and sharing.
+  - ja: Git：保存とコミットはどう違う？を開いて始める
+    en: 'Open Git: How are saving and committing different?'
+  - ja: 初期化済みの星5個・間隔60、コミットなし
+    en: Initialized, 5 stars, gap 60, no commits
+  - ja: A=5/60、B=6/60、未送信。
+    en: A = 5/60, B = 6/60, not sent.
+  - ja: シミュレーターで保存先を選ぶ
+    en: 'In the simulator: choosing where to save'
+  - ja: <1>練習用の履歴を準備する</1>（<2>練習フォルダZIP</2>）。実操作ができない場合はシミュレーターや図解を使い、実技は未実施として記録してください。
+    en: <1>Get the practice history ready</1> (<2>practice folder ZIP</2>). If you can't do the real steps, use the simulator and the pictures, and record the practical part as not done.
+  - ja: 3　Git：何が変わったのかな？
+    en: '3. Git: What changed?'
+  - ja: 状態一覧と差分、実行結果から意図した変更と余計な変更を見分けられます。
+    en: Tell the changes you meant from the extra ones, using the status list, the diff and the result of running the project.
+  - ja: Git：何が変わったのかな？を開いて始める
+    en: 'Open Git: What changed?'
+  - ja: B=6個・60のクリーンな練習作品
+    en: A clean practice project at B = 6 stars, gap 60
+  - ja: 間隔50と背景変更を未コミットで残す。
+    en: Leave the gap of 50 and the backdrop change uncommitted.
+  - ja: シミュレーターで予定外の差分を探す
+    en: 'In the simulator: finding a change you didn''t plan'
+  - ja: 4　Git：意味のある記録を残そう
+    en: '4. Git: Leave records that mean something'
+  - ja: 必要な変更を選び、一つの目的として説明・検証できる記録を作れます。
+    en: Choose the changes you need, and make a record you can explain and check as one purpose.
+  - ja: Git：意味のある記録を残そうを開いて始める
+    en: 'Open Git: Leave records that mean something'
+  - ja: B=6/60、間隔50と無関係な背景変更が保存済み
+    en: B = 6/60, with a gap of 50 and an unrelated backdrop change saved
+  - ja: C=6/50、背景変更は未コミット。
+    en: C = 6/50, with the backdrop change uncommitted.
+  - ja: シミュレーターで理由を添えて記録する
+    en: 'In the simulator: recording with a reason'
+  - ja: 5　Git：昨日のコードを読んでみよう
+    en: '5. Git: Read yesterday''s code'
+  - ja: 履歴から変更の理由を調べ、現在の作品を変えずに過去版を開けます。
+    en: Find out from the history why something changed, and open an earlier version without changing your current project.
+  - ja: Git：昨日のコードを読んでみようを開いて始める
+    en: 'Open Git: Read yesterday''s code'
+  - ja: A=5/60→B=6/60→C=6/50のクリーンな練習履歴
+    en: 'A clean practice history: A = 5/60 → B = 6/60 → C = 6/50'
+  - ja: HEADと作業ツリーを変えずにB/Cを比較。
+    en: Compare B and C without changing HEAD or the working tree.
+  - ja: シミュレーターで過去のコードを読む
+    en: 'In the simulator: reading earlier code'
+  - ja: 6　Git：昨日の作品を実行して取り戻そう
+    en: '6. Git: Run yesterday''s project and get it back'
+  - ja: 過去の作品を実行し、今の作品を残しながら以前の内容を復元できます。
+    en: Run an earlier version of your project, and restore its content while keeping the one you have now.
+  - ja: Git：昨日の作品を実行して取り戻そうを開いて始める
+    en: 'Open Git: Run yesterday''s project and get it back'
+  - ja: 10分
+    en: 10 minutes
+  - ja: Cの後にR=5/60を作成、A・B・Cを保持。
+    en: Make R = 5/60 after C, and keep A, B and C.
+  - ja: シミュレーターで過去版を動かして戻す
+    en: 'In the simulator: running an earlier version and going back'
+  - ja: 7　Git：間違えたらどうしよう？ 安全な復元
+    en: '7. Git: What if I make a mistake? Restore safely'
+  - ja: 変更の状態を調べ、履歴を消さずに適切な回復操作を選べます。
+    en: Check the state of your changes, and choose the right way to recover without deleting the history.
+  - ja: Git：間違えたらどうしよう？ 安全な復元を開いて始める
+    en: 'Open Git: What if I make a mistake? Restore safely'
+  - ja: 15分
+    en: 15 minutes
+  - ja: A→B→Cの練習コピー、未保存・保存済みのケース
+    en: Practice copy with A→B→C, with unsaved and saved cases
+  - ja: Cの後にR=6/60を作成、過去履歴保持。
+    en: Make R = 6/60 after C, and keep the past history.
+  - ja: シミュレーターでコピーで安全に復元する
+    en: 'In the simulator: restoring safely in a copy'
+  - ja: 8　Git：作品の未来を枝分かれさせよう
+    en: '8. Git: Branch out your project''s future'
+  - ja: ブランチとHEADの位置を理解し、元の版を保ちながら試作できます。
+    en: Understand where branches and HEAD are, and try things out while keeping the original version.
+  - ja: Git：作品の未来を枝分かれさせようを開いて始める
+    en: 'Open Git: Branch out your project''s future'
+  - ja: main=B=6/60のクリーンなコピー
+    en: A clean copy at main = B = 6/60
+  - ja: main=E（説明変更）、experiment=D（6/50）。
+    en: main = E (notes changed), experiment = D (6/50).
+  - ja: シミュレーターで枝分かれをグラフで試す
+    en: 'In the simulator: branching in a graph'
+  - ja: 9　Git：二つの未来を一つにしよう
+    en: '9. Git: Bring two futures together'
+  - ja: マージの向きと統合の結果をコミットグラフから説明できます。
+    en: Explain the direction and the result of a merge from the commit graph.
+  - ja: Git：二つの未来を一つにしようを開いて始める
+    en: 'Open Git: Bring two futures together'
+  - ja: FF用main=B, experiment=D／分岐用main=E, experiment=D
+    en: 'For fast-forward: main = B, experiment = D / For branching: main = E, experiment = D'
+  - ja: mainがDまたは統合Mを指す。
+    en: main points to D or to the merge M.
+  - ja: シミュレーターで統合をグラフで試す
+    en: 'In the simulator: merging in a graph'
+  - ja: 10　Git：二つの変更がぶつかった！
+    en: '10. Git: Two changes clashed!'
+  - ja: 競合した両方の変更を比較し、意図を確認して解消できます。
+    en: Compare both of the conflicting changes, and resolve them after checking what each was for.
+  - ja: Git：二つの変更がぶつかった！を開いて始める
+    en: 'Open Git: Two changes clashed!'
+  - ja: 共通B=6/60、片方7個・もう片方8個の競合ケース
+    en: 'A conflict case: common B = 6/60, 7 stars on one side and 8 on the other'
+  - ja: 合意した7個で解消、または安全に中止。
+    en: Resolved with the 7 stars you agreed on, or stopped safely.
+  - ja: シミュレーターで競合解消をグラフで試す
+    en: 'In the simulator: resolving a conflict in a graph'

@@ -1,0 +1,102 @@
+[
+  {
+    "id": "git-repository",
+    "fixture": "assets/repository.sprite3",
+    "key": "g",
+    "variables": {
+      "stars shown": 5,
+      "last count": 5,
+      "last gap": 60
+    }
+  },
+  {
+    "id": "git-snapshot",
+    "fixture": "assets/snapshot.sprite3",
+    "key": "g",
+    "variables": {
+      "stars shown": 5,
+      "last count": 5,
+      "last gap": 60
+    }
+  },
+  {
+    "id": "git-diff",
+    "fixture": "assets/diff.sprite3",
+    "key": "g",
+    "variables": {
+      "stars shown": 6,
+      "last count": 6,
+      "last gap": 60
+    }
+  },
+  {
+    "id": "git-stage",
+    "fixture": "assets/stage.sprite3",
+    "key": "g",
+    "variables": {
+      "stars shown": 6,
+      "last count": 6,
+      "last gap": 60
+    }
+  },
+  {
+    "id": "git-history",
+    "fixture": "assets/history.sprite3",
+    "key": "g",
+    "variables": {
+      "stars shown": 6,
+      "last count": 6,
+      "last gap": 60
+    }
+  },
+  {
+    "id": "git-history-intro",
+    "fixture": "assets/history-intro.sprite3",
+    "key": "g",
+    "variables": {
+      "stars shown": 5,
+      "last count": 5,
+      "last gap": 60
+    }
+  },
+  {
+    "id": "git-recovery",
+    "fixture": "assets/recovery.sprite3",
+    "key": "g",
+    "variables": {
+      "stars shown": 6,
+      "last count": 6,
+      "last gap": 60
+    }
+  },
+  {
+    "id": "git-branch",
+    "fixture": "assets/branch.sprite3",
+    "key": "g",
+    "variables": {
+      "stars shown": 6,
+      "last count": 6,
+      "last gap": 60
+    }
+  },
+  {
+    "id": "git-merge",
+    "fixture": "assets/merge.sprite3",
+    "key": "g",
+    "variables": {
+      "stars shown": 6,
+      "last count": 6,
+      "last gap": 60
+    }
+  },
+  {
+    "id": "git-conflict",
+    "fixture": "assets/conflict.sprite3",
+    "key": "g",
+    "variables": {
+      "stars shown": 6,
+      "last count": 6,
+      "last gap": 60
+    }
+  }
+]
