@@ -1,0 +1,509 @@
+{
+  "version": 1,
+  "id": "git-pr-merge",
+  "sprite": "assets/pr-merge.sprite3",
+  "isolateBroadcasts": true,
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Git: Take in the finished change",
+  "summary": "Check the review and the tests before merging, then check the version you brought to your own device.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I learned at the crosswalk that red means stop, but… The review was OK, and the automatic check is red. Can we merge?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Wait. The automatic check, called CI, has failed. Let's read what failed first.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "Do we need to look at both the review and the automatic check?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "Yes. CI runs a fixed set of checks every time there's a change. It finds problems from a different angle than a review.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-0",
+          "actor": "pura",
+          "text": "Read why it failed, fix it, and look at the checks and the review for the latest commit. Even green doesn't promise that the game is fun to play.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-1",
+          "actor": "moko",
+          "text": "Is \"Squash and merge\" the same as a normal merge?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-2",
+          "actor": "pura",
+          "text": "A squash merge puts the proposed changes together into one new commit and adds it to main. The history looks different from a normal merge.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "ci-missing",
+          "actor": "moko",
+          "text": "If no check is shown, does that mean it passed?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "ci-missing-answer",
+          "actor": "pura",
+          "text": "No. Sometimes no checks have been set up. Find out which checks and rules you need.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "Even after the merge, both of us might still have the old version on our own devices.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "How do you check what starts from the G key before you take the change in? Carry on with the mock PR in the practice guide, and look at how failed, not set up and passed checks differ.",
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Practice ZIP, and which folder goes with which unit (in Japanese)",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-git/practice-guide.html"
+            },
+            {
+              "label": "Detailed steps and checks for this unit",
+              "url": "github.html#chapter-14"
+            },
+            {
+              "label": "Feature guide: 12. Look at the check results and the SB3",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/github/index.en.html#check-project"
+            },
+            {
+              "label": "Feature guide: 12. Merge",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/github/index.en.html#merge"
+            },
+            {
+              "label": "Feature guide: 12. Open the merged version again in the editor",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/github/index.en.html#after-merge"
+            }
+          ]
+        },
+        {
+          "id": "practice-0",
+          "actor": "pura",
+          "text": "Read the latest diff, the branch it goes into, the review and the check results, and list what must be true before you can merge.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "no-check",
+          "actor": "pura",
+          "text": "Look at the order of the checks in \"Explanation\". If the result is empty, don't decide that it passed. Ask your teacher what to check, and how.",
+          "point": "tutorial.notes",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-1",
+          "actor": "moko",
+          "text": "I don't take in the version whose check failed. I look at the check and the second review of the fixed version.",
+          "placement": {
+            "pura": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "mock-choice",
+          "actor": "pura",
+          "text": "On paper, write either \"Not yet\" or \"OK to take in\", and your reasons. From here on, doing it for real needs permission.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-2",
+          "actor": "pura",
+          "text": "Merge only in a practice PR you're allowed to use. With a squash, main gets one new commit.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-3",
+          "actor": "moko",
+          "text": "We both switch to main, fetch and pull to get the new version, and load the project again.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "after-merge",
+          "actor": "moko",
+          "text": "The one to check is this number on the right. Let's both open the same version and read out whether the gap is what was proposed.",
+          "point": {
+            "block": "call",
+            "input": "gap"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-4",
+          "actor": "pura",
+          "text": "Check the count, the gap and the backdrop, then clean up the work branch you don't need. If you did the mock practice, record that you didn't do a real PR.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "question",
+          "actor": "pura",
+          "text": "GitHub says it's merged, but your own screen shows the old version. What do you check?\nThink of your answer, then go on.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "explanation",
+          "actor": "pura",
+          "text": "Tell apart main on the remote, your own main, and the version open in the editor. Then sync and load it again.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution-0",
+          "actor": "pura",
+          "text": "Don't merge if there's a conflict or a required check has failed. If you can't really do it, check with the diagram and record it as not done.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution-1",
+          "actor": "moko",
+          "text": "Tell the other person the ID of the merged commit and how the project should behave.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "takeaway",
+          "actor": "moko",
+          "text": "What to check at the end: it's merged, and main and the project match in both copies.\nI'll record the parts I couldn't do as not done.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps and checks for this unit",
+              "url": "github.html#chapter-14"
+            },
+            {
+              "label": "Feature guide: 12. Look at the check results and the SB3",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/github/index.en.html#check-project"
+            },
+            {
+              "label": "Feature guide: 12. Merge",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/github/index.en.html#merge"
+            },
+            {
+              "label": "Feature guide: 12. Open the merged version again in the editor",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/github/index.en.html#after-merge"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "simulator": "../practice-lab.html#integrate",
+  "diagrams": [
+    {
+      "category": "What Git does",
+      "title": "Check, then merge",
+      "description": "Look at the review and the check results, then bring in the merged version.",
+      "src": "assets/git-pr-merge-0.gif",
+      "captions": [
+        "Review finished",
+        "Look at the CI you need",
+        "Merge, then sync"
+      ]
+    },
+    {
+      "category": "Git and GitHub words",
+      "title": "Squash merge",
+      "description": "A squash puts the changes together into one new commit.",
+      "src": "assets/git-pr-merge-1.gif",
+      "captions": [
+        "Several records in the work",
+        "Put the changes together",
+        "A new record on main"
+      ]
+    },
+    {
+      "category": "Plus Editor features",
+      "title": "Load again after a merge",
+      "description": "After the merge, sync your device and load the project again.",
+      "src": "assets/git-pr-merge-2.gif",
+      "captions": [
+        "main on GitHub updated",
+        "Pull into your main",
+        "Load the project again"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Merged, but still old?",
+      "description": "The remote, your device and the version you're viewing are separate states.",
+      "src": "assets/git-pr-merge-3.gif",
+      "captions": [
+        "The remote is new",
+        "Your device is old",
+        "Sync, then run to check"
+      ]
+    }
+  ]
+}

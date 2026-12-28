@@ -3,20 +3,20 @@
     const $=id=>document.getElementById(id);
     const {modes,names,clean,reachable,plan,apply,passed,replay}=gitRemote;
     const {label}=gitWorkshop;
-    const summary=n=>'星'+n.stars+'個・間隔'+n.space;
+    const summary=n=>`星${n.stars}個・間隔${n.space}`;
     const key=mode=>'remote-'+mode;
     const {questions,example,describe}=gitRemotePractice;
     let mode,s,log,position,timer,correct,question,showingAfter;
-    const record=id=>label(id)+'　'+summary(s.nodes[id]);
+    const record=id=>`${label(id)}　${summary(s.nodes[id])}`;
     const status=(message,error=false)=>{
         $('feedback').textContent=message;
         $('feedback').classList.toggle('error',error);
         if(error&&s&&mode!=='predict'){
             const p=s.people[s.actor];
             const detail=message.includes('送信できません')?
-                '手元の '+label(p.head)+' と共有先の '+label(s.shared)+' を比較しよう。相手の変更を取り込んでから送り直そう。':
-                message.includes('未記録')?'手元は'+summary(p.draft)+'、最後の記録は'+summary(s.nodes[p.head])+'だよ。':
-                mode==='publish'?'公開中は '+label(s.release)+'、共有先は '+label(s.shared)+'。点検と公開は別の操作だよ。':
+                `手元の ${label(p.head)} と共有先の ${label(s.shared)} を比較しよう。相手の変更を取り込んでから送り直そう。`:
+                message.includes('未記録')?`手元は${summary(p.draft)}、最後の記録は${summary(s.nodes[p.head])}だよ。`:
+                mode==='publish'?`公開中は ${label(s.release)}、共有先は ${label(s.shared)}。点検と公開は別の操作だよ。`:
                 mode==='pair'?'確認役はモコ、提案者はプラだよ。提案欄で最新の版と依頼内容を比べよう。':'';
             if(detail){
                 const tip=document.createElement('small');
@@ -54,7 +54,7 @@
             const card=$(i?'moko':'pura'),active=s.actor===i;
             const button=card.querySelector('button');
             button.setAttribute('aria-pressed',String(active));
-            button.textContent=names[i]+(active?' 操作中':mode==='predict'?'':'に交代');
+            button.textContent=active?`${names[i]} 操作中`:mode==='predict'?names[i]:`${names[i]}に交代`;
             card.classList.toggle('active',active);
             const changed=!clean(s,p);
             card.querySelector('.info').innerHTML=`<strong>${p.feature?'stars':'main'}　${label(p.head)}</strong>
@@ -63,18 +63,18 @@
                 ${p.localStars!=null&&p.localStars!==s.proposal?`<p>手元だけの stars　${label(p.localStars)}</p>`:''}`;
         });
         $('origin').querySelector('.info').innerHTML=`<strong>main　${label(s.shared)}</strong>
-            <span>${s.mode==='pair'?'stars　'+(s.proposal===null?'未送信':label(s.proposal)):'班の共有版'}</span>
+            <span>${s.mode==='pair'?`stars　${s.proposal===null?'未送信':label(s.proposal)}`:'班の共有版'}</span>
             ${graph(s.shared,s.proposal)}${preview(s.nodes[s.shared])}<b>${summary(s.nodes[s.shared])}</b>
-            <p>${s.mode==='publish'?'公開中　'+label(s.release):'送信・統合で更新'}</p>`;
+            <p>${s.mode==='publish'?`公開中　${label(s.release)}`:'送信・統合で更新'}</p>`;
         for(const tree of document.querySelectorAll('.tree')) tree.scrollLeft=tree.scrollWidth;
     }
     function review(){
         const stage={'':'提案前',open:'確認待ち',changes:'修正依頼中',updated:'再確認待ち',approved:'承認済み',merged:'統合済み'};
         $('stage').textContent=stage[s.pr];
         const base=s.mergeBase??s.shared;
-        $('diff').textContent='main　'+record(base)+'　←　stars　'+(s.proposal===null?'まだ共有されていません':record(s.proposal));
+        $('diff').textContent=`main　${record(base)}　←　stars　${s.proposal===null?'まだ共有されていません':record(s.proposal)}`;
         $('review-note').textContent=s.pr==='merged'?'統合済み。二人の main と共有先をそろえよう。':
-            s.requested!=null?'モコから '+label(s.requested)+' への指摘「星8個・間隔50で遊べるようにしてね」':
+            s.requested!=null?`モコから ${label(s.requested)} への指摘「星8個・間隔50で遊べるようにしてね」`:
             'プラが stars を送信して提案し、モコは main との差を比べて修正を依頼します。';
         $('pr').hidden=s.actor!==0||!!s.pr;
         $('main').hidden=!s.people[s.actor].feature||s.pr!=='merged';
@@ -87,7 +87,7 @@
         $(mode).textContent=(gitLearning.workshop(key(mode)).passed?'✓ ':'')+modes[mode][0];
         timeline();
         $('check').hidden=mode==='sync';
-        $('working').textContent=names[s.actor]+'の手元　'+(p.feature?'stars':'main');
+        $('working').textContent=`${names[s.actor]}の手元　${p.feature?'stars':'main'}`;
         $('stars').value=p.draft.stars;
         $('space').value=p.draft.space;
         $('discard').disabled=clean(s,p);
@@ -100,7 +100,7 @@
         $('publication').hidden=mode!=='publish';
         $('review').hidden=mode!=='pair';
         if(mode==='pair') review();
-        if(mode==='publish') $('release').textContent='公開中　'+record(s.release)+' ／ 共有先の点検　'+(s.tested===s.shared?'合格':'未確認');
+        if(mode==='publish') $('release').textContent=`公開中　${record(s.release)} ／ 共有先の点検　${s.tested===s.shared?'合格':'未確認'}`;
         $('storage').textContent=gitLearning.temporary()?'保存できません。この画面限りの練習です。':'このブラウザーに練習ごとに保存します。';
         cards();
     }
@@ -134,7 +134,7 @@
     }
     function openConflict(){
         const h=s.people[s.actor].head, m=plan(s,h,s.shared);
-        $('base').textContent='共通の版 '+record(m.base)+'。残す値を選ぼう。';
+        $('base').textContent=`共通の版 ${record(m.base)}。残す値を選ぼう。`;
         $('choices').replaceChildren();
         for(const field of m.conflicts){
             const box=document.createElement('fieldset');
@@ -166,10 +166,10 @@
         const actor=names[s.actor],p=s.people[s.actor];
         switch(action[0]){
         case 'actor':return describe(action);
-        case 'push':return 'push　'+actor+' → 共有先　'+(p.feature?'stars':'main')+' '+label(p.head);
-        case 'fetch':return 'fetch　共有先 → '+actor+'　取得済み '+label(p.seen)+' ／ 手元 '+label(p.head);
-        case 'pull':return 'pull　共有先 → '+actor+'　手元 '+label(p.head);
-        default:return actor+'　'+describe(action);
+        case 'push':return `push　${actor} → 共有先　${p.feature?'stars':'main'} ${label(p.head)}`;
+        case 'fetch':return `fetch　共有先 → ${actor}　取得済み ${label(p.seen)} ／ 手元 ${label(p.head)}`;
+        case 'pull':return `pull　共有先 → ${actor}　手元 ${label(p.head)}`;
+        default:return `${actor}　${describe(action)}`;
         }
     }
     // Scrubbing in reflection mode never changes the saved cursor or redo history.
@@ -201,12 +201,12 @@
         $('seek').disabled=$('play').disabled=!total;
         $('seek').max=total;
         $('seek').value=position;
-        $('position').textContent=position+' / '+total+' 手';
+        $('position').textContent=`${position} / ${total} 手`;
         $('play').textContent=timer?'Ⅱ 一時停止':total&&position===total?'▶ 最初から再生':'▶ 再生';
         $('reflect').disabled=!total;
         $('future').hidden=reflecting||position===total;
         $('action-label').textContent=position?
-            position+'手目　'+caption(log[position-1]):'開始時の履歴';
+            `${position}手目　${caption(log[position-1])}`:'開始時の履歴';
     }
     function jump(index,animate=false){
         if(index<0||index>log.length)return;
@@ -260,17 +260,17 @@
         cards();
         $('compare').textContent=after?'操作前を見る':'操作後を見る';
         $('action-label').textContent=after?
-            '操作後　'+(q.rejected?'push　送信拒否・履歴は変化なし':caption([q.op])):
-            '操作前　'+names[s.actor]+'　'+describe([q.op]);
+            `操作後　${q.rejected?'push　送信拒否・履歴は変化なし':caption([q.op])}`:
+            `操作前　${names[s.actor]}　${describe([q.op])}`;
         if(after)gitRemoteMotion.draw(before,s,q.op);
     }
     function score(){
-        $('correct-count').textContent='正解済み '+correct.size+' / '+questions.length;
+        $('correct-count').textContent=`正解済み ${correct.size} / ${questions.length}`;
     }
     function ask(index){
         question=index;
         const q=questions[index];
-        $('question-no').textContent='予想問題 '+(index+1)+' / '+questions.length;
+        $('question-no').textContent=`予想問題 ${index+1} / ${questions.length}`;
         score();
         $('guess').hidden=false;
         if($('prediction').getBoundingClientRect().top<0)$('prediction').scrollIntoView({block:'start'});
@@ -299,7 +299,7 @@
         }
         $('guess').hidden=true;
         $('outcome').hidden=false;
-        $('your-guess').textContent='あなたの予想　'+q.options[answer];
+        $('your-guess').textContent=`あなたの予想　${q.options[answer]}`;
         $('verdict').textContent=(ok?'✓ 正解！　':'正解は　')+q.options[q.correct];
         $('verdict').classList.toggle('miss',!ok);
         $('reason').textContent=q.why;
@@ -349,7 +349,7 @@
     }
     $('as-pura').onclick=()=>{if(s.actor)act('actor',0);};
     $('as-moko').onclick=()=>{if(!s.actor)act('actor',1);};
-    for(let n=2;n<=10;n++)$('stars').add(new Option(n+'個',n));
+    for(let n=2;n<=10;n++)$('stars').add(new Option(`${n}個`,n));
     for(let n=30;n<=70;n+=10)$('space').add(new Option(n,n));
     $('stars').onchange=$('space').onchange=()=>act('edit',+$('stars').value,+$('space').value);
     for(const id of ['commit','discard','revert','push','fetch','pull','pr','request','approve','merge','main','test','deploy']){
@@ -363,7 +363,7 @@
             const hint=mode==='pair'&&s.pr!=='merged'?'修正の依頼・再確認・統合までできていますか？':
                 mode==='publish'&&s.release!==s.shared?'点検した最新の版を公開しましたか？':
                 mode==='behind'?'両方の変更履歴と星8個・間隔40を残そう。':'必要な記録と手元の内容を比べよう。';
-            status('まだ途中です。'+hint+'　共有先と二人の main の記号も確認しよう。',true);
+            status(`まだ途中です。${hint}　共有先と二人の main の記号も確認しよう。`,true);
         }
     };
     $('reset').onclick=()=>$('confirm').showModal();

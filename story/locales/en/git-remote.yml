@@ -1,0 +1,153 @@
+# 「Git：仲間に変更を届けよう」の会話と図の英訳。ja は story/lessons の原文と一致しなければならず、違えばビルドが止まります。
+strings:
+  - ja: Git：仲間に変更を届けよう
+    en: 'Git: Get your changes to your friends'
+  - ja: fetch・pull・pushの違いと、手元と共有先の状態を見分けられます。
+    en: Tell fetch, pull and push apart, and see the difference between your own copy and the remote.
+  - ja: 機能ガイド：11.5 GitHubと同期する（fetch・pull・push）
+    en: 'Feature guide: 11.5 Sync with GitHub (fetch, pull and push)'
+  - ja: 機能ガイド：12. GitHubへ送る（push）
+    en: 'Feature guide: 12. Send to GitHub (push)'
+figures:
+  figures/remote.svg:
+    - ja: 送る・情報を取る・取り込む
+      en: Send, get information, take in
+    - ja: 共有先の main
+      en: main on the remote
+    - ja: プラの手元
+      en: Pura's device
+    - ja: モコの手元
+      en: Moko's device
+    - ja: と作品
+      en: and project
+    - ja: 取込
+      en: take in
+    - ja: pull ＝ fetch ＋ 取り込み
+      en: pull = fetch + take in
+    - ja: fetchだけでは、手元のmainと作品は変わらない
+      en: A fetch alone doesn't change your main or your project
+lines:
+  want:
+    ja: プラが変更を送ったのに、モコの画面は古いままだ。ぼくの画面だけ、まだ昨日を生きてる。
+    en: Pura sent the change, but my screen still shows the old one. Mine is the only screen still living in yesterday.
+  clarify:
+    ja: 送る操作と受け取る操作は別なんだ。手元の記録と共有先の記録を見分けよう。
+    en: Sending and receiving are separate steps. Let's tell the records in your own copy from the records on the remote.
+  answer:
+    ja: プラが送った記録を、モコは自分で取りに行く必要があるの？
+    en: So I have to go and get the record that Pura sent?
+  capability:
+    ja: うん。コミットを共有先に送るのがpush（プッシュ）。共有先の情報を取りに行くのがfetch（フェッチ）だよ。
+    en:
+      - 'Yes. Sending commits to the remote is a '
+      - span:
+          text: push
+          style: keyword
+      - '. Going to get information about the remote is a '
+      - span:
+          text: fetch
+          style: keyword
+      - .
+    figure:
+      alt:
+        ja: pushはプラの手元のmainを共有先へ送る。fetchは共有先の情報でモコのorigin/mainを更新する。pullはfetchに加えて、モコのmainと作品へ取り込む。
+        en: A push sends main from Pura's copy to the remote. A fetch updates Moko's origin/main with the information from the remote. A pull is a fetch, plus taking the changes into Moko's main and project.
+      caption:
+        ja: 送る・情報を取る・取り込む
+        en: Send, get information, take in
+  feature-0:
+    ja: fetchするとorigin/mainという目印が更新される。これは最後に取得した共有先mainの位置を表すんだ。
+    en: When you fetch, a marker called origin/main is updated. It shows where main on the remote was when you last fetched.
+  feature-1:
+    ja: fetchしたら、手元の作品もすぐ新しくなる？
+    en: When I fetch, does my own project become new right away, too?
+  feature-2:
+    ja: fetchだけでは手元のmainや作品は変わらない。pull（プル）は取得した変更を手元へ取り込む操作だよ。
+    en: A fetch alone doesn't change your main or your project. A pull takes the changes you got into your own copy.
+  remote-diverged:
+    ja: モコも違う変更をコミットしていたら、そのまま取り込める？
+    en: What if I've committed a different change? Can I still take it in as it is?
+  remote-diverged-answer:
+    ja: 履歴が分かれていたら早送りできないね。Plus Editorのpullは早送り可能な場合に限る。外部Gitでも --ff-only を指定して止まることを確認できるよ。
+    en: When the history has split, it can't fast-forward. In Plus Editor, a pull works only when it can fast-forward. In external Git, too, you can add --ff-only and see that it stops.
+  how:
+    ja: 送る、情報を取る、作品に取り込む。三つを分けて確かめるね。
+    en: Send, get information, and take it into the project. I'll check the three separately.
+  prepare:
+    ja: Gキーの下の間隔を、二人の版で比べよう。ZIPを新しく展開してpura・moko・shared.gitを使おう。両コピーはBから始まるよ。
+    en: Let's compare the gap under the G key in our two versions. Extract the ZIP again and use pura, moko and shared.git. Both copies start from B.
+  send-from:
+    ja: 最初はpuraだよ。右の間隔が60の版をB、50に直して記録した版をCと呼ぼう。
+    en: We start in pura. Let's call the version where the gap on the right is 60 B, and the version recorded after changing it to 50 C.
+  local-target:
+    ja: git remote -v で origin が練習用の shared.git を指しているか見よう。違ったら送信せず、練習ZIPを確認してね。
+    en: With git remote -v, check that origin points to shared.git, for practice. If it doesn't, don't send anything. Check the practice ZIP.
+  practice-0:
+    ja: puraで間隔を50へ変更して保存・コミットし、git push origin main でローカル共有先へ送る。
+    en: In pura, change the gap to 50, save, and commit. Then send it to the remote on your device with git push origin main.
+    figure:
+      alt:
+        ja: git push origin main の出力。main から main へ、B から C に進んだと出ている。
+        en: The output of git push origin main. It says main went to main, and moved from B to C.
+      caption:
+        ja: pura で送った結果：shared.git の main が B から C へ進む
+        en: 'After sending from pura: main on shared.git moves from B to C'
+  practice-1:
+    ja: mokoで git fetch origin。git log --graph --all --oneline でorigin/mainだけが進んだことを確認。
+    en: In moko, I run git fetch origin. With git log --graph --all --oneline, I check that only origin/main has moved.
+    figure:
+      alt:
+        ja: 履歴の C の行に origin/main、B の行に HEAD と main がある。
+        en: In the history, origin/main is on the line of C, and HEAD and main are on the line of B.
+      caption:
+        ja: moko で fetch した後：進んだのは origin/main だけ。main はまだ B
+        en: 'After a fetch in moko: only origin/main moved. main is still at B'
+  fetch-pause:
+    ja: 「解説」で送信の後を追おう。mokoはCがあることを知ったけれど、自分の作品はまだBだね。
+    en: In "Explanation", follow what happens after sending. moko now knows that C exists, but its own project is still at B.
+  practice-2:
+    ja: mokoの作業状態を確認し、git pull --ff-only origin main で取り込む。
+    en: Check the state of your work in moko, then take it in with git pull --ff-only origin main.
+    figure:
+      alt:
+        ja: git pull --ff-only の出力に Fast-forward と出ている。履歴では C の行に HEAD、main、origin/main が並ぶ。
+        en: The output of git pull --ff-only says Fast-forward. In the history, HEAD, main and origin/main are all on the line of C.
+      caption:
+        ja: 取り込んだ後：moko の main も C になる
+        en: 'After taking it in: main in moko is at C, too'
+  practice-3:
+    ja: Plus Editorで作品を開き直し、Gキーで6個・50を確認する。
+    en: I open the project again in Plus Editor, and use the G key to check for 6 stars and a gap of 50.
+  practice-4:
+    ja: 二人が別々に進んだ場合は、図で止まる理由を確認しよう。共有先を上書きする強制pushはしないよ。
+    en: When both of us have moved ahead separately, look at the diagram to see why it stops. We never force a push that overwrites the remote.
+    figure:
+      alt:
+        ja: moko で git pull --ff-only を実行した結果。Not possible to fast-forward, aborting. と出て止まっている。
+        en: The result of git pull --ff-only in moko. It says Not possible to fast-forward, aborting. and has stopped.
+      caption:
+        ja: 両方が進んだときは止まる：共有先を上書きせずに相談する
+        en: 'When both have moved ahead, it stops: talk it over without overwriting the remote'
+  question:
+    ja: 'GitHubが5個、手元のコミットが6個、保存しただけの作品が7個なら、正常なpushで何個送られる？
+
+      答えを考えてから次へ進もう。'
+    en: 'GitHub has 5 stars, your own commit has 6, and the project you only saved has 7. How many does a normal push send?
+
+      Think of your answer, then go on.'
+  explanation:
+    ja: 6個。保存済みでも未コミットの7個は送られない。
+    en: 6. The 7 is saved, but it isn't committed, so it isn't sent.
+  caution-0:
+    ja: 接続済みは送信成功と同じではない。共用の練習先だけで実操作し、公開版では外部Gitか模擬演習。
+    en: Being connected doesn't mean that sending worked. Do it for real only with your shared practice repository. With the published editor, use external Git or the mock practice.
+  caution-1:
+    ja: 手元が進んでいる（ahead）、共有先が進んでいる（behind）、両方が進んで分かれている（分岐）の三つの図を見て、どの操作が可能か説明しよう。
+    en: 'Look at the three diagrams: your copy is ahead, your copy is behind, and both have moved so they''ve split (diverged). Explain which steps are possible in each.'
+  takeaway:
+    ja: '終了時に確かめること：送信・取得・取り込み後の版を各コピーで確認。
+
+      操作できなかった部分は未実施として記録するね。'
+    en: 'What to check at the end: the version in each copy after sending, fetching and taking in.
+
+      I''ll record the parts I couldn''t do as not done.'

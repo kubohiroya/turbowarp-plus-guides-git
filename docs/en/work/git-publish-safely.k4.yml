@@ -1,0 +1,383 @@
+# Git: Publish your project safely
+# Generated from the Japanese source story/lessons/git-publish-safely.k4.yml and story/locales/en/git-publish-safely.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: "Git: Publish your project safely"
+  summary: Check the remote, permissions, tracked files, secrets and asset licenses.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Try it
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: Just before publishing, I found a work memo, something like a password, and a borrowed picture in there!
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: Before you publish, check not only the project but also the files and the history. You can't always send secrets or borrowed assets to a place anyone can see.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: If I delete them from the current project, will the older versions be hidden, too?
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text: Git keeps the earlier records, so looking only at the current files isn't enough.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-0
+        text: Check who can see the remote, the permissions, the author information, the files you record, the earlier history, and the terms for using the assets.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: feature-1
+        text: If I write them in .gitignore, will the old secrets all disappear, too?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-2
+        text:
+          - span:
+              text: .gitignore
+              style: keyword
+          - " mainly keeps "
+          - span:
+              text: files that aren't tracked yet
+              style: keyword
+          - " (files Git doesn't record yet) out of the list to record. It "
+          - span:
+              text: doesn't erase
+              style: keyword
+          - " files that are already tracked or earlier records."
+        figure:
+          asset: figure_git_publish_safely
+          alt: "Publish your project safely: untracked files are left out, tracked files are not left out, and earlier commits don't disappear"
+          caption: Publish your project safely
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: safety-exposure
+        text: What if I've published a real secret?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: safety-exposure-answer
+        text: "First make it useless: cancel it and get a new one. Then tell the people involved, and ask for help with the history. Restoring an old version alone doesn't fix a leak."
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: Let's not use real secrets. We'll see the difference with dummy files. My only real secret is where I hide my snacks, though.
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        point:
+          block: key
+        text: What gets published along with the code for the G key? Use 15-safety from the ZIP. We practice only with dummy text, one file tracked and one untracked.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-0
+        text: Check where you'd publish, the permissions, who can see it, and the author name and email. You don't need to really send anything.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: safety-locations
+        point: tutorial.notes
+        text: In "Explanation", follow the checks before publishing. Besides the current screen, watch for things that can be read from old records.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: terminal-dummy
+        text: From here we use external Git. In 15-safety, write the two file names, one on each line.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-1
+        text: I write untracked-dummy.txt and tracked-dummy.txt in .gitignore, and see the difference with git status and git ls-files.
+        figure:
+          asset: result_publish_safely_practice_1
+          alt: The result after writing the two names in .gitignore. git status doesn't show untracked-dummy.txt. git ls-files still has tracked-dummy.txt.
+          caption: .gitignore only works on files that aren't recorded yet
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: predict-hidden
+        point: drawer.gitHistory
+        text: Can the one that's in the history be hidden later? Remember that there are places where you can read earlier versions, like "Git history".
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-2
+        text: With git show HEAD:tracked-dummy.txt, see that the dummy text you've already recorded is still there.
+        figure:
+          asset: result_publish_safely_practice_2
+          alt: The output of git show HEAD:tracked-dummy.txt shows the dummy text just as it was.
+          caption: Once recorded, the content can be read from the history even after you write it in .gitignore
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-3
+        text: In README and NOTICE, I check the terms for using the assets and how to credit the authors. A tag can be used as a name that points to a finished version.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-4
+        text: Check that you have permission to publish. Disconnecting is different from taking back the authorization on the service. You can also choose not to publish.
+        waitFor: advance
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: question
+        text: |-
+          You delete a secret from a published file and make a new commit. Is it safe now?
+          Think of your answer, then go on.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: explanation
+        text: No. It stays in the earlier history. Cancel it and get a new one, and talk with the people involved about what to do with the history.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: caution-0
+        text: Follow the age requirements for accounts, the rules of your school and family, and the terms for using assets. Even for things made by AI, you need to check rights and secrets.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: caution-1
+        text: Explain the checks before publishing in your own words. You can finish learning without publishing.
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: takeaway
+        text: |-
+          What to check at the end: decide whether to publish, with reasons. Really publishing is optional.
+          I'll record the parts I couldn't do as not done.
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_publish_safely_practice_2:
+    kind: image
+    file: figures/results/publish-safely-practice-2.svg
+    delivery: embedded
+  result_publish_safely_practice_1:
+    kind: image
+    file: figures/results/publish-safely-practice-1.svg
+    delivery: embedded
+  figure_git_publish_safely:
+    kind: image
+    file: figures/publish-safely.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

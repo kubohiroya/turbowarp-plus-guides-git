@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 2: Work together on GitHub | Pura and Moko's Git Course</title>
+<link rel="stylesheet" href="../git-school.css"><script defer src="learning.js"></script></head>
+<body class="school part-1"><turbowarp-plus-header family-only data-guide-family><a href="https://kubohiroya.github.io/turbowarp-plus-packages/" style="display:block;padding:.5rem 1rem;font:600 .92rem/1.6 system-ui,sans-serif">TurboWarp Plus</a></turbowarp-plus-header><script type="module" data-guide-family src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js"></script><main><div role="navigation" aria-label="Pages above this one" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">All courses (Japanese)</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="index.html">Course top</a></div><p data-language style="margin:0 0 1rem;font:600 .92rem/1.6 system-ui,sans-serif"><a href="../github.html" hreflang="ja" lang="ja">日本語</a></p>
+<header class="school-head">
+<div class="hero">
+<img src="talk-lessons/assets/pura-explain.svg" width="328" height="300" alt="Pura">
+<div><div class="eyebrow"><a data-catalog href="index.html">Pura and Moko's Git Course</a> / Part 2</div>
+<h1>Work together on GitHub</h1><p>Send your changes to your friends, and bring them into one project through reviews.</p></div>
+<img src="talk-lessons/assets/moko-think.svg" width="328" height="300" alt="Moko">
+</div>
+<nav class="parts" aria-label="Choose Part 1, Part 2 or the Advanced part"><a class="part-0" data-catalog href="local.html">Part 1 <small>Units 01–10</small></a> <a class="part-1" data-catalog href="github.html" aria-current="page">Part 2 <small>Units 11–15</small></a> <a class="part-2" data-catalog href="../applied.html">Advanced <small>Units 16–25</small> (in Japanese)</a></nav>
+<p class="sim-note">To try things on your own, use the simulator of each unit. <a href="../practice-guide.html#simulator">How the simulator differs from the practice (in Japanese)</a></p>
+<nav class="tools" aria-label="Learning guides"><a href="../practice-guide.html#prerequisites">Before you start (in Japanese)</a> <a href="glossary.html">Glossary</a> <a href="../learning-path.html">Going further (in Japanese)</a> <a href="../progress.html" data-learning>Your progress (in Japanese)</a></nav>
+</header>
+<details class="start">
+            <summary>Getting ready, and what you need to use GitHub</summary><p>Units 11–15. To do the practical parts, you need a GitHub account and a practice repository you're allowed to use.</p><p>Finish Part 1 or know the same things about Git, and get these ready: your own GitHub account, the age the terms of use ask for, a device where you can sign in, and a practice repository you're allowed to use, with the permissions you need. Without an account you can't really do the sending in Unit 12, the PR and review in Unit 13, the merge in Unit 14, or the publishing in Unit 15. If you only do the mock practice, record the practical parts as not done.</p><p><a href="../practice-guide.html#github-prerequisites">What you need for Part 2, and the steps (please read; in Japanese)</a> · <a href="local.html">To Part 1</a></p></details><style>/* SPDX-License-Identifier: MPL-2.0 */
+.git-index {
+    --purple: #5937a6;
+    --soft: #efeaff;
+    --border: #d2daea;
+    --text: #233753;
+    --second: #535e78;
+    --surface: #fff;
+    --plot: #f6f7fd;
+    border: 0;
+    background: transparent;
+    margin: 1.2rem auto 2rem;
+    padding: 0;
+    color: var(--text);
+    line-height: 1.55;
+    scroll-margin-top: 12px;
+}
+.git-index *, .git-index *::before, .git-index *::after { box-sizing: border-box; }
+.git-index button {
+    background: none;
+    border: 0;
+    color: var(--purple);
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+    padding: 0;
+}
+.git-index button:focus-visible, .git-index a:focus-visible, .git-routes label:has(:focus-visible) {
+    outline: 3px solid var(--purple);
+    outline-offset: 3px;
+}
+.git-icon { display: block; width: 20px; height: 20px; flex: none; }
+.git-toolbar, .git-sub, .git-links, .git-routes label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.git-key { color: var(--second); font-size: 13px; margin-left: 6px; }
+.git-toolbar { flex-wrap: wrap; margin-bottom: 12px; }
+.git-toolbar h2 { font-size: 1.4rem; margin: 0; line-height: 1.35; }
+.git-routes {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    gap: 6px;
+    padding: 0;
+    margin: 0 0 18px;
+    border: 0;
+    min-width: 0;
+}
+.git-routes label {
+    position: relative;
+    cursor: pointer;
+    border-radius: 10px;
+    padding: .48rem .3rem;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--second);
+}
+.git-routes input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.git-routes label:hover { background: var(--soft); }
+.git-routes label:has(:checked) {
+    background: var(--purple);
+    color: var(--surface);
+}
+.git-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(min(100%,345px),1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.git-grid[hidden], .git-index:not(.ready) .git-routes { display: none; }
+.git-index:not(.ready) .git-grid::before { content: attr(aria-label); grid-column: 1 / -1; font-weight: bold; margin-top: 12px; }
+.git-card {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(10px,2vw,18px);
+    min-width: 0;
+    margin: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 3px 8px #26345207;
+}
+.git-sub { font-size: .82rem; font-weight: 650; color: var(--second); }
+.git-number { font-variant-numeric: tabular-nums; padding: .15em .55em; border-radius: 7px; color: var(--purple); background: var(--soft); }
+.git-card h3 { font-size: 1.11rem; margin: .4rem 0 .75rem; line-height: 1.4; }
+.git-card p { margin: .75em 0 1em; font-size: .96rem; }
+.git-links { margin-top: auto; padding-top: .8rem; border-top: 1px solid var(--border); flex-wrap: wrap; justify-content: space-between; }
+.git-index .git-card a { margin: 0; padding: 0; background: transparent; }
+.git-index .git-card .git-open { color: var(--purple); text-decoration: none; font-weight: 700; font-size: .95rem; }
+.git-details { color: var(--second); font-size: .9rem; text-underline-offset: .2em; }
+.git-index .git-card a:hover { text-decoration: underline; }
+.git-card .git-gif { display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+.git-gif img { display: block; width: 100%; height: auto; }
+.git-gif:hover { border-color: var(--purple); box-shadow: 0 0 0 1px var(--purple); }
+@media (max-width: 790px) {
+    .git-routes { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 4px; }
+    .git-routes label { padding: 10px 2px; font-size: 14px; gap: 5px; }
+    .git-key { order: 1; flex-basis: 100%; margin: 0; }
+}
+@media (max-width: 415px) {
+    .git-routes label { font-size: clamp(12px, 3.45vw, 14px); }
+    .git-routes .git-icon { width: 16px; }
+}
+@media (prefers-color-scheme: dark) {
+    .git-index { --text: #f4f6ff; --second: #ccd3eb; --border: #465676; --purple: #c4afff; --surface: #222e47; --soft: #3e386b; }
+}
+
+.git-card .git-gif[hidden], .git-gif canvas { display: none; }
+.git-card ol { margin: 0 0 12px; padding-left: 1.6em; font-size: .9rem; }
+@media (prefers-reduced-motion: reduce) {
+    .git-gif { position: relative; }
+    .git-gif img { visibility: hidden; }
+    .git-gif canvas { display: block; position: absolute; inset: 0; width: 100%; height: auto; }
+    .git-index:not(.ready) .git-card ol[hidden] { display: block; }
+}
+</style>
+    <section class="git-index" id="git-index-github" aria-labelledby="git-index-github-heading">
+        <div class="git-toolbar">
+            <h2 id="git-index-github-heading">Moving picture index</h2>
+            <span class="git-key">A and B in the pictures are recorded versions of the project.</span>
+        </div>
+        <fieldset class="git-routes" aria-label="Where do you want to start?"><label><input type="radio" name="git-index-github-route" aria-controls="git-index-github-panel-0" checked><svg class="git-icon branch" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="6" cy="19" r="2.6"/><path d="M6 8v8m0-1c0-5 12-1 12-6"/></svg>What Git does</label><label><input type="radio" name="git-index-github-route" aria-controls="git-index-github-panel-1" ><svg class="git-icon book" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Git and GitHub words</label><label><input type="radio" name="git-index-github-route" aria-controls="git-index-github-panel-2" ><svg class="git-icon panel" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M9 9v11m4-7h5m-5 3h3"/></svg>Plus Editor features</label><label><input type="radio" name="git-index-github-route" aria-controls="git-index-github-panel-3" ><svg class="git-icon question" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9 9c0-4 6-4 6 0 0 2.7-3 2-3 5m0 3h.01"/></svg>FAQ</label></fieldset>
+        <ul id="git-index-github-panel-0" class="git-grid" aria-label="What Git does"><li class="git-card" data-scene="clone-0" data-unit="11" id="unit-clone">
+        <div class="git-sub"><span class="git-number">11</span>Git</div>
+        <h3>Separate working copies</h3>
+        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fen%2Fwork%2Fgit-clone-4.0.sb3%3Fv%3Dbe113ab0e2312c73" data-project="work/git-clone-4.0.sb3?v=be113ab0e2312c73" target="_blank" rel="noopener" title="Open the unit" aria-label="Open the unit: Separate working copies"><img src="talk-lessons/assets/git-clone-0.gif" width="640" height="328" loading="lazy" decoding="async" alt="Separate working copies: The remote has B → Pura clones → Moko clones, too"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
+        <p>Two people get independent working copies from the shared repository.</p>
+        <ol hidden><li>The remote has B</li><li>Pura clones</li><li>Moko clones, too</li></ol>
+        <div class="git-links">
+            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fen%2Fwork%2Fgit-clone-4.0.sb3%3Fv%3Dbe113ab0e2312c73" data-project="work/git-clone-4.0.sb3?v=be113ab0e2312c73" target="_blank" rel="noopener" aria-label="Start Unit 11 in the editor (new tab)">Start in the editor ↗</a> <a class="git-details" href="talk-lessons/github.html#chapter-11" aria-label="Read the conversation and explanation of Unit 11">Read the conversation and explanation</a> <a class="git-simulator" href="history-lab.html#clone">In the simulator: trying a clone on the graph</a> <a href="../progress.html#lesson-11">Check what you learned (in Japanese)</a>
+        </div>
+    </li>
+<li class="git-card" data-scene="send" data-unit="12" id="unit-remote">
+        <div class="git-sub"><span class="git-number">12</span>Git</div>
+        <h3>Share with GitHub</h3>
+        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fen%2Fwork%2Fgit-remote-4.0.sb3%3Fv%3D35228c764274af6e" data-project="work/git-remote-4.0.sb3?v=35228c764274af6e" target="_blank" rel="noopener" title="Open the unit" aria-label="Open the unit: Share with GitHub"><img src="talk-lessons/assets/git-send.gif" width="640" height="328" loading="lazy" decoding="async" alt="Share with GitHub: Only you have the new version B → Send B to GitHub → Your friend takes in B"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
+        <p>When you send the commits on your device, your friends can get that version from GitHub.</p>
+        <ol hidden><li>Only you have the new version B</li><li>Send B to GitHub</li><li>Your friend takes in B</li></ol>
+        <div class="git-links">
+            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fen%2Fwork%2Fgit-remote-4.0.sb3%3Fv%3D35228c764274af6e" data-project="work/git-remote-4.0.sb3?v=35228c764274af6e" target="_blank" rel="noopener" aria-label="Start Unit 12 in the editor (new tab)">Start in the editor ↗</a> <a class="git-details" href="talk-lessons/github.html#chapter-12" aria-label="Read the conversation and explanation of Unit 12">Read the conversation and explanation</a> <a class="git-simulator" href="history-lab.html#remote">In the simulator: trying push, fetch and merge on the graph</a> <a href="../progress.html#lesson-12">Check what you learned (in Japanese)</a>
+        </div>
+    </li>
+<li class="git-card" data-scene="pr-review-0" data-unit="13" id="unit-pr-review">
+        <div class="git-sub"><span class="git-number">13</span>Git</div>
+        <h3>Propose a change and discuss</h3>
+        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fen%2Fwork%2Fgit-pr-review-4.0.sb3%3Fv%3D333aa86d07c58863" data-project="work/git-pr-review-4.0.sb3?v=333aa86d07c58863" target="_blank" rel="noopener" title="Open the unit" aria-label="Open the unit: Propose a change and discuss"><img src="talk-lessons/assets/git-pr-review-0.gif" width="640" height="328" loading="lazy" decoding="async" alt="Propose a change and discuss: Work branch → Propose with a PR → The other person reviews"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
+        <p>You propose taking in a change, and the other person checks the diff and how it runs.</p>
+        <ol hidden><li>Work branch</li><li>Propose with a PR</li><li>The other person reviews</li></ol>
+        <div class="git-links">
+            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fen%2Fwork%2Fgit-pr-review-4.0.sb3%3Fv%3D333aa86d07c58863" data-project="work/git-pr-review-4.0.sb3?v=333aa86d07c58863" target="_blank" rel="noopener" aria-label="Start Unit 13 in the editor (new tab)">Start in the editor ↗</a> <a class="git-details" href="talk-lessons/github.html#chapter-13" aria-label="Read the conversation and explanation of Unit 13">Read the conversation and explanation</a> <a class="lab-practice" href="practice-lab.html#proposal">In the simulator: making a PR</a> <a href="../progress.html#lesson-13">Check what you learned (in Japanese)</a>
+        </div>
+    </li>
+<li class="git-card" data-scene="pr-merge-0" data-unit="14" id="unit-pr-merge">
+        <div class="git-sub"><span class="git-number">14</span>Git</div>
+        <h3>Check, then merge</h3>
+        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fen%2Fwork%2Fgit-pr-merge-4.0.sb3%3Fv%3D5e77084539f867e5" data-project="work/git-pr-merge-4.0.sb3?v=5e77084539f867e5" target="_blank" rel="noopener" title="Open the unit" aria-label="Open the unit: Check, then merge"><img src="talk-lessons/assets/git-pr-merge-0.gif" width="640" height="328" loading="lazy" decoding="async" alt="Check, then merge: Review finished → Look at the CI you need → Merge, then sync"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
+        <p>Look at the review and the check results, then bring in the merged version.</p>
+        <ol hidden><li>Review finished</li><li>Look at the CI you need</li><li>Merge, then sync</li></ol>
+        <div class="git-links">
+            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fen%2Fwork%2Fgit-pr-merge-4.0.sb3%3Fv%3D5e77084539f867e5" data-project="work/git-pr-merge-4.0.sb3?v=5e77084539f867e5" target="_blank" rel="noopener" aria-label="Start Unit 14 in the editor (new tab)">Start in the editor ↗</a> <a class="git-details" href="talk-lessons/github.html#chapter-14" aria-label="Read the conversation and explanation of Unit 14">Read the conversation and explanation</a> <a class="lab-practice" href="practice-lab.html#integrate">In the simulator: checks and merging</a> <a href="../progress.html#lesson-14">Check what you learned (in Japanese)</a>
+        </div>
+    </li>
+<li class="git-card" data-scene="publish-safely-0" data-unit="15" id="unit-publish-safely">
+        <div class="git-sub"><span class="git-number">15</span>Git</div>
+        <h3>Publish safely</h3>
+        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fen%2Fwork%2Fgit-publish-safely-4.0.sb3%3Fv%3D59eabb3325e9e057" data-project="work/git-publish-safely-4.0.sb3?v=59eabb3325e9e057" target="_blank" rel="noopener" title="Open the unit" aria-label="Open the unit: Publish safely"><img src="talk-lessons/assets/git-publish-safely-0.gif" width="640" height="328" loading="lazy" decoding="async" alt="Publish safely: What, and who can see it → Check history and assets → Publish only if allowed"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
+        <p>Before you publish, check where it goes, who can see it, and any secrets or terms for assets.</p>
+        <ol hidden><li>What, and who can see it</li><li>Check history and assets</li><li>Publish only if allowed</li></ol>
+        <div class="git-links">
+            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fen%2Fwork%2Fgit-publish-safely-4.0.sb3%3Fv%3D59eabb3325e9e057" data-project="work/git-publish-safely-4.0.sb3?v=59eabb3325e9e057" target="_blank" rel="noopener" aria-label="Start Unit 15 in the editor (new tab)">Start in the editor ↗</a> <a class="git-details" href="talk-lessons/github.html#chapter-15" aria-label="Read the conversation and explanation of Unit 15">Read the conversation and explanation</a> <a class="lab-practice" href="practice-lab.html#safety">In the simulator: checking before you publish</a> <a href="../progress.html#lesson-15">Check what you learned (in Japanese)</a>
+        </div>
+    </li></ul>
+<ul id="git-index-github-panel-1" class="git-grid" aria-label="Git and GitHub words"><li class="git-card" data-scene="clone-1" data-unit="11">
+        <div class="git-sub"><span class="git-number">11</span>Git</div>
+        <h3>remote and origin</h3>
+        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fen%2Fwork%2Fgit-clone-4.0.sb3%3Fv%3Dbe113ab0e2312c73" data-project="work/git-clone-4.0.sb3?v=be113ab0e2312c73" target="_blank" rel="noopener" title="Open the unit" aria-label="Open the unit: remote and origin"><img src="talk-lessons/assets/git-clone-1.gif" width="640" height="328" loading="lazy" decoding="async" alt="remote and origin: URL of the remote → Name it origin → A separate history on your device"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
+        <p>By convention, origin is the name of the remote you share through.</p>
+        <ol hidden><li>URL of the remote</li><li>Name it origin</li><li>A separate history on your device</li></ol>
+        <div class="git-links">
+            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fen%2Fwork%2Fgit-clone-4.0.sb3%3Fv%3Dbe113ab0e2312c73" data-project="work/git-clone-4.0.sb3?v=be113ab0e2312c73" target="_blank" rel="noopener" aria-label="Start Unit 11 in the editor (new tab)">Start in the editor ↗</a> <a class="git-details" href="talk-lessons/github.html#chapter-11" aria-label="Read the conversation and explanation of Unit 11">Read the conversation and explanation</a> <a href="../progress.html#lesson-11">Check what you learned (in Japanese)</a>
+        </div>
+    </li>
+<li class="git-card" data-scene="sync" data-unit="12">
+        <div class="git-sub"><span class="git-number">12</span>Git</div>
+        <h3>fetch・pull・push</h3>
+        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fen%2Fwork%2Fgit-remote-4.0.sb3%3Fv%3D35228c764274af6e" data-project="work/git-remote-4.0.sb3?v=35228c764274af6e" target="_blank" rel="noopener" title="Open the unit" aria-label="Open the unit: fetch, pull and push"><img src="talk-lessons/assets/git-sync.gif" width="640" height="328" loading="lazy" decoding="async" alt="fetch, pull and push: Fetch gets information on B → Pull brings B into your branch → Push the new version C"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
+        <p>A fetch gets the other history. A pull gets it and merges it, and a push sends the history on your device.</p>
+        <ol hidden><li>Fetch gets information on B</li><li>Pull brings B into your branch</li><li>Push the new version C</li></ol>
+        <div class="git-links">
+            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fen%2Fwork%2Fgit-remote-4.0.sb3%3Fv%3D35228c764274af6e" data-project="work/git-remote-4.0.sb3?v=35228c764274af6e" target="_blank" rel="noopener" aria-label="Start Unit 12 in the editor (new tab)">Start in the editor ↗</a> <a class="git-details" href="talk-lessons/github.html#chapter-12" aria-label="Read the conversation and explanation of Unit 12">Read the conversation and explanation</a> <a href="../progress.html#lesson-12">Check what you learned (in Japanese)</a>
+        </div>
+    </li>
+<li class="git-card" data-scene="pr-review-1" data-unit="13">
+        <div class="git-sub"><span class="git-number">13</span>Git</div>
+        <h3>Issue・PR・base/head</h3>
+        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fen%2Fwork%2Fgit-pr-review-4.0.sb3%3Fv%3D333aa86d07c58863" data-project="work/git-pr-review-4.0.sb3?v=333aa86d07c58863" target="_blank" rel="noopener" title="Open the unit" aria-label="Open the unit: Issues, PRs, base and head"><img src="talk-lessons/assets/git-pr-review-1.gif" width="640" height="328" loading="lazy" decoding="async" alt="Issues, PRs, base and head: An issue for the task → From head into base → Review the diff"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
+        <p>In a PR, tell the branch the change comes from apart from the branch it goes into.</p>
+        <ol hidden><li>An issue for the task</li><li>From head into base</li><li>Review the diff</li></ol>
+        <div class="git-links">
+            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fen%2Fwork%2Fgit-pr-review-4.0.sb3%3Fv%3D333aa86d07c58863" data-project="work/git-pr-review-4.0.sb3?v=333aa86d07c58863" target="_blank" rel="noopener" aria-label="Start Unit 13 in the editor (new tab)">Start in the editor ↗</a> <a class="git-details" href="talk-lessons/github.html#chapter-13" aria-label="Read the conversation and explanation of Unit 13">Read the conversation and explanation</a> <a href="../progress.html#lesson-13">Check what you learned (in Japanese)</a>
+        </div>
+    </li>
+<li class="git-card" data-scene="pr-merge-1" data-unit="14">
+        <div class="git-sub"><span class="git-number">14</span>Git</div>
+        <h3>Squash merge</h3>
+        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fen%2Fwork%2Fgit-pr-merge-4.0.sb3%3Fv%3D5e77084539f867e5" data-project="work/git-pr-merge-4.0.sb3?v=5e77084539f867e5" target="_blank" rel="noopener" title="Open the unit" aria-label="Open the unit: Squash merge"><img src="talk-lessons/assets/git-pr-merge-1.gif" width="640" height="328" loading="lazy" decoding="async" alt="Squash merge: Several records in the work → Put the changes together → A new record on main"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
+        <p>A squash puts the changes together into one new commit.</p>
+        <ol hidden><li>Several records in the work</li><li>Put the changes together</li><li>A new record on main</li></ol>
+        <div class="git-links">
+            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fen%2Fwork%2Fgit-pr-merge-4.0.sb3%3Fv%3D5e77084539f867e5" data-project="work/git-pr-merge-4.0.sb3?v=5e77084539f867e5" target="_blank" rel="noopener" aria-label="Start Unit 14 in the editor (new tab)">Start in the editor ↗</a> <a class="git-details" href="talk-lessons/github.html#chapter-14" aria-label="Read the conversation and explanation of Unit 14">Read the conversation and explanation</a> <a href="../progress.html#lesson-14">Check what you learned (in Japanese)</a>
+        </div>
+    </li>
+<li class="git-card" data-scene="publish-safely-1" data-unit="15">
+        <div class="git-sub"><span class="git-number">15</span>Git</div>
+        <h3>Tracking and .gitignore</h3>
+        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fen%2Fwork%2Fgit-publish-safely-4.0.sb3%3Fv%3D59eabb3325e9e057" data-project="work/git-publish-safely-4.0.sb3?v=59eabb3325e9e057" target="_blank" rel="noopener" title="Open the unit" aria-label="Open the unit: Tracking and .gitignore"><img src="talk-lessons/assets/git-publish-safely-1.gif" width="640" height="328" loading="lazy" decoding="async" alt="Tracking and .gitignore: Memo, not tracked → Leave it out with ignore → Tracked files stay"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
+        <p>.gitignore alone doesn't remove files that are already tracked, or earlier records.</p>
+        <ol hidden><li>Memo, not tracked</li><li>Leave it out with ignore</li><li>Tracked files stay</li></ol>
+        <div class="git-links">
+            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fen%2Fwork%2Fgit-publish-safely-4.0.sb3%3Fv%3D59eabb3325e9e057" data-project="work/git-publish-safely-4.0.sb3?v=59eabb3325e9e057" target="_blank" rel="noopener" aria-label="Start Unit 15 in the editor (new tab)">Start in the editor ↗</a> <a class="git-details" href="talk-lessons/github.html#chapter-15" aria-label="Read the conversation and explanation of Unit 15">Read the conversation and explanation</a> <a href="../progress.html#lesson-15">Check what you learned (in Japanese)</a>
+        </div>
+    </li></ul>
+<ul id="git-index-github-panel-2" class="git-grid" aria-label="Plus Editor features"><li class="git-card" data-scene="clone-2" data-unit="11">
+        <div class="git-sub"><span class="git-number">11</span>Git</div>
+        <h3>Open a remote</h3>
+        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fen%2Fwork%2Fgit-clone-4.0.sb3%3Fv%3Dbe113ab0e2312c73" data-project="work/git-clone-4.0.sb3?v=be113ab0e2312c73" target="_blank" rel="noopener" title="Open the unit" aria-label="Open the unit: Open a remote"><img src="talk-lessons/assets/git-clone-2.gif" width="640" height="328" loading="lazy" decoding="async" alt="Open a remote: Practice URL → Choose where to save → Check history and project"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
+        <p>In an environment that can connect, open the practice repository.</p>
+        <ol hidden><li>Practice URL</li><li>Choose where to save</li><li>Check history and project</li></ol>
+        <div class="git-links">
+            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fen%2Fwork%2Fgit-clone-4.0.sb3%3Fv%3Dbe113ab0e2312c73" data-project="work/git-clone-4.0.sb3?v=be113ab0e2312c73" target="_blank" rel="noopener" aria-label="Start Unit 11 in the editor (new tab)">Start in the editor ↗</a> <a class="git-details" href="talk-lessons/github.html#chapter-11" aria-label="Read the conversation and explanation of Unit 11">Read the conversation and explanation</a> <a href="../progress.html#lesson-11">Check what you learned (in Japanese)</a>
+        </div>
+    </li>
+<li class="git-card" data-scene="publish" data-unit="12">
+        <div class="git-sub"><span class="git-number">12</span>Git</div>
+        <h3>Send to GitHub</h3>
+        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fen%2Fwork%2Fgit-remote-4.0.sb3%3Fv%3D35228c764274af6e" data-project="work/git-remote-4.0.sb3?v=35228c764274af6e" target="_blank" rel="noopener" title="Open the unit" aria-label="Open the unit: Send to GitHub"><img src="talk-lessons/assets/git-publish.gif" width="640" height="328" loading="lazy" decoding="async" alt="Send to GitHub: Check version B to send → Check the branch it goes to → Both branches point to B"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
+        <p>On the Git panel, check the repository and branch you send to, then send the versions that haven't been sent.</p>
+        <ol hidden><li>Check version B to send</li><li>Check the branch it goes to</li><li>Both branches point to B</li></ol>
+        <div class="git-links">
+            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fen%2Fwork%2Fgit-remote-4.0.sb3%3Fv%3D35228c764274af6e" data-project="work/git-remote-4.0.sb3?v=35228c764274af6e" target="_blank" rel="noopener" aria-label="Start Unit 12 in the editor (new tab)">Start in the editor ↗</a> <a class="git-details" href="talk-lessons/github.html#chapter-12" aria-label="Read the conversation and explanation of Unit 12">Read the conversation and explanation</a> <a href="../progress.html#lesson-12">Check what you learned (in Japanese)</a>
+        </div>
+    </li>
+<li class="git-card" data-scene="pr-review-2" data-unit="13">
+        <div class="git-sub"><span class="git-number">13</span>Git</div>
+        <h3>Read a PR's changes</h3>
+        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fen%2Fwork%2Fgit-pr-review-4.0.sb3%3Fv%3D333aa86d07c58863" data-project="work/git-pr-review-4.0.sb3?v=333aa86d07c58863" target="_blank" rel="noopener" title="Open the unit" aria-label="Open the unit: Read a PR's changes"><img src="talk-lessons/assets/git-pr-review-2.gif" width="640" height="328" loading="lazy" decoding="async" alt="Read a PR's changes: Block diffs → Assets and results → Comment and check again"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
+        <p>Check the assets and how it runs as well as the code, then comment.</p>
+        <ol hidden><li>Block diffs</li><li>Assets and results</li><li>Comment and check again</li></ol>
+        <div class="git-links">
+            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fen%2Fwork%2Fgit-pr-review-4.0.sb3%3Fv%3D333aa86d07c58863" data-project="work/git-pr-review-4.0.sb3?v=333aa86d07c58863" target="_blank" rel="noopener" aria-label="Start Unit 13 in the editor (new tab)">Start in the editor ↗</a> <a class="git-details" href="talk-lessons/github.html#chapter-13" aria-label="Read the conversation and explanation of Unit 13">Read the conversation and explanation</a> <a href="../progress.html#lesson-13">Check what you learned (in Japanese)</a>
+        </div>
+    </li>
+<li class="git-card" data-scene="pr-merge-2" data-unit="14">
+        <div class="git-sub"><span class="git-number">14</span>Git</div>
+        <h3>Load again after a merge</h3>
+        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fen%2Fwork%2Fgit-pr-merge-4.0.sb3%3Fv%3D5e77084539f867e5" data-project="work/git-pr-merge-4.0.sb3?v=5e77084539f867e5" target="_blank" rel="noopener" title="Open the unit" aria-label="Open the unit: Load again after a merge"><img src="talk-lessons/assets/git-pr-merge-2.gif" width="640" height="328" loading="lazy" decoding="async" alt="Load again after a merge: main on GitHub updated → Pull into your main → Load the project again"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
+        <p>After the merge, sync your device and load the project again.</p>
+        <ol hidden><li>main on GitHub updated</li><li>Pull into your main</li><li>Load the project again</li></ol>
+        <div class="git-links">
+            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fen%2Fwork%2Fgit-pr-merge-4.0.sb3%3Fv%3D5e77084539f867e5" data-project="work/git-pr-merge-4.0.sb3?v=5e77084539f867e5" target="_blank" rel="noopener" aria-label="Start Unit 14 in the editor (new tab)">Start in the editor ↗</a> <a class="git-details" href="talk-lessons/github.html#chapter-14" aria-label="Read the conversation and explanation of Unit 14">Read the conversation and explanation</a> <a href="../progress.html#lesson-14">Check what you learned (in Japanese)</a>
+        </div>
+    </li>
+<li class="git-card" data-scene="publish-safely-2" data-unit="15">
+        <div class="git-sub"><span class="git-number">15</span>Git</div>
+        <h3>Check before publishing</h3>
+        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fen%2Fwork%2Fgit-publish-safely-4.0.sb3%3Fv%3D59eabb3325e9e057" data-project="work/git-publish-safely-4.0.sb3?v=59eabb3325e9e057" target="_blank" rel="noopener" title="Open the unit" aria-label="Open the unit: Check before publishing"><img src="talk-lessons/assets/git-publish-safely-2.gif" width="640" height="328" loading="lazy" decoding="async" alt="Check before publishing: Remote and author → Secrets, assets, history → Decide to connect or publish"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
+        <p>Check the author, where you connect to and what you share, then decide.</p>
+        <ol hidden><li>Remote and author</li><li>Secrets, assets, history</li><li>Decide to connect or publish</li></ol>
+        <div class="git-links">
+            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fen%2Fwork%2Fgit-publish-safely-4.0.sb3%3Fv%3D59eabb3325e9e057" data-project="work/git-publish-safely-4.0.sb3?v=59eabb3325e9e057" target="_blank" rel="noopener" aria-label="Start Unit 15 in the editor (new tab)">Start in the editor ↗</a> <a class="git-details" href="talk-lessons/github.html#chapter-15" aria-label="Read the conversation and explanation of Unit 15">Read the conversation and explanation</a> <a href="../progress.html#lesson-15">Check what you learned (in Japanese)</a>
+        </div>
+    </li></ul>
+<ul id="git-index-github-panel-3" class="git-grid" aria-label="FAQ"><li class="git-card" data-scene="clone-3" data-unit="11">
+        <div class="git-sub"><span class="git-number">11</span>Git</div>
+        <h3>Getting an SB3, and cloning</h3>
+        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fen%2Fwork%2Fgit-clone-4.0.sb3%3Fv%3Dbe113ab0e2312c73" data-project="work/git-clone-4.0.sb3?v=be113ab0e2312c73" target="_blank" rel="noopener" title="Open the unit" aria-label="Open the unit: Getting an SB3, and cloning"><img src="talk-lessons/assets/git-clone-3.gif" width="640" height="328" loading="lazy" decoding="async" alt="Getting an SB3, and cloning: Get only the SB3 → A clone has the history, too → You can work separately"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
+        <p>A clone also gets the project's history.</p>
+        <ol hidden><li>Get only the SB3</li><li>A clone has the history, too</li><li>You can work separately</li></ol>
+        <div class="git-links">
+            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fen%2Fwork%2Fgit-clone-4.0.sb3%3Fv%3Dbe113ab0e2312c73" data-project="work/git-clone-4.0.sb3?v=be113ab0e2312c73" target="_blank" rel="noopener" aria-label="Start Unit 11 in the editor (new tab)">Start in the editor ↗</a> <a class="git-details" href="talk-lessons/github.html#chapter-11" aria-label="Read the conversation and explanation of Unit 11">Read the conversation and explanation</a> <a href="../progress.html#lesson-11">Check what you learned (in Japanese)</a>
+        </div>
+    </li>
+<li class="git-card" data-scene="old" data-unit="12">
+        <div class="git-sub"><span class="git-number">12</span>Git</div>
+        <h3>Why is my friend's screen old?</h3>
+        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fen%2Fwork%2Fgit-remote-4.0.sb3%3Fv%3D35228c764274af6e" data-project="work/git-remote-4.0.sb3?v=35228c764274af6e" target="_blank" rel="noopener" title="Open the unit" aria-label="Open the unit: Why is my friend's screen old?"><img src="talk-lessons/assets/git-old.gif" width="640" height="328" loading="lazy" decoding="async" alt="Why is my friend's screen old? GitHub has B, your friend has A → Fetch finds B → Pull takes in B"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
+        <p>Even after you send, your friend's branch stays the same. They choose the same branch and take in the new version.</p>
+        <ol hidden><li>GitHub has B, your friend has A</li><li>Fetch finds B</li><li>Pull takes in B</li></ol>
+        <div class="git-links">
+            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fen%2Fwork%2Fgit-remote-4.0.sb3%3Fv%3D35228c764274af6e" data-project="work/git-remote-4.0.sb3?v=35228c764274af6e" target="_blank" rel="noopener" aria-label="Start Unit 12 in the editor (new tab)">Start in the editor ↗</a> <a class="git-details" href="talk-lessons/github.html#chapter-12" aria-label="Read the conversation and explanation of Unit 12">Read the conversation and explanation</a> <a href="../progress.html#lesson-12">Check what you learned (in Japanese)</a>
+        </div>
+    </li>
+<li class="git-card" data-scene="pr-review-3" data-unit="13">
+        <div class="git-sub"><span class="git-number">13</span>Git</div>
+        <h3>Review AI's changes, too?</h3>
+        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fen%2Fwork%2Fgit-pr-review-4.0.sb3%3Fv%3D333aa86d07c58863" data-project="work/git-pr-review-4.0.sb3?v=333aa86d07c58863" target="_blank" rel="noopener" title="Open the unit" aria-label="Open the unit: Review AI's changes, too?"><img src="talk-lessons/assets/git-pr-review-3.gif" width="640" height="328" loading="lazy" decoding="async" alt="Review AI's changes, too? AI makes a change → Read the purpose and the diff → Check how it runs"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
+        <p>People check the changes that AI made, too.</p>
+        <ol hidden><li>AI makes a change</li><li>Read the purpose and the diff</li><li>Check how it runs</li></ol>
+        <div class="git-links">
+            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fen%2Fwork%2Fgit-pr-review-4.0.sb3%3Fv%3D333aa86d07c58863" data-project="work/git-pr-review-4.0.sb3?v=333aa86d07c58863" target="_blank" rel="noopener" aria-label="Start Unit 13 in the editor (new tab)">Start in the editor ↗</a> <a class="git-details" href="talk-lessons/github.html#chapter-13" aria-label="Read the conversation and explanation of Unit 13">Read the conversation and explanation</a> <a href="../progress.html#lesson-13">Check what you learned (in Japanese)</a>
+        </div>
+    </li>
+<li class="git-card" data-scene="pr-merge-3" data-unit="14">
+        <div class="git-sub"><span class="git-number">14</span>Git</div>
+        <h3>Merged, but still old?</h3>
+        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fen%2Fwork%2Fgit-pr-merge-4.0.sb3%3Fv%3D5e77084539f867e5" data-project="work/git-pr-merge-4.0.sb3?v=5e77084539f867e5" target="_blank" rel="noopener" title="Open the unit" aria-label="Open the unit: Merged, but still old?"><img src="talk-lessons/assets/git-pr-merge-3.gif" width="640" height="328" loading="lazy" decoding="async" alt="Merged, but still old? The remote is new → Your device is old → Sync, then run to check"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
+        <p>The remote, your device and the version you're viewing are separate states.</p>
+        <ol hidden><li>The remote is new</li><li>Your device is old</li><li>Sync, then run to check</li></ol>
+        <div class="git-links">
+            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fen%2Fwork%2Fgit-pr-merge-4.0.sb3%3Fv%3D5e77084539f867e5" data-project="work/git-pr-merge-4.0.sb3?v=5e77084539f867e5" target="_blank" rel="noopener" aria-label="Start Unit 14 in the editor (new tab)">Start in the editor ↗</a> <a class="git-details" href="talk-lessons/github.html#chapter-14" aria-label="Read the conversation and explanation of Unit 14">Read the conversation and explanation</a> <a href="../progress.html#lesson-14">Check what you learned (in Japanese)</a>
+        </div>
+    </li>
+<li class="git-card" data-scene="publish-safely-3" data-unit="15">
+        <div class="git-sub"><span class="git-number">15</span>Git</div>
+        <h3>Is it safe once I delete a secret?</h3>
+        <a class="git-gif" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fen%2Fwork%2Fgit-publish-safely-4.0.sb3%3Fv%3D59eabb3325e9e057" data-project="work/git-publish-safely-4.0.sb3?v=59eabb3325e9e057" target="_blank" rel="noopener" title="Open the unit" aria-label="Open the unit: Is it safe once I delete a secret?"><img src="talk-lessons/assets/git-publish-safely-3.gif" width="640" height="328" loading="lazy" decoding="async" alt="Is it safe once I delete a secret? A secret in the history → Delete the current file → It stays in the history"><canvas width="640" height="328" aria-hidden="true"></canvas></a>
+        <p>Even if you delete the current file, the old secret stays.</p>
+        <ol hidden><li>A secret in the history</li><li>Delete the current file</li><li>It stays in the history</li></ol>
+        <div class="git-links">
+            <a class="git-open" href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;autoplay=1&amp;screen=editor&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fen%2Fwork%2Fgit-publish-safely-4.0.sb3%3Fv%3D59eabb3325e9e057" data-project="work/git-publish-safely-4.0.sb3?v=59eabb3325e9e057" target="_blank" rel="noopener" aria-label="Start Unit 15 in the editor (new tab)">Start in the editor ↗</a> <a class="git-details" href="talk-lessons/github.html#chapter-15" aria-label="Read the conversation and explanation of Unit 15">Read the conversation and explanation</a> <a href="../progress.html#lesson-15">Check what you learned (in Japanese)</a>
+        </div>
+    </li></ul>
+    </section>
+    <script>(() => {
+    const root = document.currentScript.previousElementSibling;
+    const routes = [...root.querySelectorAll('.git-routes input')];
+    const panels = [...root.querySelectorAll('.git-grid')];
+    const route = () => {
+        const selected = routes.findIndex(radio => radio.checked);
+        panels.forEach((panel, i) => { panel.hidden = i !== selected; });
+    };
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    for (const card of root.querySelectorAll('.git-card')) {
+        const image = card.querySelector('img');
+        const still = card.querySelector('canvas');
+        const link = card.querySelector('.git-gif');
+        const update = () => {
+            const failed = image.complete && !image.naturalWidth;
+            link.hidden = failed;
+            card.querySelector('ol').hidden = !failed && !motion.matches;
+            if (!failed && motion.matches && image.naturalWidth) {
+                still.getContext('2d').drawImage(image, 0, 0);
+            }
+        };
+        image.addEventListener('load', update);
+        image.addEventListener('error', update);
+        motion.addEventListener('change', update);
+        update();
+    }
+    const editor = new URL(location.href).searchParams.get('editor');
+    if (editor && ['localhost','127.0.0.1'].includes(location.hostname)) {
+        for (const link of root.querySelectorAll('.git-details')) {
+            const url = new URL(link.href);
+            url.searchParams.set('editor',editor);
+            link.href = url.href;
+        }
+    }
+    routes.forEach(radio => radio.addEventListener('change', route));
+    window.addEventListener('pageshow', route);
+    root.classList.add('ready');
+    route();
+})();</script>
+<footer>Hiroya Kubo · Kamishibai App 4.0.137</footer></main><script>const editor=new URL(location.href).searchParams.get('editor');if(editor&&['127.0.0.1','localhost'].includes(location.hostname)){const base=new URL(editor,location.href);if(base.protocol==='http:'&&['127.0.0.1','localhost'].includes(base.hostname)){for(const a of document.querySelectorAll('[data-project],[data-lesson]')){const u=new URL(base);u.searchParams.set('lang','en');if(a.dataset.project){u.searchParams.set('autoplay','1');u.searchParams.set('screen','editor');}u.searchParams.set(a.dataset.project?'project_url':'twPlusLesson',new URL(a.dataset.project||a.dataset.lesson,location.href).href);a.href=u.href;}for(const a of document.querySelectorAll('[data-catalog]')){const u=new URL(a.href);u.searchParams.set('editor',base.href);a.href=u.href;}for(const a of document.querySelectorAll('[data-course]')){const u=new URL('../specialists/'+a.dataset.course+'/talk-lessons/',location.href);u.searchParams.set('editor',base.href);a.href=u.href;}}}</script></body></html>

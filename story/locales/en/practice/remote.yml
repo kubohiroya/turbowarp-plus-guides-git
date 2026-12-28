@@ -1,0 +1,460 @@
+# リモートGitの自由操作・一人二役・総合演習の英訳。タグは <1>…</1> の番号、値は {0} の印で表す。訳が足りないときと、使わなくなったときはビルドが止まります。
+strings:
+  - ja: リモートGitの実験室｜プラとモコのGit教室
+    en: Remote Git Lab | Pura and Moko's Git Course
+  - ja: リモートGitの実験室
+    en: Remote Git Lab
+  - ja: 共有先も公開先も、このブラウザーの中で再現します。実際の GitHub や作品には影響しません。
+    en: The remote and the published page are all acted out in this browser. Nothing changes on the real GitHub or in your projects.
+  - ja: <1>手元の実験室</1><2>学習成果レポート</2>
+    en: <1>Local lab</1> <2>Learning report (in Japanese)</2>
+  - ja: 練習を選ぶ
+    en: Choose a practice
+  - ja: '<1>自由操作</1><2>結果を予想</2><3>一人二役</3><4>総合演習</4>
+
+      <5>4　誤送信</5><6>5　取り込み忘れ</6><7>6　公開版の復旧</7>'
+    en: <1>Try freely</1><2>Predict</2><3>Two roles</3><4>Full exercises</4> <5>4. Wrong push</5><6>5. Forgot to pull</6><7>6. Fix the published version</7>
+  - ja: 練習には JavaScript が必要です。
+    en: You need JavaScript for the practice.
+  - ja: 予想して実行
+    en: Predict and run
+  - ja: もう一度考える
+    en: Think again
+  - ja: 次の問題へ →
+    en: Next question →
+  - ja: 結果を判定
+    en: Check the result
+  - ja: 動きを表示
+    en: Show the motion
+  - ja: プラを操作
+    en: Work as Pura
+  - ja: 共有先
+    en: Remote
+  - ja: 模擬リモート
+    en: Mock remote
+  - ja: モコを操作
+    en: Work as Moko
+  - ja: 振り返る
+    en: Look back
+  - ja: 練習に戻る
+    en: Back to the practice
+  - ja: 振り返り中は練習の記録を変更しません。
+    en: While you look back, the practice records don't change.
+  - ja: 最初の手順まで巻き戻す
+    en: Rewind to the first step
+  - ja: ⏮ 最初へ
+    en: ⏮ To the start
+  - ja: ↶ 一手戻す
+    en: ↶ Undo one step
+  - ja: ↷ 一手進む
+    en: ↷ Redo one step
+  - ja: ▶ 再生
+    en: ▶ Play
+  - ja: 速さ
+    en: Speed
+  - ja: ゆっくり
+    en: Slow
+  - ja: 標準
+    en: Normal
+  - ja: 速く
+    en: Fast
+  - ja: 表示する手順
+    en: Step to show
+  - ja: ここで別の操作をすると、この先の手順が置き換わります。
+    en: If you do something else here, it replaces the steps after this.
+  - ja: 星の数
+    en: Number of stars
+  - ja: 間隔
+    en: Gap
+  - ja: コミット
+    en: Commit
+  - ja: 変更を取り消す
+    en: Undo the changes
+  - ja: B の内容を新しく記録
+    en: Record the content of B again
+  - ja: 共有先とやり取りする
+    en: Exchange with the remote
+  - ja: ↑ push<1>記録を送る</1>
+    en: ↑ push<1>Send records</1>
+  - ja: ↓ fetch<1>情報を取得</1>
+    en: ↓ fetch<1>Get information</1>
+  - ja: ↓ pull<1>取得して統合</1>
+    en: ↓ pull<1>Get and merge</1>
+  - ja: 変更の提案（PR）
+    en: Proposed change (PR)
+  - ja: 提案を作成
+    en: Make a proposal
+  - ja: 修正を依頼
+    en: Ask for a fix
+  - ja: 再確認して承認
+    en: Check again and approve
+  - ja: main に統合
+    en: Merge into main
+  - ja: main に戻る
+    en: Back to main
+  - ja: 練習用の公開ページ
+    en: Published page for practice
+  - ja: 共有先を点検
+    en: Check the remote
+  - ja: 点検した版を公開
+    en: Publish the checked version
+  - ja: この練習を初めから
+    en: Start this practice again
+  - ja: グラフの読み方と練習のヒント
+    en: How to read the graphs, and tips
+  - ja: 「結果を予想」では操作前と操作後を切り替えられます。ほかの練習では「最初へ」と「再生」で二人の操作を見直せます。途中で別の操作をすると、その先の手順が置き換わります。実際の送信が取り消されることはありません。
+    en: In "Predict", you can switch between before and after the step. In the other practices, "To the start" and "Play" let you look back at what the two people did. If you do something else partway, it replaces the steps after that point. A real push is never undone.
+  - ja: 同じ記号は同じ記録です。太枠は作業中の枝の先端です。手元の点線は、取得してもまだ取り込んでいない記録を示します。origin/main は最後に確認した共有先の main です。共有先の点線は、まだ main に統合していない提案の記録です。
+    en: The same letter is the same record. The thick ring marks the tip of the branch you're working on. In your own copy, dotted lines show records you've fetched but not merged yet. origin/main is main on the remote when you last checked it. On the remote, dotted lines show records in the proposal that aren't merged into main yet.
+  - ja: この練習では pull は共有先の main を取得して作業中の枝に統合します。両方が同じ設定を異なる値に変えたら、残したい値を決めましょう。
+    en: In this practice, a pull gets main from the remote and merges it into the branch you're working on. If both people changed the same setting to different values, decide which value to keep.
+  - ja: 一人二役ではプラが stars に送信して提案し、モコが確認します。修正したら同じ枝に送り直します。統合後はプラも main に戻ります。総合演習では二人の手元と共有先を比べ、取り込んでいない記録がないか確かめましょう。
+    en: In "Two roles", Pura pushes to stars and makes a proposal, and Moko checks it. After a fix, push to the same branch again. After the merge, Pura goes back to main, too. In the full exercises, compare the two copies with the remote, and check that no record is left unmerged.
+  - ja: 一人二役で競合も試すなら、モコが承認した後、統合する前に main で星を9個にしてコミットし、push します。プラに交代して stars で pull すると、二人が選んだ星の数を比べられます。
+    en: 'To try a conflict in "Two roles", too: after Moko approves and before merging, change to 9 stars on main, commit and push. Then switch to Pura and pull on stars, and you can compare the numbers of stars the two people chose.'
+  - ja: <1>操作の手順を見る</1>　<2>第12単元で送受信を練習する</2>　<3>学習の進み具合</3>
+    en: <1>See the steps (in Japanese)</1> <2>Practice sending and receiving in Unit 12</2> <3>Your progress (in Japanese)</3>
+  - ja: 同じ項目が競合しました
+    en: There's a conflict in the same item
+  - ja: 統合を中止
+    en: Stop the merge
+  - ja: 選んだ内容で統合
+    en: Merge with these choices
+  - ja: この練習を最初からやり直す？
+    en: Start this practice over from the beginning?
+  - ja: この練習の履歴だけを消します。達成記録とほかの練習は残ります。
+    en: This clears only the history of this practice. Your achievements and the other practices stay.
+  - ja: キャンセル
+    en: Cancel
+  - ja: 初めから
+    en: Start again
+  - ja: 星{0}個・間隔{1}
+    en: '{0} stars, gap {1}'
+  - ja: '{0}　{1}'
+    en: '{0}: {1}'
+  - ja: 送信できません
+    en: Can't push
+  - ja: 手元の {0} と共有先の {1} を比較しよう。相手の変更を取り込んでから送り直そう。
+    en: Compare {0} in your copy with {1} on the remote. Take in the other person's change, then push again.
+  - ja: 未記録
+    en: nrecorded
+  - ja: 手元は{0}、最後の記録は{1}だよ。
+    en: Your copy has {0}, and the last record has {1}.
+  - ja: 公開中は {0}、共有先は {1}。点検と公開は別の操作だよ。
+    en: '{0} is published, and the remote is at {1}. Checking and publishing are separate steps.'
+  - ja: 確認役はモコ、提案者はプラだよ。提案欄で最新の版と依頼内容を比べよう。
+    en: Moko checks, and Pura proposes. In the proposal, compare the latest version with what was asked for.
+  - ja: 、
+    en: ', '
+  - ja: 履歴 {2}　先端 {3}
+    en: History {2}, tip {3}
+  - ja: '{0} 操作中'
+    en: Working as {0}
+  - ja: '{0}に交代'
+    en: Switch to {0}
+  - ja: 未記録の変更あり
+    en: Unrecorded changes
+  - ja: 記録済み
+    en: Recorded
+  - ja: 手元だけの stars　{0}
+    en: 'Only in your copy: stars {0}'
+  - ja: "<1>{0}　{1}</1>\n                <2>{2}</2>{3}\n                {4}<3>{5}</3>"
+    en: "<1>{0} {1}</1>\n                <2>{2}</2>{3}\n                {4}<3>{5}</3>"
+  - ja: 取得済み origin/main　{6}
+    en: 'Fetched origin/main: {6}'
+  - ja: 未送信
+    en: Not sent
+  - ja: stars　{0}
+    en: stars {0}
+  - ja: 班の共有版
+    en: The group's shared version
+  - ja: 公開中　{0}
+    en: 'Published: {0}'
+  - ja: 送信・統合で更新
+    en: Updated by pushes and merges
+  - ja: "<1>main　{0}</1>\n            <2>{1}</2>\n            {2}{3}<3>{4}</3>"
+    en: "<1>main {0}</1>\n            <2>{1}</2>\n            {2}{3}<3>{4}</3>"
+  - ja: 提案前
+    en: Not proposed yet
+  - ja: 確認待ち
+    en: Waiting for review
+  - ja: 修正依頼中
+    en: Fix requested
+  - ja: 再確認待ち
+    en: Waiting for another review
+  - ja: 承認済み
+    en: Approved
+  - ja: 統合済み
+    en: Merged
+  - ja: まだ共有されていません
+    en: Not shared yet
+  - ja: main　{0}　←　stars　{1}
+    en: main {0} ← stars {1}
+  - ja: 統合済み。二人の main と共有先をそろえよう。
+    en: Merged. Get main to match in both copies and on the remote.
+  - ja: モコから {0} への指摘「星8個・間隔50で遊べるようにしてね」
+    en: 'Moko''s comment on {0}: "Make it playable with 8 stars and a gap of 50, please."'
+  - ja: プラが stars を送信して提案し、モコは main との差を比べて修正を依頼します。
+    en: Pura pushes stars and makes a proposal. Moko compares it with main and asks for a fix.
+  - ja: 　✓ 達成済み
+    en: ' ✓ Achieved'
+  - ja: '{0}の手元　{1}'
+    en: '{0}''s copy: {1}'
+  - ja: 統合済みです。「main に戻る」を押してから pull しましょう。
+    en: It's merged. Press "Back to main" before you pull.
+  - ja: 送信先は stars。pull は共有先の main を stars に取り込みます。
+    en: A push goes to stars. A pull takes main on the remote into stars.
+  - ja: 送信先・取得元は共有先の main です。
+    en: You push to and pull from main on the remote.
+  - ja: 合格
+    en: passed
+  - ja: 未確認
+    en: not checked
+  - ja: 公開中　{0} ／ 共有先の点検　{1}
+    en: 'Published: {0} / Check of the remote: {1}'
+  - ja: 保存できません。この画面限りの練習です。
+    en: It can't be saved. The practice lasts only while this screen is open.
+  - ja: このブラウザーに練習ごとに保存します。
+    en: Each practice is saved in this browser.
+  - ja: 履歴が3000手に達しました。一手戻すか、この練習を初めからやり直してください。
+    en: The history has reached 3000 steps. Go back one step, or start this practice over.
+  - ja: 共通の版 {0}。残す値を選ぼう。
+    en: The common version is {0}. Choose the values to keep.
+  - ja: 手元
+    en: Your copy
+  - ja: '{2}の {3}'
+    en: '{2}: {3}'
+  - ja: 取り込みを中止しました。取得した情報は残っています。
+    en: You stopped the merge. The information you fetched is still there.
+  - ja: push　{0} → 共有先　{1} {2}
+    en: 'Push: {0} → remote, {1} {2}'
+  - ja: fetch　共有先 → {0}　取得済み {1} ／ 手元 {2}
+    en: 'Fetch: remote → {0}, fetched {1} / own copy {2}'
+  - ja: pull　共有先 → {0}　手元 {1}
+    en: 'Pull: remote → {0}, own copy {1}'
+  - ja: 振り返り中です。練習の記録は変わりません。
+    en: You're looking back. The practice records don't change.
+  - ja: 振り返る前の状態に戻りました。練習を続けよう。
+    en: You're back to where you were before looking back. Go on with the practice.
+  - ja: '{0} / {1} 手'
+    en: '{0} / {1} steps'
+  - ja: Ⅱ 一時停止
+    en: Ⅱ Pause
+  - ja: ▶ 最初から再生
+    en: ▶ Play from the start
+  - ja: '{0}手目　{1}'
+    en: Step {0}. {1}
+  - ja: 開始時の履歴
+    en: History at the start
+  - ja: 開始時の状態です。
+    en: This is how it starts.
+  - ja: 操作前を見る
+    en: See before
+  - ja: 操作後を見る
+    en: See after
+  - ja: push　送信拒否・履歴は変化なし
+    en: 'Push: rejected, no change in the history'
+  - ja: 操作後　{0}
+    en: 'After: {0}'
+  - ja: 操作前　{0}　{1}
+    en: 'Before: {0}: {1}'
+  - ja: 正解済み {0} / {1}
+    en: '{0} of {1} correct'
+  - ja: 予想問題 {0} / {1}
+    en: Question {0} of {1}
+  - ja: あなたの予想　{0}
+    en: 'Your prediction: {0}'
+  - ja: ✓ 正解！　
+    en: '✓ Correct! '
+  - ja: 正解は　
+    en: 'The answer: '
+  - ja: 最初の問題へ
+    en: To the first question
+  - ja: 未正解の問題へ
+    en: To a question you missed
+  - ja: 太枠は今いる記録です。交代しても相手の作業はそのまま残ります。
+    en: The thick ring is the record you're at now. When you switch, the other person's work stays as it is.
+  - ja: '{0}個'
+    en: '{0}'
+  - ja: ✓ 達成！　共有先と二人の main が同じ版になりました。
+    en: ✓ Achieved! main is at the same version on the remote and in both copies.
+  - ja: 修正の依頼・再確認・統合までできていますか？
+    en: 'Have you done it all: asking for a fix, checking again and merging?'
+  - ja: 点検した最新の版を公開しましたか？
+    en: Did you publish the latest version you checked?
+  - ja: 両方の変更履歴と星8個・間隔40を残そう。
+    en: Keep the history of both changes, with 8 stars and a gap of 40.
+  - ja: 必要な記録と手元の内容を比べよう。
+    en: Compare the records you need with what's in the copies.
+  - ja: まだ途中です。{0}　共有先と二人の main の記号も確認しよう。
+    en: Not finished yet. {0} Also check the letters of main on the remote and in both copies.
+  - ja: 最初の状態に戻しました。
+    en: Back to how it was at the start.
+  - ja: 自由操作
+    en: Try freely
+  - ja: 片方で星を変えて記録し、共有先に送ってみよう。もう一人に交代して、取得と取り込みの違いを確かめよう。
+    en: Change the stars in one copy, record it, and send it to the remote. Switch to the other person and see how fetching and merging differ.
+  - ja: 一人二役
+    en: Two roles
+  - ja: プラの提案は星7個。モコの指摘を受けて星8個・間隔50に直し、再確認と統合を経て二人の main をそろえよう。
+    en: Pura proposes 7 stars. Moko points something out, so change it to 8 stars with a gap of 50. Check again, merge, and get both people's main to match.
+  - ja: 4　誤送信
+    en: 4. Wrong push
+  - ja: プラが試作品 C を main に送ってしまった。C を履歴に残したまま、正しかった B の内容に戻し、二人の手元もそろえよう。
+    en: Pura pushed the trial C to main by mistake. Keep C in the history, bring back the right content of B, and get both copies to match.
+  - ja: 5　取り込み忘れ
+    en: 5. Forgot to pull
+  - ja: モコが星を8個に変更。プラはそれを知らずに間隔を40にした。両方の記録を残して、共有先と二人の main をそろえよう。
+    en: Moko changed to 8 stars. Not knowing that, Pura changed the gap to 40. Keep both records, and get main on the remote and in both copies to match.
+  - ja: 6　公開版の復旧
+    en: 6. Fix the published version
+  - ja: 間違った C が公開中。正しい B の内容を新しい記録として共有し、点検した版を再公開しよう。二人の手元も更新しよう。
+    en: The wrong version C is published. Share the right content of B as a new record, and publish the version you checked. Update both copies, too.
+  - ja: プラ
+    en: Pura
+  - ja: モコ
+    en: Moko
+  - ja: 操作データを読み取れません。
+    en: The step data can't be read.
+  - ja: 手元に未記録の変更があります。コミットするか、変更を取り消そう。
+    en: There are unrecorded changes in your copy. Commit them or undo them.
+  - ja: 提案は統合済みです。main に戻って取り込もう。
+    en: The proposal is already merged. Go back to main and take it in.
+  - ja: '{0} に交代しました。交代するだけでは手元は更新されません。'
+    en: Switched to {0}. Switching alone doesn't update that copy.
+  - ja: 手元の星だけを変更しました。コミットすると履歴に残ります。
+    en: You changed only the stars in your copy. Commit to keep it in the history.
+  - ja: 手元を記録 {0} に戻しました。
+    en: Your copy is back to record {0}.
+  - ja: 先に星の数か間隔を変えよう。
+    en: Change the number of stars or the gap first.
+  - ja: '{0} を手元に記録しました。まだ共有先には届いていません。'
+    en: Recorded {0} in your copy. It hasn't reached the remote yet.
+  - ja: すでに B と同じ内容です。
+    en: It already has the same content as B.
+  - ja: B の内容を新しい {0} として手元に記録しました。
+    en: Recorded the content of B in your copy as a new record, {0}.
+  - ja: 送る新しい記録はありません。
+    en: There are no new records to send.
+  - ja: 未記録の変更は送れません。先にコミットしよう。
+    en: Unrecorded changes can't be sent. Commit them first.
+  - ja: 送信できません。共有先の {0} を含まないためです。fetch で確認し、pull で取り込もう。
+    en: Can't push. Your copy doesn't include {0} from the remote. Check with a fetch, then take it in with a pull.
+  - ja: 未記録の変更は手元だけに残りました。
+    en: The unrecorded changes stayed only in your copy.
+  - ja: 相手の手元はまだ変わりません。
+    en: The other person's copy hasn't changed yet.
+  - ja: '{0} に {1} を送りました。{2}'
+    en: Sent {1} to {0}. {2}
+  - ja: origin/main は {0}。手元の {1} は {2} のままです。
+    en: origin/main is {0}. {1} in your copy stays at {2}.
+  - ja: 共通の元が複数ある統合はこの練習では扱いません。
+    en: This practice doesn't handle merges with more than one common starting point.
+  - ja: 共有先の記録は手元にすべて含まれています。
+    en: Your copy already includes all the records on the remote.
+  - ja: 早送りで {0} が {1} に進みました。
+    en: '{0} fast-forwarded to {1}.'
+  - ja: 競合しています。どちらの値を残すか決めよう。
+    en: There's a conflict. Decide which value to keep.
+  - ja: '{0} に両方の履歴をまとめました。共有するには push します。'
+    en: '{0} brings both histories together. Push to share it.'
+  - ja: プラが提案用の枝から作成します。
+    en: Pura makes the proposal from the branch for it.
+  - ja: 変更をコミットして提案用の stars に push しよう。
+    en: Commit your changes and push them to stars, the branch for the proposal.
+  - ja: 新しい変更がありません。
+    en: There are no new changes.
+  - ja: 提案を作成しました。モコに交代して差分を見よう。
+    en: You made a proposal. Switch to Moko and look at the diff.
+  - ja: モコが提案を読んで修正を依頼します。
+    en: Moko reads the proposal and asks for a fix.
+  - ja: モコ「星を8個、間隔を50にしてほしいな」。プラに交代して修正しよう。
+    en: 'Moko: "I''d like 8 stars and a gap of 50." Switch to Pura and fix it.'
+  - ja: モコが修正を依頼し、プラの新しい記録が届いてから再確認しよう。
+    en: Check again after Moko has asked for a fix and Pura's new record has arrived.
+  - ja: 最新の提案はまだ星8個・間隔50になっていません。
+    en: The latest proposal doesn't have 8 stars and a gap of 50 yet.
+  - ja: プラの stars で最新の main を取り込み、競合を解消して再送しよう。
+    en: On Pura's stars, take in the latest main, resolve the conflict and push again.
+  - ja: モコが最新の提案を承認しました。統合前にもう一度版を確認しよう。
+    en: Moko approved the latest proposal. Check the version once more before merging.
+  - ja: モコによる最新の提案の承認が必要です。
+    en: Moko needs to approve the latest proposal.
+  - ja: 共有先の main に統合しました。二人とも main を取り込もう。
+    en: Merged into main on the remote. Both of you, take in main.
+  - ja: 未送信の記録は手元の stars に残ります。
+    en: The records you haven't sent stay on stars in your copy.
+  - ja: '{0}プラの main に戻りました。pull で統合版を取り込もう。'
+    en: '{0} Pura is back on main. Take in the merged version with a pull.'
+  - ja: 検査失敗。共有先の main は星6個・間隔50ではありません。公開版は変わりません。
+    en: The check failed. main on the remote doesn't have 6 stars and a gap of 50. The published version doesn't change.
+  - ja: '{0} は検査に合格。公開版はまだ変わっていません。'
+    en: '{0} passed the check. The published version hasn''t changed yet.'
+  - ja: 今の main を点検してから公開してください。
+    en: Check the current main before you publish it.
+  - ja: '{0} を練習画面の中で公開しました。'
+    en: Published {0} inside the practice screen.
+  - ja: 未対応の操作です。
+    en: This step isn't supported.
+  - ja: プラが星を8個に変えました。コミットすると、どこに記録 C ができますか？
+    en: Pura changed to 8 stars. When Pura commits, where is record C made?
+  - ja: プラと共有先の両方
+    en: Both in Pura's copy and on the remote
+  - ja: プラの手元だけ
+    en: Only in Pura's copy
+  - ja: コミットは手元に記録を作ります。プラは C、共有先とモコは B のままです。
+    en: A commit makes a record in your own copy. Pura is at C, and the remote and Moko are still at B.
+  - ja: プラが C を push すると、モコの星も8個に変わりますか？
+    en: When Pura pushes C, does Moko's project change to 8 stars, too?
+  - ja: 共有先だけが C に進み、モコは星6個のまま
+    en: Only the remote moves to C, and Moko still has 6 stars
+  - ja: モコも C に進んで星8個になる
+    en: Moko moves to C, too, and has 8 stars
+  - ja: 送信先は共有先です。モコの手元にはまだ C が届いていません。
+    en: A push goes to the remote. C hasn't reached Moko's copy yet.
+  - ja: 共有先は C、モコは B です。モコが fetch するとどうなりますか？
+    en: The remote is at C, and Moko is at B. What happens when Moko fetches?
+  - ja: モコの main が C に進む
+    en: Moko's main moves to C
+  - ja: モコの origin/main だけが C に進む
+    en: Only Moko's origin/main moves to C
+  - ja: 点線の C は取得済みの記録です。手元の main の太枠は B にあり、作品は星6個のままです。
+    en: The dotted C is a record that has been fetched. The thick ring for main in Moko's copy is at B, and the project still has 6 stars.
+  - ja: モコは C を取得済みです。モコが pull するとどうなりますか？
+    en: Moko has already fetched C. What happens when Moko pulls?
+  - ja: モコの main が C に進み、星8個になる
+    en: Moko's main moves to C, with 8 stars
+  - ja: すでに取得したので、星6個のまま
+    en: It's already fetched, so there are still 6 stars
+  - ja: pull は取得した変更を手元に取り込みます。今回はモコ独自の記録がないので、太枠が B から C に進みます。
+    en: A pull takes the changes you got into your copy. Moko has no records of their own this time, so the thick ring moves from B to C.
+  - ja: 二人は B から別々に変更しました。プラが D をそのまま push すると？
+    en: The two people made different changes from B. What if Pura pushes D as it is?
+  - ja: 送信は拒否され、共有先は C のまま
+    en: The push is rejected, and the remote stays at C
+  - ja: 共有先が自動で C と D をまとめる
+    en: The remote combines C and D by itself
+  - ja: プラの D に共有先の C が含まれていません。相手の記録を失わないように送信が止まります。
+    en: Pura's D doesn't include C from the remote. The push stops so that the other person's record isn't lost.
+  - ja: モコは星を8個に、プラは間隔を40にしました。プラが pull すると？
+    en: Moko changed to 8 stars, and Pura changed the gap to 40. What happens when Pura pulls?
+  - ja: プラの間隔は50に戻る
+    en: Pura's gap goes back to 50
+  - ja: プラの手元に星8個・間隔40の E ができる
+    en: Pura's copy gets E, with 8 stars and a gap of 40
+  - ja: 変更した項目が違うので、両方を取り込めます。E の親は D と C。まだ push していないので共有先は C です。
+    en: They changed different things, so both can be taken in. The parents of E are D and C. It hasn't been pushed yet, so the remote is at C.
+  - ja: 送信が拒否されるはずです。
+    en: The push should have been rejected.
+  - ja: 変更
+    en: Change
+  - ja: 競合解消
+    en: Resolve the conflict
+  - ja: '{0}　星{1}個・間隔{2}'
+    en: '{0}: {1} stars, gap {2}'
+  - ja: push　送信
+    en: Push (send)
+  - ja: fetch　取得
+    en: Fetch (get)
+  - ja: pull　取得して統合
+    en: Pull (get and merge)

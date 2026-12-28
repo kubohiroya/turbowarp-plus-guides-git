@@ -14,7 +14,7 @@ import {chromium} from 'playwright';
 import {hasJapanese} from '@kubohiroya/turbowarp-plus-guides-template/src/i18n.mjs';
 
 const locale = 'en', docs = fileURLToPath(new URL('../docs/', import.meta.url)), site = 'http://locale.test/';
-const pages = new Set(['practice-lab.html', 'star-lab.html', 'history-lab.html', 'workshop.html']);
+const pages = new Set(['practice-lab.html', 'star-lab.html', 'history-lab.html', 'workshop.html', 'remote.html']);
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 /** docs からの場所。ほかのサイトなら undefined。 */
 const place = url => { const {protocol, pathname} = new URL(url); return protocol === 'file:' ? pathname.split('/docs/')[1] : pathname.slice(1); };
@@ -38,7 +38,10 @@ function helpers() {
 function recorder() {
     const send = (kind, more = {}) => window.localeStep(JSON.stringify({kind, url: location.href, shape: document.body && kind !== 'load' ? window.localeShape() : '', ...more}));
     const saved = s => { try { return {...s}; } catch { return {}; } };
-    send('load', {local: saved(localStorage), session: saved(sessionStorage)});
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)'), motion = () => reduced.matches ? 'reduce' : 'no-preference';
+    send('load', {local: saved(localStorage), session: saved(sessionStorage), motion: motion()});
+    // 検査の途中で「動きを減らす」の設定が変わったとき。
+    reduced.addEventListener('change', () => send('motion', {motion: motion()}));
     const on = (type, use) => window.addEventListener(type, event => { if (event.target instanceof Element) use(event, event.target); }, true);
     // 選択肢の部品は change で記録する。キーで押したボタンは keydown で記録する。
     const choice = e => ['checkbox', 'radio'].includes(e.type);
@@ -92,6 +95,7 @@ async function replay(browser) {
                 active = pages.has(file);
                 if (!active) continue;
                 // 学習記録は日本語版と共通なので、日本語版のそのときの記録から始める。
+                await page.emulateMedia({reducedMotion: step.motion});
                 await page.goto(site + locale + '/glossary.html');
                 await page.evaluate(([a, b]) => { localStorage.clear(); sessionStorage.clear(); Object.assign(localStorage, a); Object.assign(sessionStorage, b); }, [step.local, step.session]);
                 await page.goto(site + locale + '/' + file + new URL(step.url).search + hash);
@@ -114,6 +118,7 @@ async function replay(browser) {
             assert.ok(wide <= width, `${where()}: ${wide}px wide in ${width}px`);
             const handle = step.path && (await page.evaluateHandle(steps => window.localeFind(steps), step.path)).asElement();
             if (step.kind === 'click' || step.kind === 'choice') await handle.evaluate(e => e.click ? e.click() : e.dispatchEvent(new MouseEvent('click', {bubbles: true})));
+            if (step.kind === 'motion') await page.emulateMedia({reducedMotion: step.motion});
             if (step.kind === 'key') { await handle.focus(); await page.keyboard.press(step.key); }
             if (step.kind === 'value') await handle.evaluate((e, {value, index}) => { if (index === undefined) e.value = value; else e.selectedIndex = index; for (const type of ['input', 'change']) e.dispatchEvent(new Event(type, {bubbles: true})); }, step);
             if (step.kind === 'files') await handle.setInputFiles(step.files.map(({name, type, bytes}) => {

@@ -126,10 +126,10 @@ npm run check:dsl
 
 [英語版を開く](https://kubohiroya.github.io/turbowarp-plus-guides-git/en/)
 
-前編（第1〜10単元）の会話・図・シミュレーターに英語版があります。英語版は、日本語の正本に `story/locales/en/` の訳を当てて `npm run build` の最後に作ります（英語版だけなら `npm run build:locales`）。`docs/en/` を直接編集しません。まだ英語版のないページへのリンクは日本語版を開き、「(in Japanese)」と付きます。
+前編と後編（第1〜15単元）の会話・図・シミュレーターに英語版があります。英語版は、日本語の正本に `story/locales/en/` の訳を当てて `npm run build` の最後に作ります（英語版だけなら `npm run build:locales`）。`docs/en/` を直接編集しません。まだ英語版のないページへのリンクは日本語版を開き、「(in Japanese)」と付きます。
 
 - `<単元ID>.yml`: 会話、説明図の中の文、要点の訳。`common.yml` は全単元で共通の訳、`course.yml` は講座名と用語索引。単元のファイルを足すと、その単元が英語版に加わります。
-- `practice/`: `pages.yml` は図解の目次と会話のページ、`shared.yml`・`practice-lab.yml`・`star-lab.yml`・`history-lab.yml`・`workshop.yml` はシミュレーター、`diagrams.yml` と `simulator-intro.yml` は動く図解、`fixtures.yml` は練習作品、`figures.yml` は操作後の図、`first-save.yml` は操作のお手本の動画。
+- `practice/`: `pages.yml` は図解の目次と会話のページ、`shared.yml`・`practice-lab.yml`・`star-lab.yml`・`history-lab.yml`・`workshop.yml`・`remote.yml` はシミュレーター、`diagrams.yml` と `simulator-intro.yml` は動く図解、`fixtures.yml` は練習作品、`figures.yml` は操作後の図、`first-save.yml` は操作のお手本の動画。
 - `figures/results/`・`figures/blocks/`: 操作後の図とブロックの図。`npm run figures:screens` などに `-- --locale=en` を付けると、英語のエディターと英語の練習用ZIPから作ります。
 - 動く図解は `npm run build:git-gifs -- --locale=en` と `npm run build:simulator-gifs -- --locale=en`、練習用ZIPは `node scripts/create-practice-repos.ts --locale=en`、動画は `node scripts/record-first-save.mjs --locale=en` で作り直し、コミットします。
 

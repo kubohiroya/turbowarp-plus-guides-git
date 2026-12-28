@@ -77,26 +77,26 @@ window.gitRemote = (() => {
         case 'actor':
             check(a===0||a===1);
             s.actor=a;
-            return names[a]+' に交代しました。交代するだけでは手元は更新されません。';
+            return `${names[a]} に交代しました。交代するだけでは手元は更新されません。`;
         case 'edit':
             check(valid(a,b));
             p.draft={stars:a,space:b};
             return '手元の星だけを変更しました。コミットすると履歴に残ります。';
         case 'discard':
             move(s,p,h);
-            return '手元を記録 '+label(h)+' に戻しました。';
+            return `手元を記録 ${label(h)} に戻しました。`;
         case 'commit':
             check(!clean(s,p),'先に星の数か間隔を変えよう。');
-            return append(s,p,p.draft,[h])+' を手元に記録しました。まだ共有先には届いていません。';
+            return `${append(s,p,p.draft,[h])} を手元に記録しました。まだ共有先には届いていません。`;
         case 'revert':
             check(['wrong','publish'].includes(s.mode));
             pristine();
             check(!same(s.nodes[h],s.nodes[1]),'すでに B と同じ内容です。');
-            return 'B の内容を新しい '+append(s,p,s.nodes[1],[h],{restored:true})+' として手元に記録しました。';
+            return `B の内容を新しい ${append(s,p,s.nodes[1],[h],{restored:true})} として手元に記録しました。`;
         case 'push': {
             const old=p.feature?s.proposal:r;
             check(old!==h,clean(s,p)?'送る新しい記録はありません。':'未記録の変更は送れません。先にコミットしよう。');
-            check(old===null||reachable(s,h).has(old),'送信できません。共有先の '+label(old)+' を含まないためです。fetch で確認し、pull で取り込もう。');
+            check(old===null||reachable(s,h).has(old),`送信できません。共有先の ${label(old)} を含まないためです。fetch で確認し、pull で取り込もう。`);
             if(p.feature){
                 s.proposal=h;
                 if(s.pr) s.pr='updated';
@@ -105,11 +105,11 @@ window.gitRemote = (() => {
                 p.seen=h;
                 if(s.pr==='approved') s.pr='updated';
             }
-            return target+' に '+label(h)+' を送りました。'+(!clean(s,p)?'未記録の変更は手元だけに残りました。':'相手の手元はまだ変わりません。');
+            return `${target} に ${label(h)} を送りました。${!clean(s,p)?'未記録の変更は手元だけに残りました。':'相手の手元はまだ変わりません。'}`;
         }
         case 'fetch':
             p.seen=r;
-            return 'origin/main は '+label(r)+'。手元の '+target+' は '+label(h)+' のままです。';
+            return `origin/main は ${label(r)}。手元の ${target} は ${label(h)} のままです。`;
         case 'pull':
         case 'resolve': {
             pristine();
@@ -120,7 +120,7 @@ window.gitRemote = (() => {
             if(m.kind==='included') return '共有先の記録は手元にすべて含まれています。';
             if(m.kind==='forward'){
                 move(s,p,r);
-                return '早送りで '+target+' が '+label(r)+' に進みました。';
+                return `早送りで ${target} が ${label(r)} に進みました。`;
             }
             if(m.conflicts.length){
                 if(op==='pull') return '競合しています。どちらの値を残すか決めよう。';
@@ -130,7 +130,7 @@ window.gitRemote = (() => {
                     m.merged[k]=value;
                 }
             }
-            return append(s,p,m.merged,[h,r])+' に両方の履歴をまとめました。共有するには push します。';
+            return `${append(s,p,m.merged,[h,r])} に両方の履歴をまとめました。共有するには push します。`;
         }
         case 'pr':
             check(p.feature&&!s.pr,'プラが提案用の枝から作成します。');
@@ -161,16 +161,16 @@ window.gitRemote = (() => {
             p.localStars=h;
             p.feature=false;
             move(s,p,1);
-            return (h===s.proposal?'':'未送信の記録は手元の stars に残ります。')+'プラの main に戻りました。pull で統合版を取り込もう。';
+            return `${h===s.proposal?'':'未送信の記録は手元の stars に残ります。'}プラの main に戻りました。pull で統合版を取り込もう。`;
         case 'test':
             check(s.mode==='publish');
             check(same(s.nodes[r],s.nodes[1]),'検査失敗。共有先の main は星6個・間隔50ではありません。公開版は変わりません。');
             s.tested=r;
-            return label(r)+' は検査に合格。公開版はまだ変わっていません。';
+            return `${label(r)} は検査に合格。公開版はまだ変わっていません。`;
         case 'deploy':
             check(s.mode==='publish'&&s.tested===r,'今の main を点検してから公開してください。');
             s.release=r;
-            return label(r)+' を練習画面の中で公開しました。';
+            return `${label(r)} を練習画面の中で公開しました。`;
         default: throw Error('未対応の操作です。');
         }
     }

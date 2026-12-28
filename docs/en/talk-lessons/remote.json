@@ -1,0 +1,501 @@
+{
+  "version": 1,
+  "id": "git-remote",
+  "sprite": "assets/remote.sprite3",
+  "isolateBroadcasts": true,
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Git: Get your changes to your friends",
+  "summary": "Tell fetch, pull and push apart, and see the difference between your own copy and the remote.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "Pura sent the change, but my screen still shows the old one. Mine is the only screen still living in yesterday.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Sending and receiving are separate steps. Let's tell the records in your own copy from the records on the remote.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "So I have to go and get the record that Pura sent?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "Yes. Sending commits to the remote is a push. Going to get information about the remote is a fetch.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-0",
+          "actor": "pura",
+          "text": "When you fetch, a marker called origin/main is updated. It shows where main on the remote was when you last fetched.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-1",
+          "actor": "moko",
+          "text": "When I fetch, does my own project become new right away, too?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-2",
+          "actor": "pura",
+          "text": "A fetch alone doesn't change your main or your project. A pull takes the changes you got into your own copy.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "remote-diverged",
+          "actor": "moko",
+          "text": "What if I've committed a different change? Can I still take it in as it is?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "remote-diverged-answer",
+          "actor": "pura",
+          "text": "When the history has split, it can't fast-forward. In Plus Editor, a pull works only when it can fast-forward. In external Git, too, you can add --ff-only and see that it stops.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "Send, get information, and take it into the project. I'll check the three separately.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Let's compare the gap under the G key in our two versions. Extract the ZIP again and use pura, moko and shared.git. Both copies start from B.",
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Practice ZIP, and which folder goes with which unit (in Japanese)",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-git/practice-guide.html"
+            },
+            {
+              "label": "Detailed steps and checks for this unit",
+              "url": "github.html#chapter-12"
+            },
+            {
+              "label": "Feature guide: 11.5 Sync with GitHub (fetch, pull and push)",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/git/index.en.html#github-sync"
+            },
+            {
+              "label": "Feature guide: 12. Send to GitHub (push)",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/github/index.en.html#push"
+            }
+          ]
+        },
+        {
+          "id": "send-from",
+          "actor": "pura",
+          "text": "We start in pura. Let's call the version where the gap on the right is 60 B, and the version recorded after changing it to 50 C.",
+          "point": {
+            "block": "call",
+            "input": "gap"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "local-target",
+          "actor": "pura",
+          "text": "With git remote -v, check that origin points to shared.git, for practice. If it doesn't, don't send anything. Check the practice ZIP.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-0",
+          "actor": "pura",
+          "text": "In pura, change the gap to 50, save, and commit. Then send it to the remote on your device with git push origin main.",
+          "placement": {
+            "pura": {
+              "target": "editor.account",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "editor.account",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-1",
+          "actor": "moko",
+          "text": "In moko, I run git fetch origin. With git log --graph --all --oneline, I check that only origin/main has moved.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "fetch-pause",
+          "actor": "pura",
+          "text": "In \"Explanation\", follow what happens after sending. moko now knows that C exists, but its own project is still at B.",
+          "point": "tutorial.notes",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-2",
+          "actor": "pura",
+          "text": "Check the state of your work in moko, then take it in with git pull --ff-only origin main.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-3",
+          "actor": "moko",
+          "text": "I open the project again in Plus Editor, and use the G key to check for 6 stars and a gap of 50.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-4",
+          "actor": "pura",
+          "text": "When both of us have moved ahead separately, look at the diagram to see why it stops. We never force a push that overwrites the remote.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "question",
+          "actor": "pura",
+          "text": "GitHub has 5 stars, your own commit has 6, and the project you only saved has 7. How many does a normal push send?\nThink of your answer, then go on.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "explanation",
+          "actor": "pura",
+          "text": "6. The 7 is saved, but it isn't committed, so it isn't sent.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution-0",
+          "actor": "pura",
+          "text": "Being connected doesn't mean that sending worked. Do it for real only with your shared practice repository. With the published editor, use external Git or the mock practice.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution-1",
+          "actor": "moko",
+          "text": "Look at the three diagrams: your copy is ahead, your copy is behind, and both have moved so they've split (diverged). Explain which steps are possible in each.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "takeaway",
+          "actor": "moko",
+          "text": "What to check at the end: the version in each copy after sending, fetching and taking in.\nI'll record the parts I couldn't do as not done.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps and checks for this unit",
+              "url": "github.html#chapter-12"
+            },
+            {
+              "label": "Feature guide: 11.5 Sync with GitHub (fetch, pull and push)",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/git/index.en.html#github-sync"
+            },
+            {
+              "label": "Feature guide: 12. Send to GitHub (push)",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/github/index.en.html#push"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "simulator": "../history-lab.html#remote",
+  "diagrams": [
+    {
+      "category": "What Git does",
+      "title": "Share with GitHub",
+      "description": "When you send the commits on your device, your friends can get that version from GitHub.",
+      "src": "assets/git-send.gif",
+      "captions": [
+        "Only you have the new version B",
+        "Send B to GitHub",
+        "Your friend takes in B"
+      ]
+    },
+    {
+      "category": "Git and GitHub words",
+      "title": "fetch・pull・push",
+      "description": "A fetch gets the other history. A pull gets it and merges it, and a push sends the history on your device.",
+      "src": "assets/git-sync.gif",
+      "captions": [
+        "Fetch gets information on B",
+        "Pull brings B into your branch",
+        "Push the new version C"
+      ]
+    },
+    {
+      "category": "Plus Editor features",
+      "title": "Send to GitHub",
+      "description": "On the Git panel, check the repository and branch you send to, then send the versions that haven't been sent.",
+      "src": "assets/git-publish.gif",
+      "captions": [
+        "Check version B to send",
+        "Check the branch it goes to",
+        "Both branches point to B"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Why is my friend's screen old?",
+      "description": "Even after you send, your friend's branch stays the same. They choose the same branch and take in the new version.",
+      "src": "assets/git-old.gif",
+      "captions": [
+        "GitHub has B, your friend has A",
+        "Fetch finds B",
+        "Pull takes in B"
+      ]
+    }
+  ]
+}

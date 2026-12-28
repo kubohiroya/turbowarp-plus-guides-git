@@ -1,0 +1,177 @@
+# 「Git：離れていても同じ作品を作る」の会話と図の英訳。ja は story/lessons の原文と一致しなければならず、違えばビルドが止まります。
+strings:
+  - ja: Git：離れていても同じ作品を作る
+    en: 'Git: Work on the same project from different places'
+  - ja: 別々の作業コピーと共有リポジトリの関係を説明できます。
+    en: Explain how separate working copies relate to a shared repository.
+  - ja: 機能ガイド：11.2 Gitのリモートリポジトリを開く
+    en: 'Feature guide: 11.2 Open a remote Git repository'
+figures:
+  figures/clone.svg:
+    - ja: 同じ履歴を持つ、別々のコピー
+      en: Separate copies with the same history
+    - ja: 共有リポジトリ
+      en: Shared repository
+    - ja: プラの手元
+      en: Pura's device
+    - ja: モコの手元
+      en: Moko's device
+    - ja: 片方を編集しても、もう片方は自動では変わらない
+      en: Editing one doesn't change the other by itself
+  figures/sim-remote.svg:
+    - ja: 実習　Git で履歴を受け渡す
+      en: 'For real: pass on the history with Git'
+    - ja: プラの手元
+      en: Pura
+    - ja: 共有先
+      en: Remote
+    - ja: モコの手元
+      en: Moko
+    - ja: それぞれの場所に実際の記録が残る
+      en: Real records stay in each place
+    - ja: 練習　一つのブラウザーの中
+      en: 'Practice: inside one browser'
+    - ja: 画面内の変化だけ。外へは送られない
+      en: Only the screen changes. Nothing is sent out
+lines:
+  want:
+    ja: プラの作品をモコも直したい。SB3をメールで送れば履歴も共有できるのかな？
+    en: I want to edit Pura's project, too. If we email the SB3, can we share the history as well?
+  clarify:
+    ja: SB3だけではGitの履歴を一緒に渡せないね。リポジトリのコピーを作るclone（クローン）を使おう。
+    en: An SB3 alone doesn't pass on the Git history. Let's use clone, which makes a copy of the repository.
+  answer:
+    ja: クローンなら、モコも同じ履歴を調べられるの？
+    en: With a clone, can I look at the same history, too?
+  capability:
+    ja: そう。履歴を含む別のローカルリポジトリを作る操作だよ。
+    en: Yes. It makes another local repository, with the history included.
+  feature-0:
+    ja: 仲間と記録をやりとりするために置くリポジトリを共有リポジトリと呼ぶよ。二人が同じ共有リポジトリをクローンすれば、同じBから別々に作業できるよ。
+    en:
+      - 'A repository that you set up to exchange records with your friends is called a shared repository. If we both '
+      - span:
+          text: clone
+          style: keyword
+      - ' the same shared repository, we can each '
+      - span:
+          text: work separately
+          style: keyword
+      - ' from the same B.'
+    figure:
+      alt:
+        ja: 共有リポジトリの履歴AとBを、プラとモコがそれぞれcloneする。二つのコピーは独立し、片方の編集はもう片方に自動では伝わらない。
+        en: Pura and Moko each clone the history A and B from the shared repository. The two copies are independent, and an edit to one doesn't reach the other by itself.
+      caption:
+        ja: 同じ履歴を持つ、別々のコピー
+        en: Separate copies with the same history
+  feature-1:
+    ja: originって誰の名前？
+    en: Origin? Whose name is that?
+  feature-2:
+    ja: originは取得元につける名前の慣例。リモートは手元とは別のリポジトリで、GitHubは共有先の一例だよ。
+    en: By convention, origin is the name for the place you cloned from. A remote is a repository somewhere other than your own copy. GitHub is one example of a shared place.
+  clone-rights:
+    ja: 読める共有先なら、必ず変更も送れる？
+    en: If I can read a remote, can I always send changes to it, too?
+  clone-rights-answer:
+    ja: 読む権限と書く権限は別だよ。取得できても、送信が許可されているとは限らないんだ。
+    en: Permission to read and permission to write are different. Even if you can get it, you aren't always allowed to send to it.
+  how:
+    ja: まずはアカウントなしで、二つのコピーが独立しているか見てみたい！コピーのぼくが代わりに宿題をやってくれたらいいのに……独立してるから無理か。
+    en: First, without an account, I want to see whether the two copies are independent! I wish the copy of me would do my homework… but we're independent, so I guess not.
+  simulator-0:
+    ja: 友達と共有するとき、二人の手元とは別に、履歴を受け渡す場所を用意するよ。それがリモートリポジトリだ。GitHub などに置けるよ。
+    en: When you share with a friend, you set up a place to exchange the history, apart from both of your devices. That's a remote repository. You can put it on GitHub, for example.
+  simulator-1:
+    ja: 一人で練習するときは、友達のパソコンや共有先をどうやって用意するの？
+    en: When I practice alone, how do I get a friend's computer and a remote?
+  simulator-2:
+    ja: 「練習 ↗」を開いてみて。シミュレーターは、一つのブラウザーの中に、共有先とプラとモコの手元をまとめて再現するんだ。「解説」の「練習」で、複製の動きを見てみよう。
+    en: Open "Practice ↗". The simulator acts out the remote, Pura's copy and Moko's copy, all inside one browser. In "Explanation", look at how cloning works under "Practice".
+    figure:
+      alt:
+        ja: 実習では各自の手元と本物の共有先の間で履歴を受け渡す。練習では三つとも一つのブラウザーの中にある。
+        en: For real, the history goes between each person's own copy and a real remote. In the practice, all three are inside one browser.
+      caption:
+        ja: どこまでが練習の画面か、囲みを比べてみよう
+        en: 'Compare the outlines: how much of it is the practice screen?'
+  simulator-3:
+    ja: 共有先から複製して、新しい手元だけを星7個に変えて保存しよう。モコの B を選ぶと、星はいくつかな？
+    en: Clone from the remote, change only the new copy to 7 stars, and save. When you choose Moko's B, how many stars does it have?
+  simulator-4:
+    ja: 6個のままだ！　じゃあ、練習で送信したら、本当の友達にも届く？
+    en: Still 6! So if I send it in the practice, does it reach my real friend?
+  simulator-5:
+    ja: 届かないよ。練習で動くのは図の中だけ。実際に共有するには、本物の Git で記録し、許可された共有先に送る。友達はそこから変更を受け取るんだ。
+    en: No, it doesn't. In the practice, only what's in the diagram moves. To really share, record with real Git and send to a remote you're allowed to use. Your friend gets the changes from there.
+  simulator-6:
+    ja: このあと使う ZIP の shared.git は、同じ端末に置いた本物の共有用リポジトリだよ。ここでの Git 操作はファイルに残るよ。
+    en: shared.git, in the ZIP we'll use next, is a real repository for sharing, kept on the same device. What you do with Git there stays in the files.
+  simulator-7:
+    ja: 一台でも本物の Git を使えるんだね。ブラウザーで手順を試すのとは違うんだ。
+    en: So even with one computer, I can use real Git. That's different from trying the steps in the browser.
+  prepare:
+    ja: Gキーのコードが新しい場所にも届くか見よう。練習ZIPのpura、moko、shared.gitを同じ場所に展開するよ。
+    en: Let's see whether the code for the G key reaches a new place, too. Extract pura, moko and shared.git from the practice ZIP into the same place.
+  locations:
+    ja: puraとmokoは二人の作業場所。shared.gitは受け渡し用で、ここでは編集しないよ。今回は手元の端末で試せるんだ。
+    en: pura and moko are where the two of us work. shared.git is for exchanging changes, so we don't edit it here. This time you can try it all on your own device.
+  practice-0:
+    ja: 外部Gitで展開先へ移動し、git clone shared.git practice-clone で新しいコピーを作る。
+    en: In external Git, go to the folder where you extracted it, and make a new copy with git clone shared.git practice-clone.
+    figure:
+      alt:
+        ja: git clone shared.git practice-clone の出力と、フォルダの一覧。practice-clone が増えている。
+        en: The output of git clone shared.git practice-clone, and a list of the folders. practice-clone has been added.
+      caption:
+        ja: 新しいコピー practice-clone ができた
+        en: There's a new copy, practice-clone
+  enter-copy:
+    ja: 新しくできた practice-clone の中に移ろう。git log の一覧を閉じられないときは q キーを押してね。
+    en: Move into the new practice-clone. If you can't close the list from git log, press the q key.
+  practice-1:
+    ja: practice-cloneで git log と git remote -v を実行し、取得した履歴Bと共有先を確認。
+    en: In practice-clone, I run git log and git remote -v, and check the history up to B and where the remote is.
+    figure:
+      alt:
+        ja: git log には B と A があり、git remote -v には origin と shared.git が出ている。
+        en: git log shows B and A, and git remote -v shows origin and shared.git.
+      caption:
+        ja: 取得した履歴は B まで。共有先の名前は origin
+        en: The history we got goes up to B. The remote is named origin
+  practice-2:
+    ja: pura、moko、practice-cloneの三つのコピーがB（6個・60）を持つことを確かめよう。
+    en: Check that all three copies, pura, moko and practice-clone, have B (6 stars, gap 60).
+  predict-clone:
+    ja: 左の数はどこでも6だね。練習で片方だけ7に変えたら、もう一方はいくつだろう？
+    en: The number on the left is 6 everywhere. If I change just one to 7 in the practice, what will the others be?
+  practice-3:
+    ja: 一方のコピーで編集しても、他のコピーが自動で変わらないことを確かめる。
+    en: I check that editing one copy doesn't change the other copies by itself.
+  practice-4:
+    ja: 利用許可のあるGitHub練習先がある場合は「Git のリモートリポジトリを開く…」も試せるよ。
+    en: If you have a practice repository on GitHub that you're allowed to use, you can also try "Open Remote Git Repository…".
+  question:
+    ja: 'GitHubからSB3をダウンロードすることとcloneすることは同じ？
+
+      答えを考えてから次へ進もう。'
+    en: 'Is downloading an SB3 from GitHub the same as cloning?
+
+      Think of your answer, then go on.'
+  explanation:
+    ja: 違う。cloneはGit履歴とブランチも取得し、別のローカルリポジトリで作業できる。
+    en: No. A clone also gets the Git history and the branches, so you can work in another local repository.
+  caution-0:
+    ja: 勝手に他人の公開設定や書込権限を変更しない。アカウントは年齢条件・学校や家庭のルールを守る。
+    en: Don't change who can see or write to other people's repositories without asking. For accounts, follow the age requirements and the rules of your school and family.
+  caution-1:
+    ja: プラとモコのコピーがそれぞれ独立していることを説明しよう。
+    en: Explain how Pura's copy and Moko's copy are independent of each other.
+  takeaway:
+    ja: '終了時に確かめること：プラ・モコの別々のコピーがBを持つ。
+
+      操作できなかった部分は未実施として記録するね。'
+    en: 'What to check at the end: Pura and Moko each have a separate copy with B.
+
+      I''ll record the parts I couldn''t do as not done.'

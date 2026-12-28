@@ -27,7 +27,7 @@ strings:
   - ja: 仲間に変更を送り、レビューを通して一つの作品にまとめよう。
     en: Send your changes to your friends, and bring them into one project through reviews.
   - ja: "<1>一人で練習可・共同実習にはアカウントが必要</1>\n                <2>図解目次を開く <3>→</3></2>"
-    en: <1>You can practice on your own. You need an account to work together. In Japanese for now.</1> <2>Open the picture index <3>→</3></2>
+    en: <1>You can practice on your own. You need an account to work together.</1> <2>Open the picture index <3>→</3></2>
   - ja: <1>応用編</1> 第16〜25単元
     en: <1>Advanced</1> Units 16–25
   - ja: 紙芝居を共同制作する
@@ -39,7 +39,7 @@ strings:
   - ja: 一人で試せる Git シミュレーター
     en: A Git simulator you can try on your own
   - ja: 初めての保存から仲間との共同制作まで、全25単元をブラウザーで練習できます。GitHub のアカウントも、練習相手もいりません。
-    en: You can practice all 25 units in your browser, from your first save to making something with friends. You don't need a GitHub account or a partner. Units 1–10 are in English. Units 11–25 are in Japanese for now.
+    en: You can practice all 25 units in your browser, from your first save to making something with friends. You don't need a GitHub account or a partner. Units 1–15 are in English. Units 16–25 are in Japanese for now.
   - ja: 共有先も仲間の手元も画面の中で再現します。本物の作品や Git の履歴は変わりません。作品を残したり、仲間に届けたりするときは実際の Git を使いましょう。
     en: The remote and your friends' devices are acted out on the screen. Your real projects and Git history don't change. To keep a project or get it to your friends, use real Git.
   - ja: '<1>第1単元から練習する →</1>
@@ -737,9 +737,325 @@ strings:
   - ja: "<1>GitHubアカウント不要</1>\n                <2>会話の目次を開く <3>→</3></2>"
     en: <1>No GitHub account needed</1> <2>Open the list of conversations <3>→</3></2>
   - ja: "<1>一人で練習可・共同実習にはアカウントが必要</1>\n                <2>会話の目次を開く <3>→</3></2>"
-    en: <1>You can practice on your own. You need an account to work together. In Japanese for now.</1> <2>Open the list of conversations <3>→</3></2>
+    en: <1>You can practice on your own. You need an account to work together.</1> <2>Open the list of conversations <3>→</3></2>
   - ja: "<1>一人で予習してから、班で実習</1>\n                <2>会話の目次を開く <3>→</3></2>"
     en: <1>Prepare on your own, then practice in your group. In Japanese for now.</1> <2>Open the list of conversations <3>→</3></2>
+  - ja: 後編　GitHubで協力する ｜ プラとモコのGit教室
+    en: 'Part 2: Work together on GitHub | Pura and Moko''s Git Course'
+  - ja: <1>プラとモコのGit教室</1>　/　後編
+    en: <1>Pura and Moko's Git Course</1> / Part 2
+  - ja: 実習の準備とGitHubの利用条件
+    en: Getting ready, and what you need to use GitHub
+  - ja: 第11〜15単元。GitHubアカウント作成済みで、許可された練習リポジトリを使えることが実践受講の条件です。
+    en: Units 11–15. To do the practical parts, you need a GitHub account and a practice repository you're allowed to use.
+  - ja: 前編を修了するか同等のGit知識を持ち、本人のGitHubアカウント、利用条件を満たす年齢、認証できる環境、許可された練習リポジトリと必要な権限を準備してください。アカウントなしでは第12単元の送信、第13単元のPR・レビュー、第14単元のマージ、第15単元の実公開を実施できません。模擬演習のみの場合は実技未実施です。
+    en: 'Finish Part 1 or know the same things about Git, and get these ready: your own GitHub account, the age the terms of use ask for, a device where you can sign in, and a practice repository you''re allowed to use, with the permissions you need. Without an account you can''t really do the sending in Unit 12, the PR and review in Unit 13, the merge in Unit 14, or the publishing in Unit 15. If you only do the mock practice, record the practical parts as not done.'
+  - ja: <1>後編の受講条件・実習手順（必読）</1> · <2>前編へ</2>
+    en: <1>What you need for Part 2, and the steps (please read; in Japanese)</1> · <2>To Part 1</2>
+  - ja: 別々の作業コピー
+    en: Separate working copies
+  - ja: 別々の作業コピーの単元を開く
+    en: 'Open the unit: Separate working copies'
+  - ja: 別々の作業コピーの図解：共有先B→プラがclone→モコもclone
+    en: 'Separate working copies: The remote has B → Pura clones → Moko clones, too'
+  - ja: 二人が共有リポジトリから独立した作業コピーを取得します。
+    en: Two people get independent working copies from the shared repository.
+  - ja: 共有先B
+    en: The remote has B
+  - ja: プラがclone
+    en: Pura clones
+  - ja: モコもclone
+    en: Moko clones, too
+  - ja: 単元11をエディターで始める（新しいタブ）
+    en: Start Unit 11 in the editor (new tab)
+  - ja: 単元11の会話と解説を読む
+    en: Read the conversation and explanation of Unit 11
+  - ja: "<1>エディターで始める ↗</1>\n            <2>会話と解説を読む</2>\n            <3>シミュレーターで複製をグラフで試す</3>\n            <4>理解度を確認</4>"
+    en: '<1>Start in the editor ↗</1> <2>Read the conversation and explanation</2> <3>In the simulator: trying a clone on the graph</3> <4>Check what you learned</4>'
+  - ja: GitHub と共有する
+    en: Share with GitHub
+  - ja: GitHub と共有するの単元を開く
+    en: 'Open the unit: Share with GitHub'
+  - ja: GitHub と共有するの図解：手元にだけ新しい版 B→B を GitHub に送信→仲間が B を取り込む
+    en: 'Share with GitHub: Only you have the new version B → Send B to GitHub → Your friend takes in B'
+  - ja: 手元のコミットを送信すると、仲間がその版を GitHub から取得できます。
+    en: When you send the commits on your device, your friends can get that version from GitHub.
+  - ja: 手元にだけ新しい版 B
+    en: Only you have the new version B
+  - ja: B を GitHub に送信
+    en: Send B to GitHub
+  - ja: 仲間が B を取り込む
+    en: Your friend takes in B
+  - ja: 単元12をエディターで始める（新しいタブ）
+    en: Start Unit 12 in the editor (new tab)
+  - ja: 単元12の会話と解説を読む
+    en: Read the conversation and explanation of Unit 12
+  - ja: "<1>エディターで始める ↗</1>\n            <2>会話と解説を読む</2>\n            <3>シミュレーターで送信・取得・取り込みをグラフで試す</3>\n            <4>理解度を確認</4>"
+    en: '<1>Start in the editor ↗</1> <2>Read the conversation and explanation</2> <3>In the simulator: trying push, fetch and merge on the graph</3> <4>Check what you learned</4>'
+  - ja: 変更を提案して相談
+    en: Propose a change and discuss
+  - ja: 変更を提案して相談の単元を開く
+    en: 'Open the unit: Propose a change and discuss'
+  - ja: 変更を提案して相談の図解：作業ブランチ→PRで提案→相手がレビュー
+    en: 'Propose a change and discuss: Work branch → Propose with a PR → The other person reviews'
+  - ja: 取り込みを提案し、相手が差分や動作を確認します。
+    en: You propose taking in a change, and the other person checks the diff and how it runs.
+  - ja: 作業ブランチ
+    en: Work branch
+  - ja: PRで提案
+    en: Propose with a PR
+  - ja: 相手がレビュー
+    en: The other person reviews
+  - ja: 単元13をエディターで始める（新しいタブ）
+    en: Start Unit 13 in the editor (new tab)
+  - ja: 単元13の会話と解説を読む
+    en: Read the conversation and explanation of Unit 13
+  - ja: "<1>エディターで始める ↗</1>\n            <2>会話と解説を読む</2>\n            <3>シミュレーターでPRの作成を試す</3>\n            <4>理解度を確認</4>"
+    en: '<1>Start in the editor ↗</1> <2>Read the conversation and explanation</2> <3>In the simulator: making a PR</3> <4>Check what you learned</4>'
+  - ja: 確認して変更を統合
+    en: Check, then merge
+  - ja: 確認して変更を統合の単元を開く
+    en: 'Open the unit: Check, then merge'
+  - ja: 確認して変更を統合の図解：レビュー完了→必要なCIを確認→マージ・同期
+    en: 'Check, then merge: Review finished → Look at the CI you need → Merge, then sync'
+  - ja: レビューと検査結果を確かめ、統合後の版を取り込みます。
+    en: Look at the review and the check results, then bring in the merged version.
+  - ja: レビュー完了
+    en: Review finished
+  - ja: 必要なCIを確認
+    en: Look at the CI you need
+  - ja: マージ・同期
+    en: Merge, then sync
+  - ja: 単元14をエディターで始める（新しいタブ）
+    en: Start Unit 14 in the editor (new tab)
+  - ja: 単元14の会話と解説を読む
+    en: Read the conversation and explanation of Unit 14
+  - ja: "<1>エディターで始める ↗</1>\n            <2>会話と解説を読む</2>\n            <3>シミュレーターで検査と統合を試す</3>\n            <4>理解度を確認</4>"
+    en: '<1>Start in the editor ↗</1> <2>Read the conversation and explanation</2> <3>In the simulator: checks and merging</3> <4>Check what you learned</4>'
+  - ja: 安全な公開
+    en: Publish safely
+  - ja: 安全な公開の単元を開く
+    en: 'Open the unit: Publish safely'
+  - ja: 安全な公開の図解：対象・権限→履歴と素材を検査→許可時のみ公開
+    en: 'Publish safely: What, and who can see it → Check history and assets → Publish only if allowed'
+  - ja: 送信先、公開範囲、秘密や素材の条件を公開前に確かめます。
+    en: Before you publish, check where it goes, who can see it, and any secrets or terms for assets.
+  - ja: 対象・権限
+    en: What, and who can see it
+  - ja: 履歴と素材を検査
+    en: Check history and assets
+  - ja: 許可時のみ公開
+    en: Publish only if allowed
+  - ja: 単元15をエディターで始める（新しいタブ）
+    en: Start Unit 15 in the editor (new tab)
+  - ja: 単元15の会話と解説を読む
+    en: Read the conversation and explanation of Unit 15
+  - ja: "<1>エディターで始める ↗</1>\n            <2>会話と解説を読む</2>\n            <3>シミュレーターで公開前の点検を試す</3>\n            <4>理解度を確認</4>"
+    en: '<1>Start in the editor ↗</1> <2>Read the conversation and explanation</2> <3>In the simulator: checking before you publish</3> <4>Check what you learned</4>'
+  - ja: remoteとorigin
+    en: remote and origin
+  - ja: remoteとoriginの単元を開く
+    en: 'Open the unit: remote and origin'
+  - ja: remoteとoriginの図解：共有先URL→originと命名→別の手元の履歴
+    en: 'remote and origin: URL of the remote → Name it origin → A separate history on your device'
+  - ja: originは共有先を表すリモート名の慣例です。
+    en: By convention, origin is the name of the remote you share through.
+  - ja: 共有先URL
+    en: URL of the remote
+  - ja: originと命名
+    en: Name it origin
+  - ja: 別の手元の履歴
+    en: A separate history on your device
+  - ja: fetch・pull・pushの単元を開く
+    en: 'Open the unit: fetch, pull and push'
+  - ja: fetch・pull・pushの図解：fetch で B の情報を取得→pull で B を手元のブランチへ→新しい版 C を push
+    en: 'fetch, pull and push: Fetch gets information on B → Pull brings B into your branch → Push the new version C'
+  - ja: fetch は相手の履歴を取得。pull は取得して統合、push は手元の履歴を送信します。
+    en: A fetch gets the other history. A pull gets it and merges it, and a push sends the history on your device.
+  - ja: fetch で B の情報を取得
+    en: Fetch gets information on B
+  - ja: pull で B を手元のブランチへ
+    en: Pull brings B into your branch
+  - ja: 新しい版 C を push
+    en: Push the new version C
+  - ja: Issue・PR・base/headの単元を開く
+    en: 'Open the unit: Issues, PRs, base and head'
+  - ja: Issue・PR・base/headの図解：Issueで課題→headからbaseへ→差分をレビュー
+    en: 'Issues, PRs, base and head: An issue for the task → From head into base → Review the diff'
+  - ja: PRでは提案元と取り込み先を区別して確認します。
+    en: In a PR, tell the branch the change comes from apart from the branch it goes into.
+  - ja: Issueで課題
+    en: An issue for the task
+  - ja: headからbaseへ
+    en: From head into base
+  - ja: 差分をレビュー
+    en: Review the diff
+  - ja: スカッシュマージ
+    en: Squash merge
+  - ja: スカッシュマージの単元を開く
+    en: 'Open the unit: Squash merge'
+  - ja: スカッシュマージの図解：作業に複数記録→変更をまとめる→mainに新しい記録
+    en: 'Squash merge: Several records in the work → Put the changes together → A new record on main'
+  - ja: スカッシュでは変更を一つの新しいコミットにまとめます。
+    en: A squash puts the changes together into one new commit.
+  - ja: 作業に複数記録
+    en: Several records in the work
+  - ja: 変更をまとめる
+    en: Put the changes together
+  - ja: mainに新しい記録
+    en: A new record on main
+  - ja: 追跡とgitignore
+    en: Tracking and .gitignore
+  - ja: 追跡とgitignoreの単元を開く
+    en: 'Open the unit: Tracking and .gitignore'
+  - ja: 追跡とgitignoreの図解：未追跡メモ→ignoreで除外→既追跡は残る
+    en: 'Tracking and .gitignore: Memo, not tracked → Leave it out with ignore → Tracked files stay'
+  - ja: gitignoreだけでは既追跡ファイルや過去の記録は消えません。
+    en: .gitignore alone doesn't remove files that are already tracked, or earlier records.
+  - ja: 未追跡メモ
+    en: Memo, not tracked
+  - ja: ignoreで除外
+    en: Leave it out with ignore
+  - ja: 既追跡は残る
+    en: Tracked files stay
+  - ja: リモートを開く
+    en: Open a remote
+  - ja: リモートを開くの単元を開く
+    en: 'Open the unit: Open a remote'
+  - ja: リモートを開くの図解：練習用URL→保存先を選択→履歴と作品を確認
+    en: 'Open a remote: Practice URL → Choose where to save → Check history and project'
+  - ja: 接続可能な環境で練習用リポジトリを開きます。
+    en: In an environment that can connect, open the practice repository.
+  - ja: 練習用URL
+    en: Practice URL
+  - ja: 保存先を選択
+    en: Choose where to save
+  - ja: 履歴と作品を確認
+    en: Check history and project
+  - ja: GitHub へ送る
+    en: Send to GitHub
+  - ja: GitHub へ送るの単元を開く
+    en: 'Open the unit: Send to GitHub'
+  - ja: GitHub へ送るの図解：送信する版 B を確認→送り先のブランチを確認→両方のブランチが B を指す
+    en: 'Send to GitHub: Check version B to send → Check the branch it goes to → Both branches point to B'
+  - ja: Git パネルで送信先のリポジトリとブランチを確かめ、未送信の版を送ります。
+    en: On the Git panel, check the repository and branch you send to, then send the versions that haven't been sent.
+  - ja: 送信する版 B を確認
+    en: Check version B to send
+  - ja: 送り先のブランチを確認
+    en: Check the branch it goes to
+  - ja: 両方のブランチが B を指す
+    en: Both branches point to B
+  - ja: PRの変更を読む
+    en: Read a PR's changes
+  - ja: PRの変更を読むの単元を開く
+    en: 'Open the unit: Read a PR''s changes'
+  - ja: PRの変更を読むの図解：ブロックの差分→素材と実行結果→コメント・再確認
+    en: 'Read a PR''s changes: Block diffs → Assets and results → Comment and check again'
+  - ja: コードだけでなく素材・動作も確認してコメントします。
+    en: Check the assets and how it runs as well as the code, then comment.
+  - ja: 素材と実行結果
+    en: Assets and results
+  - ja: コメント・再確認
+    en: Comment and check again
+  - ja: マージ後の再読込
+    en: Load again after a merge
+  - ja: マージ後の再読込の単元を開く
+    en: 'Open the unit: Load again after a merge'
+  - ja: マージ後の再読込の図解：GitHub main更新→手元mainをpull→作品を再読込
+    en: 'Load again after a merge: main on GitHub updated → Pull into your main → Load the project again'
+  - ja: 統合後は手元を同期して、作品を読み直します。
+    en: After the merge, sync your device and load the project again.
+  - ja: GitHub main更新
+    en: main on GitHub updated
+  - ja: 手元mainをpull
+    en: Pull into your main
+  - ja: 作品を再読込
+    en: Load the project again
+  - ja: 公開前に確認
+    en: Check before publishing
+  - ja: 公開前に確認の単元を開く
+    en: 'Open the unit: Check before publishing'
+  - ja: 公開前に確認の図解：送信先と作者→秘密・素材・履歴→接続と公開を判断
+    en: 'Check before publishing: Remote and author → Secrets, assets, history → Decide to connect or publish'
+  - ja: 作者と接続先、共有する内容を確認して判断します。
+    en: Check the author, where you connect to and what you share, then decide.
+  - ja: 送信先と作者
+    en: Remote and author
+  - ja: 秘密・素材・履歴
+    en: Secrets, assets, history
+  - ja: 接続と公開を判断
+    en: Decide to connect or publish
+  - ja: SB3取得とclone
+    en: Getting an SB3, and cloning
+  - ja: SB3取得とcloneの単元を開く
+    en: 'Open the unit: Getting an SB3, and cloning'
+  - ja: SB3取得とcloneの図解：SB3だけ取得→cloneは履歴も→別々に作業できる
+    en: 'Getting an SB3, and cloning: Get only the SB3 → A clone has the history, too → You can work separately'
+  - ja: cloneでは作品の履歴も取得できます。
+    en: A clone also gets the project's history.
+  - ja: SB3だけ取得
+    en: Get only the SB3
+  - ja: cloneは履歴も
+    en: A clone has the history, too
+  - ja: 別々に作業できる
+    en: You can work separately
+  - ja: 仲間の画面が古いのはなぜ？
+    en: Why is my friend's screen old?
+  - ja: 仲間の画面が古いのはなぜ？の単元を開く
+    en: 'Open the unit: Why is my friend''s screen old?'
+  - ja: 仲間の画面が古いのはなぜ？の図解：GitHub は B、仲間は A→fetch で B を見つける→pull で B を取り込む
+    en: Why is my friend's screen old? GitHub has B, your friend has A → Fetch finds B → Pull takes in B
+  - ja: 送信後も仲間の手元のブランチはそのままです。同じブランチを選び、新しい版を取り込みます。
+    en: Even after you send, your friend's branch stays the same. They choose the same branch and take in the new version.
+  - ja: GitHub は B、仲間は A
+    en: GitHub has B, your friend has A
+  - ja: fetch で B を見つける
+    en: Fetch finds B
+  - ja: pull で B を取り込む
+    en: Pull takes in B
+  - ja: AIの変更もレビュー？
+    en: Review AI's changes, too?
+  - ja: AIの変更もレビュー？の単元を開く
+    en: 'Open the unit: Review AI''s changes, too?'
+  - ja: AIの変更もレビュー？の図解：AIが変更→意図と差分を読む→動作を確認
+    en: Review AI's changes, too? AI makes a change → Read the purpose and the diff → Check how it runs
+  - ja: AIが作成した変更も人が確認します。
+    en: People check the changes that AI made, too.
+  - ja: AIが変更
+    en: AI makes a change
+  - ja: 意図と差分を読む
+    en: Read the purpose and the diff
+  - ja: 動作を確認
+    en: Check how it runs
+  - ja: マージ済みなのに古い？
+    en: Merged, but still old?
+  - ja: マージ済みなのに古い？の単元を開く
+    en: 'Open the unit: Merged, but still old?'
+  - ja: マージ済みなのに古い？の図解：共有先は新しい→手元は古い→同期・実行確認
+    en: Merged, but still old? The remote is new → Your device is old → Sync, then run to check
+  - ja: 共有先と手元、表示中の版は別々の状態です。
+    en: The remote, your device and the version you're viewing are separate states.
+  - ja: 共有先は新しい
+    en: The remote is new
+  - ja: 手元は古い
+    en: Your device is old
+  - ja: 同期・実行確認
+    en: Sync, then run to check
+  - ja: 秘密を消したら安全？
+    en: Is it safe once I delete a secret?
+  - ja: 秘密を消したら安全？の単元を開く
+    en: 'Open the unit: Is it safe once I delete a secret?'
+  - ja: 秘密を消したら安全？の図解：履歴に秘密→今のファイルを削除→履歴には残る
+    en: Is it safe once I delete a secret? A secret in the history → Delete the current file → It stays in the history
+  - ja: 現在のファイルを消しても過去の秘密は残ります。
+    en: Even if you delete the current file, the old secret stays.
+  - ja: 履歴に秘密
+    en: A secret in the history
+  - ja: 今のファイルを削除
+    en: Delete the current file
+  - ja: 履歴には残る
+    en: It stays in the history
   - ja: 前編　Gitで履歴を残す ｜ 会話と解説 ｜ プラとモコのGit教室
     en: 'Part 1: Keep a history with Git | Conversations and explanations | Pura and Moko''s Git Course'
   - ja: <1>プラとモコのGit教室</1>　/　前編の会話と解説
@@ -892,3 +1208,75 @@ strings:
     en: Resolved with the 7 stars you agreed on, or stopped safely.
   - ja: シミュレーターで競合解消をグラフで試す
     en: 'In the simulator: resolving a conflict in a graph'
+  - ja: 後編　GitHubで協力する ｜ 会話と解説 ｜ プラとモコのGit教室
+    en: 'Part 2: Work together on GitHub | Conversations and explanations | Pura and Moko''s Git Course'
+  - ja: <1>プラとモコのGit教室</1>　/　後編の会話と解説
+    en: <1>Pura and Moko's Git Course</1> / Conversations and explanations for Part 2
+  - ja: <1><2>11</2> 離れていても同じ作品を作る</1><3><4>12</4> 仲間に変更を届けよう</3><5><6>13</6> 変更を提案して相談しよう</5><7><8>14</8> 完成した変更を取り込もう</7><9><10>15</10> 作品を安全に公開しよう</9>
+    en: <1><2>11</2> Work on the same project from different places</1> <3><4>12</4> Get your changes to your friends</3> <5><6>13</6> Propose a change and talk it over</5> <7><8>14</8> Take in the finished change</7> <9><10>15</10> Publish your project safely</9>
+  - ja: 11　Git：離れていても同じ作品を作る
+    en: '11. Git: Work on the same project from different places'
+  - ja: 別々の作業コピーと共有リポジトリの関係を説明できます。
+    en: Explain how separate working copies relate to a shared repository.
+  - ja: Git：離れていても同じ作品を作るを開いて始める
+    en: 'Open Git: Work on the same project from different places'
+  - ja: 練習共有側main=B=6/60
+    en: The practice remote has main = B = 6/60
+  - ja: プラ・モコの別々のコピーがBを持つ。
+    en: Pura and Moko each have a separate copy with B.
+  - ja: シミュレーターで複製をグラフで試す
+    en: 'In the simulator: trying a clone on the graph'
+  - ja: 12　Git：仲間に変更を届けよう
+    en: '12. Git: Get your changes to your friends'
+  - ja: fetch・pull・pushの違いと、手元と共有先の状態を見分けられます。
+    en: Tell fetch, pull and push apart, and see the difference between your own copy and the remote.
+  - ja: Git：仲間に変更を届けようを開いて始める
+    en: 'Open Git: Get your changes to your friends'
+  - ja: 二つの別コピーと練習共有先、同じコミットB
+    en: Two separate copies and the practice remote, with the same commit B
+  - ja: 送信・取得・取り込み後の版を各コピーで確認。
+    en: Check the version in each copy after sending, fetching and taking in.
+  - ja: シミュレーターで送信・取得・取り込みをグラフで試す
+    en: 'In the simulator: trying push, fetch and merge on the graph'
+  - ja: 13　Git：変更を提案して相談しよう
+    en: '13. Git: Propose a change and talk it over'
+  - ja: PRの目的、差分、素材と動作を確認し、根拠のあるレビューができます。
+    en: Check a PR's purpose, diff, assets and behavior, and write a review with reasons.
+  - ja: Git：変更を提案して相談しようを開いて始める
+    en: 'Open Git: Propose a change and talk it over'
+  - ja: 20分
+    en: 20 min
+  - ja: main=B、作業ブランチを練習先に送信済み
+    en: main = B, and the work branch has been sent to the practice remote
+  - ja: レビューコメントと修正・再レビューの記録。
+    en: A record of the review comments, the fix and the second review.
+  - ja: シミュレーターでPRの作成を試す
+    en: 'In the simulator: making a PR'
+  - ja: 模擬PRとレビューの練習を開く
+    en: Open the mock PR and review practice
+  - ja: 14　Git：完成した変更を取り込もう
+    en: '14. Git: Take in the finished change'
+  - ja: レビュー・検査を確認してから統合し、手元に反映した版を検証できます。
+    en: Check the review and the tests before merging, then check the version you brought to your own device.
+  - ja: Git：完成した変更を取り込もうを開いて始める
+    en: 'Open Git: Take in the finished change'
+  - ja: 18分
+    en: 18 min
+  - ja: レビュー済みの練習PRとmain、成功・失敗・検査なしの例
+    en: A reviewed practice PR and main, with examples of passed, failed and missing checks
+  - ja: マージ済み、両コピーのmainと作品が一致。
+    en: It's merged, and main and the project match in both copies.
+  - ja: シミュレーターで検査と統合を試す
+    en: 'In the simulator: checks and merging'
+  - ja: 15　Git：作品を安全に公開しよう
+    en: '15. Git: Publish your project safely'
+  - ja: 共有先・権限・追跡対象・秘密・素材のライセンスを確認できます。
+    en: Check the remote, permissions, tracked files, secrets and asset licenses.
+  - ja: Git：作品を安全に公開しようを開いて始める
+    en: 'Open Git: Publish your project safely'
+  - ja: 許可された練習コピー、ダミー秘密・未追跡メモ・素材
+    en: A practice copy you're allowed to use, a dummy secret, an untracked memo and assets
+  - ja: 公開可否を理由付きで判断。実公開は任意。
+    en: Decide whether to publish, with reasons. Really publishing is optional.
+  - ja: シミュレーターで公開前の点検を試す
+    en: 'In the simulator: checking before you publish'
