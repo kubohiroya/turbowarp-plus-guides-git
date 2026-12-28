@@ -1,0 +1,100 @@
+# 一人で行うレビューの練習の英訳。タグは <1>…</1> の番号、値は {0} の印で表す。訳が足りないときと、使わなくなったときはビルドが止まります。
+strings:
+  - ja: 一人で試す Issue・PR・レビュー｜プラとモコのGit講座
+    en: Try issues, PRs and reviews alone | Pura and Moko's Git Course
+  - ja: 応用編　第20〜22単元　｜　一人で試す紙上演習
+    en: Advanced, Units 20–22 | An exercise on paper to try alone
+  - ja: 玉手箱の結末を、二つの役で見直そう
+    en: Look again at the ending of the tamatebako story in two roles
+  - ja: 作者として「何を変えたいか」を書いたあと、確認役になって、絵とせりふが合っているかを調べます。
+    en: First, as the author, you write what you want to change. Then you become the reviewer, and check whether the pictures and the lines match.
+  - ja: アカウントは不要です。下の番号や上演結果は練習用の例です。GitHubへの投稿も、入力の保存もありません。名前や秘密の情報は書かず、残したい答えは紙に控えてください。
+    en: You don't need an account. The numbers and performance results below are examples for practice. Nothing is posted to GitHub, and what you type isn't saved. Don't write names or secret information. Write the answers you want to keep on paper.
+  - ja: 応用編の準備に戻る
+    en: Back to getting ready for the Advanced part
+  - ja: ひとりで試す　結末を再生し、指摘・修正・再確認を体験する
+    en: 'Try it alone: play the ending, and experience a comment, a fix and a second check'
+  - ja: ① 作者になって、約束を書こう
+    en: ① Be the author, and write the promise
+  - ja: 竜宮城で乙姫は「箱を開けないで」と頼みました。今の結末では浦島が箱を開けてしまいます。約束を守る結末に変えたいとき、友達にはどんな場面を確かめてもらいますか。
+    en: At Dragon Castle, the Princess asked Urashima not to open the box. In the ending now, Urashima opens it. If you want an ending where the promise is kept, which scenes do you ask a friend to check?
+  - ja: '<1>Issue（イシュー）</1>は、これから取り組むことを相談する場所です。まず、できあがりを見て確かめられる言葉で書いてみましょう。記入例の #1 は、この相談を見つけるための番号です。'
+    en: 'An <1>issue</1> is where you talk over what you''re going to work on. First, write it in words that people can check by looking at the result. #1 in the example is a number for finding this issue.'
+  - ja: 浜辺で何と言う？　箱はどう見える？
+    en: What does Urashima say on the beach? How does the box look?
+  - ja: Issue の記入例を見る
+    en: See an example issue
+  - ja: '#1　浦島が約束を守る結末にする'
+    en: '#1 An ending where Urashima keeps the promise'
+  - ja: 今は箱を開けてしまう。乙姫の言葉を思い出して、開けずに持ち帰る話にしたい。
+    en: Now the box gets opened. I want a story where Urashima remembers what the Princess said, and takes it home without opening it.
+  - ja: 脚本担当が最後の二言を直したあと、美術担当が最後の衣装を直す。演出担当は、緑の旗から上演して次の三つを確認する。
+    en: After the script person fixes the last two lines, the art person fixes the last costume. The director performs it from the green flag and checks these three things.
+  - ja: 竜宮城で乙姫の約束が分かる。
+    en: You can tell what the Princess asks for at Dragon Castle.
+  - ja: 浜辺で浦島が「このまま持って帰ろう。」と言う。
+    en: On the beach, Urashima says "I'll take it home just as it is."
+  - ja: 箱は閉じたままで、煙が出ない。
+    en: The box stays closed, and there's no smoke.
+  - ja: 第20単元に戻る
+    en: Back to Unit 20
+  - ja: ② 作者として、変更を見せよう
+    en: ② As the author, show your change
+  - ja: 元の版を残したまま、結末を試すための枝（ブランチ）を作りました。次は <1>PR（プルリクエスト）</1> に変更点を書いて、元の版に取り込んでよいかを相談します。
+    en: You kept the original version, and made a branch to try the ending. Next, write the changes in a <1>PR (pull request)</1>, and talk over whether they can be merged into the original version.
+  - ja: <1>提案元</1>（head）<2/><3>ending-keep</3><4/>結末を試す枝
+    en: <1>From</1> (head)<2/><3>ending-keep</3><4/>The branch for trying the ending
+  - ja: から
+    en: →
+  - ja: <1>取り込み先</1>（base）<2/><3>main</3><4/>班の元の版
+    en: <1>Into</1> (base)<2/><3>main</3><4/>The group's original version
+  - ja: へ
+    en: to merge
+  - ja: 最初の提案では、最後のせりふだけが変わりました。まだ足りないところも伝えましょう。
+    en: In the first proposal, only the last lines changed. Tell people what's still missing, too.
+  - ja: どこを変えた？　どうやって確かめてほしい？
+    en: What did you change? How do you want people to check it?
+  - ja: PR の記入例を見る
+    en: See an example PR
+  - ja: 浜辺で約束を思い出すせりふに変更
+    en: Change the lines on the beach so that Urashima remembers the promise
+  - ja: '関連する相談は #1 です。浜辺の最後の二言を「中が気になるけど、約束したんだ。」「このまま持って帰ろう。」に変えました。衣装はまだ確認中です。'
+    en: 'The related issue is #1. I changed the last two lines on the beach to "I want to look inside but I promised." and "I''ll take it home just as it is." I''m still checking the costume.'
+  - ja: <1>ending-keep</1> を開き、緑の旗から最後まで上演してください。竜宮城での約束と浜辺の一言を聞き、最後の箱と煙を見てください。
+    en: Please open <1>ending-keep</1> and perform it from the green flag to the end. Listen to the promise at Dragon Castle and the lines on the beach, and look at the box and the smoke at the end.
+  - ja: 第21単元に戻る
+    en: Back to Unit 21
+  - ja: ③ 確認役に交代し、上演を見比べよう
+    en: ③ Switch to the reviewer, and compare the performances
+  - ja: 変更されたファイルの一覧（Files changed）を見ると、せりふは変わり、最後の衣装は元のままです。下の二つの結末では、どこが同じでしょうか。
+    en: In the list of changed files (Files changed), the lines have changed, and the last costume is as it was. What's the same in the two endings below?
+  - ja: <1>元の版</1><2></2>「しまった！　開けちゃった！」<3/>箱が開き、煙が出る。
+    en: <1>Original version</1><2></2>"Oh no! I opened it!"<3/>The box opens, and smoke comes out.
+  - ja: <1>最初の提案</1><2></2>「このまま持って帰ろう。」<3/>箱が開き、煙が出る。
+    en: <1>First proposal</1><2></2>"I'll take it home just as it is."<3/>The box opens, and smoke comes out.
+  - ja: 相談した条件を満たしているかな？
+    en: Does it meet the conditions you talked over?
+  - ja: 取り込んでよい
+    en: OK to merge
+  - ja: 直してほしい
+    en: Please fix it
+  - ja: せりふは合っていますね。もう一度、最後の箱と煙を見て、三つ目の条件と比べましょう。
+    en: The lines are right. Look once more at the box and the smoke at the end, and compare them with the third condition.
+  - ja: そのとおり。せりふと絵が食い違っています。作者に、どの場面で何が見えたかを伝えましょう。
+    en: That's right. The lines and the picture don't match. Tell the author what you saw, and in which scene.
+  - ja: 確認役から作者へ、見えたことと直してほしいことを書こう。
+    en: As the reviewer, write to the author what you saw and what you'd like fixed.
+  - ja: レビューの記入例と、直したあとの結末を見る
+    en: See an example review, and the ending after the fix
+  - ja: <1>確認役</1>　浜辺の最後の言葉は約束どおりでした。ただ、箱が開いて煙が出ます。最後の衣装を閉じた箱に変えて、煙が出ないようにしてください。
+    en: '<1>Reviewer</1>: The last line on the beach keeps the promise. But the box opens, and smoke comes out. Please change the last costume to the closed box, so that there''s no smoke.'
+  - ja: <1>作者</1>　最後の衣装を <2>Urashima-box-1</2> に直し、同じ <3>ending-keep</3> に送りました。新しい版でもう一度お願いします。
+    en: '<1>Author</1>: I changed the last costume to <2>Urashima-box-1</2> and pushed it to the same <3>ending-keep</3>. Please check the new version.'
+  - ja: <1>修正した提案</1><2></2>「このまま持って帰ろう。」<3/>箱は閉じたまま。煙も出ない。
+    en: <1>Fixed proposal</1><2></2>"I'll take it home just as it is."<3/>The box stays closed. There's no smoke, either.
+  - ja: <1>確認役</1>　最新の変更を選び、緑の旗から上演しました。竜宮城で約束が聞こえ、浜辺の言葉も合い、箱は閉じたままでした。三つとも確認できました。
+    en: '<1>Reviewer</1>: I chose the latest change and performed it from the green flag. I heard the promise at Dragon Castle, the lines on the beach were right, and the box stayed closed. I checked all three.'
+  - ja: ここまでで紙上演習はおしまい。実習で取り込む前には、第23単元のために元の <1>main</1> のコミットID（その版を見分ける番号）を控えましょう。
+    en: That's the end of the exercise on paper. Before you merge in the real practice, write down the commit ID of the original <1>main</1> (the number that tells that version apart), for Unit 23.
+  - ja: <1>第22単元に戻る</1> · <2>確認票に「紙上演習」と記録する</2>
+    en: <1>Back to Unit 22</1> · <2>Record "exercise on paper" on the checklist</2>

@@ -1,0 +1,101 @@
+# 「Git：友達の作品を見てみよう」の会話と図の英訳。ja は story/lessons の原文と一致しなければならず、違えばビルドが止まります。
+strings:
+  - ja: Git：友達の作品を見てみよう
+    en: 'Git: Look at a friend''s project'
+  - ja: 変更案を送り、上演結果を根拠に直してほしい箇所を伝えます。
+    en: Send a proposed change, and use the performance to explain what you'd like fixed.
+figures:
+  figures/story-review.svg:
+    - ja: 修正が必要な例
+      en: Needs a fix
+    - ja: 持ち帰るのに煙が出る
+      en: Taken home, but it smokes
+    - ja: 修正後の例
+      en: After the fix
+    - ja: 箱を閉じたまま帰る
+      en: Takes the closed box home
+    - ja: 1 試作を送信
+      en: 1 Send the trial
+    - ja: 2 本編宛てに提案
+      en: 2 Propose it to main
+    - ja: 3 相手が取得
+      en: 3 Your friend fetches
+lines:
+  want:
+    ja: 差分を見たよ。「このまま持って帰ろう。」って、いいね！
+    en: I looked at the diff. "I'll take it home just as it is." I like it!
+  clarify:
+    ja: ありがとう。新しいほうを上演してくれた？
+    en: Thanks. Did you perform the new one?
+  answer:
+    ja: あれ、箱のふたが開いちゃってるよ！
+    en: Oh, the lid of the box is open!
+  capability:
+    ja: PRをレビューするときは、提案した側の版を開いて、動きと文章を一緒に確かめよう。
+    en:
+      - 'When you '
+      - span:
+          text: review
+          style: keyword
+      - ' a PR, open the version on the side that proposes it, and check the movement and the words together.'
+    figure:
+      alt:
+        ja: 修正前は持ち帰ると言っても煙が出る。修正後は箱を閉じたまま帰る。 試作を送信 → 本編宛てに提案 → 相手が取得
+        en: Before the fix, Urashima talks about taking the box home, but smoke comes out. After the fix, the box stays closed. Send the trial → propose it to main → the other person gets it
+      caption:
+        ja: 同じせりふでも絵を確かめる
+        en: Check the picture even when the line is the same
+  feature-0:
+    ja: 「浜辺で、持ち帰ると言う直前に箱が開きます」なら分かる？
+    en: '"On the beach, the box opens just before Urashima talks about taking it home." Is that clear?'
+  feature-1:
+    ja: うん。期待した姿も教えてくれると、どの絵に直せばよいか分かるよ。
+    en: Yes. If you also tell me what you expected, I know which picture to change it to.
+  look-closely:
+    ja: 「持って帰ろう」と聞こえても、絵で箱が開いていたらどうかな。確認役は、せりふの後まで見届けよう。
+    en: You hear "take it home", but what if the box is open in the picture? The reviewer watches until after the last line.
+  how:
+    ja: 「閉じた箱を持つ姿にして、最後まで見直してほしい」と添えるね。
+    en: I'll add, "Please show Urashima holding the closed box, and watch it again to the end."
+  diagram-pause:
+    ja: 「解説」の動く図で、提案が相手に届くまでを追ってみよう。
+    en: In the moving picture in "Explanation", follow the proposal until it reaches the other person.
+  prepare:
+    ja: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。
+    en: First, click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.
+  preview-result:
+    ja: 受け取る人の手順を見て。修正を知らせてもらったら新しい版を受け取り直すよ。
+    en: Look at the steps for the person who receives it. When you hear that it's fixed, get the new version again.
+  ready:
+    ja: ここからは班の実習だね。ending-keep を共有した。途中参加なら班の提案版と元の版を用意する。
+    en: Now it's time to practice with the group. We've shared ending-keep. If you're joining here, get the group's proposed version and the original version ready.
+  practice-0:
+    ja: 取り込み先 main、提案元 ending-keep でPRを開こう。Issue番号、見てほしい場面、再生手順を書こう。
+    en: Open a PR from ending-keep into main. Write the issue's number, the scene you want people to look at, and the steps to play it.
+  practice-1:
+    ja: 確認役は Files changed と提案版の上演を比べよう。最後の衣装、最後の一言、竜宮城の場面を点検しよう。
+    en: The reviewer compares Files changed with a performance of the proposed version. Check the last costume, the last line and the Dragon Castle scene.
+  compare-result:
+    ja: 最後のせりふは合っているよ。箱が開いたままだから、閉じた衣装に変えて、って伝えられるね。
+    en: The last line is right. I can say, "The box is still open, so please change it to the closed costume."
+  practice-2:
+    ja: 作者は指摘への対応を同じブランチに送り、確認役は新しいコミットで再上演しよう。第23単元用に統合前のIDを控えよう。
+    en: The author sends the fix to the same branch, and the reviewer performs it again from the new commit. Write down the ID before the merge, for Unit 23.
+  check:
+    ja: 記録に残すことを確かめるね。提案、上演に基づく意見、修正、再確認の記録がそろった。
+    en: Let me make sure what to record. We have the proposal, comments based on the performance, the fix and the second check.
+  question:
+    ja: 「よかった！」に何を加えると、次の編集に役立つ？　自分の答えを考えてから進もう。
+    en: What could you add to "It was good!" so that it helps with the next edit? Think of your answer, then go on.
+  explanation:
+    ja: 「浜辺で煙は出なかった。最後の言葉は読めたけれど、その前の迷う一言が短かった」と、見た場所と改善案を伝える。
+    en: 'Say where you looked and what could be better: "No smoke came out on the beach. I could read the last line, but the hesitating line before it was too short."'
+  recovery:
+    ja: 差分が空なら比較方向と送信済みコミットを確認しよう。相手の作業中のコピーを直接上書きしない。
+    en: If the diff is empty, check which way you're comparing and which commits you've sent. Never write over the copy the other person is working on.
+  reflection:
+    ja: 実際にできた操作と、見本で考えたことは分けて書くね。
+    en: I'll write what I could really do apart from what I worked out from the sample.
+  caution:
+    ja: 修正は提案と同じブランチに追加するよ。提案した版のIDが更新されたら、もう一度受け取って確かめよう。
+    en: Add fixes to the same branch as the proposal. When the ID of the proposed version changes, get it again and check it.

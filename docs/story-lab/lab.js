@@ -41,7 +41,7 @@
         a.href = item.source;
         a.textContent = name;
         const row = document.createElement('div');
-        row.append(a,'　'+item.license+' ／ '+item.changes);
+        row.append(a,`　${item.license} ／ ${item.changes}`);
         el('credits').append(row);
     }
     el('credits').prepend(storyFixture.author);
@@ -89,8 +89,8 @@
         if (mode === 'review') {
             report.push('模擬レビュー（共同実習は未判定）', ...Array.from(el('progress').children, li => li.textContent));
         } else {
-            if (mode === 'media') report.push('比較画面　'+stage.value+' ／ '+sound.value);
-            report.push('作品の確認　'+(el('result').textContent || '未確認'));
+            if (mode === 'media') report.push(`比較画面　${stage.value} ／ ${sound.value}`);
+            report.push(`作品の確認　${el('result').textContent || '未確認'}`);
         }
         const a = document.createElement('a');
         a.href = URL.createObjectURL(new Blob([report.join('\n')],{type:'text/plain;charset=utf-8'}));

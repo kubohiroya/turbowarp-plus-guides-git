@@ -1,4 +1,4 @@
-# 講座名と、第1〜15単元の会話に出てくる用語の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+# 講座名と、全25単元の会話に出てくる用語の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
 title:
   ja: プラとモコのGit講座
   en: Pura and Moko's Git Course
@@ -391,3 +391,31 @@ terms:
     definition:
       ja: 完成した版などのコミットに付ける名前。
       en: A name you give to a commit, such as a finished version.
+  story-template:
+    term:
+      ja: テンプレート
+      en: template
+    definition:
+      ja: 新しい作品の出発点にするファイルや設定のひな形。
+      en: A starting set of files and settings for a new project.
+  yaml:
+    term:
+      ja: YAML
+      en: YAML
+    definition:
+      ja: 行頭の空白などで項目のまとまりを表す、データの書き方。
+      en: A way to write data, where spaces at the start of lines show which items belong together.
+  github-actions:
+    term:
+      ja: GitHub Actions
+      en: GitHub Actions
+    definition:
+      ja: GitHub上で変更の検査や作品の生成など、決めた作業を自動で実行する仕組み。
+      en: A way on GitHub to run fixed jobs automatically, such as checking changes or making the project file.
+  github-pages:
+    term:
+      ja: GitHub Pages
+      en: GitHub Pages
+    definition:
+      ja: リポジトリの内容やそこから作ったウェブページを配信する仕組み。
+      en: A way to publish what's in a repository, or web pages made from it.

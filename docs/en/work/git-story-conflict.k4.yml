@@ -1,0 +1,344 @@
+# Git: We both changed the same line!
+# Generated from the Japanese source story/lessons/git-story-conflict.k4.yml and story/locales/en/git-story-conflict.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: "Git: We both changed the same line!"
+  summary: Read two changes made to the same line, and turn them into one that keeps both ideas.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Try it
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: I changed what the Princess says, and you changed the same place, Pura?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: I wanted to make the promise clear. What about you, Moko?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: I wanted to put in the name of the box. Does one of us have to give up?
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text:
+          - "When it stops with a "
+          - span:
+              text: conflict
+              style: keyword
+          - ", put the line before the change next to our two ideas."
+        waitFor: advance
+        figure:
+          asset: figure_git_story_conflict
+          caption: Two ideas for the same line
+          alt: "\"Don't open it\" in idea A is about what to do, and \"Don't forget\" in idea B is about the promise. The same line → two changes → the merge stops"
+    - Moko.say:
+        styles:
+          - moko
+        anchor: feature-0
+        text: We could put "promise" and "tamatebako" together in one.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-1
+        text: Yes. Remove the markers and leave just one line, and check where the spaces and brackets are, too.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: look-closely
+        text: So we both changed the same line of the Princess. Before we decide which words to keep, let's hear what each of us was aiming for.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: When it's performed, if the Princess speaks just once, both ideas come across.
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: diagram-pause
+        point: tutorial.notes
+        text: In the moving picture in "Explanation", follow where the merge stops.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        text: First, click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.
+        waitFor: advance
+        point:
+          block: preview
+    - Pura.say:
+        styles:
+          - pura
+        anchor: preview-result
+        point:
+          block: finish
+        text: Look at where the merge stops. To cancel a merge in external Git, use git merge --abort before you record it.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: ready
+        text: Now it's time to practice with the group. We can make two practice branches from the same starting commit.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-0
+        text: From a starting point just for practice, make promise-a and promise-b. Change the same line of the Princess to "Please don't open the tamatebako." and "Please don't forget your promise to me.", and record them separately.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-1
+        text: Merge A into the practice branch, then merge B. Use external Git if you need to, and look at the line in conflict and at both ideas.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: compare-result
+        text: "\"You promised. Please don't open it.\" would tell both of our feelings. Let's talk it over, then make it one line."
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-2
+        text: In the editor, put the line you agreed on into the working script from the side you chose, and save it again. Check that there are no conflict markers, run the checks and perform it. Then record the merge, and both of you update.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: check
+        text: Let me make sure what to record. I explained both ideas, and we both saw the same result in the merged version.
+        waitFor: advance
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: question
+        text: Is it OK to take the line from one side and the integrity value from the other? Think of your answer, then go on.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: explanation
+        text: They wouldn't match any more. Start from one side that works, edit it to "You promised. Please don't open the tamatebako.", save it, and check that the other changes are still there, too.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: recovery
+        text: If you can't agree, cancel the practice merge and check the starting point. If you can't open the JSON during a conflict, read both ideas in separate copies, and resolve it with your teacher.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: reflection
+        text: I'll write what I could really do apart from what I worked out from the sample.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: caution
+        text: If you aren't sure, don't finish the merge. Talk it over. Before you start other work, check the state you're in now.
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+  figure_git_story_conflict:
+    kind: image
+    file: figures/story-conflict.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

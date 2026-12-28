@@ -4,3 +4,67 @@ strings:
     en: Pura (lesson)
   - ja: モコ（講座）
     en: Moko (lesson)
+  - ja: 手順
+    en: step
+  - ja: このブロックでは実習の順番だけを予習します。班の作品やGitHubは変更されません。
+    en: These blocks only preview the order of the practice. Your group's project and GitHub don't change.
+  - ja: 背景を選ぶ
+    en: Choose a backdrop
+  - ja: 台本で指定
+    en: Name it in the script
+  - ja: 一緒に記録
+    en: Record them together
+  - ja: Gongを外す
+    en: Take Gong out
+  - ja: 参照エラー
+    en: Reference error
+  - ja: Gongに戻す
+    en: Put Gong back
+  - ja: 同じ一行
+    en: The same line
+  - ja: 二つの変更
+    en: Two changes
+  - ja: 取り込みで停止
+    en: The merge stops
+  - ja: 本編で箱を開く
+    en: The box opens on main
+  - ja: 枝を作る
+    en: Make a branch
+  - ja: 試作では開けない
+    en: Stays closed on the trial
+  - ja: 複製元を読む
+    en: Read where it's from
+  - ja: 班の名前を決定
+    en: Decide the group's name
+  - ja: 独立して作成
+    en: Make your own
+  - ja: 脚本を決める
+    en: Decide the script
+  - ja: 絵を合わせる
+    en: Match the pictures
+  - ja: 上演して確認
+    en: Perform and check
+  - ja: この箱は
+    en: this box
+  - ja: この玉手箱は
+    en: this tamatebako
+  - ja: 意図を記録
+    en: Record the reason
+  - ja: 統合版を試す
+    en: Try the merged version
+  - ja: タグを付ける
+    en: Add a tag
+  - ja: 配布版を照合
+    en: Match the released version
+  - ja: 試作を送信
+    en: Send the trial
+  - ja: 本編宛てに提案
+    en: Propose it to main
+  - ja: 相手が取得
+    en: The other person gets it
+  - ja: 開始版を開く
+    en: Open the starting version
+  - ja: 浜辺まで上演
+    en: Play up to the beach
+  - ja: 版と結果を記録
+    en: Record version and result

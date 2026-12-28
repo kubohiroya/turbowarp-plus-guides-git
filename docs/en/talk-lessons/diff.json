@@ -234,8 +234,8 @@
           },
           "links": [
             {
-              "label": "Practice ZIP, and which folder goes with which unit (in Japanese)",
-              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-git/practice-guide.html"
+              "label": "Practice ZIP, and which folder goes with which unit",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-git/en/practice-guide.html"
             },
             {
               "label": "Detailed steps and checks for this unit",

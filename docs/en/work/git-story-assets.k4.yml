@@ -1,0 +1,344 @@
+# Git: Change the pictures and sounds
+# Generated from the Japanese source story/lessons/git-story-assets.k4.yml and story/locales/en/git-story-assets.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: "Git: Change the pictures and sounds"
+  summary: Record changes to the backdrop and sound, together with their references and sources.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Try it
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: I changed the backdrop! But on Pura's screen, the beach doesn't show up?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: Even if the script calls the new name, it can't be shown unless the picture itself has arrived.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: It's in the folder on my device. Where do I see whether I sent it?
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text:
+          - "A "
+          - span:
+              text: reference
+              style: keyword
+          - " to an asset names the picture or sound you want to use from the script."
+        waitFor: advance
+        figure:
+          asset: figure_git_story_assets
+          caption: Try the same lines in another setting
+          alt: At Dragon Castle, Gong sounds, and on the beach (Beach1), Ocean Wave. Choose a backdrop → name it in the script → record them together
+    - Pura.say:
+        styles:
+          - pura
+        anchor: look-closely
+        text: stage is the backdrop, and sound is the sound. First change only the backdrop and perform it. Then change the sound, too, and listen again. That's how you hear the difference.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: feature-0
+        text: So I match the name in stage with the backdrop, and the name in sound with the sound.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-1
+        text: Yes. Also check that the files you added are in the commit.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: I also write down the author, the source, the terms of use and what I changed.
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: diagram-pause
+        point: tutorial.notes
+        text: In the moving picture in "Explanation", follow the order for naming a picture.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        text: First, click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.
+        waitFor: advance
+        point:
+          block: preview
+    - Pura.say:
+        styles:
+          - pura
+        anchor: preview-result
+        point:
+          block: finish
+        text: Look at the last step. Also check that someone else can play it with the same pictures and sounds.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: ready
+        text: Now it's time to practice with the group. I moved to lines from Unit 18. If you're joining here, use a copy of the starting version.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-0
+        text: On a trial branch, change only stage in the first scene, welcome, from Dragon Castle to Beach1. Save and perform it. In the next scene, ending, it's still the beach.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-1
+        text: Now change sound in welcome from Gong to Ocean Wave. Compared with changing only the picture, how do the start of the sound and the way it overlaps the lines differ?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: compare-result
+        text: If it starts on the beach, can people tell that Urashima came back from Dragon Castle? I also want to close my eyes and compare just the sounds.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-2
+        text: Record only the changes you want to keep. Check the authors, sources and terms in CREDITS.json, and perform it in another copy to see that the pictures and sounds are there. The next unit uses the original starting version.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: check
+        text: Let me make sure what to record. I reproduced one change in another copy, and took back the changes we don't need.
+        waitFor: advance
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: question
+        text: The picture is missing only on your friend's screen. What do you compare? Think of your answer, then go on.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: explanation
+        text: Check whether you both have the same commit, whether the name in the script matches the backdrop's name in the project, and whether the image is in assets on the remote.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: recovery
+        text: If an asset is missing, go back to the original reference, or add an asset you've checked you can use, and send it. Don't write the location of a file that's only on your own device.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: reflection
+        text: I'll write what I could really do apart from what I worked out from the sample.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: caution
+        text: Try it in a separate copy. The terms for assets you can use in the practice repository may differ from those for publishing to everyone.
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+  figure_git_story_assets:
+    kind: image
+    file: figures/story-assets.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

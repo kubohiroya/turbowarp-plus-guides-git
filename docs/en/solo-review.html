@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Try issues, PRs and reviews alone | Pura and Moko's Git Course</title><link rel="stylesheet" href="../guide.css"><link rel="stylesheet" href="../practice-sheets.css"></head><body><turbowarp-plus-header family-only data-guide-family><a href="https://kubohiroya.github.io/turbowarp-plus-packages/" style="display:block;padding:.5rem 1rem;font:600 .92rem/1.6 system-ui,sans-serif">TurboWarp Plus</a></turbowarp-plus-header><script type="module" data-guide-family src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js"></script><main><div role="navigation" aria-label="Pages above this one" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">All courses (Japanese)</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="index.html">Course top</a></div><p data-language style="margin:0 0 1rem;font:600 .92rem/1.6 system-ui,sans-serif"><a href="../solo-review.html" hreflang="ja" lang="ja">日本語</a></p>
+<header>
+  <p class="series">Advanced, Units 20–22 | An exercise on paper to try alone</p>
+  <h1>Look again at the ending of the tamatebako story in two roles</h1>
+  <p>First, as the author, you write what you want to change. Then you become the reviewer, and check whether the pictures and the lines match.</p>
+  <p>You don't need an account. The numbers and performance results below are examples for practice. Nothing is posted to GitHub, and what you type isn't saved. Don't write names or secret information. Write the answers you want to keep on paper.</p>
+  <a href="practice-guide.html#applied">Back to getting ready for the Advanced part</a>
+<p><a href="story-lab.html#review">Try it alone: play the ending, and experience a comment, a fix and a second check</a></p>
+</header>
+<section id="issue">
+  <h2>① Be the author, and write the promise</h2>
+  <p>At Dragon Castle, the Princess asked Urashima not to open the box. In the ending now, Urashima opens it. If you want an ending where the promise is kept, which scenes do you ask a friend to check?</p>
+  <p>An <strong>issue</strong> is where you talk over what you're going to work on. First, write it in words that people can check by looking at the result. #1 in the example is a number for finding this issue.</p>
+  <label>What does Urashima say on the beach? How does the box look?<textarea rows="2" autocomplete="off"></textarea></label>
+  <details><summary>See an example issue</summary>
+    <h3>#1 An ending where Urashima keeps the promise</h3>
+    <p>Now the box gets opened. I want a story where Urashima remembers what the Princess said, and takes it home without opening it.</p>
+    <p>After the script person fixes the last two lines, the art person fixes the last costume. The director performs it from the green flag and checks these three things.</p>
+    <ol><li>You can tell what the Princess asks for at Dragon Castle.</li><li>On the beach, Urashima says "I'll take it home just as it is."</li><li>The box stays closed, and there's no smoke.</li></ol>
+  </details>
+  <a href="talk-lessons/applied.html#chapter-20">Back to Unit 20</a>
+</section>
+<section id="pr">
+  <h2>② As the author, show your change</h2>
+  <p>You kept the original version, and made a branch to try the ending. Next, write the changes in a <strong>PR (pull request)</strong>, and talk over whether they can be merged into the original version.</p>
+  <div class="flow">
+    <div><strong>From</strong> (head)<br><code>ending-keep</code><br>The branch for trying the ending</div>
+    <span>→</span>
+    <div><strong>Into</strong> (base)<br><code>main</code><br>The group's original version</div>
+    <span>to merge</span>
+  </div>
+  <p>In the first proposal, only the last lines changed. Tell people what's still missing, too.</p>
+  <label>What did you change? How do you want people to check it?<textarea rows="2" autocomplete="off"></textarea></label>
+  <details><summary>See an example PR</summary>
+    <h3>Change the lines on the beach so that Urashima remembers the promise</h3>
+    <p>The related issue is #1. I changed the last two lines on the beach to "I want to look inside but I promised." and "I'll take it home just as it is." I'm still checking the costume.</p>
+    <p>Please open <code>ending-keep</code> and perform it from the green flag to the end. Listen to the promise at Dragon Castle and the lines on the beach, and look at the box and the smoke at the end.</p>
+  </details>
+  <a href="talk-lessons/applied.html#chapter-21">Back to Unit 21</a>
+</section>
+<section id="review">
+  <h2>③ Switch to the reviewer, and compare the performances</h2>
+  <p>In the list of changed files (Files changed), the lines have changed, and the last costume is as it was. What's the same in the two endings below?</p>
+  <div class="route-cards">
+    <figure class="route-card local"><strong>Original version</strong><span class="box opened" aria-hidden="true"></span>"Oh no! I opened it!"<br>The box opens, and smoke comes out.</figure>
+    <figure class="route-card github"><strong>First proposal</strong><span class="box opened" aria-hidden="true"></span>"I'll take it home just as it is."<br>The box opens, and smoke comes out.</figure>
+  </div>
+  <fieldset>
+    <legend>Does it meet the conditions you talked over?</legend>
+    <input id="approve" type="radio" name="decision"><label for="approve">OK to merge</label>
+    <input id="revise" type="radio" name="decision"><label for="revise">Please fix it</label>
+    <div aria-live="polite">
+      <p class="retry">The lines are right. Look once more at the box and the smoke at the end, and compare them with the third condition.</p>
+      <p class="match">That's right. The lines and the picture don't match. Tell the author what you saw, and in which scene.</p>
+    </div>
+  </fieldset>
+  <label>As the reviewer, write to the author what you saw and what you'd like fixed.<textarea rows="3" autocomplete="off"></textarea></label>
+  <details><summary>See an example review, and the ending after the fix</summary>
+    <p><strong>Reviewer</strong>: The last line on the beach keeps the promise. But the box opens, and smoke comes out. Please change the last costume to the closed box, so that there's no smoke.</p>
+    <p><strong>Author</strong>: I changed the last costume to <code>Urashima-box-1</code> and pushed it to the same <code>ending-keep</code>. Please check the new version.</p>
+    <figure class="route-card local"><strong>Fixed proposal</strong><span class="box" aria-hidden="true"></span>"I'll take it home just as it is."<br>The box stays closed. There's no smoke, either.</figure>
+    <p><strong>Reviewer</strong>: I chose the latest change and performed it from the green flag. I heard the promise at Dragon Castle, the lines on the beach were right, and the box stayed closed. I checked all three.</p>
+  </details>
+  <p>That's the end of the exercise on paper. Before you merge in the real practice, write down the commit ID of the original <code>main</code> (the number that tells that version apart), for Unit 23.</p>
+  <a href="talk-lessons/applied.html#chapter-22">Back to Unit 22</a> · <a href="practice-guide.html#learner-check">Record "exercise on paper" on the checklist</a>
+</section>
+</main></body></html>

@@ -1,0 +1,152 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rubric for teachers, and record sheets for trials and devices | Pura and Moko's Git Course</title><link rel="stylesheet" href="../guide.css"><link rel="stylesheet" href="../practice-sheets.css"><style>
+#practice-map details{border-block-start:1px solid var(--line);padding:.65rem 0}
+#practice-map summary{font-weight:700;cursor:pointer;color:var(--link)}
+#practice-map li{padding:.45rem 0;break-inside:avoid}
+#practice-map li p{margin:.3rem 0}
+#practice-map ul{padding-left:1.3rem}
+</style></head><body><turbowarp-plus-header family-only data-guide-family><a href="https://kubohiroya.github.io/turbowarp-plus-packages/" style="display:block;padding:.5rem 1rem;font:600 .92rem/1.6 system-ui,sans-serif">TurboWarp Plus</a></turbowarp-plus-header><script type="module" data-guide-family src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js"></script><main><div role="navigation" aria-label="Pages above this one" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">All courses (Japanese)</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="index.html">Course top</a></div><p data-language style="margin:0 0 1rem;font:600 .92rem/1.6 system-ui,sans-serif"><a href="../teacher-guide.html" hreflang="ja" lang="ja">日本語</a></p>
+<header>
+  <p class="series">For teachers and observers | Getting a class ready, and records</p>
+  <h1>Where did they get stuck, and what did they base their decisions on?</h1>
+  <p>In the <a href="star-lab.html">Star Collecting mock practice</a>, you can observe choosing where to save, checking the diff and the result, and restoring an earlier version separately. It doesn't matter whether they check the diff or run it first. In the real practice, have the learner show you the numbers in the original version and the copy, and the versions left in the history. Don't decide whether they pass the real practice from the number of finished mock practices alone.</p>
+  <p>Before you start, choose one thing you want to find out today. For example, "Do they know that the project now doesn't change when they look at an earlier version?" Don't hurry to the right answer. Ask what on the screen they based it on.</p>
+  <p><a href="#trial">Running a trial</a> · <a href="#rubric">Rubric</a> · <a href="#practice-map">What to observe in all 25 units</a> · <a href="#devices">Device checks</a> · <a href="#record">Record sheet for printing</a></p>
+  <a href="practice-guide.html#prerequisites">Back to what you need and getting ready to practice</a>
+</header>
+<section id="classroom">
+<h2>Choose questions to review with the class</h2>
+<p>With each learner's agreement, prepare the latest learning record, one file per person, and open them together in the <a href="classroom.html">class summary of learning records for teachers</a>. With "Try it with 3 sample people", you can see an example where 2 people have "Try again" for question 1 of Unit 8. Files from the same person are counted separately, too, so avoid duplicates, and use file names without people's names. The files are counted on your device, and the original records don't change.</p>
+<p>If many are unanswered, check the practice time and how people get in. If there are many "Try again", open the question, ask them to explain why, and then compare before and after the step. The summary uses the latest answers. Observe real work together separately.</p>
+</section>
+<section id="remote">
+<h2>Observing sharing and working together</h2>
+<ul>
+<li><a href="remote.html#sync">Try freely</a>: After the other person pushes, they can predict which end moves with fetch and with pull, and show it in the three histories.</li>
+<li><a href="remote.html#pair">Two roles</a>: They can point to the version commented on in the review and to the fixed version, and explain why both copies are updated after the merge.</li>
+<li><a href="remote.html#wrong">Wrong push</a>: They can get the right content back and keep the record that was pushed.</li>
+<li><a href="remote.html#behind">Forgot to pull</a>: They can say why the push isn't possible, and keep both people's changes.</li>
+<li><a href="remote.html#publish">Fix the published version</a>: They can point to the version being published at each stage: the fix on the remote, the check, and publishing again.</li>
+</ul>
+<p>These are mock practices in the browser. Assess them separately from real practice with the group. When changing devices, use the learner's own JSON in <a href="transfer.html">Moving learning records</a>. On shared devices, check where it's saved and who is using it, so that nobody's records are overwritten.</p>
+</section>
+<section id="workshop">
+<h2>Observing the full exercises</h2>
+<p>In questions 3 and 4 of the <a href="remote.html#predict">prediction questions for remote Git</a>, ask them to explain in their own words how the fetched records differ from the branch they're working on. Stop "Try freely" right after a fetch, have them predict Moko's number of stars, then go one step on and compare it with the result of the pull. Treat the number of right answers separately from the 6 local questions, the quiz in each unit and practice with signing in.</p>
+<p>In the <a href="workshop.html#predict">prediction questions</a>, ask why they chose an answer before they run it. Rewind and replay <a href="workshop.html#free">Try freely</a>, and have them point to the steps where the project changed and where the history changed. In <a href="workshop.html#misplaced">Solve a problem</a>, observe whether they can explain which changes to keep and which to undo.</p>
+<p>Ask for their prediction before a step, and which record they based it on afterwards. You can assess the next 3 exercises with the same scale as the record sheet below, too.</p>
+<ul>
+<li><a href="workshop.html#branch">Trial</a>: They can explain why main still points to B after the trial, showing the ends of the branches.</li>
+<li><a href="workshop.html#merge">Merge</a>: They can explain why the two ideas clashed, and that you can still follow both records after the merge.</li>
+<li><a href="workshop.html#restore">Recovery</a>: They can explain how just choosing an earlier version differs from after restoring it, and also show C, from before the change.</li>
+</ul>
+<p>The <a href="report.html">learning report</a> shows the latest result of each question and which full exercises are done. Unanswered ones don't count as wrong. To compare before and after a class, save it each time. Don't judge real work together or understanding from finished mock practices alone.</p>
+</section>
+<section id="practice-map">
+<h2>What to observe in all 25 units</h2>
+<p>Open a part, and observe one thing learners do in today's unit. Ask for a prediction before the step, and ask afterwards, "Where on the screen did you see that?" On the <a href="#record">record sheet</a>, write 2 if they did it alone and showed why, 1 if they got there with hints, 0 if they tried but didn't get there, and "―" if it wasn't done.</p>
+<!-- practice-map -->
+<details><summary>Part 1: 10 units</summary><ul><li><a href="practice-lab.html#start">1 Open a practice copy and look at its history</a><p>They can point to where it's saved and the project being edited, and say why the history is empty.</p></li>
+<li><a href="star-lab.html#save">2 Compare saving a copy and overwriting</a><p>They predict that the number of commits doesn't increase even when it's saved in another place.</p></li>
+<li><a href="star-lab.html#diff">3 Read the diff of the number of stars and the gap</a><p>They find an unplanned change to the gap from the + and −.</p></li>
+<li><a href="star-lab.html#commit">4 Record a change with its reason</a><p>They leave out the trial backdrop, and say how the change to the count relates to the goal.</p></li>
+<li><a href="star-lab.html#history">5 Read and compare earlier code</a><p>They point to the instruction that differs between B and C, and say which version is the current one.</p></li>
+<li><a href="star-lab.html#run">6 Try it in a separate player, then restore</a><p>They show how the gap differs right after closing it and after restoring.</p></li>
+<li><a href="star-lab.html#restore">7 Keep the original project safe and recover in a copy</a><p>They check what they're restoring to, and tell C in the original apart from R in the copy.</p></li>
+<li><a href="history-lab.html#branch">8 Make a trial branch and follow HEAD</a><p>They explain on the graph why the main line doesn't move.</p></li>
+<li><a href="history-lab.html#merge">9 Compare a fast-forward and two parents</a><p>They show on which branch they merge, and what the parents become.</p></li>
+<li><a href="history-lab.html#conflict">10 Cancel a conflict, then resolve it with a number you agree on</a><p>They show which version is left when they cancel, and the number after it's resolved.</p></li></ul></details>
+<details><summary>Part 2: 5 units</summary><ul><li><a href="history-lab.html#clone">11 Clone it with its history</a><p>They explain from where a change saved in only one copy can be seen.</p></li>
+<li><a href="history-lab.html#remote">12 Try pushing, fetching and merging</a><p>They point to the ends that moved after fetching and after merging.</p></li>
+<li><a href="practice-lab.html#proposal">13 Put together a PR that adds stars</a><p>They check the direction of the branches, the issue number, the reason for the change and the steps to see it.</p></li>
+<li><a href="practice-lab.html#integrate">14 Match the checks and approval, and update the main line</a><p>They stop at a failure or an old approval, and try the latest version on their device.</p></li>
+<li><a href="practice-lab.html#safety">15 Check the history and terms of use before publishing</a><p>They point to the information in the history and the permission that's only for the group, and decide not to publish.</p></li></ul></details>
+<details><summary>Advanced: 10 units</summary><ul><li><a href="practice-lab.html#tour">16 Perform the starting version and the finished sample</a><p>They show the scene with the promise, and how the words and pictures of the endings differ.</p></li>
+<li><a href="git-sim.html#home">17 Clone the group's repository</a><p>They check the owner and the starting version, and check the assets in both copies.</p></li>
+<li><a href="practice-lab.html#lines">18 Record a change to the Princess's line and go back</a><p>They tell the values that were updated automatically apart from the screen settings, and compare B in the original with R in the copy.</p></li>
+<li><a href="story-lab.html#media">19 Change the backdrop and the sound one at a time</a><p>They explain the effect of changing only the backdrop, and of adding the sound.</p></li>
+<li><a href="git-sim.html#issues">20 Turn what you discussed into issues and share them out</a><p>They decide in which order two people work on the same scene, and who checks.</p></li>
+<li><a href="practice-lab.html#ending">21 Make another ending with a branch</a><p>They check in a performance whether the costume and the lines match on both branches.</p></li>
+<li><a href="story-lab.html#review">22 Comment in a review, and check the fixed version again</a><p>They name the version and the scene, say what doesn't match, and check the smoke and the box in the fixed version.</p></li>
+<li><a href="git-sim.html#conflict">23 Resolve a conflict between two lines</a><p>They make a line that keeps what both wanted, and update each copy.</p></li>
+<li><a href="git-sim.html#checks">24 Read the check log, fix the asset and check again</a><p>They show the cause of the failure and the result of the fixed version, and check the staging, too.</p></li>
+<li><a href="git-sim.html#release">25 Choose who gets it, and go back to an earlier version</a><p>They match the permission with the mark on the version, and perform it after getting it.</p></li></ul></details>
+<!-- end-practice-map -->
+<p><a href="progress.html">Your progress</a> has 3 questions per unit. Write down the question number and why they first got stuck, and try "Answer the ones you got wrong again" after the mock practice. Q1–Q3 in the CSV are the latest results. Record the change from the first try to the next, and mock and real practice, separately.</p>
+</section>
+<section id="trial">
+  <h2>Try it on a small scale with first-time learners</h2>
+  <ol>
+    <li><strong>Before</strong>: Start with about 3–5 people who use Git for the first time. Follow the policies at school and at home, explain the purpose and how the records are handled, and get the agreement you need. Tell them that nothing bad happens if they say no or stop partway.</li>
+    <li><strong>Start</strong>: Ask, "Have you ever saved a project?" and "Have you ever chosen a folder?" Choose a pair of questions below, and ask for a prediction with the one on the left. Don't tell them the answer yet.</li>
+    <li><strong>During practice</strong>: They try one task at their own pace. If they get stuck, ask, "What did you think would happen now?" and point to a picture or the Pop-up Guide if needed. Record separately where they first got stuck, the hints and the new tries.</li>
+    <li><strong>After practice</strong>: Move to a different situation with the question on the right. Ask, "What makes you think so?" and compare it with the first answer. Have them name just one explanation that gave them trouble.</li>
+  </ol>
+  <div class="table" tabindex="0" role="region" aria-label="Comparing questions before and after practice">
+    <table>
+      <caption>Choose a pair that fits the unit</caption>
+      <thead><tr><th scope="col">Unit</th><th scope="col">Before practice</th><th scope="col">After practice</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1–4</th><td>You added stars and saved. Does your friend's screen change, too?</td><td>You fixed the gap and committed. What else is needed before it reaches your friend's device?</td></tr>
+        <tr><th scope="row">5–7</th><td>You just want to see how it moved yesterday. Which version do you open?</td><td>You want to get back the movement from the day before yesterday without losing today's changes. What do you check first?</td></tr>
+        <tr><th scope="row">8–10</th><td>How do you try a new movement and keep the original project?</td><td>You want to add the star movement you tried to the original branch. Which one do you merge into?</td></tr>
+        <tr><th scope="row">11–15</th><td>The automatic checks passed. Can you publish right away?</td><td>You fixed a line, and the check result of the earlier version is green. What else do you look at?</td></tr>
+        <tr><th scope="row">16–25</th><td>The last line changed. Can you say the promise was kept?</td><td>A new costume arrived. Which version do you perform, and what do you compare?</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <details><summary>Open examples of what to look for (for teachers)</summary>
+    <ul>
+      <li>Saving stays in the file on your device, and a commit stays in the history on your device. It only reaches your friend's device when you push it to the remote and your friend merges the change.</li>
+      <li>To just look, open the earlier version. Before restoring, protect unsaved and unrecorded changes, and check what it affects.</li>
+      <li>Try it on another branch, and merge the trial into the original one. See whether they can point to where it's merged into and where the proposal comes from.</li>
+      <li>Automatic checks (CI) only cover the version and the things they check. Also check the result for the latest version, how it moves, the terms of use of the assets and the permission to publish.</li>
+      <li>Perform the latest proposal, and compare the conditions in the issue with the last line, the box and the smoke. You can also use the <a href="solo-review.html#review">exercise on paper for reviewers</a>.</li>
+    </ul>
+  </details>
+  <p>For each task and way of doing it, put together how many tried, how many got stuck, how many went on after a hint, and why it wasn't done. Leave breaks out of the time taken, and give the number of people and the median. Don't conclude that a change in a small group comes from the material alone, and choose one thing to fix next.</p>
+</section>
+<section id="rubric">
+  <h2>Rubric for teachers: four things to look for in the Advanced part</h2>
+  <p>Record only the rows you could observe. If there was no chance to try, the device doesn't support it, or the learner stopped, write "― (not done)". Keep explaining the reason on paper apart from doing it on a real device.</p>
+  <div class="table" tabindex="0" role="region" aria-label="Scale">
+    <table>
+      <caption>Choose one row close to today's goal</caption>
+      <thead><tr><th scope="col">What you look at</th><th scope="col">0 Tried, didn't get there</th><th scope="col">1 Partway</th><th scope="col">2 Did it alone and showed why</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Performance</th><td>Can't find the scene.</td><td>Plays it to the end with guidance.</td><td>Performs the two versions with the same steps, and shows how the lines and pictures differ.</td></tr>
+        <tr><th scope="row">History</th><td>Mixes up the changed version.</td><td>Opens the right version with a clue.</td><td>Points to the branch and the commit ID, and explains which change led to the result.</td></tr>
+        <tr><th scope="row">Reviewing together</th><td>Misses what doesn't meet the conditions.</td><td>Points out what changed.</td><td>Compares the conditions with the performance, asks for a fix, and checks the new version after the other person fixes it.</td></tr>
+        <tr><th scope="row">Deciding whether to publish</th><td>Chooses to publish because the checks passed.</td><td>Names one thing to check.</td><td>Checks the version, the checks, the assets, who can see it and the permission, and can give the reason when deciding not to publish, too.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>They don't have to really publish. If one person switched roles, write "on paper", and mark reviewing together as not done. Record it separately from prediction, real practice, explanation and using it on the <a href="practice-guide.html#learner-check">checklist for learners</a>, and don't add up the points.</p>
+</section>
+<section id="devices">
+  <h2>Before class, check on the devices you'll use</h2>
+  <p>Use one record sheet for each combination of device and browser. A test where you only changed the width of the screen is "mock". Leave the real device column as not done.</p>
+  <ul>
+    <li><strong>iPad</strong>: In Safari and Chrome, check both directions of the screen, whether you can press everything with a finger, with and without a keyboard, and the order VoiceOver reads in.</li>
+    <li><strong>iPhone</strong>: Make the text larger in Safari, and check the edges of pictures and speech bubbles, the buttons at the bottom of the screen, and moving with VoiceOver.</li>
+    <li><strong>Computer</strong>: In the Chrome, Edge, Safari or Firefox you use in class, try opening, going on and going back with the keyboard alone. Also record the screen reader you use.</li>
+  </ul>
+  <ol>
+    <li>Go from the <a href="index.html">course top</a> to each part, and open the pictures, the conversation and Plus Editor for the unit in order. See whether the unit number and the practice project match, and whether you can get back to the same unit.</li>
+    <li>Go through the explanation, and check whether text and pictures overlap, whether the guide hides what you need to press, and whether GIFs are distracting. Also try it with reduced motion, and record whether you can follow the same steps with still pictures and text.</li>
+    <li>In Unit 1, use an empty practice folder. Check whether you can cancel the choice, and whether you can open the copy again after giving permission. In Units 5–7, check that the current project is still there after looking at an earlier version and after canceling a restore.</li>
+    <li>If you can't use folders, switch to the pictures. Do practice that needs signing in only when <a href="practice-guide.html#github-prerequisites">the requirements of Part 2</a> are met, and otherwise use the <a href="practice-guide.html#mock-pr">mock PR</a>.</li>
+  </ol>
+</section>
+<section id="record">
+  <h2>Record sheet for observation and checks</h2>
+  <p>One task per sheet. Don't record names, accounts or secret information. This page can't send or save what you write. Print the records you need, keep them in the place you decided on, and throw them away after the time limit.</p>
+  <p class="no-print">You can choose this record sheet's page in your browser's print dialog.</p>
+  <label>Unit / version of the material / task / how it was done (on paper / reading / mock / real device / together)<textarea rows="2" autocomplete="off"></textarea></label>
+  <label>Device / OS / browser version / direction of the screen / how you type and point / assistive settings<textarea rows="2" autocomplete="off"></textarea></label>
+  <label>Earlier experience / first prediction / expected result<textarea rows="2" autocomplete="off"></textarea></label>
+  <label>Steps tried / what was really shown and how it moved / where they first got stuck<textarea rows="2" autocomplete="off"></textarea></label>
+  <label>Hints used / result of new tries / time taken<textarea rows="2" autocomplete="off"></textarea></label>
+  <label>Answer after practice and why / what was observed and the score / why it wasn't done<textarea rows="2" autocomplete="off"></textarea></label>
+  <label>What to fix next / who / steps and result of checking again / when to throw it away<textarea rows="2" autocomplete="off"></textarea></label>
+</section>
+</main></body></html>

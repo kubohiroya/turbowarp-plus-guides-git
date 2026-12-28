@@ -35,11 +35,11 @@ strings:
   - ja: 班でセリフや絵を分担し、別の結末を作って上演しよう。
     en: Share out the lines and pictures in your group, make a different ending, and perform it.
   - ja: "<1>一人で予習してから、班で実習</1>\n                <2>図解目次を開く <3>→</3></2>"
-    en: <1>Prepare on your own, then practice in your group. In Japanese for now.</1> <2>Open the picture index <3>→</3></2>
+    en: <1>Prepare on your own, then practice in your group.</1> <2>Open the picture index <3>→</3></2>
   - ja: 一人で試せる Git シミュレーター
     en: A Git simulator you can try on your own
   - ja: 初めての保存から仲間との共同制作まで、全25単元をブラウザーで練習できます。GitHub のアカウントも、練習相手もいりません。
-    en: You can practice all 25 units in your browser, from your first save to making something with friends. You don't need a GitHub account or a partner. Units 1–15 are in English. Units 16–25 are in Japanese for now.
+    en: You can practice all 25 units in your browser, from your first save to making something with friends. You don't need a GitHub account or a partner.
   - ja: 共有先も仲間の手元も画面の中で再現します。本物の作品や Git の履歴は変わりません。作品を残したり、仲間に届けたりするときは実際の Git を使いましょう。
     en: The remote and your friends' devices are acted out on the screen. Your real projects and Git history don't change. To keep a project or get it to your friends, use real Git.
   - ja: '<1>第1単元から練習する →</1>
@@ -739,7 +739,7 @@ strings:
   - ja: "<1>一人で練習可・共同実習にはアカウントが必要</1>\n                <2>会話の目次を開く <3>→</3></2>"
     en: <1>You can practice on your own. You need an account to work together.</1> <2>Open the list of conversations <3>→</3></2>
   - ja: "<1>一人で予習してから、班で実習</1>\n                <2>会話の目次を開く <3>→</3></2>"
-    en: <1>Prepare on your own, then practice in your group. In Japanese for now.</1> <2>Open the list of conversations <3>→</3></2>
+    en: <1>Prepare on your own, then practice in your group.</1> <2>Open the list of conversations <3>→</3></2>
   - ja: 後編　GitHubで協力する ｜ プラとモコのGit教室
     en: 'Part 2: Work together on GitHub | Pura and Moko''s Git Course'
   - ja: <1>プラとモコのGit教室</1>　/　後編
@@ -751,7 +751,7 @@ strings:
   - ja: 前編を修了するか同等のGit知識を持ち、本人のGitHubアカウント、利用条件を満たす年齢、認証できる環境、許可された練習リポジトリと必要な権限を準備してください。アカウントなしでは第12単元の送信、第13単元のPR・レビュー、第14単元のマージ、第15単元の実公開を実施できません。模擬演習のみの場合は実技未実施です。
     en: 'Finish Part 1 or know the same things about Git, and get these ready: your own GitHub account, the age the terms of use ask for, a device where you can sign in, and a practice repository you''re allowed to use, with the permissions you need. Without an account you can''t really do the sending in Unit 12, the PR and review in Unit 13, the merge in Unit 14, or the publishing in Unit 15. If you only do the mock practice, record the practical parts as not done.'
   - ja: <1>後編の受講条件・実習手順（必読）</1> · <2>前編へ</2>
-    en: <1>What you need for Part 2, and the steps (please read; in Japanese)</1> · <2>To Part 1</2>
+    en: <1>What you need for Part 2, and the steps (please read)</1> · <2>To Part 1</2>
   - ja: 別々の作業コピー
     en: Separate working copies
   - ja: 別々の作業コピーの単元を開く
@@ -1280,3 +1280,951 @@ strings:
     en: Decide whether to publish, with reasons. Really publishing is optional.
   - ja: シミュレーターで公開前の点検を試す
     en: 'In the simulator: checking before you publish'
+  - ja: 応用編　紙芝居を共同制作する ｜ プラとモコのGit教室
+    en: 'Advanced: Make a kamishibai together | Pura and Moko''s Git Course'
+  - ja: <1>プラとモコのGit教室</1>　/　応用編
+    en: <1>Pura and Moko's Git Course</1> / Advanced
+  - ja: 第16〜25単元。My-Urashima の練習作品「玉手箱の約束」の結末を班で考え、セリフや絵を変えて上演し、公開してよいか話し合います。実習には本人のGitHubアカウントと許可された練習先が必要です。
+    en: Units 16–25. Your group thinks up a new ending for "The Promise of the Tamatebako", a practice project from My-Urashima, changes lines and pictures, performs it, and talks over whether to publish it. To really do it, you need your own GitHub account and a practice repository you're allowed to use.
+  - ja: <1>実習前の確認</1>　一人で学ぶときはシミュレーターで上演や役割分担を試せます。班の作品は先生から受け取ってください。認証を伴う共同操作と公開は実機確認中です。
+    en: '<1>Before you practice</1>: If you''re learning alone, you can try performing and sharing out the roles in the simulator. Get your group''s project from your teacher. Working together with signing in, and publishing, are still being tested on real devices.'
+  - ja: 後編を終えた人、または同じ操作ができる人向けです。講座の会話は講座用SB3で読みます。セリフや絵を変えるときは、班で複製した練習用の作品フォルダを開いてください。
+    en: For people who have finished Part 2 or can do the same things. Read the course conversations in the course SB3. When you change lines or pictures, open the practice project folder that your group copied.
+  - ja: <1>応用編の準備・実習の記録</1> · <2>紙芝居の作り方を学ぶ</2>
+    en: <1>Getting ready for the Advanced part, and practice records</1> · <2>Learn how to make a kamishibai</2>
+  - ja: 上演の基準を残す
+    en: Keep a performance to compare with
+  - ja: 上演の基準を残すの単元を開く
+    en: 'Open the unit: Keep a performance to compare with'
+  - ja: 上演の基準を残すの図解：開始版を開く→浜辺まで上演→版と結果を記録
+    en: 'Keep a performance to compare with: Open the starting version → Play up to the beach → Record version and result'
+  - ja: 改作前の記録と上演結果を結びます。
+    en: Link the record from before the remake with how the performance went.
+  - ja: 開始版を開く
+    en: Open the starting version
+  - ja: 浜辺まで上演
+    en: Play up to the beach
+  - ja: 版と結果を記録
+    en: Record version and result
+  - ja: 単元16をエディターで始める（新しいタブ）
+    en: Start Unit 16 in the editor (new tab)
+  - ja: 単元16の会話と解説を読む
+    en: Read the conversation and explanation of Unit 16
+  - ja: "<1>エディターで始める ↗</1>\n            <2>会話と解説を読む</2>\n            <3>シミュレーターで二つの上演の比較を試す</3>\n            <4>理解度を確認</4>"
+    en: '<1>Start in the editor ↗</1> <2>Read the conversation and explanation</2> <3>In the simulator: comparing two performances</3> <4>Check what you learned</4>'
+  - ja: 班の練習先を作る
+    en: Make the group's practice repository
+  - ja: 班の練習先を作るの単元を開く
+    en: 'Open the unit: Make the group''s practice repository'
+  - ja: 班の練習先を作るの図解：複製元を読む→班の名前を決定→独立して作成
+    en: 'Make the group''s practice repository: Read where it''s from → Decide the group''s name → Make your own'
+  - ja: 複製元と班の保存先を区別します。
+    en: Tell where you copied from apart from where your group keeps it.
+  - ja: 複製元を読む
+    en: Read where it's from
+  - ja: 班の名前を決定
+    en: Decide the group's name
+  - ja: 独立して作成
+    en: Make your own
+  - ja: 単元17をエディターで始める（新しいタブ）
+    en: Start Unit 17 in the editor (new tab)
+  - ja: 単元17の会話と解説を読む
+    en: Read the conversation and explanation of Unit 17
+  - ja: "<1>エディターで始める ↗</1>\n            <2>会話と解説を読む</2>\n            <3>シミュレーターでリポジトリ複製を試す</3>\n            <4>理解度を確認</4>"
+    en: '<1>Start in the editor ↗</1> <2>Read the conversation and explanation</2> <3>In the simulator: copying a repository</3> <4>Check what you learned</4>'
+  - ja: 一言だけ直す
+    en: Fix just one line
+  - ja: 一言だけ直すの単元を開く
+    en: 'Open the unit: Fix just one line'
+  - ja: 一言だけ直すの図解：この箱は→この玉手箱は→意図を記録
+    en: 'Fix just one line: this box → this tamatebako → Record the reason'
+  - ja: 変更の目的を一つに絞ります。
+    en: Keep the change to a single purpose.
+  - ja: この箱は
+    en: this box
+  - ja: この玉手箱は
+    en: this tamatebako
+  - ja: 意図を記録
+    en: Record the reason
+  - ja: 単元18をエディターで始める（新しいタブ）
+    en: Start Unit 18 in the editor (new tab)
+  - ja: 単元18の会話と解説を読む
+    en: Read the conversation and explanation of Unit 18
+  - ja: "<1>エディターで始める ↗</1>\n            <2>会話と解説を読む</2>\n            <3>シミュレーターでセリフの記録と復元を試す</3> <4>実ファイルで変更と復元を確認する</4>\n            <5>理解度を確認</5>"
+    en: '<1>Start in the editor ↗</1> <2>Read the conversation and explanation</2> <3>In the simulator: recording and restoring a line</3> <4>Check the change and the restore in real files</4> <5>Check what you learned</5>'
+  - ja: 素材も一緒に記録
+    en: Record the assets, too
+  - ja: 素材も一緒に記録の単元を開く
+    en: 'Open the unit: Record the assets, too'
+  - ja: 素材も一緒に記録の図解：背景を選ぶ→台本で指定→一緒に記録
+    en: 'Record the assets, too: Choose a backdrop → Name it in the script → Record them together'
+  - ja: 参照とファイルを同じ版にそろえます。
+    en: Keep the references and the files in the same version.
+  - ja: 背景を選ぶ
+    en: Choose a backdrop
+  - ja: 台本で指定
+    en: Name it in the script
+  - ja: 一緒に記録
+    en: Record them together
+  - ja: 単元19をエディターで始める（新しいタブ）
+    en: Start Unit 19 in the editor (new tab)
+  - ja: 単元19の会話と解説を読む
+    en: Read the conversation and explanation of Unit 19
+  - ja: "<1>エディターで始める ↗</1>\n            <2>会話と解説を読む</2>\n            <3>シミュレーターで背景と音を比べる</3>\n            <4>理解度を確認</4>"
+    en: '<1>Start in the editor ↗</1> <2>Read the conversation and explanation</2> <3>In the simulator: comparing backdrops and sounds</3> <4>Check what you learned</4>'
+  - ja: 仕事を分ける
+    en: Share out the work
+  - ja: 仕事を分けるの単元を開く
+    en: 'Open the unit: Share out the work'
+  - ja: 仕事を分けるの図解：脚本を決める→絵を合わせる→上演して確認
+    en: 'Share out the work: Decide the script → Match the pictures → Perform and check'
+  - ja: 同じ場面を直す順番を決めます。
+    en: Decide the order for editing the same scene.
+  - ja: 脚本を決める
+    en: Decide the script
+  - ja: 絵を合わせる
+    en: Match the pictures
+  - ja: 上演して確認
+    en: Perform and check
+  - ja: 単元20をエディターで始める（新しいタブ）
+    en: Start Unit 20 in the editor (new tab)
+  - ja: 単元20の会話と解説を読む
+    en: Read the conversation and explanation of Unit 20
+  - ja: "<1>エディターで始める ↗</1>\n            <2>会話と解説を読む</2>\n            <3>シミュレーターでIssue作成・分担を試す</3>\n            <4>理解度を確認</4>"
+    en: '<1>Start in the editor ↗</1> <2>Read the conversation and explanation</2> <3>In the simulator: making an issue and sharing out work</3> <4>Check what you learned</4>'
+  - ja: 別の結末を試す
+    en: Try another ending
+  - ja: 別の結末を試すの単元を開く
+    en: 'Open the unit: Try another ending'
+  - ja: 別の結末を試すの図解：本編で箱を開く→枝を作る→試作では開けない
+    en: 'Try another ending: The box opens on main → Make a branch → Stays closed on the trial'
+  - ja: 基準版から試作を分けます。
+    en: Split the trial off from the version you compare with.
+  - ja: 本編で箱を開く
+    en: The box opens on main
+  - ja: 枝を作る
+    en: Make a branch
+  - ja: 試作では開けない
+    en: Stays closed on the trial
+  - ja: 単元21をエディターで始める（新しいタブ）
+    en: Start Unit 21 in the editor (new tab)
+  - ja: 単元21の会話と解説を読む
+    en: Read the conversation and explanation of Unit 21
+  - ja: "<1>エディターで始める ↗</1>\n            <2>会話と解説を読む</2>\n            <3>シミュレーターで結末の枝分かれを試す</3>\n            <4>理解度を確認</4>"
+    en: '<1>Start in the editor ↗</1> <2>Read the conversation and explanation</2> <3>In the simulator: branching the ending</3> <4>Check what you learned</4>'
+  - ja: 変更案を見せる
+    en: Show your proposed change
+  - ja: 変更案を見せるの単元を開く
+    en: 'Open the unit: Show your proposed change'
+  - ja: 変更案を見せるの図解：試作を送信→本編宛てに提案→相手が取得
+    en: 'Show your proposed change: Send the trial → Propose it to main → The other person gets it'
+  - ja: 提案した版を二人で確認します。
+    en: Two people check the proposed version.
+  - ja: 試作を送信
+    en: Send the trial
+  - ja: 本編宛てに提案
+    en: Propose it to main
+  - ja: 相手が取得
+    en: The other person gets it
+  - ja: 単元22をエディターで始める（新しいタブ）
+    en: Start Unit 22 in the editor (new tab)
+  - ja: 単元22の会話と解説を読む
+    en: Read the conversation and explanation of Unit 22
+  - ja: "<1>エディターで始める ↗</1>\n            <2>会話と解説を読む</2>\n            <3>シミュレーターで指摘・修正・再確認を試す</3>\n            <4>理解度を確認</4>"
+    en: '<1>Start in the editor ↗</1> <2>Read the conversation and explanation</2> <3>In the simulator: comment, fix and check again</3> <4>Check what you learned</4>'
+  - ja: 衝突を再現する
+    en: Make a conflict happen
+  - ja: 衝突を再現するの単元を開く
+    en: 'Open the unit: Make a conflict happen'
+  - ja: 衝突を再現するの図解：同じ一行→二つの変更→取り込みで停止
+    en: 'Make a conflict happen: The same line → Two changes → The merge stops'
+  - ja: 共通の文を二人が違う文に直します。
+    en: Two people change a shared line in different ways.
+  - ja: 同じ一行
+    en: The same line
+  - ja: 二つの変更
+    en: Two changes
+  - ja: 取り込みで停止
+    en: The merge stops
+  - ja: 単元23をエディターで始める（新しいタブ）
+    en: Start Unit 23 in the editor (new tab)
+  - ja: 単元23の会話と解説を読む
+    en: Read the conversation and explanation of Unit 23
+  - ja: "<1>エディターで始める ↗</1>\n            <2>会話と解説を読む</2>\n            <3>シミュレーターで競合解消を試す</3>\n            <4>理解度を確認</4>"
+    en: '<1>Start in the editor ↗</1> <2>Read the conversation and explanation</2> <3>In the simulator: resolving a conflict</3> <4>Check what you learned</4>'
+  - ja: 失敗から直す
+    en: Fix a failure
+  - ja: 失敗から直すの単元を開く
+    en: 'Open the unit: Fix a failure'
+  - ja: 失敗から直すの図解：Gongを外す→参照エラー→Gongに戻す
+    en: 'Fix a failure: Take Gong out → Reference error → Put Gong back'
+  - ja: 音声ファイルを外したときのエラーを読み、同じファイルを元の場所に戻します。
+    en: Read the error you get when you take out a sound file, and put the same file back.
+  - ja: Gongを外す
+    en: Take Gong out
+  - ja: 参照エラー
+    en: Reference error
+  - ja: Gongに戻す
+    en: Put Gong back
+  - ja: 単元24をエディターで始める（新しいタブ）
+    en: Start Unit 24 in the editor (new tab)
+  - ja: 単元24の会話と解説を読む
+    en: Read the conversation and explanation of Unit 24
+  - ja: "<1>エディターで始める ↗</1>\n            <2>会話と解説を読む</2>\n            <3>シミュレーターで自動検査を試す</3>\n            <4>理解度を確認</4>"
+    en: '<1>Start in the editor ↗</1> <2>Read the conversation and explanation</2> <3>In the simulator: automatic checks</3> <4>Check what you learned</4>'
+  - ja: 完成版を残す
+    en: Keep the finished version
+  - ja: 完成版を残すの単元を開く
+    en: 'Open the unit: Keep the finished version'
+  - ja: 完成版を残すの図解：統合版を試す→タグを付ける→配布版を照合
+    en: 'Keep the finished version: Try the merged version → Add a tag → Match the released version'
+  - ja: 上演した版を指定して配布します。
+    en: Name the version you performed, and release that one.
+  - ja: 統合版を試す
+    en: Try the merged version
+  - ja: タグを付ける
+    en: Add a tag
+  - ja: 配布版を照合
+    en: Match the released version
+  - ja: 単元25をエディターで始める（新しいタブ）
+    en: Start Unit 25 in the editor (new tab)
+  - ja: 単元25の会話と解説を読む
+    en: Read the conversation and explanation of Unit 25
+  - ja: "<1>エディターで始める ↗</1>\n            <2>会話と解説を読む</2>\n            <3>シミュレーターで公開・復帰を試す</3>\n            <4>理解度を確認</4>"
+    en: '<1>Start in the editor ↗</1> <2>Read the conversation and explanation</2> <3>In the simulator: publishing and going back</3> <4>Check what you learned</4>'
+  - ja: 素材とは？
+    en: What are assets?
+  - ja: 素材とは？の単元を開く
+    en: 'Open the unit: What are assets?'
+  - ja: 素材とは？の図解：台本にGong→音の一覧を照合→竜宮城で鳴る
+    en: What are assets? Gong in the script → Look it up in the sound list → Sounds at Dragon Castle
+  - ja: 背景や音を台本が名前で呼び出します。
+    en: The script calls the backdrops and sounds by name.
+  - ja: 台本にGong
+    en: Gong in the script
+  - ja: 音の一覧を照合
+    en: Look it up in the sound list
+  - ja: 竜宮城で鳴る
+    en: Sounds at Dragon Castle
+  - ja: 所有者と権限
+    en: Owner and permissions
+  - ja: 所有者と権限の単元を開く
+    en: 'Open the unit: Owner and permissions'
+  - ja: 所有者と権限の図解：所有者を見る→班の名前を照合→書込権限を確認
+    en: 'Owner and permissions: Look at the owner → Match the group''s name → Check you can write'
+  - ja: 送信前に対象の班を確かめます。
+    en: Before you send, make sure it's the right group.
+  - ja: 所有者を見る
+    en: Look at the owner
+  - ja: 班の名前を照合
+    en: Match the group's name
+  - ja: 書込権限を確認
+    en: Check you can write
+  - ja: 台本の差分
+    en: Diff of the script
+  - ja: 台本の差分の単元を開く
+    en: 'Open the unit: Diff of the script'
+  - ja: 台本の差分の図解：変更前の文→書き直した文→次の返事は同じ
+    en: 'Diff of the script: The line before → The rewritten line → The answer is the same'
+  - ja: 削除と追加の組で変更を読みます。
+    en: 'Read a change as a pair: what was removed, and what was added.'
+  - ja: 変更前の文
+    en: The line before
+  - ja: 書き直した文
+    en: The rewritten line
+  - ja: 次の返事は同じ
+    en: The answer is the same
+  - ja: 出典を残す
+    en: Keep the sources
+  - ja: 出典を残すの単元を開く
+    en: 'Open the unit: Keep the sources'
+  - ja: 出典を残すの図解：作者と出典→利用条件→改変内容
+    en: 'Keep the sources: Author and source → Terms of use → What you changed'
+  - ja: 素材ごとに使い方を記録します。
+    en: Record how each asset may be used.
+  - ja: 作者と出典
+    en: Author and source
+  - ja: 利用条件
+    en: Terms of use
+  - ja: 改変内容
+    en: What you changed
+  - ja: Issueとは？
+    en: What is an issue?
+  - ja: Issueとは？の単元を開く
+    en: 'Open the unit: What is an issue?'
+  - ja: Issueとは？の図解：何を変える？→誰が担当？→何で判定？
+    en: What is an issue? What changes? → Who does it? → How do you judge?
+  - ja: 一つの作業に目的と完了条件を書きます。
+    en: For one piece of work, write the purpose and when it's finished.
+  - ja: 何を変える？
+    en: What changes?
+  - ja: 誰が担当？
+    en: Who does it?
+  - ja: 何で判定？
+    en: How do you judge?
+  - ja: 二種類の分岐
+    en: Two kinds of branching
+  - ja: 二種類の分岐の単元を開く
+    en: 'Open the unit: Two kinds of branching'
+  - ja: 二種類の分岐の図解：制作者は枝を選ぶ→上演を始める→観客は物語を見る
+    en: 'Two kinds of branching: Makers choose a branch → Start performing → The audience watches'
+  - ja: 作るときと上演中の選択を分けます。
+    en: Tell choices while making it apart from choices during the performance.
+  - ja: 制作者は枝を選ぶ
+    en: Makers choose a branch
+  - ja: 上演を始める
+    en: Start performing
+  - ja: 観客は物語を見る
+    en: The audience watches
+  - ja: レビューの根拠
+    en: Reasons in a review
+  - ja: レビューの根拠の単元を開く
+    en: 'Open the unit: Reasons in a review'
+  - ja: レビューの根拠の図解：場面を特定→予想と実際→直し方を提案
+    en: 'Reasons in a review: Say which scene → Expected and actual → Suggest a fix'
+  - ja: 相談に必要な情報をそろえます。
+    en: Get together what you need to talk it over.
+  - ja: 場面を特定
+    en: Say which scene
+  - ja: 予想と実際
+    en: Expected and actual
+  - ja: 直し方を提案
+    en: Suggest a fix
+  - ja: 両方の意図を読む
+    en: Read both ideas
+  - ja: 両方の意図を読むの単元を開く
+    en: 'Open the unit: Read both ideas'
+  - ja: 両方の意図を読むの図解：箱を守りたい→優しく伝えたい→両方を一文に
+    en: 'Read both ideas: Protect the box → Say it kindly → Both in one line'
+  - ja: お願いの内容と話し方を分けて考えます。
+    en: Think about what is asked and how it's said separately.
+  - ja: 箱を守りたい
+    en: Protect the box
+  - ja: 優しく伝えたい
+    en: Say it kindly
+  - ja: 両方を一文に
+    en: Both in one line
+  - ja: 自動検査の記録
+    en: Log of automatic checks
+  - ja: 自動検査の記録の単元を開く
+    en: 'Open the unit: Log of automatic checks'
+  - ja: 自動検査の記録の図解：検査名→場面名→音の名前
+    en: 'Log of automatic checks: Name of the check → Name of the scene → Name of the sound'
+  - ja: 失敗した場所を絞り込みます。
+    en: Narrow down where it failed.
+  - ja: 検査名
+    en: Name of the check
+  - ja: 場面名
+    en: Name of the scene
+  - ja: 音の名前
+    en: Name of the sound
+  - ja: タグで過去に戻る
+    en: Back to the past with a tag
+  - ja: タグで過去に戻るの単元を開く
+    en: 'Open the unit: Back to the past with a tag'
+  - ja: タグで過去に戻るの図解：文化祭版→次の改訂→文化祭版を参照
+    en: 'Back to the past with a tag: Festival version → Next update → Look up the festival one'
+  - ja: 版の名前から記録を探します。
+    en: Find a record from the name of a version.
+  - ja: 文化祭版
+    en: Festival version
+  - ja: 次の改訂
+    en: Next update
+  - ja: 文化祭版を参照
+    en: Look up the festival one
+  - ja: 台本を探す
+    en: Find it in the script
+  - ja: 台本を探すの単元を開く
+    en: 'Open the unit: Find it in the script'
+  - ja: 台本を探すの図解：welcome→乙姫の一言→endingへ
+    en: 'Find it in the script: welcome → The Princess''s line → Go to ending'
+  - ja: 場面名から動作をたどります。
+    en: Follow what happens from the name of a scene.
+  - ja: 乙姫の一言
+    en: The Princess's line
+  - ja: endingへ
+    en: Go to ending
+  - ja: 同じ版を開く
+    en: Open the same version
+  - ja: 同じ版を開くの単元を開く
+    en: 'Open the unit: Open the same version'
+  - ja: 同じ版を開くの図解：班の共有先→別々に取得→版番号を照合
+    en: 'Open the same version: The group''s remote → Get it separately → Match the version IDs'
+  - ja: 二人で開始地点をそろえます。
+    en: Two people start from the same place.
+  - ja: 班の共有先
+    en: The group's remote
+  - ja: 別々に取得
+    en: Get it separately
+  - ja: 版番号を照合
+    en: Match the version IDs
+  - ja: 上演を比べる
+    en: Compare them playing
+  - ja: 上演を比べるの単元を開く
+    en: 'Open the unit: Compare them playing'
+  - ja: 上演を比べるの図解：竜宮城に移る→乙姫が話す→太郎が答える
+    en: 'Compare them playing: Go to Dragon Castle → The Princess speaks → Urashima answers'
+  - ja: 表示時間とセリフを確かめます。
+    en: Check how long the lines are shown, and the lines themselves.
+  - ja: 竜宮城に移る
+    en: Go to Dragon Castle
+  - ja: 乙姫が話す
+    en: The Princess speaks
+  - ja: 太郎が答える
+    en: Urashima answers
+  - ja: 音の出番を確認
+    en: Check when sounds play
+  - ja: 音の出番を確認の単元を開く
+    en: 'Open the unit: Check when sounds play'
+  - ja: 音の出番を確認の図解：竜宮城で銅鑼→浜辺へ移る→波の音を聞く
+    en: 'Check when sounds play: Gong at Dragon Castle → Move to the beach → Hear the waves'
+  - ja: 場面と音の対応を耳で確かめます。
+    en: Listen to check which sound goes with which scene.
+  - ja: 竜宮城で銅鑼
+    en: Gong at Dragon Castle
+  - ja: 浜辺へ移る
+    en: Move to the beach
+  - ja: 波の音を聞く
+    en: Hear the waves
+  - ja: 場面を指定する
+    en: Say which scene
+  - ja: 場面を指定するの単元を開く
+    en: 'Open the unit: Say which scene'
+  - ja: 場面を指定するの図解：ending→太郎の姿→箱は閉じたまま
+    en: 'Say which scene: ending → How Urashima looks → The box stays closed'
+  - ja: 相談する箇所を正確に示します。
+    en: Show exactly which place you want to talk about.
+  - ja: 太郎の姿
+    en: How Urashima looks
+  - ja: 箱は閉じたまま
+    en: The box stays closed
+  - ja: 姿をそろえる
+    en: Make the pose match
+  - ja: 姿をそろえるの単元を開く
+    en: 'Open the unit: Make the pose match'
+  - ja: 姿をそろえるの図解：箱を持つ→開く姿を外す→持ち帰ると話す
+    en: 'Make the pose match: Holds the box → Take out the open pose → Says it goes home'
+  - ja: 結末の動作とセリフを見比べます。
+    en: Compare the action and the line at the ending.
+  - ja: 箱を持つ
+    en: Holds the box
+  - ja: 開く姿を外す
+    en: Take out the open pose
+  - ja: 持ち帰ると話す
+    en: Says it goes home
+  - ja: 提案版を上演
+    en: Perform the proposed version
+  - ja: 提案版を上演の単元を開く
+    en: 'Open the unit: Perform the proposed version'
+  - ja: 提案版を上演の図解：提案の版番号→手元と照合→最後まで再生
+    en: 'Perform the proposed version: ID of the proposal → Match it with yours → Play it to the end'
+  - ja: 読み込んだ版の取り違えを防ぎます。
+    en: Make sure you haven't loaded the wrong version.
+  - ja: 提案の版番号
+    en: ID of the proposal
+  - ja: 手元と照合
+    en: Match it with yours
+  - ja: 最後まで再生
+    en: Play it to the end
+  - ja: 解消後の確認
+    en: Check after resolving
+  - ja: 解消後の確認の単元を開く
+    en: 'Open the unit: Check after resolving'
+  - ja: 解消後の確認の図解：印を除く→字下げを確認→一度だけ話す
+    en: 'Check after resolving: Remove the markers → Check the indents → Speaks just once'
+  - ja: 台本の形と上演結果を確かめます。
+    en: Check the form of the script and how it performs.
+  - ja: 印を除く
+    en: Remove the markers
+  - ja: 字下げを確認
+    en: Check the indents
+  - ja: 一度だけ話す
+    en: Speaks just once
+  - ja: 上演で確かめる
+    en: Check by performing
+  - ja: 上演で確かめるの単元を開く
+    en: 'Open the unit: Check by performing'
+  - ja: 上演で確かめるの図解：素材が存在→音が鳴る→音量は適切？
+    en: 'Check by performing: The asset is there → The sound plays → Is the volume right?'
+  - ja: 機械の検査と観客の判断を組み合わせます。
+    en: Combine the checks by the machine with what the audience thinks.
+  - ja: 素材が存在
+    en: The asset is there
+  - ja: 音が鳴る
+    en: The sound plays
+  - ja: 音量は適切？
+    en: Is the volume right?
+  - ja: 公開先から試す
+    en: Try it from the public page
+  - ja: 公開先から試すの単元を開く
+    en: 'Open the unit: Try it from the public page'
+  - ja: 公開先から試すの図解：作品を再生→編集用に開く→取得して照合
+    en: 'Try it from the public page: Play the project → Open it for editing → Download and match'
+  - ja: 閲覧者の経路で作品を確認します。
+    en: Check the project the way visitors reach it.
+  - ja: 作品を再生
+    en: Play the project
+  - ja: 編集用に開く
+    en: Open it for editing
+  - ja: 取得して照合
+    en: Download and match
+  - ja: 台本が短い？
+    en: Is the script short?
+  - ja: 台本が短い？の単元を開く
+    en: 'Open the unit: Is the script short?'
+  - ja: 台本が短い？の図解：メニューだけ→改作用を選ぶ→二場面を確認
+    en: Is the script short? Only the menu → Choose the one to remake → Check both scenes
+  - ja: 公式メニューと改作用の台本を区別します。
+    en: Tell the official menu apart from the script for remaking.
+  - ja: メニューだけ
+    en: Only the menu
+  - ja: 改作用を選ぶ
+    en: Choose the one to remake
+  - ja: 二場面を確認
+    en: Check both scenes
+  - ja: 送信先が違う？
+    en: Is the remote different?
+  - ja: 送信先が違う？の単元を開く
+    en: 'Open the unit: Is the remote different?'
+  - ja: 送信先が違う？の図解：送信前に確認→所有者が違う→操作を中止
+    en: Is the remote different? Check before sending → The owner is different → Stop
+  - ja: 別の班や公式作品に送る前に止まります。
+    en: Stop before you send to another group or the official project.
+  - ja: 送信前に確認
+    en: Check before sending
+  - ja: 所有者が違う
+    en: The owner is different
+  - ja: 操作を中止
+    en: Stop
+  - ja: 友達の版が古い？
+    en: Does a friend have an old version?
+  - ja: 友達の版が古い？の単元を開く
+    en: 'Open the unit: Does a friend have an old version?'
+  - ja: 友達の版が古い？の図解：保存だけ？→記録した？→送信と取得は？
+    en: Does a friend have an old version? Only saved? → Recorded? → Sent and fetched?
+  - ja: 手元から共有先までを調べます。
+    en: Check everything from their device to the remote.
+  - ja: 保存だけ？
+    en: Only saved?
+  - ja: 記録した？
+    en: Recorded?
+  - ja: 送信と取得は？
+    en: Sent and fetched?
+  - ja: 別の端末だけ無音？
+    en: Is only another device silent?
+  - ja: 別の端末だけ無音？の単元を開く
+    en: 'Open the unit: Is only another device silent?'
+  - ja: 別の端末だけ無音？の図解：手元では鳴る→送信内容を確認→音を追加
+    en: Is only another device silent? It plays on yours → Check what was sent → Add the sound
+  - ja: 別コピーで不足を探します。
+    en: Find what's missing in another copy.
+  - ja: 手元では鳴る
+    en: It plays on yours
+  - ja: 送信内容を確認
+    en: Check what was sent
+  - ja: 音を追加
+    en: Add the sound
+  - ja: 一人で練習する？
+    en: Practicing alone?
+  - ja: 一人で練習する？の単元を開く
+    en: 'Open the unit: Practicing alone?'
+  - ja: 一人で練習する？の図解：案を書き出す→時間を置く→観客として読む
+    en: Practicing alone? Write out your idea → Leave some time → Read as the audience
+  - ja: 制作者と確認者の視点を切り替えます。
+    en: Switch between the maker's view and the reviewer's view.
+  - ja: 案を書き出す
+    en: Write out your idea
+  - ja: 時間を置く
+    en: Leave some time
+  - ja: 観客として読む
+    en: Read as the audience
+  - ja: 元に戻したい？
+    en: Want to go back?
+  - ja: 元に戻したい？の単元を開く
+    en: 'Open the unit: Want to go back?'
+  - ja: 元に戻したい？の図解：試作を記録→本編を選ぶ→元の結末を確認
+    en: Want to go back? Record the trial → Choose the main line → Check the first ending
+  - ja: 試作を保存してから本編へ戻ります。
+    en: Save the trial, then go back to the main line.
+  - ja: 試作を記録
+    en: Record the trial
+  - ja: 本編を選ぶ
+    en: Choose the main line
+  - ja: 元の結末を確認
+    en: Check the first ending
+  - ja: 直したのに古い？
+    en: Fixed, but still old?
+  - ja: 直したのに古い？の単元を開く
+    en: 'Open the unit: Fixed, but still old?'
+  - ja: 直したのに古い？の図解：修正を記録→同じ枝に送る→再取得して確認
+    en: Fixed, but still old? Record the fix → Send to the same branch → Get it again and check
+  - ja: 追加の修正を取得し直します。
+    en: Get it again to receive the added fix.
+  - ja: 修正を記録
+    en: Record the fix
+  - ja: 同じ枝に送る
+    en: Send to the same branch
+  - ja: 再取得して確認
+    en: Get it again and check
+  - ja: 迷ったときは？
+    en: Not sure what to do?
+  - ja: 迷ったときは？の単元を開く
+    en: 'Open the unit: Not sure what to do?'
+  - ja: 迷ったときは？の図解：取り込み中→中止する→両案を見直す
+    en: Not sure what to do? During the merge → Cancel it → Look at both ideas again
+  - ja: 原案を保ったまま相談し直します。
+    en: Keep the original idea and talk it over again.
+  - ja: 取り込み中
+    en: During the merge
+  - ja: 中止する
+    en: Cancel it
+  - ja: 両案を見直す
+    en: Look at both ideas again
+  - ja: 緑なら公開できる？
+    en: If it's green, can I publish?
+  - ja: 緑なら公開できる？の単元を開く
+    en: 'Open the unit: If it''s green, can I publish?'
+  - ja: 緑なら公開できる？の図解：検査成功→権利を確認→公開可否を決定
+    en: If it's green, can I publish? The checks passed → Check the rights → Decide whether to publish
+  - ja: 検査を通っても許可が必要です。
+    en: You need permission even when the checks pass.
+  - ja: 検査成功
+    en: The checks passed
+  - ja: 権利を確認
+    en: Check the rights
+  - ja: 公開可否を決定
+    en: Decide whether to publish
+  - ja: 公開できない？
+    en: Can't publish?
+  - ja: 公開できない？の単元を開く
+    en: 'Open the unit: Can''t publish?'
+  - ja: 公開できない？の図解：許可が未確認→非公開を維持→班内で振り返る
+    en: Can't publish? Permission not checked → Keep it private → Look back in the group
+  - ja: 許可が足りない場合も成果を残します。
+    en: Even without permission, keep what you've made.
+  - ja: 許可が未確認
+    en: Permission not checked
+  - ja: 非公開を維持
+    en: Keep it private
+  - ja: 班内で振り返る
+    en: Look back in the group
+  - ja: 応用編　紙芝居を共同制作する ｜ 会話と解説 ｜ プラとモコのGit教室
+    en: 'Advanced: Make a kamishibai together | Conversations and explanations | Pura and Moko''s Git Course'
+  - ja: <1>プラとモコのGit教室</1>　/　応用編の会話と解説
+    en: <1>Pura and Moko's Git Course</1> / Conversations and explanations for the Advanced part
+  - ja: <1><2>16</2> みんなで紙芝居を作ろう！</1><3><4>17</4> 作品のおうちを作ろう</3><5><6>18</6> セリフを書き替えてみよう</5><7><8>19</8> 絵や音を取り替えよう</7><9><10>20</10> 誰が何を作る？</9><11><12>21</12> もう一つの結末を作ろう</11><13><14>22</14> 友達の作品を見てみよう</13><15><16>23</16> 二人とも同じセリフを直しちゃった！</15><17><18>24</18> 公開前に自動で点検しよう</17><19><20>25</20> 完成した紙芝居を世界に届けよう</19>
+    en: <1><2>16</2> Let's make a kamishibai together!</1> <3><4>17</4> Make a home for your project</3> <5><6>18</6> Rewrite a line</5> <7><8>19</8> Change the pictures and sounds</7> <9><10>20</10> Who makes what?</9> <11><12>21</12> Make another ending</11> <13><14>22</14> Look at a friend's project</13> <15><16>23</16> We both changed the same line!</15> <17><18>24</18> Check automatically before publishing</17> <19><20>25</20> Bring the finished kamishibai to the world</19>
+  - ja: 16　Git：みんなで紙芝居を作ろう！
+    en: '16. Git: Let''s make a kamishibai together!'
+  - ja: 二つの場面を上演し、セリフ・素材と台本の対応を説明します。
+    en: Perform two scenes, and explain how the lines and assets match the script.
+  - ja: Git：みんなで紙芝居を作ろう！を開いて始める
+    en: 'Open Git: Let''s make a kamishibai together!'
+  - ja: 開始版と完成見本を別々に開ける。
+    en: We can open the starting version and the finished sample separately.
+  - ja: 二つの結末の違いと、変えたい箇所を一つ説明できる。
+    en: I can explain how the two endings differ, and one place I want to change.
+  - ja: シミュレーターで二つの上演の比較を試す
+    en: 'In the simulator: comparing two performances'
+  - ja: 第16単元の実習
+    en: 'Unit 16: practice'
+  - ja: 班の作品を準備する・途中から始める
+    en: Get your group's project ready, or join partway
+  - ja: 「玉手箱の約束」の開始版を上演し、竜宮城で乙姫が何を頼んだか書こう。
+    en: Perform the starting version of "The Promise of the Tamatebako", and write what the Princess asked for at Dragon Castle.
+  - ja: 浜辺で、浦島の最後の一言と手元の絵を記録しよう。完成見本も同じ場所で止めよう。
+    en: Record the last thing Urashima says on the beach, and the picture of what Urashima is holding. Stop the finished sample at the same place.
+  - ja: 二つの台本の ending を比べ、絵を決めた行とセリフを決めた行を指そう。
+    en: Compare ending in the two scripts, and point to the line that decided the picture and the line that decided the words.
+  - ja: うまくいかないとき
+    en: If it doesn't work
+  - ja: 話が始まらなければ作品名を確認しよう。公式のメニュー用SB3と、実習用の開始版は別のファイルだよ。
+    en: If the story doesn't start, check the name of the project. The official SB3 for the menu and the starting version for practice are different files.
+  - ja: <1>確認問題</1>　最後のセリフだけ「持って帰ろう」に変えると、どこがおかしい？
+    en: '<1>Question</1>: If you change only the last line to "I''ll take it home just as it is.", what looks wrong?'
+  - ja: 解答例を読む
+    en: Read the sample answer
+  - ja: 絵では箱を開けて煙が出る。最後の Urashima.show の skin も Urashima-box-1 にすると、手に持ったままになる。
+    en: In the picture, the box is opened and smoke comes out. Change skin in the last Urashima.show to Urashima-box-1, too, and Urashima keeps holding the closed box.
+  - ja: 第16単元の移動
+    en: 'Unit 16: previous and next'
+  - ja: 次へ（第17単元）
+    en: Next (Unit 17)
+  - ja: 17　Git：作品のおうちを作ろう
+    en: '17. Git: Make a home for your project'
+  - ja: 班の練習先を作り、二人が同じ開始版を開いたか確かめます。
+    en: Make a practice repository for your group, and check that two people opened the same starting version.
+  - ja: Git：作品のおうちを作ろうを開いて始める
+    en: 'Open Git: Make a home for your project'
+  - ja: 25分
+    en: 25 min
+  - ja: 第16単元の開始版と、班が使ってよいGitHubの練習先を用意した。
+    en: We have the starting version from Unit 16, and a practice repository on GitHub that the group may use.
+  - ja: 班の所有者、送信先、開始コミット、上演結果を記録した。
+    en: I wrote down the group's owner, where we send, the starting commit and how the performance went.
+  - ja: シミュレーターでリポジトリ複製を試す
+    en: 'In the simulator: copying a repository'
+  - ja: 第17単元の実習
+    en: 'Unit 17: practice'
+  - ja: 練習用テンプレートで「Use this template」から新規作成。所有者と公開範囲を確認し、班の練習用リポジトリを作ろう。先生が用意した班はそのURLを使おう。
+    en: On the practice template, make a new repository with "Use this template". Check the owner and who can see it, and make your group's practice repository. If your teacher has made one, use its URL. The script in the template is in Japanese.
+  - ja: Code で班のURLを確認して作業用コピーを取得しよう。ルートに project.source.json と assets がそろっているか確かめよう。
+    en: Check your group's URL with Code, and get a working copy. Make sure that project.source.json and assets are at the top level.
+  - ja: 別の場所にも同じ版を取得し、開始コミットのIDを比べよう。対応環境で作品を開き、乙姫の一言と結末を第16単元の記録と比べよう。
+    en: Get the same version in another place, too, and compare the IDs of the starting commits. Open the project where it's supported, and compare what the Princess says and the ending with your record from Unit 16.
+  - ja: 原作のURLなら送信せず班のURLから取り直そう。フォルダを開けない場合は先生の開始版で鑑賞し、フォルダ実技は未実施と記録しよう。
+    en: If the URL is the original's, don't send anything. Get it again from your group's URL. If you can't open the folder, watch your teacher's starting version, and record the folder practice as not done.
+  - ja: <1>確認問題</1>　同じ作品名のコピーが二つある。何を見れば班の作品だと分かる？
+    en: '<1>Question</1>: There are two copies with the same project name. How do you tell which one is your group''s?'
+  - ja: 送信先の所有者とリポジトリ名を確認する。開始版が同じかは、班の二つのコピーのコミットIDで比べる。
+    en: Check the owner and the repository name of the place it sends to. To see whether the starting version is the same, compare the commit IDs of the group's two copies.
+  - ja: 第17単元の移動
+    en: 'Unit 17: previous and next'
+  - ja: <1>前へ（第16単元）</1> · <2>次へ（第18単元）</2>
+    en: <1>Previous (Unit 16)</1> · <2>Next (Unit 18)</2>
+  - ja: 18　Git：セリフを書き替えてみよう
+    en: '18. Git: Rewrite a line'
+  - ja: 乙姫の一言だけを書き替え、別の作業コピーから確認します。
+    en: Rewrite just one thing the Princess says, and check it from another working copy.
+  - ja: Git：セリフを書き替えてみようを開いて始める
+    en: 'Open Git: Rewrite a line'
+  - ja: 班の開始版を取得し、未保存の変更がない。
+    en: I have the group's starting version, with no unsaved changes.
+  - ja: 乙姫の一言を変え、別のコピーで変更を確認した。
+    en: I changed one thing the Princess says, and checked the change in another copy.
+  - ja: <1>シミュレーターでセリフの記録と復元を試す</1> <2>実ファイルで変更と復元を確認する</2>
+    en: '<1>In the simulator: recording and restoring a line</1> <2>Check the change and the restore in real files</2>'
+  - ja: 第18単元の実習
+    en: 'Unit 18: practice'
+  - ja: 練習用ブランチ lines でステージの組込台本を開き、welcome の「この箱は開けないでくださいね。」を「この玉手箱は、開けないでね。」に変えよう。
+    en: On the practice branch lines, open the script embedded in the Stage. In welcome, change "Please don't open this box." to "Please don't open this tamatebako."
+  - ja: 保存して上演し、返事と結末を確かめよう。差分で台本の一言と自動更新の情報を見分けよう。画面設定は今回の記録に含めないよ。
+    en: Save and perform it, and check the answer and the ending. In the diff, tell the line of the script apart from the information that's updated automatically. Don't put the screen settings in this record.
+  - ja: 「箱の名前を初めて聞く人にも伝える」と記録して班の lines に送ろう。別コピーで同じブランチを更新し、乙姫の言葉を確認しよう。
+    en: Record it with "Give the name of the box to people who hear it for the first time", and send it to the group's lines. Update the same branch in the other copy, and check what the Princess says.
+  - ja: 台本のタブが見つからないときはステージを選び直そう。JSON内の整合性情報は手で直さず、変更前のコピーから編集をやり直そう。
+    en: If you can't find the script tab, select the Stage again. Don't fix the integrity value in the JSON by hand. Start the edit over from the copy before the change.
+  - ja: <1>確認問題</1>　セリフは一つしか変えていないのに、なぜバイト数や整合性情報が変わる？
+    en: '<1>Question</1>: You changed only one line. Why do the number of bytes and the integrity value change, too?'
+  - ja: 保存時に台本の長さと内容を確かめる値も計算し直されるから。画像と音に変更がないことも確認する。
+    en: When you save, the length of the script and the value that checks its content are worked out again. Also check that the pictures and sounds haven't changed.
+  - ja: 第18単元の移動
+    en: 'Unit 18: previous and next'
+  - ja: <1>前へ（第17単元）</1> · <2>次へ（第19単元）</2>
+    en: <1>Previous (Unit 17)</1> · <2>Next (Unit 19)</2>
+  - ja: 19　Git：絵や音を取り替えよう
+    en: '19. Git: Change the pictures and sounds'
+  - ja: 背景と音の変更を、参照・出典と一緒に記録します。
+    en: Record changes to the backdrop and sound, together with their references and sources.
+  - ja: Git：絵や音を取り替えようを開いて始める
+    en: 'Open Git: Change the pictures and sounds'
+  - ja: 第18単元の lines に移動した。途中からなら開始版のコピーを使う。
+    en: I moved to lines from Unit 18. If you're joining here, use a copy of the starting version.
+  - ja: 一つの演出変更を別コピーで再現し、不要な変更を戻した。
+    en: I reproduced one change in another copy, and took back the changes we don't need.
+  - ja: シミュレーターで背景と音を比べる
+    en: 'In the simulator: comparing backdrops and sounds'
+  - ja: 第19単元の実習
+    en: 'Unit 19: practice'
+  - ja: 試作ブランチで最初の場面 welcome の stage だけを Dragon Castle から Beach1 に替えよう。保存して上演すると、次の場面 ending でも浜辺のままだね。
+    en: On a trial branch, change only stage in the first scene, welcome, from Dragon Castle to Beach1. Save and perform it. In the next scene, ending, it's still the beach.
+  - ja: 今度は welcome の sound を Gong から Ocean Wave に替えよう。絵だけ替えたときと比べて、音の始まりやセリフとの重なりはどう変わったかな。
+    en: Now change sound in welcome from Gong to Ocean Wave. Compared with changing only the picture, how do the start of the sound and the way it overlaps the lines differ?
+  - ja: 残す変更だけを記録しよう。CREDITS.json で作者・出典・利用条件を確かめて、別コピーでも絵と音が出るか上演しよう。次の単元では元の開始版を使うよ。
+    en: Record only the changes you want to keep. Check the authors, sources and terms in CREDITS.json, and perform it in another copy to see that the pictures and sounds are there. The next unit uses the original starting version.
+  - ja: 素材が欠けたら元の参照を戻すか、利用を確認した素材を登録し直して送ろう。自分の端末だけにあるファイルの場所は書かない。
+    en: If an asset is missing, go back to the original reference, or add an asset you've checked you can use, and send it. Don't write the location of a file that's only on your own device.
+  - ja: <1>確認問題</1>　友達の画面でだけ絵が出ないとき、何を比べる？
+    en: '<1>Question</1>: The picture is missing only on your friend''s screen. What do you compare?'
+  - ja: 同じコミットか、台本の名前と作品の背景名が一致するか、対応する画像が共有先の assets にあるかを調べる。
+    en: Check whether you both have the same commit, whether the name in the script matches the backdrop's name in the project, and whether the image is in assets on the remote.
+  - ja: 第19単元の移動
+    en: 'Unit 19: previous and next'
+  - ja: <1>前へ（第18単元）</1> · <2>次へ（第20単元）</2>
+    en: <1>Previous (Unit 18)</1> · <2>Next (Unit 20)</2>
+  - ja: 20　Git：誰が何を作る？
+    en: '20. Git: Who makes what?'
+  - ja: 場面ごとに担当と確認方法を決め、作業の順番を相談します。
+    en: Decide who does each scene and how to check it, and talk over the order of the work.
+  - ja: Git：誰が何を作る？を開いて始める
+    en: 'Open Git: Who makes what?'
+  - ja: 班の main で開始版の結末を確認した。
+    en: I checked the ending of the starting version on the group's main.
+  - ja: 担当者が引き受けられるIssueと、確認担当・作業順が決まった。
+    en: We have issues that each person can take on, someone to check, and the order of the work.
+  - ja: シミュレーターでIssue作成・分担を試す
+    en: 'In the simulator: making an issue and sharing out work'
+  - ja: 一人で練習する（アカウント不要）
+    en: Practice alone (no account needed)
+  - ja: 第20単元の実習
+    en: 'Unit 20: practice'
+  - ja: 「浦島が約束を守る結末にする」というIssueを作り、今の結末と変えたい理由を書こう。
+    en: Make an issue called "An ending where Urashima keeps the promise", and write the ending now and why you want to change it.
+  - ja: 脚本担当は最後の二言、美術担当は最後の衣装、演出担当は浜辺の場面を確認しよう。誰がどの行を変えるか相談しよう。
+    en: The writer checks the last two lines, the artist checks the last costume, and the director checks the beach scene. Talk over who changes which line of the script.
+  - ja: 同じ台本を編集する順番を決め、別の人が合否を判定できる条件を書こう。一人なら作者役と確認役を分けて二度点検しよう。
+    en: Decide the order for editing the same script, and write a condition that someone else can use to say pass or fail. If you're alone, check twice, once as the author and once as the reviewer.
+  - ja: 同じ行に二人の名前があったら、先に片方の案を見せ合ってから、反映担当と確認担当を分けよう。
+    en: If two people have their names on the same line of the script, show each other your ideas first. Then decide who puts it in and who checks it.
+  - ja: <1>確認問題</1>　「もっとよくする」を、確認できる条件に書き替えると？
+    en: '<1>Question</1>: How would you rewrite "Make it better" as a condition you can check?'
+  - ja: 浜辺で浦島が「このまま持って帰ろう。」と言い、箱から煙が出ない。竜宮城での約束も聞き取れる。
+    en: On the beach, Urashima says "I'll take it home just as it is.", and no smoke comes out of the box. You can also hear the promise at Dragon Castle.
+  - ja: 第20単元の移動
+    en: 'Unit 20: previous and next'
+  - ja: <1>前へ（第19単元）</1> · <2>次へ（第21単元）</2>
+    en: <1>Previous (Unit 19)</1> · <2>Next (Unit 21)</2>
+  - ja: 21　Git：もう一つの結末を作ろう
+    en: '21. Git: Make another ending'
+  - ja: 元の結末を保ち、箱を開けない案を別のブランチで試します。
+    en: Keep the original ending, and try the idea of not opening the box on another branch.
+  - ja: Git：もう一つの結末を作ろうを開いて始める
+    en: 'Open Git: Make another ending'
+  - ja: 第20単元のIssueと開始版の main がある。
+    en: We have the issue from Unit 20 and main with the starting version.
+  - ja: 元の結末を保ったまま、別の結末をブランチに記録した。
+    en: I kept the original ending, and recorded another ending on a branch.
+  - ja: シミュレーターで結末の枝分かれを試す
+    en: 'In the simulator: branching the ending'
+  - ja: 第21単元の実習
+    en: 'Unit 21: practice'
+  - ja: main のコミットIDを控え、ending-keep を作ろう。今のブランチ名を確認しよう。
+    en: Write down the commit ID of main, and make ending-keep. Check the name of the current branch.
+  - ja: ending で「中が気になるけど、約束したんだ。」と迷わせ、最後の衣装を Urashima-box-1 にして「このまま持って帰ろう。」で終えよう。
+    en: In ending, have Urashima hesitate with "I want to look inside but I promised." Change the last costume to Urashima-box-1, and finish with "I'll take it home just as it is."
+  - ja: 上演してIssueの条件を確認し、番号を記録に添えて送ろう。main に切り替えて元の結末が残っているかも見よう。
+    en: Perform it and check the condition in the issue. Add the issue's number to the record, and send it. Switch to main and see that the original ending is still there, too.
+  - ja: main で編集していたら、変更を捨てずに作業用ブランチへ引き継ごう。切り替えを拒否されたら別名で控えを保存してから相談しよう。
+    en: If you've been editing on main, don't throw the changes away. Carry them over to a working branch. If the switch is refused, save a spare copy under another name, then ask for help.
+  - ja: <1>確認問題</1>　上演中の観客はブランチを選んで結末を変えられる？
+    en: '<1>Question</1>: Can the audience change the ending by choosing a branch during the performance?'
+  - ja: 今回のブランチを選ぶのは制作者。観客が上演中に選ぶには、台本に選択肢と行き先を用意する必要がある。
+    en: The people who make it choose the branch. For the audience to choose during the performance, the script needs choices and scenes they lead to.
+  - ja: 第21単元の移動
+    en: 'Unit 21: previous and next'
+  - ja: <1>前へ（第20単元）</1> · <2>次へ（第22単元）</2>
+    en: <1>Previous (Unit 20)</1> · <2>Next (Unit 22)</2>
+  - ja: 22　Git：友達の作品を見てみよう
+    en: '22. Git: Look at a friend''s project'
+  - ja: 変更案を送り、上演結果を根拠に直してほしい箇所を伝えます。
+    en: Send a proposed change, and use the performance to explain what you'd like fixed.
+  - ja: Git：友達の作品を見てみようを開いて始める
+    en: 'Open Git: Look at a friend''s project'
+  - ja: 30分
+    en: 30 min
+  - ja: ending-keep を共有した。途中参加なら班の提案版と元の版を用意する。
+    en: We've shared ending-keep. If you're joining here, get the group's proposed version and the original version ready.
+  - ja: 提案、上演に基づく意見、修正、再確認の記録がそろった。
+    en: We have the proposal, comments based on the performance, the fix and the second check.
+  - ja: シミュレーターで指摘・修正・再確認を試す
+    en: 'In the simulator: comment, fix and check again'
+  - ja: 第22単元の実習
+    en: 'Unit 22: practice'
+  - ja: 取り込み先 main、提案元 ending-keep でPRを開こう。Issue番号、見てほしい場面、再生手順を書こう。
+    en: Open a PR from ending-keep into main. Write the issue's number, the scene you want people to look at, and the steps to play it.
+  - ja: 確認役は Files changed と提案版の上演を比べよう。最後の衣装、最後の一言、竜宮城の場面を点検しよう。
+    en: The reviewer compares Files changed with a performance of the proposed version. Check the last costume, the last line and the Dragon Castle scene.
+  - ja: 作者は指摘への対応を同じブランチに送り、確認役は新しいコミットで再上演しよう。第23単元用に統合前のIDを控えよう。
+    en: The author sends the fix to the same branch, and the reviewer performs it again from the new commit. Write down the ID before the merge, for Unit 23.
+  - ja: 差分が空なら比較方向と送信済みコミットを確認しよう。相手の作業中のコピーを直接上書きしない。
+    en: If the diff is empty, check which way you're comparing and which commits you've sent. Never write over the copy the other person is working on.
+  - ja: <1>確認問題</1>　「よかった！」に何を加えると、次の編集に役立つ？
+    en: '<1>Question</1>: What could you add to "It was good!" so that it helps with the next edit?'
+  - ja: 「浜辺で煙は出なかった。最後の言葉は読めたけれど、その前の迷う一言が短かった」と、見た場所と改善案を伝える。
+    en: 'Say where you looked and what could be better: "No smoke came out on the beach. I could read the last line, but the hesitating line before it was too short."'
+  - ja: 第22単元の移動
+    en: 'Unit 22: previous and next'
+  - ja: <1>前へ（第21単元）</1> · <2>次へ（第23単元）</2>
+    en: <1>Previous (Unit 21)</1> · <2>Next (Unit 23)</2>
+  - ja: 23　Git：二人とも同じセリフを直しちゃった！
+    en: '23. Git: We both changed the same line!'
+  - ja: 同じ行に加えた二つの変更を読み、意図を残す一文に直します。
+    en: Read two changes made to the same line, and turn them into one that keeps both ideas.
+  - ja: Git：二人とも同じセリフを直しちゃった！を開いて始める
+    en: 'Open Git: We both changed the same line!'
+  - ja: 35分
+    en: 35 min
+  - ja: 同じ開始コミットから練習用の二つの枝を作れる。
+    en: We can make two practice branches from the same starting commit.
+  - ja: 両案の意図を説明し、統合版で両者が同じ結果を確認した。
+    en: I explained both ideas, and we both saw the same result in the merged version.
+  - ja: シミュレーターで競合解消を試す
+    en: 'In the simulator: resolving a conflict'
+  - ja: 第23単元の実習
+    en: 'Unit 23: practice'
+  - ja: 練習専用の基点から promise-a と promise-b を作り、同じ乙姫の一言を「玉手箱は開けないで」と「私との約束を忘れないで」に変えて別々に記録しよう。
+    en: From a starting point just for practice, make promise-a and promise-b. Change the same line of the Princess to "Please don't open the tamatebako." and "Please don't forget your promise to me.", and record them separately.
+  - ja: 練習用統合先にAを取り込み、次にBを取り込もう。必要に応じて外部Gitを使い、競合した行と両方の意図を確認しよう。
+    en: Merge A into the practice branch, then merge B. Use external Git if you need to, and look at the line in conflict and at both ideas.
+  - ja: 合意した一言を選んだ側の正常な台本にEditorで反映し、再保存しよう。競合印がないこと、検査、上演を確認して統合を記録し、二人とも更新しよう。
+    en: In the editor, put the line you agreed on into the working script from the side you chose, and save it again. Check that there are no conflict markers, run the checks and perform it. Then record the merge, and both of you update.
+  - ja: 合意できなければ練習用のマージを中止して基点を確認しよう。競合中のJSONを開けないときは両案を別コピーで読み、解消は先生と行おう。
+    en: If you can't agree, cancel the practice merge and check the starting point. If you can't open the JSON during a conflict, read both ideas in separate copies, and resolve it with your teacher.
+  - ja: <1>確認問題</1>　セリフと整合性情報を別々の案から選んでもよい？
+    en: '<1>Question</1>: Is it OK to take the line from one side and the integrity value from the other?'
+  - ja: 組合せが一致しなくなる。正常な一方を基に「約束だよ。玉手箱は開けないでね。」と編集して保存し、他の変更も残ったか調べる。
+    en: They wouldn't match any more. Start from one side that works, edit it to "You promised. Please don't open the tamatebako.", save it, and check that the other changes are still there, too.
+  - ja: 第23単元の移動
+    en: 'Unit 23: previous and next'
+  - ja: <1>前へ（第22単元）</1> · <2>次へ（第24単元）</2>
+    en: <1>Previous (Unit 22)</1> · <2>Next (Unit 24)</2>
+  - ja: 24　Git：公開前に自動で点検しよう
+    en: '24. Git: Check automatically before publishing'
+  - ja: 失敗した検査の記録から原因を探し、修正後の結果と比べます。
+    en: Find the cause from the log of a failed check, and compare it with the result after the fix.
+  - ja: Git：公開前に自動で点検しようを開いて始める
+    en: 'Open Git: Check automatically before publishing'
+  - ja: 検査が動く練習用リポジトリで、成功済みの版を確認した。
+    en: In a practice repository where the checks run, I found a version that passed.
+  - ja: 失敗ログと修正後の成功結果を同じPRで説明できる。
+    en: I can explain the log of the failure and the success after the fix in the same PR.
+  - ja: シミュレーターで自動検査を試す
+    en: 'In the simulator: automatic checks'
+  - ja: 第24単元の実習
+    en: 'Unit 24: practice'
+  - ja: 練習専用ブランチで Gong の音声ファイルを一時的に外す実験をしよう。取り除く前にファイル名と直前のコミットを控えよう。
+    en: On a branch just for practice, let's try taking out the Gong sound file for a while. Before you remove it, write down the file name and the commit just before.
+  - ja: 練習PRの Checks から失敗した処理を開き、最初のエラーと不足した素材を記録しよう。失敗版は統合しない。
+    en: From Checks on the practice PR, open the step that failed, and record the first error and the missing asset. Don't merge the failed version.
+  - ja: 同じ音声を元の位置に復元し、同じPRに追加で送ろう。検査が成功したら竜宮城の音とセリフの間を上演で確認しよう。
+    en: Put the same sound back where it was, and send it to the same PR. When the check passes, perform it and listen to the sound at Dragon Castle and the timing of the lines.
+  - ja: 検査自体が始まらないときは権限や実行条件を確認しよう。設定を勝手に変えず、先生の失敗・成功ログで読解だけを行おう。
+    en: If the check itself doesn't start, look at the permissions and at what makes it run. Don't change the settings on your own. Just read your teacher's logs of a failure and a success.
+  - ja: <1>確認問題</1>　検査が緑なら音の大きさもちょうどよい？
+    en: '<1>Question</1>: If the check is green, is the volume of the sound right, too?'
+  - ja: ファイルがそろっていても、音の大きさや鳴るタイミングまでは判断できない。聞き手に確かめてもらう。
+    en: Even when all the files are there, it can't judge how loud a sound is or when it plays. Ask someone to listen.
+  - ja: 第24単元の移動
+    en: 'Unit 24: previous and next'
+  - ja: <1>前へ（第23単元）</1> · <2>次へ（第25単元）</2>
+    en: <1>Previous (Unit 23)</1> · <2>Next (Unit 25)</2>
+  - ja: 25　Git：完成した紙芝居を世界に届けよう
+    en: '25. Git: Bring the finished kamishibai to the world'
+  - ja: 作品を公開する条件を判断し、上演した版へ戻れる記録を残します。
+    en: Decide what's needed to publish, and leave a record that takes you back to the version you performed.
+  - ja: Git：完成した紙芝居を世界に届けようを開いて始める
+    en: 'Open Git: Bring the finished kamishibai to the world'
+  - ja: 検査済みの統合版と、公開範囲を決められる責任者がいる。
+    en: We have a merged version that passed the checks, and someone who can decide who gets to see it.
+  - ja: 公開判断、作品の版、確認結果、次の改善点を記録した。
+    en: I wrote down what we decided about publishing, the version of the project, the results of the checks and what to improve next.
+  - ja: シミュレーターで公開・復帰を試す
+    en: 'In the simulator: publishing and going back'
+  - ja: 第25単元の実習
+    en: 'Unit 25: practice'
+  - ja: 班で氏名・履歴・秘密情報・素材の出典と利用条件を確認しよう。公開しない場合は班内の成果物で確認して判断理由を残そう。
+    en: In your group, check the names, the history, any secrets, and the sources and terms of the assets. If you don't publish, check the files inside the group and record why you decided that.
+  - ja: 許可がある場合だけ、検査済みのコミットに版の目印を付け、管理者が公開手順を実行しよう。別のブラウザーで公開先から再生・取得・編集を試そう。
+    en: Only if you have permission, mark the version on the commit that passed the checks, and have the administrator do the publishing steps. In another browser, try to play it, download it and edit it from the published place.
+  - ja: 改訂後も前の版のIDから元の作品を探そう。戻す練習は練習先で変更を打ち消す記録を作って再検査し、次の改善をIssueにしよう。
+    en: After you've updated it, too, find the original project from the ID of the earlier version. To practice going back, make a record in the practice repository that cancels the change, and check it again. Then make an issue for the next improvement.
+  - ja: 公開を止める必要があれば管理者に連絡し、配信を止めよう。秘密情報を出した場合は履歴の削除だけで済ませず、失効と再発行を依頼しよう。
+    en: If you need to stop publishing, contact the administrator and take it down. If a secret got out, don't stop at deleting it from the history. Ask to have it canceled and a new one made.
+  - ja: <1>確認問題</1>　文化祭で使った版と今の版が違う。どちらを先生に渡す？
+    en: '<1>Question</1>: The version used at the festival differs from the current one. Which one do you hand to your teacher?'
+  - ja: 文化祭のタグとコミットIDを照合し、その時の成果物を渡す。最新のURLだけでは後から内容が変わることがある。
+    en: Match the festival's tag with the commit ID, and hand over the files from that time. With only the latest URL, the content may change later.
+  - ja: 第25単元の移動
+    en: 'Unit 25: previous and next'
+  - ja: 前へ（第24単元）
+    en: Previous (Unit 24)

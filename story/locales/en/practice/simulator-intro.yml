@@ -60,6 +60,24 @@ strings:
     en: Only one changes it to 7 and saves
   - ja: 保存しただけでは共有先も仲間の作品も変わりません。練習では三つともブラウザーの中にあり、実際の共有先には接続しません。
     en: Saving alone doesn't change the remote or your friend's project. In the practice, all three are inside the browser, and nothing connects to a real remote.
+  - ja: 二つの結末、どこが変わった？
+    en: What changed between the two endings?
+  - ja: 開始版
+    en: Start
+  - ja: 見本
+    en: Sample
+  - ja: 班の作品は？
+    en: Your group's project?
+  - ja: 変わらない
+    en: Unchanged
+  - ja: 開始版を見る
+    en: Look at the starting version
+  - ja: 見本と比べる
+    en: Compare it with the sample
+  - ja: 班の作品を確認する
+    en: Check your group's project
+  - ja: 一人で上演を比較できます。班の作品に反映するには、実際に台本と絵を直して記録を共有しましょう。
+    en: You can compare the performances on your own. To put it in your group's project, really change the script and the picture, and share the record.
   - ja: 練習
     en: Practice
   - ja: 順に再生

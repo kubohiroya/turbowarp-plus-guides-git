@@ -1,0 +1,35 @@
+# 練習用ZIP「玉手箱の約束」（examples/tamatebako.zip）と、同じ台本を使う練習室の英訳。長い文から順に差し替える。
+# 台本のセリフは git-story-*.yml と practice/story.yml でも同じ訳を使う。YAML の { } の中に入るので、読点（,）は使わない。
+strings:
+  - ja: 玉手箱の約束 / My-Urashima 改作、MPL-2.0。変更履歴はこのリポジトリを参照。
+    en: The Promise of the Tamatebako / a remake of My-Urashima, MPL-2.0. See this repository for the history of changes.
+  - ja: 原画を720pxに縮小。
+    en: 'Original reduced to 720 px. '
+  - ja: 変更なし
+    en: No changes
+  - ja: 'A: 乙姫が箱の約束を伝える'
+    en: 'A: The Princess asks for a promise about the box'
+  - ja: 玉手箱の約束 / Git教室の練習専用コピー
+    en: The Promise of the Tamatebako / a copy just for practice in the Git Course
+  - ja: /turbowarp-plus-guides-git/story-lab.html
+    en: /turbowarp-plus-guides-git/en/story-lab.html
+  - ja: '配布元 https:'
+    en: 'Made from: https:'
+  - ja: 作品の出典と利用条件は CREDITS.json と LICENSE を参照してください。台本は project.source.json に含まれます。送信先の設定はありません。
+    en: For the sources and terms of use, see CREDITS.json and LICENSE. The script is in project.source.json. No place to send to is set.
+  - ja: 'title: 玉手箱の約束'
+    en: 'title: The Promise of the Tamatebako'
+  - ja: Princess（720px に縮小）
+    en: Princess (reduced to 720 px)
+  - ja: この箱は開けないでくださいね。
+    en: Please don't open this box.
+  - ja: はい、約束します。
+    en: I promise.
+  - ja: でも、中には何があるんだろう。
+    en: But what could be inside?
+  - ja: しまった！　開けちゃった！
+    en: Oh no! I opened it!
+  - ja: ポーズ認識
+    en: Pose match
+  - ja: チャージ
+    en: Charge

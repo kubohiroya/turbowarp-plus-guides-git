@@ -7,7 +7,7 @@ strings:
   - ja: 共有先も公開先も、このブラウザーの中で再現します。実際の GitHub や作品には影響しません。
     en: The remote and the published page are all acted out in this browser. Nothing changes on the real GitHub or in your projects.
   - ja: <1>手元の実験室</1><2>学習成果レポート</2>
-    en: <1>Local lab</1> <2>Learning report (in Japanese)</2>
+    en: <1>Local lab</1> <2>Learning report</2>
   - ja: 練習を選ぶ
     en: Choose a practice
   - ja: '<1>自由操作</1><2>結果を予想</2><3>一人二役</3><4>総合演習</4>
@@ -113,7 +113,7 @@ strings:
   - ja: 一人二役で競合も試すなら、モコが承認した後、統合する前に main で星を9個にしてコミットし、push します。プラに交代して stars で pull すると、二人が選んだ星の数を比べられます。
     en: 'To try a conflict in "Two roles", too: after Moko approves and before merging, change to 9 stars on main, commit and push. Then switch to Pura and pull on stars, and you can compare the numbers of stars the two people chose.'
   - ja: <1>操作の手順を見る</1>　<2>第12単元で送受信を練習する</2>　<3>学習の進み具合</3>
-    en: <1>See the steps (in Japanese)</1> <2>Practice sending and receiving in Unit 12</2> <3>Your progress (in Japanese)</3>
+    en: <1>See the steps</1> <2>Practice sending and receiving in Unit 12</2> <3>Your progress</3>
   - ja: 同じ項目が競合しました
     en: There's a conflict in the same item
   - ja: 統合を中止

@@ -1,5 +1,5 @@
 {
-  "source": "85b255722f65f9456c8728d3defe2e99f71712611da1d7c8b64e184c4907b950",
+  "source": "a9310a3a8d7b3064692ffbabd50d8b52ec1736564a8d55a9aaafb119e891e438",
   "files": {
     "repository-0": {
       "sha256": "cb79aadac1f01e3dfc968620a93f5cdd3826024f2d972071e79f22ba50b38840",
@@ -119,6 +119,86 @@
         800,
         54714,
         108076
+      ]
+    },
+    "story-tour-0": {
+      "sha256": "c500bf5da33887062cc8bfa9274957424ea6a3711d56ba0a49c59caab5a80d6e",
+      "offsets": [
+        800,
+        53154,
+        105058
+      ]
+    },
+    "story-home-0": {
+      "sha256": "6dfdf211fc5e11fc5effea500bc5d49646682b4bf6f4a87137386163ced15ef7",
+      "offsets": [
+        800,
+        51803,
+        101322
+      ]
+    },
+    "story-lines-0": {
+      "sha256": "95ef88b9644f7a49da7d32eb8eed6f1e71f4714ebd4d1b92b55a8ed32b291461",
+      "offsets": [
+        800,
+        43886,
+        90773
+      ]
+    },
+    "story-assets-0": {
+      "sha256": "2d7a4837ea118627eddcd4b50c462f27dda88be8f980a5b5e64448991f510b7b",
+      "offsets": [
+        800,
+        50117,
+        99774
+      ]
+    },
+    "story-issues-0": {
+      "sha256": "56f89698886f15ddd796dace3d5a1e69499d2a4ad9f57ee191262b75069f6802",
+      "offsets": [
+        800,
+        48879,
+        97023
+      ]
+    },
+    "story-ending-0": {
+      "sha256": "71789327a59d7e2d3a3ece714774c04e067ad6ad3d58fac17eddd7452bde7602",
+      "offsets": [
+        800,
+        49004,
+        98013
+      ]
+    },
+    "story-review-0": {
+      "sha256": "7fa043e78497a213500a977a58e60bf44b95a7eee3a2aee0d3df50b2904b1d6c",
+      "offsets": [
+        800,
+        46945,
+        96116
+      ]
+    },
+    "story-conflict-0": {
+      "sha256": "d17c14aa4f07d4b4d5fb0d96ea6852eabc45d355e1ef533a36c0dd271967b378",
+      "offsets": [
+        800,
+        44822,
+        90041
+      ]
+    },
+    "story-checks-0": {
+      "sha256": "9326f9bba321beee256a2f27f06fd5e521b41f297429991e128ec84b29090bfe",
+      "offsets": [
+        800,
+        45960,
+        91341
+      ]
+    },
+    "story-publish-0": {
+      "sha256": "ee77a953704df2af73485ca4b83c77d0860721f6eafdb404967257e3f60be172",
+      "offsets": [
+        800,
+        48226,
+        96247
       ]
     },
     "repository-1": {
@@ -241,6 +321,86 @@
         99703
       ]
     },
+    "story-tour-1": {
+      "sha256": "b4f1c16946d3b44b2ed01458d94c695a86317ee7e44d75c25d08080594166c49",
+      "offsets": [
+        800,
+        51970,
+        105429
+      ]
+    },
+    "story-home-1": {
+      "sha256": "8f560fe23de09d3c0d8c05890ad964db01b0d426e9eaa5e26b7ec81d1d06bff6",
+      "offsets": [
+        800,
+        50627,
+        101586
+      ]
+    },
+    "story-lines-1": {
+      "sha256": "c4ebd295c9bca2409562b12962a373cffaf2b0bc7dd8a3eb7969a688f1b57081",
+      "offsets": [
+        800,
+        46078,
+        94111
+      ]
+    },
+    "story-assets-1": {
+      "sha256": "095f58e2dd552e3dd86129db603410c5cf262999439a44b69a74aeab903828bf",
+      "offsets": [
+        800,
+        46600,
+        92522
+      ]
+    },
+    "story-issues-1": {
+      "sha256": "f935eec1e1e2d0a72993639c515e82ee5d421fefee9517832804337ed38c78f7",
+      "offsets": [
+        800,
+        46141,
+        92436
+      ]
+    },
+    "story-ending-1": {
+      "sha256": "e10d65d38c3ae1d847cae7e9ee8a3dc9a4ced63a0390d9bdfd940b40fbae2d75",
+      "offsets": [
+        800,
+        51364,
+        101003
+      ]
+    },
+    "story-review-1": {
+      "sha256": "d6797479033944eebaf134fb366bdffccc0ae9fec1fc35e1643e6e40014188f8",
+      "offsets": [
+        800,
+        49213,
+        96662
+      ]
+    },
+    "story-conflict-1": {
+      "sha256": "1ad5f3c5c589b6f6e6eefb16aa01bcea3d5c5c7770e2199e53dc058161c3a2e7",
+      "offsets": [
+        800,
+        45283,
+        89232
+      ]
+    },
+    "story-checks-1": {
+      "sha256": "01c5793803198929945f6d2253262701e3a272f4ea016017dd6cfe8ea3daa627",
+      "offsets": [
+        800,
+        47437,
+        94012
+      ]
+    },
+    "story-publish-1": {
+      "sha256": "6c862ecddc48bbb4e667dc767e814b3d4d9468455cfd7b2b9ea549713b63ca7f",
+      "offsets": [
+        800,
+        45827,
+        92857
+      ]
+    },
     "repository-2": {
       "sha256": "fe552bb381bbeeefe97b017f6ebd3977935a5ec15aed7c9e24e314ec3131a858",
       "offsets": [
@@ -361,6 +521,86 @@
         106436
       ]
     },
+    "story-tour-2": {
+      "sha256": "387cb18d64083000be80d99b5080e8ec3ef727a117519ebc0204ddad7c576539",
+      "offsets": [
+        800,
+        44583,
+        89895
+      ]
+    },
+    "story-home-2": {
+      "sha256": "da501c4c6d34286713a5036e5eb0e26b1f8fef9d9cc82f822705cf0df7187ba9",
+      "offsets": [
+        800,
+        49183,
+        97903
+      ]
+    },
+    "story-lines-2": {
+      "sha256": "fc9971d6741051aca0f12c48a706956a5aa6887f5f701f7d37c81e219038571d",
+      "offsets": [
+        800,
+        50755,
+        100413
+      ]
+    },
+    "story-assets-2": {
+      "sha256": "c9bd7abd7e026aca20ee21aa523c884fbec2f533014cd4c97b44af5d3476ab54",
+      "offsets": [
+        800,
+        50714,
+        97695
+      ]
+    },
+    "story-issues-2": {
+      "sha256": "751c23d99d3fc270842ffc625e3190c69523b68e31ed228edad9a2df63ffcc86",
+      "offsets": [
+        800,
+        45181,
+        94155
+      ]
+    },
+    "story-ending-2": {
+      "sha256": "c4f05b0bdec9492062875d72639d7416a65b864a07a6628820dfb99bac417186",
+      "offsets": [
+        800,
+        48551,
+        98565
+      ]
+    },
+    "story-review-2": {
+      "sha256": "97bbb30b511a1011ef90ecd61c960f512d4f7af5409300b3600f6ce6999022c8",
+      "offsets": [
+        800,
+        48798,
+        96227
+      ]
+    },
+    "story-conflict-2": {
+      "sha256": "435e888477ccb0bf0fe8e8f8a7aa33cae2c55e14afa4f1f189f3affe4123c5de",
+      "offsets": [
+        800,
+        49385,
+        97232
+      ]
+    },
+    "story-checks-2": {
+      "sha256": "881d426fca7c36c0898bf617a1e01bfc9214e003134aaad34bb9c64e557559cf",
+      "offsets": [
+        800,
+        47179,
+        94721
+      ]
+    },
+    "story-publish-2": {
+      "sha256": "94ab3897feb22054252eec4f36c7204d2b02a91b348de85f5dd8c77f547fef0c",
+      "offsets": [
+        800,
+        48339,
+        97167
+      ]
+    },
     "repository-3": {
       "sha256": "4fff08b01b05ae14713c9f14be242d80fb21a156ed381dd8c5a5d337d6d52773",
       "offsets": [
@@ -479,6 +719,86 @@
         800,
         51077,
         101209
+      ]
+    },
+    "story-tour-3": {
+      "sha256": "9d9972fc5fadbd261fa055ebd7e9dd1b9ebaa93722b71ff9f54102244301b508",
+      "offsets": [
+        800,
+        49576,
+        99958
+      ]
+    },
+    "story-home-3": {
+      "sha256": "ad72655067e485dd1b220bbe79cf5bb4828a22577e550200092a96db4f4686bb",
+      "offsets": [
+        800,
+        50703,
+        95293
+      ]
+    },
+    "story-lines-3": {
+      "sha256": "85c7b281fc16a622cff82d9f68fdf55db11ae3c5e5ef2e20cd80b86b7bff8a22",
+      "offsets": [
+        800,
+        44208,
+        89395
+      ]
+    },
+    "story-assets-3": {
+      "sha256": "1832755cdb6625ef75106b6390bca4d8e65b1d97c683fdad615203dbac863794",
+      "offsets": [
+        800,
+        48765,
+        96338
+      ]
+    },
+    "story-issues-3": {
+      "sha256": "13610374113ed4ea07296e33e4db0502f0932df5dd0a78f9e3d06c03e37c4c17",
+      "offsets": [
+        800,
+        48676,
+        96896
+      ]
+    },
+    "story-ending-3": {
+      "sha256": "7107576f42e07eb59e022f620fe4ff4e7f3d690fc5cd885a7c7d55b93018a5f9",
+      "offsets": [
+        800,
+        48071,
+        97539
+      ]
+    },
+    "story-review-3": {
+      "sha256": "4e992a5d03d33736d501815379efa54f64122031ba6735ba7701904c06dc93e3",
+      "offsets": [
+        800,
+        49642,
+        101449
+      ]
+    },
+    "story-conflict-3": {
+      "sha256": "5485e7cac41798f31dbad5581768c8415ec9842966fc1f2ce0b78898956b195c",
+      "offsets": [
+        800,
+        45459,
+        91801
+      ]
+    },
+    "story-checks-3": {
+      "sha256": "85e61fd982374b026faed9bb169c6802555b76a3322946bd8a5c33743cab38da",
+      "offsets": [
+        800,
+        49405,
+        99978
+      ]
+    },
+    "story-publish-3": {
+      "sha256": "6a4fcd7ac280d1a16cb4d69134c615451f4b4817fa75e7a2b957ebe40f00a25a",
+      "offsets": [
+        800,
+        49855,
+        98168
       ]
     }
   }

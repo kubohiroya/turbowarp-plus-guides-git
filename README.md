@@ -126,14 +126,14 @@ npm run check:dsl
 
 [英語版を開く](https://kubohiroya.github.io/turbowarp-plus-guides-git/en/)
 
-前編と後編（第1〜15単元）の会話・図・シミュレーターに英語版があります。英語版は、日本語の正本に `story/locales/en/` の訳を当てて `npm run build` の最後に作ります（英語版だけなら `npm run build:locales`）。`docs/en/` を直接編集しません。まだ英語版のないページへのリンクは日本語版を開き、「(in Japanese)」と付きます。
+全25単元の会話・図・シミュレーターと、実習ガイド・進み具合・レポートなどの共通ページに英語版があります。英語版は、日本語の正本に `story/locales/en/` の訳を当てて `npm run build` の最後に作ります（英語版だけなら `npm run build:locales`）。`docs/en/` を直接編集しません。英語版のない作品やファイルへのリンクは日本語版を開き、「(in Japanese)」と付きます。
 
 - `<単元ID>.yml`: 会話、説明図の中の文、要点の訳。`common.yml` は全単元で共通の訳、`course.yml` は講座名と用語索引。単元のファイルを足すと、その単元が英語版に加わります。
-- `practice/`: `pages.yml` は図解の目次と会話のページ、`shared.yml`・`practice-lab.yml`・`star-lab.yml`・`history-lab.yml`・`workshop.yml`・`remote.yml` はシミュレーター、`diagrams.yml` と `simulator-intro.yml` は動く図解、`fixtures.yml` は練習作品、`figures.yml` は操作後の図、`first-save.yml` は操作のお手本の動画。
+- `practice/`: `pages.yml` は図解の目次と会話のページ、`shared.yml`・`practice-lab.yml`・`star-lab.yml`・`history-lab.yml`・`workshop.yml`・`remote.yml`・`story.yml` はシミュレーター、`records.yml` は進み具合・レポート・記録の移行・教員用集計、`questions.yml` は確認問題、`practice-guide.yml`・`learning-path.yml`・`solo-review.yml`・`references.yml`・`teacher-guide.yml` は同じ名前のページ、`links.yml` は英語版のある外部ページ、`tamatebako.yml` は玉手箱の練習用ZIP、`diagrams.yml` と `simulator-intro.yml` は動く図解、`fixtures.yml` は練習作品、`figures.yml` は操作後の図、`first-save.yml` は操作のお手本の動画。
 - `figures/results/`・`figures/blocks/`: 操作後の図とブロックの図。`npm run figures:screens` などに `-- --locale=en` を付けると、英語のエディターと英語の練習用ZIPから作ります。
-- 動く図解は `npm run build:git-gifs -- --locale=en` と `npm run build:simulator-gifs -- --locale=en`、練習用ZIPは `node scripts/create-practice-repos.ts --locale=en`、動画は `node scripts/record-first-save.mjs --locale=en` で作り直し、コミットします。
+- 動く図解は `npm run build:git-gifs -- --locale=en` と `npm run build:simulator-gifs -- --locale=en`、練習用ZIPは `node scripts/create-practice-repos.ts --locale=en`（玉手箱の練習用ZIPは、日本語版のZIPからビルドのたびに作ります）、動画は `node scripts/record-first-save.mjs --locale=en` で作り直し、コミットします。
 
-日本語の原文を変えたのに訳を直していないとき、また使わない訳が残っているとき、ビルドが止まります。`npm run check:locales` は、会話作品のブロック構造の一致、残った日本語、リンク、ページの作りを検査します。シミュレーターは `node --import ./test/locale-mirror.mjs test/star-lab.browser.mjs` のように、日本語版の検査と同じ操作を英語版で繰り返して比べます。学習記録は日本語版と共通です。
+日本語の原文を変えたのに訳を直していないとき、また使わない訳が残っているとき、ビルドが止まります。`npm run check:locales` は、会話作品のブロック構造の一致、残った日本語、リンク、ページの作りを検査します。シミュレーターは `node --import ./test/locale-mirror.mjs test/star-lab.browser.mjs` のように、日本語版の検査と同じ操作を英語版で繰り返して比べます。玉手箱のフォルダの判定は `test/story-folder.browser.mjs` で確かめます。学習記録は日本語版と共通です。
 
 英語の作品には、会話の終わりの「次の単元へ」のボタンがまだありません。エディターのこのボタンが日本語版の作品だけを開くためです。
 

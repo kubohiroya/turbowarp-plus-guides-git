@@ -11,7 +11,7 @@ strings:
   - ja: <1>次の単元</1> →
     en: <1>Next unit</1> →
   - ja: "<1>図解に戻る</1>\n        <2></2>\n        <3>進捗と確認問題</3>"
-    en: <1>Back to the pictures</1> <2></2> <3>Progress and quiz (in Japanese)</3>
+    en: <1>Back to the pictures</1> <2></2> <3>Progress and quiz</3>
   - ja: 保存済みの学習記録は残ります
     en: Your saved learning record stays
   - ja: <1>↺</1> この単元をやり直す
@@ -31,7 +31,7 @@ strings:
   - ja: 第{0}単元の
     en: 'Unit {0}: '
   - ja: 進捗と確認問題
-    en: Progress and quiz (in Japanese)
+    en: Progress and quiz
   - ja: 　✓ 模擬練習
     en: ' ✓ mock practice'
   - ja: 　✓ ファイル確認
@@ -59,7 +59,7 @@ strings:
   - ja: プラ　
     en: 'Pura: '
   - ja: 確認問題に挑戦する →
-    en: Take the quiz → (in Japanese)
+    en: Take the quiz →
   - ja: 会話の続きを読む ↓
     en: Read the rest of the conversation ↓
   - ja: 保存先の「Git 有効化」と、保存後に開いている作品の名前を見比べよう。

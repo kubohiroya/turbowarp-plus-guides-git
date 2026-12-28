@@ -6,6 +6,7 @@ import {readFile} from 'node:fs/promises';
 import test from 'node:test';
 import {strFromU8, unzipSync} from 'fflate';
 import {hasJapanese} from '@kubohiroya/turbowarp-plus-guides-template/src/i18n.mjs';
+import {practiceProject} from '../scripts/locale-practice.mjs';
 import {localePages, localeScripts} from '../scripts/locale-pages.mjs';
 
 const docs = new URL('../docs/', import.meta.url);
@@ -73,4 +74,19 @@ test('English practice repositories have the same history', async () => {
     const numbers = bytes => JSON.stringify(JSON.parse(strFromU8(bytes))).match(/"-?\d+(?:\.\d+)?"/g);
     for (const name of Object.keys(ja).filter(name => name.endsWith('project.source.json') && !strFromU8(ja[name]).includes('<<<<<<<')))
         assert.deepEqual(numbers(en[name]), numbers(ja[name]), name);
+});
+
+test('the tamatebako practice repository is rebuilt exactly, and only its words change', async () => {
+    const [ja, en] = await Promise.all(['', 'en/'].map(folder => read(folder + 'examples/tamatebako.zip'))), original = unzipSync(ja);
+    // 訳さずに組み立て直すと、コミットのIDまで元と同じになる。索引は Git だけが付ける付加情報を除いて同じ。
+    const same = practiceProject(ja, value => value), text = file => strFromU8(original['tamatebako/' + file]);
+    assert.equal(same.start, text('.git/refs/heads/main').trim());
+    assert.deepEqual(Object.keys(same.files).sort(), Object.keys(original).filter(name => !name.endsWith('/')).sort());
+    for (const name of Object.keys(same.files).filter(name => !/\/objects\/|\.git\/index$/.test(name))) assert.deepEqual(same.files[name], original[name], name);
+
+    const english = unzipSync(en), words = name => /(?:README\.md|CREDITS\.json|project\.source\.json|refs\/heads\/main)$/.test(name);
+    for (const name of Object.keys(english).filter(name => !/\/objects\/|\.git\/index$/.test(name))) {
+        if (words(name)) assert.ok(!hasJapanese(strFromU8(english[name])), name);
+        else assert.deepEqual(english[name], original[name], name);
+    }
 });

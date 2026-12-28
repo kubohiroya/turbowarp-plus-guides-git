@@ -1,0 +1,444 @@
+{
+  "version": 1,
+  "id": "git-story-lines",
+  "sprite": "assets/story-lines.sprite3",
+  "isolateBroadcasts": true,
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Git: Rewrite a line",
+  "summary": "Rewrite just one thing the Princess says, and check it from another working copy.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "\"Please don't open this box.\" Isn't that a little vague? Which box?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Shall we put in the name of the box? Let's make sure we can see later what we changed.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "Yes. I want to leave the answer as it is.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "YAML is a way of writing that shows which items belong together, with things like the spaces at the start of a line.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "look-closely",
+          "actor": "pura",
+          "text": "welcome is the name of the scene, and Princess.say is the cue for the Princess to speak. First, find the line to the right of text. Leave the spaces at the start of the line as they are.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-0",
+          "actor": "moko",
+          "text": "I'll change text in Princess.say to \"Please don't open this tamatebako.\"",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-1",
+          "actor": "pura",
+          "text": "Look at the answer that follows and how long it's shown, too. Did only the line you meant change?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "After saving, I look at the diff and write in the commit why I changed it.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "diagram-pause",
+          "actor": "pura",
+          "text": "In the moving picture in \"Explanation\", follow which part of the script's diff to keep.",
+          "point": "tutorial.notes",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "First, click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.",
+          "point": {
+            "block": "preview"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Getting ready for the Advanced part, and practice records",
+              "url": "../practice-guide.html#applied"
+            },
+            {
+              "label": "Practice and sample answers for this unit",
+              "url": "applied.html#work-18"
+            }
+          ]
+        },
+        {
+          "id": "preview-result",
+          "actor": "pura",
+          "text": "Look at the last step. Tell the people who read it later, in a few words, why you added the name of the box.",
+          "point": {
+            "block": "finish"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "ready",
+          "actor": "moko",
+          "text": "Now it's time to practice with the group. I opened the group's starting version. Before editing, I check that the list of changes is empty.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-0",
+          "actor": "pura",
+          "text": "On the practice branch lines, open the script embedded in the Stage. In welcome, change \"Please don't open this box.\" to \"Please don't open this tamatebako.\"",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-1",
+          "actor": "pura",
+          "text": "Save and perform it, and check the answer and the ending. In the diff, tell the line of the script apart from the information that's updated automatically. Don't put the screen settings in this record.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "compare-result",
+          "actor": "moko",
+          "text": "Now you can tell what the box is called. The answer that follows from Urashima hasn't changed too, has it?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-2",
+          "actor": "pura",
+          "text": "Record it with \"Give the name of the box to people who hear it for the first time\", and send it to the group's lines. Update the same branch in the other copy, and check what the Princess says.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "check",
+          "actor": "moko",
+          "text": "Let me make sure what to record. I changed one thing the Princess says, and checked the change in another copy.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "question",
+          "actor": "pura",
+          "text": "You changed only one line. Why do the number of bytes and the integrity value change, too? Think of your answer, then go on.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "explanation",
+          "actor": "moko",
+          "text": "When you save, the length of the script and the value that checks its content are worked out again. Also check that the pictures and sounds haven't changed.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "recovery",
+          "actor": "pura",
+          "text": "If you can't find the script tab, select the Stage again. Don't fix the integrity value in the JSON by hand. Start the edit over from the copy before the change.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "reflection",
+          "actor": "moko",
+          "text": "I'll write what I could really do apart from what I worked out from the sample.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution",
+          "actor": "pura",
+          "text": "When you receive a change, update your copy, then open it again. Don't judge while you're still looking at the old screen.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "simulator": "../practice-lab.html#lines",
+  "diagrams": [
+    {
+      "category": "What Git does",
+      "title": "Fix just one line",
+      "description": "Keep the change to a single purpose.",
+      "src": "assets/git-story-lines-0.gif",
+      "captions": [
+        "this box",
+        "this tamatebako",
+        "Record the reason"
+      ]
+    },
+    {
+      "category": "Git and GitHub words",
+      "title": "Diff of the script",
+      "description": "Read a change as a pair: what was removed, and what was added.",
+      "src": "assets/git-story-lines-1.gif",
+      "captions": [
+        "The line before",
+        "The rewritten line",
+        "The answer is the same"
+      ]
+    },
+    {
+      "category": "Plus Editor features",
+      "title": "Compare them playing",
+      "description": "Check how long the lines are shown, and the lines themselves.",
+      "src": "assets/git-story-lines-2.gif",
+      "captions": [
+        "Go to Dragon Castle",
+        "The Princess speaks",
+        "Urashima answers"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Does a friend have an old version?",
+      "description": "Check everything from their device to the remote.",
+      "src": "assets/git-story-lines-3.gif",
+      "captions": [
+        "Only saved?",
+        "Recorded?",
+        "Sent and fetched?"
+      ]
+    }
+  ]
+}

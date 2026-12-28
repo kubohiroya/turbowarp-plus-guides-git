@@ -13,7 +13,7 @@ strings:
   - ja: 練習には JavaScript が必要です。
     en: You need JavaScript for the practice.
   - ja: 第18単元の実習　紙芝居のセリフを変えて、履歴から戻す
-    en: 'Practice for Unit 18: change a line of the kamishibai, and get it back from the history (in Japanese)'
+    en: 'Practice for Unit 18: change a line of the kamishibai, and get it back from the history'
   - ja: 実際の作品でも間隔を確かめよう
     en: Check the gap in a real project, too
   - ja: 第7単元の実習です。GitHubへの接続は不要です。自分の作品を使わず、<1>練習用ZIP</1>を新しい場所に展開してください。
@@ -33,7 +33,7 @@ strings:
   - ja: 2つのファイルを選んでください。
     en: Choose two files.
   - ja: この比較では履歴や実行結果までは判定できません。Plus Editor で確認できたことを<1>確認票</1>に記録しましょう。
-    en: This comparison can't check the history or what happens when you run it. Record what you checked in Plus Editor on the <1>checklist (in Japanese)</1>.
+    en: This comparison can't check the history or what happens when you run it. Record what you checked in Plus Editor on the <1>checklist</1>.
   - ja: '{0}個・間隔{1}'
     en: '{0} stars, gap {1}'
   - ja: できた！
@@ -45,7 +45,7 @@ strings:
   - ja: 第{0}単元へ進む →
     en: Go on to Unit {0} →
   - ja: 確認問題を解く
-    en: Take the quiz (in Japanese)
+    en: Take the quiz
   - ja: 実際の作品で試す ↓
     en: Try it in a real project ↓
   - ja: 編集中

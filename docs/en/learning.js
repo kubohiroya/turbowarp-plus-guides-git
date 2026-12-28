@@ -29,10 +29,10 @@ window.gitLearning = (() => {
     function refresh() {
         for (const link of document.querySelectorAll('[data-learning]')) {
             if (active && !document.body.classList.contains('school')) {
-                link.href = '../progress.html#lesson-'+active;
+                link.href = 'progress.html#lesson-'+active;
                 const row=get(active);
                 const prefix=link.closest('#simulator-nav')?'':`Unit ${active}: `;
-                link.textContent=prefix+'Progress and quiz (in Japanese)'+(row.sim?' ✓ mock practice': '')+(row.task==='files'?' ✓ files checked':'');
+                link.textContent=prefix+'Progress and quiz'+(row.sim?' ✓ mock practice': '')+(row.task==='files'?' ✓ files checked':'');
             }
             if (temporary) link.textContent='Your progress (on this screen only)';
         }

@@ -1,0 +1,101 @@
+# 「Git：作品のおうちを作ろう」の会話と図の英訳。ja は story/lessons の原文と一致しなければならず、違えばビルドが止まります。
+strings:
+  - ja: Git：作品のおうちを作ろう
+    en: 'Git: Make a home for your project'
+  - ja: 班の練習先を作り、二人が同じ開始版を開いたか確かめます。
+    en: Make a practice repository for your group, and check that two people opened the same starting version.
+figures:
+  figures/story-home.svg:
+    - ja: 班の共有先
+      en: Your group's remote
+    - ja: Code で場所を確認
+      en: Find the place with Code
+    - ja: 自分の端末
+      en: Your own device
+    - ja: 同じ開始版を開く
+      en: Open the same version
+    - ja: 1 複製元を読む
+      en: 1 Check the source
+    - ja: 2 班の名前を決定
+      en: 2 Pick a group name
+    - ja: 3 独立して作成
+      en: 3 Make your own
+lines:
+  want:
+    ja: これ、ぼくが書き替えたら、みんなの浦島太郎も変わるの？
+    en: If I rewrite this, does everyone's Urashima change, too?
+  clarify:
+    ja: 公式の見本はそのままにして、班の作品を作ろう。
+    en: Let's leave the official sample as it is, and make our group's own project.
+  answer:
+    ja: プラもぼくも、それぞれ班の作品を作ればいい？
+    en: So Pura and I each make a group project?
+  capability:
+    ja: テンプレートは新しい作品を作るためのひな形だよ。班の一人が代表で複製するんだ。
+    en:
+      - 'A '
+      - span:
+          text: template
+          style: keyword
+      - ' is a model for making a new project. One person makes the copy for the whole group.'
+    figure:
+      alt:
+        ja: 班の共有先の場所を Code で確認し、自分の端末で同じ開始版を開く。 複製元を読む → 班の名前を決定 → 独立して作成
+        en: Find the place of your group's remote with Code, and open the same starting version on your own device. Read where it's from → decide the group's name → make your own
+      caption:
+        ja: コピーを取る向き
+        en: Which way the copy goes
+  feature-0:
+    ja: 班のリポジトリは一つ。手元には一人一つずつ作業コピーがあるんだね。
+    en: So the group has one repository, and each of us has our own working copy.
+  feature-1:
+    ja: そう。名前が似ていても、所有者が違えば別の場所だよ。
+    en: Yes. Even if the names look alike, it's a different place when the owner is different.
+  look-closely:
+    ja: 原作の置き場所、班の共有先、自分の作業場所を分けよう。原作から班用の場所を作るのは班で一度だけだよ。
+    en: Tell apart where the original is, the group's remote, and the place where you work. The group makes its own place from the original only once.
+  how:
+    ja: 共有先と最初のコミットIDを読み合わせよう。
+    en: Let's read out the remote and the ID of the first commit to each other.
+  diagram-pause:
+    ja: 「解説」の動く図で、班の場所ができるまでを追ってみよう。
+    en: In the moving picture in "Explanation", follow how the group's place is made.
+  prepare:
+    ja: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。
+    en: First, click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.
+  preview-result:
+    ja: 先生が班の場所を用意したら、作成は飛ばせるよ。班の共有先から手元に取るところから始めよう。
+    en: If your teacher has already made the group's place, you can skip making it. Start by getting it from the group's remote to your device.
+  ready:
+    ja: ここからは班の実習だね。第16単元の開始版と、班が使ってよいGitHubの練習先を用意した。
+    en: Now it's time to practice with the group. We have the starting version from Unit 16, and a practice repository on GitHub that the group may use.
+  practice-0:
+    ja: 練習用テンプレートで「Use this template」から新規作成。所有者と公開範囲を確認し、班の練習用リポジトリを作ろう。先生が用意した班はそのURLを使おう。
+    en: On the practice template, make a new repository with "Use this template". Check the owner and who can see it, and make your group's practice repository. If your teacher has made one, use its URL. The script in the template is in Japanese.
+  practice-1:
+    ja: Code で班のURLを確認して作業用コピーを取得しよう。ルートに project.source.json と assets がそろっているか確かめよう。
+    en: Check your group's URL with Code, and get a working copy. Make sure that project.source.json and assets are at the top level.
+  compare-result:
+    ja: 同じフォルダ名でも中身が同じとは限らないね。二人で最初の版の番号を読み合わせよう。
+    en: The same folder name doesn't always mean the same content. Let's both read out the number of the first version.
+  practice-2:
+    ja: 別の場所にも同じ版を取得し、開始コミットのIDを比べよう。対応環境で作品を開き、乙姫の一言と結末を第16単元の記録と比べよう。
+    en: Get the same version in another place, too, and compare the IDs of the starting commits. Open the project where it's supported, and compare what the Princess says and the ending with your record from Unit 16.
+  check:
+    ja: 記録に残すことを確かめるね。班の所有者、送信先、開始コミット、上演結果を記録した。
+    en: Let me make sure what to record. I wrote down the group's owner, where we send, the starting commit and how the performance went.
+  question:
+    ja: 同じ作品名のコピーが二つある。何を見れば班の作品だと分かる？　自分の答えを考えてから進もう。
+    en: There are two copies with the same project name. How do you tell which one is your group's? Think of your answer, then go on.
+  explanation:
+    ja: 送信先の所有者とリポジトリ名を確認する。開始版が同じかは、班の二つのコピーのコミットIDで比べる。
+    en: Check the owner and the repository name of the place it sends to. To see whether the starting version is the same, compare the commit IDs of the group's two copies.
+  recovery:
+    ja: 原作のURLなら送信せず班のURLから取り直そう。フォルダを開けない場合は先生の開始版で鑑賞し、フォルダ実技は未実施と記録しよう。
+    en: If the URL is the original's, don't send anything. Get it again from your group's URL. If you can't open the folder, watch your teacher's starting version, and record the folder practice as not done.
+  reflection:
+    ja: 実際にできた操作と、見本で考えたことは分けて書くね。
+    en: I'll write what I could really do apart from what I worked out from the sample.
+  caution:
+    ja: 作成や参加の権限がなければ、先生の用意した練習先を確認してね。パスワードは貸し借りしないよ。
+    en: If you don't have permission to create or join, check the practice repository your teacher prepared. Never share passwords.

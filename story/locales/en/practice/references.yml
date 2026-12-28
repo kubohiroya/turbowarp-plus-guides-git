@@ -1,0 +1,386 @@
+# 参考資料の英訳。タグは <1>…</1> の番号、値は {0} の印で表す。訳が足りないときと、使わなくなったときはビルドが止まります。
+strings:
+  - ja: GitHubを使い始めるための参考文献｜プラとモコのGit教室
+    en: References for starting with GitHub | Pura and Moko's Git Course
+  - ja: プラとモコのGit教室
+    en: Pura and Moko's Git Course
+  - ja: GitHubを使い始めるための参考文献
+    en: References for starting with GitHub
+  - ja: 講座で扱いきれないGitHubの準備と機能を補う、外部文書の概要と寸評
+    en: Summaries and comments on outside documents, for the setup and features of GitHub that the course can't cover
+  - ja: <1>講座の目次へ戻る</1> · <2>Gitを学ぶための道しるべ</2>
+    en: <1>Back to the course contents</1> · <2>A guide to learning Git</2>
+  - ja: このページの目次
+    en: On this page
+  - ja: 講座で扱う範囲
+    en: What the courses cover
+  - ja: リポジトリを作って開発を始める
+    en: Make a repository and start developing
+  - ja: IssueからPR、CI、マージまで
+    en: From an issue to a PR, CI and a merge
+  - ja: Wiki・Pages・リリース
+    en: Wiki, Pages and releases
+  - ja: SSH鍵の設定
+    en: Setting up SSH keys
+  - ja: 学生向け特典（GitHub Education）の申し込み
+    en: Applying for student benefits (GitHub Education)
+  - ja: それぞれの内容を、この「Git教室」と姉妹講座の<1>GitHub活用講座</1>のどこで説明しているかと、補うための文献です。GitHub活用講座の実習は、しくみを単純にしたもので、GitHubには接続しません。
+    en: Where this "Git Course" and our sister course <1>GitHub in Practice</1> explain each topic, and what to read to go further. The practice in GitHub in Practice shows how things work in a simplified way, and doesn't connect to GitHub.
+  - ja: 内容
+    en: Topic
+  - ja: 講座の説明
+    en: In the courses
+  - ja: 扱っている範囲
+    en: What's covered
+  - ja: 補う文献
+    en: To go further
+  - ja: 名前と公開範囲を選んでリポジトリを作る
+    en: Make a repository and choose its name and visibility
+  - ja: あり
+    en: 'Yes'
+  - ja: <1>GitHub活用講座 1「リポジトリを作る」</1>で、名前の付け方、PublicとPrivateの選び方、空のリポジトリの作り方を学びます。Git教室の<2>第17単元</2>では、テンプレートから班の練習先を作ります。
+    en: In <1>GitHub in Practice 1, "Make a repository"</1>, you learn how to choose a name, how to choose between Public and Private, and how to make an empty repository. In <2>Unit 17</2> of the Git Course, you make your group's practice repository from a template.
+  - ja: 1章
+    en: Chapter 1
+  - ja: MarkdownでREADMEを作る
+    en: Write a README in Markdown
+  - ja: <1>GitHub活用講座 2「READMEを書く」</1>で、書く項目と、見出し・箇条書きの書き方を学びます。リンクや画像などの書き方は文献で補ってください。Git教室の<2>第15単元</2>では、READMEを読んで素材の利用条件を確かめます。
+    en: In <1>GitHub in Practice 2, "Write a README"</1>, you learn what to write, and how to write headings and lists. For links, pictures and so on, see the references. In <2>Unit 15</2> of the Git Course, you read a README to check the terms of use of the assets.
+  - ja: ライセンス文書を用意する
+    en: Prepare a license document
+  - ja: <1>GitHub活用講座 3「ライセンスを選ぶ」</1>で、ライセンスがないときの扱い、MITとMPL-2.0の違い、LICENSEファイルの置き方を学びます。Git教室の<2>第15単元</2>と<3>第25単元</3>では、公開前に素材の利用条件を確かめます。
+    en: In <1>GitHub in Practice 3, "Choose a license"</1>, you learn what it means when there's no license, how MIT and MPL-2.0 differ, and where to put the LICENSE file. In <2>Unit 15</2> and <3>Unit 25</3> of the Git Course, you check the terms of use of the assets before publishing.
+  - ja: テンプレートの構成と設定で開発を始める
+    en: Start developing with the structure and settings of a template
+  - ja: 一部
+    en: Partly
+  - ja: <1>GitHub活用講座 4「テンプレートから始める」</1>で、フォークとの違い、使い方、ひな形の作り方を学びます。Git教室の<2>第17単元</2>では「Use this template」を使います。ディレクトリ構成と設定ファイルの説明は、<3>機能ガイド 12.1</3>にあります。
+    en: In <1>GitHub in Practice 4, "Start from a template"</1>, you learn how it differs from a fork, how to use one and how to make one. In <2>Unit 17</2> of the Git Course, you use "Use this template". The folder structure and settings files are explained in <3>Feature guide 12.1</3>.
+  - ja: Issue → ブランチ → PR → CI → マージ
+    en: Issue → branch → PR → CI → merge
+  - ja: Git教室の<1>第20単元</1>（Issue）、<2>第21単元</2>（ブランチ）、<3>第22単元</3>（PRとレビュー）、<4>第24単元</4>（自動検査）で順に学びます。後編の<5>第13単元</5>と<6>第14単元</6>、<7>機能ガイド 12</7>にも説明があります。承認と検査をマージの条件にする設定は、<8>GitHub活用講座 8「仲間とルールを決める」</8>で学びます。
+    en: In the Git Course, you learn these in order in <1>Unit 20</1> (issues), <2>Unit 21</2> (branches), <3>Unit 22</3> (PRs and reviews) and <4>Unit 24</4> (automatic checks). <5>Unit 13</5> and <6>Unit 14</6> in Part 2, and <7>Feature guide 12</7>, explain them, too. You learn how to require approval and checks before a merge in <8>GitHub in Practice 8, "Set rules with your team"</8>.
+  - ja: 2章
+    en: Chapter 2
+  - ja: <1>GitHub活用講座 7「Wikiにまとめる」</1>で、README・Wiki・Issueの使い分け、最初のページの作り方、編集できる人を学びます。
+    en: In <1>GitHub in Practice 7, "Collect it in a wiki"</1>, you learn when to use a README, a wiki or an issue, how to make the first page, and who can edit it.
+  - ja: 3章
+    en: Chapter 3
+  - ja: <1>GitHub活用講座 6「Pagesで見せる」</1>で、公開するブランチとフォルダーの選び方を学びます。Git教室の<2>第25単元</2>では、作品を公開してよいかを判断します。<3>機能ガイド 12.10</3>にも設定手順があります。
+    en: In <1>GitHub in Practice 6, "Show it with Pages"</1>, you learn how to choose the branch and folder to publish. In <2>Unit 25</2> of the Git Course, you decide whether a project may be published. <3>Feature guide 12.10</3> has the steps for the settings, too.
+  - ja: リリース
+    en: Releases
+  - ja: <1>GitHub活用講座 5「リリースで配る」</1>で、版の番号の決め方と、説明やSB3を添えて配る方法を学びます。Git教室の<2>第25単元</2>では、上演した版にタグを付けます。詳しい配布手順は<3>機能ガイド 12.10</3>にあります。
+    en: In <1>GitHub in Practice 5, "Share it with a release"</1>, you learn how to decide version numbers, and how to share a version with a description and an SB3. In <2>Unit 25</2> of the Git Course, you put a tag on the version you performed. The detailed steps are in <3>Feature guide 12.10</3>.
+  - ja: <1>GitHub活用講座 9「SSH鍵を使う」</1>で、公開鍵と秘密鍵の役割、鍵の登録、接続の確かめ方を学びます。OSごとの細かな手順は文献で補ってください。
+    en: In <1>GitHub in Practice 9, "Use an SSH key"</1>, you learn what the public and private keys are for, how to register a key and how to check the connection. For the detailed steps for each OS, see the references.
+  - ja: 4章
+    en: Chapter 4
+  - ja: 学生向け特典の申し込み
+    en: Apply for student benefits
+  - ja: <1>GitHub活用講座 10「学生向けの特典を申し込む」</1>で、条件、用意する書類、申し込み方を学びます。先生向けの申請は扱わないので、文献で補ってください。
+    en: In <1>GitHub in Practice 10, "Apply for student benefits"</1>, you learn the conditions, the documents to prepare and how to apply. It doesn't cover applications for teachers, so see the references.
+  - ja: 5章
+    en: Chapter 5
+  - ja: 読み方
+    en: How to read this list
+  - ja: <1>まず読む</1>の付いた文献から始めてください。ほかは必要になったときに開けば十分です。
+    en: Start with the ones marked <1>Read first</1>. It's enough to open the others when you need them.
+  - ja: GitHub Docsの日本語版は訳語が揺れることがあります（Issueが「問題」「課題」、PRが「プル要求」など）。意味が取りにくいときは、URLの <1>/ja/</1> を <2>/en/</2> に変えると英語の原文を読めます。
+    en: The titles on this page follow the English GitHub Docs. If a document opens in another language, change the language code in the URL, such as <1>/ja/</1>, to <2>/en/</2>.
+  - ja: GitHubのアカウントは13歳以上が対象です（<1>GitHubのサービス使用条件</1>）。学校や家庭の決まりも確かめてください。
+    en: A GitHub account is for people aged 13 or older (<1>GitHub Terms of Service</1>). Check the rules at school and at home, too.
+  - ja: 画面、料金、特典は変わることがあります。リンク先は2026年12月27日に確認しました。
+    en: Screens, prices and benefits may change. The links were checked on December 27, 2026.
+  - ja: 1. リポジトリを作って開発を始める
+    en: 1. Make a repository and start developing
+  - ja: 名前と公開範囲を決め、README・ライセンス・.gitignoreを用意し、テンプレートから始めるまで。
+    en: From deciding the name and visibility and preparing a README, a license and .gitignore, to starting from a template.
+  - ja: <1>まず読む</1><2>リポジトリのクイック スタート</2>
+    en: <1>Read first</1><2>Quickstart for repositories</2>
+  - ja: GitHub Docs · 日本語
+    en: GitHub Docs · English
+  - ja: <1>概要：</1>名前と公開範囲を選び、READMEを付けてリポジトリを作り、READMEを編集して最初のコミットをするまでの手順です。Web画面とGitHub CLIの両方を載せています。
+    en: <1>Summary:</1> The steps for choosing a name and visibility, making a repository with a README, and editing the README to make the first commit. It covers both the web pages and GitHub CLI.
+  - ja: <1>寸評：</1>最初の1件ならこれです。短く、GitHub活用講座の第1単元で学んだことを、本物の画面で試すときの手引きになります。
+    en: <1>Comment:</1> The one for your very first repository. It's short, and guides you when you try what you learned in Unit 1 of GitHub in Practice on the real pages.
+  - ja: 新しいリポジトリの作成
+    en: Creating a new repository
+  - ja: <1>概要：</1>所有者、名前、公開範囲、テンプレート、README、.gitignore、ライセンスなど、作成画面の項目を順に説明しています。
+    en: '<1>Summary:</1> Explains the items on the creation page in order: owner, name, visibility, template, README, .gitignore, license and so on.'
+  - ja: <1>寸評：</1>画面の項目で迷ったときの辞書向きです。項目を入力済みにしたURLも作れるので、授業で同じ設定を配りたい先生にも役立ちます。
+    en: <1>Comment:</1> Use it like a dictionary when you're unsure about an item on the page. You can also make a URL with the items filled in, which helps teachers who want to hand out the same settings in class.
+  - ja: リポジトリの可視性を設定する
+    en: Setting repository visibility
+  - ja: <1>概要：</1>パブリックとプライベートを後から切り替える手順と、切り替えたときの影響をまとめています。
+    en: <1>Summary:</1> How to switch between public and private later, and what happens when you do.
+  - ja: <1>寸評：</1>公開に変える前に読みましょう。コードだけでなくActionsの履歴とログも見えるようになる、といった見落としやすい点が分かります。
+    en: '<1>Comment:</1> Read it before you make a repository public. It points out things that are easy to miss: not only the code but also the history and logs of Actions become visible.'
+  - ja: <1>まず読む</1><2>テンプレートからリポジトリを作成する</2>
+    en: <1>Read first</1><2>Creating a repository from a template</2>
+  - ja: <1>概要：</1>「Use this template」で、ディレクトリ構成とファイルを引き継いだリポジトリを作る手順です。フォークとの違いも説明しています。
+    en: <1>Summary:</1> The steps for making a repository that takes over the folder structure and files with "Use this template". It also explains how this differs from a fork.
+  - ja: <1>寸評：</1>第17単元の操作の裏付けになります。テンプレートは新しい履歴で始まり、フォークは元の履歴を引き継ぐ、という違いを押さえましょう。
+    en: '<1>Comment:</1> It backs up what you do in Unit 17. Remember the difference: a template starts with a new history, and a fork takes over the original history.'
+  - ja: テンプレートリポジトリを作成する
+    en: Creating a template repository
+  - ja: <1>概要：</1>自分のリポジトリをテンプレートとして使えるようにする設定です。
+    en: <1>Summary:</1> The setting that lets you use your own repository as a template.
+  - ja: <1>寸評：</1>班やクラスにひな形を配る人向けです。Git LFSで保存したファイルは含められないので、大きな素材がある作品では注意が必要です。
+    en: <1>Comment:</1> For people who hand out a template to a group or class. Files stored with Git LFS can't be included, so take care with projects that have large assets.
+  - ja: <1>まず読む</1><2>リポジトリの README ファイルについて</2>
+    en: <1>Read first</1><2>About the repository README file</2>
+  - ja: <1>概要：</1>READMEに書く内容、置き場所、表示の優先順位、相対リンクの使い方を説明しています。
+    en: <1>Summary:</1> Explains what to write in a README, where to put it, which one is shown first, and how to use relative links.
+  - ja: <1>寸評：</1>「何をする作品か」「どう始めるか」など、書く項目の一覧がそのまま下書きの見出しになります。
+    en: <1>Comment:</1> The list of what to write, such as "what the project does" and "how to get started", can serve as the headings of your draft.
+  - ja: 基本的な書き込みと書式設定の構文
+    en: Basic writing and formatting syntax
+  - ja: <1>概要：</1>見出し、リスト、リンク、画像、タスクリストなど、GitHubで使うMarkdownの書き方です。
+    en: '<1>Summary:</1> How to write the Markdown used on GitHub: headings, lists, links, pictures, task lists and so on.'
+  - ja: <1>寸評：</1>READMEにもIssueにもPRにも使えます。通読せず、書きながら必要な項目を引くのがよいでしょう。
+    en: <1>Comment:</1> Works for READMEs, issues and PRs. You don't need to read it all. Look up what you need as you write.
+  - ja: GitHub Skills · 英語
+    en: GitHub Skills · English
+  - ja: <1>概要：</1>見出し、画像、コード例、タスクリストを書いてPRをマージする実習です。所要時間は1時間未満とされています。
+    en: <1>Summary:</1> Practice where you write headings, pictures, code examples and task lists, and merge a PR. It's said to take less than an hour.
+  - ja: <1>寸評：</1>読むより手を動かしたい人向けです。ブランチとPRの基本を先に知っておく必要があります。
+    en: <1>Comment:</1> For people who'd rather do than read. You need to know the basics of branches and PRs first.
+  - ja: <1>まず読む</1><2>リポジトリのライセンス</2>
+    en: <1>Read first</1><2>Licensing a repository</2>
+  - ja: <1>概要：</1>ライセンスがないときの扱い、LICENSEファイルの置き場所、主なライセンスの一覧です。
+    en: <1>Summary:</1> What it means when there's no license, where to put the LICENSE file, and a list of common licenses.
+  - ja: <1>寸評：</1>「公開した＝自由に使ってよい」ではないことが分かります。公開を考え始めたら必読です。
+    en: <1>Comment:</1> You'll see that "published" doesn't mean "free to use". A must-read once you start thinking about publishing.
+  - ja: GitHub · 英語（日本語表示あり）
+    en: GitHub · English
+  - ja: <1>概要：</1>目的に合わせてオープンソースライセンスを選ぶ案内サイトです。MITとGPLv3などの違いを短く比べられます。
+    en: <1>Summary:</1> A guide site for choosing an open source license that fits your purpose. You can compare licenses such as MIT and GPLv3 briefly.
+  - ja: <1>寸評：</1>プログラムのライセンス選びに向いています。絵や音が中心の作品なら、同じサイトの<2>Non-Software Licenses</2>と次のCCライセンスも見てください。
+    en: <1>Comment:</1> Good for choosing a license for a program. If your project is mainly pictures and sounds, also look at <2>Non-Software Licenses</2> on the same site and the CC licenses below.
+  - ja: クリエイティブ・コモンズ・ライセンスとは
+    en: About CC Licenses
+  - ja: クリエイティブ・コモンズ・ジャパン · 日本語
+    en: Creative Commons · English
+  - ja: <1>概要：</1>著作権を保持したまま、条件付きで作品の利用を許すCCライセンスの考え方と種類の解説です。
+    en: <1>Summary:</1> Explains the idea and the kinds of CC licenses, which let people use a work under certain conditions while the author keeps the copyright.
+  - ja: <1>寸評：</1>絵、音、文章を含む作品に特に役立ちます。ソフトウェアへの利用は、クリエイティブ・コモンズ自身が勧めていません。コードと素材で分けて考えましょう。
+    en: <1>Comment:</1> Especially useful for projects with pictures, sounds and text. Creative Commons itself doesn't recommend them for software. Think about the code and the assets separately.
+  - ja: オープンソースの法的側面
+    en: The Legal Side of Open Source
+  - ja: Open Source Guides · 日本語
+    en: Open Source Guides · English
+  - ja: <1>概要：</1>著作権の初期状態、公開とライセンスの違い、ライセンスの選び方と変更の注意をQ&A形式で説明しています。
+    en: <1>Summary:</1> Explains, as questions and answers, what copyright is like by default, how publishing and licensing differ, and what to watch for when you choose or change a license.
+  - ja: <1>寸評：</1>「なぜライセンスが要るのか」を理解するための読み物です。個別の法律相談の代わりにはなりません。
+    en: <1>Comment:</1> Read it to understand why you need a license. It doesn't replace legal advice about your own case.
+  - ja: ファイルを無視する
+    en: Ignoring files
+  - ja: <1>概要：</1>.gitignoreの作り方と、すでに追跡しているファイルを対象から外す手順です。
+    en: <1>Summary:</1> How to make a .gitignore, and how to stop tracking files that are already tracked.
+  - ja: <1>寸評：</1>第15単元の復習に合います。設定例は<2>github/gitignore</2>（英語）で言語や環境ごとに探せます。
+    en: <1>Comment:</1> Goes well with a review of Unit 15. You can find example settings by language and environment in <2>github/gitignore</2>.
+  - ja: 2. IssueからPR、CI、マージまで
+    en: 2. From an issue to a PR, CI and a merge
+  - ja: 課題を書き、ブランチで作業し、検査とレビューを確かめて取り込む流れ。
+    en: The flow of writing an issue, working on a branch, checking the results and the review, and merging.
+  - ja: <1>まず読む</1><2>Hello World</2>
+    en: <1>Read first</1><2>Hello World</2>
+  - ja: <1>概要：</1>リポジトリ作成、ブランチ、コミット、PR、マージの5段階を、Web画面だけで体験するチュートリアルです。
+    en: '<1>Summary:</1> A tutorial where you go through 5 steps on the web pages alone: making a repository, a branch, a commit, a PR and a merge.'
+  - ja: <1>寸評：</1>コマンドもGitのインストールも不要です。後編に入る前のGitHubの画面慣れに最適ですが、IssueとCIは扱いません。
+    en: <1>Comment:</1> You don't need commands or an installed Git. It's the best way to get used to the GitHub pages before Part 2, but it doesn't cover issues or CI.
+  - ja: <1>まず読む</1><2>GitHub フロー</2>
+    en: <1>Read first</1><2>GitHub flow</2>
+  - ja: <1>概要：</1>ブランチの作成から、変更、PR、レビュー対応、マージ、ブランチの削除までの標準的な進め方です。
+    en: '<1>Summary:</1> The standard way to work: making a branch, changing things, opening a PR, answering the review, merging, and deleting the branch.'
+  - ja: <1>寸評：</1>操作集ではなく「なぜその順番か」が分かる文書です。一度実習してから読むと納得しやすくなります。
+    en: <1>Comment:</1> It isn't a list of steps. It tells you why they come in that order. It makes more sense if you've practiced once.
+  - ja: <1>概要：</1>自分のアカウントに教材を複製し、ブランチ、コミット、PR、マージを実際に行う実習です。所要時間は1時間未満とされています。
+    en: <1>Summary:</1> Practice where you copy the material to your own account and really make a branch, a commit, a PR and a merge. It's said to take less than an hour.
+  - ja: <1>寸評：</1>本物のGitHub上で一人で練習できます。英語が難しければ、上のHello Worldを選びましょう。
+    en: <1>Comment:</1> You can practice alone on the real GitHub. If it feels hard, choose Hello World above.
+  - ja: <1>まず読む</1><2>GitHub イシューのクイックスタート</2>
+    en: <1>Read first</1><2>Quickstart for GitHub Issues</2>
+  - ja: <1>概要：</1>Issueのタイトルと説明、タスクリスト、担当者、ラベル、マイルストーンの使い方です。
+    en: <1>Summary:</1> How to use the title and description of an issue, task lists, assignees, labels and milestones.
+  - ja: <1>寸評：</1>第20単元の役割分担を実際の画面で行うときに役立ちます。初めはタイトル、説明、担当者だけで十分です。
+    en: <1>Comment:</1> Useful when you share out the roles of Unit 20 on the real pages. At first, a title, a description and an assignee are enough.
+  - ja: Issueの作業のためのブランチの作成
+    en: Creating a branch to work on an issue
+  - ja: <1>概要：</1>Issueの画面から、そのIssueに結び付いたブランチを作る手順です。
+    en: <1>Summary:</1> The steps for making a branch linked to an issue, from the page of that issue.
+  - ja: <1>寸評：</1>Issueと作業を結ぶ入口です。変更される可能性のあるプレビュー機能と書かれているので、画面が違うこともあります。
+    en: <1>Comment:</1> This is where an issue gets connected to work. It's described as a preview feature that may change, so your screen may look different.
+  - ja: プルリクエストを課題にリンクする
+    en: Linking a pull request to an issue
+  - ja: '<1>概要：</1>PRの説明に「Closes #10」のように書いて、マージと同時にIssueを閉じる方法です。'
+    en: '<1>Summary:</1> How to close an issue when you merge, by writing something like "Closes #10" in the PR''s description.'
+  - ja: <1>寸評：</1>短い記法で「何のための変更か」が残ります。既定のブランチ宛てのPRでだけ働く点に注意しましょう。
+    en: <1>Comment:</1> A few characters record what the change was for. Note that it only works for PRs into the default branch.
+  - ja: <1>概要：</1>簡単なゲームのPRを題材に、レビューの依頼、コメント、変更の提案、承認を練習します。所要時間は30分未満とされています。
+    en: <1>Summary:</1> With a PR for a simple game, you practice asking for a review, commenting, suggesting changes and approving. It's said to take less than 30 minutes.
+  - ja: <1>寸評：</1>ゲームが題材なので、第13・22単元からつなげやすい実習です。
+    en: <1>Comment:</1> It's about a game, so it follows on easily from Units 13 and 22.
+  - ja: <1>まず読む</1><2>状態の確認（ステータスチェック）</2>
+    en: <1>Read first</1><2>Status checks</2>
+  - ja: <1>概要：</1>PRに表示される検査結果の種類と意味、Checksタブで見られる内容を説明しています。
+    en: <1>Summary:</1> Explains the kinds of check results shown on a PR and what they mean, and what you can see in the Checks tab.
+  - ja: <1>寸評：</1>第14・24単元の補足です。スキップされたジョブも「成功」と報告されるという注意は、緑の印をうのみにしない理由になります。
+    en: <1>Comment:</1> Goes with Units 14 and 24. It warns that skipped jobs are also reported as "Success", which is a good reason not to trust a green mark blindly.
+  - ja: GitHub Actions のクイック スタート
+    en: Quickstart for GitHub Actions
+  - ja: <1>概要：</1>ワークフローのファイルを追加し、実行結果のログを読むまでの入門です。
+    en: <1>Summary:</1> An introduction, from adding a workflow file to reading the log of a run.
+  - ja: <1>寸評：</1>検査結果を読む側から、検査を作る側へ進むときに使います。YAMLの字下げに慣れていないと少し難しめです。
+    en: <1>Comment:</1> Use it when you go from reading check results to making checks. It's a little hard if you aren't used to YAML indents.
+  - ja: <1>概要：</1>PRが作られるとコメントを付けるワークフローを作る実習です。所要時間は30分未満とされています。
+    en: <1>Summary:</1> Practice where you make a workflow that adds a comment when a PR is opened. It's said to take less than 30 minutes.
+  - ja: <1>寸評：</1>上のクイックスタートを読んだ後の練習に向いています。Introduction to GitHubの修了が前提です。
+    en: <1>Comment:</1> Good practice after the quickstart above. It expects you to have finished Introduction to GitHub.
+  - ja: pull request のマージ
+    en: Merging a pull request
+  - ja: <1>概要：</1>通常のマージ、スカッシュ、リベースの操作と、マージ後のブランチの削除です。
+    en: <1>Summary:</1> How to do a regular merge, a squash and a rebase, and how to delete the branch after merging.
+  - ja: <1>寸評：</1>三つの方法の操作を見比べられます。班で使う方法を一つ決めてから読むと迷いません。
+    en: <1>Comment:</1> You can compare the three ways. You won't get lost if your group decides on one before reading.
+  - ja: 3. Wiki・Pages・リリース
+    en: 3. Wiki, Pages and releases
+  - ja: 説明文書をまとめ、Webで公開し、決まった版を配るための機能。
+    en: Features for collecting documents, publishing on the web and sharing a fixed version.
+  - ja: <1>まず読む</1><2>ウィキについて</2>
+    en: <1>Read first</1><2>About wikis</2>
+  - ja: <1>概要：</1>Wikiの役割、公開範囲、編集できる人、検索エンジンでの扱いを説明しています。
+    en: <1>Summary:</1> Explains what a wiki is for, who can see it, who can edit it, and how search engines treat it.
+  - ja: <1>寸評：</1>最初に読むならこれです。READMEは入口の短い案内、Wikiは長い説明、と使い分けを考えるとよいでしょう。
+    en: '<1>Comment:</1> Read this one first. A good way to think about it: the README is a short guide at the entrance, and the wiki holds the long explanations.'
+  - ja: ウィキページを追加または編集する
+    en: Adding or editing wiki pages
+  - ja: <1>概要：</1>Web画面でのページの追加と編集、手元に複製して編集する方法です。
+    en: <1>Summary:</1> How to add and edit pages on the web, and how to clone the wiki and edit it on your device.
+  - ja: <1>寸評：</1>設定資料や役割分担のメモから始めるのが手軽です。
+    en: <1>Comment:</1> It's easy to start with notes on the setting of the story or on who does what.
+  - ja: <1>まず読む</1><2>GitHub ページのクイック スタート</2>
+    en: <1>Read first</1><2>Quickstart for GitHub Pages</2>
+  - ja: <1>概要：</1>「ユーザー名.github.io」のリポジトリを作り、自分のWebサイトを公開する手順です。
+    en: <1>Summary:</1> The steps for making a "username.github.io" repository and publishing your own website.
+  - ja: <1>寸評：</1>すぐに成果が見える入門です。無料プランではパブリックリポジトリで使います。作品ごとのサイトを作る場合は次の文書へ進みましょう。
+    en: <1>Comment:</1> An introduction where you see results right away. On the free plan, you use it with a public repository. To make a site for each project, go on to the next document.
+  - ja: <1>まず読む</1><2>GitHub Pages サイトの発行ソースの構成</2>
+    en: <1>Read first</1><2>Configuring a publishing source for your GitHub Pages site</2>
+  - ja: <1>概要：</1>どのブランチやフォルダから公開するか、またはGitHub Actionsで公開するかを設定します。
+    en: <1>Summary:</1> Sets which branch or folder to publish from, or publishing with GitHub Actions.
+  - ja: <1>寸評：</1>作品のHTMLを公開するときの本命です。リポジトリがプライベートでもサイトは一般公開される、という警告を必ず確認しましょう。
+    en: <1>Comment:</1> The main one for publishing the HTML of a project. Be sure to read the warning that the site is public even if the repository is private.
+  - ja: GitHub Pages（実習）
+    en: GitHub Pages (practice)
+  - ja: <1>概要：</1>Pagesを有効にし、Jekyllで簡単なブログ付きサイトを作る実習です。所要時間は1時間未満とされています。
+    en: <1>Summary:</1> Practice where you turn Pages on and make a simple site with a blog in Jekyll. It's said to take less than an hour.
+  - ja: <1>寸評：</1>サイト作りを一通り体験できます。Scratch作品のHTMLを置くだけなら、Jekyllの知識は必須ではありません。
+    en: <1>Comment:</1> You go through making a whole site. If you only put up the HTML of a Scratch project, you don't have to know Jekyll.
+  - ja: <1>まず読む</1><2>リリースについて</2>
+    en: <1>Read first</1><2>About releases</2>
+  - ja: <1>概要：</1>リリースとGitタグの関係、自動で付くソースコードのZIP、添付できるファイルの上限を説明しています。
+    en: <1>Summary:</1> Explains how releases relate to Git tags, the ZIP of the source code that's added automatically, and the limits on files you attach.
+  - ja: <1>寸評：</1>第25単元の「上演した版に印を付ける」を、配布の仕組みにつなげる文書です。
+    en: <1>Comment:</1> It connects "mark the version you performed" in Unit 25 to how versions are shared.
+  - ja: リポジトリのリリースを管理する
+    en: Managing releases in a repository
+  - ja: <1>概要：</1>タグを選び、タイトルと説明を付けてリリースを作成、編集、削除する手順です。
+    en: <1>Summary:</1> The steps for choosing a tag, adding a title and description, and creating, editing and deleting a release.
+  - ja: <1>寸評：</1>実際に公開するときに開く手順書です。SB3を添付する手順は<2>機能ガイド 12.10</2>と合わせて読みましょう。
+    en: <1>Comment:</1> Open this one when you really publish. For the steps to attach an SB3, read it together with <2>Feature guide 12.10</2>.
+  - ja: セマンティック バージョニング 2.0.0
+    en: Semantic Versioning 2.0.0
+  - ja: semver.org · 日本語
+    en: semver.org · English
+  - ja: <1>概要：</1>「1.2.3」のような版番号の三つの数字を、変更の種類に応じて上げる規則です。
+    en: <1>Summary:</1> Rules for raising the three numbers of a version such as "1.2.3" according to the kind of change.
+  - ja: <1>寸評：</1>ソフトウェア部品向けの厳密な規則です。作品では「修正は最後、機能追加は真ん中」という考え方だけ借りても役立ちます。
+    en: <1>Comment:</1> These are strict rules for software components. For projects, it's useful even if you only borrow the idea "fixes at the end, new features in the middle".
+  - ja: 4. SSH鍵の設定
+    en: 4. Setting up SSH keys
+  - ja: 外部のGitからGitHubへ、鍵を使って安全に接続する準備。
+    en: Getting ready to connect safely from external Git to GitHub with a key.
+  - ja: <1>まず読む</1><2>新しい SSH キーを生成して ssh-agent に追加する</2>
+    en: <1>Read first</1><2>Generating a new SSH key and adding it to the ssh-agent</2>
+  - ja: <1>概要：</1>Ed25519形式の鍵を作り、パスフレーズを付けて、ssh-agentに登録する手順です。Mac、Windows、Linuxを切り替えて読めます。
+    en: <1>Summary:</1> The steps for making an Ed25519 key, giving it a passphrase and adding it to the ssh-agent. You can switch between Mac, Windows and Linux.
+  - ja: <1>寸評：</1>設定の1番目です。先に自分のOSのタブを選びましょう。以前作った鍵があるなら、上書きしないよう確認が必要です。
+    en: <1>Comment:</1> The first step. Choose the tab for your OS first. If you made a key before, check that you don't overwrite it.
+  - ja: <1>まず読む</1><2>GitHub アカウントへの新しい SSH キーの追加</2>
+    en: <1>Read first</1><2>Adding a new SSH key to your GitHub account</2>
+  - ja: <1>概要：</1>作った公開鍵をGitHubのアカウントに登録する手順です。
+    en: <1>Summary:</1> The steps for registering the public key you made with your GitHub account.
+  - ja: <1>寸評：</1>設定の2番目です。登録するのは末尾が「.pub」の公開鍵だけです。もう一方の秘密鍵は、誰にも渡さず、リポジトリにも入れません。
+    en: <1>Comment:</1> The second step. You register only the public key, which ends in ".pub". Never give the other one, the private key, to anyone, and never put it in a repository.
+  - ja: <1>まず読む</1><2>SSH 接続をテストする</2>
+    en: <1>Read first</1><2>Testing your SSH connection</2>
+  - ja: <1>概要：</1><2>ssh -T git@github.com</2>で接続を確かめる手順と、成功したときの表示です。
+    en: <1>Summary:</1> How to check the connection with <2>ssh -T git@github.com</2>, and what you see when it works.
+  - ja: <1>寸評：</1>設定の3番目です。初回に出る確認では、すぐ「yes」と答えず、次の一覧と指紋を見比べましょう。
+    en: <1>Comment:</1> The third step. When you're asked to confirm the first time, don't answer "yes" right away. Compare the fingerprint with the next list.
+  - ja: GitHub の SSH キーフィンガープリント
+    en: GitHub's SSH key fingerprints
+  - ja: <1>概要：</1>本物のGitHubにつながっているかを確かめるための、公式の指紋（フィンガープリント）の一覧です。
+    en: <1>Summary:</1> The official list of fingerprints for checking that you're connected to the real GitHub.
+  - ja: <1>寸評：</1>接続テストのときだけ開けば十分です。指紋は他のサイトの転載ではなく、ここで確かめましょう。
+    en: <1>Comment:</1> It's enough to open it when you test the connection. Check the fingerprint here, not in a copy on another site.
+  - ja: SSH のトラブルシューティング
+    en: Troubleshooting SSH
+  - ja: <1>概要：</1>「Permission denied (publickey)」や「キーは既に使用中」などのエラー別の案内です。
+    en: <1>Summary:</1> Guides for each error, such as "Permission denied (publickey)" and "Key already in use".
+  - ja: <1>寸評：</1>表示されたエラーの文から探せます。先生が実習の前に目を通しておくのもお勧めです。
+    en: <1>Comment:</1> You can look it up from the words of the error you see. Teachers may want to look through it before class.
+  - ja: Pro Git：アカウントの準備と設定
+    en: 'Pro Git: Account Setup and Configuration'
+  - ja: Pro Git 第2版 · 日本語
+    en: Pro Git, 2nd edition · English
+  - ja: <1>概要：</1>GitHubアカウントの作成からSSH公開鍵の登録までを、一続きの読み物として説明しています。
+    en: <1>Summary:</1> Explains everything from creating a GitHub account to registering an SSH public key as one continuous text.
+  - ja: <1>寸評：</1>全体の流れをつかむには読みやすい章です。画面や鍵の種類（RSAの例）は古いので、実際の操作はGitHub Docsに従ってください。
+    en: <1>Comment:</1> An easy chapter to read for the overall flow. The screens and the kind of key (RSA in the example) are old, so follow GitHub Docs for the real steps.
+  - ja: 5. 学生向け特典（GitHub Education）の申し込み
+    en: 5. Applying for student benefits (GitHub Education)
+  - ja: 一般に「学生ライセンス」と呼ばれるものは、GitHub Educationの学生認証で受けられる特典です。
+    en: What people often call a "student license" is a set of benefits you get when GitHub Education verifies that you're a student.
+  - ja: <1>まず読む</1><2>学生として GitHub Education に応募する</2>
+    en: <1>Read first</1><2>Apply to GitHub Education as a student</2>
+  - ja: <1>概要：</1>対象になる条件（13歳以上、学位や卒業証書を授与する課程に在籍など）、使える証明書類、学校のメールの要件、申請手順です。
+    en: <1>Summary:</1> Who is eligible (13 or older, enrolled in a course that grants a degree or diploma, and so on), the documents you can use, the requirements for school email, and the steps to apply.
+  - ja: <1>寸評：</1>申し込む人は必読です。申請画面を開く前に、日付の入った在学証明と学校のメールアドレスを準備しましょう。
+    en: <1>Comment:</1> A must-read if you apply. Before you open the application, get a dated proof of enrollment and your school email address ready.
+  - ja: 学生向け GitHub Education について
+    en: About GitHub Education for students
+  - ja: <1>概要：</1>Student Developer Pack、Copilot、Codespacesなど、認証された学生が使える特典の概要です。
+    en: <1>Summary:</1> An overview of the benefits verified students can use, such as the Student Developer Pack, Copilot and Codespaces.
+  - ja: <1>寸評：</1>申し込む価値があるかを判断する材料になります。リポジトリの作成や共同作業は無料プランでもできるので、この講座の受講に申請は不要です。
+    en: <1>Comment:</1> Helps you decide whether it's worth applying. You can make repositories and work together on the free plan, too, so you don't need to apply to take this course.
+  - ja: GitHub Education · 英語
+    en: GitHub Education · English
+  - ja: <1>概要：</1>提携企業のツールや学習コースなど、現在提供されている特典の一覧です。
+    en: <1>Summary:</1> The list of benefits available now, such as partner companies' tools and learning courses.
+  - ja: <1>寸評：</1>特典の内容は変わるため、個別の記事よりこの公式一覧で確かめましょう。
+    en: <1>Comment:</1> The benefits change, so check this official list rather than individual articles.
+  - ja: <1>まず読む</1><2>GitHub Education へのアクセスに関する問題の解決</2>
+    en: <1>Read first</1><2>Solving problems with your GitHub Education access</2>
+  - ja: <1>概要：</1>申請が認められない主な理由と対処、再申請の方法です。
+    en: <1>Summary:</1> The main reasons why an application isn't accepted, what to do about them, and how to apply again.
+  - ja: <1>寸評：</1>写真が不鮮明、日付が読めない、メールが使用済みなど、事前に防げる理由が並んでいます。申請前に読むのがお勧めです。
+    en: '<1>Comment:</1> It lists reasons you can prevent: a blurry photo, a date that can''t be read, an email that''s already used, and so on. We recommend reading it before you apply.'
+  - ja: 学生として無料で GitHub Copilot にアクセスする
+    en: Access GitHub Copilot for free as a student
+  - ja: <1>概要：</1>学生認証の後に、Copilotの学生向けプランを有効にする手順です。
+    en: <1>Summary:</1> The steps for turning on the Copilot plan for students after you've been verified.
+  - ja: <1>寸評：</1>承認と有効化は別の手順です。有料の選択肢しか出ないときは購入せず、数日待つよう案内されています。
+    en: <1>Comment:</1> Being approved and turning it on are separate steps. If you only see paid options, it tells you not to buy, and to wait a few days.
+  - ja: 教師として GitHub Education に応募する
+    en: Apply to GitHub Education as a teacher
+  - ja: <1>概要：</1>教育者、教職員、研究者向けの条件と申請手順です。
+    en: <1>Summary:</1> The conditions and steps for educators, school staff and researchers.
+  - ja: <1>寸評：</1>授業で使う先生はこちらです。学生とは条件が異なります。
+    en: <1>Comment:</1> For teachers who use it in class. The conditions differ from those for students.
+  - ja: この一覧について
+    en: About this list
+  - ja: 概要と寸評はこの講座のために独自に書いたもので、リンク先の文章や図版は転載していません。教材を翻訳・再配布する場合は、各サイトの利用条件を確認してください。
+    en: We wrote the summaries and comments for this course ourselves. No text or figures are copied from the linked pages. If you translate or share the material, check each site's terms of use.

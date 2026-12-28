@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Practice with "The Promise of the Tamatebako" | Pura and Moko's Git Course</title>
+<link rel="stylesheet" href="../guide.css">
+<link rel="stylesheet" href="../story-lab/lab.css">
+<script defer src="learning.js"></script>
+<script defer src="practice-coach.js"></script>
+<script defer src="progress-units.js"></script>
+<script defer src="simulator-nav.js"></script>
+<script defer src="story-lab/fixture.js"></script>
+<script defer src="story-lab/check.js"></script>
+<script defer src="story-lab/lab.js"></script>
+<link rel="stylesheet" href="../simulator-nav.css">
+</head>
+<body><turbowarp-plus-header family-only data-guide-family><a href="https://kubohiroya.github.io/turbowarp-plus-packages/" style="display:block;padding:.5rem 1rem;font:600 .92rem/1.6 system-ui,sans-serif">TurboWarp Plus</a></turbowarp-plus-header><script type="module" data-guide-family src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js"></script>
+<main><div role="navigation" aria-label="Pages above this one" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">All courses (Japanese)</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="index.html">Course top</a></div><p data-language style="margin:0 0 1rem;font:600 .92rem/1.6 system-ui,sans-serif"><a href="../story-lab.html" hreflang="ja" lang="ja">日本語</a></p>
+<div id="simulator-nav" role="navigation" aria-label="What to do in the mock practice"></div>
+<h1>Practice with "The Promise of the Tamatebako"</h1>
+<noscript>This practice needs JavaScript.</noscript>
+<div id="media" hidden>
+<section>
+<small>Unit 19 / Compare what you see and hear</small>
+<h2>What changes if it starts on the beach?</h2>
+<p>Let's change the scene where Urashima is given the box by the Princess. Change just the backdrop first, then the sound, too, and compare how it feels when it moves to the beach at the end.</p>
+<div class="pair">
+<div><h3>First scene: <code>welcome</code></h3>
+<img id="backdrop" class="scene" alt="">
+<div class="selectors">
+<label>Backdrop <select id="stage"><option>Dragon Castle</option><option>Beach1</option></select></label>
+<label>Sound effect <select id="sound"><option>Gong</option><option>Ocean Wave</option></select></label>
+</div>
+<audio id="sample" controls preload="metadata" aria-label="The first sound effect"></audio></div>
+<div><h3>Last scene: <code>ending</code> (doesn't change)</h3>
+<img class="scene" data-image="Beach1" alt="The beach Urashima comes back to">
+<p>Backdrop: Beach1<br>Sound effect: Ocean Wave</p>
+<audio id="final-sound" controls preload="metadata" aria-label="The last sound of waves"></audio></div>
+</div>
+<div class="note"><img alt="Moko" src="talk-lessons/assets/moko-think.svg"><div><strong id="comparison"></strong><div id="hint" role="status"></div></div></div>
+<button id="original">Go back to the first picture and sound</button>
+</section>
+<section>
+<h2>If a picture doesn't show, where do you look?</h2>
+<p>Let's try an example where an asset can't be found. No files disappear in this practice.</p>
+<div id="missing"></div>
+<details><summary>Look up the sources and terms of the 4 assets</summary>
+<p>You only changed which assets in the project are used. If you add an asset from outside, check the author, the source, what was changed and the terms for sharing it again, and record them in CREDITS.json.</p>
+<div id="credits"></div></details>
+<div id="rights"></div>
+</section>
+</div>
+<div id="lines" hidden>
+<p><a href="practice-lab.html#lines">Practice Unit 18 without using files</a></p>
+<section>
+<small>Unit 18, continued / Practice in Plus Editor</small>
+<h2>Change the Princess's line, then go back to an earlier version</h2>
+<div class="pair">
+<div class="quote"><small>A: starting version</small><p>Please don't open this box.</p></div>
+<div class="quote"><small>B: changed version</small><p>Please don't open this tamatebako.</p></div>
+</div>
+<div class="note"><img alt="Pura" src="talk-lessons/assets/pura-explain.svg"><div>We want to say what the box is called. After you try B, go back to A, the way it was said at first. Will the record of B stay, too?</div></div>
+</section>
+</div>
+<div id="files" hidden>
+<section>
+<h2>Try it in a practice project (for one person)</h2>
+<p>Unpack the ZIP below again for each practice. Leave the original project alone, and use only the unpacked <code>tamatebako</code> folder. Keep it apart from your group's project, and start here from starting version A on main. A practice name and address for the person recording are already set, only in this folder.</p>
+<div class="actions"><a class="primary" download href="examples/tamatebako.zip">Save the practice ZIP (6.4 MB)</a>
+<a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=en&amp;twPlusStandardLayout=1&amp;twPlusYamlEditor=1" target="_blank" rel="noopener">Open Plus Editor in another tab ↗</a></div>
+<p>In Chrome or Edge on a computer, choose "File" → "Open from Another Location" → "Open Folder…", and open the unpacked folder. First perform it with the green flag, and go on with the Space key. Stop it, select the Stage, and open the YAML from the script icon.</p>
+<ol id="line-steps">
+<li>Change only <code>text</code> of <code>Princess.say</code> in <code>welcome</code> to B above. Match the punctuation, too. Validate it and save it, then save the project. Check it below.</li>
+<li>Open "Commit" in "Local Git". Under "List by file", check <code>project.source.json</code> and select it. Write the reason, "B: Say what the box is called", and press "Run commit". Check it below once more.</li>
+<li>Check how B performs, make sure there are no unsaved or unrecorded changes, and copy the whole folder. Keep B, and open the copy. In the copy's Git history, choose "Restore This Version…" from the menu of "A: The Princess asks for a promise about the box", read what it affects, and press "Restore and Record". "Open This Version" alone doesn't change the project you're working on.</li>
+<li>Perform it once more, and see whether the Princess says the line of A and Urashima answers "I promise." With "Choose the practice folder" below, check the history of the restored copy.</li>
+</ol>
+<details id="line-help"><summary>It's just one line. Why do 4 places change?</summary>
+<p>The line is inside <code>text</code> of the script. When the words change, <code>byteLength</code>, which gives the length of the script, and <code>integrity</code> and <code>sourceIntegrity</code>, which check that it's the same script, are updated, too. You don't need to fix them yourself.</p>
+<p>If you put the line back by hand, check where it's saved before you discard changes. If you aren't sure, copy the recorded B once more, and choose A from the copy's history.</p></details>
+<ol id="media-steps">
+<li>In <code>welcome</code>, change <code>stage: Dragon Castle</code> to <code>stage: Beach1</code>. Validate and save it, then save the project. Perform it, and check it below.</li>
+<li>In the same scene, change <code>sound: Gong</code> to <code>sound: Ocean Wave</code>. Save and check again. Leave the list of <code>assets</code> and <code>ending</code> as they are.</li>
+<li>When does the sound start? Can you still hear it while the Princess is speaking? Perform both scenes and compare. Commit only the changes you want to keep, and perform it in another copy, too.</li>
+</ol>
+<div id="drop">
+<h3>Check what you saved</h3>
+<p>Drop the practice folder here, or choose it with the button. When you've saved again, press "Check again".</p>
+<div class="actions"><button id="pick">Choose the practice folder</button><button id="again" hidden>Check again</button></div>
+<details><summary>If you can't choose a folder</summary>
+<label>Choose project.source.json each time you save (script only)<input type="file" id="json" accept=".json"></label></details>
+<p class="fine">The check runs only inside your browser. It only reads the project. It doesn't write files or send anything.</p>
+</div>
+<div id="result" role="status"></div>
+</section>
+</div>
+<div id="review" hidden>
+<section>
+<small>Unit 22 / Practice a review alone</small>
+<h2>Does it end with "taking the box home without opening it"?</h2>
+<p>After issue #1, the author changed two lines on the beach. Take turns being the reviewer and the author, and check the proposal. Nothing is posted to GitHub, and no project is changed.</p>
+<ol id="progress"><li>Comment</li><li>Fix</li><li>Check again</li></ol>
+<div class="pair">
+<div><h3 id="version"></h3><div id="diff"></div></div>
+<div><div id="screen"><img data-image="Beach1" alt=""><img id="actor" hidden alt=""><strong id="speech"></strong></div>
+<button class="primary" id="play">Play the proposed version</button></div>
+</div>
+<div id="review-task"></div>
+<div id="feedback" class="note" role="status"></div>
+<a href="solo-review.html">Go to the review record sheet</a>
+</section>
+</div>
+<section>
+<h2>Practice record</h2>
+<label for="memo" id="question"></label>
+<textarea id="memo" rows="3" autocomplete="off"></textarea>
+<button id="save-note">Save this practice record</button>
+<p class="fine">Saves the results and your notes as text. When you close the page, records you haven't saved are gone.</p>
+</section>
+<p><a href="git-sim.html#conflict">To Units 23–25: practice resolving conflicts, automatic checks, and publishing and going back</a></p>
+<footer>Assets and script: Hiroya Kubo / <a href="https://github.com/kubohiroya/turbowarp-kamishibai-starter">Kamishibai Starter</a> <a href="https://www.mozilla.org/MPL/2.0/">MPL-2.0</a> (the Princess in the ZIP is <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>)</footer>
+<p><a id="line-practice" href="#lines">Check the line from Unit 18 in real files</a></p>
+</main>
+</body>
+</html>

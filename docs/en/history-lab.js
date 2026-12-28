@@ -425,8 +425,8 @@
             $('actions').append(button);
         }
         if(done) {
-            const quiz=node('a','',`Take the quiz for Unit ${unit} (in Japanese)`);
-            quiz.href='../progress.html#lesson-'+unit;
+            const quiz=node('a','',`Take the quiz for Unit ${unit}`);
+            quiz.href='progress.html#lesson-'+unit;
             const next=node('a','',`Go on to Unit ${unit+1} →`);
             next.href=gitUnits[unit].exercise;
             $('actions').append(quiz,next);

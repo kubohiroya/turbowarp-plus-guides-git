@@ -112,7 +112,7 @@ const practiceCheck = (() => {
                         const data = await read(root,'assets/'+media[name].file,3000000);
                         requireValue(hex(await digest(data)) === media[name].sha256);
                     } catch {
-                        return name + ' のファイルがないか、中身が異なります。新しく展開した同じZIPの assets から元のファイルを戻そう。';
+                        return `${name} のファイルがないか、中身が異なります。新しく展開した同じZIPの assets から元のファイルを戻そう。`;
                     }
                 }
             }

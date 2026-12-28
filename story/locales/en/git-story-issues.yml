@@ -1,0 +1,101 @@
+# 「Git：誰が何を作る？」の会話と図の英訳。ja は story/lessons の原文と一致しなければならず、違えばビルドが止まります。
+strings:
+  - ja: Git：誰が何を作る？
+    en: 'Git: Who makes what?'
+  - ja: 場面ごとに担当と確認方法を決め、作業の順番を相談します。
+    en: Decide who does each scene and how to check it, and talk over the order of the work.
+figures:
+  figures/story-issues.svg:
+    - ja: 今の結末
+      en: The ending now
+    - ja: 箱が開いて煙が出る
+      en: The box opens and smokes
+    - ja: 変えたい結末
+      en: The ending we want
+    - ja: 閉じた箱を持ち帰る
+      en: Take the closed box home
+    - ja: 1 脚本を決める
+      en: 1 Decide the script
+    - ja: 2 絵を合わせる
+      en: 2 Match the pictures
+    - ja: 3 上演して確認
+      en: 3 Perform it
+lines:
+  want:
+    ja: ぼくが結末を書いて、プラが絵を描いて、あとは一緒に上演しよう！
+    en: I'll write the ending, Pura draws the pictures, and then we perform it together!
+  clarify:
+    ja: 箱を開ける絵と閉じた絵、どっちを描けばいい？
+    en: Which should I draw, a picture of opening the box or of the closed box?
+  answer:
+    ja: あっ、先に結末を決めないと描けないね。
+    en: Oh, you can't draw it until we decide on the ending.
+  capability:
+    ja: Issueには、相談したいことと作業を終えたと判断できる条件を書こう。
+    en:
+      - 'In an '
+      - span:
+          text: issue
+          style: keyword
+      - ', write what you want to talk over, and what must be true for the work to count as finished.'
+    figure:
+      alt:
+        ja: 元の結末では箱から煙が出る。目標は閉じた箱を持ち帰ること。 脚本を決める → 絵を合わせる → 上演して確認
+        en: In the original ending, smoke comes out of the box. The goal is to take the closed box home. Decide the script → match the pictures → perform and check
+      caption:
+        ja: 全員が同じ結末を想像できる条件
+        en: A goal that lets everyone picture the same ending
+  feature-0:
+    ja: 「浜辺で箱を開けない。太郎の姿と言葉が一致したら完了」でどう？
+    en: How about "Urashima doesn't open the box on the beach. It's finished when the picture and the words match"?
+  feature-1:
+    ja: いいね。脚本が決まってから絵を合わせる。最後の確認は別の人に頼もう。
+    en: Good. Once the script is decided, we match the pictures. Let's ask someone else for the last check.
+  look-closely:
+    ja: 「よい結末にする」だけだと、描く絵が決まらないね。最後の絵で箱が閉じている、なら別の人も確かめられるよ。
+    en: '"Make a good ending" alone doesn''t tell you what to draw. "The box is closed in the last picture" is something others can check, too.'
+  how:
+    ja: 担当のほかに、どの仕事を待っているかも書いておくよ。
+    en: Besides who does it, I'll write which work it's waiting for.
+  diagram-pause:
+    ja: 「解説」の動く図で、脚本と絵を合わせる順番を追ってみよう。
+    en: In the moving picture in "Explanation", follow the order for matching the script and the pictures.
+  prepare:
+    ja: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。
+    en: First, click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.
+  preview-result:
+    ja: 三つ目を見よう。上演して確かめる役には、どの場面で止めるかも伝えてね。
+    en: Look at the third one. Tell the person who performs and checks which scene to stop at, too.
+  ready:
+    ja: ここからは班の実習だね。班の main で開始版の結末を確認した。
+    en: Now it's time to practice with the group. I checked the ending of the starting version on the group's main.
+  practice-0:
+    ja: 「浦島が約束を守る結末にする」というIssueを作り、今の結末と変えたい理由を書こう。
+    en: Make an issue called "An ending where Urashima keeps the promise", and write the ending now and why you want to change it.
+  practice-1:
+    ja: 脚本担当は最後の二言、美術担当は最後の衣装、演出担当は浜辺の場面を確認しよう。誰がどの行を変えるか相談しよう。
+    en: The writer checks the last two lines, the artist checks the last costume, and the director checks the beach scene. Talk over who changes which line of the script.
+  compare-result:
+    ja: せりふを決める人と絵を変える人、どちらが先に台本を触るかも書いておくよ。
+    en: 'I also write down who touches the script first: the one who decides the lines, or the one who changes the picture.'
+  practice-2:
+    ja: 同じ台本を編集する順番を決め、別の人が合否を判定できる条件を書こう。一人なら作者役と確認役を分けて二度点検しよう。
+    en: Decide the order for editing the same script, and write a condition that someone else can use to say pass or fail. If you're alone, check twice, once as the author and once as the reviewer.
+  check:
+    ja: 記録に残すことを確かめるね。担当者が引き受けられるIssueと、確認担当・作業順が決まった。
+    en: Let me make sure what to record. We have issues that each person can take on, someone to check, and the order of the work.
+  question:
+    ja: 「もっとよくする」を、確認できる条件に書き替えると？　自分の答えを考えてから進もう。
+    en: How would you rewrite "Make it better" as a condition you can check? Think of your answer, then go on.
+  explanation:
+    ja: 浜辺で浦島が「このまま持って帰ろう。」と言い、箱から煙が出ない。竜宮城での約束も聞き取れる。
+    en: On the beach, Urashima says "I'll take it home just as it is.", and no smoke comes out of the box. You can also hear the promise at Dragon Castle.
+  recovery:
+    ja: 同じ行に二人の名前があったら、先に片方の案を見せ合ってから、反映担当と確認担当を分けよう。
+    en: If two people have their names on the same line of the script, show each other your ideas first. Then decide who puts it in and who checks it.
+  reflection:
+    ja: 実際にできた操作と、見本で考えたことは分けて書くね。
+    en: I'll write what I could really do apart from what I worked out from the sample.
+  caution:
+    ja: 一人なら、晩に脚本を書き、翌朝観客になったつもりで読む方法もあるよ。相互レビューとは分けて記録しよう。
+    en: If you're alone, you can write the script in the evening and read it the next morning as if you were the audience. Record that separately from a review by someone else.

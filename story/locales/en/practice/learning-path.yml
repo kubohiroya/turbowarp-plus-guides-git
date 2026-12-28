@@ -1,0 +1,198 @@
+# 学習の手引きの英訳。タグは <1>…</1> の番号、値は {0} の印で表す。訳が足りないときと、使わなくなったときはビルドが止まります。
+strings:
+  - ja: Gitを学ぶための道しるべ｜プラとモコのGit教室
+    en: A guide to learning Git | Pura and Moko's Git Course
+  - ja: プラとモコのGit教室
+    en: Pura and Moko's Git Course
+  - ja: Gitを学ぶための道しるべ
+    en: A guide to learning Git
+  - ja: この講座の特色と、オープンな教材を組み合わせて学びを深める方法
+    en: What's special about this course, and how to learn more deeply together with open material
+  - ja: 講座の目次へ戻る
+    en: Back to the course contents
+  - ja: Gitの実習と教育課程
+    en: Git practice and curriculum
+  - ja: <1>前編 01〜10 の実習を選ぶ</1>（GitHub不要） · <2>後編 11〜15 の実習を選ぶ</2>（GitHubで共同制作）
+    en: <1>Choose practice from Part 1, 01–10</1> (no GitHub) · <2>Choose practice from Part 2, 11–15</2> (working together on GitHub)
+  - ja: <1>Git各単元の解説・作品・評価課題</1> · <2>全講座の学習経路</2>
+    en: <1>Explanations, projects and assessment tasks for each Git unit</1> · <2>Learning paths of all courses</2>
+  - ja: 「変更を理解する」ことから始めよう
+    en: Start by "understanding changes"
+  - ja: Gitはコマンドを覚えるためだけの道具ではありません。自分や仲間の作品がどのように変わったかを読み、変更する理由を説明し、正しく動くかを検証して、納得した変更を取り込むための仕組みです。
+    en: Git isn't just a tool for memorizing commands. It lets you read how your project or a friend's has changed, explain why you change something, check that it works, and merge the changes you're satisfied with.
+  - ja: プラとモコのGit講座は、星集めゲームの制作を題材に、Scratch・TurboWarp Plus Editorでこの活動を体験する入門教材です。テキストのコードをまだ読み書きできない人も、ブロックの数値や画像・音声の変更から履歴を理解できます。
+    en: Pura and Moko's Git Course is a first course where you do this in Scratch and TurboWarp Plus Editor while making a star collecting game. Even if you can't read or write text code yet, you can understand history from changes to numbers in blocks, images and sounds.
+  - ja: <1>身近な作品で学ぶ：</1> 星の個数、間隔、背景を一つずつ変えるので、プログラムの内容を毎回学び直さなくてよい。
+    en: <1>Learn with a familiar project:</1> you change the number of stars, the gap and the backdrop one at a time, so you don't have to learn a new program each time.
+  - ja: <1>差分と動作を結びつける：</1> ブロックの前後、素材の変更、実際の動きを比較し、変更が意図どおりかを考える。
+    en: <1>Link the diff to how it runs:</1> compare the blocks before and after, changes to assets and how it really moves, and think about whether the change is what you meant.
+  - ja: <1>履歴を体験する：</1> 過去の版を別プレイヤーで開くことと、過去の内容を新しいコミットで復元することを区別する。
+    en: <1>Experience history:</1> tell opening an earlier version in a separate player apart from restoring earlier content with a new commit.
+  - ja: <1>共同制作・レビュー：</1> プラとモコの会話を通して、変更を意味のある単位で記録し、根拠を持って仲間の変更を評価する。
+    en: <1>Making together and reviewing:</1> through the conversation of Pura and Moko, record changes in units that make sense, and judge a friend's changes with reasons.
+  - ja: <1>AI時代にも役立つ：</1> AIが生成した変更も、差分・素材・実行結果を確認して初めて受け入れる。変更の責任は人が持つ。
+    en: <1>Useful in the age of AI, too:</1> accept changes made by AI only after checking the diff, the assets and the result. People are responsible for the changes.
+  - ja: <1>教材自体を編集できる：</1> 紙芝居DSL 4の台本を公開し、SB3の練習用スプライトと会話ガイドを利用できる。
+    en: <1>You can edit the course itself:</1> the Kamishibai DSL 4 scripts are public, and you can use the practice sprites in the SB3s and the conversation guides.
+  - ja: これらは教材設計上の特色であり、他教材より学習効果が高いことを比較実験で実証したものではありません。初学者のつまずきや理解度を継続して評価します。
+    en: These are features of how the course is designed. No experiment has shown that it teaches better than other material. We keep assessing where beginners get stuck and how much they understand.
+  - ja: 他のオンライン教材との違い
+    en: How it differs from other online material
+  - ja: 教材
+    en: Material
+  - ja: 学び方・得意な点
+    en: How you learn, and what it's good at
+  - ja: 組み合わせる理由
+    en: Why you'd combine them
+  - ja: プラとモコのGit講座
+    en: Pura and Moko's Git Course
+  - ja: 会話と作品操作、ブロック・素材の差分、過去版の実行、共同制作
+    en: Conversations and working with projects, diffs of blocks and assets, running earlier versions, making things together
+  - ja: 最初の概念理解と、変更を読む・判断する体験から始める。
+    en: Start by understanding the first ideas, and by reading changes and judging them.
+  - ja: <1>Pro Git 第2版（日本語）</1><2/>CC BY-NC-SA 3.0
+    en: <1>Pro Git, 2nd edition</1><2/>CC BY-NC-SA 3.0
+  - ja: 基礎から内部構造までの体系的な教科書
+    en: A systematic textbook, from the basics to the internals
+  - ja: コマンド、履歴操作、タグ、rebase、複雑なマージなどを調べる参照書にする。
+    en: Use it as a reference for commands, working with history, tags, rebase, complex merges and so on.
+  - ja: 共通のプロジェクトを進める実習。研究活動、履歴、共同作業、ライセンス
+    en: Practice that develops one shared project. Research, history, working together, licenses
+  - ja: ターミナルで実際のGitを使い、テキスト、研究資料にも応用する。
+    en: Use real Git in a terminal, and apply it to text and research material, too.
+  - ja: スナップショット、オブジェクト、参照、HEAD、履歴グラフを土台に説明
+    en: Explains it from snapshots, objects, references, HEAD and the history graph
+  - ja: 画面の操作を覚えただけで終わらず、なぜその結果になるかを理解する。
+    en: Go beyond remembering what to click, and understand why the result comes out that way.
+  - ja: '<1>GitHub Docs: GitHub Flow</1><2/>CC BY 4.0（文書）'
+    en: '<1>GitHub Docs: GitHub flow</1><2/>CC BY 4.0 (documents)'
+  - ja: ブランチ、PR、レビュー、修正、マージの実務フロー
+    en: The working flow of branches, PRs, reviews, fixes and merges
+  - ja: 実際のGitHub上で共同開発するために必要な設定や運用を学ぶ。
+    en: Learn the settings and ways of working you need to develop together on real GitHub.
+  - ja: <1>Learn Git Branching</1><2/>MITライセンス
+    en: <1>Learn Git Branching</1><2/>MIT License
+  - ja: ブラウザー上でコミットグラフを操作して結果を観察
+    en: Work a commit graph in the browser and watch the result
+  - ja: 作品や実際の履歴を壊さず、分岐・統合・rebaseなどを何度も試せる。
+    en: Try branching, merging, rebase and so on again and again, without breaking a project or real history.
+  - ja: 講座を出発点にした学習経路
+    en: Learning paths that start from this course
+  - ja: 1. はじめてGitに触れる人
+    en: 1. If Git is new to you
+  - ja: 講座の個人制作の単元から、保存・コミット・差分・履歴を体験。過去の版を開き、現在の版とは何が違うかを説明してみましょう。
+    en: From the units on making things alone, experience saving, commits, diffs and history. Open an earlier version, and explain how it differs from the one now.
+  - ja: 次は<1>Software Carpentry</1>のリポジトリ作成・変更記録・履歴探索。<2>git status</2>、<3>git diff</3>、<4>git log</4>で、Editorで見た状態をターミナルでも確認します。
+    en: Next, create a repository, record changes and explore the history in <1>Software Carpentry</1>. With <2>git status</2>, <3>git diff</3> and <4>git log</4>, check in the terminal, too, the states you saw in the editor.
+  - ja: 2. 分岐やマージを深く理解したい人
+    en: 2. If you want to understand branching and merging deeply
+  - ja: 講座のブランチ・統合・競合から、<1>Learn Git Branching</1>へ。mainと作業ブランチを動かして、同じ操作でも履歴が異なる結果を予測しましょう。
+    en: From branches, merges and conflicts in this course, go on to <1>Learn Git Branching</1>. Move main and a working branch, and predict how the same step can leave a different history.
+  - ja: その後、<1>Missing Semester</1>のデータモデルと、<2>Pro Git</2>第3章を読み、参照と親コミットの関係を説明できるか確認します。
+    en: Then read the data model in <1>Missing Semester</1> and chapter 3 of <2>Pro Git</2>, and see whether you can explain how references and parent commits relate.
+  - ja: 3. 仲間と作品・ソフトウェアを開発したい人
+    en: 3. If you want to develop projects and software with others
+  - ja: 講座で同期とレビューの仕組みを理解したら、<1>GitHub Flow</1>を使い、許可された練習用リポジトリで課題→分岐→変更→PR→レビュー→統合を一巡。レビューコメントには変更の根拠と確認方法を含めます。
+    en: Once you understand syncing and reviews in this course, use <1>GitHub flow</1> and go once around issue → branch → change → PR → review → merge in a practice repository you're allowed to use. In review comments, give the reason for a change and how to check it.
+  - ja: アカウントの年齢要件や学校・家庭の方針に従い、アカウントを使わない模擬演習やローカルGitでも学習できます。
+    en: Follow the age rules for accounts and the policies at school and at home. You can also learn with simulated exercises and local Git, without an account.
+  - ja: 4. 研究・文書制作やAI支援開発に応用したい人
+    en: 4. If you want to use it for research, writing or development with AI
+  - ja: Software Carpentryの共同作業・オープンサイエンス・ライセンスの単元を組み合わせ、テキストや研究用スクリプトの変更を記録します。個人情報や秘密、権利上公開できないデータはリポジトリに入れません。
+    en: Combine the Software Carpentry units on working together, open science and licenses, and record changes to text and research scripts. Don't put personal information, secrets or data you have no right to publish in the repository.
+  - ja: AIに作らせたコードは、作業ブランチで受け取り、意図に合っている差分と余計な差分を選別。テスト、レビュー、受入条件を説明できることを学習成果とします。
+    en: Receive code made by AI on a working branch, and sort the parts of the diff that match what you meant from the extra ones. The goal is being able to explain the tests, the review and the conditions for accepting it.
+  - ja: 基本講座の範囲外・発展的なテーマ
+    en: 'Beyond the basic course: further topics'
+  - ja: すべてを初回から習得する必要はありません。以下の操作は通常の入門範囲に詰め込まず、概念理解と安全な練習の後に学びましょう。Editorがすべてを直接操作できるわけではないため、外部Gitやシミュレーターも利用します。
+    en: You don't need to master everything the first time. Don't squeeze the following into a normal first course. Learn them after you understand the ideas and have practiced safely. The editor can't do all of them directly, so use external Git and simulators, too.
+  - ja: テーマ
+    en: Topic
+  - ja: 補完教材
+    en: Extra material
+  - ja: 到達目標
+    en: Goal
+  - ja: GitのCLI、設定、コマンドのヘルプ
+    en: Git on the command line, settings and command help
+  - ja: Software Carpentryの初期設定と記録、Pro Git第1・2章
+    en: First setup and recording in Software Carpentry, Pro Git chapters 1 and 2
+  - ja: GUIの操作をCLIで再現し、状態を説明する。
+    en: Do what you did in the editor on the command line, and explain the state.
+  - ja: stash、amend、reset、restore、reflog
+    en: stash, amend, reset, restore, reflog
+  - ja: Pro Git第2・7章、Missing SemesterのUndo
+    en: Pro Git chapters 2 and 7, Undo in Missing Semester
+  - ja: 状態に合う回復方法を選ぶ。実際のデータではなく使い捨てリポジトリで練習。
+    en: Choose a way to recover that fits the state. Practice in a throwaway repository, not with real data.
+  - ja: rebase、cherry-pick、複雑な履歴
+    en: rebase, cherry-pick, complex history
+  - ja: Learn Git Branching、Pro Git第3・7章
+    en: Learn Git Branching, Pro Git chapters 3 and 7
+  - ja: 操作の前後でコミットIDと親がどう変わるか説明し、共有済み履歴の書換えリスクを理解。
+    en: Explain how commit IDs and parents change with a step, and understand the risk of rewriting shared history.
+  - ja: タグ・リリース・自動化
+    en: Tags, releases, automation
+  - ja: Pro Git第2章のタグ、<1>GitHubのリリース</1>、<2>GitHub Actions</2>
+    en: Tags in Pro Git chapter 2, <1>GitHub releases</1>, <2>GitHub Actions</2>
+  - ja: 完成版のコミットを特定し、検査・配布の流れを設計する。
+    en: Identify the commit of the finished version, and design how it's checked and released.
+  - ja: fork・保護ブランチ・チーム権限
+    en: Forks, protected branches, team permissions
+  - ja: Pro Git第5・6章、GitHub Docs
+    en: Pro Git chapters 5 and 6, GitHub Docs
+  - ja: 他者のプロジェクトへ安全に提案し、承認・検査ルールを守る。
+    en: Propose changes safely to other people's projects, and follow the approval and check rules.
+  - ja: Gitの内部構造、オブジェクト、ハッシュ
+    en: Git internals, objects, hashes
+  - ja: Missing Semester、Pro Git第10章
+    en: Missing Semester, Pro Git chapter 10
+  - ja: スナップショットと参照が保存・取得・統合とどう結びつくか説明する。
+    en: Explain how snapshots and references connect to saving, fetching and merging.
+  - ja: 大きな画像・音声・動画、Git LFS
+    en: Large images, sounds and videos, Git LFS
+  - ja: 'GitHub Docs: 大きなファイルの管理'
+    en: 'GitHub Docs: managing large files'
+  - ja: 素材の保存方式・配布制約を判断する。Plus Editorの対応状況は個別に確認。
+    en: Decide how to store assets, given the limits on sharing them. Check separately what Plus Editor supports.
+  - ja: 前編・後編・応用編を選ぶ
+    en: Choose Part 1, Part 2 or Advanced
+  - ja: <1>前編：GitHubなしで学ぶGit（1〜10）</1>はアカウント不要。<2>後編：GitHubで共同制作を学ぶ（11〜15）</2>は実践にアカウント・認証・許可された練習先が必要です。<3>後編の受講条件と実技の範囲</3>を確認してください。
+    en: '<1>Part 1: Git without GitHub (1–10)</1> doesn''t need an account. To really do <2>Part 2: working together on GitHub (11–15)</2>, you need an account, a way to sign in and a practice repository you''re allowed to use. Check <3>what Part 2 requires and what you practice</3>.'
+  - ja: <1>応用編（16〜25）</1>では紙芝居の共同制作に挑戦します。公開状況は応用編の目次で確認できます。<2>準備と実習の記録</2>
+    en: In the <1>Advanced part (16–25)</1>, you take on making a kamishibai together. See the Advanced contents for what's available. <2>Getting ready and practice records</2>
+  - ja: 理解できたかを確かめる
+    en: Check whether you've understood
+  - ja: まず第1単元でGit有効の作品フォルダを用意し、第2単元で自分でコミットを作ってから、第5・6単元で履歴を読解・実行・復元します。
+    en: First get a project folder with Git enabled ready in Unit 1, and make a commit yourself in Unit 2. Then read, run and restore history in Units 5 and 6.
+  - ja: <1>練習環境・短縮コース・確認票</1>も利用できます。
+    en: You can also use the <1>practice setup, shorter course and checklist</1>.
+  - ja: 次の操作ができることだけでなく、なぜその結果になるのかを説明してみましょう。
+    en: Don't stop at being able to do the next step. Explain why the result comes out that way.
+  - ja: 保存・コミット・pushの違いを説明する。
+    en: Explain how saving, committing and pushing differ.
+  - ja: 差分から変更の意図を読み、動作確認の計画を立てる。
+    en: Read the purpose of a change from its diff, and plan how to check that it works.
+  - ja: 過去の版を閲覧・復元する操作の違いをコミットグラフで説明する。
+    en: Explain with a commit graph how viewing and restoring an earlier version differ.
+  - ja: 分岐・統合・同期後の結果を予測する。
+    en: Predict the result after branching, merging and syncing.
+  - ja: 他者またはAIのPRを読み、根拠を持った質問やレビューコメントを書く。
+    en: Read a PR by someone else or by AI, and write questions and review comments with reasons.
+  - ja: 参考教材とライセンス
+    en: Reference material and licenses
+  - ja: 比較では、各教材の公開内容・構成・ライセンスを参照しました。本ページの説明・学習経路は独自に作成し、参考教材の文章や図版は転載していません。翻訳・翻案・再配布する場合は、各教材のライセンスと第三者素材の条件を確認してください。
+    en: For the comparison, we looked at the published content, structure and license of each one. The explanations and learning paths on this page are our own, and no text or figures are copied from them. When you translate, adapt or share them, check each one's license and the terms of any third-party material.
+  - ja: <1>Pro Git</1>（CC BY-NC-SA 3.0）
+    en: <1>Pro Git</1> (CC BY-NC-SA 3.0)
+  - ja: <1>Software Carpentry</1>（CC BY 4.0）
+    en: <1>Software Carpentry</1> (CC BY 4.0)
+  - ja: <1>MIT Missing Semester ライセンス</1>（CC BY-NC-SA 4.0）
+    en: <1>MIT Missing Semester license</1> (CC BY-NC-SA 4.0)
+  - ja: <1>GitHub Docs ライセンス</1>（CC BY 4.0）
+    en: <1>GitHub Docs license</1> (CC BY 4.0)
+  - ja: <1>Learn Git Branching ライセンス</1>（MIT）
+    en: <1>Learn Git Branching license</1> (MIT)
+  - ja: リポジトリの作成、README、ライセンス、Wiki、Pages、SSH鍵、学生向け特典は、姉妹講座の<1>GitHub活用講座</1>で学べます。公式文書などは<2>GitHubを使い始めるための参考文献</2>にまとめています。
+    en: You can learn about creating repositories, READMEs, licenses, wikis, Pages, SSH keys and student benefits in our sister course, <1>GitHub in Practice</1>. Official documents and more are collected in <2>References for starting with GitHub</2>.
+  - ja: 講座側の素材・ライセンスは<1>NOTICE</1>を参照してください。
+    en: For the assets and licenses of this course, see <1>NOTICE</1>.

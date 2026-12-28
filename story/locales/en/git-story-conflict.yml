@@ -1,0 +1,105 @@
+# 「Git：二人とも同じセリフを直しちゃった！」の会話と図の英訳。ja は story/lessons の原文と一致しなければならず、違えばビルドが止まります。
+strings:
+  - ja: Git：二人とも同じセリフを直しちゃった！
+    en: 'Git: We both changed the same line!'
+  - ja: 同じ行に加えた二つの変更を読み、意図を残す一文に直します。
+    en: Read two changes made to the same line, and turn them into one that keeps both ideas.
+figures:
+  figures/story-conflict.svg:
+    - ja: 案 A
+      en: Idea A
+    - ja: 開けないで
+      en: Don't open it
+    - ja: 行動をはっきり示す
+      en: Says clearly what to do
+    - ja: 案 B
+      en: Idea B
+    - ja: 忘れないで
+      en: Don't forget
+    - ja: 約束を大切にする
+      en: Values the promise
+    - ja: 1 同じ一行
+      en: 1 The same line
+    - ja: 2 二つの変更
+      en: 2 Two changes
+    - ja: 3 取り込みで停止
+      en: 3 The merge stops
+lines:
+  want:
+    ja: 乙姫の呼びかけを直したのに、プラも同じところを変えたの？
+    en: I changed what the Princess says, and you changed the same place, Pura?
+  clarify:
+    ja: ぼくは約束をはっきりさせたかったんだ。モコは？
+    en: I wanted to make the promise clear. What about you, Moko?
+  answer:
+    ja: ぼくは箱の名前を入れたかったんだよ。どっちかをあきらめるの？
+    en: I wanted to put in the name of the box. Does one of us have to give up?
+  capability:
+    ja: 競合で止まったら、変更前の文と二人の案を並べよう。
+    en:
+      - 'When it stops with a '
+      - span:
+          text: conflict
+          style: keyword
+      - ', put the line before the change next to our two ideas.'
+    figure:
+      alt:
+        ja: 案Aの「開けないで」は行動を、案Bの「忘れないで」は約束を強調している。 同じ一行 → 二つの変更 → 取り込みで停止
+        en: '"Don''t open it" in idea A is about what to do, and "Don''t forget" in idea B is about the promise. The same line → two changes → the merge stops'
+      caption:
+        ja: 同じ行に二つの意図
+        en: Two ideas for the same line
+  feature-0:
+    ja: 「約束」と「玉手箱」を一つにできそうだね。
+    en: We could put "promise" and "tamatebako" together in one.
+  feature-1:
+    ja: うん。印を消して一文だけ残し、空白やかっこの位置も調べよう。
+    en: Yes. Remove the markers and leave just one line, and check where the spaces and brackets are, too.
+  look-closely:
+    ja: 二人とも乙姫の同じ一行を直したんだね。どの言葉を残すか決める前に、それぞれの狙いを聞こう。
+    en: So we both changed the same line of the Princess. Before we decide which words to keep, let's hear what each of us was aiming for.
+  how:
+    ja: 上演したとき、乙姫が一度だけ話せば両方の意図が届くね。
+    en: When it's performed, if the Princess speaks just once, both ideas come across.
+  diagram-pause:
+    ja: 「解説」の動く図で、取り込みが止まるところを追ってみよう。
+    en: In the moving picture in "Explanation", follow where the merge stops.
+  prepare:
+    ja: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。
+    en: First, click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.
+  preview-result:
+    ja: 統合で止まる場面を見よう。外部Gitでの統合を中止するなら、記録前に git merge --abort を使うよ。
+    en: Look at where the merge stops. To cancel a merge in external Git, use git merge --abort before you record it.
+  ready:
+    ja: ここからは班の実習だね。同じ開始コミットから練習用の二つの枝を作れる。
+    en: Now it's time to practice with the group. We can make two practice branches from the same starting commit.
+  practice-0:
+    ja: 練習専用の基点から promise-a と promise-b を作り、同じ乙姫の一言を「玉手箱は開けないで」と「私との約束を忘れないで」に変えて別々に記録しよう。
+    en: From a starting point just for practice, make promise-a and promise-b. Change the same line of the Princess to "Please don't open the tamatebako." and "Please don't forget your promise to me.", and record them separately.
+  practice-1:
+    ja: 練習用統合先にAを取り込み、次にBを取り込もう。必要に応じて外部Gitを使い、競合した行と両方の意図を確認しよう。
+    en: Merge A into the practice branch, then merge B. Use external Git if you need to, and look at the line in conflict and at both ideas.
+  compare-result:
+    ja: 「約束だよ。箱は開けないでね」なら両方の思いが伝わりそう。相談してから一行にするよ。
+    en: '"You promised. Please don''t open it." would tell both of our feelings. Let''s talk it over, then make it one line.'
+  practice-2:
+    ja: 合意した一言を選んだ側の正常な台本にEditorで反映し、再保存しよう。競合印がないこと、検査、上演を確認して統合を記録し、二人とも更新しよう。
+    en: In the editor, put the line you agreed on into the working script from the side you chose, and save it again. Check that there are no conflict markers, run the checks and perform it. Then record the merge, and both of you update.
+  check:
+    ja: 記録に残すことを確かめるね。両案の意図を説明し、統合版で両者が同じ結果を確認した。
+    en: Let me make sure what to record. I explained both ideas, and we both saw the same result in the merged version.
+  question:
+    ja: セリフと整合性情報を別々の案から選んでもよい？　自分の答えを考えてから進もう。
+    en: Is it OK to take the line from one side and the integrity value from the other? Think of your answer, then go on.
+  explanation:
+    ja: 組合せが一致しなくなる。正常な一方を基に「約束だよ。玉手箱は開けないでね。」と編集して保存し、他の変更も残ったか調べる。
+    en: They wouldn't match any more. Start from one side that works, edit it to "You promised. Please don't open the tamatebako.", save it, and check that the other changes are still there, too.
+  recovery:
+    ja: 合意できなければ練習用のマージを中止して基点を確認しよう。競合中のJSONを開けないときは両案を別コピーで読み、解消は先生と行おう。
+    en: If you can't agree, cancel the practice merge and check the starting point. If you can't open the JSON during a conflict, read both ideas in separate copies, and resolve it with your teacher.
+  reflection:
+    ja: 実際にできた操作と、見本で考えたことは分けて書くね。
+    en: I'll write what I could really do apart from what I worked out from the sample.
+  caution:
+    ja: 迷ったら取り込みを完了させずに相談しよう。別の作業を始める前に、今の状態を確かめてね。
+    en: If you aren't sure, don't finish the merge. Talk it over. Before you start other work, check the state you're in now.

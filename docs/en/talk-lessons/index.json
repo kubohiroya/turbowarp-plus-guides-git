@@ -167,6 +167,116 @@
       "summary": "Check the remote, permissions, tracked files, secrets and asset licenses.",
       "project": "../work/git-publish-safely-4.0.sb3?v=59eabb3325e9e057",
       "script": "../work/git-publish-safely.k4.yml"
+    },
+    {
+      "id": "git-story-tour",
+      "unit": "story-tour",
+      "file": "story-tour.json",
+      "part": 4,
+      "minutes": 15,
+      "title": "Git: Let's make a kamishibai together!",
+      "summary": "Perform two scenes, and explain how the lines and assets match the script.",
+      "project": "../work/git-story-tour-4.0.sb3?v=1273d2e75dc822f0",
+      "script": "../work/git-story-tour.k4.yml"
+    },
+    {
+      "id": "git-story-home",
+      "unit": "story-home",
+      "file": "story-home.json",
+      "part": 4,
+      "minutes": 25,
+      "title": "Git: Make a home for your project",
+      "summary": "Make a practice repository for your group, and check that two people opened the same starting version.",
+      "project": "../work/git-story-home-4.0.sb3?v=bc971611dbbfae09",
+      "script": "../work/git-story-home.k4.yml"
+    },
+    {
+      "id": "git-story-lines",
+      "unit": "story-lines",
+      "file": "story-lines.json",
+      "part": 4,
+      "minutes": 20,
+      "title": "Git: Rewrite a line",
+      "summary": "Rewrite just one thing the Princess says, and check it from another working copy.",
+      "project": "../work/git-story-lines-4.0.sb3?v=a132fd9bb9383a60",
+      "script": "../work/git-story-lines.k4.yml"
+    },
+    {
+      "id": "git-story-assets",
+      "unit": "story-assets",
+      "file": "story-assets.json",
+      "part": 4,
+      "minutes": 25,
+      "title": "Git: Change the pictures and sounds",
+      "summary": "Record changes to the backdrop and sound, together with their references and sources.",
+      "project": "../work/git-story-assets-4.0.sb3?v=f2a40a13cc97289e",
+      "script": "../work/git-story-assets.k4.yml"
+    },
+    {
+      "id": "git-story-issues",
+      "unit": "story-issues",
+      "file": "story-issues.json",
+      "part": 4,
+      "minutes": 15,
+      "title": "Git: Who makes what?",
+      "summary": "Decide who does each scene and how to check it, and talk over the order of the work.",
+      "project": "../work/git-story-issues-4.0.sb3?v=e9fb370b91b38d03",
+      "script": "../work/git-story-issues.k4.yml"
+    },
+    {
+      "id": "git-story-ending",
+      "unit": "story-ending",
+      "file": "story-ending.json",
+      "part": 4,
+      "minutes": 25,
+      "title": "Git: Make another ending",
+      "summary": "Keep the original ending, and try the idea of not opening the box on another branch.",
+      "project": "../work/git-story-ending-4.0.sb3?v=318f8dca082be45d",
+      "script": "../work/git-story-ending.k4.yml"
+    },
+    {
+      "id": "git-story-review",
+      "unit": "story-review",
+      "file": "story-review.json",
+      "part": 4,
+      "minutes": 30,
+      "title": "Git: Look at a friend's project",
+      "summary": "Send a proposed change, and use the performance to explain what you'd like fixed.",
+      "project": "../work/git-story-review-4.0.sb3?v=c5e6444949e5d0f0",
+      "script": "../work/git-story-review.k4.yml"
+    },
+    {
+      "id": "git-story-conflict",
+      "unit": "story-conflict",
+      "file": "story-conflict.json",
+      "part": 4,
+      "minutes": 35,
+      "title": "Git: We both changed the same line!",
+      "summary": "Read two changes made to the same line, and turn them into one that keeps both ideas.",
+      "project": "../work/git-story-conflict-4.0.sb3?v=284b4037d03c38f0",
+      "script": "../work/git-story-conflict.k4.yml"
+    },
+    {
+      "id": "git-story-checks",
+      "unit": "story-checks",
+      "file": "story-checks.json",
+      "part": 4,
+      "minutes": 25,
+      "title": "Git: Check automatically before publishing",
+      "summary": "Find the cause from the log of a failed check, and compare it with the result after the fix.",
+      "project": "../work/git-story-checks-4.0.sb3?v=b37e580ff5256b60",
+      "script": "../work/git-story-checks.k4.yml"
+    },
+    {
+      "id": "git-story-publish",
+      "unit": "story-publish",
+      "file": "story-publish.json",
+      "part": 4,
+      "minutes": 30,
+      "title": "Git: Bring the finished kamishibai to the world",
+      "summary": "Decide what's needed to publish, and leave a record that takes you back to the version you performed.",
+      "project": "../work/git-story-publish-4.0.sb3?v=a4b19497b7ec37d0",
+      "script": "../work/git-story-publish.k4.yml"
     }
   ]
 }

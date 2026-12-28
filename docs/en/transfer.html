@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moving learning records | Pura and Moko's Git Course</title>
+<link rel="stylesheet" href="../guide.css">
+<link rel="stylesheet" href="../workshop.css">
+<link rel="stylesheet" href="../transfer.css">
+<script defer src="learning.js"></script>
+<script defer src="workshop-model.js"></script>
+<script defer src="workshop-practice.js"></script>
+<script defer src="remote-model.js"></script>
+<script defer src="remote-practice.js"></script>
+<script defer src="learning-file.js"></script>
+<script defer src="transfer.js"></script>
+</head>
+<body><turbowarp-plus-header family-only data-guide-family><a href="https://kubohiroya.github.io/turbowarp-plus-packages/" style="display:block;padding:.5rem 1rem;font:600 .92rem/1.6 system-ui,sans-serif">TurboWarp Plus</a></turbowarp-plus-header><script type="module" data-guide-family src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js"></script>
+<main class="studio"><div role="navigation" aria-label="Pages above this one" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">All courses (Japanese)</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="index.html">Course top</a></div><p data-language style="margin:0 0 1rem;font:600 .92rem/1.6 system-ui,sans-serif"><a href="../transfer.html" hreflang="ja" lang="ja">日本語</a></p>
+<div class="mast"><h1>Moving learning records</h1><div class="jump"><a href="classroom.html">Class summary for teachers</a><a href="progress.html">Your progress</a><a href="report.html">Learning report</a></div></div>
+<p>When you change devices, open the JSON file you saved on the old device on this page on the new one. The file is read inside your browser.</p>
+<noscript>Moving records needs JavaScript.</noscript>
+<div class="steps">
+<section><h2>1. Save on the old device</h2>
+<p>This puts together your progress in 25 units, the results of the 75 questions, your review marks, the prediction questions you got right, the replay steps and achievements in the labs, and how far you got in the team project. The projects themselves and account information aren't included.</p>
+<button id="download" class="primary">Save the learning record (JSON)</button>
+</section>
+<section><h2>2. Check on the new device</h2>
+<p>Choose a file you saved yourself. Just choosing it doesn't change your records. You can't use the HTML or CSV of the report.</p>
+<label>Learning record file<input type="file" id="file" accept=".json,application/json"></label>
+</section>
+</div>
+<p id="status" role="status"></p>
+<section><h2>What's in the records</h2>
+<table><thead><tr><th>Item</th><th>This device</th><th>File</th></tr></thead><tbody id="summary"></tbody></table>
+<div id="preview" hidden>
+<h2>3. Replace the records on this device</h2>
+<p>The challenges you worked on in the labs and any unfinished steps are replaced with what's in the file, too. The two records aren't added together. To keep the records you have now, press "Save the learning record" first.</p>
+<label><input type="checkbox" id="agree"> Replace the records on this device with what's in the file</label>
+<div class="actions"><button id="cancel">Cancel</button><button id="apply" class="primary" disabled>Replace</button></div>
+</div>
+<div id="rollback" hidden><p>You can undo this until you leave the page or the records change.</p>
+<div class="actions"><button id="undo">Undo</button><a href="progress.html">Go on learning →</a></div></div>
+</section>
+<p class="note">On a shared device, don't leave files you don't need after moving. The record file contains your learning results.</p>
+</main>
+</body>
+</html>

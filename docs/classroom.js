@@ -31,14 +31,14 @@
         for(const {u,i,pass,retry,empty} of list){
             const [question,right,wrong,why]=u.bank[i];
             const detail=document.createElement('details');
-            const summary=node('summary','第'+u.n+'単元・問'+(i+1)+'　'+question);
-            summary.append(node('span','再挑戦 '+retry+'　正解 '+pass+'　未回答 '+empty));
+            const summary=node('summary',`第${u.n}単元・問${i+1}　${question}`);
+            summary.append(node('span',`再挑戦 ${retry}　正解 ${pass}　未回答 ${empty}`));
             const link=node('a','模擬練習を開く →');
             link.href=u.exercise;
             link.target='_blank';
             link.rel='noopener noreferrer';
-            detail.append(summary,node('p','誤答の選択肢　'+wrong),node('p','正解　'+right+'。'+why),
-                node('p','問いかけ　'+gitCoach.prompt(u.n,i)),link);
+            detail.append(summary,node('p',`誤答の選択肢　${wrong}`),node('p',`正解　${right}。${why}`),
+                node('p',`問いかけ　${gitCoach.prompt(u.n,i)}`),link);
             area.append(detail);
         }
     }
@@ -55,7 +55,7 @@
         }
         for(const r of rows){
             const row=document.createElement('tr');
-            const heading=node('th',r.u.n+'　'+r.u.title);
+            const heading=node('th',`${r.u.n}　${r.u.title}`);
             heading.scope='row';
             row.append(heading,...values(r).map(v=>node('td',v)));
             $('rows').append(row);
@@ -85,7 +85,7 @@
         let total=0;
         for(const [index,file] of files.entries()){
             if(token!==revision)return;
-            $('status').textContent='確認中　'+(index+1)+' / '+files.length;
+            $('status').textContent=`確認中　${index+1} / ${files.length}`;
             try{
                 if(file.size>limit)throw Error();
                 const raw=await file.text();
@@ -109,7 +109,7 @@
             }
         }
         $('status').textContent=sample?'見本を表示中です。架空の3人が第1・8・12単元に取り組みました。':
-            total+'件を集計、'+(files.length-total)+'件を除外しました。同じ人の記録を複数選ぶと別々に数えます。';
+            `${total}件を集計、${files.length-total}件を除外しました。同じ人の記録を複数選ぶと別々に数えます。`;
         if(!total)return;
         rows=valid;
         questions=items;
