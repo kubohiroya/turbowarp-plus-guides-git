@@ -2,7 +2,9 @@
 // Export the same clean starting project as the independent practice ZIP.
 import {readFile, writeFile} from 'node:fs/promises';
 import {unzipSync, zipSync} from 'fflate';
-const directory = new URL('../docs/examples/', import.meta.url);
+import {localeArgument} from './locale.mjs';
+const locale = localeArgument(process.argv);
+const directory = new URL(`../docs/${locale ? locale + '/' : ''}examples/`, import.meta.url);
 const fixture = unzipSync(await readFile(new URL('practice-repositories.zip', directory)));
 const prefix = '02-uninitialized/';
 const files: Record<string, Uint8Array> = {'project.json': fixture[prefix+'project.source.json']};

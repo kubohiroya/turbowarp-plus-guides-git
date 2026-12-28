@@ -33,6 +33,7 @@ jobs:
           npm run check:dsl
           npm run check:practice
           npm run check:glossary
+          npm run check:locales
       - name: Verify the checked-in SB3 and generated sources
         run: |
           git diff --exit-code -- story docs NOTICE.md
@@ -70,3 +71,23 @@ jobs:
       - run: node test/remote-replay.browser.mjs
       - run: node test/transfer.browser.mjs
       - run: node test/linked-practice.browser.mjs
+  verify-english-browser:
+    name: Verify the English simulators in Chromium
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npx --no-install playwright install --with-deps --only-shell chromium
+      # Repeats every step of the Japanese test on the English page and compares the screens.
+      - run: node --import ./test/locale-mirror.mjs test/star-lab.browser.mjs
+      - run: node --import ./test/locale-mirror.mjs test/history-lab.browser.mjs
+      - run: node --import ./test/locale-mirror.mjs test/practice-lab.browser.mjs
+      - run: node --import ./test/locale-mirror.mjs test/workshop.browser.mjs
+      - run: node --import ./test/locale-mirror.mjs test/workshop-replay.browser.mjs

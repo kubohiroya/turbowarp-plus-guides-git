@@ -1,0 +1,30 @@
+# 全単元に共通する英訳。ja は原文と一致しなければならず、違えばビルドが止まります。
+strings:
+  - ja: 練習用ZIPとフォルダ対応表
+    en: Practice ZIP, and which folder goes with which unit (in Japanese)
+  - ja: この単元の詳しい操作と確認事項
+    en: Detailed steps and checks for this unit
+  - ja: 機能ガイド：11.3 ローカルGitで変更と履歴を確かめる
+    en: 'Feature guide: 11.3 Check changes and history in Local Git'
+  - ja: 機能ガイド：11.4 作品の変更をブロックで比べる
+    en: 'Feature guide: 11.4 Compare project changes as blocks'
+  - ja: 機能ガイド：12. マージする
+    en: 'Feature guide: 12. Merge'
+  - ja: やりたいことを考えるモコ
+    en: Moko thinking about what to do
+  - ja: プラとモコ
+    en: Pura and Moko
+  - ja: プラ
+    en: Pura
+  - ja: モコ
+    en: Moko
+  - ja: 動機
+    en: Motivation
+  - ja: 機能
+    en: What it does
+  - ja: 使い方
+    en: Try it
+  - ja: 補足
+    en: More
+  - ja: 確認するポイントを整理したモコ
+    en: Moko with the points to check worked out

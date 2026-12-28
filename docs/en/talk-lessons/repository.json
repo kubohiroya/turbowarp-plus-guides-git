@@ -1,0 +1,799 @@
+{
+  "version": 1,
+  "id": "git-repository",
+  "sprite": "assets/repository.sprite3",
+  "isolateBroadcasts": true,
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Git: What is Git? Start a history of your project",
+  "summary": "Understand what Git does, and get ready to manage a history by saving the practice SB3 to a project folder with Git enabled.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I changed the stars to 6, and now I want to show yesterday's version with 5, too. I'm getting more and more files like final_final.sb3! Next it'll be \"the_real_final_this_is_it.sb3\".",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "That's when a tool called Git comes in handy!",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "What's Git? Is it different from making a new project file?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "git-definition",
+          "actor": "pura",
+          "text": "Git is a tool that records the changes to your project, so you can compare it with an earlier state or get that state back. This is called version control.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "two-days",
+          "actor": "pura",
+          "text": "On Monday there are 5 stars, and on Tuesday there are 6. To keep how it was on Monday, you record it while there are still 5.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "git-local",
+          "actor": "pura",
+          "text": "You can use Git on your own device alone. GitHub is a service where you can share the records with others. A place outside your device where you exchange records is called a remote.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "history-definition",
+          "actor": "pura",
+          "text": "Each state recorded with Git is called a \"version\", and those records in order are called the \"history\".",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "sb3-definition",
+          "actor": "pura",
+          "text": "An SB3 is a file that packs a project's code and assets into one, so you can carry it around. The history itself isn't in it.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "commit-definition",
+          "actor": "pura",
+          "text": "Recording a saved project in the history is called \"committing\", and the recorded version is called a \"commit\". We'll really record one in the next unit.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "git-why",
+          "actor": "moko",
+          "text": "I see! First, I want to make a place to manage the history of my own project.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "That place is called a repository. It manages not only the project's files but also the records of the changes.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-0",
+          "actor": "pura",
+          "text": "In Plus Editor, when you save to a project folder, the code and the assets, such as pictures and sounds, become separate files.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "what-init",
+          "actor": "moko",
+          "text": "If I put it in a folder, does recording start by itself?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "init-definition",
+          "actor": "pura",
+          "text": "You need to prepare it first. That's called initializing. Git keeps the history in a managed area called .git. Just initializing doesn't record a version of your project yet.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-1",
+          "actor": "moko",
+          "text": "Can't I make a repository without a GitHub account?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-2",
+          "actor": "pura",
+          "text": "You can make one on your own device alone. That's called a local repository. We'll try sharing on GitHub in a later unit.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "I see. First I make a place to record things just for me.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-0",
+          "actor": "pura",
+          "text": "Before you save a project for the first time, open the simulator from \"Practice ↗\" near the conversation. You can try it in another tab.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-1",
+          "actor": "moko",
+          "text": "If I press \"Save\" in the practice, does my project change, too?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-2",
+          "actor": "pura",
+          "text": "No, it doesn't. The simulator is a tool that acts out on the screen what happens when you press a button. In \"Explanation\", look at the picture under \"Practice\" to see where things are kept.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-3",
+          "actor": "pura",
+          "text": "Choose \"Save a Copy of the Project…\". After saving, you can choose which project to open.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-4",
+          "actor": "moko",
+          "text": "I chose \"Open the saved copy\". Can I open that copy again tomorrow?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-5",
+          "actor": "pura",
+          "text": "The copy you made in the practice is only on the screen. What stays is the mark that you finished the practice. To keep your own project, come back to this tab and save it in Plus Editor.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "simulator-6",
+          "actor": "moko",
+          "text": "So Git that I use only on my own device is real Git, too. After the practice, I'll get ready to make a real history.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "guide-toggle",
+          "actor": "pura",
+          "text": "Turn on \"guide\" and arrows appear on this lesson's screen. When you move to another tab, look for the same place there.",
+          "point": "tutorial.toggle",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "sample-count",
+          "actor": "pura",
+          "text": "Look at \"line up stars\" in the lesson. The number on the left is how many stars there are. Today we start from these 5.",
+          "point": {
+            "block": "call",
+            "input": "count"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Open \"Star Collecting practice SB3\" from the practice guide in another tab. Keep the tab where you read the lesson apart from the tab where you save your project.",
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Download the Star Collecting practice SB3",
+              "url": "../examples/star-start.sb3"
+            },
+            {
+              "label": "Practice ZIP, and which folder goes with which unit (in Japanese)",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-git/practice-guide.html"
+            },
+            {
+              "label": "Detailed steps and checks for this unit",
+              "url": "local.html#chapter-01"
+            },
+            {
+              "label": "Feature guide: 11.2 Open and save a project folder",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/git/index.en.html#project-folder"
+            },
+            {
+              "label": "Feature guide: 12. Set the author of your commits",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/github/index.en.html#commit-author"
+            }
+          ]
+        },
+        {
+          "id": "which-tab",
+          "actor": "moko",
+          "text": "So the one I save is Star Collecting. The story of Pura and Moko stays here.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-0",
+          "actor": "pura",
+          "text": "Choose \"File\" → \"Save a Copy of the Project…\", pick \"Project folder in this browser (Git enabled)\", and press \"Save in This Browser…\".",
+          "point": "editor.fileMenu",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-1",
+          "actor": "moko",
+          "text": "It says \"Which project would you like to continue editing?\"",
+          "placement": {
+            "pura": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "open-copy",
+          "actor": "pura",
+          "text": "Choose \"Open the saved copy\". From now on we practice in the copy that can use Git. The original project stays as it is.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-2",
+          "actor": "pura",
+          "text": "In the copy, open \"Local Git\" → \"Git history\". There are no commits yet, so if the list is empty, you're ready! We'll use this copy next time, too.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "main-definition",
+          "actor": "moko",
+          "text": "I also see the name main. What is it?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "main-explain",
+          "actor": "pura",
+          "text": "main is the name given to the first line of records. Your first commit starts the history there. We'll learn how to split the line in Unit 8.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-3",
+          "actor": "moko",
+          "text": "A commit keeps a name and email as its author, to show who recorded it. If a window asks for them, use a made-up practice name and practice@example.invalid. You'll need them when you really commit.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-4",
+          "actor": "pura",
+          "text": "The author name recorded in Git is separate from your GitHub login name. We'll make the first commit in the next unit.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "question",
+          "actor": "pura",
+          "text": "Once you've initialized an empty repository, has your project already been committed?\nThink of your answer, then go on.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "explanation",
+          "actor": "pura",
+          "text": "No. You're only ready to start managing the history. Next, you choose what you've saved and commit it.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution-0",
+          "actor": "pura",
+          "text": "The public web version of Plus Editor can do different things from the web version connected to GitHub and the desktop version. If you can't do the practical part, record it as not done.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "external-git-definition",
+          "actor": "pura",
+          "text": "In this course, using Git outside Plus Editor, for example by typing commands, is called \"external Git\".",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "fallback",
+          "actor": "pura",
+          "text": "If you can't make a folder, you can also initialize 02-uninitialized from the practice ZIP with external Git, together with your teacher.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution-1",
+          "actor": "moko",
+          "text": "From the status shown, let's tell a project that already has a history from one that hasn't been initialized.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "takeaway",
+          "actor": "moko",
+          "text": "We're ready to manage the history. There are no commits yet. Next, let's leave the first record in this practice project!",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps and checks for this unit",
+              "url": "local.html#chapter-01"
+            },
+            {
+              "label": "Feature guide: 11.2 Open and save a project folder",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/git/index.en.html#project-folder"
+            },
+            {
+              "label": "Feature guide: 12. Set the author of your commits",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/github/index.en.html#commit-author"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "simulator": "../practice-lab.html#start",
+  "diagrams": [
+    {
+      "category": "What Git does",
+      "title": "Start managing the history",
+      "description": "Prepare a project folder and initialize Git.",
+      "src": "assets/git-repository-0.gif",
+      "captions": [
+        "Practice SB3",
+        "Project folder",
+        "Initialize Git"
+      ]
+    },
+    {
+      "category": "Git and GitHub words",
+      "title": "Repository",
+      "description": "When it's just been initialized, there are no commits of the project yet.",
+      "src": "assets/git-repository-1.gif",
+      "captions": [
+        "The project's data",
+        "Where the history is kept",
+        "No commits yet"
+      ]
+    },
+    {
+      "category": "Plus Editor features",
+      "title": "Folders and Git settings",
+      "description": "Save with Git enabled, and choose \"Open the saved copy\".",
+      "src": "assets/git-repository-2.gif",
+      "captions": [
+        "Practice SB3",
+        "Save to a folder with Git enabled",
+        "Open the copy: the history is empty"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Do I need GitHub?",
+      "description": "You can learn Git without an internet connection or a GitHub account.",
+      "src": "assets/git-repository-3.gif",
+      "captions": [
+        "A project on your device",
+        "Local Git",
+        "Learn without connecting"
+      ]
+    },
+    {
+      "category": "Practice",
+      "title": "When you press \"Save\", where does it stay?",
+      "description": "The practice copy only exists on the screen. When you really save it in Plus Editor, you can open it again from your own folder.",
+      "src": "assets/simulator-repository.gif",
+      "captions": [
+        "Choose the original project",
+        "Save a copy in the practice",
+        "To really keep it, save it for real"
+      ]
+    }
+  ]
+}

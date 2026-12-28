@@ -1,0 +1,266 @@
+# すべてのシミュレーターと会話のページで使う文の英訳。タグは <1>…</1> の番号、値は {0} の印で表す。訳が足りないときと、使わなくなったときはビルドが止まります。
+strings:
+  - ja: 前の単元
+    en: Previous unit
+  - ja: ← <1>前の単元</1>
+    en: ← <1>Previous unit</1>
+  - ja: 練習する単元を選ぶ
+    en: Choose a unit to practice
+  - ja: 次の単元
+    en: Next unit
+  - ja: <1>次の単元</1> →
+    en: <1>Next unit</1> →
+  - ja: "<1>図解に戻る</1>\n        <2></2>\n        <3>進捗と確認問題</3>"
+    en: <1>Back to the pictures</1> <2></2> <3>Progress and quiz (in Japanese)</3>
+  - ja: 保存済みの学習記録は残ります
+    en: Your saved learning record stays
+  - ja: <1>↺</1> この単元をやり直す
+    en: <1>↺</1> Start this unit again
+  - ja: 第{0}単元　{1}
+    en: 'Unit {0}: {1}'
+  - ja: '{0}第{1}単元　{2}'
+    en: '{0}Unit {1}: {2}'
+  - ja: 第{0}単元の会話と解説
+    en: 'Unit {0}: conversation and explanation'
+  - ja: ✓ 練習完了。元のタブに戻って、二人の会話の続きを読もう。
+    en: ✓ Practice finished. Go back to the first tab and read the rest of the conversation.
+  - ja: 第
+    en: 'Unit '
+  - ja: 単元の会話と連動中。今回の練習を最後まで進めよう。
+    en: Connected to the unit's conversation. Take this practice through to the end.
+  - ja: 第{0}単元の
+    en: 'Unit {0}: '
+  - ja: 進捗と確認問題
+    en: Progress and quiz (in Japanese)
+  - ja: 　✓ 模擬練習
+    en: ' ✓ mock practice'
+  - ja: 　✓ ファイル確認
+    en: ' ✓ files checked'
+  - ja: 学習の進み具合（この画面限り）
+    en: Your progress (on this screen only)
+  - ja: 別の画面で記録が変わりました。内容を確認し直してください。
+    en: The record was changed on another screen. Check the content again.
+  - ja: この環境では保存できません。
+    en: This environment can't save.
+  - ja: 保存できませんでした。端末の空き容量と設定を確認してください。
+    en: Couldn't save. Check the free space and settings of your device.
+  - ja: もう一度再生
+    en: Play again
+  - ja: 順に再生
+    en: Play in order
+  - ja: 一時停止
+    en: Pause
+  - ja: このタブを残して、練習を最後まで進めよう。開かなかったらもう一度押してね。
+    en: Leave this tab open and take the practice through to the end. If it didn't open, press again.
+  - ja: ✓ 第{0}単元の模擬練習を達成しました。
+    en: ✓ You've finished the mock practice for Unit {0}.
+  - ja: モコ　できたよ！ どこが変わったか、説明してみるね。
+    en: 'Moko: I did it! Let me explain what changed.'
+  - ja: プラ　
+    en: 'Pura: '
+  - ja: 確認問題に挑戦する →
+    en: Take the quiz → (in Japanese)
+  - ja: 会話の続きを読む ↓
+    en: Read the rest of the conversation ↓
+  - ja: 保存先の「Git 有効化」と、保存後に開いている作品の名前を見比べよう。
+    en: Look at "Git enabled" where you save, and at the name of the project that's open after you save.
+  - ja: 元のファイルとコピーを開くと、星はそれぞれ何個かな？
+    en: Open the original file and the copy. How many stars does each one have?
+  - ja: 変更前と変更後の数を並べよう。星の数とゴールの条件は合っているかな？
+    en: Put the numbers before and after the change side by side. Does the number of stars match the goal?
+  - ja: 保存後とコミット後で、履歴の丸はいくつ増えたかな？
+    en: How many circles did the history gain after saving, and after committing?
+  - ja: 選んで見ている版と、今作業している版の印を比べよう。
+    en: Compare the mark of the version you're looking at with the mark of the version you're working on.
+  - ja: 過去版の再生を止めたあと、作業中の作品に変化はあったかな？
+    en: After you stopped playing the earlier version, did anything change in the project you're working on?
+  - ja: 復元の前後で履歴の最後の二つの丸を比べよう。元の記録は残っているかな？
+    en: Compare the last two circles of the history before and after restoring. Is the original record still there?
+  - ja: 枝の出発点と、変更後に動いた枝の名前を確かめよう。
+    en: Check where the branch started, and the name of the branch that moved after the change.
+  - ja: 統合版から線を逆にたどり、二つの案がどこで合流したか確かめよう。
+    en: Follow the lines back from the merged version, and check where the two ideas met.
+  - ja: 共通の元の値と二人の変更を並べよう。どちらの意図を残したい？
+    en: Put the shared original value next to the changes both people made. Whose purpose do you want to keep?
+  - ja: 複製元の所有者と、二つの手元の開始版を照らし合わせよう。
+    en: Check the owner of the repository you cloned from, and the starting version on both devices.
+  - ja: 取得した origin/main と作業中の main はどの丸を指しているかな？
+    en: Which circles do the fetched origin/main and the main you're working on point to?
+  - ja: 送った枝と取り込み先を確認しよう。提案しただけで本編は変わるかな？
+    en: Check the branch you sent and the branch that takes it in. Does the main line change when you only propose?
+  - ja: 承認した版と最新の版の記号を比べよう。二人の手元は更新したかな？
+    en: Compare the letters of the approved version and the latest version. Have both people updated their own copies?
+  - ja: 履歴に残るものと、素材を見せてもよい相手を別々に確認しよう。
+    en: Check separately what stays in the history and who you may show the assets to.
+  - ja: 見本と作業用の作品を区別して、最初と最後の場面を比べよう。
+    en: Tell the sample from the project you work on, and compare the first and last scenes.
+  - ja: 自分たちの班の共有先か、二人の開始版と素材が一致するか確かめよう。
+    en: Check that it's your own group's remote, and that both people have the same starting version and assets.
+  - ja: 書き替えた一言の次の場面も上演しよう。復元後にも変更の記録は残るかな？
+    en: Perform the scene after the line you rewrote, too. Does the record of the change stay after you restore?
+  - ja: 絵を替えた場面を再生しよう。セリフや効果音と合っているかな？
+    en: Play the scene whose picture you replaced. Does it fit the lines and sound effects?
+  - ja: 二人が同じ場面に触れるとき、誰が先に直し、誰が確認するかな？
+    en: When two people touch the same scene, who edits first, and who checks it?
+  - ja: 元の結末を残した枝と、別の結末を記録した枝をそれぞれ上演しよう。
+    en: Perform the branch that keeps the original ending and the branch that records the other ending.
+  - ja: 指摘した版と直した版を区別しよう。再確認で見たのはどちらかな？
+    en: Tell the version you commented on from the fixed version. Which one did you look at when you checked again?
+  - ja: 二つのセリフの意図は両方残ったかな？ 競合の印が消えたかも確認しよう。
+    en: Are both purposes of the two lines still there? Check that the conflict markers are gone, too.
+  - ja: 最初の検査エラーを直したら、音が終わってからセリフが出るか上演してみよう。
+    en: Once you've fixed the first check error, perform it and see whether the line comes after the sound ends.
+  - ja: 配布した版のタグと現在の版を比べよう。どの版に復帰すると安心かな？
+    en: Compare the tag of the version you shared with the current version. Which version is safe to go back to?
+  - ja: 保存先のどの言葉が、履歴を作れる目印かな？
+    en: Which words in the places to save tell you that you get a history?
+  - ja: 準備の直後と最初のコミットの直後で、履歴の件数を予想しよう。
+    en: Predict how many entries the history has right after getting ready, and right after the first commit.
+  - ja: 編集を続ける作品と、保存先にできたコピーを指してみよう。
+    en: Point to the project you go on editing, and to the copy that was made where you saved.
+  - ja: 保存だけしてから履歴を開こう。新しい丸は増えたかな？
+    en: Just save, then open the history. Is there a new circle?
+  - ja: ファイルと最後のコミットをそれぞれ開くと、星は何個ずつかな？
+    en: If you open the file and the last commit, how many stars does each one have?
+  - ja: 二つのファイルを残したいとき、どこで新しい名前を付ける？
+    en: When you want to keep two files, where do you give the new name?
+  - ja: 依頼された個数以外に、差分に出た項目を探そう。
+    en: Look for something in the diff besides the count you were asked to change.
+  - ja: 引かれた行を隠すと、間隔はいくつと読める？
+    en: If you cover the line that was taken away, what gap do you read?
+  - ja: 依頼が個数だけなら、間隔を元に戻すと差分は何行減るかな？
+    en: If you were only asked to change the count, how many lines leave the diff when you put the gap back?
+  - ja: コミット予定の一覧を見よう。間隔まで入っていないかな？
+    en: Look at the list of what will be committed. Is the gap in there, too?
+  - ja: 来週、変更の理由を探すとき、どの言葉で検索する？
+    en: When you look for the reason for this change next week, which word will you search for?
+  - ja: 最後の星を取ったときに何が起こるか、動かして確かめよう。
+    en: Run it and check what happens when you get the last star.
+  - ja: 昨日の日時と、直した場所の両方が合う版はどれかな？
+    en: Which version matches both yesterday's date and time and the place that was changed?
+  - ja: B と C で差がなければ、B の一つ前は何個かな？
+    en: If B and C have the same count, how many does the one before B have?
+  - ja: 読み終えた後、作業中のコードに変更が出たか確認しよう。
+    en: After you've finished reading, check whether the code you're working on has changed.
+  - ja: どちらの画面で再生すれば、今の作品をそのまま残せる？
+    en: On which screen do you play it so that your current project stays as it is?
+  - ja: 別プレイヤーを閉じて、手元の枝が指す丸を見よう。
+    en: Close the separate player and look at the circle your branch points to.
+  - ja: 試しに再生しただけで、作業コピーの中身は入れ替わったかな？
+    en: You only played it as a test. Has the content of your working copy been replaced?
+  - ja: 履歴を新しい順にたどると、復元した記録のすぐ前はどの版？
+    en: Follow the history from the newest. Which version comes just before the one you restored?
+  - ja: 復元を取り消したくなったとき、今の作業をどこから取り戻せる？
+    en: If you want to take back the restore, where can you get your current work from?
+  - ja: 確認画面で個数と間隔を両方読み、目的の版と比べよう。
+    en: On the confirmation screen, read both the count and the gap, and compare them with the version you want.
+  - ja: 試作で失敗しても本編をそのまま動かすには、最初に何を分ける？
+    en: What do you split first, so that the main line still runs even if the trial goes wrong?
+  - ja: 試作の記録が増えたとき、main の印も動いたかな？
+    en: When the trial got a new record, did the main marker move, too?
+  - ja: 次のコミットで動く枝を、HEAD の位置から予想しよう。
+    en: From where HEAD is, predict which branch the next commit will move.
+  - ja: 統合する直前に、今いる枝の名前を読んでみよう。
+    en: Just before you merge, read the name of the branch you're on.
+  - ja: 本編の丸から試作の先端まで一本道なら、枝の印はどこへ移る？
+    en: If there's one straight path from the main line's circle to the tip of the trial, where does the branch marker move?
+  - ja: M から線を一本ずつ戻って、二つの丸の名前を言おう。
+    en: Go back from M along each line, and name the two circles.
+  - ja: 二人の変更理由を聞いて、残す値を一つ決めよう。
+    en: Hear why each person changed it, and decide on one value to keep.
+  - ja: いったん統合を中止したら、元の二つの案はどこに残る？
+    en: If you stop the merge for now, where do the two original ideas stay?
+  - ja: 競合印のない作品でも、動かしたらどんな間違いがあり得る？
+    en: Even in a project with no conflict markers, what mistakes might you find when you run it?
+  - ja: 同じ作品名でも送信先が違う例を、所有者名から探そう。
+    en: From the owner's name, find a case where the project has the same name but goes to a different remote.
+  - ja: 仲間のコミットが共有先に見当たらないとき、自分は取得できる？
+    en: If you can't see your friend's commit on the remote, can you get it?
+  - ja: 受け取ったフォルダーで、昨日の版までさかのぼってみよう。
+    en: In the folder you received, go back as far as yesterday's version.
+  - ja: 手元で記録した直後、共有先に同じ丸はあるかな？ push 後と比べよう。
+    en: Just after you record on your device, does the remote have the same circle? Compare with after the push.
+  - ja: fetch の直後、動いたのは main と origin/main のどちらかな？
+    en: Just after a fetch, which one moved, main or origin/main?
+  - ja: 送れなかったとき、共有先だけにある記録を見つけよう。
+    en: When you couldn't send, find the record that is only on the remote.
+  - ja: 相手が同じ場面を再現できるよう、どの操作と結果を伝える？
+    en: Which steps and results do you tell the other person, so that they can see the same thing?
+  - ja: 矢印の受け取り側に main があるか、提案画面で確認しよう。
+    en: Check on the proposal screen that main is on the receiving end of the arrow.
+  - ja: 提案直後の本編を開いて、星の数が変わったか見よう。
+    en: Open the main line just after proposing, and see whether the number of stars has changed.
+  - ja: 承認の印が付いた版の記号は、最新の記号と一致している？
+    en: Is the letter of the approved version the same as the latest one?
+  - ja: 承認の横に失敗した検査があるとき、どこを直す必要がある？
+    en: If there's a failed check next to the approval, what needs fixing?
+  - ja: 共有先と自分の main の記号を取り込み前後で比べよう。
+    en: Compare the letters of the remote and your own main before and after taking in the changes.
+  - ja: 最新の版から文字を消しただけで、以前の版からも読めなくなる？
+    en: If you only delete the text from the latest version, does it become unreadable in earlier versions, too?
+  - ja: 無視する設定をした後、以前のコミットを開くと何が見える？
+    en: After you set it to be ignored, what do you see when you open an earlier commit?
+  - ja: 作者名を書く約束と、見せてよい相手の範囲を別々に読もう。
+    en: Read separately the promise to write the author's name, and who you may show it to.
+  - ja: 見本を変えずに残すには、どちらの作品に手を入れる？
+    en: To keep the sample unchanged, which project do you work on?
+  - ja: 乙姫が箱を渡す前後のセリフを順に聞いてみよう。
+    en: Listen in order to the lines before and after Otohime hands over the box.
+  - ja: 最後の絵だけでなく、箱をどうしたか分かるセリフも比べよう。
+    en: Compare not only the last picture but also the line that tells what was done with the box.
+  - ja: 作品名が同じとき、どの記号まで同じなら開始版が一致する？
+    en: When the projects have the same name, how much of the letters must match for the starting version to be the same?
+  - ja: 送信先の所有者は班かな、それとも原作者かな？
+    en: Is the owner of the remote your group, or the original author?
+  - ja: 素材一覧にある絵のファイルが、別のコピーにも本当にある？
+    en: Is the picture file in the asset list really in the other copy, too?
+  - ja: 一言を書き替える前と後で、台本の長さを比べよう。
+    en: Compare the length of the script before and after you rewrite the line.
+  - ja: 次の場面の最初の一言は、変更前と同じかな？
+    en: Is the first line of the next scene the same as before the change?
+  - ja: 元とコピーの履歴を並べ、復元の記録が増えた側を指そう。
+    en: Put the histories of the original and the copy side by side, and point to the one that gained a restoring record.
+  - ja: 新しい背景で文字は読める？ 音とセリフの間も確かめよう。
+    en: Can you read the text on the new backdrop? Check the timing between the sound and the line, too.
+  - ja: 絵を同じにして音だけ替えると、どんな違いが聞こえる？
+    en: If you keep the picture and replace only the sound, what difference do you hear?
+  - ja: 別のコピーで再生するために、素材の名前と一緒に何を渡す？
+    en: To play it in another copy, what do you pass on along with the names of the assets?
+  - ja: 担当者がいなくても、上演を見れば完了と判断できる文にしよう。
+    en: Write it so that even without the person in charge, anyone watching the performance can tell it's finished.
+  - ja: 同じ場面を後で直す人は、いつ前の人の変更を取り込めばいい？
+    en: When should the person who edits the same scene later take in the earlier person's changes?
+  - ja: 後から別の人が読んで、なぜその場面を直すのか分かるかな？
+    en: If someone else reads it later, can they tell why this scene is being changed?
+  - ja: 二つの結末で違うところだけを比べるには、どの版から始める？
+    en: To compare only where the two endings differ, which version do you start from?
+  - ja: 箱を閉じたままにするなら、最後に表示する絵はどれかな？
+    en: To keep the box closed, which picture is shown last?
+  - ja: 上演中に観客の選択を受け取る仕組みが、台本にあるかな？
+    en: Does the script have a way to take the audience's choice during the performance?
+  - ja: 再確認した版の記号は、作者が直した版と同じかな？
+    en: Is the letter of the version you checked again the same as the one the author fixed?
+  - ja: 場面、操作、見えた結果の三つが指摘に含まれている？
+    en: 'Does the comment include all three: the scene, what you did, and the result you saw?'
+  - ja: 最後の言葉と同じ意味の絵になっているか、上演しよう。
+    en: Perform it and see whether the picture means the same as the last words.
+  - ja: 統合後、二人が同じ版を取り込んだことをどう確かめる？
+    en: After merging, how do you make sure both people have taken in the same version?
+  - ja: 両方の意図を生かして、一つのセリフに書き直してみよう。
+    en: Rewrite it as one line that keeps both purposes.
+  - ja: 競合印が消えたあとも、台本を読み込んで上演できる？
+    en: After the conflict markers are gone, can you still load the script and perform it?
+  - ja: 検査が成功した版で、音が終わる前に次のセリフが出ていない？
+    en: In the version that passed the checks, does the next line come before the sound ends?
+  - ja: 最初のエラーに書かれた素材名はどれかな？
+    en: Which asset name is written in the first error?
+  - ja: 再検査の対象の記号を修正コミットと見比べよう。
+    en: Compare the letter being checked again with the commit that fixed it.
+  - ja: 文化祭のタグが指す版と、今の最新版の記号を比べよう。
+    en: Compare the version that the school festival tag points to with the letter of the latest version now.
+  - ja: 今の許可で見せてよいのは、どこまでの人かな？
+    en: With the permission you have now, who may you show it to?
+  - ja: 配布先から作品を取り直すと、復帰した版を上演できる？
+    en: If you get the project again from where it's shared, can you perform the version you went back to?
+  - ja: プラと見直そう　
+    en: 'Look back with Pura: '

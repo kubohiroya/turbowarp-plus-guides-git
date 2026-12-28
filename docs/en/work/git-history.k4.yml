@@ -1,0 +1,385 @@
+# Git: Read yesterday's code
+# Generated from the Japanese source story/lessons/git-history.k4.yml and story/locales/en/git-history.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: "Git: Read yesterday's code"
+  summary: Find out from the history why something changed, and open an earlier version without changing your current project.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Try it
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: I forgot when I changed the gap between the stars to 50. There are lots of records. How do I find it?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: Open the Git history and check the message and diff of each commit.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: If I only look at the records, I don't have to change my current project, right?
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text: Right. The commits are listed one by one in the history, so you can find out who recorded what.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-0
+        text:
+          - "A commit has an "
+          - span:
+              text: author
+              style: keyword
+          - ", a "
+          - span:
+              text: message
+              style: keyword
+          - ", and a "
+          - span:
+              text: commit ID
+              style: keyword
+          - " that tells versions apart. The ID identifies a commit even when another has the same title."
+        figure:
+          asset: figure_git_history
+          alt: "Read yesterday's code. Author: who recorded it. Message: what was recorded. Commit ID: tells versions apart"
+          caption: Read yesterday's code
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: feature-1
+        text: If the message is only "Fixed it", I can't tell what was fixed. I probably have ten commits that just say "Fixed it".
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-2
+        text: Then read the diff from the parent commit. The parent is the commit just before, the one this record was made from.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: parent-question
+        text: A leads to B, and B leads to C, so the parent of C is B.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: parent-answer
+        text: That's right. C itself is the state with 6 stars and a gap of 50. The diff between B and C is the change of the gap from 60 to 50.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: If I put together the message, the diff and what happens when I run it, I can explain when something changed, and what.
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        text: Open the history up to C, which you made in Unit 4, in a practice copy with no extra work in it. If you start partway, use 06-history from the practice ZIP. A = 5 stars, gap 60. B = 6 stars, gap 60. C = 6 stars, gap 50.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-0
+        point: drawer.gitHistory
+        text: Open the Git history and look at the order of A, B and C. The latest version is C.
+        figure:
+          asset: result_history_practice_0
+          alt: 'In the history, from the top, are C: 6 stars, gap 50, B: 6 stars, gap 60 and A: 5 stars, gap 60. The row for C shows "main (current)".'
+          caption: "Git history: the latest, C, is at the top, and they get older as you go down"
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: read-up
+        text: C is at the top of the list, so if I read A, B, C from the bottom, that's the order in time.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-1
+        text: Choose B and C, and read the ID, message and author of each.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: read-count
+        point:
+          block: call
+          input: count
+        text: First, compare only the count on the left. It's 5 in A and 6 in B.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-2
+        text: Look at the diff from A for B, and from B for C. Which one changes the count, and which one changes the gap?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: read-gap
+        point:
+          block: call
+          input: gap
+        text: Next is the gap on the right. It's 60 in B and 50 in C. The stars should be a little closer together.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-3
+        text: Use "Open This Version" to open B and C in separate players, screens where you run and look at a project without editing it. Run the code for the G key and compare 6 stars with a gap of 60 to 6 stars with a gap of 50.
+        figure:
+          asset: result_history_practice_3
+          alt: The menu opened from the "⋯" in the row for B. "Open This Version" is in a red frame. Below it are "Restore This Version…" and "Create branch here…".
+          caption: 'The menu that opens from the "⋯" at the right end of B: "Open This Version"'
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-4
+        text: Close the players, then check that your original project is still C and that the latest commit in the history hasn't changed.
+        waitFor: advance
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: question
+        text: |-
+          Which one changed the gap: A, B or C? Give two pieces of evidence.
+          Think of your answer, then go on.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: explanation
+        text: C. The diff from its parent B shows 60 → 50, and when you run C, the result is 50, too.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: caution-0
+        text: Just looking at an old version doesn't add a record. Restoring means recording the old content as a new commit. We'll try it in the next unit.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: caution-1
+        text: In external Git, you can look at the same history with git log --oneline --graph --all and git show.
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: takeaway
+        text: We compared B and C, but didn't change the current project or the history. If I couldn't do it, I'll record the practical part as not done.
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_history_practice_3:
+    kind: image
+    file: figures/results/history-practice-3.svg
+    delivery: embedded
+  result_history_practice_0:
+    kind: image
+    file: figures/results/history-practice-0.svg
+    delivery: embedded
+  figure_git_history:
+    kind: image
+    file: figures/history.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

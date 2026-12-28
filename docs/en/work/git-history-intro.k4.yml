@@ -1,0 +1,384 @@
+# Git: Run yesterday's project and get it back
+# Generated from the Japanese source story/lessons/git-history-intro.k4.yml and story/locales/en/git-history-intro.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: "Git: Run yesterday's project and get it back"
+  summary: Run an earlier version of your project, and restore its content while keeping the one you have now.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Try it
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: I made the history of A, B and C myself. I want to run yesterday's project with 5 stars and get that content back! It would be easy if I had a time machine.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: We looked through the history in Unit 5. Now let's run an earlier version, then restore its content as a new record.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: What's the difference between just opening yesterday's version and really going back?
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text: The history has A, B and C. The project is now at C, with 6 stars and a gap of 50. First, let's look at the old A on another screen.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-0
+        text:
+          - "Opening an earlier version doesn't change "
+          - span:
+              text: C, the current commit
+              style: keyword
+          - ". Restoring adds "
+          - span:
+              text: R, a new commit
+              style: keyword
+          - .
+        figure:
+          asset: figure_git_history_intro
+          alt: "Run yesterday's project and get it back: A has 5 stars and a gap of 60, B has 6 and 60, C has 6 and 50. Look at A on another screen. Restoring adds R"
+          caption: Looking at and restoring the earlier version A
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: feature-1
+        text: A has 5 stars and C has 6. If I open A, does C change to 5, too?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-2
+        text: "\"Open This Version\" only opens it on another screen, a player, so you can run it and look. Your current project doesn't change."
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-restore
+        text: '"Restore This Version…" records, as a new commit, that you went back to the old content. The records of yesterday and today stay, too.'
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: I want to try it myself and check whether it matches what I expect!
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        point:
+          block: key
+        text: Look at the numbers under the G key. What's different from the version before? You start from a practice history with A = 5 stars, gap 60, B = 6 stars, gap 60 and C = 6 stars, gap 50. Always copy the project, and keep the conversation apart from what you really do.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-0
+        text: Use the practice history of A, B and C that you made. If you start partway, unzip a fresh 06-history from the practice ZIP and open it. Make sure there are no extra edits left.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: look-only
+        point: drawer.gitHistory
+        text: First, open "Git history". If I only want to look inside A, the history doesn't need to grow.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-1
+        text: Choose "Open This Version" for A, and check with the G key that there are 5 stars with a gap of 60. After I stop and close it, the original C still has 6 stars and a gap of 50.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-2
+        text: In the practice copy, open "Restore This Version…" for A. Read what will be added, changed and deleted, check that you won't lose your current work, and cancel once.
+        figure:
+          asset: result_history_intro_practice_2
+          alt: The "Restore This Version…" window. It lists project.source.json as a file that will change, and "Cancel" is in a red frame. Next to it is "Restore and Record".
+          caption: 'Checking "Restore This Version…": read which files will change, and cancel for now'
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: predict-restore
+        text: Now I want to go on working with the count from A. When the number on the left goes back to 5, what will happen to C?
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-3
+        text: If there's no problem, open it again and choose "Restore and Record". Then reload the project and see if it's back to 5.
+        figure:
+          asset: result_history_intro_practice_3
+          alt: The call block now says "line up stars 5 60".
+          caption: "After restoring: 6 and 50 from C go back to 5 and 60, the same as A"
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: inspect-restored
+        point:
+          block: call
+          input: count
+        text: Compare the result of running it with this 5. The content is the same as A, but the record gets a new marker.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-4
+        text: Check that the history is now A→B→C→R, and that you can still open C. You can restore in the normal way of starting the editor.
+        figure:
+          asset: result_history_intro_practice_4
+          alt: At the top of the history is a new commit, "Restore project from…". Below it, C, B and A are still there.
+          caption: "The history after restoring: A, B and C stay, and the restoring commit R is added on top"
+        waitFor: advance
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: question
+        text: |-
+          How do the current project and the history differ between only looking at A and restoring it?
+          Think of your answer, then go on.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: explanation
+        text: If you only look, it stays at C. If you restore, a new R is made, and A, B and C don't disappear. Nothing is sent to the remote by itself, either.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: caution-0
+        text: You need to confirm a real restore yourself. If your environment doesn't support it, read the diagrams and record the practical part as not done. The Git history is on the same device as your project, so if the device breaks, you lose both. It doesn't replace a backup.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: caution-1
+        text: Look at C from R, and explain which version you're working on now. Next, let's learn how to go back safely, including when you have unsaved work.
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: takeaway
+        text: |-
+          What to check at the end: after C, there's a new commit R with 5 stars and a gap of 60. A, B and C are still there.
+          I'll record the parts I couldn't do as not done.
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_history_intro_practice_4:
+    kind: image
+    file: figures/results/history-intro-practice-4.svg
+    delivery: embedded
+  result_history_intro_practice_3:
+    kind: image
+    file: figures/results/history-intro-practice-3.svg
+    delivery: embedded
+  result_history_intro_practice_2:
+    kind: image
+    file: figures/results/history-intro-practice-2.svg
+    delivery: embedded
+  figure_git_history_intro:
+    kind: image
+    file: figures/history-intro.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

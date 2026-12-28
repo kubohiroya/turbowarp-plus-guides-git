@@ -11,8 +11,8 @@
   "artifacts": [
     {
       "filename": "git-repository-4.0.sb3",
-      "bytes": 101376,
-      "sha256": "3a183483f4668c7ec20c25ad4ec81bc4884dbe5d858009462b991b73acc2d60a",
+      "bytes": 101344,
+      "sha256": "62a858060e69ea42a0c1ea4bc77ae2c6f9d7c8240e64db71fbd1e11440a226bc",
       "source": "story/lessons/git-repository.k4.yml",
       "sourceSha256": "cc51e7196addb41331f449d29c6c53f224f49f5fdd78b527961ea07ad62e759d",
       "sections": 4,
@@ -79,8 +79,8 @@
     },
     {
       "filename": "git-history-4.0.sb3",
-      "bytes": 94108,
-      "sha256": "196bc19b500068b9257acc016f07fd2c52a545b16aa02a99856d2a157ca71352",
+      "bytes": 94059,
+      "sha256": "e2928a5552e13952afd9dc5d50bdae560d8029ecdc34928fbbc4600d99e7c182",
       "source": "story/lessons/git-history.k4.yml",
       "sourceSha256": "ce9662fde359e280ae55aec069f3dcff11831c8a489f864b96e7d8b89956e8e7",
       "sections": 4,
@@ -96,8 +96,8 @@
     },
     {
       "filename": "git-history-intro-4.0.sb3",
-      "bytes": 111975,
-      "sha256": "b84e0cd5509b2dcf380c089d44713fb36b63ff853248dbebbdf0e786bdac72ec",
+      "bytes": 111974,
+      "sha256": "ea8a02b5a2476a371fabf0b911ddf286ce11080ef160951d12161faf86f46c6d",
       "source": "story/lessons/git-history-intro.k4.yml",
       "sourceSha256": "db11589ad44f33aa6a3893ac5e9d6a13dce24dea63468f15297f2a705d05582e",
       "sections": 4,
@@ -436,8 +436,8 @@
     },
     {
       "filename": "git-4.0.sb3",
-      "bytes": 441743,
-      "sha256": "6a9c2defd201e600c7f56db3d7029b48ec12bddf384f4dee19fc704240b8f9fc",
+      "bytes": 441674,
+      "sha256": "ef6b123531c4e6efd02fb79cc33ba049d5d4ead7253f49cae711b24a005ff5fb",
       "source": "story/git.k4.yml",
       "sourceSha256": "63989cfec60b10da3bfc7821331754d4eecb348833ba0d7d098698bafb870843",
       "sections": 100,

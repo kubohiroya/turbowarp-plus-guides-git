@@ -53,7 +53,7 @@ for(const link of document.querySelectorAll('.sim-action a')){
         current.onmessage=({data})=>{
             if(current!==channel||data?.n!==n||data.route!==url.pathname+url.hash)return;
             stop();
-            note.textContent='✓ 第'+n+'単元の模擬練習を達成しました。';
+            note.textContent=`✓ 第${n}単元の模擬練習を達成しました。`;
             const reply=document.createElement('div');
             reply.className='practice-conversation';
             reply.setAttribute('role','status');

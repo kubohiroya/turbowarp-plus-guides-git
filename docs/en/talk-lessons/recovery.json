@@ -1,0 +1,478 @@
+{
+  "version": 1,
+  "id": "git-recovery",
+  "sprite": "assets/recovery.sprite3",
+  "isolateBroadcasts": true,
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Git: What if I make a mistake? Restore safely",
+  "summary": "Check the state of your changes, and choose the right way to recover without deleting the history.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "We restored an old version in Unit 6. This time I changed the stars to 7 as a test, but I haven't recorded it yet. Is every way of \"going back\" the same?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "How you go back depends on how far you've recorded. First, find out whether the change is unsaved, saved or committed.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "So if it's unsaved, I undo it, and if it's recorded, I choose an old version?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "Yes. You can sometimes take back edits you haven't saved with the normal undo. If you've saved them, read the diff, edit what you want to fix, and save again.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-0",
+          "actor": "pura",
+          "text": "If you only chose the wrong thing to commit, clear its check mark. That's not the same as deleting the project's file.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-1",
+          "actor": "moko",
+          "text": "Is going back to an old version different from undoing just one change?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-2",
+          "actor": "pura",
+          "text": "Restoring an old version records the content of that project in a new commit. It doesn't delete the old history.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "revert-definition",
+          "actor": "pura",
+          "text": "External Git also has revert, which makes a new commit that undoes the changes of the commit you name. That's not the same as restoring the whole old version.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "revert-warning",
+          "actor": "moko",
+          "text": "Undoing a change can clash with other changes, so I won't try it straight away on the remote.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "Let's predict which stage of the change we're taking back before we do anything. If I panic and take everything back, I might end up at breakfast.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "We won't use the result of the last restore. Open 07-recovery from the practice ZIP in another tab. It's a copy just for practice, with A→B→C recorded.",
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Practice ZIP, and which folder goes with which unit (in Japanese)",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-git/practice-guide.html"
+            },
+            {
+              "label": "Detailed steps and checks for this unit",
+              "url": "local.html#chapter-07"
+            },
+            {
+              "label": "Feature guide: 11.3 Check changes and history in Local Git",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/git/index.en.html#local-git"
+            }
+          ]
+        },
+        {
+          "id": "practice-0",
+          "actor": "pura",
+          "text": "The count on the left is 6 now. In the practice copy, change it to 7, and use Undo to put it back to 6 before you save.",
+          "point": {
+            "block": "call",
+            "input": "count"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "saved-seven",
+          "actor": "pura",
+          "text": "Change it to 7 again, and this time save it. Look at the diff, then change it to 6 and save again. If a change is left over, start again with a new copy.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-1",
+          "actor": "moko",
+          "text": "If I chose the wrong thing to commit, I just clear the check mark. If there's other work, I keep it in another copy and don't go on with the restore.",
+          "placement": {
+            "pura": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "choose-b",
+          "actor": "pura",
+          "text": "From here, it's about a recorded change. Find B in \"Git history\". This time the count stays at 6, and only the gap goes back to 60.",
+          "point": "drawer.gitHistory",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-2",
+          "actor": "pura",
+          "text": "With the latest C open, choose \"Restore This Version…\" from the menu of B in the history. Read what will change, cancel once, and check that you're still at C.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-3",
+          "actor": "moko",
+          "text": "Make sure there are no unsaved edits or uncommitted changes, then confirm the restore. Reload if you need to, run the code for the G key, and check that it now has 6 stars and a gap of 60.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-4",
+          "actor": "pura",
+          "text": "Open the history and see whether C is still there, with a new R after it. Nothing is sent to the remote by itself.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "question",
+          "actor": "pura",
+          "text": "You made a mistake in a change you've already shared. Should you force the history to be deleted?\nThink of your answer, then go on.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "explanation",
+          "actor": "pura",
+          "text": "No. It affects other people, too. Think about a commit that fixes the change, or a revert, and talk it over.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution-0",
+          "actor": "pura",
+          "text": "If you have other work that's unsaved or uncommitted, stop and protect it. Neither restoring nor reverting deletes the past history itself.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution-1",
+          "actor": "moko",
+          "text": "Explain each of these: wanting to look at the past, wanting to get content back, and wanting to undo one change.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "takeaway",
+          "actor": "moko",
+          "text": "After C there's R, with 6 stars and a gap of 60, and the past history stays. If I couldn't check it all the way to reloading and running, I'll record it as not done.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps and checks for this unit",
+              "url": "local.html#chapter-07"
+            },
+            {
+              "label": "Feature guide: 11.3 Check changes and history in Local Git",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/git/index.en.html#local-git"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "simulator": "../star-lab.html#restore",
+  "diagrams": [
+    {
+      "category": "What Git does",
+      "title": "Recover in the right way",
+      "description": "Check whether the change is saved or recorded, then choose how to recover.",
+      "src": "assets/git-recovery-0.gif",
+      "captions": [
+        "Unsaved: Undo",
+        "Saved: diff",
+        "Recorded: restore"
+      ]
+    },
+    {
+      "category": "Git and GitHub words",
+      "title": "Restore and revert",
+      "description": "Restoring records the content of an earlier version on the current branch.",
+      "src": "assets/git-recovery-1.gif",
+      "captions": [
+        "Recorded up to C",
+        "Choose B to restore",
+        "Record a new R"
+      ]
+    },
+    {
+      "category": "Plus Editor features",
+      "title": "Restore This Version…",
+      "description": "Check what will be restored, and make a new local commit.",
+      "src": "assets/git-recovery-2.gif",
+      "captions": [
+        "Read the diff",
+        "Restore and Record",
+        "Reload R"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Don't delete the old history",
+      "description": "Even after you restore, the commits so far stay in the history.",
+      "src": "assets/git-recovery-3.gif",
+      "captions": [
+        "A→B→C",
+        "Back to the content of B",
+        "A→B→C→R"
+      ]
+    }
+  ]
+}

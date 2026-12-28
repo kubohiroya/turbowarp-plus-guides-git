@@ -1,0 +1,281 @@
+# 講座名と、第1〜10単元の会話に出てくる用語の英訳。ja は日本語の原文と一致しなければならず、違う・余る・足りない場合はビルドが止まります。
+title:
+  ja: プラとモコのGit講座
+  en: Pura and Moko's Git Course
+summary:
+  ja: 星集めゲームでGitの基礎とGitHubでの協働を学び、応用編では「玉手箱の約束」を班で改作して上演します。
+  en: Learn the basics of Git and working together on GitHub with a star collecting game. In the Advanced part, your group remakes "The Promise of the Tamatebako" and performs it.
+terms:
+  git:
+    term:
+      ja: Git
+      en: Git
+    definition:
+      ja: 作品の変更を記録し、前の状態と比べたり取り戻したりできる道具。自分の端末だけでも使えます。
+      en: A tool that records the changes to your project, so you can compare it with an earlier state or get that state back. You can use it on your own device alone.
+  version-control:
+    term:
+      ja: バージョン管理
+      en: version control
+    definition:
+      ja: 変更を記録して、前の状態と比べたり取り戻したりできるようにする仕組み。Gitはそのための道具です。
+      en: A way to record changes, so you can compare them with an earlier state or get that state back. Git is a tool for it.
+  github:
+    term:
+      ja: GitHub
+      en: GitHub
+    definition:
+      ja: Gitの記録を仲間と共有できるインターネット上のサービス。Gitそのものとは別のものです。
+      en: A service on the internet where you can share Git records with others. It isn't the same thing as Git itself.
+  version:
+    term:
+      ja: 版
+      en: version
+    definition:
+      ja: Gitで記録した一つ一つの作品の状態。
+      en: Each state of your project that you recorded with Git.
+  history:
+    term:
+      ja: 履歴
+      en: history
+    definition:
+      ja: 記録した版を古い順に並べたもの。Plus Editorでは左の「Git 履歴」で一覧できます。
+      en: The recorded versions, in order from the oldest. In Plus Editor, you see the list in "Git history" on the left.
+  commit:
+    term:
+      ja: コミット
+      en: commit
+    definition:
+      ja: 保存した作品の状態を、Gitの履歴に新しい版として記録すること。記録された版そのものもコミットと呼びます。
+      en: Recording the saved state of your project in the Git history as a new version. The recorded version itself is also called a commit.
+  player:
+    term:
+      ja: プレイヤー
+      en: player
+    definition:
+      ja: 作品を編集せずに動かして見るための画面。「この版を開く」は選んだ版をプレイヤーで開き、編集中の作品は変えません。
+      en: A screen for running and watching a project without editing it. "Open This Version" opens the version you chose in the player, and doesn't change the project you're editing.
+  restore:
+    term:
+      ja: 復元（この版に戻す）
+      en: restore (Restore This Version)
+    definition:
+      ja: 過去の版の内容を、今の作品に新しいコミットとして記録し直すこと。過去の版も今までの版も消えません。
+      en: Recording the content of an earlier version again in your project, as a new commit. Neither the earlier version nor the versions so far disappear.
+  sb3:
+    term:
+      ja: SB3
+      en: SB3
+    definition:
+      ja: 作品のコード・画像・音などを一つにまとめて持ち運ぶファイル。Gitの履歴は入っていません。
+      en: A file that packs a project's code, pictures, sounds and so on into one, so you can carry it around. The Git history isn't in it.
+  repository:
+    term:
+      ja: リポジトリ
+      en: repository
+    definition:
+      ja: 作品のファイルと、その変更の記録（履歴）をまとめて管理する場所。
+      en: A place that manages a project's files together with the record of their changes (the history).
+  project-folder:
+    term:
+      ja: 作品フォルダ
+      en: project folder
+    definition:
+      ja: 作品をSB3にまとめずに、コードと素材を別々のファイルとして置いたフォルダ。Gitで管理できます。
+      en: A folder that keeps the code and the assets as separate files, instead of packing the project into an SB3. You can manage it with Git.
+  init:
+    term:
+      ja: 初期化
+      en: initialize
+    definition:
+      ja: フォルダにGitの管理領域（.git）を作り、履歴を記録できる状態にする準備。初期化しただけでは版はまだ記録されません。
+      en: Getting ready to record a history by making the area that Git manages (.git) in a folder. Initializing alone doesn't record a version yet.
+  local-repository:
+    term:
+      ja: ローカルリポジトリ
+      en: local repository
+    definition:
+      ja: 自分の端末の中にあるリポジトリ。GitHubのアカウントがなくても作れます。
+      en: A repository on your own device. You can make one without a GitHub account.
+  external-git:
+    term:
+      ja: 外部Git
+      en: external Git
+    definition:
+      ja: Plus Editorの外で、git コマンドなどで操作するGit。エディターの中の「ローカル Git」と同じリポジトリを扱えます。
+      en: Git that you use outside Plus Editor, for example with the git command. It can work on the same repository as "Local Git" in the editor.
+  main:
+    term:
+      ja: main
+      en: main
+    definition:
+      ja: この講座で基本のブランチに使う名前。リポジトリによっては別の名前を使います。
+      en: The name this course uses for the basic branch. Some repositories use another name.
+  author:
+    term:
+      ja: 作者名とメール
+      en: author name and email
+    definition:
+      ja: Gitがコミットごとに記録する「誰が記録したか」の情報。GitHubのログイン名とは別に設定します。
+      en: The information on "who recorded this" that Git keeps with every commit. You set it separately from your GitHub login name.
+  published-editor:
+    term:
+      ja: 公開版とGitHub接続付きのエディター
+      en: published editor and editor connected to GitHub
+    definition:
+      ja: GitHub Pagesで公開しているWeb版のPlus Editorを「公開版」、GitHubへの接続を設定したWeb版や対応するDesktop版を「GitHub接続付きのエディター」と呼びます。使える機能が違います。
+      en: In this course, the web version of Plus Editor on GitHub Pages is the "published editor". A web version set up to connect to GitHub, or a desktop version that supports it, is an "editor connected to GitHub". They don't have the same features.
+  working-tree:
+    term:
+      ja: 作業ツリー
+      en: working tree
+    definition:
+      ja: ファイルに保存した今の作品。エディターでまだ保存していない編集は含まれません。
+      en: Your project as it is now, saved in files. Edits you haven't saved in the editor yet aren't included.
+  diff:
+    term:
+      ja: 差分
+      en: diff
+    definition:
+      ja: 二つの版（または保存前と保存後）を比べたときの違い。
+      en: What differs when you compare two versions, or before and after saving.
+  index:
+    term:
+      ja: index（インデックス）
+      en: index
+    definition:
+      ja: 外部Gitで、次のコミットに入れる内容を置いておく領域。Plus Editorの「コミット」でファイルを選ぶ操作とは別のものです。
+      en: In external Git, the area that holds what goes into the next commit. It isn't the same as choosing files under "Commit" in Plus Editor.
+  push:
+    term:
+      ja: push（プッシュ）
+      en: push
+    definition:
+      ja: 自分の端末のコミットをGitHubなどの共有先へ送る操作。
+      en: Sending the commits on your device to a remote such as GitHub.
+  shared-destination:
+    term:
+      ja: 共有先
+      en: remote (shared place)
+    definition:
+      ja: 自分の端末の外にあって、仲間とコミットをやりとりする場所。GitHubのリポジトリがその例です。
+      en: A place outside your device where you exchange commits with others. A repository on GitHub is an example.
+  local-git:
+    term:
+      ja: ローカル Git（画面）
+      en: Local Git (screen)
+    definition:
+      ja: Plus EditorでGitを操作する画面。「ファイルの保存」「コミット」「PRを作成」「マージ」を切り替えて使います。
+      en: The screen in Plus Editor for working with Git. You switch between saving files, committing, creating a PR and merging.
+  status-list:
+    term:
+      ja: 状態一覧
+      en: status list
+    definition:
+      ja: 変更されたファイルの名前と、追加・変更・削除などの種類を並べたもの。どこが変わったかの中身は差分で見ます。
+      en: A list of the names of the changed files, and whether each was added, changed or deleted. To see what changed inside them, look at the diff.
+  head:
+    term:
+      ja: HEAD（ヘッド）
+      en: HEAD
+    definition:
+      ja: 今作業している位置を示す目印。普段は今のブランチを指し、その先のコミットが比較の元になります。
+      en: A marker for the place you're working at now. It usually points to the current branch, and the commit at its tip is what your changes are compared with.
+  stage:
+    term:
+      ja: ステージ（Git）
+      en: stage (Git)
+    definition:
+      ja: 外部Gitで、次のコミットに入れる内容をindexに準備すること。Scratchの「ステージ（実行画面）」とは別の意味です。
+      en: In external Git, preparing what goes into the next commit in the index. It isn't the Stage in Scratch, where your project runs.
+  commit-message:
+    term:
+      ja: コミットメッセージ
+      en: commit message
+    definition:
+      ja: コミットに付ける説明文。何を、なぜ変えたかを、後で履歴を読む人に伝えます。
+      en: The text you add to a commit. It tells whoever reads the history later what you changed, and why.
+  project-source:
+    term:
+      ja: project.source.json
+      en: project.source.json
+    definition:
+      ja: 作品フォルダの中で、作品のコードや設定を記録しているファイル。画像や音は別のファイルです。
+      en: The file in a project folder that records the project's code and settings. Pictures and sounds are in other files.
+  commit-id:
+    term:
+      ja: コミットID
+      en: commit ID
+    definition:
+      ja: コミットを区別する目印の文字列。同じメッセージのコミットでも区別できます。
+      en: A string that identifies a commit. It tells commits apart even when they have the same message.
+  parent:
+    term:
+      ja: 親コミット
+      en: parent commit
+    definition:
+      ja: あるコミットの元になった直前のコミット。マージコミットは親を二つ持ちます。
+      en: The commit just before, which a commit is based on. A merge commit has two parents.
+  revert:
+    term:
+      ja: revert（リバート）
+      en: revert
+    definition:
+      ja: 指定したコミットの変更を打ち消す新しいコミットを作る外部Gitの方法。版全体を戻す復元とは違います。
+      en: A way in external Git to make a new commit that cancels the changes of one commit. It isn't the same as a restore, which brings back a whole version.
+  branch:
+    term:
+      ja: ブランチ
+      en: branch
+    definition:
+      ja: 記録の流れに付けた名前で、コミットを指します。今の版を残したまま、別の流れで試作できます。
+      en: A name for a line of records. It points to a commit. You can keep the current version and try things out on another line.
+  merge:
+    term:
+      ja: マージ
+      en: merge
+    definition:
+      ja: 別のブランチの変更を、今のブランチに取り込むこと。
+      en: Taking the changes on another branch into the current branch.
+  common-ancestor:
+    term:
+      ja: 共通祖先
+      en: common ancestor
+    definition:
+      ja: 二つのブランチが分かれる前の、両方の出発点になったコミット。
+      en: The commit that both branches started from, before they split.
+  fast-forward:
+    term:
+      ja: 早送り（Fast-forward）
+      en: fast-forward
+    definition:
+      ja: 取り込み先のブランチが進んでいないとき、新しいコミットを作らずに目印を先へ進めるだけで済むマージ。
+      en: A merge that only moves the marker ahead without making a new commit, because the branch that takes in the changes hasn't moved on.
+  merge-commit:
+    term:
+      ja: マージコミット
+      en: merge commit
+    definition:
+      ja: 複数のコミットを親に持ち、作業の流れを統合した結果を記録するコミット。
+      en: A commit with more than one parent, which records the result of bringing lines of work together.
+  squash:
+    term:
+      ja: スカッシュ
+      en: squash
+    definition:
+      ja: 複数のコミットの変更をまとめて、一つの新しいコミットにする方法。
+      en: A way to put the changes from several commits together into one new commit.
+  commit-graph:
+    term:
+      ja: コミットグラフ
+      en: commit graph
+    definition:
+      ja: コミットのつながりを線で描いた図。ブランチの分かれ方やマージの形が分かります。
+      en: A drawing that shows how commits are connected with lines. You can see how branches split and what a merge looks like.
+  conflict:
+    term:
+      ja: 競合（conflict）
+      en: conflict
+    definition:
+      ja: 二つの変更が同じところを別々に変えていて、Gitがどちらを採るか決められない状態。人が相談して解消します。
+      en: When two changes edit the same place in different ways and Git can't decide which one to take. People talk it over and resolve it.

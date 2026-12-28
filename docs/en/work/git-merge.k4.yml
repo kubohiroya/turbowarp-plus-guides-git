@@ -1,0 +1,406 @@
+# Git: Bring two futures together
+# Generated from the Japanese source story/lessons/git-merge.k4.yml and story/locales/en/git-merge.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: "Git: Bring two futures together"
+  summary: Explain the direction and the result of a merge from the commit graph.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Try it
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: "I want both improvements in one project: the gap between the stars, and the notes on the backdrop. It's like wanting both the cake and the pudding."
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: Let's bring the changes of the two branches from Unit 8 into one. This is called a merge.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: So I can keep both, instead of overwriting one of the projects?
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text: Yes. First, decide that main takes in the changes. Then merge the changes of experiment into it.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-0
+        text:
+          - "B, where both branches start, is called the "
+          - span:
+              text: common ancestor
+              style: keyword
+          - . Git looks at what changed on each branch since B.
+        figure:
+          asset: figure_git_merge
+          alt: A fast-forward only moves the main marker ahead from B to D. If main has moved to E, too, it makes a new commit M that has both E and D as parents.
+          caption: A fast-forward, and a new merge commit
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: feature-1
+        text: Does a merge always make a new commit?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-2
+        text: If main is still at B, it's enough to move the main marker ahead to D. This is a fast-forward.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: merge-diverged
+        text: What if main has moved to E, too?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: merge-two-parents
+        text: If the changes work together, Git can make a new merge commit M with E and D as its parents. Always check that both changes are in it.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: merge-squash
+        text: Is there another way, too?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: merge-squash-answer
+        text: A squash puts the changes together into one new commit. We'll look at the difference in Unit 14.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: I think I can tell a fast-forward from a merge of two branches by looking at the history!
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        point:
+          block: key
+        text: The gap used in the code for the G key, and the notes written in another file. Let's put the two together. We'll try two ways, both in the practice ZIP.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: terminal
+        text: From here, we use external Git. The screen where you type commands is called a terminal. If it's your first time, open the practice folder with your teacher.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-0
+        text: First, run git log --graph --all --oneline in 09-fast-forward. It shows a commit graph, which uses lines to show how the versions connect. Check that main is at B and experiment is at D.
+        figure:
+          asset: result_merge_practice_0
+          alt: "The output of the command git log. D: gap 50, B: 6 stars, gap 60 and A: 5 stars, gap 60 are in one line. main is at B, and experiment is at D."
+          caption: "Before the merge: main is at B, and experiment is at D, one ahead"
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-1
+        text: On main, run git merge --ff-only experiment. Check that main and experiment point to the same D.
+        figure:
+          asset: result_merge_practice_1
+          alt: The output of git merge --ff-only experiment says Fast-forward. In the history that follows, the row for D has both names, main and experiment.
+          caption: "After the fast-forward: main and experiment point to the same D"
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: other-folder
+        text: Next, look at the same graph in another folder, 09-merge. main has moved from B to E, too, so this time it can't just move ahead to D.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-2
+        text: On main in 09-merge, run git merge experiment. In the history, check the two parents of the new merge commit M.
+        figure:
+          asset: result_merge_practice_2
+          alt: "The history after git merge experiment. The merge commit is at the top. From it, two lines go to D: gap 50 and E: Notes on the backdrop idea, and they meet at B."
+          caption: "After the merge: two lines come out of the merge commit at the top"
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: merge-check
+        point: tutorial.notes
+        text: Follow the lines from M in the graph. When you've reached both D and E, check what's in the project.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-3
+        point:
+          block: call
+          input: gap
+        text: "Let's check that both are there: the project with 6 stars and a gap of 50, and the new notes file, background-note.txt."
+        figure:
+          asset: result_merge_practice_3
+          alt: git show --stat checks the changes that came from the two parents. The project file project.source.json and background-note.txt are listed.
+          caption: "The result of the merge: both the project with a gap of 50 and the notes file are there"
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-4
+        text: You'll learn how to propose changes on GitHub and have them taken in, in Units 13 and 14. Practice local merges with external Git.
+        waitFor: advance
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: question
+        text: |-
+          If you merge in the opposite direction, which branch moves ahead?
+          Think of your answer, then go on.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: explanation
+        text: The current branch, the one that takes in the changes, moves ahead. The branch the changes come from doesn't always end up at the same version.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: caution-0
+        text: Even if Git can combine two changes by itself, the result might not work the way you meant.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: caution-1
+        text: Learn to tell apart the commit graphs of a fast-forward, a merge with two parents, and a squash.
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: takeaway
+        text: |-
+          What to check at the end: main points to D or to the merge M.
+          I'll record the parts I couldn't do as not done.
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_merge_practice_3:
+    kind: image
+    file: figures/results/merge-practice-3.svg
+    delivery: embedded
+  result_merge_practice_2:
+    kind: image
+    file: figures/results/merge-practice-2.svg
+    delivery: embedded
+  result_merge_practice_1:
+    kind: image
+    file: figures/results/merge-practice-1.svg
+    delivery: embedded
+  result_merge_practice_0:
+    kind: image
+    file: figures/results/merge-practice-0.svg
+    delivery: embedded
+  figure_git_merge:
+    kind: image
+    file: figures/merge.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

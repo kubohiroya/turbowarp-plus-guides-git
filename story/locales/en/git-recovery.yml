@@ -1,0 +1,131 @@
+# 「Git：間違えたらどうしよう？ 安全な復元」の会話と図の英訳。ja は story/lessons の原文と一致しなければならず、違えばビルドが止まります。
+strings:
+  - ja: Git：間違えたらどうしよう？ 安全な復元
+    en: 'Git: What if I make a mistake? Restore safely'
+  - ja: 変更の状態を調べ、履歴を消さずに適切な回復操作を選べます。
+    en: Check the state of your changes, and choose the right way to recover without deleting the history.
+figures:
+  figures/recovery.svg:
+    - ja: 消さずに、新しい記録を足して直す
+      en: Fix it by adding a new record, not by deleting
+    - ja: 版を復元：Bの内容に戻す
+      en: 'Restore: back to the content of B'
+    - ja: Bと同じ内容
+      en: Same content as B
+    - ja: 変更を打ち消す：revert C
+      en: 'Undo a change: revert C'
+    - ja: Cの変更だけ逆
+      en: Reverses only C
+    - ja: どちらもA・B・Cの記録は残る
+      en: Either way, the records A, B and C stay
+lines:
+  want:
+    ja: 第6単元で昔の版を復元できたね。今度は試しに星を7個にしたけど、まだ記録していない。どの「戻す」操作でも同じなのかな？
+    en: We restored an old version in Unit 6. This time I changed the stars to 7 as a test, but I haven't recorded it yet. Is every way of "going back" the same?
+  clarify:
+    ja: どこまで記録したかによって戻し方が違うよ。まず今の変更が未保存なのか、保存済みなのか、コミット済みなのかを調べよう。
+    en: How you go back depends on how far you've recorded. First, find out whether the change is unsaved, saved or committed.
+  answer:
+    ja: 未保存なら取り消し、記録済みなら昔の版を選ぶということ？
+    en: So if it's unsaved, I undo it, and if it's recorded, I choose an old version?
+  capability:
+    ja: そう。まだ保存していない編集は通常の取り消しで戻せることがある。保存済みなら差分を読んで、直したい内容を編集して保存しよう。
+    en: Yes. You can sometimes take back edits you haven't saved with the normal undo. If you've saved them, read the diff, edit what you want to fix, and save again.
+  feature-0:
+    ja: コミットする対象を選び間違えただけなら選択を外す。作品のファイルを削除することとは違うよ。
+    en: If you only chose the wrong thing to commit, clear its check mark. That's not the same as deleting the project's file.
+  feature-1:
+    ja: 昔の版に戻すことと、ひとつの変更だけを打ち消すことは違うの？
+    en: Is going back to an old version different from undoing just one change?
+  feature-2:
+    ja: 昔の版の復元はその作品の内容を新しいコミットに記録する操作。昔の履歴は消さないよ。
+    en: Restoring an old version records the content of that project in a new commit. It doesn't delete the old history.
+  revert-definition:
+    ja: 外部Gitにはrevert（リバート）という、指定したコミットの変更を打ち消す新しいコミットを作る方法もあるよ。元の版全体を復元するのとは違うんだ。
+    en:
+      - 'External Git also has '
+      - span:
+          text: revert
+          style: keyword
+      - ', which makes a new commit that '
+      - span:
+          text: undoes the changes of the commit you name
+          style: keyword
+      - . That's not the same as restoring the whole old version.
+    figure:
+      alt:
+        ja: 版の復元は、Bと同じ内容の新しいコミットRを足す。revertは、Cの変更だけを逆にした新しいコミットVを足す。どちらもA、B、Cの記録は残る。
+        en: Restoring a version adds a new commit R with the same content as B. Revert adds a new commit V that reverses only the change in C. Either way, the records of A, B and C stay.
+      caption:
+        ja: 消さずに、新しい記録を足して直す
+        en: Fix it by adding a new record, not by deleting
+  revert-warning:
+    ja: 変更の打ち消しが他の変更とぶつかることもあるから、いきなり共有先では試さないよ。
+    en: Undoing a change can clash with other changes, so I won't try it straight away on the remote.
+  how:
+    ja: どの段階の変更を戻すのか、予想してから操作しよう。あわてて全部戻して、朝ごはんまで戻っちゃったら困るし。
+    en: Let's predict which stage of the change we're taking back before we do anything. If I panic and take everything back, I might end up at breakfast.
+  prepare:
+    ja: 前の復元結果は使わないよ。練習ZIPの07-recoveryを別タブで開こう。A→B→Cまで記録した、練習専用のコピーだよ。
+    en: We won't use the result of the last restore. Open 07-recovery from the practice ZIP in another tab. It's a copy just for practice, with A→B→C recorded.
+  practice-0:
+    ja: 今は左の個数が6だね。練習コピーで7に変え、保存する前に「元に戻す」で6に戻してみよう。
+    en: The count on the left is 6 now. In the practice copy, change it to 7, and use Undo to put it back to 6 before you save.
+  saved-seven:
+    ja: もう一度7にして、今度は保存しよう。差分を見てから6に直して保存し直すよ。変更が残ったら新しいコピーでやり直そう。
+    en: Change it to 7 again, and this time save it. Look at the diff, then change it to 6 and save again. If a change is left over, start again with a new copy.
+  practice-1:
+    ja: コミット対象を選び間違えたらチェックだけ外そう。別作業があれば別のコピーに保管して、復元を進めない。
+    en: If I chose the wrong thing to commit, I just clear the check mark. If there's other work, I keep it in another copy and don't go on with the restore.
+  choose-b:
+    ja: ここからは記録済みの変更だね。「Git 履歴」でBを探そう。今回は個数は6のまま、間隔だけを60に戻すよ。
+    en: From here, it's about a recorded change. Find B in "Git history". This time the count stays at 6, and only the gap goes back to 60.
+  practice-2:
+    ja: 最新Cの状態で履歴のBの操作メニューから「この版に戻す…」を選ぶ。変更対象を読み、一度キャンセルしてCのままか確かめよう。
+    en: With the latest C open, choose "Restore This Version…" from the menu of B in the history. Read what will change, cancel once, and check that you're still at C.
+    figure:
+      alt:
+        ja: B の行の「⋯」から出たメニュー。「この版に戻す…」が赤い枠で囲まれている。
+        en: The menu opened from the "⋯" in the row for B. "Restore This Version…" is in a red frame.
+      caption:
+        ja: B の「⋯」から「この版に戻す…」を選ぶ
+        en: Choose "Restore This Version…" from the "⋯" of B
+  practice-3:
+    ja: 保存されていない編集や未コミットの変更がないことを確かめ、復元を確定する。必要に応じて再読込し、Gキーのコードが6個・60になったことを実行して確認しよう。
+    en: Make sure there are no unsaved edits or uncommitted changes, then confirm the restore. Reload if you need to, run the code for the G key, and check that it now has 6 stars and a gap of 60.
+    figure:
+      alt:
+        ja: 上は戻す前で「星を並べる 6 50」。下は復元した後で「星を並べる 6 60」。
+        en: 'On top, before going back: "line up stars 6 50". Below, after restoring: "line up stars 6 60".'
+      caption:
+        ja: 復元を確定した後：間隔が50から60に戻る
+        en: 'After confirming the restore: the gap goes from 50 back to 60'
+  practice-4:
+    ja: 履歴を開いてCが残り、その後に新しいRができたかを見る。共有先へは自動で送られないよ。
+    en: Open the history and see whether C is still there, with a new R after it. Nothing is sent to the remote by itself.
+    figure:
+      alt:
+        ja: '履歴に、上から復元のコミット、C: 星6個・間隔50、B、A が並ぶ。'
+        en: 'In the history, from the top, are the restoring commit, C: 6 stars, gap 50, B and A.'
+      caption:
+        ja: C は消えず、その上に新しいコミット R が増える
+        en: C doesn't disappear, and a new commit R is added on top of it
+  question:
+    ja: '共有済みの変更を間違えたら、履歴を強制的に消した方がいい？
+
+      答えを考えてから次へ進もう。'
+    en: 'You made a mistake in a change you''ve already shared. Should you force the history to be deleted?
+
+      Think of your answer, then go on.'
+  explanation:
+    ja: いいえ。他の人にも影響する。変更を修正するコミットやrevertを検討して相談する。
+    en: No. It affects other people, too. Think about a commit that fixes the change, or a revert, and talk it over.
+  caution-0:
+    ja: 未保存・未コミットの別作業があるなら中止して保護しよう。復元もrevertも、過去の履歴そのものを消す操作ではないよ。
+    en: If you have other work that's unsaved or uncommitted, stop and protect it. Neither restoring nor reverting deletes the past history itself.
+  caution-1:
+    ja: 過去を見たい、内容を戻したい、ひとつの変更を打ち消したい、をそれぞれ説明しよう。
+    en: 'Explain each of these: wanting to look at the past, wanting to get content back, and wanting to undo one change.'
+  takeaway:
+    ja: Cの後にR=6個・60ができ、過去の履歴が残る。再読込・動作まで確認できなければ未実施と記録するね。
+    en: After C there's R, with 6 stars and a gap of 60, and the past history stays. If I couldn't check it all the way to reloading and running, I'll record it as not done.

@@ -1,0 +1,523 @@
+{
+  "version": 1,
+  "id": "git-merge",
+  "sprite": "assets/merge.sprite3",
+  "isolateBroadcasts": true,
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Git: Bring two futures together",
+  "summary": "Explain the direction and the result of a merge from the commit graph.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I want both improvements in one project: the gap between the stars, and the notes on the backdrop. It's like wanting both the cake and the pudding.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Let's bring the changes of the two branches from Unit 8 into one. This is called a merge.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "So I can keep both, instead of overwriting one of the projects?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "Yes. First, decide that main takes in the changes. Then merge the changes of experiment into it.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-0",
+          "actor": "pura",
+          "text": "B, where both branches start, is called the common ancestor. Git looks at what changed on each branch since B.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-1",
+          "actor": "moko",
+          "text": "Does a merge always make a new commit?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-2",
+          "actor": "pura",
+          "text": "If main is still at B, it's enough to move the main marker ahead to D. This is a fast-forward.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "merge-diverged",
+          "actor": "moko",
+          "text": "What if main has moved to E, too?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "merge-two-parents",
+          "actor": "pura",
+          "text": "If the changes work together, Git can make a new merge commit M with E and D as its parents. Always check that both changes are in it.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "merge-squash",
+          "actor": "moko",
+          "text": "Is there another way, too?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "merge-squash-answer",
+          "actor": "pura",
+          "text": "A squash puts the changes together into one new commit. We'll look at the difference in Unit 14.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "I think I can tell a fast-forward from a merge of two branches by looking at the history!",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "The gap used in the code for the G key, and the notes written in another file. Let's put the two together. We'll try two ways, both in the practice ZIP.",
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Practice ZIP, and which folder goes with which unit (in Japanese)",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-git/practice-guide.html"
+            },
+            {
+              "label": "Detailed steps and checks for this unit",
+              "url": "local.html#chapter-09"
+            },
+            {
+              "label": "Feature guide: 12. Merge",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/github/index.en.html#merge"
+            }
+          ]
+        },
+        {
+          "id": "terminal",
+          "actor": "pura",
+          "text": "From here, we use external Git. The screen where you type commands is called a terminal. If it's your first time, open the practice folder with your teacher.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-0",
+          "actor": "pura",
+          "text": "First, run git log --graph --all --oneline in 09-fast-forward. It shows a commit graph, which uses lines to show how the versions connect. Check that main is at B and experiment is at D.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-1",
+          "actor": "moko",
+          "text": "On main, run git merge --ff-only experiment. Check that main and experiment point to the same D.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "other-folder",
+          "actor": "pura",
+          "text": "Next, look at the same graph in another folder, 09-merge. main has moved from B to E, too, so this time it can't just move ahead to D.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-2",
+          "actor": "pura",
+          "text": "On main in 09-merge, run git merge experiment. In the history, check the two parents of the new merge commit M.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "merge-check",
+          "actor": "pura",
+          "text": "Follow the lines from M in the graph. When you've reached both D and E, check what's in the project.",
+          "point": "tutorial.notes",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-3",
+          "actor": "moko",
+          "text": "Let's check that both are there: the project with 6 stars and a gap of 50, and the new notes file, background-note.txt.",
+          "point": {
+            "block": "call",
+            "input": "gap"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-4",
+          "actor": "pura",
+          "text": "You'll learn how to propose changes on GitHub and have them taken in, in Units 13 and 14. Practice local merges with external Git.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "question",
+          "actor": "pura",
+          "text": "If you merge in the opposite direction, which branch moves ahead?\nThink of your answer, then go on.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "explanation",
+          "actor": "pura",
+          "text": "The current branch, the one that takes in the changes, moves ahead. The branch the changes come from doesn't always end up at the same version.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution-0",
+          "actor": "pura",
+          "text": "Even if Git can combine two changes by itself, the result might not work the way you meant.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution-1",
+          "actor": "moko",
+          "text": "Learn to tell apart the commit graphs of a fast-forward, a merge with two parents, and a squash.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "takeaway",
+          "actor": "moko",
+          "text": "What to check at the end: main points to D or to the merge M.\nI'll record the parts I couldn't do as not done.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps and checks for this unit",
+              "url": "local.html#chapter-09"
+            },
+            {
+              "label": "Feature guide: 12. Merge",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/github/index.en.html#merge"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "simulator": "../history-lab.html#merge",
+  "diagrams": [
+    {
+      "category": "What Git does",
+      "title": "Combine changes",
+      "description": "A merge takes changes made on another branch into the branch you choose.",
+      "src": "assets/git-merge.gif",
+      "captions": [
+        "Split the work from the same version",
+        "Edit the notes and the gap separately",
+        "You get version M, with both"
+      ]
+    },
+    {
+      "category": "Git and GitHub words",
+      "title": "Kinds of merges",
+      "description": "Learn how a fast-forward, a merge with two parents and a squash differ.",
+      "src": "assets/git-merge-kinds.gif",
+      "captions": [
+        "A fast-forward moves the marker",
+        "A merge commit has two parents",
+        "A squash makes it one"
+      ]
+    },
+    {
+      "category": "Plus Editor features",
+      "title": "Check before and after a merge",
+      "description": "Check which branch takes in the changes and which one they come from. After merging, run the project to check the result.",
+      "src": "assets/git-inspect.gif",
+      "captions": [
+        "E adds notes, gap 60",
+        "D has 6 stars, gap 50",
+        "M has notes, 6 stars, gap 50"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Which one takes in the changes?",
+      "description": "Check that the branch that takes in the changes moves ahead.",
+      "src": "assets/git-merge-direction.gif",
+      "captions": [
+        "main and experiment",
+        "Merge into main",
+        "main moves ahead"
+      ]
+    }
+  ]
+}

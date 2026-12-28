@@ -9,3 +9,6 @@ await buildTalkLessons(async () => {
     const {buildGitRally} = await import('./build-git-rally.ts');
     await buildGitRally();
 });
+// 英語版は、できた日本語版から作る。
+const {buildLocales} = await import('./locales.mjs');
+await buildLocales();

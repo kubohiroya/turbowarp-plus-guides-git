@@ -2,8 +2,10 @@
 (() => {
     const {tasks,start,label,mergePlan,tip,dirty,achieved}=gitWorkshop;
     const $=id=>document.getElementById(id);
-    const name=i=>i===0?'main':'試作'+i;
-    const summary=n=>'星'+n.stars+'個・間隔'+n.space;
+    const name=i=>i===0?'main':`試作${i}`;
+    // 保存する記録の種類（kind）は言語によらず同じ値。画面に出す名前だけをここで決める。
+    const kinds={開始:'開始',変更:'変更',統合:'統合',復元:'復元'};
+    const summary=n=>`星${n.stars}個・間隔${n.space}`;
     let timeline,timer,question,correct,showAfter;
     const {Timeline,questions,example,describe}=gitPractice;
     function drawTimeline() {
@@ -13,7 +15,7 @@
         $('play').disabled=$('seek').disabled=!steps.length;
         $('seek').max=steps.length;
         $('seek').value=position;
-        $('position').textContent=position+' / '+steps.length+' 手';
+        $('position').textContent=`${position} / ${steps.length} 手`;
         $('action-label').textContent=describe(s,steps[position-1]);
         $('future').hidden=position===steps.length||Boolean(timer);
         $('play').textContent=timer?'Ⅱ 一時停止':steps.length&&position===steps.length?'▶ 最初から再生':'▶ 再生';
@@ -110,7 +112,7 @@
     };
     let mode, s, other, pending;
     const fields={stars:'星の数',space:'間隔'};
-    for (let n=2;n<=10;n++) $('stars').add(new Option(n+'個',n));
+    for (let n=2;n<=10;n++) $('stars').add(new Option(`${n}個`,n));
     for (let n=30;n<=70;n+=10) $('space').add(new Option(n,n));
     const notice=(message,error=false)=>{
         $('notice').textContent=message;
@@ -153,7 +155,7 @@
             b.setAttribute('aria-pressed',String(i===s.selected));
             const caption=document.createElement('span');
             caption.className='caption';
-            caption.textContent=i===tip(s)?'HEAD':node.kind;
+            caption.textContent=i===tip(s)?'HEAD':kinds[node.kind];
             b.append(caption);
             if (refs.length) {
                 const tag=document.createElement('span');
@@ -179,9 +181,9 @@
         const refs=s.refs.flatMap((id,i)=>id===s.selected?[name(i)]:[]);
         $('comparison').textContent=[
             node.parents.length?'親の記録 '+node.parents.map(label).join(' と '):'最初の記録',
-            node.from!==undefined?label(node.from)+' から復元':'',
+            node.from!==undefined?`${label(node.from)} から復元`:'',
             refs.length?'枝の先端 '+refs.join('、'):'',
-            ...Object.keys(fields).filter(k=>s.draft[k]!==node[k]).map(k=>fields[k]+'が手元と違います')
+            ...Object.keys(fields).filter(k=>s.draft[k]!==node[k]).map(k=>`${fields[k]}が手元と違います`)
         ].filter(Boolean).join(' ／ ');
     }
     function preview() {
@@ -197,7 +199,7 @@
         $('discard').disabled=!dirty(s);
         const base=s.nodes[tip(s)];
         $('changes').textContent=dirty(s)?Object.keys(fields).filter(k=>base[k]!==s.draft[k])
-            .map(k=>fields[k]+'　'+base[k]+' → '+s.draft[k]).join(' ／ '):'記録 '+label(tip(s))+' と同じです。';
+            .map(k=>fields[k]+'　'+base[k]+' → '+s.draft[k]).join(' ／ '):`記録 ${label(tip(s))} と同じです。`;
     }
     function render(added) {
         if(mode!=='predict')drawTimeline();
@@ -211,7 +213,7 @@
         $('op-branch').replaceChildren();
         $('other').replaceChildren();
         s.refs.forEach((id,i)=>{
-            const text=name(i)+'（'+label(id)+'）';
+            const text=`${name(i)}（${label(id)}）`;
             $('op-branch').add(new Option(text,i));
             if (i!==s.branch) $('other').add(new Option(text,i));
         });
@@ -226,7 +228,7 @@
         preview();
     }
     function direction(){
-        $('direction').textContent=other<0?'記録を選んで新しい枝を作れます。':name(other)+' の変更を '+name(s.branch)+' に取り込みます。';
+        $('direction').textContent=other<0?'記録を選んで新しい枝を作れます。':`${name(other)} の変更を ${name(s.branch)} に取り込みます。`;
     }
     function load(){
         pause();
@@ -281,7 +283,7 @@
         const plan=mergePlan(s,other);
         if (dirty(s)||!plan.conflicts?.length) return act('merge',{other});
         pending=plan.conflicts;
-        $('base').textContent='共通の記録 '+label(plan.base)+' は'+summary(s.nodes[plan.base])+'。残す値を選ぼう。';
+        $('base').textContent=`共通の記録 ${label(plan.base)} は${summary(s.nodes[plan.base])}。残す値を選ぼう。`;
         $('conflict-fields').replaceChildren();
         for (const k of pending) {
             const field=document.createElement('fieldset');
@@ -294,7 +296,7 @@
                 radio.name=k;
                 radio.value=value;
                 radio.required=true;
-                choice.append(radio,' '+name(branch)+' の '+value);
+                choice.append(radio,` ${name(branch)} の ${value}`);
                 field.append(choice);
             }
             $('conflict-fields').append(field);

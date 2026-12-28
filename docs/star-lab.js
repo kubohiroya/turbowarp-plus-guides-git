@@ -29,7 +29,7 @@ function show(...rows) {
             svg.append(star);
         }
         const value = document.createElement('span');
-        value.textContent = count + '個・間隔' + gap;
+        value.textContent = `${count}個・間隔${gap}`;
         line.append(title, svg, value);
         $('board').append(line);
     }
@@ -60,7 +60,7 @@ function ask(question, choices, focus = true) {
 
 function progress() {
     const count = stages.filter(key => gitLearning.get(practiceUnit(key)).sim).length;
-    $('progress').textContent = '第2〜7単元の模擬練習　' + count + ' / ' + stages.length + ' 完了';
+    $('progress').textContent = `第2〜7単元の模擬練習　${count} / ${stages.length} 完了`;
 }
 
 function done(summary, reason) {
@@ -72,7 +72,7 @@ function done(summary, reason) {
     link.className = 'next';
     const n = practiceUnit(stage);
     link.href = gitUnits[n].exercise;
-    link.textContent = '第'+(n+1)+'単元へ進む →';
+    link.textContent = `第${n+1}単元へ進む →`;
     const quiz = document.createElement('a');
     quiz.href = 'progress.html#lesson-'+n;
     quiz.textContent = '確認問題を解く';
@@ -144,7 +144,7 @@ function historyLab(focus) {
         const [id,title,values]=entries[i];
         visited.add(id);
         show(['閲覧中 '+id,values],['現在 C',C]);
-        codePanel(id+'　'+title+'\n星の数を '+values[0]+' にする\n間隔を '+values[1]+' にする');
+        codePanel(`${id}　${title}\n星の数を ${values[0]} にする\n間隔を ${values[1]} にする`);
         const links=entries.map(([key,reason],j)=>[(visited.has(key)?'✓ ':'')+key+'　'+reason,()=>inspect(j)]);
         ask('昨日のBと今日のCを順に開いて、どの命令が変わったか報告しよう。',[
             ...links, ['星の数が変わった','AからBで変わったのが個数。BとCの個数も読もう。'],
@@ -355,7 +355,7 @@ async function compareFiles() {
         const [[count, gap], [now, spacing]] = await Promise.all(files.map(readProject));
         if (request !== comparison) return;
         if(count===6 && gap===50 && now===6 && spacing===60)gitLearning.files(7);
-        const report = '元は' + count + '個・間隔' + gap + '、コピーは' + now + '個・間隔' + spacing + '。';
+        const report = `元は${count}個・間隔${gap}、コピーは${now}個・間隔${spacing}。`;
         $('result').textContent = report + (count !== 6 || gap !== 50 ?
             '元のファイルには、変更していない07-recoveryのCを選びましょう。' :
             now !== 6 ? '個数も変わっています。Bを選んだか確かめよう。' :

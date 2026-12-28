@@ -1,0 +1,523 @@
+{
+  "version": 1,
+  "id": "git-snapshot",
+  "sprite": "assets/snapshot.sprite3",
+  "isolateBroadcasts": true,
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Git: How are saving and committing different?",
+  "summary": "Tell apart unsaved edits, saved files, commits and sharing.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I changed the number of stars from 5 to 6 and saved. So Git's history has the 6 now, too, right?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Saving updates the original file. \"Save a copy\" makes another file. Neither one adds to Git's history.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "What? Then how are saving and committing different?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "Saving writes the project you're editing to a file. Committing records what you saved in Git's history as a new version.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-0",
+          "actor": "pura",
+          "text": "The project as it is now, saved in files, is called the working tree. Edits you haven't saved in the editor yet aren't in the working tree either.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-1",
+          "actor": "moko",
+          "text": "Does a commit record only the parts I changed?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-2",
+          "actor": "pura",
+          "text": "A commit stands for the whole state of the project you're recording at that moment. What's different from the version before is the diff. We'll try reading one in the next unit.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "what-index",
+          "actor": "moko",
+          "text": "Before I commit, can I choose which files to record?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "index-definition",
+          "actor": "pura",
+          "text": "Yes, you can. In external Git, the area that holds what goes into the next commit is called the index.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "selection-distinction",
+          "actor": "pura",
+          "text": "In \"Local Git\" in Plus Editor, you choose the files to record under \"Commit\". We'll try how to choose in Unit 4.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "If I keep the version with 5 and then make one with 6, I can look at both. They line up by number of stars, like a photo album.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Open the practice folder you made in Unit 1. If you start partway, open 03-start from the practice ZIP in another tab. It has 5 stars and a gap of 60, with no commits yet.",
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Practice ZIP, and which folder goes with which unit (in Japanese)",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-git/practice-guide.html"
+            },
+            {
+              "label": "Detailed steps and checks for this unit",
+              "url": "local.html#chapter-02"
+            },
+            {
+              "label": "Feature guide: 11.3 Check changes and history in Local Git",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/git/index.en.html#local-git"
+            }
+          ]
+        },
+        {
+          "id": "practice-0",
+          "actor": "pura",
+          "text": "Run the code for the G key, check that the count is 5 and the gap is 60, then stop it and save.",
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "record-a",
+          "actor": "pura",
+          "text": "Under \"Commit\" in \"Local Git\", choose the project's files. Write \"A: 5 stars, gap 60\" and record it.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "find-a",
+          "actor": "moko",
+          "text": "There's one entry, A, in \"Git history\". Now I can go back to when there were 5 stars.",
+          "point": "drawer.gitHistory",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-1",
+          "actor": "moko",
+          "text": "The number on the left of the example is the count. In the practice project, change 5 to 6, and look next to the project name before you save.",
+          "point": {
+            "block": "call",
+            "input": "count"
+          },
+          "placement": {
+            "pura": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-2",
+          "actor": "pura",
+          "text": "Under \"Save files\", look at the unsaved differences, then save. After saving, check whether commit A still has 5.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "before-b",
+          "actor": "moko",
+          "text": "The project has 6, and A in the history has 5. Even after saving, there's still only one entry in the history!",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-3",
+          "actor": "moko",
+          "text": "Under \"Commit\", choose the project file you changed and record it as B: 6 stars, gap 60. A and B should line up in the history.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-4",
+          "actor": "pura",
+          "text": "Run the code for the G key and check that there are 6. You haven't sent anything to GitHub yet. The records so far are only on your device.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "push-definition",
+          "actor": "pura",
+          "text": "Sending commits to a place like GitHub is called a push. We'll cover the steps for sharing in Unit 12.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "question",
+          "actor": "pura",
+          "text": "You commit 6 stars, then change it to 7 and only save. How many stars does the latest commit have?\nThink of your answer, then go on.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "explanation",
+          "actor": "pura",
+          "text": "The commit has 6, and the saved project now has 7. The version in the history doesn't change until you add a record.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution-0",
+          "actor": "pura",
+          "text": "The values of variables and the positions while it runs can be saved, too. Tell the score apart from the maximum set in the code, and check with the list and diff under \"Commit\".",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution-1",
+          "actor": "moko",
+          "text": "Try the change to 7 in another copy, or check the diff and change it back to 6.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "takeaway",
+          "actor": "moko",
+          "text": "A has 5, and B has 6. I can tell saving from recording now. I'll record the parts I couldn't really do as not done.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps and checks for this unit",
+              "url": "local.html#chapter-02"
+            },
+            {
+              "label": "Feature guide: 11.3 Check changes and history in Local Git",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/git/index.en.html#local-git"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "simulator": "../star-lab.html#save",
+  "diagrams": [
+    {
+      "category": "What Git does",
+      "title": "Keep it in the history",
+      "description": "Keep the state of your project, and why you changed it, in the history as a commit.",
+      "src": "assets/git-record.gif",
+      "captions": [
+        "A is the version with 5 stars",
+        "Change the count to 6 and save",
+        "Record a new version, B"
+      ]
+    },
+    {
+      "category": "Git and GitHub words",
+      "title": "Repositories and commits",
+      "description": "A repository is where the history is kept. One circle in the picture is one commit, a record of the project.",
+      "src": "assets/git-repo.gif",
+      "captions": [
+        "Prepare a repository",
+        "Record the first version, A",
+        "B follows A, the one before"
+      ]
+    },
+    {
+      "category": "Plus Editor features",
+      "title": "Save files",
+      "description": "In the Git panel, you save the project and commit what you saved as separate steps.",
+      "src": "assets/git-save.gif",
+      "captions": [
+        "Edit a number in a block",
+        "Write the change to the file",
+        "Record it with \"Commit\""
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Is it shared once I save?",
+      "description": "Saving alone doesn't get it to your friends. Commit it on your device, then send it to GitHub.",
+      "src": "assets/git-alone.gif",
+      "captions": [
+        "A saved file is only with you",
+        "A commit is still only with you",
+        "A push shares it at last"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+# 「Git：二つの未来を一つにしよう」の会話と図の英訳。ja は story/lessons の原文と一致しなければならず、違えばビルドが止まります。
+strings:
+  - ja: Git：二つの未来を一つにしよう
+    en: 'Git: Bring two futures together'
+  - ja: マージの向きと統合の結果をコミットグラフから説明できます。
+    en: Explain the direction and the result of a merge from the commit graph.
+figures:
+  figures/merge.svg:
+    - ja: 早送りと、新しい統合コミット
+      en: A fast-forward, and a new merge commit
+    - ja: 早送り：mainがBのまま
+      en: 'Fast-forward: main is still at B'
+    - ja: 目印を進めるだけ
+      en: Just move the marker
+    - ja: 統合：mainもEへ進んでいる
+      en: 'Merge: main has moved to E, too'
+    - ja: 親が二つのM
+      en: M has two parents
+lines:
+  want:
+    ja: 星の間隔と背景の説明、両方の改良を一つの作品にしたい。ケーキとプリン、どっちも食べたいのと同じだね。
+    en: 'I want both improvements in one project: the gap between the stars, and the notes on the backdrop. It''s like wanting both the cake and the pudding.'
+  clarify:
+    ja: 第8単元で作った二つの枝の変更を、一つに取り込もう。これをマージ（merge）と呼ぶよ。
+    en: Let's bring the changes of the two branches from Unit 8 into one. This is called a merge.
+  answer:
+    ja: どちらかの作品を上書きするのではなく、両方を生かせるの？
+    en: So I can keep both, instead of overwriting one of the projects?
+  capability:
+    ja: そう。まず取り込み先をmainに決め、そこへexperimentの変更をマージしよう。
+    en: Yes. First, decide that main takes in the changes. Then merge the changes of experiment into it.
+  feature-0:
+    ja: 両方の枝の出発点Bを共通祖先と呼ぶよ。GitはBからそれぞれ何が変わったか調べる。
+    en:
+      - 'B, where both branches start, is called the '
+      - span:
+          text: common ancestor
+          style: keyword
+      - . Git looks at what changed on each branch since B.
+    figure:
+      alt:
+        ja: 早送りではmainの目印をBからDへ進めるだけ。mainもEへ進んでいる場合は、EとDの二つを親に持つ新しいコミットMを作る。
+        en: A fast-forward only moves the main marker ahead from B to D. If main has moved to E, too, it makes a new commit M that has both E and D as parents.
+      caption:
+        ja: 早送りと、新しい統合コミット
+        en: A fast-forward, and a new merge commit
+  feature-1:
+    ja: マージすると必ず新しいコミットが作られるの？
+    en: Does a merge always make a new commit?
+  feature-2:
+    ja: mainがBのままなら、mainの目印をDまで進めるだけで済む。これがFast-forward（早送り）だよ。
+    en: If main is still at B, it's enough to move the main marker ahead to D. This is a fast-forward.
+  merge-diverged:
+    ja: mainもEへ進んでいたら？
+    en: What if main has moved to E, too?
+  merge-two-parents:
+    ja: 変更が両立するなら、EとDを親に持つ新しいマージコミットMを作れるよ。両方の変更が入るかは必ず確認しよう。
+    en: If the changes work together, Git can make a new merge commit M with E and D as its parents. Always check that both changes are in it.
+  merge-squash:
+    ja: 別の方法もあるの？
+    en: Is there another way, too?
+  merge-squash-answer:
+    ja: スカッシュ（squash）は変更をまとめて一つの新しいコミットにする方法。第14単元で違いを確かめよう。
+    en: A squash puts the changes together into one new commit. We'll look at the difference in Unit 14.
+  how:
+    ja: 早送りと二つの枝の統合は、履歴を見れば見分けられそう！
+    en: I think I can tell a fast-forward from a merge of two branches by looking at the history!
+  prepare:
+    ja: Gキーのコードで使う間隔と、別のファイルに書いた説明。二つを合わせてみよう。練習ZIPの中で、二通りを試すよ。
+    en: The gap used in the code for the G key, and the notes written in another file. Let's put the two together. We'll try two ways, both in the practice ZIP.
+  terminal:
+    ja: ここからは外部Gitを使うよ。命令を入力する画面を「端末」と呼ぶよ。初めてなら先生と練習フォルダを開こう。
+    en: From here, we use external Git. The screen where you type commands is called a terminal. If it's your first time, open the practice folder with your teacher.
+  practice-0:
+    ja: まず09-fast-forwardで git log --graph --all --oneline を実行。版のつながりを線で示すコミットグラフでmainがB、experimentがDか見よう。
+    en: First, run git log --graph --all --oneline in 09-fast-forward. It shows a commit graph, which uses lines to show how the versions connect. Check that main is at B and experiment is at D.
+    figure:
+      alt:
+        ja: 'コマンド git log の出力。D: 間隔50、B: 星6個・間隔60、A: 星5個・間隔60 が一列に並び、main は B、experiment は D にある。'
+        en: 'The output of the command git log. D: gap 50, B: 6 stars, gap 60 and A: 5 stars, gap 60 are in one line. main is at B, and experiment is at D.'
+      caption:
+        ja: マージの前：main は B、experiment は一つ先の D
+        en: 'Before the merge: main is at B, and experiment is at D, one ahead'
+  practice-1:
+    ja: mainで git merge --ff-only experiment。mainとexperimentが同じDを指すか確認。
+    en: On main, run git merge --ff-only experiment. Check that main and experiment point to the same D.
+    figure:
+      alt:
+        ja: git merge --ff-only experiment の出力に Fast-forward と出ている。続く履歴では、D の行に main と experiment の両方の名前がある。
+        en: The output of git merge --ff-only experiment says Fast-forward. In the history that follows, the row for D has both names, main and experiment.
+      caption:
+        ja: 早送りの後：main と experiment が同じ D を指す
+        en: 'After the fast-forward: main and experiment point to the same D'
+  other-folder:
+    ja: 次は別の09-mergeで同じ図を見よう。mainもBからEへ進んでいるので、今度はそのままDへ進めないよ。
+    en: Next, look at the same graph in another folder, 09-merge. main has moved from B to E, too, so this time it can't just move ahead to D.
+  practice-2:
+    ja: 09-mergeのmainで git merge experiment。新しい統合コミットMの二つの親を履歴で確認。
+    en: On main in 09-merge, run git merge experiment. In the history, check the two parents of the new merge commit M.
+    figure:
+      alt:
+        ja: 'git merge experiment の後の履歴。いちばん上に統合コミットがあり、そこから D: 間隔50 と E: 背景案の説明 の二本に分かれ、B で合流する。'
+        en: 'The history after git merge experiment. The merge commit is at the top. From it, two lines go to D: gap 50 and E: Notes on the backdrop idea, and they meet at B.'
+      caption:
+        ja: 統合の後：いちばん上の統合コミットから、二本の線が出ている
+        en: 'After the merge: two lines come out of the merge commit at the top'
+  merge-check:
+    ja: 図のMから線をたどろう。DとEの二つに着いたら、次は作品の中身を確かめよう。
+    en: Follow the lines from M in the graph. When you've reached both D and E, check what's in the project.
+  practice-3:
+    ja: 6個・50の作品と、新しい説明ファイル background-note.txt が両方残ったことを確認しよう。
+    en: 'Let''s check that both are there: the project with 6 stars and a gap of 50, and the new notes file, background-note.txt.'
+    figure:
+      alt:
+        ja: git show --stat で、二つの親から来た変更を確かめている。作品のファイル project.source.json と background-note.txt が並んでいる。
+        en: git show --stat checks the changes that came from the two parents. The project file project.source.json and background-note.txt are listed.
+      caption:
+        ja: 統合した結果：間隔50の作品と、説明ファイルの両方がある
+        en: 'The result of the merge: both the project with a gap of 50 and the notes file are there'
+  practice-4:
+    ja: GitHubで変更を提案して取り込む方法は第13・14単元で学ぶよ。ローカルマージは外部Gitで練習しよう。
+    en: You'll learn how to propose changes on GitHub and have them taken in, in Units 13 and 14. Practice local merges with external Git.
+  question:
+    ja: 'マージする向きを逆にするとどちらのブランチが進む？
+
+      答えを考えてから次へ進もう。'
+    en: 'If you merge in the opposite direction, which branch moves ahead?
+
+      Think of your answer, then go on.'
+  explanation:
+    ja: 取り込み先としている現在のブランチが進む。取り込み元が自動で同じ版になるとは限らない。
+    en: The current branch, the one that takes in the changes, moves ahead. The branch the changes come from doesn't always end up at the same version.
+  caution-0:
+    ja: Gitが自動で合わせられても、二つの変更を合わせたあと意図どおり動くとは限らない。
+    en: Even if Git can combine two changes by itself, the result might not work the way you meant.
+  caution-1:
+    ja: 早送り、二つの親を持つマージ、スカッシュのコミットグラフを見分けよう。
+    en: Learn to tell apart the commit graphs of a fast-forward, a merge with two parents, and a squash.
+  takeaway:
+    ja: '終了時に確かめること：mainがDまたは統合Mを指す。
+
+      操作できなかった部分は未実施として記録するね。'
+    en: 'What to check at the end: main points to D or to the merge M.
+
+      I''ll record the parts I couldn''t do as not done.'

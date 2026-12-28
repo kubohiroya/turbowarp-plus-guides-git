@@ -1,0 +1,183 @@
+{
+  "version": 1,
+  "course": "git",
+  "app": {
+    "version": "4.0.136",
+    "baseSha256": "3eddf152b12519666bfb397d64b93551f81e5bdb7a8ca470cc959eb11f2408e0",
+    "runtimeSha256": "9eed1bbdeda5504243829b08aa932336416d3eb2fc852860861db048aa551017",
+    "runtimeUrl": "https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-kamishibai-app@4.0.136/dist/builder/generated/dsl4-playback-runtime-extension.js",
+    "requiredCapability": "direct-story-start-v1"
+  },
+  "artifacts": [
+    {
+      "filename": "git-repository-4.0.sb3",
+      "bytes": 100686,
+      "sha256": "1405173624049019ff3ba744094dce705903223042031384f5a3954136a2dfcd",
+      "source": "docs/en/work/git-repository.k4.yml",
+      "sourceSha256": "2684100702722f7f0c1133fd42e7d2251c2f4d29c3519fd63e558e7b072a8c95",
+      "sections": 4,
+      "speeches": 43,
+      "targets": [
+        "Stage",
+        "Lesson: What is Git? Start a history of your project",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "git-snapshot-4.0.sb3",
+      "bytes": 103886,
+      "sha256": "10d8a748ed69fa28a98a965842b8fc05e655875fdff19eb12f36351268a922e2",
+      "source": "docs/en/work/git-snapshot.k4.yml",
+      "sourceSha256": "86d3bec47ed2aae6dac5de638086ff00764a86d7e88afde36aba8d4e839bd4e6",
+      "sections": 4,
+      "speeches": 26,
+      "targets": [
+        "Stage",
+        "Lesson: How are saving and committing different?",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "git-diff-4.0.sb3",
+      "bytes": 111382,
+      "sha256": "be766c46499e0e1bfb875b6eea7a46aff9f0a7d544929bfe245d8cfd654f1e37",
+      "source": "docs/en/work/git-diff.k4.yml",
+      "sourceSha256": "58782838d167feb7bea2bcaab72896896cf388e66282dac9ddd63e3790593938",
+      "sections": 4,
+      "speeches": 25,
+      "targets": [
+        "Stage",
+        "Lesson: What changed?",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "git-stage-4.0.sb3",
+      "bytes": 101879,
+      "sha256": "6488123fc8173ebe8bfa15c7260cb2697ed71b0f534d698fc613b092851b5e12",
+      "source": "docs/en/work/git-stage.k4.yml",
+      "sourceSha256": "3551bedc69b85c20fa96ba95481fa9e01b67c09be5f1623e5b2a3935e9e7f8d6",
+      "sections": 4,
+      "speeches": 25,
+      "targets": [
+        "Stage",
+        "Lesson: Leave records that mean something",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "git-history-4.0.sb3",
+      "bytes": 93465,
+      "sha256": "0a9e6d8e4e0754f1b1a03fbba5d243a655e86c5f469ada5ac3aab7590a0f88e2",
+      "source": "docs/en/work/git-history.k4.yml",
+      "sourceSha256": "7fa6b098cf8596198ff03e59ee9956387b5a950a697bcf048e623c2a02f4b866",
+      "sections": 4,
+      "speeches": 24,
+      "targets": [
+        "Stage",
+        "Lesson: Read yesterday's code",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "git-history-intro-4.0.sb3",
+      "bytes": 109758,
+      "sha256": "b19b84dcc40a8c246c007da2e191d9cc9e5465cc3ce50daf14b3808b8b6cc362",
+      "source": "docs/en/work/git-history-intro.k4.yml",
+      "sourceSha256": "958bc1fbfc53b620f9c3b79d58bd12a30539be4a10a3162e12269d9b4a843538",
+      "sections": 4,
+      "speeches": 23,
+      "targets": [
+        "Stage",
+        "Lesson: Run yesterday's project and get it back",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "git-recovery-4.0.sb3",
+      "bytes": 111928,
+      "sha256": "c024b46832d1c8933033df6459ac34dbde68556a06fe68d6bc7964daaa3d5dad",
+      "source": "docs/en/work/git-recovery.k4.yml",
+      "sourceSha256": "0f65d535f254fb8afcaf195aebd6558aebab68fafad74655cb90dbf42542df15",
+      "sections": 4,
+      "speeches": 23,
+      "targets": [
+        "Stage",
+        "Lesson: What if I make a mistake? Restore safely",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "git-branch-4.0.sb3",
+      "bytes": 98048,
+      "sha256": "1d108e25eff5a3aac91704cb94f23de763eab43918521edc6f0d7437cffddcf5",
+      "source": "docs/en/work/git-branch.k4.yml",
+      "sourceSha256": "a0061d35791af9d90b15761b69d71d11c2a45f28f0d41d73b107933be3f34933",
+      "sections": 4,
+      "speeches": 29,
+      "targets": [
+        "Stage",
+        "Lesson: Branch out your project's future",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "git-merge-4.0.sb3",
+      "bytes": 92343,
+      "sha256": "7a08562d60f1e46afe6b982eb5f2cce4110e4ecb41fea68c9470487812e53f45",
+      "source": "docs/en/work/git-merge.k4.yml",
+      "sourceSha256": "08cd972d8dab6c9ed26af5bd04266756d54d40742c9e370e2a0f8935d300479c",
+      "sections": 4,
+      "speeches": 26,
+      "targets": [
+        "Stage",
+        "Lesson: Bring two futures together",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    },
+    {
+      "filename": "git-conflict-4.0.sb3",
+      "bytes": 91862,
+      "sha256": "83e3f4dbb03f5f7cf0f0b3b26ccca8f75429ed7638175fbe9d2162d96ca42586",
+      "source": "docs/en/work/git-conflict.k4.yml",
+      "sourceSha256": "3d09f640e40c0be72996b08047b1edcd70e754605b1f8d04a39e8e9d644704a0",
+      "sections": 4,
+      "speeches": 25,
+      "targets": [
+        "Stage",
+        "Lesson: Two changes clashed!",
+        "Pura",
+        "Moko",
+        "Heading"
+      ],
+      "operationWaits": 0
+    }
+  ]
+}

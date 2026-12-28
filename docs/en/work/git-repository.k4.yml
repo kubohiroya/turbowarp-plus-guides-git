@@ -1,0 +1,505 @@
+# Git: What is Git? Start a history of your project
+# Generated from the Japanese source story/lessons/git-repository.k4.yml and story/locales/en/git-repository.yml.
+kamishibai: "4.0"
+stage:
+  width: 480
+  height: 360
+  mode: short
+  fit: contain
+presentation:
+  layout: chat
+  history: true
+  chatTitle: Pura and Moko
+  speakers:
+    Pura:
+      name: Pura
+      side: left
+    Moko:
+      name: Moko
+      side: right
+inlineStyles:
+  keyword:
+    color: "#1d4ed8"
+    fontWeight: bold
+  important:
+    fontWeight: bold
+variables:
+  title: "Git: What is Git? Start a history of your project"
+  summary: Understand what Git does, and get ready to manage a history by saving the practice SB3 to a project folder with Git enabled.
+  motivation_title: Motivation
+  feature_title: What it does
+  practice_title: Try it
+  more_title: More
+scenes:
+  motivation:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    1 
+                  - variable: motivation_title
+    - Moko.say:
+        styles:
+          - moko
+        anchor: want
+        text: I changed the stars to 6, and now I want to show yesterday's version with 5, too. I'm getting more and more files like final_final.sb3! Next it'll be "the_real_final_this_is_it.sb3".
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: clarify
+        text: That's when a tool called Git comes in handy!
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: answer
+        text: What's Git? Is it different from making a new project file?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-definition
+        text: Git is a tool that records the changes to your project, so you can compare it with an earlier state or get that state back. This is called version control.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: two-days
+        text: On Monday there are 5 stars, and on Tuesday there are 6. To keep how it was on Monday, you record it while there are still 5.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: git-local
+        text: You can use Git on your own device alone. GitHub is a service where you can share the records with others. A place outside your device where you exchange records is called a remote.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: history-definition
+        text: Each state recorded with Git is called a "version", and those records in order are called the "history".
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: sb3-definition
+        text: An SB3 is a file that packs a project's code and assets into one, so you can carry it around. The history itself isn't in it.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: commit-definition
+        text: Recording a saved project in the history is called "committing", and the recorded version is called a "commit". We'll really record one in the next unit.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: git-why
+        text: I see! First, I want to make a place to manage the history of my own project.
+        waitFor: advance
+    - goto: feature
+  feature:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    2 
+                  - variable: feature_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: capability
+        text:
+          - "That place is called a "
+          - span:
+              text: repository
+              style: keyword
+          - ". It manages not only the project's files but also the "
+          - span:
+              text: records of the changes
+              style: keyword
+          - .
+        figure:
+          asset: figure_git_repository
+          alt: "Start managing the history: the project folder holds the code and assets, what Git manages has no commits yet, and both are kept on your own device"
+          caption: Start managing the history
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-0
+        text: In Plus Editor, when you save to a project folder, the code and the assets, such as pictures and sounds, become separate files.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: what-init
+        text: If I put it in a folder, does recording start by itself?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: init-definition
+        text: You need to prepare it first. That's called initializing. Git keeps the history in a managed area called .git. Just initializing doesn't record a version of your project yet.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: feature-1
+        text: Can't I make a repository without a GitHub account?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: feature-2
+        text: You can make one on your own device alone. That's called a local repository. We'll try sharing on GitHub in a later unit.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: how
+        text: I see. First I make a place to record things just for me.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: simulator-0
+        text: Before you save a project for the first time, open the simulator from "Practice ↗" near the conversation. You can try it in another tab.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: simulator-1
+        text: If I press "Save" in the practice, does my project change, too?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: simulator-2
+        text: No, it doesn't. The simulator is a tool that acts out on the screen what happens when you press a button. In "Explanation", look at the picture under "Practice" to see where things are kept.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: simulator-3
+        text: Choose "Save a Copy of the Project…". After saving, you can choose which project to open.
+        figure:
+          asset: result_repository_practice_1
+          alt: A window after saving, where you choose whether to open the original project or the saved copy
+          caption: Practice how to choose, then do the real save in Plus Editor
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: simulator-4
+        text: I chose "Open the saved copy". Can I open that copy again tomorrow?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: simulator-5
+        text: The copy you made in the practice is only on the screen. What stays is the mark that you finished the practice. To keep your own project, come back to this tab and save it in Plus Editor.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: simulator-6
+        text: So Git that I use only on my own device is real Git, too. After the practice, I'll get ready to make a real history.
+        waitFor: advance
+    - goto: practice
+  practice:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    3 
+                  - variable: practice_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: guide-toggle
+        point: tutorial.toggle
+        text: Turn on "guide" and arrows appear on this lesson's screen. When you move to another tab, look for the same place there.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: sample-count
+        point:
+          block: call
+          input: count
+        text: Look at "line up stars" in the lesson. The number on the left is how many stars there are. Today we start from these 5.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: prepare
+        text: Open "Star Collecting practice SB3" from the practice guide in another tab. Keep the tab where you read the lesson apart from the tab where you save your project.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: which-tab
+        text: So the one I save is Star Collecting. The story of Pura and Moko stays here.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-0
+        point: editor.fileMenu
+        text: Choose "File" → "Save a Copy of the Project…", pick "Project folder in this browser (Git enabled)", and press "Save in This Browser…".
+        figure:
+          asset: result_repository_practice_0
+          alt: The window for saving a copy of the project. "Project folder in this browser (Git enabled)" is chosen as the place to save, in a red frame.
+          caption: 'Saving a copy: save to the folder marked "Git enabled"'
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-1
+        text: It says "Which project would you like to continue editing?"
+        figure:
+          asset: result_repository_practice_1
+          alt: A window where you choose which project to keep working on. Next to "Keep editing the original", "Open the saved copy" is in a red frame.
+          caption: 'After saving the copy: choose "Open the saved copy"'
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: open-copy
+        text: Choose "Open the saved copy". From now on we practice in the copy that can use Git. The original project stays as it is.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-2
+        text: In the copy, open "Local Git" → "Git history". There are no commits yet, so if the list is empty, you're ready! We'll use this copy next time, too.
+        figure:
+          asset: result_repository_practice_2
+          alt: '"Git history" is chosen in the drawer on the left. The current branch is main, and there is nothing in the list of commits.'
+          caption: 'The "Git history" view: there are no commits yet, so the list is empty'
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: main-definition
+        text: I also see the name main. What is it?
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: main-explain
+        text: main is the name given to the first line of records. Your first commit starts the history there. We'll learn how to split the line in Unit 8.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: practice-3
+        text: A commit keeps a name and email as its author, to show who recorded it. If a window asks for them, use a made-up practice name and practice@example.invalid. You'll need them when you really commit.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: practice-4
+        text: The author name recorded in Git is separate from your GitHub login name. We'll make the first commit in the next unit.
+        waitFor: advance
+    - goto: more
+  more:
+    - stage: board
+    - Pura.show:
+        skin: PuraExplain
+        x: -85
+        y: -95
+        scale: 22
+    - Moko.show:
+        skin: MokoThink
+        x: 85
+        y: -95
+        scale: 22
+    - Heading.show:
+        skin: Heading
+        x: 0
+        y: 146
+        scale: 100
+    - Heading.setText:
+        style: heading
+        text:
+          interpolate:
+            join:
+              - variable: title
+              - join:
+                  - |-
+                    
+                    4 
+                  - variable: more_title
+    - Pura.say:
+        styles:
+          - pura
+        anchor: question
+        text: |-
+          Once you've initialized an empty repository, has your project already been committed?
+          Think of your answer, then go on.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: explanation
+        text: No. You're only ready to start managing the history. Next, you choose what you've saved and commit it.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: caution-0
+        text: The public web version of Plus Editor can do different things from the web version connected to GitHub and the desktop version. If you can't do the practical part, record it as not done.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: external-git-definition
+        text: In this course, using Git outside Plus Editor, for example by typing commands, is called "external Git".
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
+        anchor: fallback
+        text: If you can't make a folder, you can also initialize 02-uninitialized from the practice ZIP with external Git, together with your teacher.
+        waitFor: advance
+    - Moko.say:
+        styles:
+          - moko
+        anchor: caution-1
+        text: From the status shown, let's tell a project that already has a history from one that hasn't been initialized.
+        waitFor: advance
+    - Moko.setSkin: MokoCelebrate
+    - Moko.say:
+        styles:
+          - moko
+        anchor: takeaway
+        text: We're ready to manage the history. There are no commits yet. Next, let's leave the first record in this practice project!
+        waitFor: advance
+bubbleStyles:
+  pura:
+    fillColor: "#cfe2ff"
+  moko:
+    fillColor: "#d3f1c8"
+textStyles:
+  heading:
+    background: "#343c78"
+    color: "#ffffff"
+    size: 115
+    align: center
+assets:
+  result_repository_practice_1:
+    kind: image
+    file: figures/results/repository-practice-1.svg
+    delivery: embedded
+  result_repository_practice_2:
+    kind: image
+    file: figures/results/repository-practice-2.svg
+    delivery: embedded
+  result_repository_practice_0:
+    kind: image
+    file: figures/results/repository-practice-0.svg
+    delivery: embedded
+  figure_git_repository:
+    kind: image
+    file: figures/repository.svg
+    delivery: embedded
+    loading: eager
+    retention: story
+  PuraExplain:
+    kind: costume
+    target: Pura
+    name: PuraExplain
+  MokoThink:
+    kind: costume
+    target: Moko
+    name: MokoThink
+  MokoCelebrate:
+    kind: costume
+    target: Moko
+    name: MokoCelebrate
+  board:
+    kind: backdrop
+    name: board
+  Heading:
+    kind: costume
+    target: Heading
+    name: Heading
+actors:
+  Pura: PuraExplain
+  Moko: MokoThink
+  Heading: Heading
+cover:
+  backdrop: board
+controls:
+  keymaps:
+    tutorial:
+      ArrowLeft: history.previousAction
+      ArrowRight: navigation.nextAction
+      ArrowUp: history.previousScene
+      ArrowDown: navigation.nextScene

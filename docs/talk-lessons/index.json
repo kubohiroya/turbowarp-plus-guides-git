@@ -15,7 +15,7 @@
       "end": "Git有効の練習作品フォルダ、main、コミットなし。",
       "title": "Git：Gitって何？ 作品の履歴を作ろう",
       "summary": "Gitの役割を理解し、練習SB3をGit有効の作品フォルダに保存して履歴管理を始める準備をします。",
-      "project": "../work/git-repository-4.0.sb3?v=3a183483f4668c7e",
+      "project": "../work/git-repository-4.0.sb3?v=62a858060e69ea42",
       "script": "../work/git-repository.k4.yml"
     },
     {
@@ -75,7 +75,7 @@
       "end": "HEADと作業ツリーを変えずにB/Cを比較。",
       "title": "Git：昨日のコードを読んでみよう",
       "summary": "履歴から変更の理由を調べ、現在の作品を変えずに過去版を開けます。",
-      "project": "../work/git-history-4.0.sb3?v=196bc19b500068b9",
+      "project": "../work/git-history-4.0.sb3?v=e2928a5552e13952",
       "script": "../work/git-history.k4.yml"
     },
     {
@@ -90,7 +90,7 @@
       "end": "Cの後にR=5/60を作成、A・B・Cを保持。",
       "title": "Git：昨日の作品を実行して取り戻そう",
       "summary": "過去の作品を実行し、今の作品を残しながら以前の内容を復元できます。",
-      "project": "../work/git-history-intro-4.0.sb3?v=b84e0cd5509b2dcf",
+      "project": "../work/git-history-intro-4.0.sb3?v=ea8a02b5a2476a37",
       "script": "../work/git-history-intro.k4.yml"
     },
     {

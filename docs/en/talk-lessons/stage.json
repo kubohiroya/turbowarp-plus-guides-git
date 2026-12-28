@@ -1,0 +1,516 @@
+{
+  "version": 1,
+  "id": "git-stage",
+  "sprite": "assets/stage.sprite3",
+  "isolateBroadcasts": true,
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Git: Leave records that mean something",
+  "summary": "Choose the changes you need, and make a record you can explain and check as one purpose.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I've been told not to put homework and snacks in the same bag... I have work that changes the gap between the stars, and work that makes a backdrop idea I'm not using yet. Can I commit it all together?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "It helps to split the records by purpose, so that you can see later why you made each change.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "But how do I decide which changes to put in a commit?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "You can choose which files to commit. Make a set you can explain as one purpose, and that you can check by running it.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-0",
+          "actor": "pura",
+          "text": "For example, a record that adjusts the gap between the stars and a record that tries out another backdrop can be split. That doesn't mean the smaller, the better.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-1",
+          "actor": "moko",
+          "text": "So is it always OK to choose only the code?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-2",
+          "actor": "pura",
+          "text": "Put in the assets the project needs to work, too, such as a new picture or sound that the code uses. What matters is reading the diff of what really goes in.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "what-stage",
+          "actor": "moko",
+          "text": "What is staging in Git?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "stage-definition",
+          "actor": "pura",
+          "text": "In external Git, preparing what goes into the next commit in the index is called staging. The check marks for what to record in Plus Editor are choices on the screen. Checking a box alone doesn't change the index.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "A backdrop idea I'm not using can stay on my device without being recorded this time.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "The mark you drew on the backdrop in the last unit was part of the project. This time we use a backdrop idea that is a separate file.",
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Practice ZIP, and which folder goes with which unit (in Japanese)",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-git/practice-guide.html"
+            },
+            {
+              "label": "Detailed steps and checks for this unit",
+              "url": "local.html#chapter-04"
+            },
+            {
+              "label": "Feature guide: 11.3 Check changes and history in Local Git",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/git/index.en.html#local-git"
+            },
+            {
+              "label": "Feature guide: 12. Commit your changes",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/github/index.en.html#commit"
+            }
+          ]
+        },
+        {
+          "id": "practice-0",
+          "actor": "pura",
+          "text": "Open 05-select from the practice ZIP afresh. It has code with the gap changed to 50, and a backdrop idea that the project doesn't use yet.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "which-change",
+          "actor": "moko",
+          "text": "This number on the right is the gap. In the practice folder, I want to record only the change I made here.",
+          "point": {
+            "block": "call",
+            "input": "gap"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-1",
+          "actor": "moko",
+          "text": "Under \"Commit\", choose the code change of the \"Lesson: Star Collecting\" sprite. The matching project file is project.source.json.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "skip-draft",
+          "actor": "pura",
+          "text": "Don't check background-draft.svg, the backdrop idea. But be careful not to leave out assets the project uses.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-2",
+          "actor": "pura",
+          "text": "Check whether other assets the project needs have changed, too, and look at the files you chose and the diff. What's checked now isn't necessarily the index itself.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-3",
+          "actor": "moko",
+          "text": "Type the message \"Change the gap to 50 so the stars don't overlap\", and commit.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "commit-message",
+          "actor": "moko",
+          "text": "So this message explains the change to people who read the history later.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "check-c",
+          "actor": "pura",
+          "text": "Find that message in the history. We'll call this record C.",
+          "point": "drawer.gitHistory",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-4",
+          "actor": "pura",
+          "text": "Check that the new C has 6 stars and a gap of 50, and that the backdrop idea isn't recorded. Start the next unit from a clean practice copy, with the backdrop idea kept somewhere else.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "question",
+          "actor": "pura",
+          "text": "If a record only says \"Changed it\", what would you be missing later?\nThink of your answer, then go on.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "explanation",
+          "actor": "pura",
+          "text": "What you changed, and why. For example, write \"Change the gap to 50 so the stars don't overlap\" and add how you checked it.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution-0",
+          "actor": "pura",
+          "text": "Choosing by file might not be able to separate changes mixed in the same file. Don't force it. Sort them out as separate work, then record.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution-1",
+          "actor": "moko",
+          "text": "Split changes with different purposes into two commits, and think of a message for each.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "takeaway",
+          "actor": "moko",
+          "text": "Only the change to the gap goes into C, and the unused backdrop idea stays on my device. If I couldn't really do it, I'll record it as not done.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps and checks for this unit",
+              "url": "local.html#chapter-04"
+            },
+            {
+              "label": "Feature guide: 11.3 Check changes and history in Local Git",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/git/index.en.html#local-git"
+            },
+            {
+              "label": "Feature guide: 12. Commit your changes",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/github/index.en.html#commit"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "simulator": "../star-lab.html#commit",
+  "diagrams": [
+    {
+      "category": "What Git does",
+      "title": "Choose what to record",
+      "description": "Choose only the changes this work needs, and put them in one commit.",
+      "src": "assets/git-stage.gif",
+      "captions": [
+        "Editing the code and the backdrop",
+        "Choose only the code",
+        "The backdrop change stays with you"
+      ]
+    },
+    {
+      "category": "Git and GitHub words",
+      "title": "Staging and committing",
+      "description": "The stage is where you prepare what goes into the next version. A commit keeps it in the history.",
+      "src": "assets/git-index.gif",
+      "captions": [
+        "The change is still in progress",
+        "Prepare the content on the stage",
+        "Record what you prepared"
+      ]
+    },
+    {
+      "category": "Plus Editor features",
+      "title": "What to commit",
+      "description": "Check the code and the assets it needs in the list of changes, then choose what to record.",
+      "src": "assets/git-select.gif",
+      "captions": [
+        "Open the list of changes",
+        "Choose only the code",
+        "Record 1 item, leave the backdrop idea"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Is unfinished work recorded, too?",
+      "description": "Changes you didn't put on the stage stay with you, so you can go on working.",
+      "src": "assets/git-omit.gif",
+      "captions": [
+        "The backdrop is half drawn",
+        "Record without the backdrop",
+        "You can keep editing the backdrop"
+      ]
+    }
+  ]
+}

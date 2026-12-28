@@ -50,9 +50,9 @@ window.gitPractice = (() => {
     const verbs={edit:'手元を編集',commit:'コミット',switch:'枝を切り替え',fork:'枝を作成',
         discard:'変更を取り消し',merge:'統合',restore:'過去の内容を復元'};
     function describe(s,step) {
-        const branch=s.branch?'試作'+s.branch:'main';
-        return [step?verbs[step.op]:'開始状態',branch+'（'+label(tip(s))+'）',
-            '星'+s.draft.stars+'個・間隔'+s.draft.space].join('　');
+        const branch=s.branch?`試作${s.branch}`:'main';
+        return [step?verbs[step.op]:'開始状態',`${branch}（${label(tip(s))}）`,
+            `星${s.draft.stars}個・間隔${s.draft.space}`].join('　');
     }
     class Timeline {
         constructor(s,stored) {

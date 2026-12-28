@@ -1,0 +1,118 @@
+# 「操作した後」の図を作るときに使う、Plus Editor の画面の言葉と、図の見出しの英訳。画面の言葉は英語のエディターの表示どおりに書きます。
+strings:
+  - ja: 練習-
+    en: Practice-
+  - ja: 作業中のブランチは
+    en: You are working on
+  - ja: Git 履歴
+    en: Git history
+  - ja: ブラウザーに保存したフォルダを開く…
+    en: Open Folder Saved in This Browser…
+  - ja: 開く
+    en: Open
+  - ja: この作品は機能拡張を使います
+    en: This project wants to run extensions
+  - ja: ローカル Git
+    en: Local Git
+  - ja: コミット
+    en: Commit
+  - ja: コミットの実行
+    en: Run commit
+  - ja: キーが押されたとき
+    en: key pressed
+  - ja: ファイルの保存
+    en: Save files
+  - ja: コミットするファイルの選択
+    en: Select files to commit
+  - ja: ファイル
+    en: File
+  - ja: プロジェクトのコピーを保存
+    en: Save a Copy of the Project
+  - ja: ブラウザー内のプロジェクトフォルダ（Git 有効化）
+    en: Project folder in this browser (Git enabled)
+  - ja: Git 有効化
+    en: Git enabled
+  - ja: 保存先
+    en: Save to
+  - ja: ブラウザー内に保存…
+    en: Save in This Browser…
+  - ja: プロジェクトのコピーを保存しました
+    en: Project copy saved
+  - ja: 保存したコピーを開く
+    en: Open the saved copy
+  - ja: 左上の作品名
+    en: The project name at the top left
+  - ja: 直したブロック
+    en: The block that was changed
+  - ja: main (現在)
+    en: main (current)
+  - ja: experiment (現在)
+    en: experiment (current)
+  - ja: 未保存のファイルを保存
+    en: Save unsaved files
+  - ja: 変更前
+    en: Before
+  - ja: 変更後
+    en: After
+  - ja: 'コード: 1 か所'
+    en: 'Code: 1 change'
+  - ja: コミットに含める
+    en: Include in commit
+  - ja: 未追跡
+    en: Untracked
+  - ja: 'C: 星が重ならないよう間隔を50に変更'
+    en: 'C: Change the gap to 50 so the stars don''t overlap'
+  - ja: 'C: 星が重ならない'
+    en: 'C: Change the gap'
+  - ja: 'B: 星6個'
+    en: 'B: 6 stars'
+  - ja: 選択したファイル 1 件
+    en: 'Files selected: 1'
+  - ja: 間隔を50に変更
+    en: the gap to 50
+  - ja: 履歴
+    en: History
+  - ja: まだコミットしていないファイル
+    en: Files not committed yet
+  - ja: コミットの ID をコピー
+    en: Copy commit ID
+  - ja: この版を開く
+    en: Open This Version
+  - ja: この版に戻す
+    en: Restore This Version
+  - ja: この版に戻す…
+    en: Restore This Version…
+  - ja: キャンセル
+    en: Cancel
+  - ja: 復元してコミット
+    en: Restore and Record
+  - ja: 戻す前（C）
+    en: Before going back (C)
+  - ja: 復元した後
+    en: After restoring
+  - ja: ここからブランチを作る…
+    en: Create branch here…
+  - ja: ブランチを作る
+    en: Create Branch
+  - ja: 新しいブランチの名前
+    en: New branch name
+  - ja: 作ったら切り替える
+    en: Switch to it
+  - ja: ターミナル（外部Git）
+    en: Terminal (Git outside the editor)
+  - ja: 共通の B の個数
+    en: The count in the common version, B
+  - ja: main の個数
+    en: The count on main
+  - ja: experiment の個数
+    en: The count on experiment
+  - ja: 7個に合意して統合
+    en: Merge, agreeing on 7 stars
+  - ja: 説明を追加
+    en: Add a note
+  - ja: 星を並べる
+    en: line up stars
+  - ja: 差分の一覧のキーが押されたとき
+    en: When key pressed
+  - ja: 講座：何が変わったのかな？
+    en: 'Lesson: What changed?'

@@ -1,0 +1,494 @@
+{
+  "version": 1,
+  "id": "git-history",
+  "sprite": "assets/history.sprite3",
+  "isolateBroadcasts": true,
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Git: Read yesterday's code",
+  "summary": "Find out from the history why something changed, and open an earlier version without changing your current project.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I forgot when I changed the gap between the stars to 50. There are lots of records. How do I find it?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "Open the Git history and check the message and diff of each commit.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "If I only look at the records, I don't have to change my current project, right?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "Right. The commits are listed one by one in the history, so you can find out who recorded what.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-0",
+          "actor": "pura",
+          "text": "A commit has an author, a message, and a commit ID that tells versions apart. The ID identifies a commit even when another has the same title.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-1",
+          "actor": "moko",
+          "text": "If the message is only \"Fixed it\", I can't tell what was fixed. I probably have ten commits that just say \"Fixed it\".",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-2",
+          "actor": "pura",
+          "text": "Then read the diff from the parent commit. The parent is the commit just before, the one this record was made from.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "parent-question",
+          "actor": "moko",
+          "text": "A leads to B, and B leads to C, so the parent of C is B.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "parent-answer",
+          "actor": "pura",
+          "text": "That's right. C itself is the state with 6 stars and a gap of 50. The diff between B and C is the change of the gap from 60 to 50.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "If I put together the message, the diff and what happens when I run it, I can explain when something changed, and what.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Open the history up to C, which you made in Unit 4, in a practice copy with no extra work in it. If you start partway, use 06-history from the practice ZIP. A = 5 stars, gap 60. B = 6 stars, gap 60. C = 6 stars, gap 50.",
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Practice ZIP, and which folder goes with which unit (in Japanese)",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-git/practice-guide.html"
+            },
+            {
+              "label": "Detailed steps and checks for this unit",
+              "url": "local.html#chapter-05"
+            },
+            {
+              "label": "Feature guide: 11.3 Check changes and history in Local Git",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/git/index.en.html#local-git"
+            }
+          ]
+        },
+        {
+          "id": "practice-0",
+          "actor": "pura",
+          "text": "Open the Git history and look at the order of A, B and C. The latest version is C.",
+          "point": "drawer.gitHistory",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "read-up",
+          "actor": "moko",
+          "text": "C is at the top of the list, so if I read A, B, C from the bottom, that's the order in time.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-1",
+          "actor": "moko",
+          "text": "Choose B and C, and read the ID, message and author of each.",
+          "placement": {
+            "pura": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "read-count",
+          "actor": "pura",
+          "text": "First, compare only the count on the left. It's 5 in A and 6 in B.",
+          "point": {
+            "block": "call",
+            "input": "count"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-2",
+          "actor": "pura",
+          "text": "Look at the diff from A for B, and from B for C. Which one changes the count, and which one changes the gap?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "read-gap",
+          "actor": "moko",
+          "text": "Next is the gap on the right. It's 60 in B and 50 in C. The stars should be a little closer together.",
+          "point": {
+            "block": "call",
+            "input": "gap"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-3",
+          "actor": "moko",
+          "text": "Use \"Open This Version\" to open B and C in separate players, screens where you run and look at a project without editing it. Run the code for the G key and compare 6 stars with a gap of 60 to 6 stars with a gap of 50.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-4",
+          "actor": "pura",
+          "text": "Close the players, then check that your original project is still C and that the latest commit in the history hasn't changed.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "question",
+          "actor": "pura",
+          "text": "Which one changed the gap: A, B or C? Give two pieces of evidence.\nThink of your answer, then go on.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "explanation",
+          "actor": "pura",
+          "text": "C. The diff from its parent B shows 60 → 50, and when you run C, the result is 50, too.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution-0",
+          "actor": "pura",
+          "text": "Just looking at an old version doesn't add a record. Restoring means recording the old content as a new commit. We'll try it in the next unit.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution-1",
+          "actor": "moko",
+          "text": "In external Git, you can look at the same history with git log --oneline --graph --all and git show.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "takeaway",
+          "actor": "moko",
+          "text": "We compared B and C, but didn't change the current project or the history. If I couldn't do it, I'll record the practical part as not done.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps and checks for this unit",
+              "url": "local.html#chapter-05"
+            },
+            {
+              "label": "Feature guide: 11.3 Check changes and history in Local Git",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/git/index.en.html#local-git"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "simulator": "../star-lab.html#history",
+  "diagrams": [
+    {
+      "category": "What Git does",
+      "title": "Find the reason in the history",
+      "description": "Compare the versions in the history to see when a value changed.",
+      "src": "assets/git-history-0.gif",
+      "captions": [
+        "A: 5 stars, gap 60",
+        "B: 6 stars, gap 60",
+        "C: 6 stars, gap 50"
+      ]
+    },
+    {
+      "category": "Git and GitHub words",
+      "title": "Commit IDs and parents",
+      "description": "Use commit IDs and parents to see how the history connects.",
+      "src": "assets/git-history-1.gif",
+      "captions": [
+        "The ID of A",
+        "The parent of B is A",
+        "The parent of C is B"
+      ]
+    },
+    {
+      "category": "Plus Editor features",
+      "title": "Open an earlier version",
+      "description": "Run an earlier version on another screen, and keep your current project.",
+      "src": "assets/git-history-2.gif",
+      "captions": [
+        "Choose B in the history",
+        "Run B on another screen",
+        "Your work stays at C"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Does looking change the history?",
+      "description": "Just looking at an earlier version doesn't change the current commit.",
+      "src": "assets/git-history-3.gif",
+      "captions": [
+        "Now at C",
+        "Look at the earlier B",
+        "Still at C"
+      ]
+    }
+  ]
+}

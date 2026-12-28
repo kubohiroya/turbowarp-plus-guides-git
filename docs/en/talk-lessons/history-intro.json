@@ -1,0 +1,478 @@
+{
+  "version": 1,
+  "id": "git-history-intro",
+  "sprite": "assets/history-intro.sprite3",
+  "isolateBroadcasts": true,
+  "actors": {
+    "pura": {
+      "name": "Pura",
+      "icon": "assets/pura-explain.svg",
+      "sprite": "assets/pura.sprite3"
+    },
+    "moko": {
+      "name": "Moko",
+      "icon": "assets/moko-think.svg",
+      "sprite": "assets/moko.sprite3"
+    }
+  },
+  "title": "Git: Run yesterday's project and get it back",
+  "summary": "Run an earlier version of your project, and restore its content while keeping the one you have now.",
+  "sections": [
+    {
+      "id": "motivation",
+      "title": "Motivation",
+      "steps": [
+        {
+          "id": "want",
+          "actor": "moko",
+          "text": "I made the history of A, B and C myself. I want to run yesterday's project with 5 stars and get that content back! It would be easy if I had a time machine.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-think.svg",
+            "alt": "Moko thinking about what to do"
+          }
+        },
+        {
+          "id": "clarify",
+          "actor": "pura",
+          "text": "We looked through the history in Unit 5. Now let's run an earlier version, then restore its content as a new record.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "answer",
+          "actor": "moko",
+          "text": "What's the difference between just opening yesterday's version and really going back?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "feature",
+      "title": "What it does",
+      "steps": [
+        {
+          "id": "capability",
+          "actor": "pura",
+          "text": "The history has A, B and C. The project is now at C, with 6 stars and a gap of 50. First, let's look at the old A on another screen.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-0",
+          "actor": "pura",
+          "text": "Opening an earlier version doesn't change C, the current commit. Restoring adds R, a new commit.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-1",
+          "actor": "moko",
+          "text": "A has 5 stars and C has 6. If I open A, does C change to 5, too?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-2",
+          "actor": "pura",
+          "text": "\"Open This Version\" only opens it on another screen, a player, so you can run it and look. Your current project doesn't change.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "feature-restore",
+          "actor": "pura",
+          "text": "\"Restore This Version…\" records, as a new commit, that you went back to the old content. The records of yesterday and today stay, too.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "how",
+          "actor": "moko",
+          "text": "I want to try it myself and check whether it matches what I expect!",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "Try it",
+      "steps": [
+        {
+          "id": "prepare",
+          "actor": "pura",
+          "text": "Look at the numbers under the G key. What's different from the version before? You start from a practice history with A = 5 stars, gap 60, B = 6 stars, gap 60 and C = 6 stars, gap 50. Always copy the project, and keep the conversation apart from what you really do.",
+          "point": {
+            "block": "key"
+          },
+          "placement": {
+            "pura": {
+              "target": "sprite.list",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "sprite.list",
+              "side": "bottom"
+            }
+          },
+          "links": [
+            {
+              "label": "Download the practice ZIP",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-git/en/examples/practice-repositories.zip"
+            },
+            {
+              "label": "Detailed steps and checks for this unit",
+              "url": "local.html#chapter-06"
+            },
+            {
+              "label": "Feature guide: 11.3 Check changes and history in Local Git",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/git/index.en.html#local-git"
+            }
+          ]
+        },
+        {
+          "id": "practice-0",
+          "actor": "pura",
+          "text": "Use the practice history of A, B and C that you made. If you start partway, unzip a fresh 06-history from the practice ZIP and open it. Make sure there are no extra edits left.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "look-only",
+          "actor": "pura",
+          "text": "First, open \"Git history\". If I only want to look inside A, the history doesn't need to grow.",
+          "point": "drawer.gitHistory",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-1",
+          "actor": "moko",
+          "text": "Choose \"Open This Version\" for A, and check with the G key that there are 5 stars with a gap of 60. After I stop and close it, the original C still has 6 stars and a gap of 50.",
+          "placement": {
+            "pura": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "editor.fileMenu",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-2",
+          "actor": "pura",
+          "text": "In the practice copy, open \"Restore This Version…\" for A. Read what will be added, changed and deleted, check that you won't lose your current work, and cancel once.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "predict-restore",
+          "actor": "moko",
+          "text": "Now I want to go on working with the count from A. When the number on the left goes back to 5, what will happen to C?",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-3",
+          "actor": "moko",
+          "text": "If there's no problem, open it again and choose \"Restore and Record\". Then reload the project and see if it's back to 5.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "inspect-restored",
+          "actor": "pura",
+          "text": "Compare the result of running it with this 5. The content is the same as A, but the record gets a new marker.",
+          "point": {
+            "block": "call",
+            "input": "count"
+          },
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "practice-4",
+          "actor": "pura",
+          "text": "Check that the history is now A→B→C→R, and that you can still open C. You can restore in the normal way of starting the editor.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "More",
+      "steps": [
+        {
+          "id": "question",
+          "actor": "pura",
+          "text": "How do the current project and the history differ between only looking at A and restoring it?\nThink of your answer, then go on.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "explanation",
+          "actor": "pura",
+          "text": "If you only look, it stays at C. If you restore, a new R is made, and A, B and C don't disappear. Nothing is sent to the remote by itself, either.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution-0",
+          "actor": "pura",
+          "text": "You need to confirm a real restore yourself. If your environment doesn't support it, read the diagrams and record the practical part as not done. The Git history is on the same device as your project, so if the device breaks, you lose both. It doesn't replace a backup.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "caution-1",
+          "actor": "moko",
+          "text": "Look at C from R, and explain which version you're working on now. Next, let's learn how to go back safely, including when you have unsaved work.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          }
+        },
+        {
+          "id": "takeaway",
+          "actor": "moko",
+          "text": "What to check at the end: after C, there's a new commit R with 5 stars and a gap of 60. A, B and C are still there.\nI'll record the parts I couldn't do as not done.",
+          "placement": {
+            "pura": {
+              "target": "code.workspace",
+              "side": "bottom"
+            },
+            "moko": {
+              "target": "code.workspace",
+              "side": "bottom"
+            }
+          },
+          "stamp": {
+            "src": "assets/moko-celebrate.svg",
+            "alt": "Moko with the points to check worked out"
+          },
+          "links": [
+            {
+              "label": "Detailed steps and checks for this unit",
+              "url": "local.html#chapter-06"
+            },
+            {
+              "label": "Feature guide: 11.3 Check changes and history in Local Git",
+              "url": "https://kubohiroya.github.io/turbowarp-plus-guides-editor/features/git/index.en.html#local-git"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "simulator": "../star-lab.html#run",
+  "diagrams": [
+    {
+      "category": "What Git does",
+      "title": "Run an earlier version and restore it",
+      "description": "From the history A, B, C, restore the content of A as a new R.",
+      "src": "assets/git-history-intro-0.gif",
+      "captions": [
+        "A→B→C",
+        "Choose A (5 stars, gap 60)",
+        "After C comes R: 5 stars, gap 60"
+      ]
+    },
+    {
+      "category": "Git and GitHub words",
+      "title": "Looking and restoring",
+      "description": "Looking doesn't change your current project. Restoring records a new commit.",
+      "src": "assets/git-history-intro-1.gif",
+      "captions": [
+        "Choose A",
+        "Looking stays at C",
+        "Restoring adds R"
+      ]
+    },
+    {
+      "category": "Plus Editor features",
+      "title": "Open or restore a version",
+      "description": "Check the earlier version, read what will change, and restore it.",
+      "src": "assets/git-history-intro-2.gif",
+      "captions": [
+        "Open A on another screen",
+        "Check what will be restored",
+        "Record R and reload"
+      ]
+    },
+    {
+      "category": "FAQ",
+      "title": "Does the old history disappear?",
+      "description": "It makes a new restoring commit and doesn't delete the original history.",
+      "src": "assets/git-history-intro-3.gif",
+      "captions": [
+        "A→B→C",
+        "Restore A",
+        "A→B→C→R"
+      ]
+    }
+  ]
+}

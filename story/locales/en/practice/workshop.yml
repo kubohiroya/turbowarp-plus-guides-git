@@ -1,0 +1,364 @@
+# 履歴の自由操作と総合演習の英訳。タグは <1>…</1> の番号、値は {0} の印で表す。訳が足りないときと、使わなくなったときはビルドが止まります。
+strings:
+  - ja: Git履歴の自由操作と総合演習｜プラとモコのGit教室
+    en: Try Git history freely, and full exercises | Pura and Moko's Git Course
+  - ja: Git履歴の実験室
+    en: Git history lab
+  - ja: 「星集め」の模擬練習です。実際のファイルや共有先は変わりません。
+    en: This is mock practice with Star Collecting. Your real files and remotes don't change.
+  - ja: <1>リモートGit・演習4〜6</1><2>学習の進み具合</2><3>学習成果レポート</3>
+    en: <1>Remote Git, exercises 4–6 (in Japanese)</1> <2>Your progress (in Japanese)</2> <3>Learning report (in Japanese)</3>
+  - ja: 自由操作と総合演習
+    en: Free practice and full exercises
+  - ja: '<1>自由操作</1><2>結果を予想</2><3>総合演習</3>
+
+      <4>1　試作</4><5>2　統合</5><6>3　復旧</6>'
+    en: <1>Try freely</1><2>Predict</2><3>Full exercises</3> <4>1. Trial</4><5>2. Merge</5><6>3. Recovery</6>
+  - ja: '<1>トラブル解決</1>
+
+      <2>枝を間違えた</2>
+
+      <3>余計な変更</3>
+
+      <4>一部だけ復旧</4>'
+    en: <1>Problems</1> <2>Wrong branch</2> <3>Extra change</3> <4>Recover one part</4>
+  - ja: 練習には JavaScript が必要です。
+    en: You need JavaScript for the practice.
+  - ja: モコ
+    en: Moko
+  - ja: 結果を判定
+    en: Check the result
+  - ja: 予想して実行
+    en: Predict and run
+  - ja: もう一度考える
+    en: Think again
+  - ja: 次の問題へ →
+    en: Next question →
+  - ja: 履歴グラフ
+    en: History graph
+  - ja: ↶ 一手戻す
+    en: ↶ Undo one step
+  - ja: ↷ 一手進む
+    en: ↷ Redo one step
+  - ja: 左から右へ新しくなる履歴
+    en: History, newer to the right
+  - ja: 最初の手順まで巻き戻す
+    en: Rewind to the first step
+  - ja: ⏮ 最初へ
+    en: ⏮ To the start
+  - ja: ▶ 再生
+    en: ▶ Play
+  - ja: 速さ
+    en: Speed
+  - ja: ゆっくり
+    en: Slow
+  - ja: 標準
+    en: Normal
+  - ja: 速く
+    en: Fast
+  - ja: 表示する手順
+    en: Step to show
+  - ja: ここで別の操作をすると、この先の手順が置き換わります。
+    en: If you do something else here, it replaces the steps after this.
+  - ja: ここから枝を作る
+    en: Make a branch from here
+  - ja: この版の内容を復元
+    en: Restore the content of this version
+  - ja: 枝を操作する
+    en: Work with branches
+  - ja: 作業中の枝
+    en: Branch you're working on
+  - ja: 取り込む枝
+    en: Branch to merge
+  - ja: 統合する
+    en: Merge
+  - ja: 手元の作品
+    en: Project on your device
+  - ja: 星の並びのプレビュー
+    en: Preview of how the stars line up
+  - ja: 星の数
+    en: Number of stars
+  - ja: 星の間隔
+    en: Gap between stars
+  - ja: 変更をコミット
+    en: Commit the change
+  - ja: 手元の変更を取り消す
+    en: Undo the changes on your device
+  - ja: 何から試せばいい？
+    en: What should I try first?
+  - ja: 操作すると、グラフの下に手順が残ります。バーを動かして巻き戻し、「再生」で変化を追ってみよう。記録するのは直近60手です。巻き戻して操作し直すと、その先の手順が置き換わります。
+    en: Each thing you do is added to the steps below the graph. Move the slider to rewind, and follow the changes with "Play". The last 60 steps are kept. If you rewind and do something else, it replaces the steps after that.
+  - ja: まず星の数を変えてコミットしよう。古い丸を選んでも、手元の作品は変わらないよ。「ここから枝を作る」でその版から別の試作を始められるよ。
+    en: First, change the number of stars and commit. Choosing an old circle doesn't change the project on your device. "Make a branch from here" starts another trial from that version.
+  - ja: 統合するときは、作業中の枝が受け取る側。復元するときは、選んだ版と同じ内容の記録を作業中の枝に追加するよ。
+    en: When you merge, the branch you're working on receives the changes. When you restore, a record with the same content as the version you chose is added to the branch you're working on.
+  - ja: 第8単元から手順を練習する
+    en: Practice the steps from Unit 8
+  - ja: この練習を初めから
+    en: Start this practice again
+  - ja: 同じところを変えたので競合しました
+    en: There's a conflict, because the same thing was changed
+  - ja: 統合を中止
+    en: Stop the merge
+  - ja: 選んだ内容で統合
+    en: Merge with these choices
+  - ja: この練習を初めからやり直す？
+    en: Start this practice again?
+  - ja: この画面の履歴と手元の変更を消します。達成記録とほかの練習は残ります。
+    en: This clears the history and the changes on this screen. Your achievements and the other practices stay.
+  - ja: キャンセル
+    en: Cancel
+  - ja: 初めから
+    en: Start again
+  - ja: 試作{0}
+    en: trial {0}
+  - ja: 開始
+    en: Start
+  - ja: 変更
+    en: Change
+  - ja: 統合
+    en: Merge
+  - ja: 復元
+    en: Restore
+  - ja: 星{0}個・間隔{1}
+    en: '{0} stars, gap {1}'
+  - ja: '{0} / {1} 手'
+    en: '{0} / {1} steps'
+  - ja: Ⅱ 一時停止
+    en: Ⅱ Pause
+  - ja: ▶ 最初から再生
+    en: ▶ Play from the start
+  - ja: 操作前を見る
+    en: See before
+  - ja: 操作後を見る
+    en: See after
+  - ja: 操作後　
+    en: 'After: '
+  - ja: 操作前　
+    en: 'Before: '
+  - ja: 　
+    en: ' '
+  - ja: '正解済み '
+    en: 'Correct: '
+  - ja: '予想問題 '
+    en: 'Question '
+  - ja: 　あなたの予想：
+    en: ' Your prediction: '
+  - ja: ✓ 予想どおり！
+    en: ✓ Just as you predicted!
+  - ja: 予想と違ったね。
+    en: That's not what you predicted.
+  - ja: 未正解の問題へ →
+    en: To an unsolved question →
+  - ja: 自由操作で試す →
+    en: Try it freely →
+  - ja: 間隔
+    en: Gap
+  - ja: '{0}個'
+    en: '{0}'
+  - ja: 表示する記録を選びました。手元の作品は変わりません。
+    en: You chose which record to show. The project on your device doesn't change.
+  - ja: '親の記録 '
+    en: 'Parent record: '
+  - ja: ' と '
+    en: ' and '
+  - ja: 最初の記録
+    en: First record
+  - ja: '{0} から復元'
+    en: restored from {0}
+  - ja: '枝の先端 '
+    en: 'Tip of '
+  - ja: 、
+    en: ', '
+  - ja: '{0}が手元と違います'
+    en: '{0} differs from your device'
+  - ja: ' ／ '
+    en: ' / '
+  - ja: 未記録
+    en: Not recorded
+  - ja: 記録済み
+    en: Recorded
+  - ja: 記録 {0} と同じです。
+    en: The same as record {0}.
+  - ja: 保存できないため、この画面だけで練習できます。
+    en: This can't be saved, so you can practice on this screen only.
+  - ja: 練習ごとにこのブラウザーに保存します。
+    en: Each practice is saved in this browser.
+  - ja: ✓ 達成済み
+    en: ✓ Achieved
+  - ja: '{0}（{1}）'
+    en: '{0} ({1})'
+  - ja: 記録を選んで新しい枝を作れます。
+    en: Choose a record to make a new branch.
+  - ja: '{0} の変更を {1} に取り込みます。'
+    en: Brings the changes of {0} into {1}.
+  - ja: 星を増やしたり、間隔を変えたりしよう
+    en: Add stars or change the gap
+  - ja: トラブル解決　
+    en: 'Problem: '
+  - ja: '総合演習 '
+    en: 'Full exercise: '
+  - ja: HEAD は今いる枝を示します。丸を選んで内容を比べよう。
+    en: HEAD shows the branch you're on. Choose circles and compare what's in them.
+  - ja: 共通の記録 {0} は{1}。残す値を選ぼう。
+    en: The common record {0} has {1}. Choose the values to keep.
+  - ja: ' {0} の {1}'
+    en: ' {0}: {1}'
+  - ja: 統合を中止しました。両方の枝が残っています。
+    en: You stopped the merge. Both branches are still there.
+  - ja: この練習の最初の状態に戻しました。
+    en: This practice is back to how it started.
+  - ja: ✓ 達成！　
+    en: '✓ Achieved! '
+  - ja: 試作の記録を別の枝に残し、main の内容を戻せました。
+    en: You kept the trial's record on another branch, and put main back to its earlier content.
+  - ja: 間隔を変えずに星だけを増やせました。
+    en: You added only stars and didn't change the gap.
+  - ja: 新しい間隔を保ちながら星の数を取り戻せました。
+    en: You got the number of stars back and kept the new gap.
+  - ja: 本編を残して別の枝で試せました。
+    en: You kept the main line and tried things on another branch.
+  - ja: 二つの変更履歴を残して合意した版にできました。
+    en: You kept the history of both changes and made the version you agreed on.
+  - ja: 失敗した記録も残し、前の内容を復元できました。
+    en: You kept the record that went wrong, too, and restored the earlier content.
+  - ja: 未記録の変更があります。記録した内容で判定します。
+    en: There are unrecorded changes. The check uses what's recorded.
+  - ja: C から試作の枝を作ると、その枝に C を残せます。復元する前に main に戻ったか確かめよう。
+    en: If you make a trial branch from C, that branch keeps C. Check that you went back to main before you restored.
+  - ja: B と手元の間隔を比べよう。余計な変更を記録した場合は、一手戻してから直せます。
+    en: Compare the gap in B with the one on your device. If you've recorded an extra change, undo one step and fix it.
+  - ja: C の星の数と D の間隔を組み合わせます。C を丸ごと復元した場合は間隔も見直そう。
+    en: Combine the number of stars in C with the gap in D. If you restored the whole of C, look at the gap again, too.
+  - ja: main は B のままですか？　別の枝が B を引き継ぎ、星8個・間隔50か見てみよう。
+    en: Is main still at B? See whether another branch goes on from B with 8 stars and a gap of 50.
+  - ja: main の履歴に C と D の両方がありますか？　星の数と間隔も確認しよう。
+    en: Are both C and D in main's history? Check the number of stars and the gap, too.
+  - ja: main に C を残して、以前の版から復元した記録を作ろう。
+    en: Leave C on main, and make a record restored from an earlier version.
+  - ja: 結果を予想
+    en: Predict the result
+  - ja: 実行する前に、どの枝や記録が変わるか考えよう。
+    en: Before you run it, think about which branches and records will change.
+  - ja: 枝を間違えた
+    en: Wrong branch
+  - ja: 試作用の星9個を main の C に記録してしまった！ C を試作の枝の先端に残し、main には B の内容を復元しよう。
+    en: You recorded a trial with 9 stars as C on main! Keep C at the tip of a trial branch, and restore the content of B on main.
+  - ja: 余計な変更
+    en: Extra change
+  - ja: 星を8個に増やしたら、間隔も30に変わっていた。間隔は B と同じにして、星の変更だけを main に1回で記録しよう。
+    en: When you raised the stars to 8, the gap changed to 30, too. Keep the gap the same as B, and record only the star change on main, in one commit.
+  - ja: 一部だけ復旧
+    en: Recover one part
+  - ja: D で星を減らしすぎた。間隔40は残し、星の数だけ C と同じにしよう。D を消さず main に修正版を記録しよう。
+    en: D took away too many stars. Keep the gap of 40, and make only the number of stars the same as C. Don't delete D, and record the fixed version on main.
+  - ja: 自由操作
+    en: Try freely
+  - ja: 好きな順に試そう。丸い記録を選ぶと、その版から枝を作ったり、内容を取り戻したりできます。
+    en: Try things in any order you like. Choose a round record to make a branch from that version or get its content back.
+  - ja: 1　試作
+    en: 1. Trial
+  - ja: 本編 main を B のまま残そう。B から別の枝を伸ばし、星を8個、間隔を50にした版を記録しよう。
+    en: Keep the main line, main, at B. Grow another branch from B, and record a version with 8 stars and a gap of 50.
+  - ja: 2　統合
+    en: 2. Merge
+  - ja: 本編の星7個と試作の星8個がぶつかった。班の合意は星8個、間隔50。両方の履歴を main に統合しよう。
+    en: 7 stars on the main line and 8 on the trial are in conflict. The group agreed on 8 stars and a gap of 50. Merge both histories into main.
+  - ja: 3　復旧
+    en: 3. Recovery
+  - ja: C で星が減ってしまった。C を残したまま、星6個・間隔50だった過去の版を探し、その内容を main に復元しよう。
+    en: C has fewer stars. Leave C there, find the earlier version with 6 stars and a gap of 50, and restore its content on main.
+  - ja: 手元を変更しました。まだ履歴には残っていません。
+    en: You changed the project on your device. It isn't in the history yet.
+  - ja: 記録と同じ内容です。
+    en: It's the same as the record.
+  - ja: 手元を現在の記録に戻しました。
+    en: Your device is back to the current record.
+  - ja: 星の数か間隔を変えてから記録しよう。
+    en: Change the number of stars or the gap before you record.
+  - ja: '{0} に手元の変更を記録しました。'
+    en: Recorded the changes on your device as {0}.
+  - ja: 未記録の変更があります。先にコミットするか、変更を取り消してください。
+    en: There are unrecorded changes. Commit them or undo them first.
+  - ja: '{0} から新しい枝を作り、切り替えました。'
+    en: Made a new branch from {0} and switched to it.
+  - ja: '{0} に切り替えました。ほかの枝の記録はそのままです。'
+    en: Switched to {0}. The records on the other branches stay as they are.
+  - ja: 選んだ版と手元が同じです。別の記録を選んでください。
+    en: The version you chose is the same as your device. Choose another record.
+  - ja: '{0} の内容を {1} に復元しました。{2} も残っています。'
+    en: Restored the content of {0} as {1}. {2} is still there, too.
+  - ja: この枝の記録はすべて取り込み済みです。
+    en: All the records of this branch have already been merged.
+  - ja: 共通の元が複数ある複雑な統合は、この練習では扱いません。
+    en: This practice doesn't cover complex merges with more than one common base.
+  - ja: 早送りで {0} に進みました。新しい記録は増えません。
+    en: Fast-forwarded to {0}. No new record is added.
+  - ja: 競合した項目の値を選んでください。
+    en: Choose a value for each item in conflict.
+  - ja: '{0} に二つの枝の履歴をまとめました。'
+    en: '{0} brings the histories of the two branches together.'
+  - ja: 操作を選び直してください。
+    en: Choose again what to do.
+  - ja: main の D で星を6個から9個に変更します。コミットはまだ押しません。どうなる？
+    en: At D on main, you change the stars from 6 to 9. You don't press commit yet. What happens?
+  - ja: 新しい記録 E が増える
+    en: A new record, E, is added
+  - ja: 手元だけ星9個になり、D は星6個のまま
+    en: Only your device has 9 stars, and D still has 6
+  - ja: 編集した内容はまだ手元にあります。グラフの D と、手元の星の数を比べよう。
+    en: What you edited is still only on your device. Compare D in the graph with the number of stars on your device.
+  - ja: main に星9個の未記録の変更があります。「変更をコミット」を押すと？
+    en: main has an unrecorded change to 9 stars. What happens when you press "Commit the change"?
+  - ja: main だけが新しい E に進む
+    en: Only main moves on to the new E
+  - ja: 試作1 も同じ E に進む
+    en: trial 1 moves on to the same E, too
+  - ja: コミットは作業中の枝を進めます。HEAD の付いた main が E へ移り、試作1 は C に残ります。
+    en: A commit moves the branch you're working on. main, which has HEAD, moves to E, and trial 1 stays at C.
+  - ja: D で作業中に、古い B を選んで「ここから枝を作る」を押すと？
+    en: While working at D, you choose the old B and press "Make a branch from here". What happens?
+  - ja: D から試作2 が始まる
+    en: trial 2 starts from D
+  - ja: B から試作2 が始まり、main は D のまま
+    en: trial 2 starts from B, and main stays at D
+  - ja: 選んだ B が新しい枝の出発点です。記録は増えず、手元の間隔は B の50に変わります。
+    en: The new branch starts from B, which you chose. No record is added, and the gap on your device changes to 50, as in B.
+  - ja: main の D から試作1 に切り替えます。星の並びと履歴は？
+    en: You switch from D on main to trial 1. What about the stars and the history?
+  - ja: C の星8個・間隔50になり、記録は増えない
+    en: You get the 8 stars and gap of 50 from C, and no record is added
+  - ja: D の星6個・間隔40のまま、記録が増える
+    en: You keep the 6 stars and gap of 40 from D, and a record is added
+  - ja: 枝を切り替えると、その先端の作品が手元に出ます。main に戻れば D の作品が開きます。
+    en: When you switch branches, the project at that branch's tip appears on your device. Go back to main and the project at D opens.
+  - ja: B から、試作1 は星を8個に、main は間隔を40に変更しました。試作1 を main に統合すると？
+    en: From B, trial 1 changed the stars to 8, and main changed the gap to 40. What happens when you merge trial 1 into main?
+  - ja: 両方が反映されて星8個・間隔40
+    en: 'Both are in it: 8 stars, gap 40'
+  - ja: 試作1 の内容で置き換わり星8個・間隔50
+    en: 'It''s replaced by trial 1: 8 stars, gap 50'
+  - ja: 元の B から別々の項目を変えたので、両方を取り込めます。E から親の C と D へ線をたどろう。
+    en: They changed different things from the original B, so both can be taken in. Follow the lines from E to its parents, C and D.
+  - ja: main の D で B を選んで「この版の内容を復元」を押すと？
+    en: At D on main, you choose B and press "Restore the content of this version". What happens?
+  - ja: D が消えて main は B に戻る
+    en: D disappears and main goes back to B
+  - ja: D を残し、B と同じ内容の E が増える
+    en: D stays, and E is added with the same content as B
+  - ja: この実験室の復元は、選んだ内容を新しく記録します。D も親として残るので、後から見比べられます。
+    en: Restoring in this lab records the content you chose anew. D stays as its parent, so you can compare them later.
+  - ja: 手元を編集
+    en: Edited on your device
+  - ja: コミット
+    en: Commit
+  - ja: 枝を切り替え
+    en: Switched branches
+  - ja: 枝を作成
+    en: Made a branch
+  - ja: 変更を取り消し
+    en: Undid the changes
+  - ja: 過去の内容を復元
+    en: Restored earlier content
+  - ja: 開始状態
+    en: Starting state
