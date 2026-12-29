@@ -208,7 +208,7 @@ scenes:
       text: "「コミット」で「講座：星集め」の「コード: 1 か所」を選ぼう。対応する作品ファイルは project.source.json だよ。"
       figure:
         asset: result_stage_practice_1
-        alt: "「コミットするファイルの選択」で「コード: 1 か所」にチェックが入り「コミットに含める」と出ている。下の background-draft.svg は「未追跡」で、チェックは入っていない。"
+        alt: "「変更されているもの」で「コード: 1 か所」にチェックが入り「コミットに含める」と出ている。下の background-draft.svg は「未追跡」で、チェックは入っていない。"
         caption: "コードだけを選んだ画面：background-draft.svg のチェックは空けておく"
       waitFor: advance
   - Pura.say:

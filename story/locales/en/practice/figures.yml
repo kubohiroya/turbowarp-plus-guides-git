@@ -22,8 +22,8 @@ strings:
     en: key pressed
   - ja: ファイルの保存
     en: Save files
-  - ja: コミットするファイルの選択
-    en: Select files to commit
+  - ja: 変更されているもの
+    en: Changes
   - ja: ファイル
     en: File
   - ja: プロジェクトのコピーを保存

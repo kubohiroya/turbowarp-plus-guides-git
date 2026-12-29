@@ -19,14 +19,14 @@ const menu=async(q,text)=>{const r=await row(q,text).boundingBox(),all=q.locator
 const item=(q,text)=>q.getByText(text,{exact:true}).filter({visible:true}).last();
 const dialog=q=>q.locator('dialog[open]').last();
 /** 呼び出しの数を書き換える。 */
-const edit=async(q,from,to)=>{const [x,y]=await q.evaluate(from=>{const t=[...document.querySelectorAll('.blocklyBlockCanvas text')].filter(t=>t.textContent.trim()===from).map(t=>t.getBoundingClientRect()).sort((a,b)=>a.y-b.y)[0];return [t.x+t.width/2,t.y+t.height/2]},from);await q.mouse.click(x,y);await q.waitForTimeout(500);await q.keyboard.press('Control+A');await q.keyboard.type(to);await q.keyboard.press('Enter');await q.waitForTimeout(900);await q.mouse.move(1300,820);await q.waitForTimeout(500)};
-const save=async q=>{await q.keyboard.press('Control+S');await q.waitForTimeout(3500)};
+const edit=async(q,from,to)=>{const [x,y]=await q.evaluate(from=>{const t=[...document.querySelectorAll('.blocklyBlockCanvas text')].filter(t=>t.textContent.trim()===from).map(t=>t.getBoundingClientRect()).sort((a,b)=>a.y-b.y)[0];return [t.x+t.width/2,t.y+t.height/2]},from);await q.mouse.click(x,y);await q.waitForTimeout(500);await q.keyboard.press('ControlOrMeta+A');await q.keyboard.type(to);await q.keyboard.press('Enter');await q.waitForTimeout(900);await q.mouse.move(1300,820);await q.waitForTimeout(500)};
+const save=async q=>{await q.keyboard.press('ControlOrMeta+S');await q.waitForTimeout(3500)};
 const commit=async(q,message)=>{await tab(q,t('ローカル Git'));await step(q,t('コミット'));const c=q.locator('input[type=checkbox]:visible');await c.first().check();await q.locator('textarea:visible').first().fill(message);await q.getByRole('button',{name:t('コミットの実行')}).click();await q.waitForTimeout(4000)};
 /** gキーのかたまり（いちばん左上）。 */
 const key=q=>q.evaluate(hat=>{const g=[...document.querySelectorAll('.blocklyBlockCanvas > .blocklyDraggable')].find(g=>g.textContent.replace(/\s/g,'').includes(hat)&&g.getBoundingClientRect().width).getBoundingClientRect();return {x:g.x,y:g.y,width:g.width,height:g.height}},t('キーが押されたとき').replace(/\s/g,''));
 /** ローカル Git の画面の、段階の行から下。 */
 const work=async(q,height,left=0,width)=>{const b=await q.getByText(t('ファイルの保存'),{exact:true}).filter({visible:true}).first().boundingBox();return {x:b.x-34+left,y:b.y-12,width:width??1600-b.x+30-left,height}};
-const list=async q=>q.getByText(t('コミットするファイルの選択')).filter({visible:true}).first().boundingBox();
+const list=async q=>q.getByText(t('変更されているもの'),{exact:true}).filter({visible:true}).first().boundingBox();
 return {
  'git-repository':{
   'practice-0':{open:true,caption:'コピーを保存する画面：保存先は「Git 有効化」と付いたフォルダ',alt:'「プロジェクトのコピーを保存」の画面。保存先の「ブラウザー内のプロジェクトフォルダ（Git 有効化）」が選ばれ、赤い枠で囲まれている。',
@@ -46,8 +46,8 @@ return {
   'practice-3':{caption:'保存した後：変更は「コミット」の側へ移り、60から50への差分が読める',alt:'「ファイルの保存」は0、「コミット」は1。「コード: 1 か所」を選び、変更前は「星を並べる 6 60」、変更後は「星を並べる 6 50」のブロックが並んでいる。',
    async steps(q){await save(q);await step(q,t('コミット'));await item(q,t('コード: 1 か所')).click();await q.waitForTimeout(2500);await q.mouse.move(1390,850);const l=await list(q);return {clip:[{x:l.x-14,y:l.y-14,width:960,height:380}],marks:[item(q,t('コード: 1 か所'))],text:[t('変更前'),t('変更後'),t('コード: 1 か所')],wait:4500}}}},
  'git-stage':{
-  'practice-1':{open:true,caption:'コードだけを選んだ画面：background-draft.svg のチェックは空けておく',alt:'「コミットするファイルの選択」で「コード: 1 か所」にチェックが入り「コミットに含める」と出ている。下の background-draft.svg は「未追跡」で、チェックは入っていない。',
-   async steps(p){const q=await start(p,'05-select');await tab(q,t('ローカル Git'));await step(q,t('コミット'));await q.locator('input[type=checkbox]:visible').first().check();await q.waitForTimeout(1200);const l=await list(q),d=q.getByText('background-draft.svg').filter({visible:true}).first();return {page:q,clip:[{x:l.x-14,y:l.y-14,width:312,height:345}],marks:[item(q,t('コード: 1 か所'))],text:[t('コミットに含める'),t('未追跡'),'background-draft.svg']}}},
+  'practice-1':{open:true,caption:'コードだけを選んだ画面：background-draft.svg のチェックは空けておく',alt:'「変更されているもの」で「コード: 1 か所」にチェックが入り「コミットに含める」と出ている。下の background-draft.svg は「未追跡」で、チェックは入っていない。',
+   async steps(p){const q=await start(p,'05-select');await tab(q,t('ローカル Git'));await step(q,t('コミット'));await q.locator('input[type=checkbox]:visible').first().check();await q.waitForTimeout(1200);const l=await list(q),d=q.getByText('background-draft.svg').filter({visible:true}).first();return {page:q,clip:[{x:l.x-14,y:l.y-14,width:312,height:345}],marks:[item(q,t('コード: 1 か所'))],text:[t('変更されているもの'),t('コミットに含める'),t('未追跡'),'background-draft.svg']}}},
   'practice-3':{caption:'メッセージを入れると「コミットの実行」が押せる',alt:'選択したファイルは1件。コミットメッセージに「C: 星が重ならないよう間隔を50に変更」と入り、「コミットの実行」が赤い枠で囲まれている。',
    async steps(q){const area=q.locator('textarea:visible').first();await area.fill(t('C: 星が重ならないよう間隔を50に変更'));const b=await area.boundingBox(),go=q.getByRole('button',{name:t('コミットの実行')});return {clip:[{x:b.x-14,y:b.y-62,width:b.width+28,height:b.height+118}],marks:[go],text:[t('選択したファイル 1 件'),t('コミットの実行'),t('間隔を50に変更')]}}},
   'practice-4':{caption:'コミットした後：履歴に C が増え、背景案は「未追跡」のまま残る',alt:'左の履歴のいちばん上に、新しいコミット C がある。右の一覧には background-draft.svg だけが「未追跡」で残っている。',
