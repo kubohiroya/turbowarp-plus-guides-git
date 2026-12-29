@@ -11,7 +11,7 @@
       "minutes": 12,
       "title": "Git: What is Git? Start a history of your project",
       "summary": "Understand what Git does, and get ready to manage a history by saving the practice SB3 to a project folder with Git enabled.",
-      "project": "../work/git-repository-4.0.sb3?v=86a6e3409947b662",
+      "project": "../work/git-repository-4.0.sb3?v=c2234754bfa8e3a5",
       "script": "../work/git-repository.k4.yml"
     },
     {
@@ -22,7 +22,7 @@
       "minutes": 12,
       "title": "Git: How are saving and committing different?",
       "summary": "Tell apart unsaved edits, saved files, commits and sharing.",
-      "project": "../work/git-snapshot-4.0.sb3?v=3f1812b263095c27",
+      "project": "../work/git-snapshot-4.0.sb3?v=d828a38969f18eda",
       "script": "../work/git-snapshot.k4.yml"
     },
     {
@@ -33,7 +33,7 @@
       "minutes": 12,
       "title": "Git: What changed?",
       "summary": "Tell the changes you meant from the extra ones, using the status list, the diff and the result of running the project.",
-      "project": "../work/git-diff-4.0.sb3?v=514c7b061b3cc1a6",
+      "project": "../work/git-diff-4.0.sb3?v=505860f89d533439",
       "script": "../work/git-diff.k4.yml"
     },
     {
@@ -44,7 +44,7 @@
       "minutes": 12,
       "title": "Git: Leave records that mean something",
       "summary": "Choose the changes you need, and make a record you can explain and check as one purpose.",
-      "project": "../work/git-stage-4.0.sb3?v=1db048b16c21f96a",
+      "project": "../work/git-stage-4.0.sb3?v=03be5d2ae5b6b27b",
       "script": "../work/git-stage.k4.yml"
     },
     {
@@ -55,7 +55,7 @@
       "minutes": 12,
       "title": "Git: Read yesterday's code",
       "summary": "Find out from the history why something changed, and open an earlier version without changing your current project.",
-      "project": "../work/git-history-4.0.sb3?v=c5982e2460d0a990",
+      "project": "../work/git-history-4.0.sb3?v=3e943debec7db14a",
       "script": "../work/git-history.k4.yml"
     },
     {
@@ -66,7 +66,7 @@
       "minutes": 10,
       "title": "Git: Run yesterday's project and get it back",
       "summary": "Run an earlier version of your project, and restore its content while keeping the one you have now.",
-      "project": "../work/git-history-intro-4.0.sb3?v=d7638d59645c24c1",
+      "project": "../work/git-history-intro-4.0.sb3?v=0fea064431d87c42",
       "script": "../work/git-history-intro.k4.yml"
     },
     {
@@ -77,7 +77,7 @@
       "minutes": 15,
       "title": "Git: What if I make a mistake? Restore safely",
       "summary": "Check the state of your changes, and choose the right way to recover without deleting the history.",
-      "project": "../work/git-recovery-4.0.sb3?v=ceb7f4faa648e190",
+      "project": "../work/git-recovery-4.0.sb3?v=8d0712b15d00b790",
       "script": "../work/git-recovery.k4.yml"
     },
     {
@@ -88,7 +88,7 @@
       "minutes": 12,
       "title": "Git: Branch out your project's future",
       "summary": "Understand where branches and HEAD are, and try things out while keeping the original version.",
-      "project": "../work/git-branch-4.0.sb3?v=0f1c53b80ad4f85c",
+      "project": "../work/git-branch-4.0.sb3?v=8df5cfdb817d4bb5",
       "script": "../work/git-branch.k4.yml"
     },
     {
@@ -99,7 +99,7 @@
       "minutes": 15,
       "title": "Git: Bring two futures together",
       "summary": "Explain the direction and the result of a merge from the commit graph.",
-      "project": "../work/git-merge-4.0.sb3?v=a06d181c383a6443",
+      "project": "../work/git-merge-4.0.sb3?v=1b593ca742a80007",
       "script": "../work/git-merge.k4.yml"
     },
     {
@@ -110,7 +110,7 @@
       "minutes": 15,
       "title": "Git: Two changes clashed!",
       "summary": "Compare both of the conflicting changes, and resolve them after checking what each was for.",
-      "project": "../work/git-conflict-4.0.sb3?v=cd914207cd8dd53d",
+      "project": "../work/git-conflict-4.0.sb3?v=3abfdf86e2c217d0",
       "script": "../work/git-conflict.k4.yml"
     },
     {
@@ -121,7 +121,7 @@
       "minutes": 12,
       "title": "Git: Work on the same project from different places",
       "summary": "Explain how separate working copies relate to a shared repository.",
-      "project": "../work/git-clone-4.0.sb3?v=3aa815a11aa24043",
+      "project": "../work/git-clone-4.0.sb3?v=66ea9ca390246ffa",
       "script": "../work/git-clone.k4.yml"
     },
     {
@@ -132,7 +132,7 @@
       "minutes": 15,
       "title": "Git: Get your changes to your friends",
       "summary": "Tell fetch, pull and push apart, and see the difference between your own copy and the remote.",
-      "project": "../work/git-remote-4.0.sb3?v=1443e22ba57cfa90",
+      "project": "../work/git-remote-4.0.sb3?v=3d92af60e5afb9c5",
       "script": "../work/git-remote.k4.yml"
     },
     {
@@ -143,7 +143,7 @@
       "minutes": 20,
       "title": "Git: Propose a change and talk it over",
       "summary": "Check a PR's purpose, diff, assets and behavior, and write a review with reasons.",
-      "project": "../work/git-pr-review-4.0.sb3?v=f387b240315f9f43",
+      "project": "../work/git-pr-review-4.0.sb3?v=20b22290ba4b7c37",
       "script": "../work/git-pr-review.k4.yml"
     },
     {
@@ -154,7 +154,7 @@
       "minutes": 18,
       "title": "Git: Take in the finished change",
       "summary": "Check the review and the tests before merging, then check the version you brought to your own device.",
-      "project": "../work/git-pr-merge-4.0.sb3?v=d54d0921260c203f",
+      "project": "../work/git-pr-merge-4.0.sb3?v=960b6404f6611415",
       "script": "../work/git-pr-merge.k4.yml"
     },
     {
@@ -165,7 +165,7 @@
       "minutes": 18,
       "title": "Git: Publish your project safely",
       "summary": "Check the remote, permissions, tracked files, secrets and asset licenses.",
-      "project": "../work/git-publish-safely-4.0.sb3?v=46e85f6845560b80",
+      "project": "../work/git-publish-safely-4.0.sb3?v=cd9faaa211418d93",
       "script": "../work/git-publish-safely.k4.yml"
     },
     {
@@ -176,7 +176,7 @@
       "minutes": 15,
       "title": "Git: Let's make a kamishibai together!",
       "summary": "Perform two scenes, and explain how the lines and assets match the script.",
-      "project": "../work/git-story-tour-4.0.sb3?v=3a763ab47aedbed5",
+      "project": "../work/git-story-tour-4.0.sb3?v=f4984bdded45bd46",
       "script": "../work/git-story-tour.k4.yml"
     },
     {
@@ -187,7 +187,7 @@
       "minutes": 25,
       "title": "Git: Make a home for your project",
       "summary": "Make a practice repository for your group, and check that two people opened the same starting version.",
-      "project": "../work/git-story-home-4.0.sb3?v=a63bc5873dbbe56d",
+      "project": "../work/git-story-home-4.0.sb3?v=902deaa6353b3b97",
       "script": "../work/git-story-home.k4.yml"
     },
     {
@@ -198,7 +198,7 @@
       "minutes": 20,
       "title": "Git: Rewrite a line",
       "summary": "Rewrite just one thing the Princess says, and check it from another working copy.",
-      "project": "../work/git-story-lines-4.0.sb3?v=b06bfa05412b308b",
+      "project": "../work/git-story-lines-4.0.sb3?v=a99158eaf5ac955b",
       "script": "../work/git-story-lines.k4.yml"
     },
     {
@@ -209,7 +209,7 @@
       "minutes": 25,
       "title": "Git: Change the pictures and sounds",
       "summary": "Record changes to the backdrop and sound, together with their references and sources.",
-      "project": "../work/git-story-assets-4.0.sb3?v=54a8f9753385c94a",
+      "project": "../work/git-story-assets-4.0.sb3?v=69035c9f46d8a90b",
       "script": "../work/git-story-assets.k4.yml"
     },
     {
@@ -220,7 +220,7 @@
       "minutes": 15,
       "title": "Git: Who makes what?",
       "summary": "Decide who does each scene and how to check it, and talk over the order of the work.",
-      "project": "../work/git-story-issues-4.0.sb3?v=8a22e494ba329c5d",
+      "project": "../work/git-story-issues-4.0.sb3?v=6bb2e10724dc99d1",
       "script": "../work/git-story-issues.k4.yml"
     },
     {
@@ -231,7 +231,7 @@
       "minutes": 25,
       "title": "Git: Make another ending",
       "summary": "Keep the original ending, and try the idea of not opening the box on another branch.",
-      "project": "../work/git-story-ending-4.0.sb3?v=85c4c45b4795d644",
+      "project": "../work/git-story-ending-4.0.sb3?v=852fcabb9e3f128f",
       "script": "../work/git-story-ending.k4.yml"
     },
     {
@@ -242,7 +242,7 @@
       "minutes": 30,
       "title": "Git: Look at a friend's project",
       "summary": "Send a proposed change, and use the performance to explain what you'd like fixed.",
-      "project": "../work/git-story-review-4.0.sb3?v=44b0d23d1189fde8",
+      "project": "../work/git-story-review-4.0.sb3?v=30b7a3c73470c484",
       "script": "../work/git-story-review.k4.yml"
     },
     {
@@ -253,7 +253,7 @@
       "minutes": 35,
       "title": "Git: We both changed the same line!",
       "summary": "Read two changes made to the same line, and turn them into one that keeps both ideas.",
-      "project": "../work/git-story-conflict-4.0.sb3?v=f388d4206eb41b0b",
+      "project": "../work/git-story-conflict-4.0.sb3?v=2c341d0a3b32a43a",
       "script": "../work/git-story-conflict.k4.yml"
     },
     {
@@ -264,7 +264,7 @@
       "minutes": 25,
       "title": "Git: Check automatically before publishing",
       "summary": "Find the cause from the log of a failed check, and compare it with the result after the fix.",
-      "project": "../work/git-story-checks-4.0.sb3?v=825cf5b9902372c1",
+      "project": "../work/git-story-checks-4.0.sb3?v=2294bf3e64a33ebb",
       "script": "../work/git-story-checks.k4.yml"
     },
     {
@@ -275,7 +275,7 @@
       "minutes": 30,
       "title": "Git: Bring the finished kamishibai to the world",
       "summary": "Decide what's needed to publish, and leave a record that takes you back to the version you performed.",
-      "project": "../work/git-story-publish-4.0.sb3?v=f304ae4f503fa929",
+      "project": "../work/git-story-publish-4.0.sb3?v=16fee2e72ddbe143",
       "script": "../work/git-story-publish.k4.yml"
     }
   ]
