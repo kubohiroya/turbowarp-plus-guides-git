@@ -93,8 +93,8 @@ lines:
     en: 'Under "Commit", choose the code change of the "Lesson: Star Collecting" sprite. The matching project file is project.source.json.'
     figure:
       alt:
-        ja: '「コミットするファイルの選択」で「コード: 1 か所」にチェックが入り「コミットに含める」と出ている。下の background-draft.svg は「未追跡」で、チェックは入っていない。'
-        en: Under "Select files to commit", the code change is checked, so it goes into the commit. Below it, background-draft.svg is "Untracked" and isn't checked.
+        ja: '「変更されているもの」で「コード: 1 か所」にチェックが入り「コミットに含める」と出ている。下の background-draft.svg は「未追跡」で、チェックは入っていない。'
+        en: Under "Changes", the code change is checked, so it goes into the commit. Below it, background-draft.svg is "Untracked" and isn't checked.
       caption:
         ja: コードだけを選んだ画面：background-draft.svg のチェックは空けておく
         en: 'Only the code is chosen: leave the box for background-draft.svg empty'

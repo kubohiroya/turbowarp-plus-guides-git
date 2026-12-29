@@ -1145,7 +1145,7 @@ scenes:
         text: 'Under "Commit", choose the code change of the "Lesson: Star Collecting" sprite. The matching project file is project.source.json.'
         figure:
           asset: result_stage_practice_1
-          alt: Under "Select files to commit", the code change is checked, so it goes into the commit. Below it, background-draft.svg is "Untracked" and isn't checked.
+          alt: Under "Changes", the code change is checked, so it goes into the commit. Below it, background-draft.svg is "Untracked" and isn't checked.
           caption: "Only the code is chosen: leave the box for background-draft.svg empty"
         waitFor: advance
     - Pura.say:
