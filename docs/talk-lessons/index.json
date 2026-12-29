@@ -15,7 +15,7 @@
       "end": "Git有効の練習作品フォルダ、main、コミットなし。",
       "title": "Git：Gitって何？ 作品の履歴を作ろう",
       "summary": "Gitの役割を理解し、練習SB3をGit有効の作品フォルダに保存して履歴管理を始める準備をします。",
-      "project": "../work/git-repository-4.0.sb3?v=5e6dfbdc9c14f29c",
+      "project": "../work/git-repository-4.0.sb3?v=9ef0fe35e963d80a",
       "script": "../work/git-repository.k4.yml"
     },
     {
@@ -30,7 +30,7 @@
       "end": "A=5/60、B=6/60、未送信。",
       "title": "Git：保存とコミットはどう違う？",
       "summary": "未保存の編集、保存済みのファイル、コミット、共有を区別できます。",
-      "project": "../work/git-snapshot-4.0.sb3?v=d582da1233799440",
+      "project": "../work/git-snapshot-4.0.sb3?v=fd56a06ff34bd770",
       "script": "../work/git-snapshot.k4.yml"
     },
     {
@@ -45,7 +45,7 @@
       "end": "間隔50と背景変更を未コミットで残す。",
       "title": "Git：何が変わったのかな？",
       "summary": "状態一覧と差分、実行結果から意図した変更と余計な変更を見分けられます。",
-      "project": "../work/git-diff-4.0.sb3?v=b47b296bc1e7a97d",
+      "project": "../work/git-diff-4.0.sb3?v=fadc1814a374ef6f",
       "script": "../work/git-diff.k4.yml"
     },
     {
@@ -60,7 +60,7 @@
       "end": "C=6/50、背景変更は未コミット。",
       "title": "Git：意味のある記録を残そう",
       "summary": "必要な変更を選び、一つの目的として説明・検証できる記録を作れます。",
-      "project": "../work/git-stage-4.0.sb3?v=c69935a6b542e1a0",
+      "project": "../work/git-stage-4.0.sb3?v=35a3eef7e23acd85",
       "script": "../work/git-stage.k4.yml"
     },
     {
@@ -75,7 +75,7 @@
       "end": "HEADと作業ツリーを変えずにB/Cを比較。",
       "title": "Git：昨日のコードを読んでみよう",
       "summary": "履歴から変更の理由を調べ、現在の作品を変えずに過去版を開けます。",
-      "project": "../work/git-history-4.0.sb3?v=739ef8170918e698",
+      "project": "../work/git-history-4.0.sb3?v=b1e2f4b126bf4f3b",
       "script": "../work/git-history.k4.yml"
     },
     {
@@ -90,7 +90,7 @@
       "end": "Cの後にR=5/60を作成、A・B・Cを保持。",
       "title": "Git：昨日の作品を実行して取り戻そう",
       "summary": "過去の作品を実行し、今の作品を残しながら以前の内容を復元できます。",
-      "project": "../work/git-history-intro-4.0.sb3?v=1492c89d4a0307be",
+      "project": "../work/git-history-intro-4.0.sb3?v=f25f33e9c42bddc4",
       "script": "../work/git-history-intro.k4.yml"
     },
     {
@@ -105,7 +105,7 @@
       "end": "Cの後にR=6/60を作成、過去履歴保持。",
       "title": "Git：間違えたらどうしよう？ 安全な復元",
       "summary": "変更の状態を調べ、履歴を消さずに適切な回復操作を選べます。",
-      "project": "../work/git-recovery-4.0.sb3?v=6b9f22d02460d355",
+      "project": "../work/git-recovery-4.0.sb3?v=3c19a9edd533a167",
       "script": "../work/git-recovery.k4.yml"
     },
     {
@@ -120,7 +120,7 @@
       "end": "main=E（説明変更）、experiment=D（6/50）。",
       "title": "Git：作品の未来を枝分かれさせよう",
       "summary": "ブランチとHEADの位置を理解し、元の版を保ちながら試作できます。",
-      "project": "../work/git-branch-4.0.sb3?v=54a92881d1d53967",
+      "project": "../work/git-branch-4.0.sb3?v=5ae976909229ee38",
       "script": "../work/git-branch.k4.yml"
     },
     {
@@ -135,7 +135,7 @@
       "end": "mainがDまたは統合Mを指す。",
       "title": "Git：二つの未来を一つにしよう",
       "summary": "マージの向きと統合の結果をコミットグラフから説明できます。",
-      "project": "../work/git-merge-4.0.sb3?v=56bedb994aa774c7",
+      "project": "../work/git-merge-4.0.sb3?v=2a0ef0c8b3443648",
       "script": "../work/git-merge.k4.yml"
     },
     {
@@ -150,7 +150,7 @@
       "end": "合意した7個で解消、または安全に中止。",
       "title": "Git：二つの変更がぶつかった！",
       "summary": "競合した両方の変更を比較し、意図を確認して解消できます。",
-      "project": "../work/git-conflict-4.0.sb3?v=40b5125bc30ddac5",
+      "project": "../work/git-conflict-4.0.sb3?v=b2c8d843219c1022",
       "script": "../work/git-conflict.k4.yml"
     },
     {
@@ -165,7 +165,7 @@
       "end": "プラ・モコの別々のコピーがBを持つ。",
       "title": "Git：離れていても同じ作品を作る",
       "summary": "別々の作業コピーと共有リポジトリの関係を説明できます。",
-      "project": "../work/git-clone-4.0.sb3?v=2efd66e784e9545f",
+      "project": "../work/git-clone-4.0.sb3?v=89e8c1383452081e",
       "script": "../work/git-clone.k4.yml"
     },
     {
@@ -180,7 +180,7 @@
       "end": "送信・取得・取り込み後の版を各コピーで確認。",
       "title": "Git：仲間に変更を届けよう",
       "summary": "fetch・pull・pushの違いと、手元と共有先の状態を見分けられます。",
-      "project": "../work/git-remote-4.0.sb3?v=e17e4df720acb0da",
+      "project": "../work/git-remote-4.0.sb3?v=400e64f4e049dbc6",
       "script": "../work/git-remote.k4.yml"
     },
     {
@@ -195,7 +195,7 @@
       "end": "レビューコメントと修正・再レビューの記録。",
       "title": "Git：変更を提案して相談しよう",
       "summary": "PRの目的、差分、素材と動作を確認し、根拠のあるレビューができます。",
-      "project": "../work/git-pr-review-4.0.sb3?v=e3f713aed2fdca1c",
+      "project": "../work/git-pr-review-4.0.sb3?v=40efe1d830199a53",
       "script": "../work/git-pr-review.k4.yml"
     },
     {
@@ -210,7 +210,7 @@
       "end": "マージ済み、両コピーのmainと作品が一致。",
       "title": "Git：完成した変更を取り込もう",
       "summary": "レビュー・検査を確認してから統合し、手元に反映した版を検証できます。",
-      "project": "../work/git-pr-merge-4.0.sb3?v=86695800a5f5eb1f",
+      "project": "../work/git-pr-merge-4.0.sb3?v=45c530adcd78a972",
       "script": "../work/git-pr-merge.k4.yml"
     },
     {
@@ -225,7 +225,7 @@
       "end": "公開可否を理由付きで判断。実公開は任意。",
       "title": "Git：作品を安全に公開しよう",
       "summary": "共有先・権限・追跡対象・秘密・素材のライセンスを確認できます。",
-      "project": "../work/git-publish-safely-4.0.sb3?v=5741e48cecb7310e",
+      "project": "../work/git-publish-safely-4.0.sb3?v=14790e1ebdd86cc2",
       "script": "../work/git-publish-safely.k4.yml"
     },
     {
@@ -240,7 +240,7 @@
       "end": "二つの結末の違いと、変えたい箇所を一つ説明できる。",
       "title": "Git：みんなで紙芝居を作ろう！",
       "summary": "二つの場面を上演し、セリフ・素材と台本の対応を説明します。",
-      "project": "../work/git-story-tour-4.0.sb3?v=55f5961b8ac10521",
+      "project": "../work/git-story-tour-4.0.sb3?v=588f9b9b92a3a910",
       "script": "../work/git-story-tour.k4.yml"
     },
     {
@@ -255,7 +255,7 @@
       "end": "班の所有者、送信先、開始コミット、上演結果を記録した。",
       "title": "Git：作品のおうちを作ろう",
       "summary": "班の練習先を作り、二人が同じ開始版を開いたか確かめます。",
-      "project": "../work/git-story-home-4.0.sb3?v=494e65b7333d116b",
+      "project": "../work/git-story-home-4.0.sb3?v=1f6ed64e9d646886",
       "script": "../work/git-story-home.k4.yml"
     },
     {
@@ -270,7 +270,7 @@
       "end": "乙姫の一言を変え、別のコピーで変更を確認した。",
       "title": "Git：セリフを書き替えてみよう",
       "summary": "乙姫の一言だけを書き替え、別の作業コピーから確認します。",
-      "project": "../work/git-story-lines-4.0.sb3?v=fc4666176a9b2cfb",
+      "project": "../work/git-story-lines-4.0.sb3?v=fc1186de0a93af9f",
       "script": "../work/git-story-lines.k4.yml"
     },
     {
@@ -285,7 +285,7 @@
       "end": "一つの演出変更を別コピーで再現し、不要な変更を戻した。",
       "title": "Git：絵や音を取り替えよう",
       "summary": "背景と音の変更を、参照・出典と一緒に記録します。",
-      "project": "../work/git-story-assets-4.0.sb3?v=56657a293576cd67",
+      "project": "../work/git-story-assets-4.0.sb3?v=4d8c93d054989638",
       "script": "../work/git-story-assets.k4.yml"
     },
     {
@@ -300,7 +300,7 @@
       "end": "担当者が引き受けられるIssueと、確認担当・作業順が決まった。",
       "title": "Git：誰が何を作る？",
       "summary": "場面ごとに担当と確認方法を決め、作業の順番を相談します。",
-      "project": "../work/git-story-issues-4.0.sb3?v=f27d60358b75bdfd",
+      "project": "../work/git-story-issues-4.0.sb3?v=0e8b0fd7ecbd4bc4",
       "script": "../work/git-story-issues.k4.yml"
     },
     {
@@ -315,7 +315,7 @@
       "end": "元の結末を保ったまま、別の結末をブランチに記録した。",
       "title": "Git：もう一つの結末を作ろう",
       "summary": "元の結末を保ち、箱を開けない案を別のブランチで試します。",
-      "project": "../work/git-story-ending-4.0.sb3?v=d712810bf8d43f48",
+      "project": "../work/git-story-ending-4.0.sb3?v=367cb5ef3b6f360e",
       "script": "../work/git-story-ending.k4.yml"
     },
     {
@@ -330,7 +330,7 @@
       "end": "提案、上演に基づく意見、修正、再確認の記録がそろった。",
       "title": "Git：友達の作品を見てみよう",
       "summary": "変更案を送り、上演結果を根拠に直してほしい箇所を伝えます。",
-      "project": "../work/git-story-review-4.0.sb3?v=175f8e05b168ec29",
+      "project": "../work/git-story-review-4.0.sb3?v=2ecd8c94656928e8",
       "script": "../work/git-story-review.k4.yml"
     },
     {
@@ -345,7 +345,7 @@
       "end": "両案の意図を説明し、統合版で両者が同じ結果を確認した。",
       "title": "Git：二人とも同じセリフを直しちゃった！",
       "summary": "同じ行に加えた二つの変更を読み、意図を残す一文に直します。",
-      "project": "../work/git-story-conflict-4.0.sb3?v=28d80be8d2a80ef7",
+      "project": "../work/git-story-conflict-4.0.sb3?v=105e44c1c5a89893",
       "script": "../work/git-story-conflict.k4.yml"
     },
     {
@@ -360,7 +360,7 @@
       "end": "失敗ログと修正後の成功結果を同じPRで説明できる。",
       "title": "Git：公開前に自動で点検しよう",
       "summary": "失敗した検査の記録から原因を探し、修正後の結果と比べます。",
-      "project": "../work/git-story-checks-4.0.sb3?v=723e5b0c86162438",
+      "project": "../work/git-story-checks-4.0.sb3?v=924def962c118ffc",
       "script": "../work/git-story-checks.k4.yml"
     },
     {
@@ -375,7 +375,7 @@
       "end": "公開判断、作品の版、確認結果、次の改善点を記録した。",
       "title": "Git：完成した紙芝居を世界に届けよう",
       "summary": "作品を公開する条件を判断し、上演した版へ戻れる記録を残します。",
-      "project": "../work/git-story-publish-4.0.sb3?v=f3e8a860f30c51dd",
+      "project": "../work/git-story-publish-4.0.sb3?v=27a148b3765adb18",
       "script": "../work/git-story-publish.k4.yml"
     }
   ]
