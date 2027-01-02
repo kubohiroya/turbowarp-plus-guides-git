@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: We restored an old version in Unit 6. This time I changed the stars to 7 as a test, but I haven't recorded it yet. Is every way of "going back" the same?
+        text: We restored an old version in Unit 6. This time I changed the stars to 7 as a test, but I haven't recorded it yet. Is every kind of "going back" the same?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: How you go back depends on how far you've recorded. First, find out whether the change is unsaved, saved or committed.
+        text: No, how you go back depends on how far you have recorded. First, please find out whether the change is unsaved, saved or committed.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: So if it's unsaved, I undo it, and if it's recorded, I choose an old version?
+        text: Unsaved, I undo it. Recorded, I pick an old version. Is that it?
         waitFor: advance
     - goto: feature
   feature:
@@ -110,25 +110,25 @@ scenes:
         styles:
           - pura
         anchor: capability
-        text: Yes. You can sometimes take back edits you haven't saved with the normal undo. If you've saved them, read the diff, edit what you want to fix, and save again.
+        text: Yes. You can sometimes take back edits you have not saved with the normal undo. If you have saved them, please read the diff, edit what you want to fix, and save again.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: feature-0
-        text: If you only chose the wrong thing to commit, clear its check mark. That's not the same as deleting the project's file.
+        text: If you only chose the wrong thing to commit, clear its check mark. That is not the same as deleting the project's file.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: feature-1
-        text: Is going back to an old version different from undoing just one change?
+        text: So going back to an old version and undoing just one change are different things?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: feature-2
-        text: Restoring an old version records the content of that project in a new commit. It doesn't delete the old history.
+        text: They are different. Restoring an old version records the content of that project in a new commit. It does not delete the old history.
         waitFor: advance
     - Pura.say:
         styles:
@@ -143,7 +143,7 @@ scenes:
           - span:
               text: undoes the changes of the commit you name
               style: keyword
-          - . That's not the same as restoring the whole old version.
+          - . That is not the same as restoring the whole old version.
         figure:
           asset: figure_git_recovery
           alt: Restoring a version adds a new commit R with the same content as B. Revert adds a new commit V that reverses only the change in C. Either way, the records of A, B and C stay.
@@ -153,13 +153,13 @@ scenes:
         styles:
           - moko
         anchor: revert-warning
-        text: Undoing a change can clash with other changes, so I won't try it straight away on the remote.
+        text: Undoing a change can clash with other changes. So I won't try it straight away on the remote.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: Let's predict which stage of the change we're taking back before we do anything. If I panic and take everything back, I might end up at breakfast.
+        text: First I'll predict which stage of the change I'm taking back. If I panic and take everything back, I might end up at breakfast.
         waitFor: advance
     - goto: practice
   practice:
@@ -196,7 +196,7 @@ scenes:
         anchor: prepare
         point:
           block: key
-        text: We won't use the result of the last restore. Open 07-recovery from the practice ZIP in another tab. It's a copy just for practice, with A→B→C recorded.
+        text: We will not use the result of the last restore. Please open 07-recovery from the practice ZIP in another tab. It is a copy just for practice, with A→B→C recorded.
         waitFor: advance
     - Pura.say:
         styles:
@@ -205,32 +205,32 @@ scenes:
         point:
           block: call
           input: count
-        text: The count on the left is 6 now. In the practice copy, change it to 7, and use Undo to put it back to 6 before you save.
+        text: The count on the left is 6 now. In the practice copy, please change it to 7, and use Undo to put it back to 6 before you save.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: saved-seven
-        text: Change it to 7 again, and this time save it. Look at the diff, then change it to 6 and save again. If a change is left over, start again with a new copy.
+        text: Please change it to 7 again, and this time save it. Look at the diff, then change it to 6 and save again. If a change is left over, start again with a new copy.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: practice-1
-        text: If I chose the wrong thing to commit, I just clear the check mark. If there's other work, I keep it in another copy and don't go on with the restore.
+        text: If I chose the wrong thing to commit, I just clear the check mark. If there's other work, I keep it in another copy. I don't go on with the restore.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: choose-b
         point: drawer.gitHistory
-        text: From here, it's about a recorded change. Find B in "Git history". This time the count stays at 6, and only the gap goes back to 60.
+        text: From here, it is about a recorded change. Please find B in "Git history". This time the count stays at 6, and only the gap goes back to 60.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-2
-        text: With the latest C open, choose "Restore This Version…" from the menu of B in the history. Read what will change, cancel once, and check that you're still at C.
+        text: With the latest C open, please choose "Restore This Version…" from the menu of B in the history. Read what will change, cancel once, and check that you are still at C.
         figure:
           asset: result_recovery_practice_2
           alt: The menu opened from the "⋯" in the row for B. "Restore This Version…" is in a red frame.
@@ -240,7 +240,7 @@ scenes:
         styles:
           - moko
         anchor: practice-3
-        text: Make sure there are no unsaved edits or uncommitted changes, then confirm the restore. Reload if you need to, run the code for the G key, and check that it now has 6 stars and a gap of 60.
+        text: No unsaved edits, no uncommitted changes. I checked, so I confirm the restore. I reload if I need to, and run the code for the G key. Yep, 6 stars and a gap of 60!
         figure:
           asset: result_recovery_practice_3
           alt: 'On top, before going back: "line up stars 6 50". Below, after restoring: "line up stars 6 60".'
@@ -250,7 +250,7 @@ scenes:
         styles:
           - pura
         anchor: practice-4
-        text: Open the history and see whether C is still there, with a new R after it. Nothing is sent to the remote by itself.
+        text: Please open the history. Is C still there, with a new R after it? Nothing is sent to the remote by itself.
         figure:
           asset: result_recovery_practice_4
           alt: "In the history, from the top, are the restoring commit, C: 6 stars, gap 50, B and A."
@@ -290,33 +290,33 @@ scenes:
           - pura
         anchor: question
         text: |-
-          You made a mistake in a change you've already shared. Should you force the history to be deleted?
-          Think of your answer, then go on.
+          You made a mistake in a change you have already shared. Should you force the history to be deleted?
+          Please think of your answer, then go on.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: explanation
-        text: No. It affects other people, too. Think about a commit that fixes the change, or a revert, and talk it over.
+        text: No. It affects other people, too. Please think about a commit that fixes the change, or a revert, and talk it over.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: caution-0
-        text: If you have other work that's unsaved or uncommitted, stop and protect it. Neither restoring nor reverting deletes the past history itself.
+        text: If you have other work that is unsaved or uncommitted, please stop and protect it. Neither restoring nor reverting deletes the past history itself.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: caution-1
-        text: "Explain each of these: wanting to look at the past, wanting to get content back, and wanting to undo one change."
+        text: I just want to look at the past. I want to get content back. I want to undo one change. Those are three different things to do.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: takeaway
-        text: After C there's R, with 6 stars and a gap of 60, and the past history stays. If I couldn't check it all the way to reloading and running, I'll record it as not done.
+        text: After C there's R, with 6 stars and a gap of 60, and the past history is still there. If I couldn't check it all the way to reloading and running, I write it down as not done.
         waitFor: advance
 bubbleStyles:
   pura:

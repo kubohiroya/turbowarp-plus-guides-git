@@ -60,19 +60,19 @@ scenes:
       styles:
       - moko
       anchor: want
-      text: もし、太郎が箱を開けずに持って帰ったら？
+      text: "もしもさ、太郎が箱を開けないで持って帰ったら、どうなるの？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: clarify
-      text: その結末も上演してみようか。
+      text: "気になりますね。その結末も上演してみましょうか。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: answer
-      text: でも、前の結末も残しておきたいよ。
+      text: "でも、前の結末も残しときたい。どっちも好きなんだもん。"
       waitFor: advance
   - goto: feature
   feature:
@@ -106,10 +106,9 @@ scenes:
       - pura
       anchor: capability
       text:
-      - span:
-          text: ブランチ
-          style: keyword
-      - で試作を分けよう。今の版を出発点に、別の結末を記録できるよ。
+        - "それなら、"
+        - span: {text: "ブランチ", style: keyword}
+        - "で試作を分けましょう。今の版を出発点に、別の結末を記録できますよ。"
       waitFor: advance
       figure:
         asset: figure_git_story_ending
@@ -119,24 +118,24 @@ scenes:
       styles:
       - moko
       anchor: feature-0
-      text: 観客が「開ける」と「開けない」を選べるようになるの？
+      text: "おー、じゃあ観客が「開ける」と「開けない」を選べるようになるの？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: feature-1
-      text: 今回は作る人が版を選ぶよ。観客に選んでもらうには、台本の中にも選択肢が必要だね。
+      text: "残念ながら、今回は作る人が版を選びます。観客に選んでもらうには、台本の中にも選択肢が必要なんです。"
       waitFor: advance
   - Pura.say:
       styles: [pura]
       anchor: look-closely
-      text: "枝を選ぶのは作品を作る人だよ。上演中に観客が結末を選ぶ機能は増えないんだ。"
+      text: "大事なことなので、もう一度。枝を選ぶのは作品を作る人です。上演中に観客が結末を選ぶ機能は増えません。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: how
-      text: じゃあ試作では、箱を持った姿のまま「このまま持って帰ろう。」と言わせるよ。
+      text: "そっか。じゃあ試作だと、箱を持った姿のまま「このまま持って帰ろう。」って言わせるね。中身、おまんじゅうかもしれないのに。"
       waitFor: advance
   - goto: practice
   practice:
@@ -169,13 +168,13 @@ scenes:
       styles: [pura]
       anchor: diagram-pause
       point: tutorial.notes
-      text: "「解説」の動く図で、元の結末が残る枝を追ってみよう。"
+      text: "「解説」の動く図で、元の結末が残る枝を追ってみましょう。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: prepare
-      text: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。
+      text: "最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習してください。班の作品にはまだ何も送られません。"
       waitFor: advance
       point:
         block: preview
@@ -183,42 +182,42 @@ scenes:
       styles: [pura]
       anchor: preview-result
       point: {block: finish}
-      text: "最後は試作の結末だね。班の作品では枝の名前を確かめてから編集しよう。"
+      text: "最後は試作の結末ですね。班の作品では、枝の名前を確かめてから編集してください。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: ready
-      text: ここからは班の実習だね。第20単元のIssueと開始版の main がある。
+      text: "ここからは班の実習！ 第20単元のIssueと、開始版の main、どっちもそろってるよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-0
-      text: main のコミットIDを控え、ending-keep を作ろう。今のブランチ名を確認しよう。
+      text: "main のコミットIDを控え、ending-keep を作ってください。今のブランチ名を確認しましょう。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-1
-      text: ending で「中が気になるけど、約束したんだ。」と迷わせ、最後の衣装を Urashima-box-1 にして「このまま持って帰ろう。」で終えよう。
+      text: "ending で「中が気になるけど、約束したんだ。」と迷わせてください。最後の衣装を Urashima-box-1 にして「このまま持って帰ろう。」で終えましょう。"
       waitFor: advance
   - Moko.say:
       styles: [moko]
       anchor: compare-result
-      text: "試作を開いたら閉じた箱、元の枝を開いたら煙。二つを順に見て確かめよう。"
+      text: "試作を開いたら、箱は閉じてる。元の枝を開いたら、煙がもくもく。順番に見ると、ちゃんと違う！"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-2
-      text: 上演してIssueの条件を確認し、番号を記録に添えて送ろう。main に切り替えて元の結末が残っているかも見よう。
+      text: "上演してIssueの条件を確認し、番号を記録に添えて送りましょう。main に切り替えて、元の結末が残っているかも見てください。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: check
-      text: 記録に残すことを確かめるね。元の結末を保ったまま、別の結末をブランチに記録した。
+      text: "記録する前に確認ね。元の結末はそのまま。別の結末は、ブランチに記録した。"
       waitFor: advance
   - goto: more
   more:
@@ -247,35 +246,35 @@ scenes:
           - join:
             - "\n4 "
             - variable: more_title
-  - Pura.say:
-      styles:
-      - pura
-      anchor: question
-      text: 上演中の観客はブランチを選んで結末を変えられる？　自分の答えを考えてから進もう。
-      waitFor: advance
   - Moko.say:
       styles:
       - moko
+      anchor: question
+      text: "上演中の観客はブランチを選んで結末を変えられる？　みんなも、自分の答えを考えてから進んでね。"
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
       anchor: explanation
-      text: 今回のブランチを選ぶのは制作者。観客が上演中に選ぶには、台本に選択肢と行き先を用意する必要がある。
+      text: "今回のブランチを選ぶのは制作者です。観客が上演中に選ぶには、台本に選択肢と行き先を用意する必要があります。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: recovery
-      text: main で編集していたら、変更を捨てずに作業用ブランチへ引き継ごう。切り替えを拒否されたら別名で控えを保存してから相談しよう。
+      text: "main で編集していたら、変更を捨てずに作業用ブランチへ引き継いでください。切り替えを拒否されたら、別名で控えを保存してから相談しましょう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: reflection
-      text: 実際にできた操作と、見本で考えたことは分けて書くね。
+      text: "ほんとにできた操作と、見本で考えただけのことは、分けて書いとくね。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: caution
-      text: 本編に戻る前に試作を保存してコミットしよう。上演するときは今どの枝か、確かめてね。
+      text: "本編に戻る前に、試作を保存してコミットしてください。上演するときは、今どの枝にいるか確かめてくださいね。"
       waitFor: advance
 bubbleStyles:
   pura:

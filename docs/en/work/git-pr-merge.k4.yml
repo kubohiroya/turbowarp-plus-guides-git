@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I learned at the crosswalk that red means stop, but… The review was OK, and the automatic check is red. Can we merge?
+        text: I learned at the crosswalk that red means stop, but... The review was OK, and the automatic check is red. Can I just merge?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: Wait. The automatic check, called CI, has failed. Let's read what failed first.
+        text: Please wait a moment. The automatic check, called CI, has failed. First, let us read what failed.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: Do we need to look at both the review and the automatic check?
+        text: Aw, do we have to look at both the review and the automatic check?
         waitFor: advance
     - goto: feature
   feature:
@@ -110,19 +110,19 @@ scenes:
         styles:
           - pura
         anchor: capability
-        text: Yes. CI runs a fixed set of checks every time there's a change. It finds problems from a different angle than a review.
+        text: Yes, both. CI runs a fixed set of checks every time there is a change. It finds problems from a different angle than a review.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: feature-0
-        text: Read why it failed, fix it, and look at the checks and the review for the latest commit. Even green doesn't promise that the game is fun to play.
+        text: Please read why it failed, fix it, and look at the checks and the review for the latest commit. Note that even green does not promise that the game is fun to play.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: feature-1
-        text: Is "Squash and merge" the same as a normal merge?
+        text: There's a "Squash and merge" button. Is it the same as a normal merge?
         waitFor: advance
     - Pura.say:
         styles:
@@ -147,19 +147,19 @@ scenes:
         styles:
           - moko
         anchor: ci-missing
-        text: If no check is shown, does that mean it passed?
+        text: No checks showing at all. So that means it passed?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: ci-missing-answer
-        text: No. Sometimes no checks have been set up. Find out which checks and rules you need.
+        text: No, it does not. Sometimes no checks have been set up. Please find out which checks and rules you need.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: Even after the merge, both of us might still have the old version on our own devices.
+        text: Even after the merge, our own copies might still be the old version. Like yesterday's leftovers in the fridge.
         waitFor: advance
     - goto: practice
   practice:
@@ -196,44 +196,44 @@ scenes:
         anchor: prepare
         point:
           block: key
-        text: How do you check what starts from the G key before you take the change in? Carry on with the mock PR in the practice guide, and look at how failed, not set up and passed checks differ.
+        text: How do you check what starts from the G key before you take the change in? Please carry on with the mock PR in the practice guide, and look at how failed, not set up and passed checks differ.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-0
-        text: Read the latest diff, the branch it goes into, the review and the check results, and list what must be true before you can merge.
+        text: Please read the latest diff, the branch it goes into, the review and the check results, and list what must be true before you can merge.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: no-check
         point: tutorial.notes
-        text: Look at the order of the checks in "Explanation". If the result is empty, don't decide that it passed. Ask your teacher what to check, and how.
+        text: Let us look at the order of the checks in "Explanation". If the result is empty, please do not decide that it passed. Ask your teacher what to check, and how.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: practice-1
-        text: I don't take in the version whose check failed. I look at the check and the second review of the fixed version.
+        text: The version whose check failed? Not taking it in. I'll look at the check and the second review of the fixed version, then decide.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: mock-choice
-        text: On paper, write either "Not yet" or "OK to take in", and your reasons. From here on, doing it for real needs permission.
+        text: On paper, please write either "Not yet" or "OK to take in", and your reasons. From here on, doing it for real needs permission.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-2
-        text: Merge only in a practice PR you're allowed to use. With a squash, main gets one new commit.
+        text: Please merge only in a practice PR you are allowed to use. With a squash, main gets one new commit.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: practice-3
-        text: We both switch to main, fetch and pull to get the new version, and load the project again.
+        text: We both switch to main, then fetch and pull to get the new version. Then load the project again!
         waitFor: advance
     - Moko.say:
         styles:
@@ -242,13 +242,13 @@ scenes:
         point:
           block: call
           input: gap
-        text: The one to check is this number on the right. Let's both open the same version and read out whether the gap is what was proposed.
+        text: This number on the right is the one to check. Let's both open the same version and read it out together. Is the gap what was proposed?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-4
-        text: Check the count, the gap and the backdrop, then clean up the work branch you don't need. If you did the mock practice, record that you didn't do a real PR.
+        text: Please check the count, the gap and the backdrop, and then clean up the work branch you do not need. If you did the mock practice, please record that you did not do a real PR.
         waitFor: advance
     - goto: more
   more:
@@ -284,26 +284,26 @@ scenes:
           - pura
         anchor: question
         text: |-
-          GitHub says it's merged, but your own screen shows the old version. What do you check?
-          Think of your answer, then go on.
+          GitHub says it is merged, but your own screen shows the old version. What do you check?
+          Please think of your answer, then go on.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: explanation
-        text: Tell apart main on the remote, your own main, and the version open in the editor. Then sync and load it again.
+        text: Please tell apart main on the remote, your own main, and the version open in the editor. Then sync and load it again. In fact, these three are separate records kept in separate places, and... it is a long story, so I will stop here.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: caution-0
-        text: Don't merge if there's a conflict or a required check has failed. If you can't really do it, check with the diagram and record it as not done.
+        text: Please do not merge if there is a conflict or a required check has failed. If you cannot really do it, check with the diagram and record it as not done.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: caution-1
-        text: Tell the other person the ID of the merged commit and how the project should behave.
+        text: The ID of the merged commit, and how the project should behave. If I tell the other person those two, they can check it too.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -311,8 +311,8 @@ scenes:
           - moko
         anchor: takeaway
         text: |-
-          What to check at the end: it's merged, and main and the project match in both copies.
-          I'll record the parts I couldn't do as not done.
+          Final check! It's merged, and main and the project match in both copies.
+          Anything I couldn't do, I write down as not done.
         waitFor: advance
 bubbleStyles:
   pura:

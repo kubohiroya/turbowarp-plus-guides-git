@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>台本：Git：完成した変更を取り込もう</title><style>:root{color-scheme:light dark;--page:#f3f5fa;--ink:#263044;--card:#fff;--line:#d8dce7;--link:#584087;--soft:#eee8ff;--muted:#6b7389;--quote:#f7f5fc;--hit:#fff3c4}@media (prefers-color-scheme:dark){:root{--page:#172037;--ink:#edf2ff;--card:#222e47;--line:#435371;--link:#cabaff;--soft:#3e386b;--muted:#a3adc6;--quote:#2a3552;--hit:#5b4b12}}body{font:16px/1.8 system-ui,sans-serif;background:var(--page);color:var(--ink);margin:0}main{max-width:1760px;margin:auto;padding:24px}article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:18px 0}h1{font-size:26px}h2{font-size:20px}a{color:var(--link)}a:focus-visible{outline:3px solid currentColor}img{max-width:100%;height:auto}nav,a[data-project]{display:block;margin:12px 0}a[data-project]{padding:8px 12px;background:var(--soft);border-radius:6px}details{margin-top:12px}li{margin:6px 0}pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 0;overflow-x:auto;font:13px/1.6 ui-monospace,monospace}span.ln{display:inline-block;width:4em;padding-right:1em;text-align:right;color:var(--muted);user-select:none}div.action{position:relative}a.say{position:absolute;right:12px;font:12px system-ui,sans-serif}li:target,div.action:target{background:var(--hit,#fff3c4);outline:3px solid #f0c24b;border-radius:6px}a.term{color:inherit;text-decoration:underline dotted var(--link,#7051b5) 2px;text-underline-offset:3px}dfn{font-style:normal;font-weight:bold}</style><turbowarp-plus-header family-only data-guide-family><a href="https://kubohiroya.github.io/turbowarp-plus-packages/" style="display:block;padding:.5rem 1rem;font:600 .92rem/1.6 system-ui,sans-serif">TurboWarp Plus</a></turbowarp-plus-header><script type="module" data-guide-family src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js"></script><main><div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="../../index.html">講座トップ</a></div><nav><a href="../../glossary.html">用語索引</a> · <a href="../index.html">講座一覧</a> · <a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&autoplay=1&screen=editor&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-pr-merge-4.0.sb3%3Fv%3D40fffa2272716c7a">作品をエディターで開く</a></nav><h1>台本：Git：完成した変更を取り込もう</h1><p>作品に入っている紙芝居の台本（<code>git-pr-merge.k4.yml</code>）です。黄色の枠は、索引から選んだセリフを表示するシーンのアクションです。場面：<a href="#scene-motivation">動機</a> · <a href="#scene-feature">機能</a> · <a href="#scene-practice">使い方</a> · <a href="#scene-more">補足</a></p><pre><span class="ln" id="L1">1</span># この単元の正本。会話・場面・操作の順序をここで編集します。
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>台本：Git：完成した変更を取り込もう</title><style>:root{color-scheme:light dark;--page:#f3f5fa;--ink:#263044;--card:#fff;--line:#d8dce7;--link:#584087;--soft:#eee8ff;--muted:#6b7389;--quote:#f7f5fc;--hit:#fff3c4}@media (prefers-color-scheme:dark){:root{--page:#172037;--ink:#edf2ff;--card:#222e47;--line:#435371;--link:#cabaff;--soft:#3e386b;--muted:#a3adc6;--quote:#2a3552;--hit:#5b4b12}}body{font:16px/1.8 system-ui,sans-serif;background:var(--page);color:var(--ink);margin:0}main{max-width:1760px;margin:auto;padding:24px}article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:18px 0}h1{font-size:26px}h2{font-size:20px}a{color:var(--link)}a:focus-visible{outline:3px solid currentColor}img{max-width:100%;height:auto}nav,a[data-project]{display:block;margin:12px 0}a[data-project]{padding:8px 12px;background:var(--soft);border-radius:6px}details{margin-top:12px}li{margin:6px 0}pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 0;overflow-x:auto;font:13px/1.6 ui-monospace,monospace}span.ln{display:inline-block;width:4em;padding-right:1em;text-align:right;color:var(--muted);user-select:none}div.action{position:relative}a.say{position:absolute;right:12px;font:12px system-ui,sans-serif}li:target,div.action:target{background:var(--hit,#fff3c4);outline:3px solid #f0c24b;border-radius:6px}a.term{color:inherit;text-decoration:underline dotted var(--link,#7051b5) 2px;text-underline-offset:3px}dfn{font-style:normal;font-weight:bold}</style><turbowarp-plus-header family-only data-guide-family><a href="https://kubohiroya.github.io/turbowarp-plus-packages/" style="display:block;padding:.5rem 1rem;font:600 .92rem/1.6 system-ui,sans-serif">TurboWarp Plus</a></turbowarp-plus-header><script type="module" data-guide-family src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js"></script><main><div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="../../index.html">講座トップ</a></div><nav><a href="../../glossary.html">用語索引</a> · <a href="../index.html">講座一覧</a> · <a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&autoplay=1&screen=editor&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-pr-merge-4.0.sb3%3Fv%3Dad118fe2a4896b98">作品をエディターで開く</a></nav><h1>台本：Git：完成した変更を取り込もう</h1><p>作品に入っている紙芝居の台本（<code>git-pr-merge.k4.yml</code>）です。黄色の枠は、索引から選んだセリフを表示するシーンのアクションです。場面：<a href="#scene-motivation">動機</a> · <a href="#scene-feature">機能</a> · <a href="#scene-practice">使い方</a> · <a href="#scene-more">補足</a></p><pre><span class="ln" id="L1">1</span># この単元の正本。会話・場面・操作の順序をここで編集します。
 <span class="ln" id="L2">2</span>kamishibai: '4.0'
 <span class="ln" id="L3">3</span>stage:
 <span class="ln" id="L4">4</span>  width: 480
@@ -55,19 +55,19 @@
 <span class="ln" id="L55">55</span>      styles:
 <span class="ln" id="L56">56</span>      - moko
 <span class="ln" id="L57">57</span>      anchor: want
-<span class="ln" id="L58">58</span>      text: &quot;赤は止まれって、横断歩道で習ったけど……。レビューはOKだったけど、自動検査の結果が赤だ。マージしていいかな？&quot;
+<span class="ln" id="L58">58</span>      text: &quot;赤は止まれって、横断歩道で習ったけど……。レビューはOKなのに、自動検査の結果が赤なんだ。マージしちゃっていい？&quot;
 <span class="ln" id="L59">59</span>      waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../github.html#git-pr-merge--clarify">会話で読む</a><span class="ln" id="L60">60</span>  - Pura.say:
 <span class="ln" id="L61">61</span>      styles:
 <span class="ln" id="L62">62</span>      - pura
 <span class="ln" id="L63">63</span>      anchor: clarify
-<span class="ln" id="L64">64</span>      text: &quot;待って。CI（シーアイ）という自動検査が失敗しているんだね。まず何が失敗したか読もう。&quot;
+<span class="ln" id="L64">64</span>      text: &quot;少し待ってください。CI（シーアイ）という自動検査が失敗しています。まず、何が失敗したかを読みましょう。&quot;
 <span class="ln" id="L65">65</span>      waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../github.html#git-pr-merge--answer">会話で読む</a><span class="ln" id="L66">66</span>  - Moko.say:
 <span class="ln" id="L67">67</span>      styles:
 <span class="ln" id="L68">68</span>      - moko
 <span class="ln" id="L69">69</span>      anchor: answer
-<span class="ln" id="L70">70</span>      text: &quot;レビューと自動検査の両方を見る必要があるの？&quot;
+<span class="ln" id="L70">70</span>      text: &quot;えー、レビューも自動検査も、両方見ないとだめ？&quot;
 <span class="ln" id="L71">71</span>      waitFor: advance
 </div><span class="ln" id="L72">72</span>  - goto: feature
 <span class="ln" id="L73">73</span><span id="scene-feature"></span>  feature:
@@ -102,19 +102,19 @@
 <span class="ln" id="L102">102</span>      styles:
 <span class="ln" id="L103">103</span>      - pura
 <span class="ln" id="L104">104</span>      anchor: capability
-<span class="ln" id="L105">105</span>      text: &quot;うん。CIは変更のたびに決められた検査を実行する仕組み。レビューとは違う視点で問題を見つけるよ。&quot;
+<span class="ln" id="L105">105</span>      text: &quot;はい、両方です。CIは、変更のたびに決められた検査を実行する仕組みです。レビューとは違う視点で問題を見つけてくれますよ。&quot;
 <span class="ln" id="L106">106</span>      waitFor: advance
 </div><div class="action" id="feature-0"><a class="say" href="../github.html#git-pr-merge--feature-0">会話で読む</a><span class="ln" id="L107">107</span>  - Pura.say:
 <span class="ln" id="L108">108</span>      styles:
 <span class="ln" id="L109">109</span>      - pura
 <span class="ln" id="L110">110</span>      anchor: feature-0
-<span class="ln" id="L111">111</span>      text: &quot;失敗の理由を読んで修正し、最新のコミットに対する検査とレビューを確認する。緑でも実際の遊びやすさまでは保証しない。&quot;
+<span class="ln" id="L111">111</span>      text: &quot;失敗の理由を読んで修正し、最新のコミットに対する検査とレビューを確認してください。なお、緑でも実際の遊びやすさまでは保証しません。&quot;
 <span class="ln" id="L112">112</span>      waitFor: advance
 </div><div class="action" id="feature-1"><a class="say" href="../github.html#git-pr-merge--feature-1">会話で読む</a><span class="ln" id="L113">113</span>  - Moko.say:
 <span class="ln" id="L114">114</span>      styles:
 <span class="ln" id="L115">115</span>      - moko
 <span class="ln" id="L116">116</span>      anchor: feature-1
-<span class="ln" id="L117">117</span>      text: スカッシュしてマージは普通のマージと同じなの？
+<span class="ln" id="L117">117</span>      text: &quot;「スカッシュしてマージ」ってボタンがある。普通のマージと同じ？&quot;
 <span class="ln" id="L118">118</span>      waitFor: advance
 </div><div class="action" id="feature-2"><a class="say" href="../github.html#git-pr-merge--feature-2">会話で読む</a><span class="ln" id="L119">119</span>  - Pura.say:
 <span class="ln" id="L120">120</span>      styles:
@@ -122,9 +122,9 @@
 <span class="ln" id="L122">122</span>      anchor: feature-2
 <span class="ln" id="L123">123</span>      text:
 <span class="ln" id="L124">124</span>        - span: {text: &quot;スカッシュマージ&quot;, style: keyword}
-<span class="ln" id="L125">125</span>        - &quot;は提案の変更を&quot;
+<span class="ln" id="L125">125</span>        - &quot;は、提案の変更を&quot;
 <span class="ln" id="L126">126</span>        - span: {text: &quot;一つの新しいコミット&quot;, style: keyword}
-<span class="ln" id="L127">127</span>        - &quot;にまとめてmainへ入れる方法。通常のマージとは履歴の形が違うよ。&quot;
+<span class="ln" id="L127">127</span>        - &quot;にまとめてmainへ入れる方法です。通常のマージとは、履歴の形が違います。&quot;
 <span class="ln" id="L128">128</span>      figure:
 <span class="ln" id="L129">129</span>        asset: figure_git_pr_merge
 <span class="ln" id="L130">130</span>        alt: &quot;完成した変更を取り込もう：提案：コミット D、E、スカッシュ：変更をまとめる、main：新しいコミット S&quot;
@@ -134,19 +134,19 @@
 <span class="ln" id="L134">134</span>      styles:
 <span class="ln" id="L135">135</span>      - moko
 <span class="ln" id="L136">136</span>      anchor: ci-missing
-<span class="ln" id="L137">137</span>      text: &quot;検査が表示されないのは、検査に合格したということ？&quot;
+<span class="ln" id="L137">137</span>      text: &quot;検査が何も出てない。ってことは、合格？&quot;
 <span class="ln" id="L138">138</span>      waitFor: advance
 </div><div class="action" id="ci-missing-answer"><a class="say" href="../github.html#git-pr-merge--ci-missing-answer">会話で読む</a><span class="ln" id="L139">139</span>  - Pura.say:
 <span class="ln" id="L140">140</span>      styles:
 <span class="ln" id="L141">141</span>      - pura
 <span class="ln" id="L142">142</span>      anchor: ci-missing-answer
-<span class="ln" id="L143">143</span>      text: &quot;違うよ。検査が設定されていない場合もある。必要な検査とルールを確かめよう。&quot;
+<span class="ln" id="L143">143</span>      text: &quot;いいえ、違います。検査が設定されていない場合もあります。必要な検査とルールを確かめてください。&quot;
 <span class="ln" id="L144">144</span>      waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../github.html#git-pr-merge--how">会話で読む</a><span class="ln" id="L145">145</span>  - Moko.say:
 <span class="ln" id="L146">146</span>      styles:
 <span class="ln" id="L147">147</span>      - moko
 <span class="ln" id="L148">148</span>      anchor: how
-<span class="ln" id="L149">149</span>      text: &quot;マージが済んでも、二人の手元にはまだ古い版があるかもしれないね。&quot;
+<span class="ln" id="L149">149</span>      text: &quot;マージが済んでも、ぼくらの手元はまだ古い版かも。冷蔵庫に昨日のおかずが残ってるみたいに。&quot;
 <span class="ln" id="L150">150</span>      waitFor: advance
 </div><span class="ln" id="L151">151</span>  - goto: practice
 <span class="ln" id="L152">152</span><span id="scene-practice"></span>  practice:
@@ -182,54 +182,54 @@
 <span class="ln" id="L182">182</span>      - pura
 <span class="ln" id="L183">183</span>      anchor: prepare
 <span class="ln" id="L184">184</span>      point: {block: key}
-<span class="ln" id="L185">185</span>      text: &quot;Gキーから始まる動きを、取り込む前にどう確かめる？練習ガイドの模擬PRの続きで、検査失敗、未設定、成功の違いを確認しよう。&quot;
+<span class="ln" id="L185">185</span>      text: &quot;Gキーから始まる動きを、取り込む前にどう確かめましょうか？ 練習ガイドの模擬PRの続きで、検査失敗、未設定、成功の違いを確認してください。&quot;
 <span class="ln" id="L186">186</span>      waitFor: advance
 </div><div class="action" id="practice-0"><a class="say" href="../github.html#git-pr-merge--practice-0">会話で読む</a><span class="ln" id="L187">187</span>  - Pura.say:
 <span class="ln" id="L188">188</span>      styles:
 <span class="ln" id="L189">189</span>      - pura
 <span class="ln" id="L190">190</span>      anchor: practice-0
-<span class="ln" id="L191">191</span>      text: &quot;最新の差分・取り込み先・レビュー・検査結果を読み、マージできる条件を挙げる。&quot;
+<span class="ln" id="L191">191</span>      text: &quot;最新の差分・取り込み先・レビュー・検査結果を読み、マージできる条件を挙げてください。&quot;
 <span class="ln" id="L192">192</span>      waitFor: advance
 </div><div class="action" id="no-check"><a class="say" href="../github.html#git-pr-merge--no-check">会話で読む</a><span class="ln" id="L193">193</span>  - Pura.say:
 <span class="ln" id="L194">194</span>      styles: [pura]
 <span class="ln" id="L195">195</span>      anchor: no-check
 <span class="ln" id="L196">196</span>      point: tutorial.notes
-<span class="ln" id="L197">197</span>      text: &quot;「解説」で検査の順を見よう。結果の欄が空なら、成功したと決めず、何をどう確かめるか先生に相談しよう。&quot;
+<span class="ln" id="L197">197</span>      text: &quot;「解説」で検査の順を見ましょう。結果の欄が空なら、成功したと決めず、何をどう確かめるか先生に相談してくださいね。&quot;
 <span class="ln" id="L198">198</span>      waitFor: advance
 </div><div class="action" id="practice-1"><a class="say" href="../github.html#git-pr-merge--practice-1">会話で読む</a><span class="ln" id="L199">199</span>  - Moko.say:
 <span class="ln" id="L200">200</span>      styles:
 <span class="ln" id="L201">201</span>      - moko
 <span class="ln" id="L202">202</span>      anchor: practice-1
-<span class="ln" id="L203">203</span>      text: &quot;検査が失敗している版は見送り、修正版の検査と再レビューを確認する。&quot;
+<span class="ln" id="L203">203</span>      text: &quot;検査が失敗してる版は、見送り。直した版の検査と再レビューを見てから決めるよ。&quot;
 <span class="ln" id="L204">204</span>      waitFor: advance
 </div><div class="action" id="mock-choice"><a class="say" href="../github.html#git-pr-merge--mock-choice">会話で読む</a><span class="ln" id="L205">205</span>  - Pura.say:
 <span class="ln" id="L206">206</span>      styles: [pura]
 <span class="ln" id="L207">207</span>      anchor: mock-choice
-<span class="ln" id="L208">208</span>      text: &quot;紙の上なら「今は見送る」「取り込んでよい」のどちらかと、根拠を書こう。ここからの実操作には許可が要るよ。&quot;
+<span class="ln" id="L208">208</span>      text: &quot;紙の上で、「今は見送る」「取り込んでよい」のどちらかと、その根拠を書いてください。ここからの実操作には許可が要ります。&quot;
 <span class="ln" id="L209">209</span>      waitFor: advance
 </div><div class="action" id="practice-2"><a class="say" href="../github.html#git-pr-merge--practice-2">会話で読む</a><span class="ln" id="L210">210</span>  - Pura.say:
 <span class="ln" id="L211">211</span>      styles:
 <span class="ln" id="L212">212</span>      - pura
 <span class="ln" id="L213">213</span>      anchor: practice-2
-<span class="ln" id="L214">214</span>      text: &quot;許可された練習PRでのみマージ。スカッシュならmainに新しい一つのコミットができる。&quot;
+<span class="ln" id="L214">214</span>      text: &quot;マージしてよいのは、許可された練習PRだけです。スカッシュなら、mainに新しい一つのコミットができます。&quot;
 <span class="ln" id="L215">215</span>      waitFor: advance
 </div><div class="action" id="practice-3"><a class="say" href="../github.html#git-pr-merge--practice-3">会話で読む</a><span class="ln" id="L216">216</span>  - Moko.say:
 <span class="ln" id="L217">217</span>      styles:
 <span class="ln" id="L218">218</span>      - moko
 <span class="ln" id="L219">219</span>      anchor: practice-3
-<span class="ln" id="L220">220</span>      text: &quot;二人がmainへ切り替え、fetch・pullして新しい版を取得し、作品を再読込する。&quot;
+<span class="ln" id="L220">220</span>      text: &quot;二人ともmainへ切り替えて、fetch・pullで新しい版を取ってくる。それから作品を再読込！&quot;
 <span class="ln" id="L221">221</span>      waitFor: advance
 </div><div class="action" id="after-merge"><a class="say" href="../github.html#git-pr-merge--after-merge">会話で読む</a><span class="ln" id="L222">222</span>  - Moko.say:
 <span class="ln" id="L223">223</span>      styles: [moko]
 <span class="ln" id="L224">224</span>      anchor: after-merge
 <span class="ln" id="L225">225</span>      point: {block: call, input: gap}
-<span class="ln" id="L226">226</span>      text: &quot;確認するのはこの右の数だね。二人で同じ版を開いて、間隔が提案どおりか読み上げよう。&quot;
+<span class="ln" id="L226">226</span>      text: &quot;確かめるのはこの右の数だね。二人で同じ版を開いて、せーので読み上げよう。間隔、提案どおりになってる？&quot;
 <span class="ln" id="L227">227</span>      waitFor: advance
 </div><div class="action" id="practice-4"><a class="say" href="../github.html#git-pr-merge--practice-4">会話で読む</a><span class="ln" id="L228">228</span>  - Pura.say:
 <span class="ln" id="L229">229</span>      styles:
 <span class="ln" id="L230">230</span>      - pura
 <span class="ln" id="L231">231</span>      anchor: practice-4
-<span class="ln" id="L232">232</span>      text: &quot;個数・間隔・背景を確認してから、不要な作業ブランチを片づける。模擬は実PR未実施と記録しよう。&quot;
+<span class="ln" id="L232">232</span>      text: &quot;個数・間隔・背景を確認してから、不要な作業ブランチを片づけましょう。模擬で行った場合は、実PR未実施と記録してください。&quot;
 <span class="ln" id="L233">233</span>      waitFor: advance
 </div><span class="ln" id="L234">234</span>  - goto: more
 <span class="ln" id="L235">235</span><span id="scene-more"></span>  more:
@@ -264,38 +264,38 @@
 <span class="ln" id="L264">264</span>      styles:
 <span class="ln" id="L265">265</span>      - pura
 <span class="ln" id="L266">266</span>      anchor: question
-<span class="ln" id="L267">267</span>      text: 'GitHubでマージ済みと表示されたのに手元の画面は古い。何を確かめる？
-</div><span class="ln" id="L268">268</span>
-<span class="ln" id="L269">269</span>        答えを考えてから次へ進もう。'
+<span class="ln" id="L267">267</span>      text: |-
+<span class="ln" id="L268">268</span>        GitHubでマージ済みと表示されたのに、手元の画面は古いままです。何を確かめますか？
+<span class="ln" id="L269">269</span>        答えを考えてから、次へ進んでくださいね。
 <span class="ln" id="L270">270</span>      waitFor: advance
-<div class="action" id="explanation"><a class="say" href="../github.html#git-pr-merge--explanation">会話で読む</a><span class="ln" id="L271">271</span>  - Pura.say:
+</div><div class="action" id="explanation"><a class="say" href="../github.html#git-pr-merge--explanation">会話で読む</a><span class="ln" id="L271">271</span>  - Pura.say:
 <span class="ln" id="L272">272</span>      styles:
 <span class="ln" id="L273">273</span>      - pura
 <span class="ln" id="L274">274</span>      anchor: explanation
-<span class="ln" id="L275">275</span>      text: 共有先main、手元main、エディターが開いている版を区別して同期・再読込する。
+<span class="ln" id="L275">275</span>      text: &quot;共有先のmain、手元のmain、エディターが開いている版を区別して、同期・再読込してください。実はこの三つ、別々の場所にある別々の記録で……語り出すと長いので、ここまでにします。&quot;
 <span class="ln" id="L276">276</span>      waitFor: advance
 </div><div class="action" id="caution-0"><a class="say" href="../github.html#git-pr-merge--caution-0">会話で読む</a><span class="ln" id="L277">277</span>  - Pura.say:
 <span class="ln" id="L278">278</span>      styles:
 <span class="ln" id="L279">279</span>      - pura
 <span class="ln" id="L280">280</span>      anchor: caution-0
-<span class="ln" id="L281">281</span>      text: 競合や必要な検査の失敗があればマージしない。実際に操作できない場合は図で確認して未実施を記録する。
+<span class="ln" id="L281">281</span>      text: &quot;競合や必要な検査の失敗があれば、マージしないでください。実際に操作できない場合は、図で確認して未実施を記録しましょう。&quot;
 <span class="ln" id="L282">282</span>      waitFor: advance
 </div><div class="action" id="caution-1"><a class="say" href="../github.html#git-pr-merge--caution-1">会話で読む</a><span class="ln" id="L283">283</span>  - Moko.say:
 <span class="ln" id="L284">284</span>      styles:
 <span class="ln" id="L285">285</span>      - moko
 <span class="ln" id="L286">286</span>      anchor: caution-1
-<span class="ln" id="L287">287</span>      text: 統合したコミットIDと期待した動作を相手に説明しよう。
+<span class="ln" id="L287">287</span>      text: &quot;統合したコミットIDと、どう動けば正解か。この二つを伝えれば、相手も確かめられるよね。&quot;
 <span class="ln" id="L288">288</span>      waitFor: advance
 </div><span class="ln" id="L289">289</span>  - Moko.setSkin: MokoCelebrate
 <div class="action" id="takeaway"><a class="say" href="../github.html#git-pr-merge--takeaway">会話で読む</a><span class="ln" id="L290">290</span>  - Moko.say:
 <span class="ln" id="L291">291</span>      styles:
 <span class="ln" id="L292">292</span>      - moko
 <span class="ln" id="L293">293</span>      anchor: takeaway
-<span class="ln" id="L294">294</span>      text: '終了時に確かめること：マージ済み、両コピーのmainと作品が一致。
-</div><span class="ln" id="L295">295</span>
-<span class="ln" id="L296">296</span>        操作できなかった部分は未実施として記録するね。'
+<span class="ln" id="L294">294</span>      text: |-
+<span class="ln" id="L295">295</span>        終わる前にチェック！ マージ済みで、両方のコピーのmainと作品が一致してる。
+<span class="ln" id="L296">296</span>        操作できなかったところは、未実施って記録しとくね。
 <span class="ln" id="L297">297</span>      waitFor: advance
-<span class="ln" id="L298">298</span>bubbleStyles:
+</div><span class="ln" id="L298">298</span>bubbleStyles:
 <span class="ln" id="L299">299</span>  pura:
 <span class="ln" id="L300">300</span>    fillColor: '#cfe2ff'
 <span class="ln" id="L301">301</span>  moko:

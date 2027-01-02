@@ -23,42 +23,42 @@ figures:
 lines:
   want:
     ja: 星を6個に増やしたら、昨日の5個の作品も見せたくなった。最終版の最終版.sb3が増えちゃう！ そのうち『本当の最終版_これで最後.sb3』まで出てきそう。
-    en: I changed the stars to 6, and now I want to show yesterday's version with 5, too. I'm getting more and more files like final_final.sb3! Next it'll be "the_real_final_this_is_it.sb3".
+    en: I changed the stars to 6, and now I want to show yesterday's version with 5, too. I'm drowning in files like final_final.sb3! Next it'll be "the_real_final_this_is_it.sb3".
   clarify:
-    ja: そういうときはGit（ギット）という道具を使うといいよ！
-    en: That's when a tool called Git comes in handy!
+    ja: それは困りますね。そういうときは、Git（ギット）という道具がお役に立ちますよ！
+    en: That is a problem. This is exactly when a tool called Git comes in handy!
   answer:
     ja: Gitって何？ 新しい作品ファイルを作るのとは違うの？
     en: What's Git? Is it different from making a new project file?
   git-definition:
-    ja: Gitは作品の変更を記録して、前の状態と比べたり取り戻したりできる道具だよ。こういう仕組みをバージョン管理というんだ。
-    en: Git is a tool that records the changes to your project, so you can compare it with an earlier state or get that state back. This is called version control.
+    ja: はい、違います。Gitは作品の変更を記録して、前の状態と比べたり取り戻したりできる道具です。こういう仕組みをバージョン管理といいます。
+    en: Yes, it is different. Git is a tool that records the changes to your project, so you can compare it with an earlier state or get that state back. This is called version control.
   two-days:
-    ja: 月曜日は星が5個、火曜日は6個。月曜日の様子を残すには、5個のうちに記録しておくんだ。
-    en: On Monday there are 5 stars, and on Tuesday there are 6. To keep how it was on Monday, you record it while there are still 5.
+    ja: たとえば、月曜日は星が5個、火曜日は6個だとします。月曜日の様子を残すには、5個のうちに記録しておくんです。
+    en: For example, on Monday there are 5 stars, and on Tuesday there are 6. To keep how it was on Monday, you record it while there are still 5.
   git-local:
-    ja: Gitは自分の端末だけでも使えるよ。GitHub（ギットハブ）は、仲間と記録を共有できるサービスなんだ。端末の外で記録をやりとりする場所を共有先と呼ぶよ。
+    ja: Gitは自分の端末だけでも使えます。GitHub（ギットハブ）は、仲間と記録を共有できるサービスです。端末の外で記録をやりとりする場所を、共有先と呼びますよ。
     en: You can use Git on your own device alone. GitHub is a service where you can share the records with others. A place outside your device where you exchange records is called a remote.
   history-definition:
-    ja: Gitで記録した一つ一つの状態を「版」、その記録を順に並べたものを「履歴」と呼ぶよ。
+    ja: Gitで記録した一つ一つの状態を「版」、その記録を順に並べたものを「履歴」と呼びます。
     en: Each state recorded with Git is called a "version", and those records in order are called the "history".
   sb3-definition:
-    ja: SB3は作品のコードや素材を一つにまとめて持ち運ぶファイルだよ。履歴そのものは入っていないんだ。
-    en: An SB3 is a file that packs a project's code and assets into one, so you can carry it around. The history itself isn't in it.
+    ja: SB3は、作品のコードや素材を一つにまとめて持ち運ぶファイルです。中身はZIPで……おっと。履歴そのものは入っていません。
+    en: An SB3 is a file that packs a project's code and assets into one, so you can carry it around. Inside, it is a ZIP file, and... oops. The history itself is not in it.
   commit-definition:
-    ja: 保存した作品を履歴に記録する操作や、記録された版を「コミット」と呼ぶよ。次の単元で実際に記録しよう。
-    en: Recording a saved project in the history is called "committing", and the recorded version is called a "commit". We'll really record one in the next unit.
+    ja: 保存した作品を履歴に記録する操作や、記録された版を「コミット」と呼びます。次の単元で、実際に記録しましょう。
+    en: Recording a saved project in the history is called "committing", and the recorded version is called a "commit". We will really record one in the next unit.
   git-why:
-    ja: なるほど！ まずは自分の作品の履歴を管理する場所を作りたいな。
-    en: I see! First, I want to make a place to manage the history of my own project.
+    ja: 名前がいっぱい出てきた……。とにかく、ぼくの作品の履歴をしまっとく場所がほしい！
+    en: So many new names... Anyway, I want a place to keep the history of my project!
   capability:
-    ja: その場所をリポジトリ（repository）と呼ぶよ。作品のファイルだけでなく、変更の記録も管理する場所なんだ。
+    ja: その場所をリポジトリ（repository）と呼びます。作品のファイルだけでなく、変更の記録も管理する場所です。
     en:
-      - 'That place is called a '
+      - "That place is called a "
       - span:
           text: repository
           style: keyword
-      - '. It manages not only the project''s files but also the '
+      - ". It manages not only the project's files but also the "
       - span:
           text: records of the changes
           style: keyword
@@ -71,35 +71,35 @@ lines:
         ja: 履歴管理を始める
         en: Start managing the history
   feature-0:
-    ja: Plus Editorでは作品フォルダに保存すると、コードと画像・音などの素材を別々のファイルとして扱えるよ。
+    ja: Plus Editorで作品フォルダに保存すると、コードと、画像・音などの素材を別々のファイルとして扱えますよ。
     en: In Plus Editor, when you save to a project folder, the code and the assets, such as pictures and sounds, become separate files.
   what-init:
-    ja: フォルダに置けば自動で記録が始まるの？
-    en: If I put it in a folder, does recording start by itself?
+    ja: フォルダに置いとけば、勝手に記録してくれるの？
+    en: So if I just leave it in a folder, it records everything for me?
   init-definition:
-    ja: 初期化という準備が必要だよ。Gitは .git という管理領域に履歴を保管する。初期化しただけではまだ作品の版は記録されないんだ。
-    en: You need to prepare it first. That's called initializing. Git keeps the history in a managed area called .git. Just initializing doesn't record a version of your project yet.
+    ja: その前に、初期化という準備が必要です。Gitは .git という管理領域に履歴を保管します。初期化しただけでは、まだ作品の版は記録されません。
+    en: You need to prepare it first. That is called initializing. Git keeps the history in a managed area called .git. Just initializing does not record a version of your project yet.
   feature-1:
-    ja: GitHubのアカウントがないとリポジトリは作れないの？
-    en: Can't I make a repository without a GitHub account?
+    ja: GitHubのアカウントがないと、リポジトリは作れない？
+    en: No GitHub account, no repository?
   feature-2:
-    ja: 自分の端末だけで作れるよ。これをローカルリポジトリと呼ぶんだ。GitHubへの共有は後の単元で試そう。
-    en: You can make one on your own device alone. That's called a local repository. We'll try sharing on GitHub in a later unit.
+    ja: いいえ、自分の端末だけで作れます。これをローカルリポジトリと呼びます。GitHubへの共有は、後の単元で試しましょう。
+    en: You do not need one. You can make one on your own device alone. That is called a local repository. We will try sharing on GitHub in a later unit.
   how:
-    ja: なるほど。まずは自分だけの記録場所を作るんだね。
-    en: I see. First I make a place to record things just for me.
+    ja: なんだ、アカウントいらないんだ。じゃあ、まずはぼく専用の記録場所だね！
+    en: Oh, no account needed. Then first I get a place for records that's all mine!
   simulator-0:
-    ja: 作品を初めて保存するときは、会話のそばの「練習 ↗」からシミュレーターを開いてみよう。別のタブで試せるよ。
-    en: Before you save a project for the first time, open the simulator from "Practice ↗" near the conversation. You can try it in another tab.
+    ja: 作品を初めて保存するときは、会話のそばの「練習 ↗」からシミュレーターを開いてみてください。別のタブで試せます。
+    en: Before you save a project for the first time, please open the simulator from "Practice ↗" near the conversation. You can try it in another tab.
   simulator-1:
-    ja: 練習で「保存」を押すと、ぼくの作品も変わるの？
+    ja: 練習で「保存」を押したら、ぼくの作品も変わっちゃう？
     en: If I press "Save" in the practice, does my project change, too?
   simulator-2:
-    ja: 変わらないよ。シミュレーターは、ボタンを押したら何が起こるかを画面の中でまねする道具なんだ。「解説」の「練習」で、どこに残るかを図で見てみよう。
-    en: No, it doesn't. The simulator is a tool that acts out on the screen what happens when you press a button. In "Explanation", look at the picture under "Practice" to see where things are kept.
+    ja: 変わりません。シミュレーターは、ボタンを押したら何が起こるかを画面の中でまねする道具です。「解説」の「練習」で、どこに残るかを図で見てくださいね。
+    en: No, it does not. The simulator is a tool that acts out on the screen what happens when you press a button. In "Explanation", please look at the picture under "Practice" to see where things are kept.
   simulator-3:
-    ja: 「プロジェクトのコピーを保存…」を選んでみよう。保存のあと、どちらの作品を開くか選べるよ。
-    en: Choose "Save a Copy of the Project…". After saving, you can choose which project to open.
+    ja: 「プロジェクトのコピーを保存…」を選んでみてください。保存のあと、どちらの作品を開くか選べます。
+    en: Please choose "Save a Copy of the Project…". After saving, you can choose which project to open.
     figure:
       alt:
         ja: 保存後に元の作品と保存したコピーのどちらを開くか選ぶ画面
@@ -108,29 +108,29 @@ lines:
         ja: 練習で選び方を確かめ、本当の保存は Plus Editor で行おう
         en: Practice how to choose, then do the real save in Plus Editor
   simulator-4:
-    ja: 「保存したコピーを開く」を選んだよ。これで明日もそのコピーを開ける？
-    en: I chose "Open the saved copy". Can I open that copy again tomorrow?
+    ja: 「保存したコピーを開く」を選んだよ。これで明日も、続きから開ける？
+    en: I chose "Open the saved copy". Can I open that copy again tomorrow and carry on?
   simulator-5:
-    ja: 練習で作ったコピーは画面の中だけ。残るのは練習の完了マークだよ。自分の作品を残すには、このタブに戻って Plus Editor で保存しよう。
-    en: The copy you made in the practice is only on the screen. What stays is the mark that you finished the practice. To keep your own project, come back to this tab and save it in Plus Editor.
+    ja: いいえ、練習で作ったコピーは画面の中だけです。残るのは練習の完了マークです。自分の作品を残すには、このタブに戻って Plus Editor で保存してください。
+    en: No, the copy you made in the practice is only on the screen. What stays is the mark that you finished the practice. To keep your own project, please come back to this tab and save it in Plus Editor.
   simulator-6:
-    ja: 自分の端末だけで使う Git も本物なんだね。練習のあとで、実際に履歴を作る準備をしてみるよ。
-    en: So Git that I use only on my own device is real Git, too. After the practice, I'll get ready to make a real history.
+    ja: 自分の端末だけで使う Git も、ちゃんと本物なんだ。よーし、練習が終わったら、本物の履歴を作る準備をするよ。
+    en: So Git on just my own device is the real thing, too. Right, after the practice, I'll get ready to make a real history.
   guide-toggle:
-    ja: 「とびだすガイド」をオンにすると、この講座の画面に矢印が出るよ。別のタブに移ったら同じ場所を探してね。
-    en: Turn on "guide" and arrows appear on this lesson's screen. When you move to another tab, look for the same place there.
+    ja: 「とびだすガイド」をオンにすると、この講座の画面に矢印が出ます。別のタブに移ったら、同じ場所を探してくださいね。
+    en: Turn on "guide" and arrows appear on this lesson's screen. When you move to another tab, please look for the same place there.
   sample-count:
-    ja: 講座の「星を並べる」を見て。左の数が星の個数だよ。今日はこの5個の状態から始めよう。
-    en: Look at "line up stars" in the lesson. The number on the left is how many stars there are. Today we start from these 5.
+    ja: 講座の「星を並べる」を見てください。左の数が星の個数です。今日は、この5個の状態から始めましょう。
+    en: Please look at "line up stars" in the lesson. The number on the left is how many stars there are. Today we start from these 5.
   prepare:
-    ja: 実習ガイドの「星集めの練習SB3」を別のタブで開こう。講座を読むタブと、作品を保存するタブを分けておくよ。
-    en: Open "Star Collecting practice SB3" from the practice guide in another tab. Keep the tab where you read the lesson apart from the tab where you save your project.
+    ja: 実習ガイドの「星集めの練習SB3」を、別のタブで開いてください。講座を読むタブと、作品を保存するタブを分けておきましょう。
+    en: Please open "Star Collecting practice SB3" from the practice guide in another tab. Keep the tab where you read the lesson apart from the tab where you save your project.
   which-tab:
-    ja: 保存するのは星集めの方だね。プラとモコのお話はここに残しておこう。
-    en: So the one I save is Star Collecting. The story of Pura and Moko stays here.
+    ja: 保存するのは星集めの方だね。ぼくらのお話は、ここに置いとこう。
+    en: So the one I save is Star Collecting. Our story stays here.
   practice-0:
-    ja: 「ファイル」→「プロジェクトのコピーを保存…」で「ブラウザー内のプロジェクトフォルダ（Git 有効化）」を選んで、「ブラウザー内に保存…」を押そう。
-    en: Choose "File" → "Save a Copy of the Project…", pick "Project folder in this browser (Git enabled)", and press "Save in This Browser…".
+    ja: 「ファイル」→「プロジェクトのコピーを保存…」で「ブラウザー内のプロジェクトフォルダ（Git 有効化）」を選んで、「ブラウザー内に保存…」を押してください。
+    en: Please choose "File" → "Save a Copy of the Project…", pick "Project folder in this browser (Git enabled)", and press "Save in This Browser…".
     figure:
       alt:
         ja: 「プロジェクトのコピーを保存」の画面。保存先の「ブラウザー内のプロジェクトフォルダ（Git 有効化）」が選ばれ、赤い枠で囲まれている。
@@ -139,8 +139,8 @@ lines:
         ja: コピーを保存する画面：保存先は「Git 有効化」と付いたフォルダ
         en: 'Saving a copy: save to the folder marked "Git enabled"'
   practice-1:
-    ja: 「どちらのプロジェクトで作業を続けますか？」って出たよ。
-    en: It says "Which project would you like to continue editing?"
+    ja: なんか聞かれた。「どちらのプロジェクトで作業を続けますか？」だって。
+    en: "It's asking me something: \"Which project would you like to continue editing?\""
     figure:
       alt:
         ja: 作業を続けるプロジェクトを選ぶ画面。「元のプロジェクトで続ける」の隣の「保存したコピーを開く」が赤い枠で囲まれている。
@@ -149,11 +149,11 @@ lines:
         ja: コピーを保存した後：「保存したコピーを開く」を選ぶ
         en: 'After saving the copy: choose "Open the saved copy"'
   open-copy:
-    ja: 「保存したコピーを開く」を選ぼう。これからはGitを使えるコピーで練習するよ。元の作品はそのまま残るよ。
-    en: Choose "Open the saved copy". From now on we practice in the copy that can use Git. The original project stays as it is.
+    ja: 「保存したコピーを開く」を選んでください。これからは、Gitを使えるコピーで練習します。元の作品はそのまま残りますので、ご安心くださいね。
+    en: 'Please choose "Open the saved copy". From now on we practice in the copy that can use Git. Please do not worry: the original project stays as it is.'
   practice-2:
-    ja: コピーの「ローカル Git」→「Git 履歴」を開こう。まだコミットがないので、一覧が空なら準備完了！ 次もこのコピーを使うよ。
-    en: In the copy, open "Local Git" → "Git history". There are no commits yet, so if the list is empty, you're ready! We'll use this copy next time, too.
+    ja: コピーの「ローカル Git」→「Git 履歴」を開いてください。まだコミットがないので、一覧が空なら準備完了です！ 次もこのコピーを使いますよ。
+    en: In the copy, please open "Local Git" → "Git history". There are no commits yet, so if the list is empty, you are ready! We will use this copy next time, too.
     figure:
       alt:
         ja: 左の引出しで「Git 履歴」が選ばれている。作業中のブランチは main で、コミットの一覧には何もない。
@@ -162,39 +162,39 @@ lines:
         ja: 「Git 履歴」の画面：コミットがまだないので、一覧は空
         en: 'The "Git history" view: there are no commits yet, so the list is empty'
   main-definition:
-    ja: mainという名前も出てくるけど何？
-    en: I also see the name main. What is it?
+    ja: mainって名前も出てるよ。これ何？
+    en: It says main here, too. What's that?
   main-explain:
-    ja: mainは最初の記録の流れにつける名前だよ。最初のコミットを作るとそこから履歴が始まる。流れを分ける話は第8単元で学ぼう。
-    en: main is the name given to the first line of records. Your first commit starts the history there. We'll learn how to split the line in Unit 8.
+    ja: mainは、最初の記録の流れにつける名前です。最初のコミットを作ると、そこから履歴が始まります。流れを分ける話は、第8単元で学びましょう。
+    en: main is the name given to the first line of records. Your first commit starts the history there. We will learn how to split the line in Unit 8.
   practice-3:
-    ja: コミットには誰が記録したかを作者名とメールで残すよ。設定する画面が出たら、練習用の架空名と practice@example.invalid を使おう。実際のコミットで必要になるよ。
-    en: A commit keeps a name and email as its author, to show who recorded it. If a window asks for them, use a made-up practice name and practice@example.invalid. You'll need them when you really commit.
+    ja: コミットには、誰が記録したかを作者名とメールで残します。実際のコミットで必要になりますので、設定する画面が出たら、練習用の架空名と practice@example.invalid を使ってください。
+    en: A commit keeps a name and email as its author, to show who recorded it. You will need them when you really commit. If a window asks for them, please use a made-up practice name and practice@example.invalid.
   practice-4:
-    ja: Gitに記録する作者名はGitHubのログイン名とは別だね。最初のコミットは次の単元で作ろう。
-    en: The author name recorded in Git is separate from your GitHub login name. We'll make the first commit in the next unit.
+    ja: 念のため、Gitに記録する作者名は、GitHubのログイン名とは別のものです。最初のコミットは、次の単元で作りましょう。
+    en: To be clear, the author name recorded in Git is separate from your GitHub login name. We will make the first commit in the next unit.
   question:
-    ja: '空のリポジトリを初期化したら、作品はすでにコミットされた？
+    ja: '空のリポジトリを初期化したら、作品はすでにコミットされたでしょうか？
 
-      答えを考えてから次へ進もう。'
-    en: 'Once you''ve initialized an empty repository, has your project already been committed?
-
-      Think of your answer, then go on.'
+      答えを考えてから、次へ進んでくださいね。'
+    en: |-
+      Once you have initialized an empty repository, has your project already been committed?
+      Please think of your answer, then go on.
   explanation:
-    ja: いいえ。履歴の管理を始められる状態になっただけ。次に保存済みの内容を選んでコミットする。
-    en: No. You're only ready to start managing the history. Next, you choose what you've saved and commit it.
+    ja: いいえ。履歴の管理を始められる状態になっただけです。次に、保存済みの内容を選んでコミットします。
+    en: No. You are only ready to start managing the history. Next, you choose what you have saved and commit it.
   caution-0:
-    ja: Plus Editorの公開版（Web版）と、GitHubに接続したWeb版やDesktop版では使える機能が違う。実技ができなければ未実施として記録しよう。
-    en: The public web version of Plus Editor can do different things from the web version connected to GitHub and the desktop version. If you can't do the practical part, record it as not done.
+    ja: Plus Editorの公開版（Web版）と、GitHubに接続したWeb版やDesktop版では、使える機能が違います。実技ができなければ、未実施として記録してください。
+    en: The public web version of Plus Editor can do different things from the web version connected to GitHub and the desktop version. If you cannot do the practical part, please record it as not done.
   external-git-definition:
-    ja: Plus Editorの外で、命令を入力するなどしてGitを使う方法を、この講座では「外部Git」と呼ぶよ。
+    ja: Plus Editorの外で、命令を入力するなどしてGitを使う方法を、この講座では「外部Git」と呼びます。
     en: In this course, using Git outside Plus Editor, for example by typing commands, is called "external Git".
   fallback:
-    ja: フォルダを作れないときは、先生と一緒に練習ZIPの02-uninitializedを外部Gitで初期化する方法もあるよ。
-    en: If you can't make a folder, you can also initialize 02-uninitialized from the practice ZIP with external Git, together with your teacher.
+    ja: フォルダを作れないときは、先生と一緒に、練習ZIPの02-uninitializedを外部Gitで初期化する方法もありますよ。
+    en: If you cannot make a folder, you can also initialize 02-uninitialized from the practice ZIP with external Git, together with your teacher.
   caution-1:
-    ja: 既存の履歴を持つ作品と未初期化の作品を状態表示から見分けよう。
-    en: From the status shown, let's tell a project that already has a history from one that hasn't been initialized.
+    ja: もう履歴がある作品と、まだ初期化してない作品。状態表示を見れば、どっちか分かるんだね。見比べてみる。
+    en: One project already has a history, and one hasn't been initialized. The status tells me which is which. I'll compare them.
   takeaway:
-    ja: 履歴管理の準備ができたよ。まだコミットはない。次はこの練習作品に最初の記録を残そう！
-    en: We're ready to manage the history. There are no commits yet. Next, let's leave the first record in this practice project!
+    ja: 履歴管理の準備、できた！ コミットはまだ空っぽ。次はこの練習作品に、最初の記録を残すぞ！
+    en: We're ready to manage the history! No commits yet. Next, I leave the very first record in this practice project!

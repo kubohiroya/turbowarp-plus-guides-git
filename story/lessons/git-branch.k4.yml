@@ -55,19 +55,19 @@ scenes:
       styles:
       - moko
       anchor: want
-      text: 星の間隔を50で試したいけど、元の60も残しておきたい。
+      text: "星の間隔を50で試したい。でも元の60も残しておきたい。どっちかなんて選べないよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: clarify
-      text: "今の版を残したまま、別の流れで試作できるよ。Gitではブランチ（branch）と呼ぶんだ。"
+      text: "選ばなくて大丈夫ですよ。今の版を残したまま、別の流れで試作できます。Gitではブランチ（branch）と呼びます。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: answer
-      text: "ブランチって木の枝のこと？ 作品の未来を分けられるの？ パラレルワールドのモコに会えたりして。"
+      text: "ブランチって木の枝のこと？ 作品の未来を分けられるの？ じゃあ、宿題をやってくれるモコもどこかの枝にいるかな。"
       waitFor: advance
   - goto: feature
   feature:
@@ -102,7 +102,7 @@ scenes:
       styles:
       - pura
       anchor: capability
-      text: "そう。今のBから、mainとexperimentという二つの記録の流れを作ろう。"
+      text: "はい、枝のことです。今のBから、mainとexperimentという二つの記録の流れを作りましょう。"
       waitFor: advance
   - Pura.say:
       styles:
@@ -112,7 +112,7 @@ scenes:
         - span: {text: "ブランチ", style: keyword}
         - "は"
         - span: {text: "コミットを指す名前", style: keyword}
-        - "。最初はmainもexperimentも同じBを指すよ。"
+        - "です。最初はmainもexperimentも同じBを指します。実は中身もコミットのIDを書いただけの小さな目印で……すみません、つい。"
       figure:
         asset: figure_git_branch
         alt: "コミットAの次がB。BからE（説明を変更、mainが指す）とD（間隔を50に変更、experimentが指す）に分かれている。"
@@ -122,55 +122,55 @@ scenes:
       styles:
       - moko
       anchor: feature-1
-      text: ブランチを作ったらフォルダが丸ごとコピーされるの？
+      text: "ブランチを作ったら、フォルダが丸ごとコピーされるの？ 重たそう。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: feature-2
-      text: "作品を丸ごと複製するわけではないよ。HEADは現在作業している位置を示す。experimentでコミットすると、experimentだけが進む。"
+      text: "作品を丸ごと複製するわけではありません。HEADは、現在作業している位置を示します。experimentでコミットすると、experimentだけが進みますよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: branch-head-question
-      text: "mainに戻れば、試作Dがなくなるわけではないの？"
+      text: "じゃあ、mainに戻っても、試作のDは消えたりしない？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: branch-head-answer
-      text: "Dはexperimentが指すコミットとして残るよ。枝の切替と、過去の版を復元して新しく記録する操作は別なんだ。"
+      text: "Dは、experimentが指すコミットとして残ります。念のため、枝の切替と、過去の版を復元して新しく記録する操作は別のものですよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: how
-      text: "枝を切り替えれば、元の60と試作の50を比べられるんだね。"
+      text: "枝を切り替えるだけで、元の60と試作の50を見比べられるのか。楽ちん！"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: simulator-0
-      text: "枝を作った瞬間に新しい版もできるかな？「練習 ↗」のグラフで、まず星が6個の B を選んでみよう。"
+      text: "枝を作った瞬間に、新しい版もできるでしょうか？ 「練習 ↗」のグラフで、まず星が6個の B を選んでください。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: simulator-1
-      text: "試作の枝を作って切り替えたよ。名前は二つなのに、丸は増えていないね。"
+      text: "試作の枝を作って切り替えたよ。あれ、名前は二つなのに、丸は増えてない。なんで？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: simulator-2
-      text: "丸は記録した版だよ。試作で間隔を50にして保存し、それからコミットしてみよう。どの瞬間に D が現れるかな？"
+      text: "丸は、記録した版を表すからです。試作で間隔を50にして保存し、それからコミットしてください。どの瞬間に D が現れるでしょうか？"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: simulator-3
-      text: "コミットしたときだ！　本編は B に残っているよ。ぼくの作品にも試作の枝ができたの？"
+      text: "コミットしたときだ！　本編は B に残ってる。ぼくの作品にも、もう試作の枝ができてるの？"
       figure:
         asset: figure_git_branch
         alt: "本編と試作は B で分かれ、試作には間隔を50にした D がある。"
@@ -180,13 +180,13 @@ scenes:
       styles:
       - pura
       anchor: simulator-4
-      text: "グラフの中だけだよ。「解説」の「練習」で、本物の履歴と比べよう。実際の枝を作るには、練習用の作品を開いて Git で操作しよう。"
+      text: "いいえ、グラフの中だけです。「解説」の「練習」で、本物の履歴と比べてみましょう。実際の枝を作るには、練習用の作品を開いて Git で操作してください。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: simulator-5
-      text: "先にグラフで結果を予想して、次は作品の履歴で確かめるんだね。"
+      text: "先にグラフで予想して、次に作品の履歴で答え合わせか。味見してから本番、だね。"
       waitFor: advance
   - goto: practice
   practice:
@@ -222,20 +222,20 @@ scenes:
       - pura
       anchor: prepare
       point: {block: key}
-      text: "Gキーの下の数が、枝ごとにどう変わるか追ってみよう。練習用ZIPの08-branchを開こう。mainはB（6個・60）、まだ別の枝はないよ。"
+      text: "Gキーの下の数が、枝ごとにどう変わるか追いましょう。練習用ZIPの08-branchを開いてください。mainはB（6個・60）、まだ別の枝はありません。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-0
-      text: 現在のブランチmainとB、未保存・未コミットがないことを確認。
+      text: "現在のブランチがmainで、Bにいることを確認してください。未保存・未コミットの変更がないことも、忘れずに見てくださいね。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: practice-1
       point: drawer.gitHistory
-      text: "Bの履歴からexperimentというブランチを作り、作業先をexperimentに切り替える。外部Gitなら git switch -c experiment。"
+      text: "Bの履歴からexperimentってブランチを作って、作業先をexperimentに切り替える。外部Gitなら git switch -c experiment だね。"
       figure:
         asset: result_branch_practice_1
         alt: "新しいブランチの名前に experiment と入り、「作ったら切り替える」にチェックが入っている。「ブランチを作る」が赤い枠で囲まれている。"
@@ -244,14 +244,14 @@ scenes:
   - Pura.say:
       styles: [pura]
       anchor: before-edit
-      text: "練習先の表示が experiment になったかな？ main のままなら、まだ編集せず切り替え直そう。"
+      text: "練習先の表示は experiment になりましたか？ main のままなら、まだ編集せず、切り替え直してください。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-2
       point: {block: call, input: gap}
-      text: "間隔を50へ変更してGキーで実行。保存して差分を読み、Dとしてコミットする。"
+      text: "間隔を50へ変更して、Gキーで実行しましょう。保存して差分を読み、Dとしてコミットしてください。"
       figure:
         asset: result_branch_practice_2
         alt: "履歴のいちばん上の D に「experiment (現在)」、その下の B に「main」と付いている。"
@@ -261,18 +261,18 @@ scenes:
       styles:
       - moko
       anchor: practice-3
-      text: "mainへ切り替えて再読込し、6個・60に戻ったか見よう。試作のDが消えたわけではないよ。"
+      text: "mainへ切り替えて再読込。6個・60に戻ってる！ でも、試作のDが消えたわけじゃないんだよね。"
       waitFor: advance
   - Pura.say:
       styles: [pura]
       anchor: edit-e
-      text: "次はmainで説明だけを直して、Eとして記録する。間隔を変えたのはどちらの枝だったかな？"
+      text: "はい、Dは残っています。次はmainで説明だけを直して、Eとして記録してください。さて、間隔を変えたのはどちらの枝でしたか？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-4
-      text: "experimentに戻って6個・50、履歴でDとEがBから分かれていることを確認する。"
+      text: "experimentに戻って、6個・50であることを確認してください。履歴で、DとEがBから分かれていることも見ておきましょう。"
       figure:
         asset: result_branch_practice_4
         alt: "履歴で、D と E の二つのコミットが別々の線にあり、どちらも B につながっている。"
@@ -311,36 +311,36 @@ scenes:
       styles:
       - pura
       anchor: question
-      text: 'experimentでコミットするとmainの指す先もDに動く？
-
-        答えを考えてから次へ進もう。'
+      text: |-
+        experimentでコミットすると、mainの指す先もDに動くでしょうか？
+        答えを考えてから、次へ進んでくださいね。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: explanation
-      text: mainは変わらない。experimentだけDに進む。HEADは作業先を示す。
+      text: "mainは変わりません。Dに進むのはexperimentだけです。HEADは、作業先を示します。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: caution-0
-      text: 未コミットの変更は切替時に持ち越されたり拒否されたりする。無理に切り替えず状態を調べよう。
+      text: "大事な注意です。未コミットの変更は、切替時に持ち越されたり、切替が拒否されたりします。無理に切り替えず、状態を調べてください。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: caution-1
-      text: Bから別ブランチを作るならどのコミットを選ぶか考えてね。
+      text: "Bから別のブランチをもう一本作るなら、どのコミットを選べばいいんだろ？ ちょっと考えてみる。"
       waitFor: advance
   - Moko.setSkin: MokoCelebrate
   - Moko.say:
       styles:
       - moko
       anchor: takeaway
-      text: '終了時に確かめること：main=E（説明変更）、experiment=D（6/50）。
-
-        操作できなかった部分は未実施として記録するね。'
+      text: |-
+        終わる前にチェック！ main=E（説明変更）、experiment=D（6/50）。
+        操作できなかったところは、未実施って記録しとくね。
       waitFor: advance
 bubbleStyles:
   pura:

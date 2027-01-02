@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: "\"Please don't open this box.\" Isn't that a little vague? Which box?"
+        text: "\"Please don't open this box.\" Isn't that a bit stiff? And which box, anyway?"
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: Shall we put in the name of the box? Let's make sure we can see later what we changed.
+        text: Then shall we put in the name of the box? Let us make sure we can see later what we changed.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: Yes. I want to leave the answer as it is.
+        text: Yeah, put it in. I want to leave the answer alone.
         waitFor: advance
     - goto: feature
   feature:
@@ -114,7 +114,7 @@ scenes:
           - span:
               text: YAML
               style: keyword
-          - " is a way of writing that shows which items belong together, with things like the spaces at the start of a line."
+          - " is a way of writing that shows which items belong together, with things like the spaces at the start of a line. Even the spaces have a meaning, which is so beautiful... oh, let us go on."
         waitFor: advance
         figure:
           asset: figure_git_story_lines
@@ -124,25 +124,25 @@ scenes:
         styles:
           - pura
         anchor: look-closely
-        text: welcome is the name of the scene, and Princess.say is the cue for the Princess to speak. First, find the line to the right of text. Leave the spaces at the start of the line as they are.
+        text: welcome is the name of the scene, and Princess.say is the cue for the Princess to speak. First, please find the line to the right of text. Leave the spaces at the start of the line as they are.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: feature-0
-        text: I'll change text in Princess.say to "Please don't open this tamatebako."
+        text: I changed text in Princess.say to "Please don't open this tamatebako." I didn't touch the spaces.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: feature-1
-        text: Look at the answer that follows and how long it's shown, too. Did only the line you meant change?
+        text: Please look at the answer that follows and how long it is shown, too. Did only the line you meant change?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: After saving, I look at the diff and write in the commit why I changed it.
+        text: I save it and look at the diff. Then I write in the commit why I changed it. I forget things fast.
         waitFor: advance
     - goto: practice
   practice:
@@ -178,13 +178,13 @@ scenes:
           - pura
         anchor: diagram-pause
         point: tutorial.notes
-        text: In the moving picture in "Explanation", follow which part of the script's diff to keep.
+        text: In the moving picture in "Explanation", let us follow which part of the script's diff to keep.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: prepare
-        text: First, click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.
+        text: First, please click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.
         waitFor: advance
         point:
           block: preview
@@ -194,43 +194,43 @@ scenes:
         anchor: preview-result
         point:
           block: finish
-        text: Look at the last step. Tell the people who read it later, in a few words, why you added the name of the box.
+        text: Please look at the last step. Tell the people who read it later, in a few words, why you added the name of the box.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: ready
-        text: Now it's time to practice with the group. I opened the group's starting version. Before editing, I check that the list of changes is empty.
+        text: Group practice time! I opened the group's starting version. Before editing, I check that the list of changes is empty.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-0
-        text: On the practice branch lines, open the script embedded in the Stage. In welcome, change "Please don't open this box." to "Please don't open this tamatebako."
+        text: On the practice branch lines, please open the script embedded in the Stage. In welcome, change "Please don't open this box." to "Please don't open this tamatebako."
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-1
-        text: Save and perform it, and check the answer and the ending. In the diff, tell the line of the script apart from the information that's updated automatically. Don't put the screen settings in this record.
+        text: Please save and perform it, and check the answer and the ending. In the diff, tell the line of the script apart from the information that is updated automatically. Do not put the screen settings in this record.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: compare-result
-        text: Now you can tell what the box is called. The answer that follows from Urashima hasn't changed too, has it?
+        text: Now you can tell what the box is called! The answer that follows from Urashima hasn't changed too, has it? Let me look.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-2
-        text: Record it with "Give the name of the box to people who hear it for the first time", and send it to the group's lines. Update the same branch in the other copy, and check what the Princess says.
+        text: Please record it with "Give the name of the box to people who hear it for the first time", and send it to the group's lines. Update the same branch in the other copy, and check what the Princess says.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: check
-        text: Let me make sure what to record. I changed one thing the Princess says, and checked the change in another copy.
+        text: Quick check before I record. I changed one thing the Princess says, and saw the change in another copy, too.
         waitFor: advance
     - goto: more
   more:
@@ -261,35 +261,35 @@ scenes:
                     
                     4 
                   - variable: more_title
-    - Pura.say:
-        styles:
-          - pura
-        anchor: question
-        text: You changed only one line. Why do the number of bytes and the integrity value change, too? Think of your answer, then go on.
-        waitFor: advance
     - Moko.say:
         styles:
           - moko
+        anchor: question
+        text: You changed only one line. Why do the number of bytes and the integrity value change, too? Think of your own answer, then go on.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
         anchor: explanation
-        text: When you save, the length of the script and the value that checks its content are worked out again. Also check that the pictures and sounds haven't changed.
+        text: When you save, the length of the script and the value that checks its content are worked out again. Please also check that the pictures and sounds have not changed.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: recovery
-        text: If you can't find the script tab, select the Stage again. Don't fix the integrity value in the JSON by hand. Start the edit over from the copy before the change.
+        text: If you cannot find the script tab, please select the Stage again. Do not fix the integrity value in the JSON by hand. Start the edit over from the copy before the change.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: reflection
-        text: I'll write what I could really do apart from what I worked out from the sample.
+        text: I keep what I really did apart from what I only worked out from the sample.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: caution
-        text: When you receive a change, update your copy, then open it again. Don't judge while you're still looking at the old screen.
+        text: When you receive a change, please update your copy, then open it again. Please do not judge while you are still looking at the old screen.
         waitFor: advance
 bubbleStyles:
   pura:

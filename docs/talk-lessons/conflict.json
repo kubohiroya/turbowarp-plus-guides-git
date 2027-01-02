@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "プラは星を7個に、モコは8個にした。二人とも同じ数値を変えちゃった。じゃんけんで決める……のは、だめだよね。",
+          "text": "プラは星を7個に、ぼくは8個にした。同じ数値を変えちゃった。じゃんけんで決める……のは、だめ？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "同じ個数の設定を別々の値に変えると、Gitはどちらが正しいか判断できないね。これが競合（conflict）だよ。",
+          "text": "じゃんけんの前に、話し合いましょうか。同じ個数の設定を別々の値に変えると、Gitはどちらが正しいか判断できません。これが競合（conflict）です。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "Gitに答えを決めてもらうのではなく、二人で相談するの？",
+          "text": "Gitが決めてくれるんじゃなくて、ぼくらが相談するの？ 楽できると思ったのに。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,7 +80,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "うん。競合は失敗というより、人間が判断する必要があるという合図なんだ。",
+          "text": "はい。競合は失敗というより、人間が判断する必要があるという合図なんです。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -95,7 +95,7 @@
         {
           "id": "feature-0",
           "actor": "pura",
-          "text": "共通のBでは6個。プラのmainは7個、モコのexperimentは8個。どちらの変更もBからの変更だね。",
+          "text": "共通のBでは6個。プラのmainは7個、モコのexperimentは8個。どちらの変更も、Bからの変更です。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -110,7 +110,7 @@
         {
           "id": "feature-1",
           "actor": "moko",
-          "text": "片方の値を選ぶだけで終わりにしていい？",
+          "text": "片方の値を選んで、はいおしまい、じゃだめ？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -125,7 +125,7 @@
         {
           "id": "feature-2",
           "actor": "pura",
-          "text": "プラは難しくしすぎないために7個、モコは長く遊べるよう8個にしたとしよう。両方の意図を確かめてから合意しよう。",
+          "text": "わたしは難しくしすぎないために7個、モコは長く遊べるよう8個にしたとしましょう。両方の意図を確かめてから合意するのが大切です。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -140,7 +140,7 @@
         {
           "id": "conflict-abort",
           "actor": "moko",
-          "text": "相談がまとまらなかったら？",
+          "text": "相談してもまとまらなかったら？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -155,7 +155,7 @@
         {
           "id": "conflict-abort-answer",
           "actor": "pura",
-          "text": "マージを中止して開始前に戻せるよ。ファイルに書き込まれる競合の印（<<<<<<< など）だけを無理に消したり、理由もなく片方を捨てたりしないでね。",
+          "text": "マージを中止して、開始前に戻せます。ファイルに書き込まれる競合の印（<<<<<<< など）だけを無理に消したり、理由もなく片方を捨てたりしないでくださいね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -170,7 +170,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "7個で試してみよう。でもうまくいかなかったら、マージを中止できるんだね。",
+          "text": "じゃあ7個で試そう。うまくいかなかったら、マージを中止すればいいんだもんね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -191,7 +191,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "Gキーの下で同じ数を二人が変えたらどうなるかな。ZIPの10-conflictを使い捨てコピーとして開く。ここは外部Gitで実習するよ。",
+          "text": "Gキーの下で同じ数を二人が変えたら、どうなるでしょうか。ZIPの10-conflictを使い捨てコピーとして開いてください。ここは外部Gitで実習します。",
           "point": {
             "block": "key"
           },
@@ -223,7 +223,7 @@
         {
           "id": "before-conflict",
           "actor": "pura",
-          "text": "見比べるのは左の個数だね。もとは6個。二つの枝で違う数にしてあるよ。",
+          "text": "見比べるのは左の個数です。もとは6個で、二つの枝で違う数にしてあります。",
           "point": {
             "block": "call",
             "input": "count"
@@ -242,7 +242,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "mainで git merge experiment を実行。git status で競合中の project.source.json を確認。",
+          "text": "mainで git merge experiment を実行してください。次に git status で、競合中の project.source.json を確認しましょう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -257,7 +257,7 @@
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "共通B・main・experimentの個数を比べ、どの理由で7個または8個にしたか話す。",
+          "text": "共通のBは6個、mainは7個、experimentは8個。なんで7個と8個にしたのか、二人で話してみよう。ぼくは長く遊びたかったんだ。",
           "placement": {
             "pura": {
               "target": "editor.fileMenu",
@@ -272,7 +272,7 @@
         {
           "id": "stop-here",
           "actor": "pura",
-          "text": "やり直すなら統合の途中で git merge --abort を実行しよう。中止したら最初の命令から。続ける人はそのまま進んでね。",
+          "text": "やり直すなら、統合の途中で git merge --abort を実行してください。中止したら、最初の命令から始めます。続ける人は、そのまま進んでくださいね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -287,7 +287,7 @@
         {
           "id": "whole-file",
           "actor": "pura",
-          "text": "次の命令ではファイル全体がmainの内容になるよ。ほかの編集がある作品には使わないでね。",
+          "text": "大事な注意です。次の命令では、ファイル全体がmainの内容になります。ほかの編集がある作品には使わないでください。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -302,7 +302,7 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "今回は7個に合意したとする。練習限定で git restore --source=HEAD -- project.source.json としてmainの内容を採用。",
+          "text": "今回は7個に合意したとします。練習限定で git restore --source=HEAD -- project.source.json とし、mainの内容を採用してください。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -317,7 +317,7 @@
         {
           "id": "practice-3",
           "actor": "moko",
-          "text": "競合の印が消えたら git add project.source.json で解決済みにし、git commit で統合を記録しよう。",
+          "text": "競合の印、消えてる。じゃあ git add project.source.json で解決済みにして、git commit で統合を記録するね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -332,7 +332,7 @@
         {
           "id": "agreed",
           "actor": "pura",
-          "text": "「解説」の図で7と8のうち、どちらを残したかをたどってから、動かして確認しよう。",
+          "text": "「解説」の図で、7と8のうちどちらを残したかをたどってから、動かして確認しましょう。",
           "point": "tutorial.notes",
           "placement": {
             "pura": {
@@ -348,7 +348,7 @@
         {
           "id": "practice-4",
           "actor": "pura",
-          "text": "7個・60、二つの親、競合が残っていないことを確認。Plus Editorで開いてGキーでも試そう。",
+          "text": "7個・60で、親が二つあり、競合が残っていないことを確認してください。念のため、Plus Editorで開いてGキーでも試しましょう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -369,7 +369,7 @@
         {
           "id": "question",
           "actor": "pura",
-          "text": "競合の印が消えたら、作品は必ず正しい？\n答えを考えてから次へ進もう。",
+          "text": "競合の印が消えたら、作品は必ず正しいでしょうか？\n答えを考えてから、次へ進んでくださいね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -384,7 +384,7 @@
         {
           "id": "explanation",
           "actor": "pura",
-          "text": "いいえ。両方の目的を満たし、実際に動くかまで確認する。",
+          "text": "いいえ。両方の目的を満たし、実際に動くかまで確認してください。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -399,7 +399,7 @@
         {
           "id": "caution-0",
           "actor": "pura",
-          "text": "競合を中止しやり直す選択もある。ours（自分の側）とtheirs（相手の側）は、操作によって指す側が変わるので、名前だけで決めない。",
+          "text": "競合を中止し、やり直す選択もあります。ours（自分の側）とtheirs（相手の側）は、操作によって指す側が変わるので、名前だけで決めないでくださいね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -414,7 +414,7 @@
         {
           "id": "caution-1",
           "actor": "moko",
-          "text": "星の間隔が広がって画面からはみ出すような、Gitが競合と判断しなくても起きる問題も考えよう。",
+          "text": "Gitが競合って言わなくても、困ることはあるよね。星の間隔が広がって、画面からはみ出しちゃうとか。ほかにもないかな？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -429,7 +429,7 @@
         {
           "id": "takeaway",
           "actor": "moko",
-          "text": "終了時に確かめること：合意した7個で解消、または安全に中止。\n操作できなかった部分は未実施として記録するね。",
+          "text": "終わる前にチェック！ 合意した7個で解消したか、または安全に中止したか。\n操作できなかったところは、未実施って記録しとくね。",
           "placement": {
             "pura": {
               "target": "code.workspace",

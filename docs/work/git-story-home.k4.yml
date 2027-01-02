@@ -60,19 +60,19 @@ scenes:
       styles:
       - moko
       anchor: want
-      text: これ、ぼくが書き替えたら、みんなの浦島太郎も変わるの？
+      text: "これ、ぼくが書き替えたら、みんなの浦島太郎まで変わっちゃう？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: clarify
-      text: 公式の見本はそのままにして、班の作品を作ろう。
+      text: "大丈夫です。公式の見本はそのままにして、班の作品を作りましょう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: answer
-      text: プラもぼくも、それぞれ班の作品を作ればいい？
+      text: "じゃあプラもぼくも、それぞれ班の作品を作ればいいの？"
       waitFor: advance
   - goto: feature
   feature:
@@ -106,10 +106,9 @@ scenes:
       - pura
       anchor: capability
       text:
-      - span:
-          text: テンプレート
-          style: keyword
-      - は新しい作品を作るためのひな形だよ。班の一人が代表で複製するんだ。
+        - "いいえ、班で一つです。"
+        - span: {text: "テンプレート", style: keyword}
+        - "は新しい作品を作るためのひな形で、班の一人が代表で複製します。"
       waitFor: advance
       figure:
         asset: figure_git_story_home
@@ -119,24 +118,24 @@ scenes:
       styles:
       - moko
       anchor: feature-0
-      text: 班のリポジトリは一つ。手元には一人一つずつ作業コピーがあるんだね。
+      text: "班のリポジトリは一つで、作業コピーは一人一つずつか。大皿とお皿みたいな感じ？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: feature-1
-      text: そう。名前が似ていても、所有者が違えば別の場所だよ。
+      text: "よいたとえですね。念のため、名前が似ていても、所有者が違えば別の場所ですよ。"
       waitFor: advance
   - Pura.say:
       styles: [pura]
       anchor: look-closely
-      text: "原作の置き場所、班の共有先、自分の作業場所を分けよう。原作から班用の場所を作るのは班で一度だけだよ。"
+      text: "原作の置き場所、班の共有先、自分の作業場所を分けてください。原作から班用の場所を作るのは、班で一度だけです。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: how
-      text: 共有先と最初のコミットIDを読み合わせよう。
+      text: "共有先と最初のコミットID、声に出して読み合わせよう。いくよ、せーの！"
       waitFor: advance
   - goto: practice
   practice:
@@ -169,13 +168,13 @@ scenes:
       styles: [pura]
       anchor: diagram-pause
       point: tutorial.notes
-      text: "「解説」の動く図で、班の場所ができるまでを追ってみよう。"
+      text: "「解説」の動く図で、班の場所ができるまでを追ってみましょう。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: prepare
-      text: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。
+      text: "最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習してください。班の作品にはまだ何も送られません。"
       waitFor: advance
       point:
         block: preview
@@ -183,42 +182,42 @@ scenes:
       styles: [pura]
       anchor: preview-result
       point: {block: finish}
-      text: "先生が班の場所を用意したら、作成は飛ばせるよ。班の共有先から手元に取るところから始めよう。"
+      text: "先生が班の場所を用意したら、作成は飛ばせます。班の共有先から手元に取るところから始めてください。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: ready
-      text: ここからは班の実習だね。第16単元の開始版と、班が使ってよいGitHubの練習先を用意した。
+      text: "ここからは班の実習！ 第16単元の開始版と、班が使っていいGitHubの練習先、用意できたよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-0
-      text: 練習用テンプレートで「Use this template」から新規作成。所有者と公開範囲を確認し、班の練習用リポジトリを作ろう。先生が用意した班はそのURLを使おう。
+      text: "練習用テンプレートで「Use this template」から新規作成します。所有者と公開範囲を確認し、班の練習用リポジトリを作ってください。先生が用意した班は、そのURLを使いましょう。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-1
-      text: Code で班のURLを確認して作業用コピーを取得しよう。ルートに project.source.json と assets がそろっているか確かめよう。
+      text: "Code で班のURLを確認して、作業用コピーを取得してください。ルートに project.source.json と assets がそろっているか確かめましょう。"
       waitFor: advance
   - Moko.say:
       styles: [moko]
       anchor: compare-result
-      text: "同じフォルダ名でも中身が同じとは限らないね。二人で最初の版の番号を読み合わせよう。"
+      text: "フォルダ名が同じでも、中身まで同じとは限らないんだって。二人で最初の版の番号、読み合わせしよう。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-2
-      text: 別の場所にも同じ版を取得し、開始コミットのIDを比べよう。対応環境で作品を開き、乙姫の一言と結末を第16単元の記録と比べよう。
+      text: "別の場所にも同じ版を取得し、開始コミットのIDを比べましょう。対応環境で作品を開き、乙姫の一言と結末を第16単元の記録と比べてください。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: check
-      text: 記録に残すことを確かめるね。班の所有者、送信先、開始コミット、上演結果を記録した。
+      text: "記録する前に確認ね。班の所有者、送信先、開始コミット、上演結果。うん、四つとも書いた。"
       waitFor: advance
   - goto: more
   more:
@@ -247,35 +246,35 @@ scenes:
           - join:
             - "\n4 "
             - variable: more_title
-  - Pura.say:
-      styles:
-      - pura
-      anchor: question
-      text: 同じ作品名のコピーが二つある。何を見れば班の作品だと分かる？　自分の答えを考えてから進もう。
-      waitFor: advance
   - Moko.say:
       styles:
       - moko
+      anchor: question
+      text: "同じ作品名のコピーが二つある。何を見れば班の作品だと分かる？　みんなも、自分の答えを考えてから進んでね。"
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
       anchor: explanation
-      text: 送信先の所有者とリポジトリ名を確認する。開始版が同じかは、班の二つのコピーのコミットIDで比べる。
+      text: "送信先の所有者とリポジトリ名を確認してください。開始版が同じかは、班の二つのコピーのコミットIDで比べましょう。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: recovery
-      text: 原作のURLなら送信せず班のURLから取り直そう。フォルダを開けない場合は先生の開始版で鑑賞し、フォルダ実技は未実施と記録しよう。
+      text: "原作のURLなら送信せず、班のURLから取り直してください。フォルダを開けない場合は先生の開始版で鑑賞し、フォルダ実技は未実施と記録しましょう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: reflection
-      text: 実際にできた操作と、見本で考えたことは分けて書くね。
+      text: "ほんとにできた操作と、見本で考えただけのことは、分けて書いとくね。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: caution
-      text: 作成や参加の権限がなければ、先生の用意した練習先を確認してね。パスワードは貸し借りしないよ。
+      text: "作成や参加の権限がなければ、先生の用意した練習先を確認してください。パスワードの貸し借りはしないでくださいね。"
       waitFor: advance
 bubbleStyles:
   pura:

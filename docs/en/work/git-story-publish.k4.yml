@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I want my family to see the version we showed at the school festival, too.
+        text: I want my family to see the version we showed at the school festival, too. Will they be surprised?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: We changed the sound of the waves this morning. Which version do you want to show?
+        text: I am sure they will enjoy it. By the way, we changed the sound of the waves this morning. Which version do you want to show?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: The one from the festival. Good thing I put a tag on it!
+        text: The one from the festival! Phew, good thing I put a tag on it.
         waitFor: advance
     - goto: feature
   feature:
@@ -111,6 +111,7 @@ scenes:
           - pura
         anchor: capability
         text:
+          - "That makes it easy to find. "
           - span:
               text: GitHub Pages
               style: keyword
@@ -124,25 +125,25 @@ scenes:
         styles:
           - moko
         anchor: feature-0
-        text: Only the group has seen our project so far. Once we publish it, other people can see it, too.
+        text: So far only the group has seen it. Once we publish it, other people can see it, too.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: feature-1
-        text: That's why we all check the terms of the assets, the names, the earlier records and where it will be published.
+        text: Yes. That is why we all check the terms of the assets, the names, the earlier records and where it will be published.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: look-closely
-        text: For example, if you don't know whether a borrowed picture may be shared, keep it inside the group. Record what you found out and who to ask, and you can move on.
+        text: For example, if you do not know whether a borrowed picture may be shared, please keep it inside the group. Record what you found out and who to ask, and you can move on.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: If we're allowed to, I'll play it from the same place the audience will use, and compare it with the tagged version.
+        text: If we get the OK, I'll play it from the same place the audience will use, and compare it with the tagged version.
         waitFor: advance
     - goto: practice
   practice:
@@ -178,13 +179,13 @@ scenes:
           - pura
         anchor: diagram-pause
         point: tutorial.notes
-        text: In the moving picture in "Explanation", follow which version is released.
+        text: In the moving picture in "Explanation", let us follow which version is released.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: prepare
-        text: First, click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.
+        text: First, please click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.
         waitFor: advance
         point:
           block: preview
@@ -194,43 +195,43 @@ scenes:
         anchor: preview-result
         point:
           block: finish
-        text: Look at the last step, matching. Groups that don't publish match the version of the saved files with the performance.
+        text: Please look at the last step, matching. Groups that do not publish match the version of the saved files with the performance.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: ready
-        text: Now it's time to practice with the group. We have a merged version that passed the checks, and someone who can decide who gets to see it.
+        text: Group practice time! We have a merged version that passed the checks. We also have someone who can decide who gets to see it.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-0
-        text: In your group, check the names, the history, any secrets, and the sources and terms of the assets. If you don't publish, check the files inside the group and record why you decided that.
+        text: In your group, please check the names, the history, any secrets, and the sources and terms of the assets. If you do not publish, check the files inside the group and record why you decided that.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-1
-        text: Only if you have permission, mark the version on the commit that passed the checks, and have the administrator do the publishing steps. In another browser, try to play it, download it and edit it from the published place.
+        text: Only if you have permission, please mark the version on the commit that passed the checks, and have the administrator do the publishing steps. In another browser, try to play it, download it and edit it from the published place.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: compare-result
-        text: I write down the number of the version we release. Even if I change it tomorrow, I want to find the project we performed today.
+        text: I write down the number of the version we release. Even if I change it tomorrow, I want to find the one we performed today.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-2
-        text: After you've updated it, too, find the original project from the ID of the earlier version. To practice going back, make a record in the practice repository that cancels the change, and check it again. Then make an issue for the next improvement.
+        text: After you have updated it, too, please find the original project from the ID of the earlier version. To practice going back, make a record in the practice repository that cancels the change, and check it again. Then make an issue for the next improvement.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: check
-        text: Let me make sure what to record. I wrote down what we decided about publishing, the version of the project, the results of the checks and what to improve next.
+        text: Quick check before I record. What we decided about publishing, the version of the project, the results of the checks and what to improve next. I wrote all four.
         waitFor: advance
     - goto: more
   more:
@@ -261,35 +262,35 @@ scenes:
                     
                     4 
                   - variable: more_title
-    - Pura.say:
-        styles:
-          - pura
-        anchor: question
-        text: The version used at the festival differs from the current one. Which one do you hand to your teacher? Think of your answer, then go on.
-        waitFor: advance
     - Moko.say:
         styles:
           - moko
+        anchor: question
+        text: The version used at the festival differs from the current one. Which one do you hand to your teacher? Think of your own answer, then go on.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
         anchor: explanation
-        text: Match the festival's tag with the commit ID, and hand over the files from that time. With only the latest URL, the content may change later.
+        text: Please match the festival's tag with the commit ID, and hand over the files from that time. With only the latest URL, the content may change later.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: recovery
-        text: If you need to stop publishing, contact the administrator and take it down. If a secret got out, don't stop at deleting it from the history. Ask to have it canceled and a new one made.
+        text: If you need to stop publishing, please contact the administrator and take it down. If a secret got out, do not stop at deleting it from the history. Ask to have it canceled and a new one made.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: reflection
-        text: I'll write what I could really do apart from what I worked out from the sample.
+        text: I keep what I really did apart from what I only worked out from the sample.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: caution
-        text: Even if you decide not to publish, you can record the version and look back on it inside the group. Put your next ideas in a new issue.
+        text: Even if you decide not to publish, you can record the version and look back on it inside the group. Please put your next ideas in a new issue.
         waitFor: advance
 bubbleStyles:
   pura:

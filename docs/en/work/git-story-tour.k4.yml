@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: Wait, Urashima said "I promise", and then opened the box on the beach!
+        text: Wait, Urashima said "I promise", right? And then opened the box on the beach!
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: So that's what you want to change. First, do you remember which pictures and sounds led up to this ending?
+        text: So that is what you want to change. First, do you remember which pictures and sounds led up to this ending?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: I remember the sound of the sea. But when did it start?
+        text: I remember the sound of the sea. But when did it start? I was thinking about fish.
         waitFor: advance
     - goto: feature
   feature:
@@ -111,7 +111,7 @@ scenes:
           - pura
         anchor: capability
         text:
-          - "The "
+          - "That is all right, because it is written down. The "
           - span:
               text: script
               style: keyword
@@ -125,37 +125,37 @@ scenes:
         styles:
           - pura
         anchor: look-closely
-        text: Performing means running the project and watching it. Write down one thing you hear about the promise at Dragon Castle, then one picture you see on the beach.
+        text: Performing means running the project and watching it. Please write down one thing you hear about the promise at Dragon Castle, then one picture you see on the beach.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: feature-0
-        text: In the first scene, welcome, a gong sounds. When it moves to the last scene, ending, there's the sound of waves on the beach.
+        text: In the first scene, welcome, the gong goes GONG. When it moves to the last scene, ending, there's the sound of waves on the beach.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: feature-1
-        text: "Yes. The pictures and sounds we use are called assets. Look for each one as a pair: the name in the script, and the real thing."
+        text: "Well heard. The pictures and sounds we use are called assets. Let us look for each one as a pair: the name in the script, and the real thing."
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: Then I'll write down what the Princess says and how Urashima answers, and compare them later.
+        text: I'll write down what the Princess says and how Urashima answers, too. For comparing later.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: simulator-0
-        text: Even before your group gets together, you can compare performances on your own with "Practice ↗". See what Urashima does with the box in the starting version and in the sample. You can also compare the two endings under "Practice" in "Explanation".
+        text: Even before your group gets together, you can compare performances on your own with "Practice ↗". Please see what Urashima does with the box in the starting version and in the sample. You can also compare the two endings under "Practice" in "Explanation".
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: simulator-1
-        text: In the starting version, smoke came out! In the sample, the box stays closed. So the pictures differ, too, not only the lines.
+        text: In the starting version, smoke came out! In the sample, the box stays closed. So it's not only the lines. The pictures differ, too.
         figure:
           asset: figure_git_story_tour
           alt: In the starting version, after the promise at Dragon Castle, Urashima opens the box on the beach.
@@ -165,25 +165,25 @@ scenes:
         styles:
           - pura
         anchor: simulator-2
-        text: If you're the one who makes it, which line and which picture would you change? If you're the one who checks it, find the scene that shows the promise was kept.
+        text: If you are the one who makes it, which line and which picture would you change? If you are the one who checks it, please find the scene that shows the promise was kept.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: simulator-3
-        text: Once I've tried both roles, will our group's project have this ending, too?
+        text: If I try both roles, does our group's project get this ending, too? That'd save some work.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: simulator-4
-        text: The practice alone doesn't change your group's script or pictures. For real, edit your group's project, record it with Git and share it. Only when your friends perform it do you find out whether your idea came across.
+        text: The practice alone does not change your group's script or pictures. For real, please edit your group's project, record it with Git and share it. Only when your friends perform it do you find out whether your idea came across.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: simulator-5
-        text: So first I decide on my own where to look, and then I check it with everyone in the group.
+        text: I figured. So first I decide on my own where to look, and then I check it with everyone in the group.
         waitFor: advance
     - goto: practice
   practice:
@@ -219,13 +219,13 @@ scenes:
           - pura
         anchor: diagram-pause
         point: tutorial.notes
-        text: In the moving picture in "Explanation", follow which scenes to record.
+        text: In the moving picture in "Explanation", let us follow which scenes to record.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: prepare
-        text: First, click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.
+        text: First, please click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.
         waitFor: advance
         point:
           block: preview
@@ -235,43 +235,43 @@ scenes:
         anchor: preview-result
         point:
           block: finish
-        text: Look at the last one, "Record version and result". Write the name of the version together with the picture you saw, and you won't mix it up with the sample.
+        text: Please look at the last one, "Record version and result". If you write the name of the version together with the picture you saw, you will not mix it up with the sample.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: ready
-        text: Now it's time to practice with the group. We can open the starting version and the finished sample separately.
+        text: Group practice time! We can open the starting version and the finished sample separately.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-0
-        text: Perform the starting version of "The Promise of the Tamatebako", and write what the Princess asked for at Dragon Castle.
+        text: Please perform the starting version of "The Promise of the Tamatebako", and write what the Princess asked for at Dragon Castle.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-1
-        text: Record the last thing Urashima says on the beach, and the picture of what Urashima is holding. Stop the finished sample at the same place.
+        text: Please record the last thing Urashima says on the beach, and the picture of what Urashima is holding. Stop the finished sample at the same place.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: compare-result
-        text: The last picture alone almost tells you how the story ends. Which line in the script decides the picture?
+        text: The last picture alone almost gives away the ending. Which line in the script decides the picture?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-2
-        text: Compare ending in the two scripts, and point to the line that decided the picture and the line that decided the words.
+        text: Let us compare ending in the two scripts, and point to the line that decided the picture and the line that decided the words.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: check
-        text: Let me make sure what to record. I can explain how the two endings differ, and one place I want to change.
+        text: Quick check before I record. I can say how the two endings differ, and one place I want to change.
         waitFor: advance
     - goto: more
   more:
@@ -302,15 +302,15 @@ scenes:
                     
                     4 
                   - variable: more_title
-    - Pura.say:
-        styles:
-          - pura
-        anchor: question
-        text: If you change only the last line to "I'll take it home just as it is.", what looks wrong? Think of your answer, then go on.
-        waitFor: advance
     - Moko.say:
         styles:
           - moko
+        anchor: question
+        text: If you change only the last line to "I'll take it home just as it is.", what looks wrong? Think of your own answer, then go on.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
         anchor: explanation
         text: In the picture, the box is opened and smoke comes out. Change skin in the last Urashima.show to Urashima-box-1, too, and Urashima keeps holding the closed box.
         waitFor: advance
@@ -318,19 +318,19 @@ scenes:
         styles:
           - pura
         anchor: recovery
-        text: If the story doesn't start, check the name of the project. The official SB3 for the menu and the starting version for practice are different files.
+        text: If the story does not start, please check the name of the project. The official SB3 for the menu and the starting version for practice are different files.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: reflection
-        text: I'll write what I could really do apart from what I worked out from the sample.
+        text: I keep what I really did apart from what I only worked out from the sample.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: caution
-        text: If the script is short and you can't find the lines, check that you haven't mixed up the official one for the menu with the one for remaking.
+        text: If the script is short and you cannot find the lines, please check that you have not mixed up the official one for the menu with the one for remaking.
         waitFor: advance
 bubbleStyles:
   pura:

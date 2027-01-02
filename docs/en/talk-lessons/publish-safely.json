@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "Just before publishing, I found a work memo, something like a password, and a borrowed picture in there!",
+          "text": "Whoa, we're about to publish, and there's a work memo, something like a password, and a borrowed picture in there!",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "Before you publish, check not only the project but also the files and the history. You can't always send secrets or borrowed assets to a place anyone can see.",
+          "text": "It is good that you noticed before publishing. Let us check not only the project but also the files and the history. You cannot always send secrets or borrowed assets to a place anyone can see.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "If I delete them from the current project, will the older versions be hidden, too?",
+          "text": "If I delete them from the current project, do they vanish from the older versions, too?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,7 +80,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "Git keeps the earlier records, so looking only at the current files isn't enough.",
+          "text": "No. Git keeps the earlier records, so looking only at the current files is not enough.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -95,7 +95,7 @@
         {
           "id": "feature-0",
           "actor": "pura",
-          "text": "Check who can see the remote, the permissions, the author information, the files you record, the earlier history, and the terms for using the assets.",
+          "text": "Please check these one by one: who can see the remote, the permissions, the author information, the files you record, the earlier history, and the terms for using the assets.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -110,7 +110,7 @@
         {
           "id": "feature-1",
           "actor": "moko",
-          "text": "If I write them in .gitignore, will the old secrets all disappear, too?",
+          "text": "If I write them in that .gitignore thing, do the old secrets all disappear, too?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -125,7 +125,7 @@
         {
           "id": "feature-2",
           "actor": "pura",
-          "text": ".gitignore mainly keeps files that aren't tracked yet (files Git doesn't record yet) out of the list to record. It doesn't erase files that are already tracked or earlier records.",
+          "text": ".gitignore mainly keeps files that aren't tracked yet (files Git does not record yet) out of the list to record. Please note that it doesn't erase files that are already tracked or earlier records.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -140,7 +140,7 @@
         {
           "id": "safety-exposure",
           "actor": "moko",
-          "text": "What if I've published a real secret?",
+          "text": "What do I do if I've published a real secret?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -155,7 +155,7 @@
         {
           "id": "safety-exposure-answer",
           "actor": "pura",
-          "text": "First make it useless: cancel it and get a new one. Then tell the people involved, and ask for help with the history. Restoring an old version alone doesn't fix a leak.",
+          "text": "First, please make it useless: cancel it and get a new one. Then tell the people involved, and ask for help with the history. Restoring an old version alone does not fix a leak.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -170,7 +170,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "Let's not use real secrets. We'll see the difference with dummy files. My only real secret is where I hide my snacks, though.",
+          "text": "No real secrets here. I'll use dummy files to see the difference.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -191,7 +191,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "What gets published along with the code for the G key? Use 15-safety from the ZIP. We practice only with dummy text, one file tracked and one untracked.",
+          "text": "What gets published along with the code for the G key? Please use 15-safety from the ZIP. We practice only with dummy text, one file tracked and one untracked.",
           "point": {
             "block": "key"
           },
@@ -227,7 +227,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "Check where you'd publish, the permissions, who can see it, and the author name and email. You don't need to really send anything.",
+          "text": "Please check where you would publish, the permissions, who can see it, and the author name and email. You do not need to really send anything.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -242,7 +242,7 @@
         {
           "id": "safety-locations",
           "actor": "pura",
-          "text": "In \"Explanation\", follow the checks before publishing. Besides the current screen, watch for things that can be read from old records.",
+          "text": "In \"Explanation\", let us follow the checks before publishing. Besides the current screen, please watch for things that can be read from old records.",
           "point": "tutorial.notes",
           "placement": {
             "pura": {
@@ -258,7 +258,7 @@
         {
           "id": "terminal-dummy",
           "actor": "pura",
-          "text": "From here we use external Git. In 15-safety, write the two file names, one on each line.",
+          "text": "From here we use external Git. In 15-safety, please write the two file names, one on each line.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -273,7 +273,7 @@
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "I write untracked-dummy.txt and tracked-dummy.txt in .gitignore, and see the difference with git status and git ls-files.",
+          "text": "I wrote untracked-dummy.txt and tracked-dummy.txt in .gitignore. Then I looked with git status and git ls-files... and the two come out differently. Why?",
           "placement": {
             "pura": {
               "target": "editor.fileMenu",
@@ -288,7 +288,7 @@
         {
           "id": "predict-hidden",
           "actor": "pura",
-          "text": "Can the one that's in the history be hidden later? Remember that there are places where you can read earlier versions, like \"Git history\".",
+          "text": "Because one of them is already in the history. Can that one be hidden later? Please remember that there are places where you can read earlier versions, like \"Git history\".",
           "point": "drawer.gitHistory",
           "placement": {
             "pura": {
@@ -304,7 +304,7 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "With git show HEAD:tracked-dummy.txt, see that the dummy text you've already recorded is still there.",
+          "text": "Please run git show HEAD:tracked-dummy.txt, and see that the dummy text you have already recorded is still there.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -319,7 +319,7 @@
         {
           "id": "practice-3",
           "actor": "moko",
-          "text": "In README and NOTICE, I check the terms for using the assets and how to credit the authors. A tag can be used as a name that points to a finished version.",
+          "text": "I looked in README and NOTICE for the terms for using the assets and how to credit the authors. And you can give a finished version a name that points to it, called a tag.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -334,7 +334,7 @@
         {
           "id": "practice-4",
           "actor": "pura",
-          "text": "Check that you have permission to publish. Disconnecting is different from taking back the authorization on the service. You can also choose not to publish.",
+          "text": "Please check that you have permission to publish. To be clear, disconnecting is different from taking back the authorization on the service. You can also choose not to publish.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -355,7 +355,7 @@
         {
           "id": "question",
           "actor": "pura",
-          "text": "You delete a secret from a published file and make a new commit. Is it safe now?\nThink of your answer, then go on.",
+          "text": "You delete a secret from a published file and make a new commit. Is it safe now?\nPlease think of your answer, then go on.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -370,7 +370,7 @@
         {
           "id": "explanation",
           "actor": "pura",
-          "text": "No. It stays in the earlier history. Cancel it and get a new one, and talk with the people involved about what to do with the history.",
+          "text": "No. It stays in the earlier history. Please cancel it and get a new one, and talk with the people involved about what to do with the history.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -385,7 +385,7 @@
         {
           "id": "caution-0",
           "actor": "pura",
-          "text": "Follow the age requirements for accounts, the rules of your school and family, and the terms for using assets. Even for things made by AI, you need to check rights and secrets.",
+          "text": "Please follow the age requirements for accounts, the rules of your school and family, and the terms for using assets. Even for things made by AI, you need to check rights and secrets.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -400,7 +400,7 @@
         {
           "id": "caution-1",
           "actor": "moko",
-          "text": "Explain the checks before publishing in your own words. You can finish learning without publishing.",
+          "text": "I'll say in my own words what to look at before publishing. You can finish learning even if you don't publish.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -415,7 +415,7 @@
         {
           "id": "takeaway",
           "actor": "moko",
-          "text": "What to check at the end: decide whether to publish, with reasons. Really publishing is optional.\nI'll record the parts I couldn't do as not done.",
+          "text": "Final check! I decided whether to publish, with reasons. Really publishing is optional.\nAnything I couldn't do, I write down as not done.",
           "placement": {
             "pura": {
               "target": "code.workspace",

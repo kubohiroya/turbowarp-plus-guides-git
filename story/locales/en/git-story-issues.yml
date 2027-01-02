@@ -22,22 +22,22 @@ figures:
       en: 3 Perform it
 lines:
   want:
-    ja: ぼくが結末を書いて、プラが絵を描いて、あとは一緒に上演しよう！
-    en: I'll write the ending, Pura draws the pictures, and then we perform it together!
+    ja: ぼくが結末を書く。プラが絵を描く。で、一緒に上演！ かんぺき！
+    en: I write the ending. You draw the pictures. Then we perform it together! Perfect!
   clarify:
-    ja: 箱を開ける絵と閉じた絵、どっちを描けばいい？
-    en: Which should I draw, a picture of opening the box or of the closed box?
+    ja: 楽しそうですね。ところで、箱を開ける絵と閉じた絵、どちらを描けばよいでしょうか？
+    en: That sounds fun. By the way, which should I draw, a picture of opening the box or of the closed box?
   answer:
-    ja: あっ、先に結末を決めないと描けないね。
-    en: Oh, you can't draw it until we decide on the ending.
+    ja: あっ、そっか。結末が決まらないと描けないんだ。
+    en: Oh, right. You can't draw it until we decide on the ending.
   capability:
-    ja: Issueには、相談したいことと作業を終えたと判断できる条件を書こう。
+    ja: そんなときのための場所がありますよ。Issueには、相談したいことと、作業を終えたと判断できる条件を書きましょう。
     en:
-      - 'In an '
+      - "There is a good place for that. In an "
       - span:
           text: issue
           style: keyword
-      - ', write what you want to talk over, and what must be true for the work to count as finished.'
+      - ", please write what you want to talk over, and what must be true for the work to count as finished."
     figure:
       alt:
         ja: 元の結末では箱から煙が出る。目標は閉じた箱を持ち帰ること。 脚本を決める → 絵を合わせる → 上演して確認
@@ -46,56 +46,56 @@ lines:
         ja: 全員が同じ結末を想像できる条件
         en: A goal that lets everyone picture the same ending
   feature-0:
-    ja: 「浜辺で箱を開けない。太郎の姿と言葉が一致したら完了」でどう？
-    en: How about "Urashima doesn't open the box on the beach. It's finished when the picture and the words match"?
+    ja: じゃあ、「浜辺で箱を開けない。太郎の姿と言葉が一致したら完了」。これでどう？
+    en: OK, "Urashima doesn't open the box on the beach. It's finished when the picture and the words match". How's that?
   feature-1:
-    ja: いいね。脚本が決まってから絵を合わせる。最後の確認は別の人に頼もう。
-    en: Good. Once the script is decided, we match the pictures. Let's ask someone else for the last check.
+    ja: すばらしいです。脚本が決まってから絵を合わせます。最後の確認は、別の人に頼みましょう。
+    en: Excellent. Once the script is decided, we match the pictures. Let us ask someone else for the last check.
   look-closely:
-    ja: 「よい結末にする」だけだと、描く絵が決まらないね。最後の絵で箱が閉じている、なら別の人も確かめられるよ。
-    en: '"Make a good ending" alone doesn''t tell you what to draw. "The box is closed in the last picture" is something others can check, too.'
+    ja: 「よい結末にする」だけだと、描く絵が決まりません。「最後の絵で箱が閉じている」なら、別の人も確かめられますよ。
+    en: '"Make a good ending" alone does not tell you what to draw. "The box is closed in the last picture" is something others can check, too.'
   how:
-    ja: 担当のほかに、どの仕事を待っているかも書いておくよ。
-    en: Besides who does it, I'll write which work it's waiting for.
+    ja: 担当のほかに、どの仕事を待ってるかも書いとくね。ごはんが炊けないと、カレーは出せないもん。
+    en: Besides who does it, I'll write which work it's waiting for. No serving the curry until the rice is cooked.
   diagram-pause:
-    ja: 「解説」の動く図で、脚本と絵を合わせる順番を追ってみよう。
-    en: In the moving picture in "Explanation", follow the order for matching the script and the pictures.
+    ja: 「解説」の動く図で、脚本と絵を合わせる順番を追ってみましょう。
+    en: In the moving picture in "Explanation", let us follow the order for matching the script and the pictures.
   prepare:
-    ja: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。
-    en: First, click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.
+    ja: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習してください。班の作品にはまだ何も送られません。
+    en: First, please click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.
   preview-result:
-    ja: 三つ目を見よう。上演して確かめる役には、どの場面で止めるかも伝えてね。
-    en: Look at the third one. Tell the person who performs and checks which scene to stop at, too.
+    ja: 三つ目を見てください。上演して確かめる役には、どの場面で止めるかも伝えてくださいね。
+    en: Please look at the third one. Tell the person who performs and checks which scene to stop at, too.
   ready:
-    ja: ここからは班の実習だね。班の main で開始版の結末を確認した。
-    en: Now it's time to practice with the group. I checked the ending of the starting version on the group's main.
+    ja: ここからは班の実習！ 班の main で、開始版の結末を見てきたよ。
+    en: Group practice time! I checked the ending of the starting version on the group's main.
   practice-0:
-    ja: 「浦島が約束を守る結末にする」というIssueを作り、今の結末と変えたい理由を書こう。
-    en: Make an issue called "An ending where Urashima keeps the promise", and write the ending now and why you want to change it.
+    ja: 「浦島が約束を守る結末にする」というIssueを作り、今の結末と変えたい理由を書いてください。
+    en: Please make an issue called "An ending where Urashima keeps the promise", and write the ending now and why you want to change it.
   practice-1:
-    ja: 脚本担当は最後の二言、美術担当は最後の衣装、演出担当は浜辺の場面を確認しよう。誰がどの行を変えるか相談しよう。
-    en: The writer checks the last two lines, the artist checks the last costume, and the director checks the beach scene. Talk over who changes which line of the script.
+    ja: 脚本担当は最後の二言、美術担当は最後の衣装、演出担当は浜辺の場面を確認しましょう。誰がどの行を変えるか、相談してください。
+    en: The writer checks the last two lines, the artist checks the last costume, and the director checks the beach scene. Please talk over who changes which line of the script.
   compare-result:
-    ja: せりふを決める人と絵を変える人、どちらが先に台本を触るかも書いておくよ。
-    en: 'I also write down who touches the script first: the one who decides the lines, or the one who changes the picture.'
+    ja: せりふを決める人と、絵を変える人。どっちが先に台本を触る？ これも書いとこう。
+    en: The one who decides the lines, and the one who changes the picture. Who touches the script first? I'll write that down, too.
   practice-2:
-    ja: 同じ台本を編集する順番を決め、別の人が合否を判定できる条件を書こう。一人なら作者役と確認役を分けて二度点検しよう。
-    en: Decide the order for editing the same script, and write a condition that someone else can use to say pass or fail. If you're alone, check twice, once as the author and once as the reviewer.
+    ja: 同じ台本を編集する順番を決め、別の人が合否を判定できる条件を書いてください。一人なら、作者役と確認役を分けて二度点検しましょう。
+    en: Please decide the order for editing the same script, and write a condition that someone else can use to say pass or fail. If you are alone, check twice, once as the author and once as the reviewer.
   check:
-    ja: 記録に残すことを確かめるね。担当者が引き受けられるIssueと、確認担当・作業順が決まった。
-    en: Let me make sure what to record. We have issues that each person can take on, someone to check, and the order of the work.
+    ja: 記録する前に確認ね。担当の人が引き受けられるIssueができた。確認担当と作業順も決まった。
+    en: Quick check before I record. We have issues that each person can take on. We also have someone to check, and the order of the work.
   question:
-    ja: 「もっとよくする」を、確認できる条件に書き替えると？　自分の答えを考えてから進もう。
-    en: How would you rewrite "Make it better" as a condition you can check? Think of your answer, then go on.
+    ja: 「もっとよくする」を、確認できる条件に書き替えると？　みんなも、自分の答えを考えてから進んでね。
+    en: How would you rewrite "Make it better" as a condition you can check? Think of your own answer, then go on.
   explanation:
-    ja: 浜辺で浦島が「このまま持って帰ろう。」と言い、箱から煙が出ない。竜宮城での約束も聞き取れる。
-    en: On the beach, Urashima says "I'll take it home just as it is.", and no smoke comes out of the box. You can also hear the promise at Dragon Castle.
+    ja: たとえば、浜辺で浦島が「このまま持って帰ろう。」と言い、箱から煙が出ないことです。竜宮城での約束も聞き取れることを加えます。
+    en: "For example: on the beach, Urashima says \"I'll take it home just as it is.\", and no smoke comes out of the box. Add that you can also hear the promise at Dragon Castle."
   recovery:
-    ja: 同じ行に二人の名前があったら、先に片方の案を見せ合ってから、反映担当と確認担当を分けよう。
-    en: If two people have their names on the same line of the script, show each other your ideas first. Then decide who puts it in and who checks it.
+    ja: 同じ行に二人の名前があったら、先に片方の案を見せ合ってから、反映担当と確認担当を分けましょう。
+    en: If two people have their names on the same line of the script, please show each other your ideas first. Then decide who puts it in and who checks it.
   reflection:
-    ja: 実際にできた操作と、見本で考えたことは分けて書くね。
-    en: I'll write what I could really do apart from what I worked out from the sample.
+    ja: ほんとにできた操作と、見本で考えただけのことは、分けて書いとくね。
+    en: I keep what I really did apart from what I only worked out from the sample.
   caution:
-    ja: 一人なら、晩に脚本を書き、翌朝観客になったつもりで読む方法もあるよ。相互レビューとは分けて記録しよう。
-    en: If you're alone, you can write the script in the evening and read it the next morning as if you were the audience. Record that separately from a review by someone else.
+    ja: 一人なら、晩に脚本を書き、翌朝観客になったつもりで読む方法もありますよ。相互レビューとは分けて記録してくださいね。
+    en: If you are alone, you can write the script in the evening and read it the next morning as if you were the audience. Please record that separately from a review by someone else.

@@ -52,7 +52,7 @@ scenes:
         styles:
           - pura
         anchor: git-repository__clarify
-        text: そういうときはGit（ギット）という道具を使うといいよ！
+        text: それは困りますね。そういうときは、Git（ギット）という道具がお役に立ちますよ！
         waitFor: advance
     - Moko.say:
         styles:
@@ -64,43 +64,43 @@ scenes:
         styles:
           - pura
         anchor: git-repository__git-definition
-        text: Gitは作品の変更を記録して、前の状態と比べたり取り戻したりできる道具だよ。こういう仕組みをバージョン管理というんだ。
+        text: はい、違います。Gitは作品の変更を記録して、前の状態と比べたり取り戻したりできる道具です。こういう仕組みをバージョン管理といいます。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-repository__two-days
-        text: 月曜日は星が5個、火曜日は6個。月曜日の様子を残すには、5個のうちに記録しておくんだ。
+        text: たとえば、月曜日は星が5個、火曜日は6個だとします。月曜日の様子を残すには、5個のうちに記録しておくんです。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-repository__git-local
-        text: Gitは自分の端末だけでも使えるよ。GitHub（ギットハブ）は、仲間と記録を共有できるサービスなんだ。端末の外で記録をやりとりする場所を共有先と呼ぶよ。
+        text: Gitは自分の端末だけでも使えます。GitHub（ギットハブ）は、仲間と記録を共有できるサービスです。端末の外で記録をやりとりする場所を、共有先と呼びますよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-repository__history-definition
-        text: Gitで記録した一つ一つの状態を「版」、その記録を順に並べたものを「履歴」と呼ぶよ。
+        text: Gitで記録した一つ一つの状態を「版」、その記録を順に並べたものを「履歴」と呼びます。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-repository__sb3-definition
-        text: SB3は作品のコードや素材を一つにまとめて持ち運ぶファイルだよ。履歴そのものは入っていないんだ。
+        text: SB3は、作品のコードや素材を一つにまとめて持ち運ぶファイルです。中身はZIPで……おっと。履歴そのものは入っていません。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-repository__commit-definition
-        text: 保存した作品を履歴に記録する操作や、記録された版を「コミット」と呼ぶよ。次の単元で実際に記録しよう。
+        text: 保存した作品を履歴に記録する操作や、記録された版を「コミット」と呼びます。次の単元で、実際に記録しましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-repository__git-why
-        text: なるほど！ まずは自分の作品の履歴を管理する場所を作りたいな。
+        text: 名前がいっぱい出てきた……。とにかく、ぼくの作品の履歴をしまっとく場所がほしい！
         waitFor: advance
     - goto: git-repository__feature
   git-repository__feature:
@@ -134,11 +134,11 @@ scenes:
           - span:
               text: リポジトリ（repository）
               style: keyword
-          - と呼ぶよ。作品のファイルだけでなく、
+          - と呼びます。作品のファイルだけでなく、
           - span:
               text: 変更の記録
               style: keyword
-          - も管理する場所なんだ。
+          - も管理する場所です。
         figure:
           asset: figure_git_repository
           alt: 履歴管理を始める：作品フォルダ：コードと素材、Gitの管理領域：まだコミットなし、両方をローカルで管理
@@ -148,61 +148,61 @@ scenes:
         styles:
           - pura
         anchor: git-repository__feature-0
-        text: Plus Editorでは作品フォルダに保存すると、コードと画像・音などの素材を別々のファイルとして扱えるよ。
+        text: Plus Editorで作品フォルダに保存すると、コードと、画像・音などの素材を別々のファイルとして扱えますよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-repository__what-init
-        text: フォルダに置けば自動で記録が始まるの？
+        text: フォルダに置いとけば、勝手に記録してくれるの？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-repository__init-definition
-        text: 初期化という準備が必要だよ。Gitは .git という管理領域に履歴を保管する。初期化しただけではまだ作品の版は記録されないんだ。
+        text: その前に、初期化という準備が必要です。Gitは .git という管理領域に履歴を保管します。初期化しただけでは、まだ作品の版は記録されません。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-repository__feature-1
-        text: GitHubのアカウントがないとリポジトリは作れないの？
+        text: GitHubのアカウントがないと、リポジトリは作れない？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-repository__feature-2
-        text: 自分の端末だけで作れるよ。これをローカルリポジトリと呼ぶんだ。GitHubへの共有は後の単元で試そう。
+        text: いいえ、自分の端末だけで作れます。これをローカルリポジトリと呼びます。GitHubへの共有は、後の単元で試しましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-repository__how
-        text: なるほど。まずは自分だけの記録場所を作るんだね。
+        text: なんだ、アカウントいらないんだ。じゃあ、まずはぼく専用の記録場所だね！
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-repository__simulator-0
-        text: 作品を初めて保存するときは、会話のそばの「練習 ↗」からシミュレーターを開いてみよう。別のタブで試せるよ。
+        text: 作品を初めて保存するときは、会話のそばの「練習 ↗」からシミュレーターを開いてみてください。別のタブで試せます。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-repository__simulator-1
-        text: 練習で「保存」を押すと、ぼくの作品も変わるの？
+        text: 練習で「保存」を押したら、ぼくの作品も変わっちゃう？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-repository__simulator-2
-        text: 変わらないよ。シミュレーターは、ボタンを押したら何が起こるかを画面の中でまねする道具なんだ。「解説」の「練習」で、どこに残るかを図で見てみよう。
+        text: 変わりません。シミュレーターは、ボタンを押したら何が起こるかを画面の中でまねする道具です。「解説」の「練習」で、どこに残るかを図で見てくださいね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-repository__simulator-3
-        text: 「プロジェクトのコピーを保存…」を選んでみよう。保存のあと、どちらの作品を開くか選べるよ。
+        text: 「プロジェクトのコピーを保存…」を選んでみてください。保存のあと、どちらの作品を開くか選べます。
         figure:
           asset: result_repository_practice_1
           alt: 保存後に元の作品と保存したコピーのどちらを開くか選ぶ画面
@@ -212,19 +212,19 @@ scenes:
         styles:
           - moko
         anchor: git-repository__simulator-4
-        text: 「保存したコピーを開く」を選んだよ。これで明日もそのコピーを開ける？
+        text: 「保存したコピーを開く」を選んだよ。これで明日も、続きから開ける？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-repository__simulator-5
-        text: 練習で作ったコピーは画面の中だけ。残るのは練習の完了マークだよ。自分の作品を残すには、このタブに戻って Plus Editor で保存しよう。
+        text: いいえ、練習で作ったコピーは画面の中だけです。残るのは練習の完了マークです。自分の作品を残すには、このタブに戻って Plus Editor で保存してください。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-repository__simulator-6
-        text: 自分の端末だけで使う Git も本物なんだね。練習のあとで、実際に履歴を作る準備をしてみるよ。
+        text: 自分の端末だけで使う Git も、ちゃんと本物なんだ。よーし、練習が終わったら、本物の履歴を作る準備をするよ。
         waitFor: advance
     - goto: git-repository__practice
   git-repository__practice:
@@ -254,7 +254,7 @@ scenes:
           - pura
         anchor: git-repository__guide-toggle
         point: tutorial.toggle
-        text: 「とびだすガイド」をオンにすると、この講座の画面に矢印が出るよ。別のタブに移ったら同じ場所を探してね。
+        text: 「とびだすガイド」をオンにすると、この講座の画面に矢印が出ます。別のタブに移ったら、同じ場所を探してくださいね。
         waitFor: advance
     - Pura.say:
         styles:
@@ -263,26 +263,26 @@ scenes:
         point:
           block: call
           input: count
-        text: 講座の「星を並べる」を見て。左の数が星の個数だよ。今日はこの5個の状態から始めよう。
+        text: 講座の「星を並べる」を見てください。左の数が星の個数です。今日は、この5個の状態から始めましょう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-repository__prepare
-        text: 実習ガイドの「星集めの練習SB3」を別のタブで開こう。講座を読むタブと、作品を保存するタブを分けておくよ。
+        text: 実習ガイドの「星集めの練習SB3」を、別のタブで開いてください。講座を読むタブと、作品を保存するタブを分けておきましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-repository__which-tab
-        text: 保存するのは星集めの方だね。プラとモコのお話はここに残しておこう。
+        text: 保存するのは星集めの方だね。ぼくらのお話は、ここに置いとこう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-repository__practice-0
         point: editor.fileMenu
-        text: 「ファイル」→「プロジェクトのコピーを保存…」で「ブラウザー内のプロジェクトフォルダ（Git 有効化）」を選んで、「ブラウザー内に保存…」を押そう。
+        text: 「ファイル」→「プロジェクトのコピーを保存…」で「ブラウザー内のプロジェクトフォルダ（Git 有効化）」を選んで、「ブラウザー内に保存…」を押してください。
         figure:
           asset: result_repository_practice_0
           alt: 「プロジェクトのコピーを保存」の画面。保存先の「ブラウザー内のプロジェクトフォルダ（Git 有効化）」が選ばれ、赤い枠で囲まれている。
@@ -292,7 +292,7 @@ scenes:
         styles:
           - moko
         anchor: git-repository__practice-1
-        text: 「どちらのプロジェクトで作業を続けますか？」って出たよ。
+        text: なんか聞かれた。「どちらのプロジェクトで作業を続けますか？」だって。
         figure:
           asset: result_repository_practice_1
           alt: 作業を続けるプロジェクトを選ぶ画面。「元のプロジェクトで続ける」の隣の「保存したコピーを開く」が赤い枠で囲まれている。
@@ -302,13 +302,13 @@ scenes:
         styles:
           - pura
         anchor: git-repository__open-copy
-        text: 「保存したコピーを開く」を選ぼう。これからはGitを使えるコピーで練習するよ。元の作品はそのまま残るよ。
+        text: 「保存したコピーを開く」を選んでください。これからは、Gitを使えるコピーで練習します。元の作品はそのまま残りますので、ご安心くださいね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-repository__practice-2
-        text: コピーの「ローカル Git」→「Git 履歴」を開こう。まだコミットがないので、一覧が空なら準備完了！ 次もこのコピーを使うよ。
+        text: コピーの「ローカル Git」→「Git 履歴」を開いてください。まだコミットがないので、一覧が空なら準備完了です！ 次もこのコピーを使いますよ。
         figure:
           asset: result_repository_practice_2
           alt: 左の引出しで「Git 履歴」が選ばれている。作業中のブランチは main で、コミットの一覧には何もない。
@@ -318,25 +318,25 @@ scenes:
         styles:
           - moko
         anchor: git-repository__main-definition
-        text: mainという名前も出てくるけど何？
+        text: mainって名前も出てるよ。これ何？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-repository__main-explain
-        text: mainは最初の記録の流れにつける名前だよ。最初のコミットを作るとそこから履歴が始まる。流れを分ける話は第8単元で学ぼう。
+        text: mainは、最初の記録の流れにつける名前です。最初のコミットを作ると、そこから履歴が始まります。流れを分ける話は、第8単元で学びましょう。
         waitFor: advance
-    - Moko.say:
+    - Pura.say:
         styles:
-          - moko
+          - pura
         anchor: git-repository__practice-3
-        text: コミットには誰が記録したかを作者名とメールで残すよ。設定する画面が出たら、練習用の架空名と practice@example.invalid を使おう。実際のコミットで必要になるよ。
+        text: コミットには、誰が記録したかを作者名とメールで残します。実際のコミットで必要になりますので、設定する画面が出たら、練習用の架空名と practice@example.invalid を使ってください。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-repository__practice-4
-        text: Gitに記録する作者名はGitHubのログイン名とは別だね。最初のコミットは次の単元で作ろう。
+        text: 念のため、Gitに記録する作者名は、GitHubのログイン名とは別のものです。最初のコミットは、次の単元で作りましょう。
         waitFor: advance
     - goto: git-repository__more
   git-repository__more:
@@ -366,45 +366,45 @@ scenes:
           - pura
         anchor: git-repository__question
         text: |-
-          空のリポジトリを初期化したら、作品はすでにコミットされた？
-          答えを考えてから次へ進もう。
+          空のリポジトリを初期化したら、作品はすでにコミットされたでしょうか？
+          答えを考えてから、次へ進んでくださいね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-repository__explanation
-        text: いいえ。履歴の管理を始められる状態になっただけ。次に保存済みの内容を選んでコミットする。
+        text: いいえ。履歴の管理を始められる状態になっただけです。次に、保存済みの内容を選んでコミットします。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-repository__caution-0
-        text: Plus Editorの公開版（Web版）と、GitHubに接続したWeb版やDesktop版では使える機能が違う。実技ができなければ未実施として記録しよう。
+        text: Plus Editorの公開版（Web版）と、GitHubに接続したWeb版やDesktop版では、使える機能が違います。実技ができなければ、未実施として記録してください。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-repository__external-git-definition
-        text: Plus Editorの外で、命令を入力するなどしてGitを使う方法を、この講座では「外部Git」と呼ぶよ。
+        text: Plus Editorの外で、命令を入力するなどしてGitを使う方法を、この講座では「外部Git」と呼びます。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-repository__fallback
-        text: フォルダを作れないときは、先生と一緒に練習ZIPの02-uninitializedを外部Gitで初期化する方法もあるよ。
+        text: フォルダを作れないときは、先生と一緒に、練習ZIPの02-uninitializedを外部Gitで初期化する方法もありますよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-repository__caution-1
-        text: 既存の履歴を持つ作品と未初期化の作品を状態表示から見分けよう。
+        text: もう履歴がある作品と、まだ初期化してない作品。状態表示を見れば、どっちか分かるんだね。見比べてみる。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: git-repository__takeaway
-        text: 履歴管理の準備ができたよ。まだコミットはない。次はこの練習作品に最初の記録を残そう！
+        text: 履歴管理の準備、できた！ コミットはまだ空っぽ。次はこの練習作品に、最初の記録を残すぞ！
         waitFor: advance
     - goto: git-snapshot__motivation
   git-snapshot__motivation:
@@ -433,19 +433,19 @@ scenes:
         styles:
           - moko
         anchor: git-snapshot__want
-        text: 星の個数を5から6に直して保存したよ。これでGitの履歴にも6個が残ったのかな？
+        text: 星を5個から6個に直して、保存もした。これでGitの履歴にも6個が残ったよね？ おやつにしていい？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-snapshot__clarify
-        text: 保存は元のファイルを更新するよ。「コピーを保存」は別のファイルを作るよ。どちらもGitの履歴は増えないんだ。
+        text: あと少しです。保存は元のファイルを更新し、「コピーを保存」は別のファイルを作ります。でも、どちらもGitの履歴は増えないんです。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-snapshot__answer
-        text: えっ、じゃあ保存とコミットは何が違うの？
+        text: えっ、じゃあ保存とコミットって何が違うの？
         waitFor: advance
     - goto: git-snapshot__feature
   git-snapshot__feature:
@@ -478,11 +478,11 @@ scenes:
           - span:
               text: 保存
               style: keyword
-          - は今編集中の作品をファイルに書く操作。
+          - は今編集中の作品をファイルに書く操作です。
           - span:
               text: コミット
               style: keyword
-          - は保存された内容をGitの履歴に新しい版として記録する操作だよ。
+          - は保存された内容をGitの履歴に新しい版として記録する操作です。
         figure:
           asset: git_snapshot
           alt: 保存・コミット・プッシュの記録先の違い
@@ -492,43 +492,43 @@ scenes:
         styles:
           - pura
         anchor: git-snapshot__feature-0
-        text: ファイルに保存した今の作品を作業ツリーと呼ぶんだ。エディターでまだ保存していない編集は、作業ツリーにも反映されていないよ。
+        text: ファイルに保存した今の作品を、作業ツリーと呼びます。エディターでまだ保存していない編集は、作業ツリーにも反映されていませんよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-snapshot__feature-1
-        text: コミットは変更したところだけを記録するのかな？
+        text: コミットって、変えたところだけを記録するの？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-snapshot__feature-2
-        text: コミットはその時点の記録対象の作品全体の状態を表すよ。前の版と比べた違いは差分。その読み方は次の単元で試そう。
+        text: コミットは、その時点の記録対象の作品全体の状態を表します。前の版と比べた違いは差分です。その読み方は、次の単元で試しましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-snapshot__what-index
-        text: コミットする前に、どのファイルを記録するか選べるの？
+        text: コミットする前に、どのファイルを記録するか選べる？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-snapshot__index-definition
-        text: 選べるよ。外部Gitでは、次のコミットに入れる内容を置く領域をindex（インデックス）と呼ぶんだ。
+        text: 選べますよ。外部Gitでは、次のコミットに入れる内容を置く領域をindex（インデックス）と呼びます。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-snapshot__selection-distinction
-        text: Plus Editorの「ローカル Git」では「コミット」で記録するファイルを選ぶよ。選び方は第4単元で試そう。
+        text: Plus Editorの「ローカル Git」では、「コミット」で記録するファイルを選びます。選び方は、第4単元で試しましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-snapshot__how
-        text: 5個の版を残してから6個の版を作れば、両方とも調べられるね。写真のアルバムみたいに、星の数ごとに並ぶんだね。
+        text: 5個の版を残してから6個の版を作れば、両方とも見られるんだね。星の数ごとに並んだ、写真のアルバムみたい。
         waitFor: advance
     - goto: git-snapshot__practice
   git-snapshot__practice:
@@ -557,7 +557,7 @@ scenes:
         styles:
           - pura
         anchor: git-snapshot__prepare
-        text: 第1単元で作った練習フォルダを開こう。途中から始めるなら練習ZIPの03-startを別タブで開く。星5個・間隔60、コミットはまだないよ。
+        text: 第1単元で作った練習フォルダを開いてください。途中から始めるなら、練習ZIPの03-startを別タブで開きます。星5個・間隔60で、コミットはまだありません。
         waitFor: advance
     - Pura.say:
         styles:
@@ -565,20 +565,20 @@ scenes:
         anchor: git-snapshot__practice-0
         point:
           block: key
-        text: Gキーのコードを実行して個数5・間隔60を確認し、停止して保存しよう。
+        text: Gキーのコードを実行して、個数5・間隔60を確認してください。停止してから保存しましょう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-snapshot__record-a
-        text: "「ローカル Git」の「コミット」で作品のファイルを選ぼう。「A: 星5個・間隔60」と書いて記録するよ。"
+        text: "「ローカル Git」の「コミット」で、作品のファイルを選んでください。「A: 星5個・間隔60」と書いて記録しましょう。"
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-snapshot__find-a
         point: drawer.gitHistory
-        text: 「Git 履歴」にAが一つ。これで、星が5個だったときに戻れるね。
+        text: 「Git 履歴」にAが一つ出た！ これで、星が5個だったときに戻れるんだね。
         waitFor: advance
     - Moko.say:
         styles:
@@ -587,7 +587,7 @@ scenes:
         point:
           block: call
           input: count
-        text: 例の左の数が個数だよ。練習用の作品で5を6に直し、まだ保存せずに作品名の横を見てみよう。
+        text: 例の左の数が個数だよね。練習用の作品で5を6に直したよ。まだ保存しないで、作品名の横を見てみる。
         figure:
           asset: result_snapshot_practice_1
           alt: 画面の左上で、作品名の右に赤い「*」が付き、赤い枠で囲まれている。下の呼び出しのブロックは「星を並べる 6 60」になっている。
@@ -597,19 +597,19 @@ scenes:
         styles:
           - pura
         anchor: git-snapshot__practice-2
-        text: 「ファイルの保存」で未保存の差分を見てから保存する。保存後もAのコミットは5個のままか確認しよう。
+        text: 「ファイルの保存」で未保存の差分を見てから、保存してください。保存後も、Aのコミットは5個のままか確認しましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-snapshot__before-b
-        text: 作品は6個、履歴のAは5個。保存しても、履歴にはまだ一つしか並ばないんだ！
+        text: 作品は6個、履歴のAは5個。保存したのに、履歴にはまだ一つしか並んでない！ ほんとに増えないんだ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-snapshot__practice-3
-        text: "「コミット」で変更した作品ファイルを選び、B: 星6個・間隔60と記録。AとBが履歴に並ぶはずだよ。"
+        text: "「コミット」で変更した作品ファイルを選んで、B: 星6個・間隔60って記録したよ。履歴は……AとBが並んだ！"
         figure:
           asset: result_snapshot_practice_3
           alt: "履歴に、上から B: 星6個・間隔60、A: 星5個・間隔60 が並ぶ。B に「main (現在)」と付いている。"
@@ -619,13 +619,13 @@ scenes:
         styles:
           - pura
         anchor: git-snapshot__practice-4
-        text: Gキーのコードで6個を確認しよう。まだGitHubには送っていない。ここまでの記録は自分の端末だけにあるよ。
+        text: Gキーのコードで6個を確認しましょう。念のため、まだGitHubには送っていません。ここまでの記録は、自分の端末だけにあります。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-snapshot__push-definition
-        text: GitHubなどへコミットを送る操作はpush（プッシュ）と呼ぶよ。共有の詳しい手順は第12単元で扱うね。
+        text: GitHubなどへコミットを送る操作は、push（プッシュ）と呼びます。共有の詳しい手順は、第12単元で扱いますね。
         waitFor: advance
     - goto: git-snapshot__more
   git-snapshot__more:
@@ -655,33 +655,33 @@ scenes:
           - pura
         anchor: git-snapshot__question
         text: |-
-          6個をコミットした後、7個へ編集し保存しただけなら最新コミットは何個？
-          答えを考えてから次へ進もう。
+          6個をコミットした後、7個へ編集して保存しただけなら、最新コミットは何個でしょうか？
+          答えを考えてから、次へ進んでくださいね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-snapshot__explanation
-        text: コミットは6個、今の保存済み作品は7個だね。記録を追加するまでは履歴の版は変わらないよ。
+        text: コミットは6個、今の保存済み作品は7個です。記録を追加するまで、履歴の版は変わりません。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-snapshot__caution-0
-        text: 実行時の変数値や配置も保存対象になる場合がある。点数とコードで指定する最大数を区別し、「コミット」の一覧と差分で確認しよう。
+        text: 実行時の変数値や配置も、保存対象になる場合があります。点数とコードで指定する最大数を区別し、「コミット」の一覧と差分で確認してください。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-snapshot__caution-1
-        text: 練習の7個変更は別コピーで試すか、差分を確かめて6個に戻そう。
+        text: 7個にするのは、別コピーで試すね。こっちで試しちゃったら、差分を確かめてから6個に戻すよ。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: git-snapshot__takeaway
-        text: Aは5個、Bは6個。保存と記録を区別できたね。実際にできなかった部分は未実施と記録するよ。
+        text: Aは5個、Bは6個。保存しただけじゃ、記録にはならないんだね。実際にできなかったところは、未実施って記録するよ。
         waitFor: advance
     - goto: git-diff__motivation
   git-diff__motivation:
@@ -710,19 +710,19 @@ scenes:
         styles:
           - moko
         anchor: git-diff__want
-        text: 星の間隔を60から50にしたよ。でも背景にも何か変化があったかもしれない。全部覚えていられないな。ぼくの記憶力は、おやつの隠し場所専用なんだ。
+        text: 星の間隔を60から50にしたよ。背景も何か変えたかも？ 全部は覚えてられないな。ぼくの記憶力は、おやつの隠し場所専用なんだ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-diff__clarify
-        text: 前のコミットと今の作品を比較してみよう。何が変わったかを差分と呼ぶんだ。
+        text: 覚えておかなくても大丈夫ですよ。前のコミットと今の作品を比較しましょう。何が変わったかを差分と呼びます。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-diff__answer
-        text: 差分を見れば変更した場所が分かるんだね。どうやって読むの？
+        text: 差分を見れば、どこを変えたか分かるの？ どうやって読むの？
         waitFor: advance
     - goto: git-diff__feature
   git-diff__feature:
@@ -760,7 +760,7 @@ scenes:
           - span:
               text: diff（ディフ）
               style: keyword
-          - という機能があるよ。Plus EditorのローカルGitではブロックや素材の変更も調べられる。
+          - という機能があります。Plus EditorのローカルGitでは、ブロックや素材の変更も調べられますよ。
         figure:
           asset: figure_git_diff
           alt: 変更を読む。変更した引数を読む：変更前＝星を並べる (5) (60)、変更箇所＝2 番目の値だけ、変更後＝星を並べる (5) (70)
@@ -770,49 +770,49 @@ scenes:
         styles:
           - pura
         anchor: git-diff__feature-0
-        text: 状態一覧は変更されたファイルの名前や種類、差分は具体的にどこが変わったかを示すよ。
+        text: 状態一覧は、変更されたファイルの名前や種類を示します。差分は、具体的にどこが変わったかを示します。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-diff__diff-symbol
-        text: テキストの差分にプラスとマイナスがあるのは？
+        text: テキストの差分に、プラスとマイナスがあるよ。算数はやめてほしいな……。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-diff__diff-symbol-explain
-        text: 追加された行と削除された行の印だよ。ブロックなら追加・削除・入力値の変化、素材ならプレビューなどで違いを確かめる。
+        text: 計算ではなく、追加された行と削除された行の印です。ブロックなら追加・削除・入力値の変化、素材ならプレビューなどで違いを確かめてください。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-diff__feature-1
-        text: 何と何を比べているかはどこで分かるの？
+        text: これ、何と何を比べてるの？ どこで分かる？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-diff__feature-2
-        text: 最後の記録を指すHEADと、未保存の編集や保存済みのファイルを比べる場合がある。比較元と比較先を画面で確かめよう。
+        text: 最後の記録を指すHEADと、未保存の編集や保存済みのファイルを比べる場合があります。比較元と比較先を、画面で確かめてくださいね。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-diff__head-question
-        text: HEAD（ヘッド）って、最新の記録の目印なの？
+        text: HEAD（ヘッド）って、いちばん新しい記録の目印？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-diff__head-explain
-        text: HEADは普段、今の作業の流れを指す目印で、その先のコミットが比較元になるよ。記録の流れを分ける第8単元でもう一度出てくるよ。
+        text: HEADは普段、今の作業の流れを指す目印で、その先のコミットが比較元になります。記録の流れを分ける第8単元で、もう一度出てきますよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-diff__how
-        text: 数値だけでなく画像や音の変更も、作品を動かすことと合わせて確認しよう。
+        text: 数値だけじゃなくて、画像や音の変更も見る。で、作品も動かしてみる。おやつはそれからだね。
         waitFor: advance
     - goto: git-diff__practice
   git-diff__practice:
@@ -841,7 +841,7 @@ scenes:
         styles:
           - pura
         anchor: git-diff__prepare
-        text: 第2単元の練習フォルダを使おう。途中からなら練習ZIPの04-historyを開く。B=6個・間隔60が最新版で、まだ変更はないよ。
+        text: 第2単元の練習フォルダを使いましょう。途中からなら、練習ZIPの04-historyを開いてください。B=6個・間隔60が最新版で、まだ変更はありません。
         waitFor: advance
     - Pura.say:
         styles:
@@ -849,7 +849,7 @@ scenes:
         anchor: git-diff__practice-0
         point:
           block: key
-        text: Gキーのコードで6個・間隔60を確かめ、停止する。
+        text: Gキーのコードで6個・間隔60を確かめ、停止してください。
         figure:
           asset: blocks_diff_g_gap
           alt: 「gキーが押されたとき」の台本。もしクローンか＝0なら「星を並べる 6 60」。この呼び出しが赤い枠で囲まれています。6が個数、60が間隔で、練習では60を50に変えます。
@@ -862,7 +862,7 @@ scenes:
         point:
           block: call
           input: gap
-        text: 右の数が間隔だよ。練習用の作品で60を50に直そう。個数の6には触れないでね。
+        text: 右の数が間隔か。練習用の作品で60を50に直すね。個数の6には触らない、触らない……。
         figure:
           asset: blocks_diff_g_gap
           alt: 「gキーが押されたとき」の台本。もしクローンか＝0なら「星を並べる 6 60」。この呼び出しが赤い枠で囲まれています。6が個数、60が間隔で、練習では60を50に変えます。
@@ -872,13 +872,13 @@ scenes:
         styles:
           - pura
         anchor: git-diff__second-change
-        text: 次に背景の端に小さな印を描こう。まだ保存しないよ。これで見つける変更は二つだね。
+        text: 次に、背景の端に小さな印を描いてください。まだ保存しないでくださいね。これで、見つける変更は二つになりました。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-diff__practice-2
-        text: ローカルGitの「ファイルの保存」で、未保存のブロックや背景の差分を見てから保存する。
+        text: ローカルGitの「ファイルの保存」で、未保存のブロックや背景の差分を見てから、保存してください。
         figure:
           asset: result_diff_practice_2
           alt: ローカル Git の画面。「ファイルの保存」の数が1になり、赤い枠で囲まれている。project.source.json を選び、変更前と変更後のブロックが並んでいる。
@@ -888,7 +888,7 @@ scenes:
         styles:
           - moko
         anchor: git-diff__practice-3
-        text: 「コミット」の差分で、60から50になった入力値と背景の変更を読む。まだコミットしないよ。
+        text: 「コミット」の差分を見ると……60から50になった入力値と、背景の変更。二つともあった！ まだコミットはしないよ。
         figure:
           asset: result_diff_practice_3
           alt: "「ファイルの保存」は0、「コミット」は1。「コード: 1 か所」を選び、変更前は「星を並べる 6 60」、変更後は「星を並べる 6 50」のブロックが並んでいる。"
@@ -901,13 +901,13 @@ scenes:
         point:
           block: call
           input: count
-        text: 左の6は変更前と同じだね。差分に出てこないところも見れば、個数を変えていないと確かめられるよ。
+        text: 左の6は変更前と同じだ。差分に出てこないところも見ると、個数は変えてないって分かるんだね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-diff__practice-4
-        text: 6個・50の動作を確認。間隔を変える目的と背景を変える目的が別であることをメモしよう。
+        text: 6個・50の動作を確認してください。間隔を変える目的と、背景を変える目的は別です。そのこともメモしておきましょう。
         waitFor: advance
     - goto: git-diff__more
   git-diff__more:
@@ -937,33 +937,33 @@ scenes:
           - pura
         anchor: git-diff__question
         text: |-
-          間隔を変えたのに音素材が削除されていたら、そのまま記録していい？
-          答えを考えてから次へ進もう。
+          間隔を変えたのに、音素材が削除されていたら、そのまま記録してよいでしょうか？
+          答えを考えてから、次へ進んでくださいね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-diff__explanation
-        text: なぜ変わったか調べ、目的と無関係なら分ける。関連する素材が必要なら一緒に扱う。
+        text: なぜ変わったかを調べ、目的と無関係なら分けてください。関連する素材が必要なら、一緒に扱いましょう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-diff__caution-0
-        text: エディターの外でファイルが変わったときも、その変更を読み込む前に、未保存の編集を失わないか確かめよう。
+        text: 大事な注意です。エディターの外でファイルが変わったときも、その変更を読み込む前に、未保存の編集を失わないか確かめてください。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-diff__caution-1
-        text: 二つの変更が同じ作品ファイルに入ることもあるね。ファイル単位の選択では分けられない場合があるんだ。
+        text: 二つの変更が、同じ作品ファイルに入っちゃうこともあるの？ それだと、ファイル単位で選んでも分けられないかもね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: git-diff__takeaway
-        text: 狙った変更とそれ以外を見分けよう。ここでは未コミットのまま。実際に操作できなければ未実施と記録し、次は間隔の変更だけを記録するよ。
+        text: 狙った変更とそれ以外、見分けられた！ まだコミットはしないでおくよ。操作できなかったら未実施って記録する。次は、間隔の変更だけを記録するんだ。
         waitFor: advance
     - goto: git-stage__motivation
   git-stage__motivation:
@@ -992,19 +992,19 @@ scenes:
         styles:
           - moko
         anchor: git-stage__want
-        text: 宿題とおやつを同じ袋に入れちゃだめって言われたことはあるけど……。星の間隔を変える作業と、まだ使っていない背景案を作る作業があるよ。まとめてコミットしちゃってもいい？
+        text: 宿題とおやつは同じ袋に入れちゃだめって言われたけど……。星の間隔を変えるのと、まだ使ってない背景案を作るの、まとめてコミットしちゃだめ？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-stage__clarify
-        text: 後から変更の理由が分かるように、目的ごとに記録を分けると便利なんだ。
+        text: 袋と同じで、分けるのがおすすめです。目的ごとに記録を分けると、後から変更の理由が分かって便利ですよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-stage__answer
-        text: でも、どの変更をコミットに入れるかどうやって決めるの？
+        text: でもさ、どの変更をコミットに入れるか、どうやって決めるの？
         waitFor: advance
     - goto: git-stage__feature
   git-stage__feature:
@@ -1033,31 +1033,31 @@ scenes:
         styles:
           - pura
         anchor: git-stage__capability
-        text: コミットするファイルを選ぶことができるよ。ひとつの目的として説明できて、動作も確かめられるまとまりにしよう。
+        text: コミットするファイルを選べます。ひとつの目的として説明できて、動作も確かめられるまとまりにしましょう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-stage__feature-0
-        text: 例えば星の間隔を調整する記録と、別の背景を考える記録は分けられるね。小さければ何でもいいというわけじゃないよ。
+        text: 例えば、星の間隔を調整する記録と、別の背景を考える記録は分けられます。ただし、小さければ何でもよいというわけではありませんよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-stage__feature-1
-        text: だったらコードだけ選べばいつもいいの？
+        text: だったら、いつもコードだけ選べばいい？ それなら楽だし。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-stage__feature-2
-        text: コードが使う新しい画像や音など、動作に必要な素材は一緒に入れよう。実際に含まれる差分を読むのが大切だよ。
+        text: コードが使う新しい画像や音など、動作に必要な素材は一緒に入れてください。実際に含まれる差分を読むのが大切です。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-stage__what-stage
-        text: Gitのステージって何なの？
+        text: Gitのステージって何？ ネコが立ってるとこじゃないよね。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1072,7 +1072,7 @@ scenes:
           - span:
               text: ステージ
               style: keyword
-          - と呼ぶよ。Plus Editorの記録対象のチェックは
+          - と呼びます。Plus Editorの記録対象のチェックは
           - span:
               text: 画面上の選択
               style: keyword
@@ -1080,7 +1080,7 @@ scenes:
           - span:
               text: index
               style: keyword
-          - が変わるわけではないよ。
+          - が変わるわけではありません。
         figure:
           asset: figure_git_stage
           alt: 記録する範囲。記録に入れる範囲：変更したファイル＝コードと素材、ステージ＝コードだけ選ぶ、コミット＝選んだコードの記録
@@ -1090,7 +1090,7 @@ scenes:
         styles:
           - moko
         anchor: git-stage__how
-        text: 使っていない背景案なら、今回は記録せず手元に残せそうだね。
+        text: 使ってない背景案は、今回は記録しないで手元に残しとけばいいのか。おやつはあとで、だね。
         waitFor: advance
     - goto: git-stage__practice
   git-stage__practice:
@@ -1121,13 +1121,13 @@ scenes:
         anchor: git-stage__prepare
         point:
           block: key
-        text: 前の単元で背景に描いた印は作品の一部だったね。今回は別のファイルになった背景案を使うよ。
+        text: 前の単元で背景に描いた印は、作品の一部でしたね。今回は、別のファイルになった背景案を使います。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-stage__practice-0
-        text: 練習ZIPの05-selectを新しく開こう。間隔を50にしたコードと、まだ作品で使っていない背景案があるよ。
+        text: 練習ZIPの05-selectを新しく開いてください。間隔を50にしたコードと、まだ作品で使っていない背景案があります。
         waitFor: advance
     - Moko.say:
         styles:
@@ -1136,13 +1136,13 @@ scenes:
         point:
           block: call
           input: gap
-        text: この右の数が間隔だね。練習フォルダで、ここを直した変更だけを記録したいな。
+        text: この右の数が間隔だ。練習フォルダで、ここを直した変更だけを記録したいな。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-stage__practice-1
-        text: "「コミット」で「講座：星集め」の「コード: 1 か所」を選ぼう。対応する作品ファイルは project.source.json だよ。"
+        text: "「コミット」で「講座：星集め」の「コード: 1 か所」を選ぶね。これの中身は project.source.json って作品ファイルなんだ。"
         figure:
           asset: result_stage_practice_1
           alt: "「変更されているもの」で「コード: 1 か所」にチェックが入り「コミットに含める」と出ている。下の background-draft.svg は「未追跡」で、チェックは入っていない。"
@@ -1152,19 +1152,19 @@ scenes:
         styles:
           - pura
         anchor: git-stage__skip-draft
-        text: 背景案の background-draft.svg にはチェックを付けない。作品で使っている素材は、うっかり外さないようにね。
+        text: 背景案の background-draft.svg には、チェックを付けないでください。作品で使っている素材は、うっかり外さないようにしてくださいね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-stage__practice-2
-        text: 必要な素材が他にも変更されていないか読み、選んだファイルと差分を確認する。今のチェックがindexそのものとは限らないよ。
+        text: 必要な素材が他にも変更されていないか読み、選んだファイルと差分を確認してください。今のチェックが、indexそのものとは限りませんよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-stage__practice-3
-        text: 星が重ならないよう間隔を50に変更、というメッセージを入力してコミットしよう。
+        text: メッセージは、星が重ならないよう間隔を50に変更、っと。入力したから、コミット！
         figure:
           asset: result_stage_practice_3
           alt: "選択したファイルは1件。コミットメッセージに「C: 星が重ならないよう間隔を50に変更」と入り、「コミットの実行」が赤い枠で囲まれている。"
@@ -1174,20 +1174,20 @@ scenes:
         styles:
           - moko
         anchor: git-stage__commit-message
-        text: このメッセージは、後で履歴を読む人への説明なんだね。
+        text: このメッセージ、あとで履歴を読む人への手紙みたいなものか。読むの、たぶんぼくだけど。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-stage__check-c
         point: drawer.gitHistory
-        text: 履歴で今のメッセージを探そう。今回の記録をCと呼ぶよ。
+        text: 履歴で、今のメッセージを探してください。今回の記録をCと呼びましょう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-stage__practice-4
-        text: 新しいCが6個・50か調べ、背景案が未記録か確認しよう。次の単元は背景案を別の場所に保管したクリーンな練習コピーで始めよう。
+        text: 新しいCが6個・50か調べ、背景案が未記録か確認してください。次の単元は、背景案を別の場所に保管したクリーンな練習コピーで始めましょう。
         figure:
           asset: result_stage_practice_4
           alt: 左の履歴のいちばん上に、新しいコミット C がある。右の一覧には background-draft.svg だけが「未追跡」で残っている。
@@ -1221,33 +1221,33 @@ scenes:
           - pura
         anchor: git-stage__question
         text: |-
-          『変更しました』という記録は、未来の自分にどんな情報が足りない？
-          答えを考えてから次へ進もう。
+          『変更しました』という記録では、未来の自分にどんな情報が足りないでしょうか？
+          答えを考えてから、次へ進んでくださいね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-stage__explanation
-        text: 何を、なぜ変更したか。例えば『星が重ならないよう間隔を50に変更』と動作確認を添える。
+        text: 何を、なぜ変更したかです。例えば『星が重ならないよう間隔を50に変更』と書き、動作確認を添えてください。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-stage__caution-0
-        text: ファイル単位の選択では同じファイルに混ざった変更を分けられないことがある。無理に選ばず別作業として整理してから記録しよう。
+        text: ファイル単位の選択では、同じファイルに混ざった変更を分けられないことがあります。無理に選ばず、別作業として整理してから記録してください。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-stage__caution-1
-        text: 目的の異なる変更を二つのコミットに分け、それぞれのメッセージを考えよう。
+        text: 目的が違う変更なら、コミットも二つ。じゃあ、メッセージも二つ考えなきゃ。なんて書こうかな？
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: git-stage__takeaway
-        text: Cには間隔の変更だけが入り、未使用の背景案は手元に残る。実際にできなければ未実施と記録するよ。
+        text: Cに入ったのは間隔の変更だけ。使ってない背景案は、ちゃんと手元に残ってる！ 実際にできなかったら、未実施って記録するよ。
         waitFor: advance
     - goto: git-history__motivation
   git-history__motivation:
@@ -1276,19 +1276,19 @@ scenes:
         styles:
           - moko
         anchor: git-history__want
-        text: 星の間隔をいつ50にしたのか忘れちゃった。記録はたくさんあるけど、どうやって探すの？
+        text: 星の間隔、いつ50にしたんだっけ？ 記録がいっぱいあって、探すのめんどくさい。どうやって見つけるの？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-history__clarify
-        text: Gitの履歴を開いて、それぞれのコミットの説明や差分を調べよう。
+        text: お任せください。Gitの履歴を開いて、それぞれのコミットの説明や差分を調べましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-history__answer
-        text: 記録を調べるだけなら、今の作品を変更しなくてもいいんだよね？
+        text: 調べるだけなら、今の作品は変えなくていいんだよね？
         waitFor: advance
     - goto: git-history__feature
   git-history__feature:
@@ -1317,7 +1317,7 @@ scenes:
         styles:
           - pura
         anchor: git-history__capability
-        text: そう。履歴には一つひとつのコミットが並び、誰が何を記録したかを調べられるよ。
+        text: はい、変えなくて大丈夫です。履歴には一つひとつのコミットが並び、誰が何を記録したかを調べられます。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1336,7 +1336,7 @@ scenes:
           - span:
               text: コミットID
               style: keyword
-          - という版を区別する目印がある。IDは同じタイトルのコミットでも識別できるよ。
+          - という版を区別する目印があります。IDは同じタイトルのコミットでも識別できます。実は内容や親から計算した値で……あ、親の話は後ほど。
         figure:
           asset: figure_git_history
           alt: 昨日のコードを読んでみよう：作者：誰が記録したか、メッセージ：何を記録したか、コミットID：版の識別子
@@ -1346,31 +1346,31 @@ scenes:
         styles:
           - moko
         anchor: git-history__feature-1
-        text: メッセージが「直した」だけだったら、何を直したか分からないな。ぼくの『直した』だけのコミット、たぶん十個はある。
+        text: メッセージが「直した」だけだと、何を直したか分かんないね。ぼくの『直した』だけのコミット、たぶん十個はある。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-history__feature-2
-        text: 親コミットとの差分を読もう。親はその記録の元になった直前のコミットだよ。
+        text: そんなときは、親コミットとの差分を読みましょう。親は、その記録の元になった直前のコミットです。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-history__parent-question
-        text: AからB、BからCへつながっているから、Cの親がBなんだね。
+        text: AからB、BからCってつながってる。ってことは、Cの親はB？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-history__parent-answer
-        text: そうだね。Cそのものは6個・50の状態、BとCとの差分は間隔60から50への変更だよ。
+        text: そのとおりです。Cそのものは6個・50の状態を表します。BとCとの差分は、間隔60から50への変更です。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-history__how
-        text: 説明、差分、実行結果を合わせれば、いつ何が変わったか説明できるね。
+        text: 説明と差分を読んで、動かした結果も見る。そしたら、いつ何を変えたか言えるね。犯人は過去のぼく！
         waitFor: advance
     - goto: git-history__practice
   git-history__practice:
@@ -1399,14 +1399,14 @@ scenes:
         styles:
           - pura
         anchor: git-history__prepare
-        text: 第4単元で作ったCまでの履歴を、余計な作業のない練習コピーで開こう。途中からなら練習ZIPの06-historyを使う。A=5個・60、B=6個・60、C=6個・50だよ。
+        text: 第4単元で作ったCまでの履歴を、余計な作業のない練習コピーで開きましょう。途中からなら練習ZIPの06-historyを使ってください。A=5個・60、B=6個・60、C=6個・50です。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-history__practice-0
         point: drawer.gitHistory
-        text: Git履歴を開き、A・B・Cの順序を見よう。最新版はCだね。
+        text: Git履歴を開き、A・B・Cの順序を見てください。最新版はCです。
         figure:
           asset: result_history_practice_0
           alt: "履歴に、上から C: 星6個・間隔50、B: 星6個・間隔60、A: 星5個・間隔60 が並ぶ。C の行に「main (現在)」と出ている。"
@@ -1416,13 +1416,13 @@ scenes:
         styles:
           - moko
         anchor: git-history__read-up
-        text: 一覧で一番上がCなら、下からA、B、Cと読めば時間の順になるんだね。
+        text: 一番上がCだ。じゃあ、下からA、B、Cって読めば時間の順か。下から食べるパフェみたい。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-history__practice-1
-        text: BとCを選び、それぞれのID・メッセージ・作者を読む。
+        text: BとCを選んで、それぞれのIDとメッセージと作者を読むね。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1431,13 +1431,13 @@ scenes:
         point:
           block: call
           input: count
-        text: まず左の個数だけ比べよう。Aで5、Bで6だよ。
+        text: まず、左の個数だけを比べましょう。Aで5、Bで6ですね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-history__practice-2
-        text: BはAとの差分、CはBとの差分を調べる。どちらが個数の変更で、どちらが間隔の変更かな？
+        text: BはAとの差分、CはBとの差分を調べてください。どちらが個数の変更で、どちらが間隔の変更でしょうか？
         waitFor: advance
     - Moko.say:
         styles:
@@ -1446,13 +1446,13 @@ scenes:
         point:
           block: call
           input: gap
-        text: 次は右の間隔だね。Bで60、Cで50。星が少し近づくはずだよ。
+        text: 次は右の間隔。Bで60、Cで50だから、星がちょっと近づくはず。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-history__practice-3
-        text: 「この版を開く」でBとCを別プレイヤー（編集せずに動かして見る画面）に開き、Gキーのコードを実行して6個・60と6個・50を比べよう。
+        text: 「この版を開く」で、BとCを別プレイヤー（編集せずに動かして見る画面）に開いたよ。Gキーのコードを実行したら、6個・60と6個・50。見比べると、ほんとに近い！
         figure:
           asset: result_history_practice_3
           alt: B の行の「⋯」から出たメニュー。「この版を開く」が赤い枠で囲まれている。その下に「この版に戻す…」「ここからブランチを作る…」がある。
@@ -1462,7 +1462,7 @@ scenes:
         styles:
           - pura
         anchor: git-history__practice-4
-        text: プレイヤーを閉じたら、元の作品はCのままで、履歴の最新のコミットも変わっていないか確かめる。
+        text: プレイヤーを閉じましょう。念のため、元の作品がCのままで、履歴の最新のコミットも変わっていないか確かめてください。
         waitFor: advance
     - goto: git-history__more
   git-history__more:
@@ -1492,33 +1492,33 @@ scenes:
           - pura
         anchor: git-history__question
         text: |-
-          間隔を変えたのはA、B、Cのどれ？根拠を二つ示して。
-          答えを考えてから次へ進もう。
+          間隔を変えたのはA、B、Cのどれでしょうか？ 根拠を二つ示してください。
+          答えを考えてから、次へ進んでくださいね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-history__explanation
-        text: C。親Bからの差分で60→50を確認でき、Cを実行した結果も50になる。
+        text: 答えはCです。親Bからの差分で60→50を確認でき、Cを実行した結果も50になります。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-history__caution-0
-        text: 昔の版を見るだけなら記録を増やさない。復元とは昔の内容を新しいコミットとして記録する操作で、次の単元で試すよ。
+        text: 昔の版を見るだけなら、記録は増えません。復元とは、昔の内容を新しいコミットとして記録する操作です。次の単元で試しましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-history__caution-1
-        text: 外部Gitなら git log --oneline --graph --all と git show で同じ履歴を調べられるよ。
+        text: 外部Gitでも、同じ履歴を調べられるんだね。git log --oneline --graph --all と git show か。長いけど、コピペすればいいや。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: git-history__takeaway
-        text: BとCを比較したけど、今の作品と履歴は変えなかったよ。できなければ実技は未実施と記録するね。
+        text: BとCを見比べたけど、今の作品も履歴も変わってない。見るだけなら安心だね。実技ができなかったら、未実施って記録するよ。
         waitFor: advance
     - goto: git-history-intro__motivation
   git-history-intro__motivation:
@@ -1547,19 +1547,19 @@ scenes:
         styles:
           - moko
         anchor: git-history-intro__want
-        text: 自分でA、B、Cの履歴を作ったね。昨日の星5個の作品を動かして、もう一度その内容に戻したい！ タイムマシンがあれば一発なのにな。
+        text: A、B、Cの履歴、ぼくが自分で作ったんだよ。昨日の星5個の作品を動かして、あの内容に戻したい！ タイムマシンがあれば一発なのにな。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-history-intro__clarify
-        text: 第5単元で履歴を調べたよね。今度は過去版を実行してから、その内容を新しい記録として復元しよう。
+        text: 履歴なら、第5単元で調べましたよね。今度は過去版を実行してから、その内容を新しい記録として復元しましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-history-intro__answer
-        text: 昨日の版を開くだけと、本当に戻すのとではどう違うのかな？
+        text: 昨日の版を開くだけなのと、本当に戻すのって、どう違うの？
         waitFor: advance
     - goto: git-history-intro__feature
   git-history-intro__feature:
@@ -1588,22 +1588,22 @@ scenes:
         styles:
           - pura
         anchor: git-history-intro__capability
-        text: A・B・Cの履歴があるね。今の作品はCで、星は6個・間隔50だよ。まず昔のAを別の画面で見てみよう。
+        text: A・B・Cの履歴がありますね。今の作品はCで、星は6個・間隔50です。まず、昔のAを別の画面で見てみましょう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-history-intro__feature-0
         text:
-          - 過去の版を開いても
+          - 過去の版を開いても、
           - span:
               text: 現在のコミットC
               style: keyword
-          - は変わらないよ。復元すると
+          - は変わりません。復元すると、
           - span:
               text: 新しいコミットR
               style: keyword
-          - が追加される。
+          - が追加されます。
         figure:
           asset: figure_git_history_intro
           alt: 昨日の作品を実行して取り戻そう：Aは5個・60、Bは6個・60、Cは6個・50。Aを別画面で閲覧し、復元はRを追加
@@ -1613,25 +1613,25 @@ scenes:
         styles:
           - moko
         anchor: git-history-intro__feature-1
-        text: Aでは星が5個、Cでは6個だね。Aを開いたら今のCまで5個に変わるの？
+        text: Aは星5個、Cは6個だよね。Aを開いたら、今のCまで5個になっちゃう？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-history-intro__feature-2
-        text: 「この版を開く」なら、作品を動かして見るための別の画面（プレイヤー）で開くだけ。今の作品は変わらないよ。
+        text: ご安心ください。「この版を開く」なら、作品を動かして見るための別の画面（プレイヤー）で開くだけです。今の作品は変わりません。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-history-intro__feature-restore
-        text: 「この版に戻す…」なら、昔の内容に戻したことを新しいコミットとして記録するよ。昨日と今日の記録も残るんだ。
+        text: 「この版に戻す…」なら、昔の内容に戻したことを、新しいコミットとして記録します。昨日と今日の記録も残りますよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-history-intro__how
-        text: 自分でも試して、予想と同じか確かめたい！
+        text: ほんとに予想どおりになるのかな。自分で試さないと気になる！
         waitFor: advance
     - goto: git-history-intro__practice
   git-history-intro__practice:
@@ -1662,32 +1662,32 @@ scenes:
         anchor: git-history-intro__prepare
         point:
           block: key
-        text: Gキーの下の数に注目。前の版とは何が違うかな。練習の開始状態：A=5個・60、B=6個・60、C=6個・50の練習履歴。作品は必ず複製し、会話と実際の操作を区別しよう。
+        text: Gキーの下の数に注目です。前の版とは何が違うでしょうか。開始状態は、A=5個・60、B=6個・60、C=6個・50の練習履歴です。作品は必ず複製し、会話と実際の操作を区別してください。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-history-intro__practice-0
-        text: 自分で作ったA・B・Cの練習履歴を使おう。途中から始めるなら練習ZIPの06-historyを新しく展開して開く。余計な編集が残っていないことを確かめてね。
+        text: 自分で作ったA・B・Cの練習履歴を使いましょう。途中から始めるなら、練習ZIPの06-historyを新しく展開して開いてください。余計な編集が残っていないことも確かめてくださいね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-history-intro__look-only
         point: drawer.gitHistory
-        text: 先に「Git 履歴」を開こう。Aの中身を見たいだけなら、履歴は増やさなくていいんだ。
+        text: 先に「Git 履歴」を開いてください。ちなみに、Aの中身を見たいだけなら、履歴は増やさなくてよいんですよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-history-intro__practice-1
-        text: Aの「この版を開く」を選び、Gキーで5個・間隔60を確認しよう。停止して閉じたら、元のCは6個・間隔50のままだね。
+        text: Aの「この版を開く」を選んで、Gキー。5個・間隔60だ！ 停止して閉じたら、元のCは6個・間隔50のまま。ほんとに変わってない。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-history-intro__practice-2
-        text: 練習コピーでAの「この版に戻す…」を開こう。対象の追加・変更・削除を読み、今の作業を失わないか確認して、一度キャンセルしよう。
+        text: 練習コピーでAの「この版に戻す…」を開いてください。対象の追加・変更・削除を読み、今の作業を失わないか確認して、一度キャンセルしましょう。
         figure:
           asset: result_history_intro_practice_2
           alt: 「この版に戻す…」の画面。「変更 project.source.json」と書かれ、「キャンセル」が赤い枠で囲まれている。隣に「復元してコミット」がある。
@@ -1697,13 +1697,13 @@ scenes:
         styles:
           - moko
         anchor: git-history-intro__predict-restore
-        text: 今度はAの個数を使って続きを作りたい。左の数が5に戻ったら、Cはどうなるんだろう？
+        text: 今度はAの個数で続きを作りたいな。左の数が5に戻ったら、Cはどうなるんだろう？
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-history-intro__practice-3
-        text: 問題がなければ再度開き「復元してコミット」。作品を再読込して5個に戻ったか見よう。
+        text: なくなって困る作業はない、と。問題ないから、もう一回開いて「復元してコミット」。作品を再読込したら……5個に戻ってる！
         figure:
           asset: result_history_intro_practice_3
           alt: 呼び出しのブロックが「星を並べる 5 60」になっている。
@@ -1716,13 +1716,13 @@ scenes:
         point:
           block: call
           input: count
-        text: 実行結果と、この5を見比べよう。内容はAと同じでも、記録には新しい印が付くよ。
+        text: 実行結果と、この5を見比べてください。内容はAと同じでも、記録には新しい印が付きますよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-history-intro__practice-4
-        text: 履歴がA→B→C→Rになり、Cも開けるか確かめるね。復元は通常起動で使える。
+        text: 履歴がA→B→C→Rになり、Cも開けるか確かめましょう。ちなみに、復元は通常起動で使えます。
         figure:
           asset: result_history_intro_practice_4
           alt: 履歴のいちばん上に「Restore project from…」という新しいコミットがあり、その下に C、B、A が残っている。
@@ -1756,26 +1756,26 @@ scenes:
           - pura
         anchor: git-history-intro__question
         text: |-
-          Aを閲覧しただけのときと、復元した後では、現在の作品と履歴はどう違う？
-          答えを考えてから次へ進もう。
+          Aを閲覧しただけのときと、復元した後では、現在の作品と履歴はどう違うでしょうか？
+          答えを考えてから、次へ進んでくださいね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-history-intro__explanation
-        text: 閲覧ではCのまま。復元では新しいRができ、A・B・Cは消えない。共有先へも自動送信しない。
+        text: 閲覧ではCのままです。復元では新しいRができ、A・B・Cは消えません。共有先へも自動送信しませんよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-history-intro__caution-0
-        text: 実際の復元は本人の確認が必要。対応しない環境なら図解を読み、実技は未実施としておこう。Gitの履歴は作品と同じ端末にあるから、端末が壊れると一緒に失われる。バックアップの代わりにはならないよ。
+        text: 実際の復元は、本人の確認が必要です。対応しない環境なら図解を読み、実技は未実施としてください。Gitの履歴は作品と同じ端末にあるので、端末が壊れると一緒に失われます。バックアップの代わりにはなりません。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-history-intro__caution-1
-        text: RからCを閲覧し、どちらの版が現在の作業先か説明してね。次は未保存などの場合も含め、安全な戻し方を学ぼう。
+        text: RからCを閲覧してみた。今の作業先はRで、Cは見てるだけ。未保存の作業があるときは、どう戻すの？ 次で安全な戻し方をやるんだよね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -1783,8 +1783,8 @@ scenes:
           - moko
         anchor: git-history-intro__takeaway
         text: |-
-          終了時に確かめること：Cの後に新しいコミットRで5個・間隔60。A・B・Cは残る。
-          操作できなかった部分は未実施として記録するね。
+          終わる前にチェック！ Cの後に新しいコミットRがあって、5個・間隔60。A・B・Cも残ってる。
+          操作できなかったところは、未実施って記録しとくね。
         waitFor: advance
     - goto: git-recovery__motivation
   git-recovery__motivation:
@@ -1813,19 +1813,19 @@ scenes:
         styles:
           - moko
         anchor: git-recovery__want
-        text: 第6単元で昔の版を復元できたね。今度は試しに星を7個にしたけど、まだ記録していない。どの「戻す」操作でも同じなのかな？
+        text: 第6単元で、昔の版を復元できたよね。今度は試しに星を7個にしたけど、まだ記録してない。「戻す」って、どれも同じ操作なの？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-recovery__clarify
-        text: どこまで記録したかによって戻し方が違うよ。まず今の変更が未保存なのか、保存済みなのか、コミット済みなのかを調べよう。
+        text: いいえ、どこまで記録したかによって戻し方が違います。まず、今の変更が未保存なのか、保存済みなのか、コミット済みなのかを調べてください。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-recovery__answer
-        text: 未保存なら取り消し、記録済みなら昔の版を選ぶということ？
+        text: 未保存なら取り消し、記録してあるなら昔の版を選ぶ。そういうこと？
         waitFor: advance
     - goto: git-recovery__feature
   git-recovery__feature:
@@ -1854,25 +1854,25 @@ scenes:
         styles:
           - pura
         anchor: git-recovery__capability
-        text: そう。まだ保存していない編集は通常の取り消しで戻せることがある。保存済みなら差分を読んで、直したい内容を編集して保存しよう。
+        text: はい。まだ保存していない編集は、通常の取り消しで戻せることがあります。保存済みなら差分を読んで、直したい内容を編集し、保存してください。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-recovery__feature-0
-        text: コミットする対象を選び間違えただけなら選択を外す。作品のファイルを削除することとは違うよ。
+        text: コミットする対象を選び間違えただけなら、選択を外します。作品のファイルを削除することとは違いますよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-recovery__feature-1
-        text: 昔の版に戻すことと、ひとつの変更だけを打ち消すことは違うの？
+        text: 昔の版に戻すのと、ひとつの変更だけを打ち消すのは、別のこと？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-recovery__feature-2
-        text: 昔の版の復元はその作品の内容を新しいコミットに記録する操作。昔の履歴は消さないよ。
+        text: 別の操作です。昔の版の復元は、その作品の内容を新しいコミットに記録する操作です。昔の履歴は消しません。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1887,7 +1887,7 @@ scenes:
           - span:
               text: 指定したコミットの変更を打ち消す
               style: keyword
-          - 新しいコミットを作る方法もあるよ。元の版全体を復元するのとは違うんだ。
+          - 新しいコミットを作る方法もあります。元の版全体を復元するのとは違いますよ。
         figure:
           asset: figure_git_recovery
           alt: 版の復元は、Bと同じ内容の新しいコミットRを足す。revertは、Cの変更だけを逆にした新しいコミットVを足す。どちらもA、B、Cの記録は残る。
@@ -1897,13 +1897,13 @@ scenes:
         styles:
           - moko
         anchor: git-recovery__revert-warning
-        text: 変更の打ち消しが他の変更とぶつかることもあるから、いきなり共有先では試さないよ。
+        text: 打ち消した変更が、ほかの変更とぶつかることもあるんだって。だから、いきなり共有先では試さないよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-recovery__how
-        text: どの段階の変更を戻すのか、予想してから操作しよう。あわてて全部戻して、朝ごはんまで戻っちゃったら困るし。
+        text: どの段階の変更を戻すのか、先に予想するね。あわてて全部戻して、朝ごはんまで戻っちゃったら困るし。
         waitFor: advance
     - goto: git-recovery__practice
   git-recovery__practice:
@@ -1934,7 +1934,7 @@ scenes:
         anchor: git-recovery__prepare
         point:
           block: key
-        text: 前の復元結果は使わないよ。練習ZIPの07-recoveryを別タブで開こう。A→B→Cまで記録した、練習専用のコピーだよ。
+        text: 前の復元結果は使いません。練習ZIPの07-recoveryを、別タブで開いてください。A→B→Cまで記録した、練習専用のコピーです。
         waitFor: advance
     - Pura.say:
         styles:
@@ -1943,32 +1943,32 @@ scenes:
         point:
           block: call
           input: count
-        text: 今は左の個数が6だね。練習コピーで7に変え、保存する前に「元に戻す」で6に戻してみよう。
+        text: 今は左の個数が6ですね。練習コピーで7に変え、保存する前に「元に戻す」で6に戻してみてください。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-recovery__saved-seven
-        text: もう一度7にして、今度は保存しよう。差分を見てから6に直して保存し直すよ。変更が残ったら新しいコピーでやり直そう。
+        text: もう一度7にして、今度は保存してください。差分を見てから6に直し、保存し直します。変更が残ったら、新しいコピーでやり直しましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-recovery__practice-1
-        text: コミット対象を選び間違えたらチェックだけ外そう。別作業があれば別のコピーに保管して、復元を進めない。
+        text: コミット対象を選び間違えたら、チェックだけ外すね。別の作業があるときは、別のコピーに保管する。そのまま復元を進めたりしないよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-recovery__choose-b
         point: drawer.gitHistory
-        text: ここからは記録済みの変更だね。「Git 履歴」でBを探そう。今回は個数は6のまま、間隔だけを60に戻すよ。
+        text: ここからは、記録済みの変更です。「Git 履歴」でBを探してください。今回は個数は6のまま、間隔だけを60に戻します。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-recovery__practice-2
-        text: 最新Cの状態で履歴のBの操作メニューから「この版に戻す…」を選ぶ。変更対象を読み、一度キャンセルしてCのままか確かめよう。
+        text: 最新Cの状態で、履歴のBの操作メニューから「この版に戻す…」を選んでください。変更対象を読み、一度キャンセルして、Cのままか確かめましょう。
         figure:
           asset: result_recovery_practice_2
           alt: B の行の「⋯」から出たメニュー。「この版に戻す…」が赤い枠で囲まれている。
@@ -1978,7 +1978,7 @@ scenes:
         styles:
           - moko
         anchor: git-recovery__practice-3
-        text: 保存されていない編集や未コミットの変更がないことを確かめ、復元を確定する。必要に応じて再読込し、Gキーのコードが6個・60になったことを実行して確認しよう。
+        text: 保存されていない編集なし、未コミットの変更なし。確かめたから、復元を確定するね。必要なら再読込して、Gキーのコードを実行。うん、6個・60になってる！
         figure:
           asset: result_recovery_practice_3
           alt: 上は戻す前で「星を並べる 6 50」。下は復元した後で「星を並べる 6 60」。
@@ -1988,7 +1988,7 @@ scenes:
         styles:
           - pura
         anchor: git-recovery__practice-4
-        text: 履歴を開いてCが残り、その後に新しいRができたかを見る。共有先へは自動で送られないよ。
+        text: 履歴を開いてください。Cが残り、その後に新しいRができていますか？ 共有先へは自動で送られません。
         figure:
           asset: result_recovery_practice_4
           alt: "履歴に、上から復元のコミット、C: 星6個・間隔50、B、A が並ぶ。"
@@ -2022,33 +2022,33 @@ scenes:
           - pura
         anchor: git-recovery__question
         text: |-
-          共有済みの変更を間違えたら、履歴を強制的に消した方がいい？
-          答えを考えてから次へ進もう。
+          共有済みの変更を間違えたら、履歴を強制的に消した方がよいでしょうか？
+          答えを考えてから、次へ進んでくださいね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-recovery__explanation
-        text: いいえ。他の人にも影響する。変更を修正するコミットやrevertを検討して相談する。
+        text: いいえ。他の人にも影響します。変更を修正するコミットやrevertを検討して、相談してください。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-recovery__caution-0
-        text: 未保存・未コミットの別作業があるなら中止して保護しよう。復元もrevertも、過去の履歴そのものを消す操作ではないよ。
+        text: 未保存・未コミットの別作業があるなら、中止して保護してください。復元もrevertも、過去の履歴そのものを消す操作ではありません。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-recovery__caution-1
-        text: 過去を見たい、内容を戻したい、ひとつの変更を打ち消したい、をそれぞれ説明しよう。
+        text: 過去を見たいだけ。内容を戻したい。ひとつの変更を打ち消したい。この三つ、やり方がぜんぶ違うんだね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: git-recovery__takeaway
-        text: Cの後にR=6個・60ができ、過去の履歴が残る。再読込・動作まで確認できなければ未実施と記録するね。
+        text: Cの後にR=6個・60ができて、過去の履歴も残ってる。再読込して動くとこまで確認できなかったら、未実施って記録するね。
         waitFor: advance
     - goto: git-branch__motivation
   git-branch__motivation:
@@ -2077,19 +2077,19 @@ scenes:
         styles:
           - moko
         anchor: git-branch__want
-        text: 星の間隔を50で試したいけど、元の60も残しておきたい。
+        text: 星の間隔を50で試したい。でも元の60も残しておきたい。どっちかなんて選べないよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-branch__clarify
-        text: 今の版を残したまま、別の流れで試作できるよ。Gitではブランチ（branch）と呼ぶんだ。
+        text: 選ばなくて大丈夫ですよ。今の版を残したまま、別の流れで試作できます。Gitではブランチ（branch）と呼びます。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-branch__answer
-        text: ブランチって木の枝のこと？ 作品の未来を分けられるの？ パラレルワールドのモコに会えたりして。
+        text: ブランチって木の枝のこと？ 作品の未来を分けられるの？ じゃあ、宿題をやってくれるモコもどこかの枝にいるかな。
         waitFor: advance
     - goto: git-branch__feature
   git-branch__feature:
@@ -2118,7 +2118,7 @@ scenes:
         styles:
           - pura
         anchor: git-branch__capability
-        text: そう。今のBから、mainとexperimentという二つの記録の流れを作ろう。
+        text: はい、枝のことです。今のBから、mainとexperimentという二つの記録の流れを作りましょう。
         waitFor: advance
     - Pura.say:
         styles:
@@ -2132,7 +2132,7 @@ scenes:
           - span:
               text: コミットを指す名前
               style: keyword
-          - 。最初はmainもexperimentも同じBを指すよ。
+          - です。最初はmainもexperimentも同じBを指します。実は中身もコミットのIDを書いただけの小さな目印で……すみません、つい。
         figure:
           asset: figure_git_branch
           alt: コミットAの次がB。BからE（説明を変更、mainが指す）とD（間隔を50に変更、experimentが指す）に分かれている。
@@ -2142,55 +2142,55 @@ scenes:
         styles:
           - moko
         anchor: git-branch__feature-1
-        text: ブランチを作ったらフォルダが丸ごとコピーされるの？
+        text: ブランチを作ったら、フォルダが丸ごとコピーされるの？ 重たそう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-branch__feature-2
-        text: 作品を丸ごと複製するわけではないよ。HEADは現在作業している位置を示す。experimentでコミットすると、experimentだけが進む。
+        text: 作品を丸ごと複製するわけではありません。HEADは、現在作業している位置を示します。experimentでコミットすると、experimentだけが進みますよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-branch__branch-head-question
-        text: mainに戻れば、試作Dがなくなるわけではないの？
+        text: じゃあ、mainに戻っても、試作のDは消えたりしない？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-branch__branch-head-answer
-        text: Dはexperimentが指すコミットとして残るよ。枝の切替と、過去の版を復元して新しく記録する操作は別なんだ。
+        text: Dは、experimentが指すコミットとして残ります。念のため、枝の切替と、過去の版を復元して新しく記録する操作は別のものですよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-branch__how
-        text: 枝を切り替えれば、元の60と試作の50を比べられるんだね。
+        text: 枝を切り替えるだけで、元の60と試作の50を見比べられるのか。楽ちん！
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-branch__simulator-0
-        text: 枝を作った瞬間に新しい版もできるかな？「練習 ↗」のグラフで、まず星が6個の B を選んでみよう。
+        text: 枝を作った瞬間に、新しい版もできるでしょうか？ 「練習 ↗」のグラフで、まず星が6個の B を選んでください。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-branch__simulator-1
-        text: 試作の枝を作って切り替えたよ。名前は二つなのに、丸は増えていないね。
+        text: 試作の枝を作って切り替えたよ。あれ、名前は二つなのに、丸は増えてない。なんで？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-branch__simulator-2
-        text: 丸は記録した版だよ。試作で間隔を50にして保存し、それからコミットしてみよう。どの瞬間に D が現れるかな？
+        text: 丸は、記録した版を表すからです。試作で間隔を50にして保存し、それからコミットしてください。どの瞬間に D が現れるでしょうか？
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-branch__simulator-3
-        text: コミットしたときだ！　本編は B に残っているよ。ぼくの作品にも試作の枝ができたの？
+        text: コミットしたときだ！　本編は B に残ってる。ぼくの作品にも、もう試作の枝ができてるの？
         figure:
           asset: figure_git_branch
           alt: 本編と試作は B で分かれ、試作には間隔を50にした D がある。
@@ -2200,13 +2200,13 @@ scenes:
         styles:
           - pura
         anchor: git-branch__simulator-4
-        text: グラフの中だけだよ。「解説」の「練習」で、本物の履歴と比べよう。実際の枝を作るには、練習用の作品を開いて Git で操作しよう。
+        text: いいえ、グラフの中だけです。「解説」の「練習」で、本物の履歴と比べてみましょう。実際の枝を作るには、練習用の作品を開いて Git で操作してください。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-branch__simulator-5
-        text: 先にグラフで結果を予想して、次は作品の履歴で確かめるんだね。
+        text: 先にグラフで予想して、次に作品の履歴で答え合わせか。味見してから本番、だね。
         waitFor: advance
     - goto: git-branch__practice
   git-branch__practice:
@@ -2237,20 +2237,20 @@ scenes:
         anchor: git-branch__prepare
         point:
           block: key
-        text: Gキーの下の数が、枝ごとにどう変わるか追ってみよう。練習用ZIPの08-branchを開こう。mainはB（6個・60）、まだ別の枝はないよ。
+        text: Gキーの下の数が、枝ごとにどう変わるか追いましょう。練習用ZIPの08-branchを開いてください。mainはB（6個・60）、まだ別の枝はありません。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-branch__practice-0
-        text: 現在のブランチmainとB、未保存・未コミットがないことを確認。
+        text: 現在のブランチがmainで、Bにいることを確認してください。未保存・未コミットの変更がないことも、忘れずに見てくださいね。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-branch__practice-1
         point: drawer.gitHistory
-        text: Bの履歴からexperimentというブランチを作り、作業先をexperimentに切り替える。外部Gitなら git switch -c experiment。
+        text: Bの履歴からexperimentってブランチを作って、作業先をexperimentに切り替える。外部Gitなら git switch -c experiment だね。
         figure:
           asset: result_branch_practice_1
           alt: 新しいブランチの名前に experiment と入り、「作ったら切り替える」にチェックが入っている。「ブランチを作る」が赤い枠で囲まれている。
@@ -2260,7 +2260,7 @@ scenes:
         styles:
           - pura
         anchor: git-branch__before-edit
-        text: 練習先の表示が experiment になったかな？ main のままなら、まだ編集せず切り替え直そう。
+        text: 練習先の表示は experiment になりましたか？ main のままなら、まだ編集せず、切り替え直してください。
         waitFor: advance
     - Pura.say:
         styles:
@@ -2269,7 +2269,7 @@ scenes:
         point:
           block: call
           input: gap
-        text: 間隔を50へ変更してGキーで実行。保存して差分を読み、Dとしてコミットする。
+        text: 間隔を50へ変更して、Gキーで実行しましょう。保存して差分を読み、Dとしてコミットしてください。
         figure:
           asset: result_branch_practice_2
           alt: 履歴のいちばん上の D に「experiment (現在)」、その下の B に「main」と付いている。
@@ -2279,19 +2279,19 @@ scenes:
         styles:
           - moko
         anchor: git-branch__practice-3
-        text: mainへ切り替えて再読込し、6個・60に戻ったか見よう。試作のDが消えたわけではないよ。
+        text: mainへ切り替えて再読込。6個・60に戻ってる！ でも、試作のDが消えたわけじゃないんだよね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-branch__edit-e
-        text: 次はmainで説明だけを直して、Eとして記録する。間隔を変えたのはどちらの枝だったかな？
+        text: はい、Dは残っています。次はmainで説明だけを直して、Eとして記録してください。さて、間隔を変えたのはどちらの枝でしたか？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-branch__practice-4
-        text: experimentに戻って6個・50、履歴でDとEがBから分かれていることを確認する。
+        text: experimentに戻って、6個・50であることを確認してください。履歴で、DとEがBから分かれていることも見ておきましょう。
         figure:
           asset: result_branch_practice_4
           alt: 履歴で、D と E の二つのコミットが別々の線にあり、どちらも B につながっている。
@@ -2325,26 +2325,26 @@ scenes:
           - pura
         anchor: git-branch__question
         text: |-
-          experimentでコミットするとmainの指す先もDに動く？
-          答えを考えてから次へ進もう。
+          experimentでコミットすると、mainの指す先もDに動くでしょうか？
+          答えを考えてから、次へ進んでくださいね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-branch__explanation
-        text: mainは変わらない。experimentだけDに進む。HEADは作業先を示す。
+        text: mainは変わりません。Dに進むのはexperimentだけです。HEADは、作業先を示します。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-branch__caution-0
-        text: 未コミットの変更は切替時に持ち越されたり拒否されたりする。無理に切り替えず状態を調べよう。
+        text: 大事な注意です。未コミットの変更は、切替時に持ち越されたり、切替が拒否されたりします。無理に切り替えず、状態を調べてください。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-branch__caution-1
-        text: Bから別ブランチを作るならどのコミットを選ぶか考えてね。
+        text: Bから別のブランチをもう一本作るなら、どのコミットを選べばいいんだろ？ ちょっと考えてみる。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -2352,8 +2352,8 @@ scenes:
           - moko
         anchor: git-branch__takeaway
         text: |-
-          終了時に確かめること：main=E（説明変更）、experiment=D（6/50）。
-          操作できなかった部分は未実施として記録するね。
+          終わる前にチェック！ main=E（説明変更）、experiment=D（6/50）。
+          操作できなかったところは、未実施って記録しとくね。
         waitFor: advance
     - goto: git-merge__motivation
   git-merge__motivation:
@@ -2382,19 +2382,19 @@ scenes:
         styles:
           - moko
         anchor: git-merge__want
-        text: 星の間隔と背景の説明、両方の改良を一つの作品にしたい。ケーキとプリン、どっちも食べたいのと同じだね。
+        text: 星の間隔と背景の説明、両方の改良を一つの作品にしたい。ケーキとプリン、どっちも食べたいのと同じ！
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-merge__clarify
-        text: 第8単元で作った二つの枝の変更を、一つに取り込もう。これをマージ（merge）と呼ぶよ。
+        text: 両方いただきましょう。第8単元で作った二つの枝の変更を、一つに取り込みます。これをマージ（merge）と呼びますよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-merge__answer
-        text: どちらかの作品を上書きするのではなく、両方を生かせるの？
+        text: 片方をもう片方で上書きしちゃうんじゃなくて、両方とも生き残るの？
         waitFor: advance
     - goto: git-merge__feature
   git-merge__feature:
@@ -2423,7 +2423,7 @@ scenes:
         styles:
           - pura
         anchor: git-merge__capability
-        text: そう。まず取り込み先をmainに決め、そこへexperimentの変更をマージしよう。
+        text: はい。まず取り込み先をmainに決め、そこへexperimentの変更をマージしましょう。
         waitFor: advance
     - Pura.say:
         styles:
@@ -2434,7 +2434,7 @@ scenes:
           - span:
               text: 共通祖先
               style: keyword
-          - と呼ぶよ。GitはBからそれぞれ何が変わったか調べる。
+          - と呼びます。Gitは、Bからそれぞれ何が変わったかを調べます。三つを見比べるので3-wayマージといって……失礼、先へ進みますね。
         figure:
           asset: figure_git_merge
           alt: 早送りではmainの目印をBからDへ進めるだけ。mainもEへ進んでいる場合は、EとDの二つを親に持つ新しいコミットMを作る。
@@ -2444,43 +2444,43 @@ scenes:
         styles:
           - moko
         anchor: git-merge__feature-1
-        text: マージすると必ず新しいコミットが作られるの？
+        text: マージしたら、必ず新しいコミットができるの？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-merge__feature-2
-        text: mainがBのままなら、mainの目印をDまで進めるだけで済む。これがFast-forward（早送り）だよ。
+        text: いいえ。mainがBのままなら、mainの目印をDまで進めるだけで済みます。これがFast-forward（早送り）です。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-merge__merge-diverged
-        text: mainもEへ進んでいたら？
+        text: 早送り、いいね。録画みたい。じゃあ、mainもEへ進んでたら？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-merge__merge-two-parents
-        text: 変更が両立するなら、EとDを親に持つ新しいマージコミットMを作れるよ。両方の変更が入るかは必ず確認しよう。
+        text: 変更が両立するなら、EとDを親に持つ新しいマージコミットMを作れます。両方の変更が入ったかは、必ず確認してくださいね。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-merge__merge-squash
-        text: 別の方法もあるの？
+        text: ほかにもやり方ある？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-merge__merge-squash-answer
-        text: スカッシュ（squash）は変更をまとめて一つの新しいコミットにする方法。第14単元で違いを確かめよう。
+        text: スカッシュ（squash）という、変更をまとめて一つの新しいコミットにする方法があります。違いは第14単元で確かめましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-merge__how
-        text: 早送りと二つの枝の統合は、履歴を見れば見分けられそう！
+        text: 早送りしたのか、二つの枝を統合したのか、履歴の形を見れば分かりそう！
         waitFor: advance
     - goto: git-merge__practice
   git-merge__practice:
@@ -2511,19 +2511,19 @@ scenes:
         anchor: git-merge__prepare
         point:
           block: key
-        text: Gキーのコードで使う間隔と、別のファイルに書いた説明。二つを合わせてみよう。練習ZIPの中で、二通りを試すよ。
+        text: Gキーのコードで使う間隔と、別のファイルに書いた説明。この二つを合わせてみましょう。練習ZIPの中で、二通りを試します。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-merge__terminal
-        text: ここからは外部Gitを使うよ。命令を入力する画面を「端末」と呼ぶよ。初めてなら先生と練習フォルダを開こう。
+        text: ここからは外部Gitを使います。命令を入力する画面を「端末」と呼びます。初めてなら、先生と一緒に練習フォルダを開いてくださいね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-merge__practice-0
-        text: まず09-fast-forwardで git log --graph --all --oneline を実行。版のつながりを線で示すコミットグラフでmainがB、experimentがDか見よう。
+        text: まず09-fast-forwardで git log --graph --all --oneline を実行してください。版のつながりを線で示すコミットグラフで、mainがB、experimentがDか見ましょう。
         figure:
           asset: result_merge_practice_0
           alt: "コマンド git log の出力。D: 間隔50、B: 星6個・間隔60、A: 星5個・間隔60 が一列に並び、main は B、experiment は D にある。"
@@ -2533,7 +2533,7 @@ scenes:
         styles:
           - moko
         anchor: git-merge__practice-1
-        text: mainで git merge --ff-only experiment。mainとexperimentが同じDを指すか確認。
+        text: mainで git merge --ff-only experiment っと。おー、mainとexperimentが同じDを指してる！
         figure:
           asset: result_merge_practice_1
           alt: git merge --ff-only experiment の出力に Fast-forward と出ている。続く履歴では、D の行に main と experiment の両方の名前がある。
@@ -2543,13 +2543,13 @@ scenes:
         styles:
           - pura
         anchor: git-merge__other-folder
-        text: 次は別の09-mergeで同じ図を見よう。mainもBからEへ進んでいるので、今度はそのままDへ進めないよ。
+        text: 次は、別の09-mergeで同じ図を見てください。mainもBからEへ進んでいるので、今度はそのままDへ進めません。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-merge__practice-2
-        text: 09-mergeのmainで git merge experiment。新しい統合コミットMの二つの親を履歴で確認。
+        text: 09-mergeのmainで git merge experiment を実行しましょう。新しい統合コミットMの二つの親を、履歴で確認してください。
         figure:
           asset: result_merge_practice_2
           alt: "git merge experiment の後の履歴。いちばん上に統合コミットがあり、そこから D: 間隔50 と E: 背景案の説明 の二本に分かれ、B で合流する。"
@@ -2560,7 +2560,7 @@ scenes:
           - pura
         anchor: git-merge__merge-check
         point: tutorial.notes
-        text: 図のMから線をたどろう。DとEの二つに着いたら、次は作品の中身を確かめよう。
+        text: 図のMから線をたどってください。DとEの二つに着いたら、次は作品の中身を確かめましょう。
         waitFor: advance
     - Moko.say:
         styles:
@@ -2569,7 +2569,7 @@ scenes:
         point:
           block: call
           input: gap
-        text: 6個・50の作品と、新しい説明ファイル background-note.txt が両方残ったことを確認しよう。
+        text: 6個・50の作品はある。新しい説明ファイル background-note.txt も……ある！ 両方残ってるよ。
         figure:
           asset: result_merge_practice_3
           alt: git show --stat で、二つの親から来た変更を確かめている。作品のファイル project.source.json と background-note.txt が並んでいる。
@@ -2579,7 +2579,7 @@ scenes:
         styles:
           - pura
         anchor: git-merge__practice-4
-        text: GitHubで変更を提案して取り込む方法は第13・14単元で学ぶよ。ローカルマージは外部Gitで練習しよう。
+        text: GitHubで変更を提案して取り込む方法は、第13・14単元で学びます。ローカルマージは、外部Gitで練習してくださいね。
         waitFor: advance
     - goto: git-merge__more
   git-merge__more:
@@ -2609,26 +2609,26 @@ scenes:
           - pura
         anchor: git-merge__question
         text: |-
-          マージする向きを逆にするとどちらのブランチが進む？
-          答えを考えてから次へ進もう。
+          マージする向きを逆にすると、どちらのブランチが進むでしょうか？
+          答えを考えてから、次へ進んでくださいね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-merge__explanation
-        text: 取り込み先としている現在のブランチが進む。取り込み元が自動で同じ版になるとは限らない。
+        text: 進むのは、取り込み先としている現在のブランチです。取り込み元が、自動で同じ版になるとは限りません。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-merge__caution-0
-        text: Gitが自動で合わせられても、二つの変更を合わせたあと意図どおり動くとは限らない。
+        text: もう一つ大事なことを。Gitが自動で合わせられても、二つの変更を合わせたあと意図どおり動くとは限りません。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-merge__caution-1
-        text: 早送り、二つの親を持つマージ、スカッシュのコミットグラフを見分けよう。
+        text: 早送り、親が二つのマージ、スカッシュ。コミットグラフを見て、どれがどれか当てられるかな？
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -2636,8 +2636,8 @@ scenes:
           - moko
         anchor: git-merge__takeaway
         text: |-
-          終了時に確かめること：mainがDまたは統合Mを指す。
-          操作できなかった部分は未実施として記録するね。
+          終わる前にチェック！ mainが指してるのは、Dか、または統合のM。
+          操作できなかったところは、未実施って記録しとくね。
         waitFor: advance
     - goto: git-conflict__motivation
   git-conflict__motivation:
@@ -2666,19 +2666,19 @@ scenes:
         styles:
           - moko
         anchor: git-conflict__want
-        text: プラは星を7個に、モコは8個にした。二人とも同じ数値を変えちゃった。じゃんけんで決める……のは、だめだよね。
+        text: プラは星を7個に、ぼくは8個にした。同じ数値を変えちゃった。じゃんけんで決める……のは、だめ？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-conflict__clarify
-        text: 同じ個数の設定を別々の値に変えると、Gitはどちらが正しいか判断できないね。これが競合（conflict）だよ。
+        text: じゃんけんの前に、話し合いましょうか。同じ個数の設定を別々の値に変えると、Gitはどちらが正しいか判断できません。これが競合（conflict）です。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-conflict__answer
-        text: Gitに答えを決めてもらうのではなく、二人で相談するの？
+        text: Gitが決めてくれるんじゃなくて、ぼくらが相談するの？ 楽できると思ったのに。
         waitFor: advance
     - goto: git-conflict__feature
   git-conflict__feature:
@@ -2707,7 +2707,7 @@ scenes:
         styles:
           - pura
         anchor: git-conflict__capability
-        text: うん。競合は失敗というより、人間が判断する必要があるという合図なんだ。
+        text: はい。競合は失敗というより、人間が判断する必要があるという合図なんです。
         waitFor: advance
     - Pura.say:
         styles:
@@ -2725,7 +2725,7 @@ scenes:
           - span:
               text: モコのexperiment
               style: keyword
-          - は8個。どちらの変更もBからの変更だね。
+          - は8個。どちらの変更も、Bからの変更です。
         figure:
           asset: figure_git_conflict
           alt: 共通のBの6個を、mainのプラは7個、experimentのモコは8個に変えた。Gitには決められず競合になるので、二人が話し合って決める。
@@ -2735,31 +2735,31 @@ scenes:
         styles:
           - moko
         anchor: git-conflict__feature-1
-        text: 片方の値を選ぶだけで終わりにしていい？
+        text: 片方の値を選んで、はいおしまい、じゃだめ？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-conflict__feature-2
-        text: プラは難しくしすぎないために7個、モコは長く遊べるよう8個にしたとしよう。両方の意図を確かめてから合意しよう。
+        text: わたしは難しくしすぎないために7個、モコは長く遊べるよう8個にしたとしましょう。両方の意図を確かめてから合意するのが大切です。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-conflict__conflict-abort
-        text: 相談がまとまらなかったら？
+        text: 相談してもまとまらなかったら？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-conflict__conflict-abort-answer
-        text: マージを中止して開始前に戻せるよ。ファイルに書き込まれる競合の印（<<<<<<< など）だけを無理に消したり、理由もなく片方を捨てたりしないでね。
+        text: マージを中止して、開始前に戻せます。ファイルに書き込まれる競合の印（<<<<<<< など）だけを無理に消したり、理由もなく片方を捨てたりしないでくださいね。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-conflict__how
-        text: 7個で試してみよう。でもうまくいかなかったら、マージを中止できるんだね。
+        text: じゃあ7個で試そう。うまくいかなかったら、マージを中止すればいいんだもんね。
         waitFor: advance
     - goto: git-conflict__practice
   git-conflict__practice:
@@ -2790,7 +2790,7 @@ scenes:
         anchor: git-conflict__prepare
         point:
           block: key
-        text: Gキーの下で同じ数を二人が変えたらどうなるかな。ZIPの10-conflictを使い捨てコピーとして開く。ここは外部Gitで実習するよ。
+        text: Gキーの下で同じ数を二人が変えたら、どうなるでしょうか。ZIPの10-conflictを使い捨てコピーとして開いてください。ここは外部Gitで実習します。
         waitFor: advance
     - Pura.say:
         styles:
@@ -2799,13 +2799,13 @@ scenes:
         point:
           block: call
           input: count
-        text: 見比べるのは左の個数だね。もとは6個。二つの枝で違う数にしてあるよ。
+        text: 見比べるのは左の個数です。もとは6個で、二つの枝で違う数にしてあります。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-conflict__practice-0
-        text: mainで git merge experiment を実行。git status で競合中の project.source.json を確認。
+        text: mainで git merge experiment を実行してください。次に git status で、競合中の project.source.json を確認しましょう。
         figure:
           asset: result_conflict_practice_0
           alt: git merge experiment の出力に CONFLICT と出ている。git status では project.source.json が both modified になっている。
@@ -2815,7 +2815,7 @@ scenes:
         styles:
           - moko
         anchor: git-conflict__practice-1
-        text: 共通B・main・experimentの個数を比べ、どの理由で7個または8個にしたか話す。
+        text: 共通のBは6個、mainは7個、experimentは8個。なんで7個と8個にしたのか、二人で話してみよう。ぼくは長く遊びたかったんだ。
         figure:
           asset: result_conflict_practice_1
           alt: 三つの版の project.source.json にある個数を取り出した結果。B は 6、main は 7、experiment は 8。
@@ -2825,19 +2825,19 @@ scenes:
         styles:
           - pura
         anchor: git-conflict__stop-here
-        text: やり直すなら統合の途中で git merge --abort を実行しよう。中止したら最初の命令から。続ける人はそのまま進んでね。
+        text: やり直すなら、統合の途中で git merge --abort を実行してください。中止したら、最初の命令から始めます。続ける人は、そのまま進んでくださいね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-conflict__whole-file
-        text: 次の命令ではファイル全体がmainの内容になるよ。ほかの編集がある作品には使わないでね。
+        text: 大事な注意です。次の命令では、ファイル全体がmainの内容になります。ほかの編集がある作品には使わないでください。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-conflict__practice-2
-        text: 今回は7個に合意したとする。練習限定で git restore --source=HEAD -- project.source.json としてmainの内容を採用。
+        text: 今回は7個に合意したとします。練習限定で git restore --source=HEAD -- project.source.json とし、mainの内容を採用してください。
         figure:
           asset: result_conflict_practice_2
           alt: git restore で main の内容を採用した後、競合の印を探した結果が 0 件になっている。
@@ -2847,20 +2847,20 @@ scenes:
         styles:
           - moko
         anchor: git-conflict__practice-3
-        text: 競合の印が消えたら git add project.source.json で解決済みにし、git commit で統合を記録しよう。
+        text: 競合の印、消えてる。じゃあ git add project.source.json で解決済みにして、git commit で統合を記録するね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-conflict__agreed
         point: tutorial.notes
-        text: 「解説」の図で7と8のうち、どちらを残したかをたどってから、動かして確認しよう。
+        text: 「解説」の図で、7と8のうちどちらを残したかをたどってから、動かして確認しましょう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-conflict__practice-4
-        text: 7個・60、二つの親、競合が残っていないことを確認。Plus Editorで開いてGキーでも試そう。
+        text: 7個・60で、親が二つあり、競合が残っていないことを確認してください。念のため、Plus Editorで開いてGキーでも試しましょう。
         figure:
           asset: result_conflict_practice_4
           alt: "履歴のいちばん上に「7個に合意して統合」があり、E: 星7個 と D: 星8個 の二つにつながっている。git status は変更なし。"
@@ -2894,26 +2894,26 @@ scenes:
           - pura
         anchor: git-conflict__question
         text: |-
-          競合の印が消えたら、作品は必ず正しい？
-          答えを考えてから次へ進もう。
+          競合の印が消えたら、作品は必ず正しいでしょうか？
+          答えを考えてから、次へ進んでくださいね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-conflict__explanation
-        text: いいえ。両方の目的を満たし、実際に動くかまで確認する。
+        text: いいえ。両方の目的を満たし、実際に動くかまで確認してください。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-conflict__caution-0
-        text: 競合を中止しやり直す選択もある。ours（自分の側）とtheirs（相手の側）は、操作によって指す側が変わるので、名前だけで決めない。
+        text: 競合を中止し、やり直す選択もあります。ours（自分の側）とtheirs（相手の側）は、操作によって指す側が変わるので、名前だけで決めないでくださいね。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-conflict__caution-1
-        text: 星の間隔が広がって画面からはみ出すような、Gitが競合と判断しなくても起きる問題も考えよう。
+        text: Gitが競合って言わなくても、困ることはあるよね。星の間隔が広がって、画面からはみ出しちゃうとか。ほかにもないかな？
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -2921,8 +2921,8 @@ scenes:
           - moko
         anchor: git-conflict__takeaway
         text: |-
-          終了時に確かめること：合意した7個で解消、または安全に中止。
-          操作できなかった部分は未実施として記録するね。
+          終わる前にチェック！ 合意した7個で解消したか、または安全に中止したか。
+          操作できなかったところは、未実施って記録しとくね。
         waitFor: advance
     - goto: git-clone__motivation
   git-clone__motivation:
@@ -2951,19 +2951,19 @@ scenes:
         styles:
           - moko
         anchor: git-clone__want
-        text: プラの作品をモコも直したい。SB3をメールで送れば履歴も共有できるのかな？
+        text: プラの作品、ぼくも直したい。SB3をメールで送ってもらえば、履歴もついてくる？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-clone__clarify
-        text: SB3だけではGitの履歴を一緒に渡せないね。リポジトリのコピーを作るclone（クローン）を使おう。
+        text: 残念ながら、SB3だけではGitの履歴を一緒に渡せません。リポジトリのコピーを作るclone（クローン）を使いましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-clone__answer
-        text: クローンなら、モコも同じ履歴を調べられるの？
+        text: クローンなら、ぼくも同じ履歴を調べられるの？
         waitFor: advance
     - goto: git-clone__feature
   git-clone__feature:
@@ -2992,14 +2992,14 @@ scenes:
         styles:
           - pura
         anchor: git-clone__capability
-        text: そう。履歴を含む別のローカルリポジトリを作る操作だよ。
+        text: はい。履歴を含む、別のローカルリポジトリを作る操作です。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-clone__feature-0
         text:
-          - 仲間と記録をやりとりするために置くリポジトリを共有リポジトリと呼ぶよ。二人が同じ共有リポジトリを
+          - 仲間と記録をやりとりするために置くリポジトリを、共有リポジトリと呼びます。二人が同じ共有リポジトリを
           - span:
               text: クローン
               style: keyword
@@ -3007,7 +3007,7 @@ scenes:
           - span:
               text: 別々に作業
               style: keyword
-          - できるよ。
+          - できますよ。
         figure:
           asset: figure_git_clone
           alt: 共有リポジトリの履歴AとBを、プラとモコがそれぞれcloneする。二つのコピーは独立し、片方の編集はもう片方に自動では伝わらない。
@@ -3017,49 +3017,49 @@ scenes:
         styles:
           - moko
         anchor: git-clone__feature-1
-        text: originって誰の名前？
+        text: originって出てきた。誰の名前？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-clone__feature-2
-        text: originは取得元につける名前の慣例。リモートは手元とは別のリポジトリで、GitHubは共有先の一例だよ。
+        text: originは、取得元につける名前の慣例です。リモートは手元とは別のリポジトリのことで、GitHubは共有先の一例ですよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-clone__clone-rights
-        text: 読める共有先なら、必ず変更も送れる？
+        text: 読めるってことは、変更も送っていいんだよね？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-clone__clone-rights-answer
-        text: 読む権限と書く権限は別だよ。取得できても、送信が許可されているとは限らないんだ。
+        text: そうとは限りません。読む権限と書く権限は別です。取得できても、送信が許可されているとは限らないんですよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-clone__how
-        text: まずはアカウントなしで、二つのコピーが独立しているか見てみたい！コピーのぼくが代わりに宿題をやってくれたらいいのに……独立してるから無理か。
+        text: まずはアカウントなしで、二つのコピーが独立してるか見たい！ コピーのぼくが宿題をやってくれたらいいのに……独立してるから無理か。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-clone__simulator-0
-        text: 友達と共有するとき、二人の手元とは別に、履歴を受け渡す場所を用意するよ。それがリモートリポジトリだ。GitHub などに置けるよ。
+        text: 友達と共有するときは、二人の手元とは別に、履歴を受け渡す場所を用意します。それがリモートリポジトリです。GitHub などに置けますよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-clone__simulator-1
-        text: 一人で練習するときは、友達のパソコンや共有先をどうやって用意するの？
+        text: 一人で練習するときは？ 友達のパソコンとか共有先とか、用意するのめんどくさいよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-clone__simulator-2
-        text: 「練習 ↗」を開いてみて。シミュレーターは、一つのブラウザーの中に、共有先とプラとモコの手元をまとめて再現するんだ。「解説」の「練習」で、複製の動きを見てみよう。
+        text: 「練習 ↗」を開いてください。シミュレーターが、一つのブラウザーの中に、共有先とプラとモコの手元をまとめて再現します。「解説」の「練習」で、複製の動きを見ましょう。
         figure:
           asset: sim_remote
           alt: 実習では各自の手元と本物の共有先の間で履歴を受け渡す。練習では三つとも一つのブラウザーの中にある。
@@ -3069,31 +3069,31 @@ scenes:
         styles:
           - pura
         anchor: git-clone__simulator-3
-        text: 共有先から複製して、新しい手元だけを星7個に変えて保存しよう。モコの B を選ぶと、星はいくつかな？
+        text: 共有先から複製して、新しい手元だけを星7個に変えて保存してください。モコの B を選ぶと、星はいくつでしょうか？
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-clone__simulator-4
-        text: 6個のままだ！　じゃあ、練習で送信したら、本当の友達にも届く？
+        text: 6個のままだ！　じゃあさ、練習で送信したら、本当の友達にも届いちゃう？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-clone__simulator-5
-        text: 届かないよ。練習で動くのは図の中だけ。実際に共有するには、本物の Git で記録し、許可された共有先に送る。友達はそこから変更を受け取るんだ。
+        text: 届きません。練習で動くのは図の中だけです。実際に共有するには、本物の Git で記録し、許可された共有先に送ります。友達は、そこから変更を受け取るんですよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-clone__simulator-6
-        text: このあと使う ZIP の shared.git は、同じ端末に置いた本物の共有用リポジトリだよ。ここでの Git 操作はファイルに残るよ。
+        text: 念のためお伝えします。このあと使う ZIP の shared.git は、同じ端末に置いた本物の共有用リポジトリです。ここでの Git 操作はファイルに残ります。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-clone__simulator-7
-        text: 一台でも本物の Git を使えるんだね。ブラウザーで手順を試すのとは違うんだ。
+        text: 一台だけで本物の Git が使えるんだ。ブラウザーで手順を試すのとは別ってことね。
         waitFor: advance
     - goto: git-clone__practice
   git-clone__practice:
@@ -3124,20 +3124,20 @@ scenes:
         anchor: git-clone__prepare
         point:
           block: key
-        text: Gキーのコードが新しい場所にも届くか見よう。練習ZIPのpura、moko、shared.gitを同じ場所に展開するよ。
+        text: Gキーのコードが、新しい場所にも届くか見ましょう。練習ZIPのpura、moko、shared.gitを同じ場所に展開してください。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-clone__locations
         point: tutorial.notes
-        text: puraとmokoは二人の作業場所。shared.gitは受け渡し用で、ここでは編集しないよ。今回は手元の端末で試せるんだ。
+        text: puraとmokoは、わたしたち二人の作業場所です。shared.gitは受け渡し用なので、ここでは編集しないでくださいね。今回は手元の端末だけで試せます。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-clone__practice-0
-        text: 外部Gitで展開先へ移動し、git clone shared.git practice-clone で新しいコピーを作る。
+        text: 外部Gitで展開先へ移動し、git clone shared.git practice-clone で新しいコピーを作ってください。
         figure:
           asset: result_clone_practice_0
           alt: git clone shared.git practice-clone の出力と、フォルダの一覧。practice-clone が増えている。
@@ -3147,13 +3147,13 @@ scenes:
         styles:
           - pura
         anchor: git-clone__enter-copy
-        text: 新しくできた practice-clone の中に移ろう。git log の一覧を閉じられないときは q キーを押してね。
+        text: 新しくできた practice-clone の中に移りましょう。ちなみに、git log の一覧を閉じられないときは q キーを押してください。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-clone__practice-1
-        text: practice-cloneで git log と git remote -v を実行し、取得した履歴Bと共有先を確認。
+        text: practice-cloneで git log と git remote -v を実行したよ。履歴のBと共有先、どっちも出てる。ちゃんと取れてるね。
         figure:
           asset: result_clone_practice_1
           alt: git log には B と A があり、git remote -v には origin と shared.git が出ている。
@@ -3163,7 +3163,7 @@ scenes:
         styles:
           - pura
         anchor: git-clone__practice-2
-        text: pura、moko、practice-cloneの三つのコピーがB（6個・60）を持つことを確かめよう。
+        text: pura、moko、practice-cloneの三つのコピーが、どれもB（6個・60）を持つことを確かめましょう。
         waitFor: advance
     - Moko.say:
         styles:
@@ -3172,19 +3172,19 @@ scenes:
         point:
           block: call
           input: count
-        text: 左の数はどこでも6だね。練習で片方だけ7に変えたら、もう一方はいくつだろう？
+        text: 左の数はどこでも6だ。練習で片方だけ7にしたら、もう一方はいくつになるかな？
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-clone__practice-3
-        text: 一方のコピーで編集しても、他のコピーが自動で変わらないことを確かめる。
+        text: 一方のコピーを編集。ほかのコピーは……勝手に変わってない。ほんとに独立してる！
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-clone__practice-4
-        text: 利用許可のあるGitHub練習先がある場合は「Git のリモートリポジトリを開く…」も試せるよ。
+        text: 利用許可のあるGitHub練習先がある場合は、「Git のリモートリポジトリを開く…」も試せますよ。
         waitFor: advance
     - goto: git-clone__more
   git-clone__more:
@@ -3214,26 +3214,26 @@ scenes:
           - pura
         anchor: git-clone__question
         text: |-
-          GitHubからSB3をダウンロードすることとcloneすることは同じ？
-          答えを考えてから次へ進もう。
+          GitHubからSB3をダウンロードすることと、cloneすることは同じでしょうか？
+          答えを考えてから、次へ進んでくださいね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-clone__explanation
-        text: 違う。cloneはGit履歴とブランチも取得し、別のローカルリポジトリで作業できる。
+        text: 違います。cloneはGitの履歴とブランチも取得するので、別のローカルリポジトリで作業できます。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-clone__caution-0
-        text: 勝手に他人の公開設定や書込権限を変更しない。アカウントは年齢条件・学校や家庭のルールを守る。
+        text: 他人の公開設定や書込権限を、勝手に変更しないでください。アカウントについては、年齢条件と、学校や家庭のルールを守りましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-clone__caution-1
-        text: プラとモコのコピーがそれぞれ独立していることを説明しよう。
+        text: プラのコピーとぼくのコピーは別々。ぼくが自分のをいじっても、プラのは変わらない。うん、説明できた！
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -3241,8 +3241,8 @@ scenes:
           - moko
         anchor: git-clone__takeaway
         text: |-
-          終了時に確かめること：プラ・モコの別々のコピーがBを持つ。
-          操作できなかった部分は未実施として記録するね。
+          終わる前にチェック！ プラとモコの別々のコピーが、どっちもBを持ってる。
+          操作できなかったところは、未実施って記録しとくね。
         waitFor: advance
     - goto: git-remote__motivation
   git-remote__motivation:
@@ -3271,19 +3271,19 @@ scenes:
         styles:
           - moko
         anchor: git-remote__want
-        text: プラが変更を送ったのに、モコの画面は古いままだ。ぼくの画面だけ、まだ昨日を生きてる。
+        text: プラが変更を送ったのに、ぼくの画面は古いまま。ぼくだけ、まだ昨日を生きてる。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-remote__clarify
-        text: 送る操作と受け取る操作は別なんだ。手元の記録と共有先の記録を見分けよう。
+        text: 昨日から戻ってきましょう。送る操作と受け取る操作は別なんです。手元の記録と共有先の記録を見分けてみましょうね。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-remote__answer
-        text: プラが送った記録を、モコは自分で取りに行く必要があるの？
+        text: えー、プラが送ってくれた記録、ぼくが自分で取りに行かなきゃだめなの？ 出前じゃないのか。
         waitFor: advance
     - goto: git-remote__feature
   git-remote__feature:
@@ -3313,15 +3313,15 @@ scenes:
           - pura
         anchor: git-remote__capability
         text:
-          - うん。コミットを共有先に送るのが
+          - はい、取りに行く必要があります。コミットを共有先に送るのが
           - span:
               text: push（プッシュ）
               style: keyword
-          - 。共有先の情報を取りに行くのが
+          - 、共有先の情報を取りに行くのが
           - span:
               text: fetch（フェッチ）
               style: keyword
-          - だよ。
+          - です。
         figure:
           asset: figure_git_remote
           alt: pushはプラの手元のmainを共有先へ送る。fetchは共有先の情報でモコのorigin/mainを更新する。pullはfetchに加えて、モコのmainと作品へ取り込む。
@@ -3331,37 +3331,37 @@ scenes:
         styles:
           - pura
         anchor: git-remote__feature-0
-        text: fetchするとorigin/mainという目印が更新される。これは最後に取得した共有先mainの位置を表すんだ。
+        text: fetchすると、origin/mainという目印が更新されます。これは、最後に取得した共有先mainの位置を表します。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-remote__feature-1
-        text: fetchしたら、手元の作品もすぐ新しくなる？
+        text: じゃあfetchしたら、手元の作品もすぐ新しくなる？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-remote__feature-2
-        text: fetchだけでは手元のmainや作品は変わらない。pull（プル）は取得した変更を手元へ取り込む操作だよ。
+        text: いいえ、fetchだけでは手元のmainや作品は変わりません。pull（プル）が、取得した変更を手元へ取り込む操作です。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-remote__remote-diverged
-        text: モコも違う変更をコミットしていたら、そのまま取り込める？
+        text: ぼくも違う変更をコミットしてたら？ そのまま取り込める？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-remote__remote-diverged-answer
-        text: 履歴が分かれていたら早送りできないね。Plus Editorのpullは早送り可能な場合に限る。外部Gitでも --ff-only を指定して止まることを確認できるよ。
+        text: 履歴が分かれていると、早送りできません。Plus Editorのpullは、早送り可能な場合に限ります。外部Gitでも、--ff-only を指定して止まることを確認できますよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-remote__how
-        text: 送る、情報を取る、作品に取り込む。三つを分けて確かめるね。
+        text: 送る、情報を取る、作品に取り込む。いっぺんにやりたいけど、三つに分けて確かめるね。
         waitFor: advance
     - goto: git-remote__practice
   git-remote__practice:
@@ -3392,7 +3392,7 @@ scenes:
         anchor: git-remote__prepare
         point:
           block: key
-        text: Gキーの下の間隔を、二人の版で比べよう。ZIPを新しく展開してpura・moko・shared.gitを使おう。両コピーはBから始まるよ。
+        text: Gキーの下の間隔を、二人の版で比べましょう。ZIPを新しく展開して、pura・moko・shared.gitを使ってください。両コピーはBから始まります。
         waitFor: advance
     - Pura.say:
         styles:
@@ -3401,19 +3401,19 @@ scenes:
         point:
           block: call
           input: gap
-        text: 最初はpuraだよ。右の間隔が60の版をB、50に直して記録した版をCと呼ぼう。
+        text: 最初はpuraです。右の間隔が60の版をB、50に直して記録した版をCと呼びましょう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-remote__local-target
-        text: git remote -v で origin が練習用の shared.git を指しているか見よう。違ったら送信せず、練習ZIPを確認してね。
+        text: git remote -v で、origin が練習用の shared.git を指しているか見てください。違ったら送信せず、練習ZIPを確認してくださいね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-remote__practice-0
-        text: puraで間隔を50へ変更して保存・コミットし、git push origin main でローカル共有先へ送る。
+        text: puraで間隔を50へ変更して、保存・コミットしてください。それから git push origin main で、ローカル共有先へ送りましょう。
         figure:
           asset: result_remote_practice_0
           alt: git push origin main の出力。main から main へ、B から C に進んだと出ている。
@@ -3423,7 +3423,7 @@ scenes:
         styles:
           - moko
         anchor: git-remote__practice-1
-        text: mokoで git fetch origin。git log --graph --all --oneline でorigin/mainだけが進んだことを確認。
+        text: mokoで git fetch origin っと。git log --graph --all --oneline で見たら、進んだのはorigin/mainだけ。ぼくのmainは動いてない！
         figure:
           asset: result_remote_practice_1
           alt: 履歴の C の行に origin/main、B の行に HEAD と main がある。
@@ -3434,13 +3434,13 @@ scenes:
           - pura
         anchor: git-remote__fetch-pause
         point: tutorial.notes
-        text: 「解説」で送信の後を追おう。mokoはCがあることを知ったけれど、自分の作品はまだBだね。
+        text: 「解説」で、送信の後を追ってみましょう。mokoはCがあることを知りましたが、自分の作品はまだBのままです。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-remote__practice-2
-        text: mokoの作業状態を確認し、git pull --ff-only origin main で取り込む。
+        text: mokoの作業状態を確認してから、git pull --ff-only origin main で取り込んでください。
         figure:
           asset: result_remote_practice_2
           alt: git pull --ff-only の出力に Fast-forward と出ている。履歴では C の行に HEAD、main、origin/main が並ぶ。
@@ -3450,13 +3450,13 @@ scenes:
         styles:
           - moko
         anchor: git-remote__practice-3
-        text: Plus Editorで作品を開き直し、Gキーで6個・50を確認する。
+        text: Plus Editorで作品を開き直して、Gキー。6個・50だ！ やっと今日に追いついた。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-remote__practice-4
-        text: 二人が別々に進んだ場合は、図で止まる理由を確認しよう。共有先を上書きする強制pushはしないよ。
+        text: 二人が別々に進んだ場合は、図で止まる理由を確認してください。大事なことなので、はっきりお伝えします。共有先を上書きする強制pushはしません。
         figure:
           asset: result_remote_practice_4
           alt: moko で git pull --ff-only を実行した結果。Not possible to fast-forward, aborting. と出て止まっている。
@@ -3490,26 +3490,26 @@ scenes:
           - pura
         anchor: git-remote__question
         text: |-
-          GitHubが5個、手元のコミットが6個、保存しただけの作品が7個なら、正常なpushで何個送られる？
-          答えを考えてから次へ進もう。
+          GitHubが5個、手元のコミットが6個、保存しただけの作品が7個なら、正常なpushで何個送られるでしょうか？
+          答えを考えてから、次へ進んでくださいね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-remote__explanation
-        text: 6個。保存済みでも未コミットの7個は送られない。
+        text: 6個です。保存済みでも、未コミットの7個は送られません。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-remote__caution-0
-        text: 接続済みは送信成功と同じではない。共用の練習先だけで実操作し、公開版では外部Gitか模擬演習。
+        text: 接続済みは、送信成功と同じではありません。実操作は共用の練習先だけで行い、公開版では外部Gitか模擬演習を使ってください。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-remote__caution-1
-        text: 手元が進んでいる（ahead）、共有先が進んでいる（behind）、両方が進んで分かれている（分岐）の三つの図を見て、どの操作が可能か説明しよう。
+        text: 図が三つある。手元が進んでる（ahead）、共有先が進んでる（behind）、両方が進んで分かれてる（分岐）。どれなら送れて、どれなら取り込めるかな？
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -3517,8 +3517,8 @@ scenes:
           - moko
         anchor: git-remote__takeaway
         text: |-
-          終了時に確かめること：送信・取得・取り込み後の版を各コピーで確認。
-          操作できなかった部分は未実施として記録するね。
+          終わる前にチェック！ 送信・取得・取り込みの後の版を、それぞれのコピーで確認した。
+          操作できなかったところは、未実施って記録しとくね。
         waitFor: advance
     - goto: git-pr-review__motivation
   git-pr-review__motivation:
@@ -3547,19 +3547,19 @@ scenes:
         styles:
           - moko
         anchor: git-pr-review__want
-        text: 変更を送ったから、もうmainに入れていいよね？
+        text: 変更、送ったよ。もうmainに入れちゃっていいよね？ おやつの時間なんだけど。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-pr-review__clarify
-        text: 共同制作では、mainに取り込む前に変更を提案し、仲間に見て確かめてもらうと安心だよ。これをレビューと呼ぶんだ。
+        text: おやつの前に、もうひと手間だけ。共同制作では、mainに取り込む前に変更を提案し、仲間に見て確かめてもらうと安心です。これをレビューと呼びます。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-pr-review__answer
-        text: その提案はGitHubではどうやって出すの？
+        text: 提案って、GitHubだとどうやって出すの？
         waitFor: advance
     - goto: git-pr-review__feature
   git-pr-review__feature:
@@ -3596,11 +3596,11 @@ scenes:
           - span:
               text: PR
               style: keyword
-          - を使うよ。
+          - を使います。
           - span:
               text: 変更を取り込んでほしいという提案
               style: keyword
-          - なんだ。
+          - のことです。
         figure:
           asset: figure_git_pr_review
           alt: 変更を提案して相談しよう：提案元：head、PR：変更の差分と確認結果、取り込み先：base
@@ -3610,37 +3610,37 @@ scenes:
         styles:
           - pura
         anchor: git-pr-review__feature-0
-        text: Issueは取り組む課題の記録。PRはそのために作った変更の提案。baseは取り込み先、headは提案元だよ。
+        text: Issueは、取り組む課題の記録です。PRは、そのために作った変更の提案です。baseは取り込み先、headは提案元を指しますよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-pr-review__feature-1
-        text: 変更行が一つなら、レビューはなくてもいい？
+        text: 変えたの一行だけだよ？ それでもレビューいるの？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-pr-review__feature-2
-        text: 変更の目的と差分を読み、実際に動かして確かめよう。レビューは単に賛成することではないよ。
+        text: はい、一行でもお願いします。変更の目的と差分を読み、実際に動かして確かめてください。レビューは、単に賛成することではないんですよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-pr-review__review-example
-        text: 「よさそう！」より「星6個を確認したけど、50の間隔で遊べるか試した？」の方が役に立つね。ぼくが今まで書いた『よさそう！』、全部書き直したくなってきた。
+        text: 「よさそう！」より「星6個を確認したけど、50の間隔で遊べるか試した？」の方が役に立つのか。今まで書いた『よさそう！』、全部書き直したくなってきた。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-pr-review__review-ai
-        text: その通り。AIが作った変更でも、何を確かめたかと分からない点を伝えるのが大事だよ。
+        text: その気持ちがあれば十分ですよ。AIが作った変更でも、何を確かめたかと、分からない点を伝えるのが大事です。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-pr-review__how
-        text: 作者とレビューする人（レビュアー）の役を交代して、具体的な質問を出す練習をしよう。
+        text: じゃあ、作者とレビューする人（レビュアー）、交代でやろう。ちゃんと具体的に質問するからね。
         waitFor: advance
     - goto: git-pr-review__practice
   git-pr-review__practice:
@@ -3671,32 +3671,32 @@ scenes:
         anchor: git-pr-review__prepare
         point:
           block: key
-        text: Gキーのコードを変えたら、どの数を確認する？練習ガイドの模擬PRを開こう。許可済みGitHub練習先がなくてもレビューの練習はできるよ。
+        text: Gキーのコードを変えたら、どの数を確認しますか？ 練習ガイドの模擬PRを開いてください。許可済みGitHub練習先がなくても、レビューの練習はできますよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-pr-review__mock-first
         point: tutorial.notes
-        text: まずは紙の上で試そう。「解説」の図で、提案を出す人と読む人を指でたどってみよう。
+        text: まずは紙の上で試しましょう。「解説」の図で、提案を出す人と読む人を指でたどってみてください。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-pr-review__practice-0
-        text: 模擬PRの課題、base=main、head=experiment、目的を読む。
+        text: 模擬PRの課題、base=main、head=experiment、目的を読んでください。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-pr-review__direction
-        text: 取り込み先のbaseがmain。変更を出す側のheadがexperiment。どちらを変えたいかを先に読むんだね。
+        text: 変更をもらう側のbaseがmain、出す側のheadがexperiment。先に、どっちが変わるのか見ておくんだね。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-pr-review__practice-1
-        text: 作者役は何をなぜ変えたか、確認した結果とまだ確認していないことを書く。
+        text: ぼくが作者役ね。何をなんで変えたか、確認した結果、それと……まだ確認してないこと。正直に書いたよ。
         waitFor: advance
     - Pura.say:
         styles:
@@ -3705,25 +3705,25 @@ scenes:
         point:
           block: call
           input: count
-        text: たとえば「間隔だけを変えた」と書かれていたら、左の個数は6のままかな？ 実行して確かめるところを決めよう。
+        text: たとえば「間隔だけを変えた」と書かれていたら、左の個数は6のままでしょうか？ 実行して確かめるところを決めましょう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-pr-review__practice-2
-        text: レビュアー役は差分と実行の観察結果を比べ、目的に合っているか判断する。
+        text: レビュアー役は、差分と実行の観察結果を比べ、目的に合っているか判断してください。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-pr-review__practice-3
-        text: 具体的な疑問を一つ書く。作者が改善案を返し、更新した差分を読む。
+        text: 具体的な疑問を一つ書いた。作者から改善案が返ってきたら、更新した差分をもう一回読むね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-pr-review__practice-4
-        text: 許可済み練習先がある場合だけ実PRを作成し、修正をコミット・pushして再レビューする。
+        text: 実PRを作成するのは、許可済み練習先がある場合だけです。修正をコミット・pushして、再レビューしてもらいましょう。
         waitFor: advance
     - goto: git-pr-review__more
   git-pr-review__more:
@@ -3753,26 +3753,26 @@ scenes:
           - pura
         anchor: git-pr-review__question
         text: |-
-          『よさそう！』だけのレビューと、確認結果を書いたレビューの違いは？
-          答えを考えてから次へ進もう。
+          『よさそう！』だけのレビューと、確認結果を書いたレビューの違いは何でしょうか？
+          答えを考えてから、次へ進んでくださいね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-pr-review__explanation
-        text: 後者はどこを見て何を試したか伝えられる。問題が残っていれば具体的に指摘できる。
+        text: 後者は、どこを見て何を試したかを伝えられます。問題が残っていれば、具体的に指摘できますよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-pr-review__caution-0
-        text: 書込権限がない場合は公開PRの閲覧や模擬レビューを使う。承認される前に勝手にマージしない。
+        text: 書込権限がない場合は、公開PRの閲覧や模擬レビューを使ってください。承認される前に、勝手にマージしないでくださいね。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-pr-review__caution-1
-        text: 自分の変更について、相手が再現できる確認方法を書いてみよう。
+        text: ぼくの変更の確認方法、相手も同じようにできるかな。レシピみたいに、順番に書いてみるね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -3780,8 +3780,8 @@ scenes:
           - moko
         anchor: git-pr-review__takeaway
         text: |-
-          終了時に確かめること：レビューコメントと修正・再レビューの記録。
-          操作できなかった部分は未実施として記録するね。
+          終わる前にチェック！ レビューコメントと、修正・再レビューの記録がある。
+          操作できなかったところは、未実施って記録しとくね。
         waitFor: advance
     - goto: git-pr-merge__motivation
   git-pr-merge__motivation:
@@ -3810,19 +3810,19 @@ scenes:
         styles:
           - moko
         anchor: git-pr-merge__want
-        text: 赤は止まれって、横断歩道で習ったけど……。レビューはOKだったけど、自動検査の結果が赤だ。マージしていいかな？
+        text: 赤は止まれって、横断歩道で習ったけど……。レビューはOKなのに、自動検査の結果が赤なんだ。マージしちゃっていい？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-pr-merge__clarify
-        text: 待って。CI（シーアイ）という自動検査が失敗しているんだね。まず何が失敗したか読もう。
+        text: 少し待ってください。CI（シーアイ）という自動検査が失敗しています。まず、何が失敗したかを読みましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-pr-merge__answer
-        text: レビューと自動検査の両方を見る必要があるの？
+        text: えー、レビューも自動検査も、両方見ないとだめ？
         waitFor: advance
     - goto: git-pr-merge__feature
   git-pr-merge__feature:
@@ -3851,19 +3851,19 @@ scenes:
         styles:
           - pura
         anchor: git-pr-merge__capability
-        text: うん。CIは変更のたびに決められた検査を実行する仕組み。レビューとは違う視点で問題を見つけるよ。
+        text: はい、両方です。CIは、変更のたびに決められた検査を実行する仕組みです。レビューとは違う視点で問題を見つけてくれますよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-pr-merge__feature-0
-        text: 失敗の理由を読んで修正し、最新のコミットに対する検査とレビューを確認する。緑でも実際の遊びやすさまでは保証しない。
+        text: 失敗の理由を読んで修正し、最新のコミットに対する検査とレビューを確認してください。なお、緑でも実際の遊びやすさまでは保証しません。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-pr-merge__feature-1
-        text: スカッシュしてマージは普通のマージと同じなの？
+        text: 「スカッシュしてマージ」ってボタンがある。普通のマージと同じ？
         waitFor: advance
     - Pura.say:
         styles:
@@ -3873,11 +3873,11 @@ scenes:
           - span:
               text: スカッシュマージ
               style: keyword
-          - は提案の変更を
+          - は、提案の変更を
           - span:
               text: 一つの新しいコミット
               style: keyword
-          - にまとめてmainへ入れる方法。通常のマージとは履歴の形が違うよ。
+          - にまとめてmainへ入れる方法です。通常のマージとは、履歴の形が違います。
         figure:
           asset: figure_git_pr_merge
           alt: 完成した変更を取り込もう：提案：コミット D、E、スカッシュ：変更をまとめる、main：新しいコミット S
@@ -3887,19 +3887,19 @@ scenes:
         styles:
           - moko
         anchor: git-pr-merge__ci-missing
-        text: 検査が表示されないのは、検査に合格したということ？
+        text: 検査が何も出てない。ってことは、合格？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-pr-merge__ci-missing-answer
-        text: 違うよ。検査が設定されていない場合もある。必要な検査とルールを確かめよう。
+        text: いいえ、違います。検査が設定されていない場合もあります。必要な検査とルールを確かめてください。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-pr-merge__how
-        text: マージが済んでも、二人の手元にはまだ古い版があるかもしれないね。
+        text: マージが済んでも、ぼくらの手元はまだ古い版かも。冷蔵庫に昨日のおかずが残ってるみたいに。
         waitFor: advance
     - goto: git-pr-merge__practice
   git-pr-merge__practice:
@@ -3930,44 +3930,44 @@ scenes:
         anchor: git-pr-merge__prepare
         point:
           block: key
-        text: Gキーから始まる動きを、取り込む前にどう確かめる？練習ガイドの模擬PRの続きで、検査失敗、未設定、成功の違いを確認しよう。
+        text: Gキーから始まる動きを、取り込む前にどう確かめましょうか？ 練習ガイドの模擬PRの続きで、検査失敗、未設定、成功の違いを確認してください。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-pr-merge__practice-0
-        text: 最新の差分・取り込み先・レビュー・検査結果を読み、マージできる条件を挙げる。
+        text: 最新の差分・取り込み先・レビュー・検査結果を読み、マージできる条件を挙げてください。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-pr-merge__no-check
         point: tutorial.notes
-        text: 「解説」で検査の順を見よう。結果の欄が空なら、成功したと決めず、何をどう確かめるか先生に相談しよう。
+        text: 「解説」で検査の順を見ましょう。結果の欄が空なら、成功したと決めず、何をどう確かめるか先生に相談してくださいね。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-pr-merge__practice-1
-        text: 検査が失敗している版は見送り、修正版の検査と再レビューを確認する。
+        text: 検査が失敗してる版は、見送り。直した版の検査と再レビューを見てから決めるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-pr-merge__mock-choice
-        text: 紙の上なら「今は見送る」「取り込んでよい」のどちらかと、根拠を書こう。ここからの実操作には許可が要るよ。
+        text: 紙の上で、「今は見送る」「取り込んでよい」のどちらかと、その根拠を書いてください。ここからの実操作には許可が要ります。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-pr-merge__practice-2
-        text: 許可された練習PRでのみマージ。スカッシュならmainに新しい一つのコミットができる。
+        text: マージしてよいのは、許可された練習PRだけです。スカッシュなら、mainに新しい一つのコミットができます。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-pr-merge__practice-3
-        text: 二人がmainへ切り替え、fetch・pullして新しい版を取得し、作品を再読込する。
+        text: 二人ともmainへ切り替えて、fetch・pullで新しい版を取ってくる。それから作品を再読込！
         waitFor: advance
     - Moko.say:
         styles:
@@ -3976,13 +3976,13 @@ scenes:
         point:
           block: call
           input: gap
-        text: 確認するのはこの右の数だね。二人で同じ版を開いて、間隔が提案どおりか読み上げよう。
+        text: 確かめるのはこの右の数だね。二人で同じ版を開いて、せーので読み上げよう。間隔、提案どおりになってる？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-pr-merge__practice-4
-        text: 個数・間隔・背景を確認してから、不要な作業ブランチを片づける。模擬は実PR未実施と記録しよう。
+        text: 個数・間隔・背景を確認してから、不要な作業ブランチを片づけましょう。模擬で行った場合は、実PR未実施と記録してください。
         waitFor: advance
     - goto: git-pr-merge__more
   git-pr-merge__more:
@@ -4012,26 +4012,26 @@ scenes:
           - pura
         anchor: git-pr-merge__question
         text: |-
-          GitHubでマージ済みと表示されたのに手元の画面は古い。何を確かめる？
-          答えを考えてから次へ進もう。
+          GitHubでマージ済みと表示されたのに、手元の画面は古いままです。何を確かめますか？
+          答えを考えてから、次へ進んでくださいね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-pr-merge__explanation
-        text: 共有先main、手元main、エディターが開いている版を区別して同期・再読込する。
+        text: 共有先のmain、手元のmain、エディターが開いている版を区別して、同期・再読込してください。実はこの三つ、別々の場所にある別々の記録で……語り出すと長いので、ここまでにします。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-pr-merge__caution-0
-        text: 競合や必要な検査の失敗があればマージしない。実際に操作できない場合は図で確認して未実施を記録する。
+        text: 競合や必要な検査の失敗があれば、マージしないでください。実際に操作できない場合は、図で確認して未実施を記録しましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-pr-merge__caution-1
-        text: 統合したコミットIDと期待した動作を相手に説明しよう。
+        text: 統合したコミットIDと、どう動けば正解か。この二つを伝えれば、相手も確かめられるよね。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -4039,8 +4039,8 @@ scenes:
           - moko
         anchor: git-pr-merge__takeaway
         text: |-
-          終了時に確かめること：マージ済み、両コピーのmainと作品が一致。
-          操作できなかった部分は未実施として記録するね。
+          終わる前にチェック！ マージ済みで、両方のコピーのmainと作品が一致してる。
+          操作できなかったところは、未実施って記録しとくね。
         waitFor: advance
     - goto: git-publish-safely__motivation
   git-publish-safely__motivation:
@@ -4069,19 +4069,19 @@ scenes:
         styles:
           - moko
         anchor: git-publish-safely__want
-        text: 公開の直前に、作業メモやパスワードみたいな文字、借りた画像が入っているのを見つけた！
+        text: わっ、公開の直前なのに、作業メモとか、パスワードみたいな文字とか、借りた画像が入ってる！
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-publish-safely__clarify
-        text: 公開の前に、作品だけでなくファイルや履歴を確かめよう。秘密や借りた素材は、誰でも見られる場所へ送っていいとは限らないよ。
+        text: 公開前に気づけてよかったです。作品だけでなく、ファイルや履歴も確かめましょう。秘密や借りた素材は、誰でも見られる場所へ送ってよいとは限りません。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-publish-safely__answer
-        text: 今の作品から消しておけば、昔の版も見えなくなるの？
+        text: 今の作品から消しちゃえば、昔の版でも見えなくなる？
         waitFor: advance
     - goto: git-publish-safely__feature
   git-publish-safely__feature:
@@ -4110,19 +4110,19 @@ scenes:
         styles:
           - pura
         anchor: git-publish-safely__capability
-        text: Gitには過去の記録が残るから、今のファイルだけを見ても不十分なんだ。
+        text: いいえ。Gitには過去の記録が残るので、今のファイルだけを見ても不十分なんです。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-publish-safely__feature-0
-        text: 共有先の公開範囲、権限、作者情報、記録するファイル、過去の履歴、素材の利用条件を確認しよう。
+        text: 共有先の公開範囲、権限、作者情報、記録するファイル、過去の履歴、素材の利用条件を、一つずつ確認してください。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-publish-safely__feature-1
-        text: .gitignoreに書けば、以前の秘密も全部消える？
+        text: .gitignoreってのに書けば、前に入れた秘密も全部消えてくれる？
         waitFor: advance
     - Pura.say:
         styles:
@@ -4136,11 +4136,11 @@ scenes:
           - span:
               text: まだ追跡していないファイル
               style: keyword
-          - （Gitがまだ記録の対象にしていないファイル）を記録候補から外す設定。すでに追跡しているファイルや
+          - （Gitがまだ記録の対象にしていないファイル）を記録候補から外す設定です。すでに追跡しているファイルや
           - span:
               text: 過去の記録は消さない
               style: keyword
-          - よ。
+          - のでご注意ください。
         figure:
           asset: figure_git_publish_safely
           alt: 作品を安全に公開しよう：未追跡のファイル：除外対象、追跡済みファイル：除外されない、過去のコミット：消えない
@@ -4150,19 +4150,19 @@ scenes:
         styles:
           - moko
         anchor: git-publish-safely__safety-exposure
-        text: 本物の秘密を公開してしまったら？
+        text: 本物の秘密を公開しちゃったら、どうすればいいの？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-publish-safely__safety-exposure-answer
-        text: まず使えないよう失効・再発行し、関係者に知らせよう。履歴の対応は相談する。昔の版を復元するだけでは漏えいへの対策にならないよ。
+        text: まず使えないよう失効・再発行し、関係者に知らせてください。履歴の対応は相談しましょう。昔の版を復元するだけでは、漏えいへの対策になりません。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-publish-safely__how
-        text: 本物の秘密は使わず、ダミーのファイルで違いを確かめよう。ぼくの本物の秘密は、おやつの隠し場所くらいだけどね。
+        text: 本物の秘密は使わない。ダミーのファイルで違いを見てみるね。
         waitFor: advance
     - goto: git-publish-safely__practice
   git-publish-safely__practice:
@@ -4193,32 +4193,32 @@ scenes:
         anchor: git-publish-safely__prepare
         point:
           block: key
-        text: Gキーのコード以外に、何が一緒に公開されるかな。ZIPの15-safetyを使おう。追跡済みと未追跡のダミー文字だけで練習するよ。
+        text: Gキーのコード以外に、何が一緒に公開されるでしょうか。ZIPの15-safetyを使ってください。追跡済みと未追跡の、ダミー文字だけで練習します。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-publish-safely__practice-0
-        text: 公開先、権限、公開範囲、作者名・メールを確認する。実際の送信は不要だよ。
+        text: 公開先、権限、公開範囲、作者名・メールを確認してください。実際の送信は不要です。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-publish-safely__safety-locations
         point: tutorial.notes
-        text: 「解説」で公開前の確認をたどろう。今の画面のほかに、昔の記録から読めるものにも注意してね。
+        text: 「解説」で公開前の確認をたどりましょう。今の画面のほかに、昔の記録から読めるものにも注意してくださいね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-publish-safely__terminal-dummy
-        text: ここからは外部Gitを使うよ。15-safetyの中で、二つのファイル名を1行に一つずつ書いてね。
+        text: ここからは外部Gitを使います。15-safetyの中で、二つのファイル名を1行に一つずつ書いてください。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-publish-safely__practice-1
-        text: .gitignoreに untracked-dummy.txt と tracked-dummy.txt を書き、git status と git ls-files で違いを確かめる。
+        text: .gitignoreに untracked-dummy.txt と tracked-dummy.txt を書いたよ。git status と git ls-files で見ると……二つで結果が違う。なんで？
         figure:
           asset: result_publish_safely_practice_1
           alt: .gitignore に二つの名前を書いた後の結果。git status に untracked-dummy.txt は出ない。git ls-files には tracked-dummy.txt がまだ残っている。
@@ -4229,13 +4229,13 @@ scenes:
           - pura
         anchor: git-publish-safely__predict-hidden
         point: drawer.gitHistory
-        text: 履歴に入れた方は、後から隠せるのかな。「Git 履歴」のように前の版を読める場所を思い出してね。
+        text: 片方は、すでに履歴に入っているからです。そちらは後から隠せるでしょうか。「Git 履歴」のように、前の版を読める場所を思い出してくださいね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-publish-safely__practice-2
-        text: git show HEAD:tracked-dummy.txt で、既に記録したダミーが残ることを観察する。
+        text: git show HEAD:tracked-dummy.txt を実行して、既に記録したダミーが残ることを観察してください。
         figure:
           asset: result_publish_safely_practice_2
           alt: git show HEAD:tracked-dummy.txt の出力に、ダミーの文字がそのまま出ている。
@@ -4245,13 +4245,13 @@ scenes:
         styles:
           - moko
         anchor: git-publish-safely__practice-3
-        text: READMEとNOTICEで素材の利用条件や著作者表示を確かめる。タグは完成した版を指す名前として使えるよ。
+        text: READMEとNOTICEで、素材の利用条件と著作者表示を見てきた。完成した版には、タグって名前を付けて指せるんだって。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-publish-safely__practice-4
-        text: 公開の許可を確認。接続解除とサービス側の認可取り消しは別だよ。公開しない選択もできる。
+        text: 公開の許可を確認してください。念のため、接続解除と、サービス側の認可取り消しは別のものです。公開しない選択もできますよ。
         waitFor: advance
     - goto: git-publish-safely__more
   git-publish-safely__more:
@@ -4281,26 +4281,26 @@ scenes:
           - pura
         anchor: git-publish-safely__question
         text: |-
-          公開済みのファイルから秘密を削除して新しくコミットしたら、もう安全？
-          答えを考えてから次へ進もう。
+          公開済みのファイルから秘密を削除して、新しくコミットしたら、もう安全でしょうか？
+          答えを考えてから、次へ進んでくださいね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-publish-safely__explanation
-        text: いいえ。過去の履歴に残る。失効・再発行などを行い、履歴の対応は関係者と相談する。
+        text: いいえ。過去の履歴に残ります。失効・再発行などを行い、履歴の対応は関係者と相談してください。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-publish-safely__caution-0
-        text: アカウントの年齢要件や学校・家庭のルール、素材の利用許諾を守る。AI生成でも権利や秘密の確認は必要。
+        text: アカウントの年齢要件、学校・家庭のルール、素材の利用許諾を守ってください。AI生成でも、権利や秘密の確認は必要です。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-publish-safely__caution-1
-        text: 公開前チェックを自分の言葉で説明しよう。公開しなくても学習は完了できる。
+        text: 公開の前に何を見るか、ぼくの言葉で言ってみるね。公開しなくても、学習は完了できるんだって。
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -4308,8 +4308,8 @@ scenes:
           - moko
         anchor: git-publish-safely__takeaway
         text: |-
-          終了時に確かめること：公開可否を理由付きで判断。実公開は任意。
-          操作できなかった部分は未実施として記録するね。
+          終わる前にチェック！ 公開していいかどうか、理由付きで決めた。実際に公開するかは任意。
+          操作できなかったところは、未実施って記録しとくね。
         waitFor: advance
     - goto: git-story-tour__motivation
   git-story-tour__motivation:
@@ -4338,19 +4338,19 @@ scenes:
         styles:
           - moko
         anchor: git-story-tour__want
-        text: あれっ、太郎は「約束します」って言ったのに、浜辺で箱を開けちゃった！
+        text: あれっ、太郎、「約束します」って言ったよね？ なのに浜辺で箱を開けちゃった！
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-tour__clarify
-        text: そこを変えたいんだね。まず、今の結末まで、どんな絵と音が続いたか覚えてる？
+        text: そこを変えたいんですね。まず、今の結末まで、どんな絵と音が続いたか覚えていますか？
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-tour__answer
-        text: 海の音は覚えてる。でも、いつから聞こえたっけ？
+        text: 海の音は覚えてる。でも、いつから鳴ってたっけ？ お魚のこと考えてた。
         waitFor: advance
     - goto: git-story-tour__feature
   git-story-tour__feature:
@@ -4380,10 +4380,11 @@ scenes:
           - pura
         anchor: git-story-tour__capability
         text:
+          - 大丈夫、書いたものがありますよ。
           - span:
               text: 台本
               style: keyword
-          - には、場面ごとに、絵を出す順番やセリフ、音の名前が書いてあるよ。
+          - には、場面ごとに、絵を出す順番やセリフ、音の名前が書いてあります。
         waitFor: advance
         figure:
           asset: figure_git_story_tour
@@ -4393,37 +4394,37 @@ scenes:
         styles:
           - pura
         anchor: git-story-tour__look-closely
-        text: 上演は作品を動かして見ること。まずは竜宮城で聞こえた約束を一言、次に浜辺で見えた絵を一つ、メモしよう。
+        text: 上演とは、作品を動かして見ることです。まずは竜宮城で聞こえた約束を一言、次に浜辺で見えた絵を一つ、メモしてください。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-tour__feature-0
-        text: 最初の場面 welcome で銅鑼が鳴るね。最後の場面 ending に移ると、浜辺で波の音がするよ。
+        text: 最初の場面 welcome で、銅鑼がゴーン。最後の場面 ending に移ると、浜辺で波の音がするよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-tour__feature-1
-        text: そう。使う絵や音を素材と呼ぶよ。台本の名前と実物を一組にして探そう。
+        text: よく聞けました。使う絵や音を素材と呼びます。台本の名前と実物を一組にして探しましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-tour__how
-        text: じゃあ、乙姫の言葉と太郎の返事をメモして、あとで比べよう。
+        text: 乙姫の言葉と太郎の返事も、メモしとくね。あとで比べるやつ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-tour__simulator-0
-        text: 班の仲間がまだ集まっていなくても、「練習 ↗」で一人で上演を見比べられるよ。開始版と見本で、太郎が箱をどうしたか見てね。「解説」の「練習」でも二つの結末を比べられるよ。
+        text: 班の仲間が集まる前でも、「練習 ↗」で一人で上演を見比べられます。開始版と見本で、太郎が箱をどうしたか見てください。「解説」の「練習」でも二つの結末を比べられますよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-tour__simulator-1
-        text: 開始版は煙が出た！　見本では箱を閉じたままだよ。セリフだけでなく、絵にも違いがあるね。
+        text: 開始版は煙が出た！　見本だと、箱は閉じたまま。セリフだけじゃなくて、絵も違うんだ。
         figure:
           asset: figure_git_story_tour
           alt: 開始版では竜宮城の約束のあと、太郎が浜辺で箱を開ける。
@@ -4433,25 +4434,25 @@ scenes:
         styles:
           - pura
         anchor: git-story-tour__simulator-2
-        text: 作る役なら、どのセリフと絵を変えたい？　確かめる役なら、約束を守れたと分かる場面を探してみよう。
+        text: 作る役なら、どのセリフと絵を変えたいですか？　確かめる役なら、約束を守れたと分かる場面を探してみてください。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-tour__simulator-3
-        text: 両方の役を試したら、班の作品にもこの結末が入るの？
+        text: 両方の役をやったら、班の作品もこの結末になってたりする？ だったら楽なんだけど。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-tour__simulator-4
-        text: 練習だけでは班の台本も絵も変わらないよ。実習では班の作品を直し、Git で記録して共有しよう。仲間に上演してもらって初めて、意図が伝わったか分かるよ。
+        text: 練習だけでは、班の台本も絵も変わりません。実習では班の作品を直し、Git で記録して共有しましょう。仲間に上演してもらって初めて、意図が伝わったか分かるんです。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-tour__simulator-5
-        text: まず一人で見る場所を決めて、次は班のみんなと確認するんだね。
+        text: やっぱりか。じゃあ、まず一人で見る場所を決めて、それから班のみんなと確認するね。
         waitFor: advance
     - goto: git-story-tour__practice
   git-story-tour__practice:
@@ -4481,13 +4482,13 @@ scenes:
           - pura
         anchor: git-story-tour__diagram-pause
         point: tutorial.notes
-        text: 「解説」の動く図で、どの場面を記録するかを追ってみよう。
+        text: 「解説」の動く図で、どの場面を記録するかを追ってみましょう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-tour__prepare
-        text: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。
+        text: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習してください。班の作品にはまだ何も送られません。
         waitFor: advance
         point:
           block: preview
@@ -4497,43 +4498,43 @@ scenes:
         anchor: git-story-tour__preview-result
         point:
           block: finish
-        text: 最後の「版と結果を記録」を見てね。版の名前と見た絵を対にして書くと、見本と混ざらないよ。
+        text: 最後の「版と結果を記録」を見てください。版の名前と見た絵を対にして書くと、見本と混ざりませんよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-tour__ready
-        text: ここからは班の実習だね。開始版と完成見本を別々に開ける。
+        text: ここからは班の実習！ 開始版と完成見本、別々に開けるようにしたよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-tour__practice-0
-        text: 「玉手箱の約束」の開始版を上演し、竜宮城で乙姫が何を頼んだか書こう。
+        text: 「玉手箱の約束」の開始版を上演し、竜宮城で乙姫が何を頼んだか書いてください。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-tour__practice-1
-        text: 浜辺で、浦島の最後の一言と手元の絵を記録しよう。完成見本も同じ場所で止めよう。
+        text: 浜辺で、浦島の最後の一言と手元の絵を記録してください。完成見本も、同じ場所で止めましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-tour__compare-result
-        text: 最後の絵だけでも話の結末が分かりそう。次はどの行で絵が決まるのかな。
+        text: 最後の絵だけで、結末がだいたい分かっちゃうね。この絵って、台本のどの行で決まるの？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-tour__practice-2
-        text: 二つの台本の ending を比べ、絵を決めた行とセリフを決めた行を指そう。
+        text: 二つの台本の ending を比べ、絵を決めた行とセリフを決めた行を指してみましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-tour__check
-        text: 記録に残すことを確かめるね。二つの結末の違いと、変えたい箇所を一つ説明できる。
+        text: 記録する前に確認ね。二つの結末がどう違うかと、変えたい箇所を一つ、ちゃんと言えるよ。
         waitFor: advance
     - goto: git-story-tour__more
   git-story-tour__more:
@@ -4558,35 +4559,35 @@ scenes:
         text: |-
           Git：みんなで紙芝居を作ろう！
           4 補足
-    - Pura.say:
-        styles:
-          - pura
-        anchor: git-story-tour__question
-        text: 最後のセリフだけ「持って帰ろう」に変えると、どこがおかしい？　自分の答えを考えてから進もう。
-        waitFor: advance
     - Moko.say:
         styles:
           - moko
+        anchor: git-story-tour__question
+        text: 最後のセリフだけ「持って帰ろう」に変えると、どこがおかしい？　みんなも、自分の答えを考えてから進んでね。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
         anchor: git-story-tour__explanation
-        text: 絵では箱を開けて煙が出る。最後の Urashima.show の skin も Urashima-box-1 にすると、手に持ったままになる。
+        text: 絵では、箱を開けて煙が出てしまいます。最後の Urashima.show の skin も Urashima-box-1 にすると、手に持ったままになります。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-tour__recovery
-        text: 話が始まらなければ作品名を確認しよう。公式のメニュー用SB3と、実習用の開始版は別のファイルだよ。
+        text: 話が始まらなければ、作品名を確認してください。公式のメニュー用SB3と、実習用の開始版は別のファイルです。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-tour__reflection
-        text: 実際にできた操作と、見本で考えたことは分けて書くね。
+        text: ほんとにできた操作と、見本で考えただけのことは、分けて書いとくね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-tour__caution
-        text: 台本が短くてセリフが見つからないときは、公式のメニュー用と改作用を取り違えていないか調べよう。
+        text: 台本が短くてセリフが見つからないときは、公式のメニュー用と改作用を取り違えていないか調べてみてください。
         waitFor: advance
     - goto: git-story-home__motivation
   git-story-home__motivation:
@@ -4615,19 +4616,19 @@ scenes:
         styles:
           - moko
         anchor: git-story-home__want
-        text: これ、ぼくが書き替えたら、みんなの浦島太郎も変わるの？
+        text: これ、ぼくが書き替えたら、みんなの浦島太郎まで変わっちゃう？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-home__clarify
-        text: 公式の見本はそのままにして、班の作品を作ろう。
+        text: 大丈夫です。公式の見本はそのままにして、班の作品を作りましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-home__answer
-        text: プラもぼくも、それぞれ班の作品を作ればいい？
+        text: じゃあプラもぼくも、それぞれ班の作品を作ればいいの？
         waitFor: advance
     - goto: git-story-home__feature
   git-story-home__feature:
@@ -4657,10 +4658,11 @@ scenes:
           - pura
         anchor: git-story-home__capability
         text:
+          - いいえ、班で一つです。
           - span:
               text: テンプレート
               style: keyword
-          - は新しい作品を作るためのひな形だよ。班の一人が代表で複製するんだ。
+          - は新しい作品を作るためのひな形で、班の一人が代表で複製します。
         waitFor: advance
         figure:
           asset: figure_git_story_home
@@ -4670,25 +4672,25 @@ scenes:
         styles:
           - moko
         anchor: git-story-home__feature-0
-        text: 班のリポジトリは一つ。手元には一人一つずつ作業コピーがあるんだね。
+        text: 班のリポジトリは一つで、作業コピーは一人一つずつか。大皿とお皿みたいな感じ？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-home__feature-1
-        text: そう。名前が似ていても、所有者が違えば別の場所だよ。
+        text: よいたとえですね。念のため、名前が似ていても、所有者が違えば別の場所ですよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-home__look-closely
-        text: 原作の置き場所、班の共有先、自分の作業場所を分けよう。原作から班用の場所を作るのは班で一度だけだよ。
+        text: 原作の置き場所、班の共有先、自分の作業場所を分けてください。原作から班用の場所を作るのは、班で一度だけです。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-home__how
-        text: 共有先と最初のコミットIDを読み合わせよう。
+        text: 共有先と最初のコミットID、声に出して読み合わせよう。いくよ、せーの！
         waitFor: advance
     - goto: git-story-home__practice
   git-story-home__practice:
@@ -4718,13 +4720,13 @@ scenes:
           - pura
         anchor: git-story-home__diagram-pause
         point: tutorial.notes
-        text: 「解説」の動く図で、班の場所ができるまでを追ってみよう。
+        text: 「解説」の動く図で、班の場所ができるまでを追ってみましょう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-home__prepare
-        text: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。
+        text: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習してください。班の作品にはまだ何も送られません。
         waitFor: advance
         point:
           block: preview
@@ -4734,43 +4736,43 @@ scenes:
         anchor: git-story-home__preview-result
         point:
           block: finish
-        text: 先生が班の場所を用意したら、作成は飛ばせるよ。班の共有先から手元に取るところから始めよう。
+        text: 先生が班の場所を用意したら、作成は飛ばせます。班の共有先から手元に取るところから始めてください。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-home__ready
-        text: ここからは班の実習だね。第16単元の開始版と、班が使ってよいGitHubの練習先を用意した。
+        text: ここからは班の実習！ 第16単元の開始版と、班が使っていいGitHubの練習先、用意できたよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-home__practice-0
-        text: 練習用テンプレートで「Use this template」から新規作成。所有者と公開範囲を確認し、班の練習用リポジトリを作ろう。先生が用意した班はそのURLを使おう。
+        text: 練習用テンプレートで「Use this template」から新規作成します。所有者と公開範囲を確認し、班の練習用リポジトリを作ってください。先生が用意した班は、そのURLを使いましょう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-home__practice-1
-        text: Code で班のURLを確認して作業用コピーを取得しよう。ルートに project.source.json と assets がそろっているか確かめよう。
+        text: Code で班のURLを確認して、作業用コピーを取得してください。ルートに project.source.json と assets がそろっているか確かめましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-home__compare-result
-        text: 同じフォルダ名でも中身が同じとは限らないね。二人で最初の版の番号を読み合わせよう。
+        text: フォルダ名が同じでも、中身まで同じとは限らないんだって。二人で最初の版の番号、読み合わせしよう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-home__practice-2
-        text: 別の場所にも同じ版を取得し、開始コミットのIDを比べよう。対応環境で作品を開き、乙姫の一言と結末を第16単元の記録と比べよう。
+        text: 別の場所にも同じ版を取得し、開始コミットのIDを比べましょう。対応環境で作品を開き、乙姫の一言と結末を第16単元の記録と比べてください。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-home__check
-        text: 記録に残すことを確かめるね。班の所有者、送信先、開始コミット、上演結果を記録した。
+        text: 記録する前に確認ね。班の所有者、送信先、開始コミット、上演結果。うん、四つとも書いた。
         waitFor: advance
     - goto: git-story-home__more
   git-story-home__more:
@@ -4795,35 +4797,35 @@ scenes:
         text: |-
           Git：作品のおうちを作ろう
           4 補足
-    - Pura.say:
-        styles:
-          - pura
-        anchor: git-story-home__question
-        text: 同じ作品名のコピーが二つある。何を見れば班の作品だと分かる？　自分の答えを考えてから進もう。
-        waitFor: advance
     - Moko.say:
         styles:
           - moko
+        anchor: git-story-home__question
+        text: 同じ作品名のコピーが二つある。何を見れば班の作品だと分かる？　みんなも、自分の答えを考えてから進んでね。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
         anchor: git-story-home__explanation
-        text: 送信先の所有者とリポジトリ名を確認する。開始版が同じかは、班の二つのコピーのコミットIDで比べる。
+        text: 送信先の所有者とリポジトリ名を確認してください。開始版が同じかは、班の二つのコピーのコミットIDで比べましょう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-home__recovery
-        text: 原作のURLなら送信せず班のURLから取り直そう。フォルダを開けない場合は先生の開始版で鑑賞し、フォルダ実技は未実施と記録しよう。
+        text: 原作のURLなら送信せず、班のURLから取り直してください。フォルダを開けない場合は先生の開始版で鑑賞し、フォルダ実技は未実施と記録しましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-home__reflection
-        text: 実際にできた操作と、見本で考えたことは分けて書くね。
+        text: ほんとにできた操作と、見本で考えただけのことは、分けて書いとくね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-home__caution
-        text: 作成や参加の権限がなければ、先生の用意した練習先を確認してね。パスワードは貸し借りしないよ。
+        text: 作成や参加の権限がなければ、先生の用意した練習先を確認してください。パスワードの貸し借りはしないでくださいね。
         waitFor: advance
     - goto: git-story-lines__motivation
   git-story-lines__motivation:
@@ -4852,19 +4854,19 @@ scenes:
         styles:
           - moko
         anchor: git-story-lines__want
-        text: 「この箱は開けないでくださいね。」って、ちょっとよそよそしいかな。
+        text: 「この箱は開けないでくださいね。」って、なんかよそよそしくない？ どの箱かも分かんないし。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-lines__clarify
-        text: 箱の名前を入れてみる？　どこを変えたか、あとから分かるようにしよう。
+        text: では、箱の名前を入れてみましょうか？ どこを変えたか、あとから分かるようにしておきましょうね。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-lines__answer
-        text: うん。返事のほうはそのままにしたいな。
+        text: うん、入れる。返事のほうは、いじらないでおきたいな。
         waitFor: advance
     - goto: git-story-lines__feature
   git-story-lines__feature:
@@ -4897,7 +4899,7 @@ scenes:
           - span:
               text: YAML
               style: keyword
-          - は、行の先頭の空白などで、項目のまとまりを表す書き方だよ。
+          - は、行の先頭の空白などで、項目のまとまりを表す書き方です。空白にも意味があるなんて、なんと美しい……あ、進みますね。
         waitFor: advance
         figure:
           asset: figure_git_story_lines
@@ -4907,25 +4909,25 @@ scenes:
         styles:
           - pura
         anchor: git-story-lines__look-closely
-        text: welcome は場面の名前、Princess.say は乙姫が話す合図。まず text の右にあるせりふを探そう。行頭の空白はそのままだよ。
+        text: welcome は場面の名前、Princess.say は乙姫が話す合図です。まず text の右にあるせりふを探しましょう。行頭の空白は、そのままにしてください。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-lines__feature-0
-        text: Princess.sayのtextを「この玉手箱は、開けないでね。」にしてみるね。
+        text: Princess.sayのtextを「この玉手箱は、開けないでね。」にしてみた。空白には触ってないよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-lines__feature-1
-        text: 次の返事と表示時間も見て。意図した一言だけが変わったかな？
+        text: 次の返事と表示時間も見てください。意図した一言だけが変わりましたか？
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-lines__how
-        text: 保存したら差分を見て、どうして変えたかをコミットに書くよ。
+        text: 保存して、差分を見る。で、なんで変えたかをコミットに書く。ぼく、すぐ忘れるからね。
         waitFor: advance
     - goto: git-story-lines__practice
   git-story-lines__practice:
@@ -4955,13 +4957,13 @@ scenes:
           - pura
         anchor: git-story-lines__diagram-pause
         point: tutorial.notes
-        text: 「解説」の動く図で、台本の差分で残す部分を追ってみよう。
+        text: 「解説」の動く図で、台本の差分で残す部分を追ってみましょう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-lines__prepare
-        text: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。
+        text: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習してください。班の作品にはまだ何も送られません。
         waitFor: advance
         point:
           block: preview
@@ -4971,43 +4973,43 @@ scenes:
         anchor: git-story-lines__preview-result
         point:
           block: finish
-        text: 最後の手順を見て。箱の名前を足した理由を、後から読む人に一言で伝えよう。
+        text: 最後の手順を見てください。箱の名前を足した理由を、後から読む人に一言で伝えましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-lines__ready
-        text: ここからは班の実習だね。班の開始版を開いたよ。編集前に変更一覧が空か確認しよう。
+        text: ここからは班の実習！ 班の開始版を開いたよ。編集する前に、変更一覧が空か見るね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-lines__practice-0
-        text: 練習用ブランチ lines でステージの組込台本を開き、welcome の「この箱は開けないでくださいね。」を「この玉手箱は、開けないでね。」に変えよう。
+        text: 練習用ブランチ lines でステージの組込台本を開き、welcome の「この箱は開けないでくださいね。」を「この玉手箱は、開けないでね。」に変えてください。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-lines__practice-1
-        text: 保存して上演し、返事と結末を確かめよう。差分で台本の一言と自動更新の情報を見分けよう。画面設定は今回の記録に含めないよ。
+        text: 保存して上演し、返事と結末を確かめましょう。差分で台本の一言と自動更新の情報を見分けてください。画面設定は今回の記録に含めません。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-lines__compare-result
-        text: 箱の名前が分かるようになったよ。次の浦島の返事まで変わっていないかな？
+        text: 箱の名前が分かるようになった！ 次の浦島の返事まで変わっちゃってないかな？ 見とこう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-lines__practice-2
-        text: 「箱の名前を初めて聞く人にも伝える」と記録して班の lines に送ろう。別コピーで同じブランチを更新し、乙姫の言葉を確認しよう。
+        text: 「箱の名前を初めて聞く人にも伝える」と記録して、班の lines に送りましょう。別コピーで同じブランチを更新し、乙姫の言葉を確認してください。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-lines__check
-        text: 記録に残すことを確かめるね。乙姫の一言を変え、別のコピーで変更を確認した。
+        text: 記録する前に確認ね。乙姫の一言を変えた。別のコピーでも、変わってるのを見た。
         waitFor: advance
     - goto: git-story-lines__more
   git-story-lines__more:
@@ -5032,35 +5034,35 @@ scenes:
         text: |-
           Git：セリフを書き替えてみよう
           4 補足
-    - Pura.say:
-        styles:
-          - pura
-        anchor: git-story-lines__question
-        text: セリフは一つしか変えていないのに、なぜバイト数や整合性情報が変わる？　自分の答えを考えてから進もう。
-        waitFor: advance
     - Moko.say:
         styles:
           - moko
+        anchor: git-story-lines__question
+        text: セリフは一つしか変えていないのに、なぜバイト数や整合性情報が変わる？　みんなも、自分の答えを考えてから進んでね。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
         anchor: git-story-lines__explanation
-        text: 保存時に台本の長さと内容を確かめる値も計算し直されるから。画像と音に変更がないことも確認する。
+        text: 保存時に、台本の長さと内容を確かめる値も計算し直されるからです。画像と音に変更がないことも確認してください。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-lines__recovery
-        text: 台本のタブが見つからないときはステージを選び直そう。JSON内の整合性情報は手で直さず、変更前のコピーから編集をやり直そう。
+        text: 台本のタブが見つからないときは、ステージを選び直してください。JSON内の整合性情報は手で直さず、変更前のコピーから編集をやり直しましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-lines__reflection
-        text: 実際にできた操作と、見本で考えたことは分けて書くね。
+        text: ほんとにできた操作と、見本で考えただけのことは、分けて書いとくね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-lines__caution
-        text: 受け取った人は、手元を更新してから開き直してね。古い画面を見たまま判断しないようにしよう。
+        text: 受け取った人は、手元を更新してから開き直してください。古い画面を見たまま判断しないでくださいね。
         waitFor: advance
     - goto: git-story-assets__motivation
   git-story-assets__motivation:
@@ -5089,19 +5091,19 @@ scenes:
         styles:
           - moko
         anchor: git-story-assets__want
-        text: 背景を替えたよ！　でもプラの画面だと浜辺が出ないって？
+        text: 背景を替えたよ！　なのに、プラの画面だと浜辺が出ないって？ なんで？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-assets__clarify
-        text: 台本で新しい名前を呼んでも、絵そのものが届いていなければ表示できないよ。
+        text: 台本で新しい名前を呼んでも、絵そのものが届いていなければ表示できないんです。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-assets__answer
-        text: 手元のフォルダにはあるよ。送ったかどうかはどこで見るの？
+        text: ぼくのフォルダにはあるよ。ちゃんと送ったかどうかって、どこを見れば分かるの？
         waitFor: advance
     - goto: git-story-assets__feature
   git-story-assets__feature:
@@ -5131,11 +5133,11 @@ scenes:
           - pura
         anchor: git-story-assets__capability
         text:
-          - 素材の
+          - はい、順にご案内しますね。素材の
           - span:
               text: 参照
               style: keyword
-          - は、台本から使いたい絵や音を指定することだよ。
+          - は、台本から使いたい絵や音を指定することです。
         waitFor: advance
         figure:
           asset: figure_git_story_assets
@@ -5145,25 +5147,25 @@ scenes:
         styles:
           - pura
         anchor: git-story-assets__look-closely
-        text: stage は背景、sound は音。まず背景だけを変えて上演し、次に音も変えてもう一度聞くと、違いが分かるよ。
+        text: stage は背景、sound は音です。まず背景だけを変えて上演し、次に音も変えてもう一度聞いてください。違いがよく分かりますよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-assets__feature-0
-        text: stageの名前と背景、それからsoundの名前と音を照らし合わせるんだね。
+        text: stageの名前と背景、soundの名前と音。神経衰弱みたいに、ペアがそろってるか見ればいいんだね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-assets__feature-1
-        text: そう。追加したファイルがコミットに入ったかも確認しよう。
+        text: そのとおりです。念のため、追加したファイルがコミットに入ったかも確認しましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-assets__how
-        text: 作者と出典、利用条件、どう加工したかも書いておくよ。
+        text: 作者と出典、利用条件、どう加工したかも書いたよ。ここはめんどくさくても省かない。
         waitFor: advance
     - goto: git-story-assets__practice
   git-story-assets__practice:
@@ -5193,13 +5195,13 @@ scenes:
           - pura
         anchor: git-story-assets__diagram-pause
         point: tutorial.notes
-        text: 「解説」の動く図で、絵を指定する順番を追ってみよう。
+        text: 「解説」の動く図で、絵を指定する順番を追ってみましょう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-assets__prepare
-        text: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。
+        text: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習してください。班の作品にはまだ何も送られません。
         waitFor: advance
         point:
           block: preview
@@ -5209,43 +5211,43 @@ scenes:
         anchor: git-story-assets__preview-result
         point:
           block: finish
-        text: 最後の手順に注目。別の人が同じ絵と音で再生できるかも確かめよう。
+        text: 最後の手順に注目してください。別の人が同じ絵と音で再生できるかも確かめましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-assets__ready
-        text: ここからは班の実習だね。第18単元の lines に移動した。途中からなら開始版のコピーを使う。
+        text: ここからは班の実習！ 第18単元の lines に移動したよ。途中から来た人は、開始版のコピーを使ってね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-assets__practice-0
-        text: 試作ブランチで最初の場面 welcome の stage だけを Dragon Castle から Beach1 に替えよう。保存して上演すると、次の場面 ending でも浜辺のままだね。
+        text: 試作ブランチで最初の場面 welcome の stage だけを、Dragon Castle から Beach1 に替えてください。保存して上演すると、次の場面 ending でも浜辺のままです。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-assets__practice-1
-        text: 今度は welcome の sound を Gong から Ocean Wave に替えよう。絵だけ替えたときと比べて、音の始まりやセリフとの重なりはどう変わったかな。
+        text: 今度は welcome の sound を、Gong から Ocean Wave に替えてください。絵だけ替えたときと比べて、音の始まりやセリフとの重なりはどう変わったでしょうか。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-assets__compare-result
-        text: 初めから浜辺だと、竜宮城から戻ったことが伝わるかな。目を閉じて音だけでも比べたいな。
+        text: 初めから浜辺だと、竜宮城から戻ったって分かるかな？ 目を閉じて、音だけでも比べたい。寝ないよ、聞くだけ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-assets__practice-2
-        text: 残す変更だけを記録しよう。CREDITS.json で作者・出典・利用条件を確かめて、別コピーでも絵と音が出るか上演しよう。次の単元では元の開始版を使うよ。
+        text: 残す変更だけを記録しましょう。CREDITS.json で作者・出典・利用条件を確かめて、別コピーでも絵と音が出るか上演してください。次の単元では元の開始版を使います。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-assets__check
-        text: 記録に残すことを確かめるね。一つの演出変更を別コピーで再現し、不要な変更を戻した。
+        text: 記録する前に確認ね。演出の変更を一つ、別コピーで再現できた。いらない変更は元に戻した。
         waitFor: advance
     - goto: git-story-assets__more
   git-story-assets__more:
@@ -5270,35 +5272,35 @@ scenes:
         text: |-
           Git：絵や音を取り替えよう
           4 補足
-    - Pura.say:
-        styles:
-          - pura
-        anchor: git-story-assets__question
-        text: 友達の画面でだけ絵が出ないとき、何を比べる？　自分の答えを考えてから進もう。
-        waitFor: advance
     - Moko.say:
         styles:
           - moko
+        anchor: git-story-assets__question
+        text: 友達の画面でだけ絵が出ないとき、何を比べる？　みんなも、自分の答えを考えてから進んでね。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
         anchor: git-story-assets__explanation
-        text: 同じコミットか、台本の名前と作品の背景名が一致するか、対応する画像が共有先の assets にあるかを調べる。
+        text: 同じコミットか、台本の名前と作品の背景名が一致するか、対応する画像が共有先の assets にあるかを調べてください。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-assets__recovery
-        text: 素材が欠けたら元の参照を戻すか、利用を確認した素材を登録し直して送ろう。自分の端末だけにあるファイルの場所は書かない。
+        text: 素材が欠けたら元の参照を戻すか、利用を確認した素材を登録し直して送りましょう。自分の端末だけにあるファイルの場所は書かないでください。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-assets__reflection
-        text: 実際にできた操作と、見本で考えたことは分けて書くね。
+        text: ほんとにできた操作と、見本で考えただけのことは、分けて書いとくね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-assets__caution
-        text: 別コピーで試そう。練習先で使える素材と、一般公開できる素材とで条件が違うこともあるよ。
+        text: 別コピーで試してくださいね。練習先で使える素材と、一般公開できる素材とで、条件が違うこともありますよ。
         waitFor: advance
     - goto: git-story-issues__motivation
   git-story-issues__motivation:
@@ -5327,19 +5329,19 @@ scenes:
         styles:
           - moko
         anchor: git-story-issues__want
-        text: ぼくが結末を書いて、プラが絵を描いて、あとは一緒に上演しよう！
+        text: ぼくが結末を書く。プラが絵を描く。で、一緒に上演！ かんぺき！
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-issues__clarify
-        text: 箱を開ける絵と閉じた絵、どっちを描けばいい？
+        text: 楽しそうですね。ところで、箱を開ける絵と閉じた絵、どちらを描けばよいでしょうか？
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-issues__answer
-        text: あっ、先に結末を決めないと描けないね。
+        text: あっ、そっか。結末が決まらないと描けないんだ。
         waitFor: advance
     - goto: git-story-issues__feature
   git-story-issues__feature:
@@ -5369,10 +5371,11 @@ scenes:
           - pura
         anchor: git-story-issues__capability
         text:
+          - そんなときのための場所がありますよ。
           - span:
               text: Issue
               style: keyword
-          - には、相談したいことと作業を終えたと判断できる条件を書こう。
+          - には、相談したいことと、作業を終えたと判断できる条件を書きましょう。
         waitFor: advance
         figure:
           asset: figure_git_story_issues
@@ -5382,25 +5385,25 @@ scenes:
         styles:
           - moko
         anchor: git-story-issues__feature-0
-        text: 「浜辺で箱を開けない。太郎の姿と言葉が一致したら完了」でどう？
+        text: じゃあ、「浜辺で箱を開けない。太郎の姿と言葉が一致したら完了」。これでどう？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-issues__feature-1
-        text: いいね。脚本が決まってから絵を合わせる。最後の確認は別の人に頼もう。
+        text: すばらしいです。脚本が決まってから絵を合わせます。最後の確認は、別の人に頼みましょう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-issues__look-closely
-        text: 「よい結末にする」だけだと、描く絵が決まらないね。最後の絵で箱が閉じている、なら別の人も確かめられるよ。
+        text: 「よい結末にする」だけだと、描く絵が決まりません。「最後の絵で箱が閉じている」なら、別の人も確かめられますよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-issues__how
-        text: 担当のほかに、どの仕事を待っているかも書いておくよ。
+        text: 担当のほかに、どの仕事を待ってるかも書いとくね。ごはんが炊けないと、カレーは出せないもん。
         waitFor: advance
     - goto: git-story-issues__practice
   git-story-issues__practice:
@@ -5430,13 +5433,13 @@ scenes:
           - pura
         anchor: git-story-issues__diagram-pause
         point: tutorial.notes
-        text: 「解説」の動く図で、脚本と絵を合わせる順番を追ってみよう。
+        text: 「解説」の動く図で、脚本と絵を合わせる順番を追ってみましょう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-issues__prepare
-        text: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。
+        text: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習してください。班の作品にはまだ何も送られません。
         waitFor: advance
         point:
           block: preview
@@ -5446,43 +5449,43 @@ scenes:
         anchor: git-story-issues__preview-result
         point:
           block: finish
-        text: 三つ目を見よう。上演して確かめる役には、どの場面で止めるかも伝えてね。
+        text: 三つ目を見てください。上演して確かめる役には、どの場面で止めるかも伝えてくださいね。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-issues__ready
-        text: ここからは班の実習だね。班の main で開始版の結末を確認した。
+        text: ここからは班の実習！ 班の main で、開始版の結末を見てきたよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-issues__practice-0
-        text: 「浦島が約束を守る結末にする」というIssueを作り、今の結末と変えたい理由を書こう。
+        text: 「浦島が約束を守る結末にする」というIssueを作り、今の結末と変えたい理由を書いてください。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-issues__practice-1
-        text: 脚本担当は最後の二言、美術担当は最後の衣装、演出担当は浜辺の場面を確認しよう。誰がどの行を変えるか相談しよう。
+        text: 脚本担当は最後の二言、美術担当は最後の衣装、演出担当は浜辺の場面を確認しましょう。誰がどの行を変えるか、相談してください。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-issues__compare-result
-        text: せりふを決める人と絵を変える人、どちらが先に台本を触るかも書いておくよ。
+        text: せりふを決める人と、絵を変える人。どっちが先に台本を触る？ これも書いとこう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-issues__practice-2
-        text: 同じ台本を編集する順番を決め、別の人が合否を判定できる条件を書こう。一人なら作者役と確認役を分けて二度点検しよう。
+        text: 同じ台本を編集する順番を決め、別の人が合否を判定できる条件を書いてください。一人なら、作者役と確認役を分けて二度点検しましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-issues__check
-        text: 記録に残すことを確かめるね。担当者が引き受けられるIssueと、確認担当・作業順が決まった。
+        text: 記録する前に確認ね。担当の人が引き受けられるIssueができた。確認担当と作業順も決まった。
         waitFor: advance
     - goto: git-story-issues__more
   git-story-issues__more:
@@ -5507,35 +5510,35 @@ scenes:
         text: |-
           Git：誰が何を作る？
           4 補足
-    - Pura.say:
-        styles:
-          - pura
-        anchor: git-story-issues__question
-        text: 「もっとよくする」を、確認できる条件に書き替えると？　自分の答えを考えてから進もう。
-        waitFor: advance
     - Moko.say:
         styles:
           - moko
+        anchor: git-story-issues__question
+        text: 「もっとよくする」を、確認できる条件に書き替えると？　みんなも、自分の答えを考えてから進んでね。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
         anchor: git-story-issues__explanation
-        text: 浜辺で浦島が「このまま持って帰ろう。」と言い、箱から煙が出ない。竜宮城での約束も聞き取れる。
+        text: たとえば、浜辺で浦島が「このまま持って帰ろう。」と言い、箱から煙が出ないことです。竜宮城での約束も聞き取れることを加えます。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-issues__recovery
-        text: 同じ行に二人の名前があったら、先に片方の案を見せ合ってから、反映担当と確認担当を分けよう。
+        text: 同じ行に二人の名前があったら、先に片方の案を見せ合ってから、反映担当と確認担当を分けましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-issues__reflection
-        text: 実際にできた操作と、見本で考えたことは分けて書くね。
+        text: ほんとにできた操作と、見本で考えただけのことは、分けて書いとくね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-issues__caution
-        text: 一人なら、晩に脚本を書き、翌朝観客になったつもりで読む方法もあるよ。相互レビューとは分けて記録しよう。
+        text: 一人なら、晩に脚本を書き、翌朝観客になったつもりで読む方法もありますよ。相互レビューとは分けて記録してくださいね。
         waitFor: advance
     - goto: git-story-ending__motivation
   git-story-ending__motivation:
@@ -5564,19 +5567,19 @@ scenes:
         styles:
           - moko
         anchor: git-story-ending__want
-        text: もし、太郎が箱を開けずに持って帰ったら？
+        text: もしもさ、太郎が箱を開けないで持って帰ったら、どうなるの？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-ending__clarify
-        text: その結末も上演してみようか。
+        text: 気になりますね。その結末も上演してみましょうか。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-ending__answer
-        text: でも、前の結末も残しておきたいよ。
+        text: でも、前の結末も残しときたい。どっちも好きなんだもん。
         waitFor: advance
     - goto: git-story-ending__feature
   git-story-ending__feature:
@@ -5606,10 +5609,11 @@ scenes:
           - pura
         anchor: git-story-ending__capability
         text:
+          - それなら、
           - span:
               text: ブランチ
               style: keyword
-          - で試作を分けよう。今の版を出発点に、別の結末を記録できるよ。
+          - で試作を分けましょう。今の版を出発点に、別の結末を記録できますよ。
         waitFor: advance
         figure:
           asset: figure_git_story_ending
@@ -5619,25 +5623,25 @@ scenes:
         styles:
           - moko
         anchor: git-story-ending__feature-0
-        text: 観客が「開ける」と「開けない」を選べるようになるの？
+        text: おー、じゃあ観客が「開ける」と「開けない」を選べるようになるの？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-ending__feature-1
-        text: 今回は作る人が版を選ぶよ。観客に選んでもらうには、台本の中にも選択肢が必要だね。
+        text: 残念ながら、今回は作る人が版を選びます。観客に選んでもらうには、台本の中にも選択肢が必要なんです。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-ending__look-closely
-        text: 枝を選ぶのは作品を作る人だよ。上演中に観客が結末を選ぶ機能は増えないんだ。
+        text: 大事なことなので、もう一度。枝を選ぶのは作品を作る人です。上演中に観客が結末を選ぶ機能は増えません。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-ending__how
-        text: じゃあ試作では、箱を持った姿のまま「このまま持って帰ろう。」と言わせるよ。
+        text: そっか。じゃあ試作だと、箱を持った姿のまま「このまま持って帰ろう。」って言わせるね。中身、おまんじゅうかもしれないのに。
         waitFor: advance
     - goto: git-story-ending__practice
   git-story-ending__practice:
@@ -5667,13 +5671,13 @@ scenes:
           - pura
         anchor: git-story-ending__diagram-pause
         point: tutorial.notes
-        text: 「解説」の動く図で、元の結末が残る枝を追ってみよう。
+        text: 「解説」の動く図で、元の結末が残る枝を追ってみましょう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-ending__prepare
-        text: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。
+        text: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習してください。班の作品にはまだ何も送られません。
         waitFor: advance
         point:
           block: preview
@@ -5683,43 +5687,43 @@ scenes:
         anchor: git-story-ending__preview-result
         point:
           block: finish
-        text: 最後は試作の結末だね。班の作品では枝の名前を確かめてから編集しよう。
+        text: 最後は試作の結末ですね。班の作品では、枝の名前を確かめてから編集してください。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-ending__ready
-        text: ここからは班の実習だね。第20単元のIssueと開始版の main がある。
+        text: ここからは班の実習！ 第20単元のIssueと、開始版の main、どっちもそろってるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-ending__practice-0
-        text: main のコミットIDを控え、ending-keep を作ろう。今のブランチ名を確認しよう。
+        text: main のコミットIDを控え、ending-keep を作ってください。今のブランチ名を確認しましょう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-ending__practice-1
-        text: ending で「中が気になるけど、約束したんだ。」と迷わせ、最後の衣装を Urashima-box-1 にして「このまま持って帰ろう。」で終えよう。
+        text: ending で「中が気になるけど、約束したんだ。」と迷わせてください。最後の衣装を Urashima-box-1 にして「このまま持って帰ろう。」で終えましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-ending__compare-result
-        text: 試作を開いたら閉じた箱、元の枝を開いたら煙。二つを順に見て確かめよう。
+        text: 試作を開いたら、箱は閉じてる。元の枝を開いたら、煙がもくもく。順番に見ると、ちゃんと違う！
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-ending__practice-2
-        text: 上演してIssueの条件を確認し、番号を記録に添えて送ろう。main に切り替えて元の結末が残っているかも見よう。
+        text: 上演してIssueの条件を確認し、番号を記録に添えて送りましょう。main に切り替えて、元の結末が残っているかも見てください。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-ending__check
-        text: 記録に残すことを確かめるね。元の結末を保ったまま、別の結末をブランチに記録した。
+        text: 記録する前に確認ね。元の結末はそのまま。別の結末は、ブランチに記録した。
         waitFor: advance
     - goto: git-story-ending__more
   git-story-ending__more:
@@ -5744,35 +5748,35 @@ scenes:
         text: |-
           Git：もう一つの結末を作ろう
           4 補足
-    - Pura.say:
-        styles:
-          - pura
-        anchor: git-story-ending__question
-        text: 上演中の観客はブランチを選んで結末を変えられる？　自分の答えを考えてから進もう。
-        waitFor: advance
     - Moko.say:
         styles:
           - moko
+        anchor: git-story-ending__question
+        text: 上演中の観客はブランチを選んで結末を変えられる？　みんなも、自分の答えを考えてから進んでね。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
         anchor: git-story-ending__explanation
-        text: 今回のブランチを選ぶのは制作者。観客が上演中に選ぶには、台本に選択肢と行き先を用意する必要がある。
+        text: 今回のブランチを選ぶのは制作者です。観客が上演中に選ぶには、台本に選択肢と行き先を用意する必要があります。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-ending__recovery
-        text: main で編集していたら、変更を捨てずに作業用ブランチへ引き継ごう。切り替えを拒否されたら別名で控えを保存してから相談しよう。
+        text: main で編集していたら、変更を捨てずに作業用ブランチへ引き継いでください。切り替えを拒否されたら、別名で控えを保存してから相談しましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-ending__reflection
-        text: 実際にできた操作と、見本で考えたことは分けて書くね。
+        text: ほんとにできた操作と、見本で考えただけのことは、分けて書いとくね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-ending__caution
-        text: 本編に戻る前に試作を保存してコミットしよう。上演するときは今どの枝か、確かめてね。
+        text: 本編に戻る前に、試作を保存してコミットしてください。上演するときは、今どの枝にいるか確かめてくださいね。
         waitFor: advance
     - goto: git-story-review__motivation
   git-story-review__motivation:
@@ -5801,19 +5805,19 @@ scenes:
         styles:
           - moko
         anchor: git-story-review__want
-        text: 差分を見たよ。「このまま持って帰ろう。」って、いいね！
+        text: プラの差分、見たよ。「このまま持って帰ろう。」って、いいね！
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-review__clarify
-        text: ありがとう。新しいほうを上演してくれた？
+        text: ありがとうございます。ちなみに、新しいほうを上演してみてくれましたか？
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-review__answer
-        text: あれ、箱のふたが開いちゃってるよ！
+        text: 今やってる。……あれ、箱のふたが開いちゃってるよ！
         waitFor: advance
     - goto: git-story-review__feature
   git-story-review__feature:
@@ -5843,11 +5847,11 @@ scenes:
           - pura
         anchor: git-story-review__capability
         text:
-          - PRを
+          - 動かして見てくれたおかげですね。PRを
           - span:
               text: レビュー
               style: keyword
-          - するときは、提案した側の版を開いて、動きと文章を一緒に確かめよう。
+          - するときは、提案した側の版を開いて、動きと文章を一緒に確かめましょう。
         waitFor: advance
         figure:
           asset: figure_git_story_review
@@ -5857,25 +5861,25 @@ scenes:
         styles:
           - moko
         anchor: git-story-review__feature-0
-        text: 「浜辺で、持ち帰ると言う直前に箱が開きます」なら分かる？
+        text: 「浜辺で、持ち帰ると言う直前に箱が開きます」。これで伝わる？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-review__feature-1
-        text: うん。期待した姿も教えてくれると、どの絵に直せばよいか分かるよ。
+        text: はい、よく分かります。期待した姿も教えてもらえると、どの絵に直せばよいか分かって助かります。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-review__look-closely
-        text: 「持って帰ろう」と聞こえても、絵で箱が開いていたらどうかな。確認役は、せりふの後まで見届けよう。
+        text: 「持って帰ろう」と聞こえても、絵で箱が開いていたらどうでしょうか。確認役は、せりふの後まで見届けてくださいね。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-review__how
-        text: 「閉じた箱を持つ姿にして、最後まで見直してほしい」と添えるね。
+        text: じゃあ、「閉じた箱を持つ姿にして、最後まで見直してほしい」って書き足すね。
         waitFor: advance
     - goto: git-story-review__practice
   git-story-review__practice:
@@ -5905,13 +5909,13 @@ scenes:
           - pura
         anchor: git-story-review__diagram-pause
         point: tutorial.notes
-        text: 「解説」の動く図で、提案が相手に届くまでを追ってみよう。
+        text: 「解説」の動く図で、提案が相手に届くまでを追ってみましょう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-review__prepare
-        text: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。
+        text: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習してください。班の作品にはまだ何も送られません。
         waitFor: advance
         point:
           block: preview
@@ -5921,43 +5925,43 @@ scenes:
         anchor: git-story-review__preview-result
         point:
           block: finish
-        text: 受け取る人の手順を見て。修正を知らせてもらったら新しい版を受け取り直すよ。
+        text: 受け取る人の手順を見てください。修正を知らせてもらったら、新しい版を受け取り直します。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-review__ready
-        text: ここからは班の実習だね。ending-keep を共有した。途中参加なら班の提案版と元の版を用意する。
+        text: ここからは班の実習！ ending-keep は共有してあるよ。途中から来た人は、班の提案版と元の版を用意してね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-review__practice-0
-        text: 取り込み先 main、提案元 ending-keep でPRを開こう。Issue番号、見てほしい場面、再生手順を書こう。
+        text: 取り込み先 main、提案元 ending-keep でPRを開いてください。Issue番号、見てほしい場面、再生手順を書きましょう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-review__practice-1
-        text: 確認役は Files changed と提案版の上演を比べよう。最後の衣装、最後の一言、竜宮城の場面を点検しよう。
+        text: 確認役は、Files changed と提案版の上演を比べてください。最後の衣装、最後の一言、竜宮城の場面を点検しましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-review__compare-result
-        text: 最後のせりふは合っているよ。箱が開いたままだから、閉じた衣装に変えて、って伝えられるね。
+        text: 最後のせりふは合ってる。でも箱が開いたままだ。「閉じた衣装に変えて」って書けば伝わるね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-review__practice-2
-        text: 作者は指摘への対応を同じブランチに送り、確認役は新しいコミットで再上演しよう。第23単元用に統合前のIDを控えよう。
+        text: 作者は指摘への対応を同じブランチに送り、確認役は新しいコミットで再上演してください。第23単元用に、統合前のIDを控えておきましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-review__check
-        text: 記録に残すことを確かめるね。提案、上演に基づく意見、修正、再確認の記録がそろった。
+        text: 記録する前に確認ね。提案、上演して思ったこと、修正、再確認。ぜんぶ記録がそろった！
         waitFor: advance
     - goto: git-story-review__more
   git-story-review__more:
@@ -5982,35 +5986,35 @@ scenes:
         text: |-
           Git：友達の作品を見てみよう
           4 補足
-    - Pura.say:
-        styles:
-          - pura
-        anchor: git-story-review__question
-        text: 「よかった！」に何を加えると、次の編集に役立つ？　自分の答えを考えてから進もう。
-        waitFor: advance
     - Moko.say:
         styles:
           - moko
+        anchor: git-story-review__question
+        text: 「よかった！」に何を加えると、次の編集に役立つ？　みんなも、自分の答えを考えてから進んでね。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
         anchor: git-story-review__explanation
-        text: 「浜辺で煙は出なかった。最後の言葉は読めたけれど、その前の迷う一言が短かった」と、見た場所と改善案を伝える。
+        text: 「浜辺で煙は出なかった。最後の言葉は読めたけれど、その前の迷う一言が短かった」のように、見た場所と改善案を伝えましょう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-review__recovery
-        text: 差分が空なら比較方向と送信済みコミットを確認しよう。相手の作業中のコピーを直接上書きしない。
+        text: 差分が空なら、比較方向と送信済みコミットを確認してください。相手の作業中のコピーを、直接上書きしないでくださいね。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-review__reflection
-        text: 実際にできた操作と、見本で考えたことは分けて書くね。
+        text: ほんとにできた操作と、見本で考えただけのことは、分けて書いとくね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-review__caution
-        text: 修正は提案と同じブランチに追加するよ。提案した版のIDが更新されたら、もう一度受け取って確かめよう。
+        text: 修正は、提案と同じブランチに追加します。提案した版のIDが更新されたら、もう一度受け取って確かめてください。
         waitFor: advance
     - goto: git-story-conflict__motivation
   git-story-conflict__motivation:
@@ -6039,19 +6043,19 @@ scenes:
         styles:
           - moko
         anchor: git-story-conflict__want
-        text: 乙姫の呼びかけを直したのに、プラも同じところを変えたの？
+        text: 乙姫の呼びかけ、ぼくが直したのに。プラも同じところを変えたの？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-conflict__clarify
-        text: ぼくは約束をはっきりさせたかったんだ。モコは？
+        text: はい、重なってしまいましたね。わたしは約束をはっきりさせたかったんです。モコはどうしたかったんですか？
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-conflict__answer
-        text: ぼくは箱の名前を入れたかったんだよ。どっちかをあきらめるの？
+        text: ぼくは箱の名前を入れたかったんだよ。どっちかがあきらめなきゃだめ？
         waitFor: advance
     - goto: git-story-conflict__feature
   git-story-conflict__feature:
@@ -6081,10 +6085,11 @@ scenes:
           - pura
         anchor: git-story-conflict__capability
         text:
+          - いいえ、あきらめるのはまだ早いですよ。
           - span:
               text: 競合
               style: keyword
-          - で止まったら、変更前の文と二人の案を並べよう。
+          - で止まったら、変更前の文と二人の案を並べましょう。
         waitFor: advance
         figure:
           asset: figure_git_story_conflict
@@ -6094,25 +6099,25 @@ scenes:
         styles:
           - moko
         anchor: git-story-conflict__feature-0
-        text: 「約束」と「玉手箱」を一つにできそうだね。
+        text: あっ、「約束」と「玉手箱」、一つにできそう。カレーとごはんみたいに！
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-conflict__feature-1
-        text: うん。印を消して一文だけ残し、空白やかっこの位置も調べよう。
+        text: 名案です。競合の印を消して一文だけ残し、空白やかっこの位置も調べてください。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-conflict__look-closely
-        text: 二人とも乙姫の同じ一行を直したんだね。どの言葉を残すか決める前に、それぞれの狙いを聞こう。
+        text: 二人とも、乙姫の同じ一行を直したんですね。どの言葉を残すか決める前に、それぞれの狙いを聞きましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-conflict__how
-        text: 上演したとき、乙姫が一度だけ話せば両方の意図が届くね。
+        text: 乙姫が一回しゃべるだけで、二人の気持ちが両方届く。上演したら、そうなるといいな。
         waitFor: advance
     - goto: git-story-conflict__practice
   git-story-conflict__practice:
@@ -6142,13 +6147,13 @@ scenes:
           - pura
         anchor: git-story-conflict__diagram-pause
         point: tutorial.notes
-        text: 「解説」の動く図で、取り込みが止まるところを追ってみよう。
+        text: 「解説」の動く図で、取り込みが止まるところを追ってみましょう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-conflict__prepare
-        text: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。
+        text: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習してください。班の作品にはまだ何も送られません。
         waitFor: advance
         point:
           block: preview
@@ -6158,43 +6163,43 @@ scenes:
         anchor: git-story-conflict__preview-result
         point:
           block: finish
-        text: 統合で止まる場面を見よう。外部Gitでの統合を中止するなら、記録前に git merge --abort を使うよ。
+        text: 統合で止まる場面を見てください。外部Gitでの統合を中止するなら、記録前に git merge --abort を使います。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-conflict__ready
-        text: ここからは班の実習だね。同じ開始コミットから練習用の二つの枝を作れる。
+        text: ここからは班の実習！ 同じ開始コミットから、練習用の枝を二つ作れるようにしたよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-conflict__practice-0
-        text: 練習専用の基点から promise-a と promise-b を作り、同じ乙姫の一言を「玉手箱は開けないで」と「私との約束を忘れないで」に変えて別々に記録しよう。
+        text: 練習専用の基点から promise-a と promise-b を作ってください。同じ乙姫の一言を「玉手箱は開けないで」と「私との約束を忘れないで」に変えて、別々に記録しましょう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-conflict__practice-1
-        text: 練習用統合先にAを取り込み、次にBを取り込もう。必要に応じて外部Gitを使い、競合した行と両方の意図を確認しよう。
+        text: 練習用統合先にAを取り込み、次にBを取り込んでください。必要に応じて外部Gitを使い、競合した行と両方の意図を確認しましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-conflict__compare-result
-        text: 「約束だよ。箱は開けないでね」なら両方の思いが伝わりそう。相談してから一行にするよ。
+        text: 「約束だよ。箱は開けないでね」なら、両方の思いが伝わりそう。勝手に決めないで、相談してから一行にするね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-conflict__practice-2
-        text: 合意した一言を選んだ側の正常な台本にEditorで反映し、再保存しよう。競合印がないこと、検査、上演を確認して統合を記録し、二人とも更新しよう。
+        text: 合意した一言を、選んだ側の正常な台本にEditorで反映し、再保存してください。競合印がないこと、検査、上演を確認して統合を記録し、二人とも更新しましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-conflict__check
-        text: 記録に残すことを確かめるね。両案の意図を説明し、統合版で両者が同じ結果を確認した。
+        text: 記録する前に確認ね。両案の意図を説明できた。統合版を見て、二人とも同じ結果だった。
         waitFor: advance
     - goto: git-story-conflict__more
   git-story-conflict__more:
@@ -6219,35 +6224,35 @@ scenes:
         text: |-
           Git：二人とも同じセリフを直しちゃった！
           4 補足
-    - Pura.say:
-        styles:
-          - pura
-        anchor: git-story-conflict__question
-        text: セリフと整合性情報を別々の案から選んでもよい？　自分の答えを考えてから進もう。
-        waitFor: advance
     - Moko.say:
         styles:
           - moko
+        anchor: git-story-conflict__question
+        text: セリフと整合性情報を別々の案から選んでもよい？　みんなも、自分の答えを考えてから進んでね。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
         anchor: git-story-conflict__explanation
-        text: 組合せが一致しなくなる。正常な一方を基に「約束だよ。玉手箱は開けないでね。」と編集して保存し、他の変更も残ったか調べる。
+        text: 組合せが一致しなくなります。正常な一方を基に「約束だよ。玉手箱は開けないでね。」と編集して保存し、他の変更も残ったか調べてください。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-conflict__recovery
-        text: 合意できなければ練習用のマージを中止して基点を確認しよう。競合中のJSONを開けないときは両案を別コピーで読み、解消は先生と行おう。
+        text: 合意できなければ、練習用のマージを中止して基点を確認しましょう。競合中のJSONを開けないときは両案を別コピーで読み、解消は先生と行ってください。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-conflict__reflection
-        text: 実際にできた操作と、見本で考えたことは分けて書くね。
+        text: ほんとにできた操作と、見本で考えただけのことは、分けて書いとくね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-conflict__caution
-        text: 迷ったら取り込みを完了させずに相談しよう。別の作業を始める前に、今の状態を確かめてね。
+        text: 迷ったら、取り込みを完了させずに相談してください。別の作業を始める前に、今の状態を確かめてくださいね。
         waitFor: advance
     - goto: git-story-checks__motivation
   git-story-checks__motivation:
@@ -6276,19 +6281,19 @@ scenes:
         styles:
           - moko
         anchor: git-story-checks__want
-        text: 赤い印が付いた。台本が全部だめってこと？
+        text: げっ、赤い印が付いた。台本、全部だめってこと？ 全部書き直しはやだよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-checks__clarify
-        text: どの検査が失敗したのかな？　最初に出たエラーを見てみよう。
+        text: 全部とは限りませんよ。どの検査が失敗したのか、最初に出たエラーを見てみましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-checks__answer
-        text: welcomeでGongが見つからないって。あっ、音のファイルを外したからだ！
+        text: welcomeでGongが見つからないって。あっ、ぼくが音のファイルを外したからだ！
         waitFor: advance
     - goto: git-story-checks__feature
   git-story-checks__feature:
@@ -6318,10 +6323,11 @@ scenes:
           - pura
         anchor: git-story-checks__capability
         text:
+          - よく見つけましたね。
           - span:
               text: GitHub Actions
               style: keyword
-          - は、決めておいた検査などを、変更を送ったときに実行できる仕組みだよ。
+          - は、決めておいた検査などを、変更を送ったときに実行できる仕組みです。
         waitFor: advance
         figure:
           asset: figure_git_story_checks
@@ -6331,25 +6337,25 @@ scenes:
         styles:
           - moko
         anchor: git-story-checks__feature-0
-        text: Gongのファイルを戻したら、今度は新しいコミットの検査を見るんだね。
+        text: じゃあGongのファイルを戻して、今度は新しいコミットの検査を見るね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-checks__feature-1
-        text: うん。緑の印でも、銅鑼がセリフを邪魔するほど大きくないかは聞いてみなくちゃ。
+        text: はい、お願いします。ただ、緑の印でも、銅鑼がセリフを邪魔するほど大きくないかは、聞いてみないと分かりません。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-checks__look-closely
-        text: 音が見つかるかは自動で調べられるよ。音が大きすぎてせりふを聞き逃さないかは、上演して判断しよう。
+        text: 音が見つかるかは、自動で調べられます。音が大きすぎてせりふを聞き逃さないかは、上演して判断してください。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-checks__how
-        text: じゃあ、失敗した版と直した版の記録に、聞いた感想も添えるよ。
+        text: 分かった。失敗した版と直した版の記録に、聞いた感想も書いとく。「ゴーン、いい音」って。
         waitFor: advance
     - goto: git-story-checks__practice
   git-story-checks__practice:
@@ -6379,13 +6385,13 @@ scenes:
           - pura
         anchor: git-story-checks__diagram-pause
         point: tutorial.notes
-        text: 「解説」の動く図で、音が戻るまでを追ってみよう。
+        text: 「解説」の動く図で、音が戻るまでを追ってみましょう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-checks__prepare
-        text: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。
+        text: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習してください。班の作品にはまだ何も送られません。
         waitFor: advance
         point:
           block: preview
@@ -6395,43 +6401,43 @@ scenes:
         anchor: git-story-checks__preview-result
         point:
           block: finish
-        text: 最後の手順を見て。直したら同じ検査で確かめるよ。失敗版を本編へ入れないでね。
+        text: 最後の手順を見てください。直したら、同じ検査で確かめます。失敗版を本編へ入れないでくださいね。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-checks__ready
-        text: ここからは班の実習だね。検査が動く練習用リポジトリで、成功済みの版を確認した。
+        text: ここからは班の実習！ 検査が動く練習用リポジトリで、成功済みの版があるのを確認したよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-checks__practice-0
-        text: 練習専用ブランチで Gong の音声ファイルを一時的に外す実験をしよう。取り除く前にファイル名と直前のコミットを控えよう。
+        text: 練習専用ブランチで、Gong の音声ファイルを一時的に外す実験をしましょう。取り除く前に、ファイル名と直前のコミットを控えてください。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-checks__practice-1
-        text: 練習PRの Checks から失敗した処理を開き、最初のエラーと不足した素材を記録しよう。失敗版は統合しない。
+        text: 練習PRの Checks から失敗した処理を開き、最初のエラーと不足した素材を記録してください。失敗版は統合しません。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-checks__compare-result
-        text: まず失敗した所を一つだけ読む。Gong なら、その音の名前と置き場所を確かめよう。
+        text: エラー、いっぱい出てるけど全部は読まない。失敗したとこを、まず一つだけ。Gong なら、音の名前と置き場所を見るよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-checks__practice-2
-        text: 同じ音声を元の位置に復元し、同じPRに追加で送ろう。検査が成功したら竜宮城の音とセリフの間を上演で確認しよう。
+        text: 同じ音声を元の位置に復元し、同じPRに追加で送りましょう。検査が成功したら、竜宮城の音とセリフの間を上演で確認してください。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-checks__check
-        text: 記録に残すことを確かめるね。失敗ログと修正後の成功結果を同じPRで説明できる。
+        text: 記録する前に確認ね。失敗ログと、修正後の成功結果。同じPRの中で、両方とも説明できるよ。
         waitFor: advance
     - goto: git-story-checks__more
   git-story-checks__more:
@@ -6456,35 +6462,35 @@ scenes:
         text: |-
           Git：公開前に自動で点検しよう
           4 補足
-    - Pura.say:
-        styles:
-          - pura
-        anchor: git-story-checks__question
-        text: 検査が緑なら音の大きさもちょうどよい？　自分の答えを考えてから進もう。
-        waitFor: advance
     - Moko.say:
         styles:
           - moko
+        anchor: git-story-checks__question
+        text: 検査が緑なら音の大きさもちょうどよい？　みんなも、自分の答えを考えてから進んでね。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
         anchor: git-story-checks__explanation
-        text: ファイルがそろっていても、音の大きさや鳴るタイミングまでは判断できない。聞き手に確かめてもらう。
+        text: ファイルがそろっていても、音の大きさや鳴るタイミングまでは判断できません。聞き手に確かめてもらいましょう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-checks__recovery
-        text: 検査自体が始まらないときは権限や実行条件を確認しよう。設定を勝手に変えず、先生の失敗・成功ログで読解だけを行おう。
+        text: 検査自体が始まらないときは、権限や実行条件を確認してください。設定を勝手に変えず、先生の失敗・成功ログで読解だけを行いましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-checks__reflection
-        text: 実際にできた操作と、見本で考えたことは分けて書くね。
+        text: ほんとにできた操作と、見本で考えただけのことは、分けて書いとくね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-checks__caution
-        text: 検査そのものが動いていない場合と、動いて失敗した場合を区別しよう。練習は本編と別の枝でね。
+        text: 検査そのものが動いていない場合と、動いて失敗した場合を区別してください。念のため、練習は本編と別の枝で行ってくださいね。
         waitFor: advance
     - goto: git-story-publish__motivation
   git-story-publish__motivation:
@@ -6513,19 +6519,19 @@ scenes:
         styles:
           - moko
         anchor: git-story-publish__want
-        text: 文化祭で見せた版を、おうちの人にも見てもらいたいな。
+        text: 文化祭で見せた版、おうちの人にも見てもらいたいな。びっくりするかな？
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-publish__clarify
-        text: 今朝、波の音を変えたよね。どの版を見せる？
+        text: きっと喜んでくれますよ。ところで、今朝、波の音を変えましたよね。どちらの版を見せますか？
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-publish__answer
-        text: 文化祭のほうだよ。タグを付けておいてよかった！
+        text: 文化祭のほう！ タグを付けといてよかったー。
         waitFor: advance
     - goto: git-story-publish__feature
   git-story-publish__feature:
@@ -6555,10 +6561,11 @@ scenes:
           - pura
         anchor: git-story-publish__capability
         text:
+          - すぐに見つかりますね。
           - span:
               text: GitHub Pages
               style: keyword
-          - は、作品の紹介ページなどをウェブで公開できる仕組みだよ。
+          - は、作品の紹介ページなどをウェブで公開できる仕組みです。
         waitFor: advance
         figure:
           asset: figure_git_story_publish
@@ -6568,25 +6575,25 @@ scenes:
         styles:
           - moko
         anchor: git-story-publish__feature-0
-        text: 班だけで見ていた作品も、公開したら見られる人が変わるね。
+        text: 今までは班だけで見てたけど、公開したら、ほかの人も見られるようになるんだよね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-publish__feature-1
-        text: だから、素材の条件、名前、過去の記録、公開先をみんなで確認しよう。
+        text: はい。だから、素材の条件、名前、過去の記録、公開先を、みんなで確認しましょう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-publish__look-closely
-        text: たとえば、借りた絵を配ってよいか不明なら班内で止めよう。確認できたことと、誰に聞くかを記録すれば次に進めるよ。
+        text: たとえば、借りた絵を配ってよいか不明なら、班内で止めてください。確認できたことと、誰に聞くかを記録すれば、次に進めますよ。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-publish__how
-        text: 許可されたら、見る人と同じ入口から再生して、タグの版と見比べるよ。
+        text: いいよって言われたら、見る人と同じ入口から再生して、タグの版と見比べるね。
         waitFor: advance
     - goto: git-story-publish__practice
   git-story-publish__practice:
@@ -6616,13 +6623,13 @@ scenes:
           - pura
         anchor: git-story-publish__diagram-pause
         point: tutorial.notes
-        text: 「解説」の動く図で、どの版を配るかを追ってみよう。
+        text: 「解説」の動く図で、どの版を配るかを追ってみましょう。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-publish__prepare
-        text: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。
+        text: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習してください。班の作品にはまだ何も送られません。
         waitFor: advance
         point:
           block: preview
@@ -6632,43 +6639,43 @@ scenes:
         anchor: git-story-publish__preview-result
         point:
           block: finish
-        text: 最後の照合を見て。公開しない班は、保存した成果物の版と上演結果を照合しよう。
+        text: 最後の照合を見てください。公開しない班は、保存した成果物の版と上演結果を照合しましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-publish__ready
-        text: ここからは班の実習だね。検査済みの統合版と、公開範囲を決められる責任者がいる。
+        text: ここからは班の実習！ 検査済みの統合版がある。公開範囲を決められる責任者もいるよ。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-publish__practice-0
-        text: 班で氏名・履歴・秘密情報・素材の出典と利用条件を確認しよう。公開しない場合は班内の成果物で確認して判断理由を残そう。
+        text: 班で氏名・履歴・秘密情報・素材の出典と利用条件を確認しましょう。公開しない場合は、班内の成果物で確認して判断理由を残してください。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-publish__practice-1
-        text: 許可がある場合だけ、検査済みのコミットに版の目印を付け、管理者が公開手順を実行しよう。別のブラウザーで公開先から再生・取得・編集を試そう。
+        text: 許可がある場合だけ、検査済みのコミットに版の目印を付け、管理者が公開手順を実行してください。別のブラウザーで公開先から再生・取得・編集を試しましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-publish__compare-result
-        text: 配布する版の番号を控えるよ。明日直しても、今日上演した作品を見つけたいからね。
+        text: 配布する版の番号、メモしとくね。明日直しても、今日上演したやつを見つけたいもん。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-publish__practice-2
-        text: 改訂後も前の版のIDから元の作品を探そう。戻す練習は練習先で変更を打ち消す記録を作って再検査し、次の改善をIssueにしよう。
+        text: 改訂後も、前の版のIDから元の作品を探しましょう。戻す練習は、練習先で変更を打ち消す記録を作って再検査し、次の改善をIssueにしてください。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-publish__check
-        text: 記録に残すことを確かめるね。公開判断、作品の版、確認結果、次の改善点を記録した。
+        text: 記録する前に確認ね。公開判断、作品の版、確認結果、次の改善点。四つとも書いたよ。
         waitFor: advance
     - goto: git-story-publish__more
   git-story-publish__more:
@@ -6693,35 +6700,35 @@ scenes:
         text: |-
           Git：完成した紙芝居を世界に届けよう
           4 補足
-    - Pura.say:
-        styles:
-          - pura
-        anchor: git-story-publish__question
-        text: 文化祭で使った版と今の版が違う。どちらを先生に渡す？　自分の答えを考えてから進もう。
-        waitFor: advance
     - Moko.say:
         styles:
           - moko
+        anchor: git-story-publish__question
+        text: 文化祭で使った版と今の版が違う。どちらを先生に渡す？　みんなも、自分の答えを考えてから進んでね。
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
         anchor: git-story-publish__explanation
-        text: 文化祭のタグとコミットIDを照合し、その時の成果物を渡す。最新のURLだけでは後から内容が変わることがある。
+        text: 文化祭のタグとコミットIDを照合し、その時の成果物を渡してください。最新のURLだけでは、後から内容が変わることがあります。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-publish__recovery
-        text: 公開を止める必要があれば管理者に連絡し、配信を止めよう。秘密情報を出した場合は履歴の削除だけで済ませず、失効と再発行を依頼しよう。
+        text: 公開を止める必要があれば管理者に連絡し、配信を止めてください。秘密情報を出した場合は履歴の削除だけで済ませず、失効と再発行を依頼しましょう。
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: git-story-publish__reflection
-        text: 実際にできた操作と、見本で考えたことは分けて書くね。
+        text: ほんとにできた操作と、見本で考えただけのことは、分けて書いとくね。
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: git-story-publish__caution
-        text: 公開を見送っても、班の中で版を記録して振り返れるよ。次の改善案は新しいIssueに残そう。
+        text: 公開を見送っても、班の中で版を記録して振り返れますよ。次の改善案は、新しいIssueに残しましょう。
         waitFor: advance
 bubbleStyles:
   pura:

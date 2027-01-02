@@ -20,38 +20,38 @@ figures:
       en: 'Earlier commits: don''t disappear'
 lines:
   want:
-    ja: 公開の直前に、作業メモやパスワードみたいな文字、借りた画像が入っているのを見つけた！
-    en: Just before publishing, I found a work memo, something like a password, and a borrowed picture in there!
+    ja: わっ、公開の直前なのに、作業メモとか、パスワードみたいな文字とか、借りた画像が入ってる！
+    en: Whoa, we're about to publish, and there's a work memo, something like a password, and a borrowed picture in there!
   clarify:
-    ja: 公開の前に、作品だけでなくファイルや履歴を確かめよう。秘密や借りた素材は、誰でも見られる場所へ送っていいとは限らないよ。
-    en: Before you publish, check not only the project but also the files and the history. You can't always send secrets or borrowed assets to a place anyone can see.
+    ja: 公開前に気づけてよかったです。作品だけでなく、ファイルや履歴も確かめましょう。秘密や借りた素材は、誰でも見られる場所へ送ってよいとは限りません。
+    en: It is good that you noticed before publishing. Let us check not only the project but also the files and the history. You cannot always send secrets or borrowed assets to a place anyone can see.
   answer:
-    ja: 今の作品から消しておけば、昔の版も見えなくなるの？
-    en: If I delete them from the current project, will the older versions be hidden, too?
+    ja: 今の作品から消しちゃえば、昔の版でも見えなくなる？
+    en: If I delete them from the current project, do they vanish from the older versions, too?
   capability:
-    ja: Gitには過去の記録が残るから、今のファイルだけを見ても不十分なんだ。
-    en: Git keeps the earlier records, so looking only at the current files isn't enough.
+    ja: いいえ。Gitには過去の記録が残るので、今のファイルだけを見ても不十分なんです。
+    en: No. Git keeps the earlier records, so looking only at the current files is not enough.
   feature-0:
-    ja: 共有先の公開範囲、権限、作者情報、記録するファイル、過去の履歴、素材の利用条件を確認しよう。
-    en: Check who can see the remote, the permissions, the author information, the files you record, the earlier history, and the terms for using the assets.
+    ja: 共有先の公開範囲、権限、作者情報、記録するファイル、過去の履歴、素材の利用条件を、一つずつ確認してください。
+    en: "Please check these one by one: who can see the remote, the permissions, the author information, the files you record, the earlier history, and the terms for using the assets."
   feature-1:
-    ja: .gitignoreに書けば、以前の秘密も全部消える？
-    en: If I write them in .gitignore, will the old secrets all disappear, too?
+    ja: .gitignoreってのに書けば、前に入れた秘密も全部消えてくれる？
+    en: If I write them in that .gitignore thing, do the old secrets all disappear, too?
   feature-2:
-    ja: .gitignore（ギットイグノア）は主にまだ追跡していないファイル（Gitがまだ記録の対象にしていないファイル）を記録候補から外す設定。すでに追跡しているファイルや過去の記録は消さないよ。
+    ja: .gitignore（ギットイグノア）は主にまだ追跡していないファイル（Gitがまだ記録の対象にしていないファイル）を記録候補から外す設定です。すでに追跡しているファイルや過去の記録は消さないのでご注意ください。
     en:
       - span:
           text: .gitignore
           style: keyword
-      - ' mainly keeps '
+      - " mainly keeps "
       - span:
           text: files that aren't tracked yet
           style: keyword
-      - ' (files Git doesn''t record yet) out of the list to record. It '
+      - " (files Git does not record yet) out of the list to record. Please note that it "
       - span:
           text: doesn't erase
           style: keyword
-      - ' files that are already tracked or earlier records.'
+      - " files that are already tracked or earlier records."
     figure:
       alt:
         ja: 作品を安全に公開しよう：未追跡のファイル：除外対象、追跡済みファイル：除外されない、過去のコミット：消えない
@@ -60,29 +60,29 @@ lines:
         ja: 作品を安全に公開しよう
         en: Publish your project safely
   safety-exposure:
-    ja: 本物の秘密を公開してしまったら？
-    en: What if I've published a real secret?
+    ja: 本物の秘密を公開しちゃったら、どうすればいいの？
+    en: What do I do if I've published a real secret?
   safety-exposure-answer:
-    ja: まず使えないよう失効・再発行し、関係者に知らせよう。履歴の対応は相談する。昔の版を復元するだけでは漏えいへの対策にならないよ。
-    en: 'First make it useless: cancel it and get a new one. Then tell the people involved, and ask for help with the history. Restoring an old version alone doesn''t fix a leak.'
+    ja: まず使えないよう失効・再発行し、関係者に知らせてください。履歴の対応は相談しましょう。昔の版を復元するだけでは、漏えいへの対策になりません。
+    en: "First, please make it useless: cancel it and get a new one. Then tell the people involved, and ask for help with the history. Restoring an old version alone does not fix a leak."
   how:
-    ja: 本物の秘密は使わず、ダミーのファイルで違いを確かめよう。ぼくの本物の秘密は、おやつの隠し場所くらいだけどね。
-    en: Let's not use real secrets. We'll see the difference with dummy files. My only real secret is where I hide my snacks, though.
+    ja: 本物の秘密は使わない。ダミーのファイルで違いを見てみるね。
+    en: No real secrets here. I'll use dummy files to see the difference.
   prepare:
-    ja: Gキーのコード以外に、何が一緒に公開されるかな。ZIPの15-safetyを使おう。追跡済みと未追跡のダミー文字だけで練習するよ。
-    en: What gets published along with the code for the G key? Use 15-safety from the ZIP. We practice only with dummy text, one file tracked and one untracked.
+    ja: Gキーのコード以外に、何が一緒に公開されるでしょうか。ZIPの15-safetyを使ってください。追跡済みと未追跡の、ダミー文字だけで練習します。
+    en: What gets published along with the code for the G key? Please use 15-safety from the ZIP. We practice only with dummy text, one file tracked and one untracked.
   practice-0:
-    ja: 公開先、権限、公開範囲、作者名・メールを確認する。実際の送信は不要だよ。
-    en: Check where you'd publish, the permissions, who can see it, and the author name and email. You don't need to really send anything.
+    ja: 公開先、権限、公開範囲、作者名・メールを確認してください。実際の送信は不要です。
+    en: Please check where you would publish, the permissions, who can see it, and the author name and email. You do not need to really send anything.
   safety-locations:
-    ja: 「解説」で公開前の確認をたどろう。今の画面のほかに、昔の記録から読めるものにも注意してね。
-    en: In "Explanation", follow the checks before publishing. Besides the current screen, watch for things that can be read from old records.
+    ja: 「解説」で公開前の確認をたどりましょう。今の画面のほかに、昔の記録から読めるものにも注意してくださいね。
+    en: In "Explanation", let us follow the checks before publishing. Besides the current screen, please watch for things that can be read from old records.
   terminal-dummy:
-    ja: ここからは外部Gitを使うよ。15-safetyの中で、二つのファイル名を1行に一つずつ書いてね。
-    en: From here we use external Git. In 15-safety, write the two file names, one on each line.
+    ja: ここからは外部Gitを使います。15-safetyの中で、二つのファイル名を1行に一つずつ書いてください。
+    en: From here we use external Git. In 15-safety, please write the two file names, one on each line.
   practice-1:
-    ja: .gitignoreに untracked-dummy.txt と tracked-dummy.txt を書き、git status と git ls-files で違いを確かめる。
-    en: I write untracked-dummy.txt and tracked-dummy.txt in .gitignore, and see the difference with git status and git ls-files.
+    ja: .gitignoreに untracked-dummy.txt と tracked-dummy.txt を書いたよ。git status と git ls-files で見ると……二つで結果が違う。なんで？
+    en: I wrote untracked-dummy.txt and tracked-dummy.txt in .gitignore. Then I looked with git status and git ls-files... and the two come out differently. Why?
     figure:
       alt:
         ja: .gitignore に二つの名前を書いた後の結果。git status に untracked-dummy.txt は出ない。git ls-files には tracked-dummy.txt がまだ残っている。
@@ -91,11 +91,11 @@ lines:
         ja: .gitignore が効くのは、まだ記録していないファイルだけ
         en: .gitignore only works on files that aren't recorded yet
   predict-hidden:
-    ja: 履歴に入れた方は、後から隠せるのかな。「Git 履歴」のように前の版を読める場所を思い出してね。
-    en: Can the one that's in the history be hidden later? Remember that there are places where you can read earlier versions, like "Git history".
+    ja: 片方は、すでに履歴に入っているからです。そちらは後から隠せるでしょうか。「Git 履歴」のように、前の版を読める場所を思い出してくださいね。
+    en: Because one of them is already in the history. Can that one be hidden later? Please remember that there are places where you can read earlier versions, like "Git history".
   practice-2:
-    ja: git show HEAD:tracked-dummy.txt で、既に記録したダミーが残ることを観察する。
-    en: With git show HEAD:tracked-dummy.txt, see that the dummy text you've already recorded is still there.
+    ja: git show HEAD:tracked-dummy.txt を実行して、既に記録したダミーが残ることを観察してください。
+    en: Please run git show HEAD:tracked-dummy.txt, and see that the dummy text you have already recorded is still there.
     figure:
       alt:
         ja: git show HEAD:tracked-dummy.txt の出力に、ダミーの文字がそのまま出ている。
@@ -104,31 +104,31 @@ lines:
         ja: 一度記録した内容は、.gitignore に書いた後も履歴から読める
         en: Once recorded, the content can be read from the history even after you write it in .gitignore
   practice-3:
-    ja: READMEとNOTICEで素材の利用条件や著作者表示を確かめる。タグは完成した版を指す名前として使えるよ。
-    en: In README and NOTICE, I check the terms for using the assets and how to credit the authors. A tag can be used as a name that points to a finished version.
+    ja: READMEとNOTICEで、素材の利用条件と著作者表示を見てきた。完成した版には、タグって名前を付けて指せるんだって。
+    en: I looked in README and NOTICE for the terms for using the assets and how to credit the authors. And you can give a finished version a name that points to it, called a tag.
   practice-4:
-    ja: 公開の許可を確認。接続解除とサービス側の認可取り消しは別だよ。公開しない選択もできる。
-    en: Check that you have permission to publish. Disconnecting is different from taking back the authorization on the service. You can also choose not to publish.
+    ja: 公開の許可を確認してください。念のため、接続解除と、サービス側の認可取り消しは別のものです。公開しない選択もできますよ。
+    en: Please check that you have permission to publish. To be clear, disconnecting is different from taking back the authorization on the service. You can also choose not to publish.
   question:
-    ja: '公開済みのファイルから秘密を削除して新しくコミットしたら、もう安全？
+    ja: '公開済みのファイルから秘密を削除して、新しくコミットしたら、もう安全でしょうか？
 
-      答えを考えてから次へ進もう。'
-    en: 'You delete a secret from a published file and make a new commit. Is it safe now?
-
-      Think of your answer, then go on.'
+      答えを考えてから、次へ進んでくださいね。'
+    en: |-
+      You delete a secret from a published file and make a new commit. Is it safe now?
+      Please think of your answer, then go on.
   explanation:
-    ja: いいえ。過去の履歴に残る。失効・再発行などを行い、履歴の対応は関係者と相談する。
-    en: No. It stays in the earlier history. Cancel it and get a new one, and talk with the people involved about what to do with the history.
+    ja: いいえ。過去の履歴に残ります。失効・再発行などを行い、履歴の対応は関係者と相談してください。
+    en: No. It stays in the earlier history. Please cancel it and get a new one, and talk with the people involved about what to do with the history.
   caution-0:
-    ja: アカウントの年齢要件や学校・家庭のルール、素材の利用許諾を守る。AI生成でも権利や秘密の確認は必要。
-    en: Follow the age requirements for accounts, the rules of your school and family, and the terms for using assets. Even for things made by AI, you need to check rights and secrets.
+    ja: アカウントの年齢要件、学校・家庭のルール、素材の利用許諾を守ってください。AI生成でも、権利や秘密の確認は必要です。
+    en: Please follow the age requirements for accounts, the rules of your school and family, and the terms for using assets. Even for things made by AI, you need to check rights and secrets.
   caution-1:
-    ja: 公開前チェックを自分の言葉で説明しよう。公開しなくても学習は完了できる。
-    en: Explain the checks before publishing in your own words. You can finish learning without publishing.
+    ja: 公開の前に何を見るか、ぼくの言葉で言ってみるね。公開しなくても、学習は完了できるんだって。
+    en: I'll say in my own words what to look at before publishing. You can finish learning even if you don't publish.
   takeaway:
-    ja: '終了時に確かめること：公開可否を理由付きで判断。実公開は任意。
+    ja: '終わる前にチェック！ 公開していいかどうか、理由付きで決めた。実際に公開するかは任意。
 
-      操作できなかった部分は未実施として記録するね。'
-    en: 'What to check at the end: decide whether to publish, with reasons. Really publishing is optional.
-
-      I''ll record the parts I couldn''t do as not done.'
+      操作できなかったところは、未実施って記録しとくね。'
+    en: |-
+      Final check! I decided whether to publish, with reasons. Really publishing is optional.
+      Anything I couldn't do, I write down as not done.

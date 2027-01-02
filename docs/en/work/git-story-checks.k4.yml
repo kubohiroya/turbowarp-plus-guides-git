@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: There's a red mark. Does that mean the whole script is bad?
+        text: Ugh, a red mark. Is the whole script bad? Please don't make me rewrite it all.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: Which check failed? Let's look at the first error.
+        text: Not necessarily all of it. Let us see which check failed, and look at the first error.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: It says Gong can't be found in welcome. Oh, it's because I took out the sound file!
+        text: It says Gong can't be found in welcome. Oh, that's because I took out the sound file!
         waitFor: advance
     - goto: feature
   feature:
@@ -111,10 +111,11 @@ scenes:
           - pura
         anchor: capability
         text:
+          - "Well spotted. "
           - span:
               text: GitHub Actions
               style: keyword
-          - " can run things like the checks you've set up, whenever you send a change."
+          - " can run things like the checks you have set up, whenever you send a change."
         waitFor: advance
         figure:
           asset: figure_git_story_checks
@@ -124,25 +125,25 @@ scenes:
         styles:
           - moko
         anchor: feature-0
-        text: Once I've put the Gong file back, I look at the check of the new commit.
+        text: Then I put the Gong file back, and look at the check of the new commit.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: feature-1
-        text: Yes. Even with a green mark, you have to listen to find out whether the gong is so loud that it drowns the lines.
+        text: Yes, please. However, even with a green mark, you have to listen to find out whether the gong is so loud that it drowns the lines.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: look-closely
-        text: Whether the sound can be found can be checked automatically. Whether it's too loud to hear the lines, you decide by performing it.
+        text: Whether the sound can be found can be checked automatically. Whether it is too loud to hear the lines, please decide by performing it.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: Then I'll add what I heard to the records of the failed version and the fixed version.
+        text: Got it. To the records of the failed version and the fixed version, I'll add what I heard. "GONG. Nice sound."
         waitFor: advance
     - goto: practice
   practice:
@@ -178,13 +179,13 @@ scenes:
           - pura
         anchor: diagram-pause
         point: tutorial.notes
-        text: In the moving picture in "Explanation", follow it until the sound comes back.
+        text: In the moving picture in "Explanation", let us follow it until the sound comes back.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: prepare
-        text: First, click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.
+        text: First, please click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.
         waitFor: advance
         point:
           block: preview
@@ -194,43 +195,43 @@ scenes:
         anchor: preview-result
         point:
           block: finish
-        text: Look at the last step. After a fix, run the same check again. Don't put the failed version into the main line.
+        text: Please look at the last step. After a fix, run the same check again. Please do not put the failed version into the main line.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: ready
-        text: Now it's time to practice with the group. In a practice repository where the checks run, I found a version that passed.
+        text: Group practice time! In a practice repository where the checks run, I found a version that passed.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-0
-        text: On a branch just for practice, let's try taking out the Gong sound file for a while. Before you remove it, write down the file name and the commit just before.
+        text: On a branch just for practice, let us try taking out the Gong sound file for a while. Before you remove it, please write down the file name and the commit just before.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-1
-        text: From Checks on the practice PR, open the step that failed, and record the first error and the missing asset. Don't merge the failed version.
+        text: From Checks on the practice PR, please open the step that failed, and record the first error and the missing asset. Do not merge the failed version.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: compare-result
-        text: First I read just one place that failed. If it's Gong, I check the name of that sound and where it's kept.
+        text: Loads of errors, but I'm not reading them all. Just one place that failed, first. If it's Gong, I check the name of that sound and where it's kept.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-2
-        text: Put the same sound back where it was, and send it to the same PR. When the check passes, perform it and listen to the sound at Dragon Castle and the timing of the lines.
+        text: Please put the same sound back where it was, and send it to the same PR. When the check passes, perform it and listen to the sound at Dragon Castle and the timing of the lines.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: check
-        text: Let me make sure what to record. I can explain the log of the failure and the success after the fix in the same PR.
+        text: Quick check before I record. The log of the failure, and the success after the fix. I can explain both in the same PR.
         waitFor: advance
     - goto: more
   more:
@@ -261,35 +262,35 @@ scenes:
                     
                     4 
                   - variable: more_title
-    - Pura.say:
-        styles:
-          - pura
-        anchor: question
-        text: If the check is green, is the volume of the sound right, too? Think of your answer, then go on.
-        waitFor: advance
     - Moko.say:
         styles:
           - moko
+        anchor: question
+        text: If the check is green, is the volume of the sound right, too? Think of your own answer, then go on.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
         anchor: explanation
-        text: Even when all the files are there, it can't judge how loud a sound is or when it plays. Ask someone to listen.
+        text: Even when all the files are there, it cannot judge how loud a sound is or when it plays. Please ask someone to listen.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: recovery
-        text: If the check itself doesn't start, look at the permissions and at what makes it run. Don't change the settings on your own. Just read your teacher's logs of a failure and a success.
+        text: If the check itself does not start, please look at the permissions and at what makes it run. Do not change the settings on your own. Just read your teacher's logs of a failure and a success.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: reflection
-        text: I'll write what I could really do apart from what I worked out from the sample.
+        text: I keep what I really did apart from what I only worked out from the sample.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: caution
-        text: Tell a check that didn't run apart from a check that ran and failed. Practice on a branch other than the main line.
+        text: Please tell a check that did not run apart from a check that ran and failed. To be safe, practice on a branch other than the main line.
         waitFor: advance
 bubbleStyles:
   pura:

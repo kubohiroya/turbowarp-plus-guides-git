@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: What if Urashima took the box home without opening it?
+        text: What if Urashima took the box home without opening it? What then?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: Shall we perform that ending, too?
+        text: That is an interesting question. Shall we perform that ending, too?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: But I want to keep the ending we had, too.
+        text: But I want to keep the ending we had, too. I like them both.
         waitFor: advance
     - goto: feature
   feature:
@@ -111,7 +111,7 @@ scenes:
           - pura
         anchor: capability
         text:
-          - "Let's separate the trial on a "
+          - "In that case, let us separate the trial on a "
           - span:
               text: branch
               style: keyword
@@ -125,25 +125,25 @@ scenes:
         styles:
           - moko
         anchor: feature-0
-        text: Will the audience be able to choose "open" or "don't open"?
+        text: Ooh, so the audience gets to choose "open" or "don't open"?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: feature-1
-        text: This time, the people who make it choose the version. For the audience to choose, the script itself needs choices.
+        text: I am afraid that this time, the people who make it choose the version. For the audience to choose, the script itself needs choices.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: look-closely
-        text: The one who chooses the branch is the person making the project. The audience doesn't get a way to choose the ending during the performance.
+        text: This is important, so let me say it again. The one who chooses the branch is the person making the project. The audience does not get a way to choose the ending during the performance.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: Then on the trial, Urashima keeps holding the box and says "I'll take it home just as it is."
+        text: I see. Then on the trial, Urashima keeps holding the box and says "I'll take it home just as it is." Even though there might be sweet buns inside.
         waitFor: advance
     - goto: practice
   practice:
@@ -179,13 +179,13 @@ scenes:
           - pura
         anchor: diagram-pause
         point: tutorial.notes
-        text: In the moving picture in "Explanation", follow the branch where the original ending stays.
+        text: In the moving picture in "Explanation", let us follow the branch where the original ending stays.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: prepare
-        text: First, click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.
+        text: First, please click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.
         waitFor: advance
         point:
           block: preview
@@ -195,43 +195,43 @@ scenes:
         anchor: preview-result
         point:
           block: finish
-        text: The last one is the trial's ending. In your group's project, check the name of the branch before you edit.
+        text: The last one is the trial's ending. In your group's project, please check the name of the branch before you edit.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: ready
-        text: Now it's time to practice with the group. We have the issue from Unit 20 and main with the starting version.
+        text: Group practice time! We have the issue from Unit 20, and main with the starting version. All here.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-0
-        text: Write down the commit ID of main, and make ending-keep. Check the name of the current branch.
+        text: Please write down the commit ID of main, and make ending-keep. Then check the name of the current branch.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-1
-        text: In ending, have Urashima hesitate with "I want to look inside but I promised." Change the last costume to Urashima-box-1, and finish with "I'll take it home just as it is."
+        text: In ending, please have Urashima hesitate with "I want to look inside but I promised." Change the last costume to Urashima-box-1, and finish with "I'll take it home just as it is."
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: compare-result
-        text: On the trial, the box is closed. On the original branch, there's smoke. Let's look at the two in turn.
+        text: "I open the trial: the box is closed. I open the original branch: smoke everywhere. One after the other, they really are different!"
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-2
-        text: Perform it and check the condition in the issue. Add the issue's number to the record, and send it. Switch to main and see that the original ending is still there, too.
+        text: Please perform it and check the condition in the issue. Add the issue's number to the record, and send it. Switch to main and see that the original ending is still there, too.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: check
-        text: Let me make sure what to record. I kept the original ending, and recorded another ending on a branch.
+        text: Quick check before I record. The original ending is as it was. The other ending is recorded on a branch.
         waitFor: advance
     - goto: more
   more:
@@ -262,15 +262,15 @@ scenes:
                     
                     4 
                   - variable: more_title
-    - Pura.say:
-        styles:
-          - pura
-        anchor: question
-        text: Can the audience change the ending by choosing a branch during the performance? Think of your answer, then go on.
-        waitFor: advance
     - Moko.say:
         styles:
           - moko
+        anchor: question
+        text: Can the audience change the ending by choosing a branch during the performance? Think of your own answer, then go on.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
         anchor: explanation
         text: The people who make it choose the branch. For the audience to choose during the performance, the script needs choices and scenes they lead to.
         waitFor: advance
@@ -278,19 +278,19 @@ scenes:
         styles:
           - pura
         anchor: recovery
-        text: If you've been editing on main, don't throw the changes away. Carry them over to a working branch. If the switch is refused, save a spare copy under another name, then ask for help.
+        text: If you have been editing on main, please do not throw the changes away. Carry them over to a working branch. If the switch is refused, save a spare copy under another name, then ask for help.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: reflection
-        text: I'll write what I could really do apart from what I worked out from the sample.
+        text: I keep what I really did apart from what I only worked out from the sample.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: caution
-        text: Save and commit the trial before you go back to the main line. When you perform it, check which branch you're on.
+        text: Please save and commit the trial before you go back to the main line. When you perform it, check which branch you are on.
         waitFor: advance
 bubbleStyles:
   pura:

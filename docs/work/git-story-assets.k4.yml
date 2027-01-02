@@ -60,19 +60,19 @@ scenes:
       styles:
       - moko
       anchor: want
-      text: 背景を替えたよ！　でもプラの画面だと浜辺が出ないって？
+      text: "背景を替えたよ！　なのに、プラの画面だと浜辺が出ないって？ なんで？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: clarify
-      text: 台本で新しい名前を呼んでも、絵そのものが届いていなければ表示できないよ。
+      text: "台本で新しい名前を呼んでも、絵そのものが届いていなければ表示できないんです。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: answer
-      text: 手元のフォルダにはあるよ。送ったかどうかはどこで見るの？
+      text: "ぼくのフォルダにはあるよ。ちゃんと送ったかどうかって、どこを見れば分かるの？"
       waitFor: advance
   - goto: feature
   feature:
@@ -106,11 +106,9 @@ scenes:
       - pura
       anchor: capability
       text:
-      - 素材の
-      - span:
-          text: 参照
-          style: keyword
-      - は、台本から使いたい絵や音を指定することだよ。
+        - "はい、順にご案内しますね。素材の"
+        - span: {text: "参照", style: keyword}
+        - "は、台本から使いたい絵や音を指定することです。"
       waitFor: advance
       figure:
         asset: figure_git_story_assets
@@ -119,25 +117,25 @@ scenes:
   - Pura.say:
       styles: [pura]
       anchor: look-closely
-      text: "stage は背景、sound は音。まず背景だけを変えて上演し、次に音も変えてもう一度聞くと、違いが分かるよ。"
+      text: "stage は背景、sound は音です。まず背景だけを変えて上演し、次に音も変えてもう一度聞いてください。違いがよく分かりますよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: feature-0
-      text: stageの名前と背景、それからsoundの名前と音を照らし合わせるんだね。
+      text: "stageの名前と背景、soundの名前と音。神経衰弱みたいに、ペアがそろってるか見ればいいんだね。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: feature-1
-      text: そう。追加したファイルがコミットに入ったかも確認しよう。
+      text: "そのとおりです。念のため、追加したファイルがコミットに入ったかも確認しましょう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: how
-      text: 作者と出典、利用条件、どう加工したかも書いておくよ。
+      text: "作者と出典、利用条件、どう加工したかも書いたよ。ここはめんどくさくても省かない。"
       waitFor: advance
   - goto: practice
   practice:
@@ -170,13 +168,13 @@ scenes:
       styles: [pura]
       anchor: diagram-pause
       point: tutorial.notes
-      text: "「解説」の動く図で、絵を指定する順番を追ってみよう。"
+      text: "「解説」の動く図で、絵を指定する順番を追ってみましょう。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: prepare
-      text: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。
+      text: "最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習してください。班の作品にはまだ何も送られません。"
       waitFor: advance
       point:
         block: preview
@@ -184,42 +182,42 @@ scenes:
       styles: [pura]
       anchor: preview-result
       point: {block: finish}
-      text: "最後の手順に注目。別の人が同じ絵と音で再生できるかも確かめよう。"
+      text: "最後の手順に注目してください。別の人が同じ絵と音で再生できるかも確かめましょう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: ready
-      text: ここからは班の実習だね。第18単元の lines に移動した。途中からなら開始版のコピーを使う。
+      text: "ここからは班の実習！ 第18単元の lines に移動したよ。途中から来た人は、開始版のコピーを使ってね。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-0
-      text: 試作ブランチで最初の場面 welcome の stage だけを Dragon Castle から Beach1 に替えよう。保存して上演すると、次の場面 ending でも浜辺のままだね。
+      text: "試作ブランチで最初の場面 welcome の stage だけを、Dragon Castle から Beach1 に替えてください。保存して上演すると、次の場面 ending でも浜辺のままです。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-1
-      text: 今度は welcome の sound を Gong から Ocean Wave に替えよう。絵だけ替えたときと比べて、音の始まりやセリフとの重なりはどう変わったかな。
+      text: "今度は welcome の sound を、Gong から Ocean Wave に替えてください。絵だけ替えたときと比べて、音の始まりやセリフとの重なりはどう変わったでしょうか。"
       waitFor: advance
   - Moko.say:
       styles: [moko]
       anchor: compare-result
-      text: "初めから浜辺だと、竜宮城から戻ったことが伝わるかな。目を閉じて音だけでも比べたいな。"
+      text: "初めから浜辺だと、竜宮城から戻ったって分かるかな？ 目を閉じて、音だけでも比べたい。寝ないよ、聞くだけ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-2
-      text: 残す変更だけを記録しよう。CREDITS.json で作者・出典・利用条件を確かめて、別コピーでも絵と音が出るか上演しよう。次の単元では元の開始版を使うよ。
+      text: "残す変更だけを記録しましょう。CREDITS.json で作者・出典・利用条件を確かめて、別コピーでも絵と音が出るか上演してください。次の単元では元の開始版を使います。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: check
-      text: 記録に残すことを確かめるね。一つの演出変更を別コピーで再現し、不要な変更を戻した。
+      text: "記録する前に確認ね。演出の変更を一つ、別コピーで再現できた。いらない変更は元に戻した。"
       waitFor: advance
   - goto: more
   more:
@@ -248,35 +246,35 @@ scenes:
           - join:
             - "\n4 "
             - variable: more_title
-  - Pura.say:
-      styles:
-      - pura
-      anchor: question
-      text: 友達の画面でだけ絵が出ないとき、何を比べる？　自分の答えを考えてから進もう。
-      waitFor: advance
   - Moko.say:
       styles:
       - moko
+      anchor: question
+      text: "友達の画面でだけ絵が出ないとき、何を比べる？　みんなも、自分の答えを考えてから進んでね。"
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
       anchor: explanation
-      text: 同じコミットか、台本の名前と作品の背景名が一致するか、対応する画像が共有先の assets にあるかを調べる。
+      text: "同じコミットか、台本の名前と作品の背景名が一致するか、対応する画像が共有先の assets にあるかを調べてください。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: recovery
-      text: 素材が欠けたら元の参照を戻すか、利用を確認した素材を登録し直して送ろう。自分の端末だけにあるファイルの場所は書かない。
+      text: "素材が欠けたら元の参照を戻すか、利用を確認した素材を登録し直して送りましょう。自分の端末だけにあるファイルの場所は書かないでください。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: reflection
-      text: 実際にできた操作と、見本で考えたことは分けて書くね。
+      text: "ほんとにできた操作と、見本で考えただけのことは、分けて書いとくね。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: caution
-      text: 別コピーで試そう。練習先で使える素材と、一般公開できる素材とで条件が違うこともあるよ。
+      text: "別コピーで試してくださいね。練習先で使える素材と、一般公開できる素材とで、条件が違うこともありますよ。"
       waitFor: advance
 bubbleStyles:
   pura:

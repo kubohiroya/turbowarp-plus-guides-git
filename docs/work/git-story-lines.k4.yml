@@ -60,19 +60,19 @@ scenes:
       styles:
       - moko
       anchor: want
-      text: 「この箱は開けないでくださいね。」って、ちょっとよそよそしいかな。
+      text: "「この箱は開けないでくださいね。」って、なんかよそよそしくない？ どの箱かも分かんないし。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: clarify
-      text: 箱の名前を入れてみる？　どこを変えたか、あとから分かるようにしよう。
+      text: "では、箱の名前を入れてみましょうか？ どこを変えたか、あとから分かるようにしておきましょうね。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: answer
-      text: うん。返事のほうはそのままにしたいな。
+      text: "うん、入れる。返事のほうは、いじらないでおきたいな。"
       waitFor: advance
   - goto: feature
   feature:
@@ -106,10 +106,8 @@ scenes:
       - pura
       anchor: capability
       text:
-      - span:
-          text: YAML
-          style: keyword
-      - は、行の先頭の空白などで、項目のまとまりを表す書き方だよ。
+        - span: {text: "YAML", style: keyword}
+        - "は、行の先頭の空白などで、項目のまとまりを表す書き方です。空白にも意味があるなんて、なんと美しい……あ、進みますね。"
       waitFor: advance
       figure:
         asset: figure_git_story_lines
@@ -118,25 +116,25 @@ scenes:
   - Pura.say:
       styles: [pura]
       anchor: look-closely
-      text: "welcome は場面の名前、Princess.say は乙姫が話す合図。まず text の右にあるせりふを探そう。行頭の空白はそのままだよ。"
+      text: "welcome は場面の名前、Princess.say は乙姫が話す合図です。まず text の右にあるせりふを探しましょう。行頭の空白は、そのままにしてください。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: feature-0
-      text: Princess.sayのtextを「この玉手箱は、開けないでね。」にしてみるね。
+      text: "Princess.sayのtextを「この玉手箱は、開けないでね。」にしてみた。空白には触ってないよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: feature-1
-      text: 次の返事と表示時間も見て。意図した一言だけが変わったかな？
+      text: "次の返事と表示時間も見てください。意図した一言だけが変わりましたか？"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: how
-      text: 保存したら差分を見て、どうして変えたかをコミットに書くよ。
+      text: "保存して、差分を見る。で、なんで変えたかをコミットに書く。ぼく、すぐ忘れるからね。"
       waitFor: advance
   - goto: practice
   practice:
@@ -169,13 +167,13 @@ scenes:
       styles: [pura]
       anchor: diagram-pause
       point: tutorial.notes
-      text: "「解説」の動く図で、台本の差分で残す部分を追ってみよう。"
+      text: "「解説」の動く図で、台本の差分で残す部分を追ってみましょう。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: prepare
-      text: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。
+      text: "最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習してください。班の作品にはまだ何も送られません。"
       waitFor: advance
       point:
         block: preview
@@ -183,42 +181,42 @@ scenes:
       styles: [pura]
       anchor: preview-result
       point: {block: finish}
-      text: "最後の手順を見て。箱の名前を足した理由を、後から読む人に一言で伝えよう。"
+      text: "最後の手順を見てください。箱の名前を足した理由を、後から読む人に一言で伝えましょう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: ready
-      text: ここからは班の実習だね。班の開始版を開いたよ。編集前に変更一覧が空か確認しよう。
+      text: "ここからは班の実習！ 班の開始版を開いたよ。編集する前に、変更一覧が空か見るね。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-0
-      text: 練習用ブランチ lines でステージの組込台本を開き、welcome の「この箱は開けないでくださいね。」を「この玉手箱は、開けないでね。」に変えよう。
+      text: "練習用ブランチ lines でステージの組込台本を開き、welcome の「この箱は開けないでくださいね。」を「この玉手箱は、開けないでね。」に変えてください。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-1
-      text: 保存して上演し、返事と結末を確かめよう。差分で台本の一言と自動更新の情報を見分けよう。画面設定は今回の記録に含めないよ。
+      text: "保存して上演し、返事と結末を確かめましょう。差分で台本の一言と自動更新の情報を見分けてください。画面設定は今回の記録に含めません。"
       waitFor: advance
   - Moko.say:
       styles: [moko]
       anchor: compare-result
-      text: "箱の名前が分かるようになったよ。次の浦島の返事まで変わっていないかな？"
+      text: "箱の名前が分かるようになった！ 次の浦島の返事まで変わっちゃってないかな？ 見とこう。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-2
-      text: 「箱の名前を初めて聞く人にも伝える」と記録して班の lines に送ろう。別コピーで同じブランチを更新し、乙姫の言葉を確認しよう。
+      text: "「箱の名前を初めて聞く人にも伝える」と記録して、班の lines に送りましょう。別コピーで同じブランチを更新し、乙姫の言葉を確認してください。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: check
-      text: 記録に残すことを確かめるね。乙姫の一言を変え、別のコピーで変更を確認した。
+      text: "記録する前に確認ね。乙姫の一言を変えた。別のコピーでも、変わってるのを見た。"
       waitFor: advance
   - goto: more
   more:
@@ -247,35 +245,35 @@ scenes:
           - join:
             - "\n4 "
             - variable: more_title
-  - Pura.say:
-      styles:
-      - pura
-      anchor: question
-      text: セリフは一つしか変えていないのに、なぜバイト数や整合性情報が変わる？　自分の答えを考えてから進もう。
-      waitFor: advance
   - Moko.say:
       styles:
       - moko
+      anchor: question
+      text: "セリフは一つしか変えていないのに、なぜバイト数や整合性情報が変わる？　みんなも、自分の答えを考えてから進んでね。"
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
       anchor: explanation
-      text: 保存時に台本の長さと内容を確かめる値も計算し直されるから。画像と音に変更がないことも確認する。
+      text: "保存時に、台本の長さと内容を確かめる値も計算し直されるからです。画像と音に変更がないことも確認してください。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: recovery
-      text: 台本のタブが見つからないときはステージを選び直そう。JSON内の整合性情報は手で直さず、変更前のコピーから編集をやり直そう。
+      text: "台本のタブが見つからないときは、ステージを選び直してください。JSON内の整合性情報は手で直さず、変更前のコピーから編集をやり直しましょう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: reflection
-      text: 実際にできた操作と、見本で考えたことは分けて書くね。
+      text: "ほんとにできた操作と、見本で考えただけのことは、分けて書いとくね。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: caution
-      text: 受け取った人は、手元を更新してから開き直してね。古い画面を見たまま判断しないようにしよう。
+      text: "受け取った人は、手元を更新してから開き直してください。古い画面を見たまま判断しないでくださいね。"
       waitFor: advance
 bubbleStyles:
   pura:

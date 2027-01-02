@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "背景を替えたよ！　でもプラの画面だと浜辺が出ないって？",
+          "text": "背景を替えたよ！　なのに、プラの画面だと浜辺が出ないって？ なんで？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "台本で新しい名前を呼んでも、絵そのものが届いていなければ表示できないよ。",
+          "text": "台本で新しい名前を呼んでも、絵そのものが届いていなければ表示できないんです。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "手元のフォルダにはあるよ。送ったかどうかはどこで見るの？",
+          "text": "ぼくのフォルダにはあるよ。ちゃんと送ったかどうかって、どこを見れば分かるの？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,7 +80,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "素材の参照は、台本から使いたい絵や音を指定することだよ。",
+          "text": "はい、順にご案内しますね。素材の参照は、台本から使いたい絵や音を指定することです。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -95,7 +95,7 @@
         {
           "id": "look-closely",
           "actor": "pura",
-          "text": "stage は背景、sound は音。まず背景だけを変えて上演し、次に音も変えてもう一度聞くと、違いが分かるよ。",
+          "text": "stage は背景、sound は音です。まず背景だけを変えて上演し、次に音も変えてもう一度聞いてください。違いがよく分かりますよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -110,7 +110,7 @@
         {
           "id": "feature-0",
           "actor": "moko",
-          "text": "stageの名前と背景、それからsoundの名前と音を照らし合わせるんだね。",
+          "text": "stageの名前と背景、soundの名前と音。神経衰弱みたいに、ペアがそろってるか見ればいいんだね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -125,7 +125,7 @@
         {
           "id": "feature-1",
           "actor": "pura",
-          "text": "そう。追加したファイルがコミットに入ったかも確認しよう。",
+          "text": "そのとおりです。念のため、追加したファイルがコミットに入ったかも確認しましょう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -140,7 +140,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "作者と出典、利用条件、どう加工したかも書いておくよ。",
+          "text": "作者と出典、利用条件、どう加工したかも書いたよ。ここはめんどくさくても省かない。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -161,7 +161,7 @@
         {
           "id": "diagram-pause",
           "actor": "pura",
-          "text": "「解説」の動く図で、絵を指定する順番を追ってみよう。",
+          "text": "「解説」の動く図で、絵を指定する順番を追ってみましょう。",
           "point": "tutorial.notes",
           "placement": {
             "pura": {
@@ -177,7 +177,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。",
+          "text": "最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習してください。班の作品にはまだ何も送られません。",
           "point": {
             "block": "preview"
           },
@@ -205,7 +205,7 @@
         {
           "id": "preview-result",
           "actor": "pura",
-          "text": "最後の手順に注目。別の人が同じ絵と音で再生できるかも確かめよう。",
+          "text": "最後の手順に注目してください。別の人が同じ絵と音で再生できるかも確かめましょう。",
           "point": {
             "block": "finish"
           },
@@ -223,7 +223,7 @@
         {
           "id": "ready",
           "actor": "moko",
-          "text": "ここからは班の実習だね。第18単元の lines に移動した。途中からなら開始版のコピーを使う。",
+          "text": "ここからは班の実習！ 第18単元の lines に移動したよ。途中から来た人は、開始版のコピーを使ってね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -238,7 +238,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "試作ブランチで最初の場面 welcome の stage だけを Dragon Castle から Beach1 に替えよう。保存して上演すると、次の場面 ending でも浜辺のままだね。",
+          "text": "試作ブランチで最初の場面 welcome の stage だけを、Dragon Castle から Beach1 に替えてください。保存して上演すると、次の場面 ending でも浜辺のままです。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -253,7 +253,7 @@
         {
           "id": "practice-1",
           "actor": "pura",
-          "text": "今度は welcome の sound を Gong から Ocean Wave に替えよう。絵だけ替えたときと比べて、音の始まりやセリフとの重なりはどう変わったかな。",
+          "text": "今度は welcome の sound を、Gong から Ocean Wave に替えてください。絵だけ替えたときと比べて、音の始まりやセリフとの重なりはどう変わったでしょうか。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -268,7 +268,7 @@
         {
           "id": "compare-result",
           "actor": "moko",
-          "text": "初めから浜辺だと、竜宮城から戻ったことが伝わるかな。目を閉じて音だけでも比べたいな。",
+          "text": "初めから浜辺だと、竜宮城から戻ったって分かるかな？ 目を閉じて、音だけでも比べたい。寝ないよ、聞くだけ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -283,7 +283,7 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "残す変更だけを記録しよう。CREDITS.json で作者・出典・利用条件を確かめて、別コピーでも絵と音が出るか上演しよう。次の単元では元の開始版を使うよ。",
+          "text": "残す変更だけを記録しましょう。CREDITS.json で作者・出典・利用条件を確かめて、別コピーでも絵と音が出るか上演してください。次の単元では元の開始版を使います。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -298,7 +298,7 @@
         {
           "id": "check",
           "actor": "moko",
-          "text": "記録に残すことを確かめるね。一つの演出変更を別コピーで再現し、不要な変更を戻した。",
+          "text": "記録する前に確認ね。演出の変更を一つ、別コピーで再現できた。いらない変更は元に戻した。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -318,8 +318,8 @@
       "steps": [
         {
           "id": "question",
-          "actor": "pura",
-          "text": "友達の画面でだけ絵が出ないとき、何を比べる？　自分の答えを考えてから進もう。",
+          "actor": "moko",
+          "text": "友達の画面でだけ絵が出ないとき、何を比べる？　みんなも、自分の答えを考えてから進んでね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -333,8 +333,8 @@
         },
         {
           "id": "explanation",
-          "actor": "moko",
-          "text": "同じコミットか、台本の名前と作品の背景名が一致するか、対応する画像が共有先の assets にあるかを調べる。",
+          "actor": "pura",
+          "text": "同じコミットか、台本の名前と作品の背景名が一致するか、対応する画像が共有先の assets にあるかを調べてください。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -349,7 +349,7 @@
         {
           "id": "recovery",
           "actor": "pura",
-          "text": "素材が欠けたら元の参照を戻すか、利用を確認した素材を登録し直して送ろう。自分の端末だけにあるファイルの場所は書かない。",
+          "text": "素材が欠けたら元の参照を戻すか、利用を確認した素材を登録し直して送りましょう。自分の端末だけにあるファイルの場所は書かないでください。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -364,7 +364,7 @@
         {
           "id": "reflection",
           "actor": "moko",
-          "text": "実際にできた操作と、見本で考えたことは分けて書くね。",
+          "text": "ほんとにできた操作と、見本で考えただけのことは、分けて書いとくね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -379,7 +379,7 @@
         {
           "id": "caution",
           "actor": "pura",
-          "text": "別コピーで試そう。練習先で使える素材と、一般公開できる素材とで条件が違うこともあるよ。",
+          "text": "別コピーで試してくださいね。練習先で使える素材と、一般公開できる素材とで、条件が違うこともありますよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",

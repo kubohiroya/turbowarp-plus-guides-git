@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "星の間隔をいつ50にしたのか忘れちゃった。記録はたくさんあるけど、どうやって探すの？",
+          "text": "星の間隔、いつ50にしたんだっけ？ 記録がいっぱいあって、探すのめんどくさい。どうやって見つけるの？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "Gitの履歴を開いて、それぞれのコミットの説明や差分を調べよう。",
+          "text": "お任せください。Gitの履歴を開いて、それぞれのコミットの説明や差分を調べましょう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "記録を調べるだけなら、今の作品を変更しなくてもいいんだよね？",
+          "text": "調べるだけなら、今の作品は変えなくていいんだよね？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,7 +80,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "そう。履歴には一つひとつのコミットが並び、誰が何を記録したかを調べられるよ。",
+          "text": "はい、変えなくて大丈夫です。履歴には一つひとつのコミットが並び、誰が何を記録したかを調べられます。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -95,7 +95,7 @@
         {
           "id": "feature-0",
           "actor": "pura",
-          "text": "コミットには作者、メッセージ、コミットIDという版を区別する目印がある。IDは同じタイトルのコミットでも識別できるよ。",
+          "text": "コミットには作者、メッセージ、コミットIDという版を区別する目印があります。IDは同じタイトルのコミットでも識別できます。実は内容や親から計算した値で……あ、親の話は後ほど。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -110,7 +110,7 @@
         {
           "id": "feature-1",
           "actor": "moko",
-          "text": "メッセージが「直した」だけだったら、何を直したか分からないな。ぼくの『直した』だけのコミット、たぶん十個はある。",
+          "text": "メッセージが「直した」だけだと、何を直したか分かんないね。ぼくの『直した』だけのコミット、たぶん十個はある。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -125,7 +125,7 @@
         {
           "id": "feature-2",
           "actor": "pura",
-          "text": "親コミットとの差分を読もう。親はその記録の元になった直前のコミットだよ。",
+          "text": "そんなときは、親コミットとの差分を読みましょう。親は、その記録の元になった直前のコミットです。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -140,7 +140,7 @@
         {
           "id": "parent-question",
           "actor": "moko",
-          "text": "AからB、BからCへつながっているから、Cの親がBなんだね。",
+          "text": "AからB、BからCってつながってる。ってことは、Cの親はB？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -155,7 +155,7 @@
         {
           "id": "parent-answer",
           "actor": "pura",
-          "text": "そうだね。Cそのものは6個・50の状態、BとCとの差分は間隔60から50への変更だよ。",
+          "text": "そのとおりです。Cそのものは6個・50の状態を表します。BとCとの差分は、間隔60から50への変更です。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -170,7 +170,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "説明、差分、実行結果を合わせれば、いつ何が変わったか説明できるね。",
+          "text": "説明と差分を読んで、動かした結果も見る。そしたら、いつ何を変えたか言えるね。犯人は過去のぼく！",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -191,7 +191,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "第4単元で作ったCまでの履歴を、余計な作業のない練習コピーで開こう。途中からなら練習ZIPの06-historyを使う。A=5個・60、B=6個・60、C=6個・50だよ。",
+          "text": "第4単元で作ったCまでの履歴を、余計な作業のない練習コピーで開きましょう。途中からなら練習ZIPの06-historyを使ってください。A=5個・60、B=6個・60、C=6個・50です。",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -220,7 +220,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "Git履歴を開き、A・B・Cの順序を見よう。最新版はCだね。",
+          "text": "Git履歴を開き、A・B・Cの順序を見てください。最新版はCです。",
           "point": "drawer.gitHistory",
           "placement": {
             "pura": {
@@ -236,7 +236,7 @@
         {
           "id": "read-up",
           "actor": "moko",
-          "text": "一覧で一番上がCなら、下からA、B、Cと読めば時間の順になるんだね。",
+          "text": "一番上がCだ。じゃあ、下からA、B、Cって読めば時間の順か。下から食べるパフェみたい。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -251,7 +251,7 @@
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "BとCを選び、それぞれのID・メッセージ・作者を読む。",
+          "text": "BとCを選んで、それぞれのIDとメッセージと作者を読むね。",
           "placement": {
             "pura": {
               "target": "editor.fileMenu",
@@ -266,7 +266,7 @@
         {
           "id": "read-count",
           "actor": "pura",
-          "text": "まず左の個数だけ比べよう。Aで5、Bで6だよ。",
+          "text": "まず、左の個数だけを比べましょう。Aで5、Bで6ですね。",
           "point": {
             "block": "call",
             "input": "count"
@@ -285,7 +285,7 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "BはAとの差分、CはBとの差分を調べる。どちらが個数の変更で、どちらが間隔の変更かな？",
+          "text": "BはAとの差分、CはBとの差分を調べてください。どちらが個数の変更で、どちらが間隔の変更でしょうか？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -300,7 +300,7 @@
         {
           "id": "read-gap",
           "actor": "moko",
-          "text": "次は右の間隔だね。Bで60、Cで50。星が少し近づくはずだよ。",
+          "text": "次は右の間隔。Bで60、Cで50だから、星がちょっと近づくはず。",
           "point": {
             "block": "call",
             "input": "gap"
@@ -319,7 +319,7 @@
         {
           "id": "practice-3",
           "actor": "moko",
-          "text": "「この版を開く」でBとCを別プレイヤー（編集せずに動かして見る画面）に開き、Gキーのコードを実行して6個・60と6個・50を比べよう。",
+          "text": "「この版を開く」で、BとCを別プレイヤー（編集せずに動かして見る画面）に開いたよ。Gキーのコードを実行したら、6個・60と6個・50。見比べると、ほんとに近い！",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -334,7 +334,7 @@
         {
           "id": "practice-4",
           "actor": "pura",
-          "text": "プレイヤーを閉じたら、元の作品はCのままで、履歴の最新のコミットも変わっていないか確かめる。",
+          "text": "プレイヤーを閉じましょう。念のため、元の作品がCのままで、履歴の最新のコミットも変わっていないか確かめてください。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -355,7 +355,7 @@
         {
           "id": "question",
           "actor": "pura",
-          "text": "間隔を変えたのはA、B、Cのどれ？根拠を二つ示して。\n答えを考えてから次へ進もう。",
+          "text": "間隔を変えたのはA、B、Cのどれでしょうか？ 根拠を二つ示してください。\n答えを考えてから、次へ進んでくださいね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -370,7 +370,7 @@
         {
           "id": "explanation",
           "actor": "pura",
-          "text": "C。親Bからの差分で60→50を確認でき、Cを実行した結果も50になる。",
+          "text": "答えはCです。親Bからの差分で60→50を確認でき、Cを実行した結果も50になります。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -385,7 +385,7 @@
         {
           "id": "caution-0",
           "actor": "pura",
-          "text": "昔の版を見るだけなら記録を増やさない。復元とは昔の内容を新しいコミットとして記録する操作で、次の単元で試すよ。",
+          "text": "昔の版を見るだけなら、記録は増えません。復元とは、昔の内容を新しいコミットとして記録する操作です。次の単元で試しましょう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -400,7 +400,7 @@
         {
           "id": "caution-1",
           "actor": "moko",
-          "text": "外部Gitなら git log --oneline --graph --all と git show で同じ履歴を調べられるよ。",
+          "text": "外部Gitでも、同じ履歴を調べられるんだね。git log --oneline --graph --all と git show か。長いけど、コピペすればいいや。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -415,7 +415,7 @@
         {
           "id": "takeaway",
           "actor": "moko",
-          "text": "BとCを比較したけど、今の作品と履歴は変えなかったよ。できなければ実技は未実施と記録するね。",
+          "text": "BとCを見比べたけど、今の作品も履歴も変わってない。見るだけなら安心だね。実技ができなかったら、未実施って記録するよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",

@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "Wait, Urashima said \"I promise\", and then opened the box on the beach!",
+          "text": "Wait, Urashima said \"I promise\", right? And then opened the box on the beach!",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "So that's what you want to change. First, do you remember which pictures and sounds led up to this ending?",
+          "text": "So that is what you want to change. First, do you remember which pictures and sounds led up to this ending?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "I remember the sound of the sea. But when did it start?",
+          "text": "I remember the sound of the sea. But when did it start? I was thinking about fish.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,7 +80,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "The script says, scene by scene, the order of the pictures, the lines and the names of the sounds.",
+          "text": "That is all right, because it is written down. The script says, scene by scene, the order of the pictures, the lines and the names of the sounds.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -95,7 +95,7 @@
         {
           "id": "look-closely",
           "actor": "pura",
-          "text": "Performing means running the project and watching it. Write down one thing you hear about the promise at Dragon Castle, then one picture you see on the beach.",
+          "text": "Performing means running the project and watching it. Please write down one thing you hear about the promise at Dragon Castle, then one picture you see on the beach.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -110,7 +110,7 @@
         {
           "id": "feature-0",
           "actor": "moko",
-          "text": "In the first scene, welcome, a gong sounds. When it moves to the last scene, ending, there's the sound of waves on the beach.",
+          "text": "In the first scene, welcome, the gong goes GONG. When it moves to the last scene, ending, there's the sound of waves on the beach.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -125,7 +125,7 @@
         {
           "id": "feature-1",
           "actor": "pura",
-          "text": "Yes. The pictures and sounds we use are called assets. Look for each one as a pair: the name in the script, and the real thing.",
+          "text": "Well heard. The pictures and sounds we use are called assets. Let us look for each one as a pair: the name in the script, and the real thing.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -140,7 +140,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "Then I'll write down what the Princess says and how Urashima answers, and compare them later.",
+          "text": "I'll write down what the Princess says and how Urashima answers, too. For comparing later.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -155,7 +155,7 @@
         {
           "id": "simulator-0",
           "actor": "pura",
-          "text": "Even before your group gets together, you can compare performances on your own with \"Practice ↗\". See what Urashima does with the box in the starting version and in the sample. You can also compare the two endings under \"Practice\" in \"Explanation\".",
+          "text": "Even before your group gets together, you can compare performances on your own with \"Practice ↗\". Please see what Urashima does with the box in the starting version and in the sample. You can also compare the two endings under \"Practice\" in \"Explanation\".",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -170,7 +170,7 @@
         {
           "id": "simulator-1",
           "actor": "moko",
-          "text": "In the starting version, smoke came out! In the sample, the box stays closed. So the pictures differ, too, not only the lines.",
+          "text": "In the starting version, smoke came out! In the sample, the box stays closed. So it's not only the lines. The pictures differ, too.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -185,7 +185,7 @@
         {
           "id": "simulator-2",
           "actor": "pura",
-          "text": "If you're the one who makes it, which line and which picture would you change? If you're the one who checks it, find the scene that shows the promise was kept.",
+          "text": "If you are the one who makes it, which line and which picture would you change? If you are the one who checks it, please find the scene that shows the promise was kept.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -200,7 +200,7 @@
         {
           "id": "simulator-3",
           "actor": "moko",
-          "text": "Once I've tried both roles, will our group's project have this ending, too?",
+          "text": "If I try both roles, does our group's project get this ending, too? That'd save some work.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -215,7 +215,7 @@
         {
           "id": "simulator-4",
           "actor": "pura",
-          "text": "The practice alone doesn't change your group's script or pictures. For real, edit your group's project, record it with Git and share it. Only when your friends perform it do you find out whether your idea came across.",
+          "text": "The practice alone does not change your group's script or pictures. For real, please edit your group's project, record it with Git and share it. Only when your friends perform it do you find out whether your idea came across.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -230,7 +230,7 @@
         {
           "id": "simulator-5",
           "actor": "moko",
-          "text": "So first I decide on my own where to look, and then I check it with everyone in the group.",
+          "text": "I figured. So first I decide on my own where to look, and then I check it with everyone in the group.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -251,7 +251,7 @@
         {
           "id": "diagram-pause",
           "actor": "pura",
-          "text": "In the moving picture in \"Explanation\", follow which scenes to record.",
+          "text": "In the moving picture in \"Explanation\", let us follow which scenes to record.",
           "point": "tutorial.notes",
           "placement": {
             "pura": {
@@ -267,7 +267,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "First, click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.",
+          "text": "First, please click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.",
           "point": {
             "block": "preview"
           },
@@ -295,7 +295,7 @@
         {
           "id": "preview-result",
           "actor": "pura",
-          "text": "Look at the last one, \"Record version and result\". Write the name of the version together with the picture you saw, and you won't mix it up with the sample.",
+          "text": "Please look at the last one, \"Record version and result\". If you write the name of the version together with the picture you saw, you will not mix it up with the sample.",
           "point": {
             "block": "finish"
           },
@@ -313,7 +313,7 @@
         {
           "id": "ready",
           "actor": "moko",
-          "text": "Now it's time to practice with the group. We can open the starting version and the finished sample separately.",
+          "text": "Group practice time! We can open the starting version and the finished sample separately.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -328,7 +328,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "Perform the starting version of \"The Promise of the Tamatebako\", and write what the Princess asked for at Dragon Castle.",
+          "text": "Please perform the starting version of \"The Promise of the Tamatebako\", and write what the Princess asked for at Dragon Castle.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -343,7 +343,7 @@
         {
           "id": "practice-1",
           "actor": "pura",
-          "text": "Record the last thing Urashima says on the beach, and the picture of what Urashima is holding. Stop the finished sample at the same place.",
+          "text": "Please record the last thing Urashima says on the beach, and the picture of what Urashima is holding. Stop the finished sample at the same place.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -358,7 +358,7 @@
         {
           "id": "compare-result",
           "actor": "moko",
-          "text": "The last picture alone almost tells you how the story ends. Which line in the script decides the picture?",
+          "text": "The last picture alone almost gives away the ending. Which line in the script decides the picture?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -373,7 +373,7 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "Compare ending in the two scripts, and point to the line that decided the picture and the line that decided the words.",
+          "text": "Let us compare ending in the two scripts, and point to the line that decided the picture and the line that decided the words.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -388,7 +388,7 @@
         {
           "id": "check",
           "actor": "moko",
-          "text": "Let me make sure what to record. I can explain how the two endings differ, and one place I want to change.",
+          "text": "Quick check before I record. I can say how the two endings differ, and one place I want to change.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -408,8 +408,8 @@
       "steps": [
         {
           "id": "question",
-          "actor": "pura",
-          "text": "If you change only the last line to \"I'll take it home just as it is.\", what looks wrong? Think of your answer, then go on.",
+          "actor": "moko",
+          "text": "If you change only the last line to \"I'll take it home just as it is.\", what looks wrong? Think of your own answer, then go on.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -423,7 +423,7 @@
         },
         {
           "id": "explanation",
-          "actor": "moko",
+          "actor": "pura",
           "text": "In the picture, the box is opened and smoke comes out. Change skin in the last Urashima.show to Urashima-box-1, too, and Urashima keeps holding the closed box.",
           "placement": {
             "pura": {
@@ -439,7 +439,7 @@
         {
           "id": "recovery",
           "actor": "pura",
-          "text": "If the story doesn't start, check the name of the project. The official SB3 for the menu and the starting version for practice are different files.",
+          "text": "If the story does not start, please check the name of the project. The official SB3 for the menu and the starting version for practice are different files.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -454,7 +454,7 @@
         {
           "id": "reflection",
           "actor": "moko",
-          "text": "I'll write what I could really do apart from what I worked out from the sample.",
+          "text": "I keep what I really did apart from what I only worked out from the sample.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -469,7 +469,7 @@
         {
           "id": "caution",
           "actor": "pura",
-          "text": "If the script is short and you can't find the lines, check that you haven't mixed up the official one for the menu with the one for remaking.",
+          "text": "If the script is short and you cannot find the lines, please check that you have not mixed up the official one for the menu with the one for remaking.",
           "placement": {
             "pura": {
               "target": "code.workspace",

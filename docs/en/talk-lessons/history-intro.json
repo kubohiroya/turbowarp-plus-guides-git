@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "I made the history of A, B and C myself. I want to run yesterday's project with 5 stars and get that content back! It would be easy if I had a time machine.",
+          "text": "I made the history of A, B and C all by myself. I want to run yesterday's project with 5 stars and get that content back! A time machine would do it in one go.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "We looked through the history in Unit 5. Now let's run an earlier version, then restore its content as a new record.",
+          "text": "We looked through the history in Unit 5. Now let us run an earlier version, and then restore its content as a new record.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,7 +80,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "The history has A, B and C. The project is now at C, with 6 stars and a gap of 50. First, let's look at the old A on another screen.",
+          "text": "The history has A, B and C. The project is now at C, with 6 stars and a gap of 50. First, let us look at the old A on another screen.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -95,7 +95,7 @@
         {
           "id": "feature-0",
           "actor": "pura",
-          "text": "Opening an earlier version doesn't change C, the current commit. Restoring adds R, a new commit.",
+          "text": "Opening an earlier version does not change C, the current commit. Restoring adds R, a new commit.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -110,7 +110,7 @@
         {
           "id": "feature-1",
           "actor": "moko",
-          "text": "A has 5 stars and C has 6. If I open A, does C change to 5, too?",
+          "text": "A has 5 stars and C has 6. If I open A, does C turn into 5, too?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -125,7 +125,7 @@
         {
           "id": "feature-2",
           "actor": "pura",
-          "text": "\"Open This Version\" only opens it on another screen, a player, so you can run it and look. Your current project doesn't change.",
+          "text": "Please do not worry. \"Open This Version\" only opens it on another screen, a player, so that you can run it and look. Your current project does not change.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -155,7 +155,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "I want to try it myself and check whether it matches what I expect!",
+          "text": "Will it really go the way I expect? I have to try it myself!",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -176,7 +176,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "Look at the numbers under the G key. What's different from the version before? You start from a practice history with A = 5 stars, gap 60, B = 6 stars, gap 60 and C = 6 stars, gap 50. Always copy the project, and keep the conversation apart from what you really do.",
+          "text": "Please look at the numbers under the G key. What is different from the version before? You start from a practice history with A = 5 stars, gap 60, B = 6 stars, gap 60 and C = 6 stars, gap 50. Always copy the project, and keep the conversation apart from what you really do.",
           "point": {
             "block": "key"
           },
@@ -208,7 +208,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "Use the practice history of A, B and C that you made. If you start partway, unzip a fresh 06-history from the practice ZIP and open it. Make sure there are no extra edits left.",
+          "text": "Please use the practice history of A, B and C that you made. If you start partway, unzip a fresh 06-history from the practice ZIP and open it. Please also make sure there are no extra edits left.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -223,7 +223,7 @@
         {
           "id": "look-only",
           "actor": "pura",
-          "text": "First, open \"Git history\". If I only want to look inside A, the history doesn't need to grow.",
+          "text": "First, please open \"Git history\". By the way, if you only want to look inside A, the history does not need to grow.",
           "point": "drawer.gitHistory",
           "placement": {
             "pura": {
@@ -239,7 +239,7 @@
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "Choose \"Open This Version\" for A, and check with the G key that there are 5 stars with a gap of 60. After I stop and close it, the original C still has 6 stars and a gap of 50.",
+          "text": "I choose \"Open This Version\" for A and hit the G key. 5 stars with a gap of 60! I stop and close it, and the original C still has 6 stars and a gap of 50. It really didn't change.",
           "placement": {
             "pura": {
               "target": "editor.fileMenu",
@@ -254,7 +254,7 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "In the practice copy, open \"Restore This Version…\" for A. Read what will be added, changed and deleted, check that you won't lose your current work, and cancel once.",
+          "text": "In the practice copy, please open \"Restore This Version…\" for A. Read what will be added, changed and deleted, check that you will not lose your current work, and cancel once.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -269,7 +269,7 @@
         {
           "id": "predict-restore",
           "actor": "moko",
-          "text": "Now I want to go on working with the count from A. When the number on the left goes back to 5, what will happen to C?",
+          "text": "Now I want to carry on with the count from A. When the number on the left goes back to 5, what happens to C?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -284,7 +284,7 @@
         {
           "id": "practice-3",
           "actor": "moko",
-          "text": "If there's no problem, open it again and choose \"Restore and Record\". Then reload the project and see if it's back to 5.",
+          "text": "No work I'd miss. No problem there, so I open it again and choose \"Restore and Record\". I reload the project, and... it's back to 5!",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -299,7 +299,7 @@
         {
           "id": "inspect-restored",
           "actor": "pura",
-          "text": "Compare the result of running it with this 5. The content is the same as A, but the record gets a new marker.",
+          "text": "Please compare the result of running it with this 5. The content is the same as A, but the record gets a new marker.",
           "point": {
             "block": "call",
             "input": "count"
@@ -318,7 +318,7 @@
         {
           "id": "practice-4",
           "actor": "pura",
-          "text": "Check that the history is now A→B→C→R, and that you can still open C. You can restore in the normal way of starting the editor.",
+          "text": "Please check that the history is now A→B→C→R, and that you can still open C. By the way, you can restore in the normal way of starting the editor.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -339,7 +339,7 @@
         {
           "id": "question",
           "actor": "pura",
-          "text": "How do the current project and the history differ between only looking at A and restoring it?\nThink of your answer, then go on.",
+          "text": "How do the current project and the history differ between only looking at A and restoring it?\nPlease think of your answer, then go on.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -354,7 +354,7 @@
         {
           "id": "explanation",
           "actor": "pura",
-          "text": "If you only look, it stays at C. If you restore, a new R is made, and A, B and C don't disappear. Nothing is sent to the remote by itself, either.",
+          "text": "If you only look, it stays at C. If you restore, a new R is made, and A, B and C do not disappear. Nothing is sent to the remote by itself, either.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -369,7 +369,7 @@
         {
           "id": "caution-0",
           "actor": "pura",
-          "text": "You need to confirm a real restore yourself. If your environment doesn't support it, read the diagrams and record the practical part as not done. The Git history is on the same device as your project, so if the device breaks, you lose both. It doesn't replace a backup.",
+          "text": "You need to confirm a real restore yourself. If your environment does not support it, please read the diagrams and record the practical part as not done. The Git history is on the same device as your project, so if the device breaks, you lose both. It does not replace a backup.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -384,7 +384,7 @@
         {
           "id": "caution-1",
           "actor": "moko",
-          "text": "Look at C from R, and explain which version you're working on now. Next, let's learn how to go back safely, including when you have unsaved work.",
+          "text": "I looked at C from R. I'm working on R, and I'm only looking at C. But what if I have unsaved work? Next is how to go back safely, right?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -399,7 +399,7 @@
         {
           "id": "takeaway",
           "actor": "moko",
-          "text": "What to check at the end: after C, there's a new commit R with 5 stars and a gap of 60. A, B and C are still there.\nI'll record the parts I couldn't do as not done.",
+          "text": "Final check! After C, there's a new commit R with 5 stars and a gap of 60. A, B and C are still there.\nAnything I couldn't do, I write down as not done.",
           "placement": {
             "pura": {
               "target": "code.workspace",

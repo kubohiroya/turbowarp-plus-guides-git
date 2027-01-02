@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "I looked at the diff. \"I'll take it home just as it is.\" I like it!",
+          "text": "I looked at your diff, Pura. \"I'll take it home just as it is.\" I like it!",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "Thanks. Did you perform the new one?",
+          "text": "Thank you very much. By the way, did you perform the new one?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "Oh, the lid of the box is open!",
+          "text": "Doing it now. ...Oh, the lid of the box is open!",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,7 +80,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "When you review a PR, open the version on the side that proposes it, and check the movement and the words together.",
+          "text": "You found it because you ran it. When you review a PR, please open the version on the side that proposes it, and check the movement and the words together.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -95,7 +95,7 @@
         {
           "id": "feature-0",
           "actor": "moko",
-          "text": "\"On the beach, the box opens just before Urashima talks about taking it home.\" Is that clear?",
+          "text": "\"On the beach, the box opens just before Urashima talks about taking it home.\" Does that make sense?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -110,7 +110,7 @@
         {
           "id": "feature-1",
           "actor": "pura",
-          "text": "Yes. If you also tell me what you expected, I know which picture to change it to.",
+          "text": "Yes, that is very clear. If you also tell me what you expected, I know which picture to change it to.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -125,7 +125,7 @@
         {
           "id": "look-closely",
           "actor": "pura",
-          "text": "You hear \"take it home\", but what if the box is open in the picture? The reviewer watches until after the last line.",
+          "text": "You hear \"take it home\", but what if the box is open in the picture? The reviewer should please watch until after the last line.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -140,7 +140,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "I'll add, \"Please show Urashima holding the closed box, and watch it again to the end.\"",
+          "text": "Then I'll add, \"Please show Urashima holding the closed box, and watch it again to the end.\"",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -161,7 +161,7 @@
         {
           "id": "diagram-pause",
           "actor": "pura",
-          "text": "In the moving picture in \"Explanation\", follow the proposal until it reaches the other person.",
+          "text": "In the moving picture in \"Explanation\", let us follow the proposal until it reaches the other person.",
           "point": "tutorial.notes",
           "placement": {
             "pura": {
@@ -177,7 +177,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "First, click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.",
+          "text": "First, please click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.",
           "point": {
             "block": "preview"
           },
@@ -205,7 +205,7 @@
         {
           "id": "preview-result",
           "actor": "pura",
-          "text": "Look at the steps for the person who receives it. When you hear that it's fixed, get the new version again.",
+          "text": "Please look at the steps for the person who receives it. When you hear that it is fixed, get the new version again.",
           "point": {
             "block": "finish"
           },
@@ -223,7 +223,7 @@
         {
           "id": "ready",
           "actor": "moko",
-          "text": "Now it's time to practice with the group. We've shared ending-keep. If you're joining here, get the group's proposed version and the original version ready.",
+          "text": "Group practice time! We've shared ending-keep. If you're joining here, get the group's proposed version and the original version ready.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -238,7 +238,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "Open a PR from ending-keep into main. Write the issue's number, the scene you want people to look at, and the steps to play it.",
+          "text": "Please open a PR from ending-keep into main. Write the issue's number, the scene you want people to look at, and the steps to play it.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -253,7 +253,7 @@
         {
           "id": "practice-1",
           "actor": "pura",
-          "text": "The reviewer compares Files changed with a performance of the proposed version. Check the last costume, the last line and the Dragon Castle scene.",
+          "text": "The reviewer should please compare Files changed with a performance of the proposed version. Check the last costume, the last line and the Dragon Castle scene.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -268,7 +268,7 @@
         {
           "id": "compare-result",
           "actor": "moko",
-          "text": "The last line is right. I can say, \"The box is still open, so please change it to the closed costume.\"",
+          "text": "The last line is right. But the box is still open. I can write, \"Please change it to the closed costume.\"",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -283,7 +283,7 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "The author sends the fix to the same branch, and the reviewer performs it again from the new commit. Write down the ID before the merge, for Unit 23.",
+          "text": "The author should please send the fix to the same branch, and the reviewer performs it again from the new commit. Write down the ID before the merge, for Unit 23.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -298,7 +298,7 @@
         {
           "id": "check",
           "actor": "moko",
-          "text": "Let me make sure what to record. We have the proposal, comments based on the performance, the fix and the second check.",
+          "text": "Quick check before I record. The proposal, what we thought of the performance, the fix and the second check. We have records of them all!",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -318,8 +318,8 @@
       "steps": [
         {
           "id": "question",
-          "actor": "pura",
-          "text": "What could you add to \"It was good!\" so that it helps with the next edit? Think of your answer, then go on.",
+          "actor": "moko",
+          "text": "What could you add to \"It was good!\" so that it helps with the next edit? Think of your own answer, then go on.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -333,8 +333,8 @@
         },
         {
           "id": "explanation",
-          "actor": "moko",
-          "text": "Say where you looked and what could be better: \"No smoke came out on the beach. I could read the last line, but the hesitating line before it was too short.\"",
+          "actor": "pura",
+          "text": "Please say where you looked and what could be better, for example: \"No smoke came out on the beach. I could read the last line, but the hesitating line before it was too short.\"",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -349,7 +349,7 @@
         {
           "id": "recovery",
           "actor": "pura",
-          "text": "If the diff is empty, check which way you're comparing and which commits you've sent. Never write over the copy the other person is working on.",
+          "text": "If the diff is empty, please check which way you are comparing and which commits you have sent. Please never write over the copy the other person is working on.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -364,7 +364,7 @@
         {
           "id": "reflection",
           "actor": "moko",
-          "text": "I'll write what I could really do apart from what I worked out from the sample.",
+          "text": "I keep what I really did apart from what I only worked out from the sample.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -379,7 +379,7 @@
         {
           "id": "caution",
           "actor": "pura",
-          "text": "Add fixes to the same branch as the proposal. When the ID of the proposed version changes, get it again and check it.",
+          "text": "Please add fixes to the same branch as the proposal. When the ID of the proposed version changes, get it again and check it.",
           "placement": {
             "pura": {
               "target": "code.workspace",

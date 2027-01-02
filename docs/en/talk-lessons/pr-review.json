@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "I've sent my change, so it can go into main now, right?",
+          "text": "I've sent my change. It can go into main now, right? It's snack time.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "When we make things together, it's safer to propose a change and have a friend look at it before it goes into main. That's called a review.",
+          "text": "Just one more step before the snack. When we make things together, it is safer to propose a change and have a friend look at it before it goes into main. That is called a review.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "How do I make that proposal on GitHub?",
+          "text": "So how do I make a proposal on GitHub?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,7 +80,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "You use a pull request, or PR for short. It's a proposal asking others to take in your change.",
+          "text": "You use a pull request, or PR for short. It is a proposal asking others to take in your change.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -110,7 +110,7 @@
         {
           "id": "feature-1",
           "actor": "moko",
-          "text": "If only one line changed, can we skip the review?",
+          "text": "I only changed one line. Do we still need a review?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -125,7 +125,7 @@
         {
           "id": "feature-2",
           "actor": "pura",
-          "text": "Read the purpose of the change and the diff, and really run it to check. A review isn't just about agreeing.",
+          "text": "Yes, please, even for one line. Read the purpose of the change and the diff, and really run it to check. A review is not just about agreeing.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -140,7 +140,7 @@
         {
           "id": "review-example",
           "actor": "moko",
-          "text": "\"I checked that there are 6 stars, but did you try playing with a gap of 50?\" is more useful than \"Looks good!\" Now I want to rewrite every \"Looks good!\" I've ever written.",
+          "text": "So \"I checked that there are 6 stars, but did you try playing with a gap of 50?\" is more useful than \"Looks good!\" Now I want to rewrite every \"Looks good!\" I've ever written.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -155,7 +155,7 @@
         {
           "id": "review-ai",
           "actor": "pura",
-          "text": "That's right. Even when AI made the change, it's important to say what you checked and what you aren't sure about.",
+          "text": "That feeling is a fine start. Even when AI made the change, it is important to say what you checked and what you are not sure about.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -170,7 +170,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "Let's take turns as the author and the person who reviews (the reviewer), and practice asking specific questions.",
+          "text": "Let's take turns as the author and the person who reviews (the reviewer). I'll ask properly specific questions.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -191,7 +191,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "If you change the code for the G key, which number do you check? Open the mock PR in the practice guide. You can practice reviews even without a GitHub repository you're allowed to use.",
+          "text": "If you change the code for the G key, which number do you check? Please open the mock PR in the practice guide. You can practice reviews even without a GitHub repository you are allowed to use.",
           "point": {
             "block": "key"
           },
@@ -227,7 +227,7 @@
         {
           "id": "mock-first",
           "actor": "pura",
-          "text": "Let's try it on paper first. In the picture in \"Explanation\", follow with your finger the person who makes the proposal and the person who reads it.",
+          "text": "Let us try it on paper first. In the picture in \"Explanation\", please follow with your finger the person who makes the proposal and the person who reads it.",
           "point": "tutorial.notes",
           "placement": {
             "pura": {
@@ -243,7 +243,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "In the mock PR, read the task, base = main, head = experiment, and the purpose.",
+          "text": "In the mock PR, please read the task, base = main, head = experiment, and the purpose.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -258,7 +258,7 @@
         {
           "id": "direction",
           "actor": "moko",
-          "text": "The base, which takes in the change, is main. The head, where the change comes from, is experiment. So I first read which one we want to change.",
+          "text": "The base, which gets the change, is main. The head, which hands it over, is experiment. So I look first at which one is going to change.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -273,7 +273,7 @@
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "As the author, I write what I changed and why, what I checked, and what I haven't checked yet.",
+          "text": "I'm the author. I wrote what I changed and why, what I checked, and... what I haven't checked yet. All honest.",
           "placement": {
             "pura": {
               "target": "editor.fileMenu",
@@ -288,7 +288,7 @@
         {
           "id": "review-gap",
           "actor": "pura",
-          "text": "For example, if it says \"I only changed the gap\", is the number on the left still 6? Decide what to check by running it.",
+          "text": "For example, if it says \"I only changed the gap\", is the number on the left still 6? Let us decide what to check by running it.",
           "point": {
             "block": "call",
             "input": "count"
@@ -307,7 +307,7 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "As the reviewer, compare the diff with what you see when you run it, and judge whether it fits the purpose.",
+          "text": "As the reviewer, please compare the diff with what you see when you run it, and judge whether it fits the purpose.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -322,7 +322,7 @@
         {
           "id": "practice-3",
           "actor": "moko",
-          "text": "I write one specific question. The author answers with an improvement, and I read the updated diff.",
+          "text": "I wrote one specific question. When the author answers with an improvement, I read the updated diff again.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -337,7 +337,7 @@
         {
           "id": "practice-4",
           "actor": "pura",
-          "text": "Only if you have a practice repository you're allowed to use, make a real PR, commit and push a fix, and ask for another review.",
+          "text": "Please make a real PR only if you have a practice repository you are allowed to use. Then commit and push a fix, and ask for another review.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -358,7 +358,7 @@
         {
           "id": "question",
           "actor": "pura",
-          "text": "What's the difference between a review that only says \"Looks good!\" and one that says what was checked?\nThink of your answer, then go on.",
+          "text": "What is the difference between a review that only says \"Looks good!\" and one that says what was checked?\nPlease think of your answer, then go on.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -373,7 +373,7 @@
         {
           "id": "explanation",
           "actor": "pura",
-          "text": "The second one tells others where you looked and what you tried. If there's still a problem, you can point it out exactly.",
+          "text": "The second one tells others where you looked and what you tried. If there is still a problem, you can point it out exactly.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -388,7 +388,7 @@
         {
           "id": "caution-0",
           "actor": "pura",
-          "text": "If you don't have permission to write, read public PRs or use the mock review. Don't merge on your own before it's approved.",
+          "text": "If you do not have permission to write, please read public PRs or use the mock review. Please do not merge on your own before it is approved.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -403,7 +403,7 @@
         {
           "id": "caution-1",
           "actor": "moko",
-          "text": "For your own change, write how to check it so that the other person can do the same.",
+          "text": "Could someone else check my change the same way I did? I'll write the steps in order, like a recipe.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -418,7 +418,7 @@
         {
           "id": "takeaway",
           "actor": "moko",
-          "text": "What to check at the end: a record of the review comments, the fix and the second review.\nI'll record the parts I couldn't do as not done.",
+          "text": "Final check! We have a record of the review comments, the fix and the second review.\nAnything I couldn't do, I write down as not done.",
           "placement": {
             "pura": {
               "target": "code.workspace",

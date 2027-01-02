@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: You changed it to 7 stars, and I changed it to 8. We both changed the same number. Shall we settle it with rock-paper-scissors? ...No, I guess not.
+        text: You made it 7 stars, and I made it 8. We changed the same number. Rock-paper-scissors? ...No good?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: When the same count is set to different values, Git can't tell which one is right. This is a conflict.
+        text: Before rock-paper-scissors, shall we talk? When the same count is set to different values, Git cannot tell which one is right. This is a conflict.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: So Git doesn't choose the answer, and the two of us talk it over?
+        text: So Git doesn't decide for us, and we have to talk it over? I was hoping for the easy way.
         waitFor: advance
     - goto: feature
   feature:
@@ -110,18 +110,18 @@ scenes:
         styles:
           - pura
         anchor: capability
-        text: Right. A conflict isn't so much a failure as a sign that people need to decide.
+        text: Yes. A conflict is not so much a failure as a sign that people need to decide.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: feature-0
         text:
-          - "It's 6 in "
+          - "It is 6 in "
           - span:
               text: B, which they share
               style: keyword
-          - ". It's 7 on "
+          - ". It is 7 on "
           - span:
               text: Pura's main
               style: keyword
@@ -139,31 +139,31 @@ scenes:
         styles:
           - moko
         anchor: feature-1
-        text: Is it OK to just pick one of the values and be done?
+        text: Can't we just pick one and call it done?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: feature-2
-        text: Let's say I chose 7 so it wouldn't be too hard, and you chose 8 so people could play longer. Check what we both wanted, then agree.
+        text: Let us say I chose 7 so it would not be too hard, and you chose 8 so people could play longer. It is important to check what we both wanted, and then agree.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: conflict-abort
-        text: What if we can't agree?
+        text: What if we talk and still can't agree?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: conflict-abort-answer
-        text: You can stop the merge and go back to before it started. Don't just delete the conflict markers written in the file (such as <<<<<<<), and don't throw away one side without a reason.
+        text: You can stop the merge and go back to before it started. Please do not just delete the conflict markers written in the file (such as <<<<<<<), and do not throw away one side without a reason.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: Let's try 7. If it doesn't work out, we can stop the merge.
+        text: OK, let's try 7. If it goes wrong, we can stop the merge.
         waitFor: advance
     - goto: practice
   practice:
@@ -200,7 +200,7 @@ scenes:
         anchor: prepare
         point:
           block: key
-        text: What happens when two people change the same number under the G key? Open 10-conflict from the ZIP as a disposable copy. We practice with external Git here.
+        text: What happens when two people change the same number under the G key? Please open 10-conflict from the ZIP as a disposable copy. We practice with external Git here.
         waitFor: advance
     - Pura.say:
         styles:
@@ -209,13 +209,13 @@ scenes:
         point:
           block: call
           input: count
-        text: The number to compare is the count on the left. It was 6. On the two branches, it's changed to different numbers.
+        text: The number to compare is the count on the left. It was 6, and on the two branches it has been changed to different numbers.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-0
-        text: On main, run git merge experiment. Use git status to check project.source.json, which is in conflict.
+        text: On main, please run git merge experiment. Then use git status to check project.source.json, which is in conflict.
         figure:
           asset: result_conflict_practice_0
           alt: The output of git merge experiment says CONFLICT. In git status, project.source.json is "both modified".
@@ -225,7 +225,7 @@ scenes:
         styles:
           - moko
         anchor: practice-1
-        text: Compare the counts in the common B, main and experiment, and talk about why each was changed to 7 or 8.
+        text: The common B has 6, main has 7 and experiment has 8. Let's talk about why it's 7 or 8. Me, I wanted to play longer.
         figure:
           asset: result_conflict_practice_1
           alt: The counts taken from project.source.json in the three versions. B has 6, main has 7 and experiment has 8.
@@ -235,19 +235,19 @@ scenes:
         styles:
           - pura
         anchor: stop-here
-        text: To start over, run git merge --abort in the middle of the merge. Once you've stopped it, begin again from the first command. If you're going on, just continue.
+        text: To start over, please run git merge --abort in the middle of the merge. Once you have stopped it, begin again from the first command. If you are going on, just continue.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: whole-file
-        text: The next command makes the whole file match main. Don't use it on a project that has other edits.
+        text: This is important. The next command makes the whole file match main. Please do not use it on a project that has other edits.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-2
-        text: Let's say you agreed on 7 this time. For this practice only, use git restore --source=HEAD -- project.source.json to take the content of main.
+        text: Let us say we agreed on 7 this time. For this practice only, please use git restore --source=HEAD -- project.source.json to take the content of main.
         figure:
           asset: result_conflict_practice_2
           alt: After taking the content of main with git restore, a search for conflict markers finds 0.
@@ -257,20 +257,20 @@ scenes:
         styles:
           - moko
         anchor: practice-3
-        text: Once the conflict markers are gone, I'll mark it as resolved with git add project.source.json, and record the merge with git commit.
+        text: The conflict markers are gone. So I mark it as resolved with git add project.source.json, then record the merge with git commit.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: agreed
         point: tutorial.notes
-        text: In the picture in "Explanation", follow which one was kept, 7 or 8, then run it to check.
+        text: In the picture in "Explanation", please follow which one was kept, 7 or 8, and then run it to check.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-4
-        text: Check that it has 7 stars and a gap of 60, that there are two parents, and that no conflicts are left. Open it in Plus Editor and try the G key, too.
+        text: Please check that it has 7 stars and a gap of 60, that there are two parents, and that no conflicts are left. To be safe, open it in Plus Editor and try the G key, too.
         figure:
           asset: result_conflict_practice_4
           alt: 'At the top of the history is "Merge, agreeing on 7 stars", connected to both E: 7 stars and D: 8 stars. git status shows no changes.'
@@ -311,25 +311,25 @@ scenes:
         anchor: question
         text: |-
           If the conflict markers are gone, is the project always right?
-          Think of your answer, then go on.
+          Please think of your answer, then go on.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: explanation
-        text: No. Check that it meets both purposes and that it really works.
+        text: No. Please check that it meets both purposes and that it really works.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: caution-0
-        text: You can also choose to stop the conflict and start over. Which side "ours" and "theirs" mean changes with the command, so don't decide by the names alone.
+        text: You can also choose to stop the conflict and start over. Which side "ours" and "theirs" mean changes with the command, so please do not decide by the names alone.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: caution-1
-        text: Think about problems that Git doesn't call a conflict, too, such as the gap getting so wide that stars go off the screen.
+        text: Things can go wrong even when Git doesn't call it a conflict. Like the gap getting so wide that stars go off the screen. What else could happen?
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -337,8 +337,8 @@ scenes:
           - moko
         anchor: takeaway
         text: |-
-          What to check at the end: the conflict is resolved with the 7 stars we agreed on, or we've stopped safely.
-          I'll record the parts I couldn't do as not done.
+          Final check! Either we resolved it with the 7 stars we agreed on, or we stopped safely.
+          Anything I couldn't do, I write down as not done.
         waitFor: advance
 bubbleStyles:
   pura:

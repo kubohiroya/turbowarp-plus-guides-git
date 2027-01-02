@@ -60,19 +60,19 @@ scenes:
       styles:
       - moko
       anchor: want
-      text: 乙姫の呼びかけを直したのに、プラも同じところを変えたの？
+      text: "乙姫の呼びかけ、ぼくが直したのに。プラも同じところを変えたの？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: clarify
-      text: ぼくは約束をはっきりさせたかったんだ。モコは？
+      text: "はい、重なってしまいましたね。わたしは約束をはっきりさせたかったんです。モコはどうしたかったんですか？"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: answer
-      text: ぼくは箱の名前を入れたかったんだよ。どっちかをあきらめるの？
+      text: "ぼくは箱の名前を入れたかったんだよ。どっちかがあきらめなきゃだめ？"
       waitFor: advance
   - goto: feature
   feature:
@@ -106,10 +106,9 @@ scenes:
       - pura
       anchor: capability
       text:
-      - span:
-          text: 競合
-          style: keyword
-      - で止まったら、変更前の文と二人の案を並べよう。
+        - "いいえ、あきらめるのはまだ早いですよ。"
+        - span: {text: "競合", style: keyword}
+        - "で止まったら、変更前の文と二人の案を並べましょう。"
       waitFor: advance
       figure:
         asset: figure_git_story_conflict
@@ -119,24 +118,24 @@ scenes:
       styles:
       - moko
       anchor: feature-0
-      text: 「約束」と「玉手箱」を一つにできそうだね。
+      text: "あっ、「約束」と「玉手箱」、一つにできそう。カレーとごはんみたいに！"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: feature-1
-      text: うん。印を消して一文だけ残し、空白やかっこの位置も調べよう。
+      text: "名案です。競合の印を消して一文だけ残し、空白やかっこの位置も調べてください。"
       waitFor: advance
   - Pura.say:
       styles: [pura]
       anchor: look-closely
-      text: "二人とも乙姫の同じ一行を直したんだね。どの言葉を残すか決める前に、それぞれの狙いを聞こう。"
+      text: "二人とも、乙姫の同じ一行を直したんですね。どの言葉を残すか決める前に、それぞれの狙いを聞きましょう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: how
-      text: 上演したとき、乙姫が一度だけ話せば両方の意図が届くね。
+      text: "乙姫が一回しゃべるだけで、二人の気持ちが両方届く。上演したら、そうなるといいな。"
       waitFor: advance
   - goto: practice
   practice:
@@ -169,13 +168,13 @@ scenes:
       styles: [pura]
       anchor: diagram-pause
       point: tutorial.notes
-      text: "「解説」の動く図で、取り込みが止まるところを追ってみよう。"
+      text: "「解説」の動く図で、取り込みが止まるところを追ってみましょう。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: prepare
-      text: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。
+      text: "最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習してください。班の作品にはまだ何も送られません。"
       waitFor: advance
       point:
         block: preview
@@ -183,42 +182,42 @@ scenes:
       styles: [pura]
       anchor: preview-result
       point: {block: finish}
-      text: "統合で止まる場面を見よう。外部Gitでの統合を中止するなら、記録前に git merge --abort を使うよ。"
+      text: "統合で止まる場面を見てください。外部Gitでの統合を中止するなら、記録前に git merge --abort を使います。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: ready
-      text: ここからは班の実習だね。同じ開始コミットから練習用の二つの枝を作れる。
+      text: "ここからは班の実習！ 同じ開始コミットから、練習用の枝を二つ作れるようにしたよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-0
-      text: 練習専用の基点から promise-a と promise-b を作り、同じ乙姫の一言を「玉手箱は開けないで」と「私との約束を忘れないで」に変えて別々に記録しよう。
+      text: "練習専用の基点から promise-a と promise-b を作ってください。同じ乙姫の一言を「玉手箱は開けないで」と「私との約束を忘れないで」に変えて、別々に記録しましょう。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-1
-      text: 練習用統合先にAを取り込み、次にBを取り込もう。必要に応じて外部Gitを使い、競合した行と両方の意図を確認しよう。
+      text: "練習用統合先にAを取り込み、次にBを取り込んでください。必要に応じて外部Gitを使い、競合した行と両方の意図を確認しましょう。"
       waitFor: advance
   - Moko.say:
       styles: [moko]
       anchor: compare-result
-      text: "「約束だよ。箱は開けないでね」なら両方の思いが伝わりそう。相談してから一行にするよ。"
+      text: "「約束だよ。箱は開けないでね」なら、両方の思いが伝わりそう。勝手に決めないで、相談してから一行にするね。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-2
-      text: 合意した一言を選んだ側の正常な台本にEditorで反映し、再保存しよう。競合印がないこと、検査、上演を確認して統合を記録し、二人とも更新しよう。
+      text: "合意した一言を、選んだ側の正常な台本にEditorで反映し、再保存してください。競合印がないこと、検査、上演を確認して統合を記録し、二人とも更新しましょう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: check
-      text: 記録に残すことを確かめるね。両案の意図を説明し、統合版で両者が同じ結果を確認した。
+      text: "記録する前に確認ね。両案の意図を説明できた。統合版を見て、二人とも同じ結果だった。"
       waitFor: advance
   - goto: more
   more:
@@ -247,35 +246,35 @@ scenes:
           - join:
             - "\n4 "
             - variable: more_title
-  - Pura.say:
-      styles:
-      - pura
-      anchor: question
-      text: セリフと整合性情報を別々の案から選んでもよい？　自分の答えを考えてから進もう。
-      waitFor: advance
   - Moko.say:
       styles:
       - moko
+      anchor: question
+      text: "セリフと整合性情報を別々の案から選んでもよい？　みんなも、自分の答えを考えてから進んでね。"
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
       anchor: explanation
-      text: 組合せが一致しなくなる。正常な一方を基に「約束だよ。玉手箱は開けないでね。」と編集して保存し、他の変更も残ったか調べる。
+      text: "組合せが一致しなくなります。正常な一方を基に「約束だよ。玉手箱は開けないでね。」と編集して保存し、他の変更も残ったか調べてください。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: recovery
-      text: 合意できなければ練習用のマージを中止して基点を確認しよう。競合中のJSONを開けないときは両案を別コピーで読み、解消は先生と行おう。
+      text: "合意できなければ、練習用のマージを中止して基点を確認しましょう。競合中のJSONを開けないときは両案を別コピーで読み、解消は先生と行ってください。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: reflection
-      text: 実際にできた操作と、見本で考えたことは分けて書くね。
+      text: "ほんとにできた操作と、見本で考えただけのことは、分けて書いとくね。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: caution
-      text: 迷ったら取り込みを完了させずに相談しよう。別の作業を始める前に、今の状態を確かめてね。
+      text: "迷ったら、取り込みを完了させずに相談してください。別の作業を始める前に、今の状態を確かめてくださいね。"
       waitFor: advance
 bubbleStyles:
   pura:

@@ -60,19 +60,19 @@ scenes:
       styles:
       - moko
       anchor: want
-      text: ぼくが結末を書いて、プラが絵を描いて、あとは一緒に上演しよう！
+      text: "ぼくが結末を書く。プラが絵を描く。で、一緒に上演！ かんぺき！"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: clarify
-      text: 箱を開ける絵と閉じた絵、どっちを描けばいい？
+      text: "楽しそうですね。ところで、箱を開ける絵と閉じた絵、どちらを描けばよいでしょうか？"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: answer
-      text: あっ、先に結末を決めないと描けないね。
+      text: "あっ、そっか。結末が決まらないと描けないんだ。"
       waitFor: advance
   - goto: feature
   feature:
@@ -106,10 +106,9 @@ scenes:
       - pura
       anchor: capability
       text:
-      - span:
-          text: Issue
-          style: keyword
-      - には、相談したいことと作業を終えたと判断できる条件を書こう。
+        - "そんなときのための場所がありますよ。"
+        - span: {text: "Issue", style: keyword}
+        - "には、相談したいことと、作業を終えたと判断できる条件を書きましょう。"
       waitFor: advance
       figure:
         asset: figure_git_story_issues
@@ -119,24 +118,24 @@ scenes:
       styles:
       - moko
       anchor: feature-0
-      text: 「浜辺で箱を開けない。太郎の姿と言葉が一致したら完了」でどう？
+      text: "じゃあ、「浜辺で箱を開けない。太郎の姿と言葉が一致したら完了」。これでどう？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: feature-1
-      text: いいね。脚本が決まってから絵を合わせる。最後の確認は別の人に頼もう。
+      text: "すばらしいです。脚本が決まってから絵を合わせます。最後の確認は、別の人に頼みましょう。"
       waitFor: advance
   - Pura.say:
       styles: [pura]
       anchor: look-closely
-      text: "「よい結末にする」だけだと、描く絵が決まらないね。最後の絵で箱が閉じている、なら別の人も確かめられるよ。"
+      text: "「よい結末にする」だけだと、描く絵が決まりません。「最後の絵で箱が閉じている」なら、別の人も確かめられますよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: how
-      text: 担当のほかに、どの仕事を待っているかも書いておくよ。
+      text: "担当のほかに、どの仕事を待ってるかも書いとくね。ごはんが炊けないと、カレーは出せないもん。"
       waitFor: advance
   - goto: practice
   practice:
@@ -169,13 +168,13 @@ scenes:
       styles: [pura]
       anchor: diagram-pause
       point: tutorial.notes
-      text: "「解説」の動く図で、脚本と絵を合わせる順番を追ってみよう。"
+      text: "「解説」の動く図で、脚本と絵を合わせる順番を追ってみましょう。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: prepare
-      text: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。
+      text: "最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習してください。班の作品にはまだ何も送られません。"
       waitFor: advance
       point:
         block: preview
@@ -183,42 +182,42 @@ scenes:
       styles: [pura]
       anchor: preview-result
       point: {block: finish}
-      text: "三つ目を見よう。上演して確かめる役には、どの場面で止めるかも伝えてね。"
+      text: "三つ目を見てください。上演して確かめる役には、どの場面で止めるかも伝えてくださいね。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: ready
-      text: ここからは班の実習だね。班の main で開始版の結末を確認した。
+      text: "ここからは班の実習！ 班の main で、開始版の結末を見てきたよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-0
-      text: 「浦島が約束を守る結末にする」というIssueを作り、今の結末と変えたい理由を書こう。
+      text: "「浦島が約束を守る結末にする」というIssueを作り、今の結末と変えたい理由を書いてください。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-1
-      text: 脚本担当は最後の二言、美術担当は最後の衣装、演出担当は浜辺の場面を確認しよう。誰がどの行を変えるか相談しよう。
+      text: "脚本担当は最後の二言、美術担当は最後の衣装、演出担当は浜辺の場面を確認しましょう。誰がどの行を変えるか、相談してください。"
       waitFor: advance
   - Moko.say:
       styles: [moko]
       anchor: compare-result
-      text: "せりふを決める人と絵を変える人、どちらが先に台本を触るかも書いておくよ。"
+      text: "せりふを決める人と、絵を変える人。どっちが先に台本を触る？ これも書いとこう。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-2
-      text: 同じ台本を編集する順番を決め、別の人が合否を判定できる条件を書こう。一人なら作者役と確認役を分けて二度点検しよう。
+      text: "同じ台本を編集する順番を決め、別の人が合否を判定できる条件を書いてください。一人なら、作者役と確認役を分けて二度点検しましょう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: check
-      text: 記録に残すことを確かめるね。担当者が引き受けられるIssueと、確認担当・作業順が決まった。
+      text: "記録する前に確認ね。担当の人が引き受けられるIssueができた。確認担当と作業順も決まった。"
       waitFor: advance
   - goto: more
   more:
@@ -247,35 +246,35 @@ scenes:
           - join:
             - "\n4 "
             - variable: more_title
-  - Pura.say:
-      styles:
-      - pura
-      anchor: question
-      text: 「もっとよくする」を、確認できる条件に書き替えると？　自分の答えを考えてから進もう。
-      waitFor: advance
   - Moko.say:
       styles:
       - moko
+      anchor: question
+      text: "「もっとよくする」を、確認できる条件に書き替えると？　みんなも、自分の答えを考えてから進んでね。"
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
       anchor: explanation
-      text: 浜辺で浦島が「このまま持って帰ろう。」と言い、箱から煙が出ない。竜宮城での約束も聞き取れる。
+      text: "たとえば、浜辺で浦島が「このまま持って帰ろう。」と言い、箱から煙が出ないことです。竜宮城での約束も聞き取れることを加えます。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: recovery
-      text: 同じ行に二人の名前があったら、先に片方の案を見せ合ってから、反映担当と確認担当を分けよう。
+      text: "同じ行に二人の名前があったら、先に片方の案を見せ合ってから、反映担当と確認担当を分けましょう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: reflection
-      text: 実際にできた操作と、見本で考えたことは分けて書くね。
+      text: "ほんとにできた操作と、見本で考えただけのことは、分けて書いとくね。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: caution
-      text: 一人なら、晩に脚本を書き、翌朝観客になったつもりで読む方法もあるよ。相互レビューとは分けて記録しよう。
+      text: "一人なら、晩に脚本を書き、翌朝観客になったつもりで読む方法もありますよ。相互レビューとは分けて記録してくださいね。"
       waitFor: advance
 bubbleStyles:
   pura:

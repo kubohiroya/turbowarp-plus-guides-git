@@ -60,19 +60,19 @@ scenes:
       styles:
       - moko
       anchor: want
-      text: 赤い印が付いた。台本が全部だめってこと？
+      text: "げっ、赤い印が付いた。台本、全部だめってこと？ 全部書き直しはやだよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: clarify
-      text: どの検査が失敗したのかな？　最初に出たエラーを見てみよう。
+      text: "全部とは限りませんよ。どの検査が失敗したのか、最初に出たエラーを見てみましょう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: answer
-      text: welcomeでGongが見つからないって。あっ、音のファイルを外したからだ！
+      text: "welcomeでGongが見つからないって。あっ、ぼくが音のファイルを外したからだ！"
       waitFor: advance
   - goto: feature
   feature:
@@ -106,10 +106,9 @@ scenes:
       - pura
       anchor: capability
       text:
-      - span:
-          text: GitHub Actions
-          style: keyword
-      - は、決めておいた検査などを、変更を送ったときに実行できる仕組みだよ。
+        - "よく見つけましたね。"
+        - span: {text: "GitHub Actions", style: keyword}
+        - "は、決めておいた検査などを、変更を送ったときに実行できる仕組みです。"
       waitFor: advance
       figure:
         asset: figure_git_story_checks
@@ -119,24 +118,24 @@ scenes:
       styles:
       - moko
       anchor: feature-0
-      text: Gongのファイルを戻したら、今度は新しいコミットの検査を見るんだね。
+      text: "じゃあGongのファイルを戻して、今度は新しいコミットの検査を見るね。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: feature-1
-      text: うん。緑の印でも、銅鑼がセリフを邪魔するほど大きくないかは聞いてみなくちゃ。
+      text: "はい、お願いします。ただ、緑の印でも、銅鑼がセリフを邪魔するほど大きくないかは、聞いてみないと分かりません。"
       waitFor: advance
   - Pura.say:
       styles: [pura]
       anchor: look-closely
-      text: "音が見つかるかは自動で調べられるよ。音が大きすぎてせりふを聞き逃さないかは、上演して判断しよう。"
+      text: "音が見つかるかは、自動で調べられます。音が大きすぎてせりふを聞き逃さないかは、上演して判断してください。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: how
-      text: じゃあ、失敗した版と直した版の記録に、聞いた感想も添えるよ。
+      text: "分かった。失敗した版と直した版の記録に、聞いた感想も書いとく。「ゴーン、いい音」って。"
       waitFor: advance
   - goto: practice
   practice:
@@ -169,13 +168,13 @@ scenes:
       styles: [pura]
       anchor: diagram-pause
       point: tutorial.notes
-      text: "「解説」の動く図で、音が戻るまでを追ってみよう。"
+      text: "「解説」の動く図で、音が戻るまでを追ってみましょう。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: prepare
-      text: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。
+      text: "最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習してください。班の作品にはまだ何も送られません。"
       waitFor: advance
       point:
         block: preview
@@ -183,42 +182,42 @@ scenes:
       styles: [pura]
       anchor: preview-result
       point: {block: finish}
-      text: "最後の手順を見て。直したら同じ検査で確かめるよ。失敗版を本編へ入れないでね。"
+      text: "最後の手順を見てください。直したら、同じ検査で確かめます。失敗版を本編へ入れないでくださいね。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: ready
-      text: ここからは班の実習だね。検査が動く練習用リポジトリで、成功済みの版を確認した。
+      text: "ここからは班の実習！ 検査が動く練習用リポジトリで、成功済みの版があるのを確認したよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-0
-      text: 練習専用ブランチで Gong の音声ファイルを一時的に外す実験をしよう。取り除く前にファイル名と直前のコミットを控えよう。
+      text: "練習専用ブランチで、Gong の音声ファイルを一時的に外す実験をしましょう。取り除く前に、ファイル名と直前のコミットを控えてください。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-1
-      text: 練習PRの Checks から失敗した処理を開き、最初のエラーと不足した素材を記録しよう。失敗版は統合しない。
+      text: "練習PRの Checks から失敗した処理を開き、最初のエラーと不足した素材を記録してください。失敗版は統合しません。"
       waitFor: advance
   - Moko.say:
       styles: [moko]
       anchor: compare-result
-      text: "まず失敗した所を一つだけ読む。Gong なら、その音の名前と置き場所を確かめよう。"
+      text: "エラー、いっぱい出てるけど全部は読まない。失敗したとこを、まず一つだけ。Gong なら、音の名前と置き場所を見るよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-2
-      text: 同じ音声を元の位置に復元し、同じPRに追加で送ろう。検査が成功したら竜宮城の音とセリフの間を上演で確認しよう。
+      text: "同じ音声を元の位置に復元し、同じPRに追加で送りましょう。検査が成功したら、竜宮城の音とセリフの間を上演で確認してください。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: check
-      text: 記録に残すことを確かめるね。失敗ログと修正後の成功結果を同じPRで説明できる。
+      text: "記録する前に確認ね。失敗ログと、修正後の成功結果。同じPRの中で、両方とも説明できるよ。"
       waitFor: advance
   - goto: more
   more:
@@ -247,35 +246,35 @@ scenes:
           - join:
             - "\n4 "
             - variable: more_title
-  - Pura.say:
-      styles:
-      - pura
-      anchor: question
-      text: 検査が緑なら音の大きさもちょうどよい？　自分の答えを考えてから進もう。
-      waitFor: advance
   - Moko.say:
       styles:
       - moko
+      anchor: question
+      text: "検査が緑なら音の大きさもちょうどよい？　みんなも、自分の答えを考えてから進んでね。"
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
       anchor: explanation
-      text: ファイルがそろっていても、音の大きさや鳴るタイミングまでは判断できない。聞き手に確かめてもらう。
+      text: "ファイルがそろっていても、音の大きさや鳴るタイミングまでは判断できません。聞き手に確かめてもらいましょう。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: recovery
-      text: 検査自体が始まらないときは権限や実行条件を確認しよう。設定を勝手に変えず、先生の失敗・成功ログで読解だけを行おう。
+      text: "検査自体が始まらないときは、権限や実行条件を確認してください。設定を勝手に変えず、先生の失敗・成功ログで読解だけを行いましょう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: reflection
-      text: 実際にできた操作と、見本で考えたことは分けて書くね。
+      text: "ほんとにできた操作と、見本で考えただけのことは、分けて書いとくね。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: caution
-      text: 検査そのものが動いていない場合と、動いて失敗した場合を区別しよう。練習は本編と別の枝でね。
+      text: "検査そのものが動いていない場合と、動いて失敗した場合を区別してください。念のため、練習は本編と別の枝で行ってくださいね。"
       waitFor: advance
 bubbleStyles:
   pura:

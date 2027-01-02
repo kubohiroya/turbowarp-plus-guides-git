@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I've sent my change, so it can go into main now, right?
+        text: I've sent my change. It can go into main now, right? It's snack time.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: When we make things together, it's safer to propose a change and have a friend look at it before it goes into main. That's called a review.
+        text: Just one more step before the snack. When we make things together, it is safer to propose a change and have a friend look at it before it goes into main. That is called a review.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: How do I make that proposal on GitHub?
+        text: So how do I make a proposal on GitHub?
         waitFor: advance
     - goto: feature
   feature:
@@ -119,7 +119,7 @@ scenes:
           - span:
               text: PR
               style: keyword
-          - " for short. It's a "
+          - " for short. It is a "
           - span:
               text: proposal asking others to take in your change
               style: keyword
@@ -139,31 +139,31 @@ scenes:
         styles:
           - moko
         anchor: feature-1
-        text: If only one line changed, can we skip the review?
+        text: I only changed one line. Do we still need a review?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: feature-2
-        text: Read the purpose of the change and the diff, and really run it to check. A review isn't just about agreeing.
+        text: Yes, please, even for one line. Read the purpose of the change and the diff, and really run it to check. A review is not just about agreeing.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: review-example
-        text: "\"I checked that there are 6 stars, but did you try playing with a gap of 50?\" is more useful than \"Looks good!\" Now I want to rewrite every \"Looks good!\" I've ever written."
+        text: So "I checked that there are 6 stars, but did you try playing with a gap of 50?" is more useful than "Looks good!" Now I want to rewrite every "Looks good!" I've ever written.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: review-ai
-        text: That's right. Even when AI made the change, it's important to say what you checked and what you aren't sure about.
+        text: That feeling is a fine start. Even when AI made the change, it is important to say what you checked and what you are not sure about.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: Let's take turns as the author and the person who reviews (the reviewer), and practice asking specific questions.
+        text: Let's take turns as the author and the person who reviews (the reviewer). I'll ask properly specific questions.
         waitFor: advance
     - goto: practice
   practice:
@@ -200,32 +200,32 @@ scenes:
         anchor: prepare
         point:
           block: key
-        text: If you change the code for the G key, which number do you check? Open the mock PR in the practice guide. You can practice reviews even without a GitHub repository you're allowed to use.
+        text: If you change the code for the G key, which number do you check? Please open the mock PR in the practice guide. You can practice reviews even without a GitHub repository you are allowed to use.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: mock-first
         point: tutorial.notes
-        text: Let's try it on paper first. In the picture in "Explanation", follow with your finger the person who makes the proposal and the person who reads it.
+        text: Let us try it on paper first. In the picture in "Explanation", please follow with your finger the person who makes the proposal and the person who reads it.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-0
-        text: In the mock PR, read the task, base = main, head = experiment, and the purpose.
+        text: In the mock PR, please read the task, base = main, head = experiment, and the purpose.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: direction
-        text: The base, which takes in the change, is main. The head, where the change comes from, is experiment. So I first read which one we want to change.
+        text: The base, which gets the change, is main. The head, which hands it over, is experiment. So I look first at which one is going to change.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: practice-1
-        text: As the author, I write what I changed and why, what I checked, and what I haven't checked yet.
+        text: I'm the author. I wrote what I changed and why, what I checked, and... what I haven't checked yet. All honest.
         waitFor: advance
     - Pura.say:
         styles:
@@ -234,25 +234,25 @@ scenes:
         point:
           block: call
           input: count
-        text: For example, if it says "I only changed the gap", is the number on the left still 6? Decide what to check by running it.
+        text: For example, if it says "I only changed the gap", is the number on the left still 6? Let us decide what to check by running it.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-2
-        text: As the reviewer, compare the diff with what you see when you run it, and judge whether it fits the purpose.
+        text: As the reviewer, please compare the diff with what you see when you run it, and judge whether it fits the purpose.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: practice-3
-        text: I write one specific question. The author answers with an improvement, and I read the updated diff.
+        text: I wrote one specific question. When the author answers with an improvement, I read the updated diff again.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-4
-        text: Only if you have a practice repository you're allowed to use, make a real PR, commit and push a fix, and ask for another review.
+        text: Please make a real PR only if you have a practice repository you are allowed to use. Then commit and push a fix, and ask for another review.
         waitFor: advance
     - goto: more
   more:
@@ -288,26 +288,26 @@ scenes:
           - pura
         anchor: question
         text: |-
-          What's the difference between a review that only says "Looks good!" and one that says what was checked?
-          Think of your answer, then go on.
+          What is the difference between a review that only says "Looks good!" and one that says what was checked?
+          Please think of your answer, then go on.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: explanation
-        text: The second one tells others where you looked and what you tried. If there's still a problem, you can point it out exactly.
+        text: The second one tells others where you looked and what you tried. If there is still a problem, you can point it out exactly.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: caution-0
-        text: If you don't have permission to write, read public PRs or use the mock review. Don't merge on your own before it's approved.
+        text: If you do not have permission to write, please read public PRs or use the mock review. Please do not merge on your own before it is approved.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: caution-1
-        text: For your own change, write how to check it so that the other person can do the same.
+        text: Could someone else check my change the same way I did? I'll write the steps in order, like a recipe.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -315,8 +315,8 @@ scenes:
           - moko
         anchor: takeaway
         text: |-
-          What to check at the end: a record of the review comments, the fix and the second review.
-          I'll record the parts I couldn't do as not done.
+          Final check! We have a record of the review comments, the fix and the second review.
+          Anything I couldn't do, I write down as not done.
         waitFor: advance
 bubbleStyles:
   pura:

@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>台本：Git：離れていても同じ作品を作る</title><style>:root{color-scheme:light dark;--page:#f3f5fa;--ink:#263044;--card:#fff;--line:#d8dce7;--link:#584087;--soft:#eee8ff;--muted:#6b7389;--quote:#f7f5fc;--hit:#fff3c4}@media (prefers-color-scheme:dark){:root{--page:#172037;--ink:#edf2ff;--card:#222e47;--line:#435371;--link:#cabaff;--soft:#3e386b;--muted:#a3adc6;--quote:#2a3552;--hit:#5b4b12}}body{font:16px/1.8 system-ui,sans-serif;background:var(--page);color:var(--ink);margin:0}main{max-width:1760px;margin:auto;padding:24px}article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:18px 0}h1{font-size:26px}h2{font-size:20px}a{color:var(--link)}a:focus-visible{outline:3px solid currentColor}img{max-width:100%;height:auto}nav,a[data-project]{display:block;margin:12px 0}a[data-project]{padding:8px 12px;background:var(--soft);border-radius:6px}details{margin-top:12px}li{margin:6px 0}pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 0;overflow-x:auto;font:13px/1.6 ui-monospace,monospace}span.ln{display:inline-block;width:4em;padding-right:1em;text-align:right;color:var(--muted);user-select:none}div.action{position:relative}a.say{position:absolute;right:12px;font:12px system-ui,sans-serif}li:target,div.action:target{background:var(--hit,#fff3c4);outline:3px solid #f0c24b;border-radius:6px}a.term{color:inherit;text-decoration:underline dotted var(--link,#7051b5) 2px;text-underline-offset:3px}dfn{font-style:normal;font-weight:bold}</style><turbowarp-plus-header family-only data-guide-family><a href="https://kubohiroya.github.io/turbowarp-plus-packages/" style="display:block;padding:.5rem 1rem;font:600 .92rem/1.6 system-ui,sans-serif">TurboWarp Plus</a></turbowarp-plus-header><script type="module" data-guide-family src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js"></script><main><div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="../../index.html">講座トップ</a></div><nav><a href="../../glossary.html">用語索引</a> · <a href="../index.html">講座一覧</a> · <a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&autoplay=1&screen=editor&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-clone-4.0.sb3%3Fv%3D507942850a3b4b53">作品をエディターで開く</a></nav><h1>台本：Git：離れていても同じ作品を作る</h1><p>作品に入っている紙芝居の台本（<code>git-clone.k4.yml</code>）です。黄色の枠は、索引から選んだセリフを表示するシーンのアクションです。場面：<a href="#scene-motivation">動機</a> · <a href="#scene-feature">機能</a> · <a href="#scene-practice">使い方</a> · <a href="#scene-more">補足</a></p><pre><span class="ln" id="L1">1</span># この単元の正本。会話・場面・操作の順序をここで編集します。
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>台本：Git：離れていても同じ作品を作る</title><style>:root{color-scheme:light dark;--page:#f3f5fa;--ink:#263044;--card:#fff;--line:#d8dce7;--link:#584087;--soft:#eee8ff;--muted:#6b7389;--quote:#f7f5fc;--hit:#fff3c4}@media (prefers-color-scheme:dark){:root{--page:#172037;--ink:#edf2ff;--card:#222e47;--line:#435371;--link:#cabaff;--soft:#3e386b;--muted:#a3adc6;--quote:#2a3552;--hit:#5b4b12}}body{font:16px/1.8 system-ui,sans-serif;background:var(--page);color:var(--ink);margin:0}main{max-width:1760px;margin:auto;padding:24px}article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:18px 0}h1{font-size:26px}h2{font-size:20px}a{color:var(--link)}a:focus-visible{outline:3px solid currentColor}img{max-width:100%;height:auto}nav,a[data-project]{display:block;margin:12px 0}a[data-project]{padding:8px 12px;background:var(--soft);border-radius:6px}details{margin-top:12px}li{margin:6px 0}pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 0;overflow-x:auto;font:13px/1.6 ui-monospace,monospace}span.ln{display:inline-block;width:4em;padding-right:1em;text-align:right;color:var(--muted);user-select:none}div.action{position:relative}a.say{position:absolute;right:12px;font:12px system-ui,sans-serif}li:target,div.action:target{background:var(--hit,#fff3c4);outline:3px solid #f0c24b;border-radius:6px}a.term{color:inherit;text-decoration:underline dotted var(--link,#7051b5) 2px;text-underline-offset:3px}dfn{font-style:normal;font-weight:bold}</style><turbowarp-plus-header family-only data-guide-family><a href="https://kubohiroya.github.io/turbowarp-plus-packages/" style="display:block;padding:.5rem 1rem;font:600 .92rem/1.6 system-ui,sans-serif">TurboWarp Plus</a></turbowarp-plus-header><script type="module" data-guide-family src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js"></script><main><div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="../../index.html">講座トップ</a></div><nav><a href="../../glossary.html">用語索引</a> · <a href="../index.html">講座一覧</a> · <a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&autoplay=1&screen=editor&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-clone-4.0.sb3%3Fv%3Df73bc097609a6b67">作品をエディターで開く</a></nav><h1>台本：Git：離れていても同じ作品を作る</h1><p>作品に入っている紙芝居の台本（<code>git-clone.k4.yml</code>）です。黄色の枠は、索引から選んだセリフを表示するシーンのアクションです。場面：<a href="#scene-motivation">動機</a> · <a href="#scene-feature">機能</a> · <a href="#scene-practice">使い方</a> · <a href="#scene-more">補足</a></p><pre><span class="ln" id="L1">1</span># この単元の正本。会話・場面・操作の順序をここで編集します。
 <span class="ln" id="L2">2</span>kamishibai: '4.0'
 <span class="ln" id="L3">3</span>stage:
 <span class="ln" id="L4">4</span>  width: 480
@@ -55,19 +55,19 @@
 <span class="ln" id="L55">55</span>      styles:
 <span class="ln" id="L56">56</span>      - moko
 <span class="ln" id="L57">57</span>      anchor: want
-<span class="ln" id="L58">58</span>      text: プラの作品をモコも直したい。SB3をメールで送れば履歴も共有できるのかな？
+<span class="ln" id="L58">58</span>      text: &quot;プラの作品、ぼくも直したい。SB3をメールで送ってもらえば、履歴もついてくる？&quot;
 <span class="ln" id="L59">59</span>      waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../github.html#git-clone--clarify">会話で読む</a><span class="ln" id="L60">60</span>  - Pura.say:
 <span class="ln" id="L61">61</span>      styles:
 <span class="ln" id="L62">62</span>      - pura
 <span class="ln" id="L63">63</span>      anchor: clarify
-<span class="ln" id="L64">64</span>      text: &quot;SB3だけではGitの履歴を一緒に渡せないね。リポジトリのコピーを作るclone（クローン）を使おう。&quot;
+<span class="ln" id="L64">64</span>      text: &quot;残念ながら、SB3だけではGitの履歴を一緒に渡せません。リポジトリのコピーを作るclone（クローン）を使いましょう。&quot;
 <span class="ln" id="L65">65</span>      waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../github.html#git-clone--answer">会話で読む</a><span class="ln" id="L66">66</span>  - Moko.say:
 <span class="ln" id="L67">67</span>      styles:
 <span class="ln" id="L68">68</span>      - moko
 <span class="ln" id="L69">69</span>      anchor: answer
-<span class="ln" id="L70">70</span>      text: &quot;クローンなら、モコも同じ履歴を調べられるの？&quot;
+<span class="ln" id="L70">70</span>      text: &quot;クローンなら、ぼくも同じ履歴を調べられるの？&quot;
 <span class="ln" id="L71">71</span>      waitFor: advance
 </div><span class="ln" id="L72">72</span>  - goto: feature
 <span class="ln" id="L73">73</span><span id="scene-feature"></span>  feature:
@@ -102,18 +102,18 @@
 <span class="ln" id="L102">102</span>      styles:
 <span class="ln" id="L103">103</span>      - pura
 <span class="ln" id="L104">104</span>      anchor: capability
-<span class="ln" id="L105">105</span>      text: &quot;そう。履歴を含む別のローカルリポジトリを作る操作だよ。&quot;
+<span class="ln" id="L105">105</span>      text: &quot;はい。履歴を含む、別のローカルリポジトリを作る操作です。&quot;
 <span class="ln" id="L106">106</span>      waitFor: advance
 </div><div class="action" id="feature-0"><a class="say" href="../github.html#git-clone--feature-0">会話で読む</a><span class="ln" id="L107">107</span>  - Pura.say:
 <span class="ln" id="L108">108</span>      styles:
 <span class="ln" id="L109">109</span>      - pura
 <span class="ln" id="L110">110</span>      anchor: feature-0
 <span class="ln" id="L111">111</span>      text:
-<span class="ln" id="L112">112</span>        - &quot;仲間と記録をやりとりするために置くリポジトリを共有リポジトリと呼ぶよ。二人が同じ共有リポジトリを&quot;
+<span class="ln" id="L112">112</span>        - &quot;仲間と記録をやりとりするために置くリポジトリを、共有リポジトリと呼びます。二人が同じ共有リポジトリを&quot;
 <span class="ln" id="L113">113</span>        - span: {text: &quot;クローン&quot;, style: keyword}
 <span class="ln" id="L114">114</span>        - &quot;すれば、同じBから&quot;
 <span class="ln" id="L115">115</span>        - span: {text: &quot;別々に作業&quot;, style: keyword}
-<span class="ln" id="L116">116</span>        - &quot;できるよ。&quot;
+<span class="ln" id="L116">116</span>        - &quot;できますよ。&quot;
 <span class="ln" id="L117">117</span>      figure:
 <span class="ln" id="L118">118</span>        asset: figure_git_clone
 <span class="ln" id="L119">119</span>        alt: &quot;共有リポジトリの履歴AとBを、プラとモコがそれぞれcloneする。二つのコピーは独立し、片方の編集はもう片方に自動では伝わらない。&quot;
@@ -123,49 +123,49 @@
 <span class="ln" id="L123">123</span>      styles:
 <span class="ln" id="L124">124</span>      - moko
 <span class="ln" id="L125">125</span>      anchor: feature-1
-<span class="ln" id="L126">126</span>      text: originって誰の名前？
+<span class="ln" id="L126">126</span>      text: &quot;originって出てきた。誰の名前？&quot;
 <span class="ln" id="L127">127</span>      waitFor: advance
 </div><div class="action" id="feature-2"><a class="say" href="../github.html#git-clone--feature-2">会話で読む</a><span class="ln" id="L128">128</span>  - Pura.say:
 <span class="ln" id="L129">129</span>      styles:
 <span class="ln" id="L130">130</span>      - pura
 <span class="ln" id="L131">131</span>      anchor: feature-2
-<span class="ln" id="L132">132</span>      text: &quot;originは取得元につける名前の慣例。リモートは手元とは別のリポジトリで、GitHubは共有先の一例だよ。&quot;
+<span class="ln" id="L132">132</span>      text: &quot;originは、取得元につける名前の慣例です。リモートは手元とは別のリポジトリのことで、GitHubは共有先の一例ですよ。&quot;
 <span class="ln" id="L133">133</span>      waitFor: advance
 </div><div class="action" id="clone-rights"><a class="say" href="../github.html#git-clone--clone-rights">会話で読む</a><span class="ln" id="L134">134</span>  - Moko.say:
 <span class="ln" id="L135">135</span>      styles:
 <span class="ln" id="L136">136</span>      - moko
 <span class="ln" id="L137">137</span>      anchor: clone-rights
-<span class="ln" id="L138">138</span>      text: &quot;読める共有先なら、必ず変更も送れる？&quot;
+<span class="ln" id="L138">138</span>      text: &quot;読めるってことは、変更も送っていいんだよね？&quot;
 <span class="ln" id="L139">139</span>      waitFor: advance
 </div><div class="action" id="clone-rights-answer"><a class="say" href="../github.html#git-clone--clone-rights-answer">会話で読む</a><span class="ln" id="L140">140</span>  - Pura.say:
 <span class="ln" id="L141">141</span>      styles:
 <span class="ln" id="L142">142</span>      - pura
 <span class="ln" id="L143">143</span>      anchor: clone-rights-answer
-<span class="ln" id="L144">144</span>      text: &quot;読む権限と書く権限は別だよ。取得できても、送信が許可されているとは限らないんだ。&quot;
+<span class="ln" id="L144">144</span>      text: &quot;そうとは限りません。読む権限と書く権限は別です。取得できても、送信が許可されているとは限らないんですよ。&quot;
 <span class="ln" id="L145">145</span>      waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../github.html#git-clone--how">会話で読む</a><span class="ln" id="L146">146</span>  - Moko.say:
 <span class="ln" id="L147">147</span>      styles:
 <span class="ln" id="L148">148</span>      - moko
 <span class="ln" id="L149">149</span>      anchor: how
-<span class="ln" id="L150">150</span>      text: &quot;まずはアカウントなしで、二つのコピーが独立しているか見てみたい！コピーのぼくが代わりに宿題をやってくれたらいいのに……独立してるから無理か。&quot;
+<span class="ln" id="L150">150</span>      text: &quot;まずはアカウントなしで、二つのコピーが独立してるか見たい！ コピーのぼくが宿題をやってくれたらいいのに……独立してるから無理か。&quot;
 <span class="ln" id="L151">151</span>      waitFor: advance
 </div><div class="action" id="simulator-0"><a class="say" href="../github.html#git-clone--simulator-0">会話で読む</a><span class="ln" id="L152">152</span>  - Pura.say:
 <span class="ln" id="L153">153</span>      styles:
 <span class="ln" id="L154">154</span>      - pura
 <span class="ln" id="L155">155</span>      anchor: simulator-0
-<span class="ln" id="L156">156</span>      text: &quot;友達と共有するとき、二人の手元とは別に、履歴を受け渡す場所を用意するよ。それがリモートリポジトリだ。GitHub などに置けるよ。&quot;
+<span class="ln" id="L156">156</span>      text: &quot;友達と共有するときは、二人の手元とは別に、履歴を受け渡す場所を用意します。それがリモートリポジトリです。GitHub などに置けますよ。&quot;
 <span class="ln" id="L157">157</span>      waitFor: advance
 </div><div class="action" id="simulator-1"><a class="say" href="../github.html#git-clone--simulator-1">会話で読む</a><span class="ln" id="L158">158</span>  - Moko.say:
 <span class="ln" id="L159">159</span>      styles:
 <span class="ln" id="L160">160</span>      - moko
 <span class="ln" id="L161">161</span>      anchor: simulator-1
-<span class="ln" id="L162">162</span>      text: &quot;一人で練習するときは、友達のパソコンや共有先をどうやって用意するの？&quot;
+<span class="ln" id="L162">162</span>      text: &quot;一人で練習するときは？ 友達のパソコンとか共有先とか、用意するのめんどくさいよ。&quot;
 <span class="ln" id="L163">163</span>      waitFor: advance
 </div><div class="action" id="simulator-2"><a class="say" href="../github.html#git-clone--simulator-2">会話で読む</a><span class="ln" id="L164">164</span>  - Pura.say:
 <span class="ln" id="L165">165</span>      styles:
 <span class="ln" id="L166">166</span>      - pura
 <span class="ln" id="L167">167</span>      anchor: simulator-2
-<span class="ln" id="L168">168</span>      text: &quot;「練習 ↗」を開いてみて。シミュレーターは、一つのブラウザーの中に、共有先とプラとモコの手元をまとめて再現するんだ。「解説」の「練習」で、複製の動きを見てみよう。&quot;
+<span class="ln" id="L168">168</span>      text: &quot;「練習 ↗」を開いてください。シミュレーターが、一つのブラウザーの中に、共有先とプラとモコの手元をまとめて再現します。「解説」の「練習」で、複製の動きを見ましょう。&quot;
 <span class="ln" id="L169">169</span>      figure:
 <span class="ln" id="L170">170</span>        asset: sim_remote
 <span class="ln" id="L171">171</span>        alt: &quot;実習では各自の手元と本物の共有先の間で履歴を受け渡す。練習では三つとも一つのブラウザーの中にある。&quot;
@@ -175,31 +175,31 @@
 <span class="ln" id="L175">175</span>      styles:
 <span class="ln" id="L176">176</span>      - pura
 <span class="ln" id="L177">177</span>      anchor: simulator-3
-<span class="ln" id="L178">178</span>      text: &quot;共有先から複製して、新しい手元だけを星7個に変えて保存しよう。モコの B を選ぶと、星はいくつかな？&quot;
+<span class="ln" id="L178">178</span>      text: &quot;共有先から複製して、新しい手元だけを星7個に変えて保存してください。モコの B を選ぶと、星はいくつでしょうか？&quot;
 <span class="ln" id="L179">179</span>      waitFor: advance
 </div><div class="action" id="simulator-4"><a class="say" href="../github.html#git-clone--simulator-4">会話で読む</a><span class="ln" id="L180">180</span>  - Moko.say:
 <span class="ln" id="L181">181</span>      styles:
 <span class="ln" id="L182">182</span>      - moko
 <span class="ln" id="L183">183</span>      anchor: simulator-4
-<span class="ln" id="L184">184</span>      text: &quot;6個のままだ！　じゃあ、練習で送信したら、本当の友達にも届く？&quot;
+<span class="ln" id="L184">184</span>      text: &quot;6個のままだ！　じゃあさ、練習で送信したら、本当の友達にも届いちゃう？&quot;
 <span class="ln" id="L185">185</span>      waitFor: advance
 </div><div class="action" id="simulator-5"><a class="say" href="../github.html#git-clone--simulator-5">会話で読む</a><span class="ln" id="L186">186</span>  - Pura.say:
 <span class="ln" id="L187">187</span>      styles:
 <span class="ln" id="L188">188</span>      - pura
 <span class="ln" id="L189">189</span>      anchor: simulator-5
-<span class="ln" id="L190">190</span>      text: &quot;届かないよ。練習で動くのは図の中だけ。実際に共有するには、本物の Git で記録し、許可された共有先に送る。友達はそこから変更を受け取るんだ。&quot;
+<span class="ln" id="L190">190</span>      text: &quot;届きません。練習で動くのは図の中だけです。実際に共有するには、本物の Git で記録し、許可された共有先に送ります。友達は、そこから変更を受け取るんですよ。&quot;
 <span class="ln" id="L191">191</span>      waitFor: advance
 </div><div class="action" id="simulator-6"><a class="say" href="../github.html#git-clone--simulator-6">会話で読む</a><span class="ln" id="L192">192</span>  - Pura.say:
 <span class="ln" id="L193">193</span>      styles:
 <span class="ln" id="L194">194</span>      - pura
 <span class="ln" id="L195">195</span>      anchor: simulator-6
-<span class="ln" id="L196">196</span>      text: &quot;このあと使う ZIP の shared.git は、同じ端末に置いた本物の共有用リポジトリだよ。ここでの Git 操作はファイルに残るよ。&quot;
+<span class="ln" id="L196">196</span>      text: &quot;念のためお伝えします。このあと使う ZIP の shared.git は、同じ端末に置いた本物の共有用リポジトリです。ここでの Git 操作はファイルに残ります。&quot;
 <span class="ln" id="L197">197</span>      waitFor: advance
 </div><div class="action" id="simulator-7"><a class="say" href="../github.html#git-clone--simulator-7">会話で読む</a><span class="ln" id="L198">198</span>  - Moko.say:
 <span class="ln" id="L199">199</span>      styles:
 <span class="ln" id="L200">200</span>      - moko
 <span class="ln" id="L201">201</span>      anchor: simulator-7
-<span class="ln" id="L202">202</span>      text: &quot;一台でも本物の Git を使えるんだね。ブラウザーで手順を試すのとは違うんだ。&quot;
+<span class="ln" id="L202">202</span>      text: &quot;一台だけで本物の Git が使えるんだ。ブラウザーで手順を試すのとは別ってことね。&quot;
 <span class="ln" id="L203">203</span>      waitFor: advance
 </div><span class="ln" id="L204">204</span>  - goto: practice
 <span class="ln" id="L205">205</span><span id="scene-practice"></span>  practice:
@@ -235,19 +235,19 @@
 <span class="ln" id="L235">235</span>      - pura
 <span class="ln" id="L236">236</span>      anchor: prepare
 <span class="ln" id="L237">237</span>      point: {block: key}
-<span class="ln" id="L238">238</span>      text: &quot;Gキーのコードが新しい場所にも届くか見よう。練習ZIPのpura、moko、shared.gitを同じ場所に展開するよ。&quot;
+<span class="ln" id="L238">238</span>      text: &quot;Gキーのコードが、新しい場所にも届くか見ましょう。練習ZIPのpura、moko、shared.gitを同じ場所に展開してください。&quot;
 <span class="ln" id="L239">239</span>      waitFor: advance
 </div><div class="action" id="locations"><a class="say" href="../github.html#git-clone--locations">会話で読む</a><span class="ln" id="L240">240</span>  - Pura.say:
 <span class="ln" id="L241">241</span>      styles: [pura]
 <span class="ln" id="L242">242</span>      anchor: locations
 <span class="ln" id="L243">243</span>      point: tutorial.notes
-<span class="ln" id="L244">244</span>      text: &quot;puraとmokoは二人の作業場所。shared.gitは受け渡し用で、ここでは編集しないよ。今回は手元の端末で試せるんだ。&quot;
+<span class="ln" id="L244">244</span>      text: &quot;puraとmokoは、わたしたち二人の作業場所です。shared.gitは受け渡し用なので、ここでは編集しないでくださいね。今回は手元の端末だけで試せます。&quot;
 <span class="ln" id="L245">245</span>      waitFor: advance
 </div><div class="action" id="practice-0"><a class="say" href="../github.html#git-clone--practice-0">会話で読む</a><span class="ln" id="L246">246</span>  - Pura.say:
 <span class="ln" id="L247">247</span>      styles:
 <span class="ln" id="L248">248</span>      - pura
 <span class="ln" id="L249">249</span>      anchor: practice-0
-<span class="ln" id="L250">250</span>      text: &quot;外部Gitで展開先へ移動し、git clone shared.git practice-clone で新しいコピーを作る。&quot;
+<span class="ln" id="L250">250</span>      text: &quot;外部Gitで展開先へ移動し、git clone shared.git practice-clone で新しいコピーを作ってください。&quot;
 <span class="ln" id="L251">251</span>      figure:
 <span class="ln" id="L252">252</span>        asset: result_clone_practice_0
 <span class="ln" id="L253">253</span>        alt: &quot;git clone shared.git practice-clone の出力と、フォルダの一覧。practice-clone が増えている。&quot;
@@ -256,13 +256,13 @@
 </div><div class="action" id="enter-copy"><a class="say" href="../github.html#git-clone--enter-copy">会話で読む</a><span class="ln" id="L256">256</span>  - Pura.say:
 <span class="ln" id="L257">257</span>      styles: [pura]
 <span class="ln" id="L258">258</span>      anchor: enter-copy
-<span class="ln" id="L259">259</span>      text: &quot;新しくできた practice-clone の中に移ろう。git log の一覧を閉じられないときは q キーを押してね。&quot;
+<span class="ln" id="L259">259</span>      text: &quot;新しくできた practice-clone の中に移りましょう。ちなみに、git log の一覧を閉じられないときは q キーを押してください。&quot;
 <span class="ln" id="L260">260</span>      waitFor: advance
 </div><div class="action" id="practice-1"><a class="say" href="../github.html#git-clone--practice-1">会話で読む</a><span class="ln" id="L261">261</span>  - Moko.say:
 <span class="ln" id="L262">262</span>      styles:
 <span class="ln" id="L263">263</span>      - moko
 <span class="ln" id="L264">264</span>      anchor: practice-1
-<span class="ln" id="L265">265</span>      text: &quot;practice-cloneで git log と git remote -v を実行し、取得した履歴Bと共有先を確認。&quot;
+<span class="ln" id="L265">265</span>      text: &quot;practice-cloneで git log と git remote -v を実行したよ。履歴のBと共有先、どっちも出てる。ちゃんと取れてるね。&quot;
 <span class="ln" id="L266">266</span>      figure:
 <span class="ln" id="L267">267</span>        asset: result_clone_practice_1
 <span class="ln" id="L268">268</span>        alt: &quot;git log には B と A があり、git remote -v には origin と shared.git が出ている。&quot;
@@ -272,25 +272,25 @@
 <span class="ln" id="L272">272</span>      styles:
 <span class="ln" id="L273">273</span>      - pura
 <span class="ln" id="L274">274</span>      anchor: practice-2
-<span class="ln" id="L275">275</span>      text: &quot;pura、moko、practice-cloneの三つのコピーがB（6個・60）を持つことを確かめよう。&quot;
+<span class="ln" id="L275">275</span>      text: &quot;pura、moko、practice-cloneの三つのコピーが、どれもB（6個・60）を持つことを確かめましょう。&quot;
 <span class="ln" id="L276">276</span>      waitFor: advance
 </div><div class="action" id="predict-clone"><a class="say" href="../github.html#git-clone--predict-clone">会話で読む</a><span class="ln" id="L277">277</span>  - Moko.say:
 <span class="ln" id="L278">278</span>      styles: [moko]
 <span class="ln" id="L279">279</span>      anchor: predict-clone
 <span class="ln" id="L280">280</span>      point: {block: call, input: count}
-<span class="ln" id="L281">281</span>      text: &quot;左の数はどこでも6だね。練習で片方だけ7に変えたら、もう一方はいくつだろう？&quot;
+<span class="ln" id="L281">281</span>      text: &quot;左の数はどこでも6だ。練習で片方だけ7にしたら、もう一方はいくつになるかな？&quot;
 <span class="ln" id="L282">282</span>      waitFor: advance
 </div><div class="action" id="practice-3"><a class="say" href="../github.html#git-clone--practice-3">会話で読む</a><span class="ln" id="L283">283</span>  - Moko.say:
 <span class="ln" id="L284">284</span>      styles:
 <span class="ln" id="L285">285</span>      - moko
 <span class="ln" id="L286">286</span>      anchor: practice-3
-<span class="ln" id="L287">287</span>      text: &quot;一方のコピーで編集しても、他のコピーが自動で変わらないことを確かめる。&quot;
+<span class="ln" id="L287">287</span>      text: &quot;一方のコピーを編集。ほかのコピーは……勝手に変わってない。ほんとに独立してる！&quot;
 <span class="ln" id="L288">288</span>      waitFor: advance
 </div><div class="action" id="practice-4"><a class="say" href="../github.html#git-clone--practice-4">会話で読む</a><span class="ln" id="L289">289</span>  - Pura.say:
 <span class="ln" id="L290">290</span>      styles:
 <span class="ln" id="L291">291</span>      - pura
 <span class="ln" id="L292">292</span>      anchor: practice-4
-<span class="ln" id="L293">293</span>      text: &quot;利用許可のあるGitHub練習先がある場合は「Git のリモートリポジトリを開く…」も試せるよ。&quot;
+<span class="ln" id="L293">293</span>      text: &quot;利用許可のあるGitHub練習先がある場合は、「Git のリモートリポジトリを開く…」も試せますよ。&quot;
 <span class="ln" id="L294">294</span>      waitFor: advance
 </div><span class="ln" id="L295">295</span>  - goto: more
 <span class="ln" id="L296">296</span><span id="scene-more"></span>  more:
@@ -325,38 +325,38 @@
 <span class="ln" id="L325">325</span>      styles:
 <span class="ln" id="L326">326</span>      - pura
 <span class="ln" id="L327">327</span>      anchor: question
-<span class="ln" id="L328">328</span>      text: 'GitHubからSB3をダウンロードすることとcloneすることは同じ？
-</div><span class="ln" id="L329">329</span>
-<span class="ln" id="L330">330</span>        答えを考えてから次へ進もう。'
+<span class="ln" id="L328">328</span>      text: |-
+<span class="ln" id="L329">329</span>        GitHubからSB3をダウンロードすることと、cloneすることは同じでしょうか？
+<span class="ln" id="L330">330</span>        答えを考えてから、次へ進んでくださいね。
 <span class="ln" id="L331">331</span>      waitFor: advance
-<div class="action" id="explanation"><a class="say" href="../github.html#git-clone--explanation">会話で読む</a><span class="ln" id="L332">332</span>  - Pura.say:
+</div><div class="action" id="explanation"><a class="say" href="../github.html#git-clone--explanation">会話で読む</a><span class="ln" id="L332">332</span>  - Pura.say:
 <span class="ln" id="L333">333</span>      styles:
 <span class="ln" id="L334">334</span>      - pura
 <span class="ln" id="L335">335</span>      anchor: explanation
-<span class="ln" id="L336">336</span>      text: &quot;違う。cloneはGit履歴とブランチも取得し、別のローカルリポジトリで作業できる。&quot;
+<span class="ln" id="L336">336</span>      text: &quot;違います。cloneはGitの履歴とブランチも取得するので、別のローカルリポジトリで作業できます。&quot;
 <span class="ln" id="L337">337</span>      waitFor: advance
 </div><div class="action" id="caution-0"><a class="say" href="../github.html#git-clone--caution-0">会話で読む</a><span class="ln" id="L338">338</span>  - Pura.say:
 <span class="ln" id="L339">339</span>      styles:
 <span class="ln" id="L340">340</span>      - pura
 <span class="ln" id="L341">341</span>      anchor: caution-0
-<span class="ln" id="L342">342</span>      text: 勝手に他人の公開設定や書込権限を変更しない。アカウントは年齢条件・学校や家庭のルールを守る。
+<span class="ln" id="L342">342</span>      text: &quot;他人の公開設定や書込権限を、勝手に変更しないでください。アカウントについては、年齢条件と、学校や家庭のルールを守りましょう。&quot;
 <span class="ln" id="L343">343</span>      waitFor: advance
 </div><div class="action" id="caution-1"><a class="say" href="../github.html#git-clone--caution-1">会話で読む</a><span class="ln" id="L344">344</span>  - Moko.say:
 <span class="ln" id="L345">345</span>      styles:
 <span class="ln" id="L346">346</span>      - moko
 <span class="ln" id="L347">347</span>      anchor: caution-1
-<span class="ln" id="L348">348</span>      text: &quot;プラとモコのコピーがそれぞれ独立していることを説明しよう。&quot;
+<span class="ln" id="L348">348</span>      text: &quot;プラのコピーとぼくのコピーは別々。ぼくが自分のをいじっても、プラのは変わらない。うん、説明できた！&quot;
 <span class="ln" id="L349">349</span>      waitFor: advance
 </div><span class="ln" id="L350">350</span>  - Moko.setSkin: MokoCelebrate
 <div class="action" id="takeaway"><a class="say" href="../github.html#git-clone--takeaway">会話で読む</a><span class="ln" id="L351">351</span>  - Moko.say:
 <span class="ln" id="L352">352</span>      styles:
 <span class="ln" id="L353">353</span>      - moko
 <span class="ln" id="L354">354</span>      anchor: takeaway
-<span class="ln" id="L355">355</span>      text: '終了時に確かめること：プラ・モコの別々のコピーがBを持つ。
-</div><span class="ln" id="L356">356</span>
-<span class="ln" id="L357">357</span>        操作できなかった部分は未実施として記録するね。'
+<span class="ln" id="L355">355</span>      text: |-
+<span class="ln" id="L356">356</span>        終わる前にチェック！ プラとモコの別々のコピーが、どっちもBを持ってる。
+<span class="ln" id="L357">357</span>        操作できなかったところは、未実施って記録しとくね。
 <span class="ln" id="L358">358</span>      waitFor: advance
-<span class="ln" id="L359">359</span>bubbleStyles:
+</div><span class="ln" id="L359">359</span>bubbleStyles:
 <span class="ln" id="L360">360</span>  pura:
 <span class="ln" id="L361">361</span>    fillColor: '#cfe2ff'
 <span class="ln" id="L362">362</span>  moko:

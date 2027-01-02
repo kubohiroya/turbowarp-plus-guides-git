@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>台本：Git：変更を提案して相談しよう</title><style>:root{color-scheme:light dark;--page:#f3f5fa;--ink:#263044;--card:#fff;--line:#d8dce7;--link:#584087;--soft:#eee8ff;--muted:#6b7389;--quote:#f7f5fc;--hit:#fff3c4}@media (prefers-color-scheme:dark){:root{--page:#172037;--ink:#edf2ff;--card:#222e47;--line:#435371;--link:#cabaff;--soft:#3e386b;--muted:#a3adc6;--quote:#2a3552;--hit:#5b4b12}}body{font:16px/1.8 system-ui,sans-serif;background:var(--page);color:var(--ink);margin:0}main{max-width:1760px;margin:auto;padding:24px}article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:18px 0}h1{font-size:26px}h2{font-size:20px}a{color:var(--link)}a:focus-visible{outline:3px solid currentColor}img{max-width:100%;height:auto}nav,a[data-project]{display:block;margin:12px 0}a[data-project]{padding:8px 12px;background:var(--soft);border-radius:6px}details{margin-top:12px}li{margin:6px 0}pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 0;overflow-x:auto;font:13px/1.6 ui-monospace,monospace}span.ln{display:inline-block;width:4em;padding-right:1em;text-align:right;color:var(--muted);user-select:none}div.action{position:relative}a.say{position:absolute;right:12px;font:12px system-ui,sans-serif}li:target,div.action:target{background:var(--hit,#fff3c4);outline:3px solid #f0c24b;border-radius:6px}a.term{color:inherit;text-decoration:underline dotted var(--link,#7051b5) 2px;text-underline-offset:3px}dfn{font-style:normal;font-weight:bold}</style><turbowarp-plus-header family-only data-guide-family><a href="https://kubohiroya.github.io/turbowarp-plus-packages/" style="display:block;padding:.5rem 1rem;font:600 .92rem/1.6 system-ui,sans-serif">TurboWarp Plus</a></turbowarp-plus-header><script type="module" data-guide-family src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js"></script><main><div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="../../index.html">講座トップ</a></div><nav><a href="../../glossary.html">用語索引</a> · <a href="../index.html">講座一覧</a> · <a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&autoplay=1&screen=editor&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-pr-review-4.0.sb3%3Fv%3Df7ed38481a382e53">作品をエディターで開く</a></nav><h1>台本：Git：変更を提案して相談しよう</h1><p>作品に入っている紙芝居の台本（<code>git-pr-review.k4.yml</code>）です。黄色の枠は、索引から選んだセリフを表示するシーンのアクションです。場面：<a href="#scene-motivation">動機</a> · <a href="#scene-feature">機能</a> · <a href="#scene-practice">使い方</a> · <a href="#scene-more">補足</a></p><pre><span class="ln" id="L1">1</span># この単元の正本。会話・場面・操作の順序をここで編集します。
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>台本：Git：変更を提案して相談しよう</title><style>:root{color-scheme:light dark;--page:#f3f5fa;--ink:#263044;--card:#fff;--line:#d8dce7;--link:#584087;--soft:#eee8ff;--muted:#6b7389;--quote:#f7f5fc;--hit:#fff3c4}@media (prefers-color-scheme:dark){:root{--page:#172037;--ink:#edf2ff;--card:#222e47;--line:#435371;--link:#cabaff;--soft:#3e386b;--muted:#a3adc6;--quote:#2a3552;--hit:#5b4b12}}body{font:16px/1.8 system-ui,sans-serif;background:var(--page);color:var(--ink);margin:0}main{max-width:1760px;margin:auto;padding:24px}article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:18px 0}h1{font-size:26px}h2{font-size:20px}a{color:var(--link)}a:focus-visible{outline:3px solid currentColor}img{max-width:100%;height:auto}nav,a[data-project]{display:block;margin:12px 0}a[data-project]{padding:8px 12px;background:var(--soft);border-radius:6px}details{margin-top:12px}li{margin:6px 0}pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 0;overflow-x:auto;font:13px/1.6 ui-monospace,monospace}span.ln{display:inline-block;width:4em;padding-right:1em;text-align:right;color:var(--muted);user-select:none}div.action{position:relative}a.say{position:absolute;right:12px;font:12px system-ui,sans-serif}li:target,div.action:target{background:var(--hit,#fff3c4);outline:3px solid #f0c24b;border-radius:6px}a.term{color:inherit;text-decoration:underline dotted var(--link,#7051b5) 2px;text-underline-offset:3px}dfn{font-style:normal;font-weight:bold}</style><turbowarp-plus-header family-only data-guide-family><a href="https://kubohiroya.github.io/turbowarp-plus-packages/" style="display:block;padding:.5rem 1rem;font:600 .92rem/1.6 system-ui,sans-serif">TurboWarp Plus</a></turbowarp-plus-header><script type="module" data-guide-family src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js"></script><main><div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="../../index.html">講座トップ</a></div><nav><a href="../../glossary.html">用語索引</a> · <a href="../index.html">講座一覧</a> · <a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&autoplay=1&screen=editor&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-pr-review-4.0.sb3%3Fv%3D8c8d061bc36bd668">作品をエディターで開く</a></nav><h1>台本：Git：変更を提案して相談しよう</h1><p>作品に入っている紙芝居の台本（<code>git-pr-review.k4.yml</code>）です。黄色の枠は、索引から選んだセリフを表示するシーンのアクションです。場面：<a href="#scene-motivation">動機</a> · <a href="#scene-feature">機能</a> · <a href="#scene-practice">使い方</a> · <a href="#scene-more">補足</a></p><pre><span class="ln" id="L1">1</span># この単元の正本。会話・場面・操作の順序をここで編集します。
 <span class="ln" id="L2">2</span>kamishibai: '4.0'
 <span class="ln" id="L3">3</span>stage:
 <span class="ln" id="L4">4</span>  width: 480
@@ -55,19 +55,19 @@
 <span class="ln" id="L55">55</span>      styles:
 <span class="ln" id="L56">56</span>      - moko
 <span class="ln" id="L57">57</span>      anchor: want
-<span class="ln" id="L58">58</span>      text: 変更を送ったから、もうmainに入れていいよね？
+<span class="ln" id="L58">58</span>      text: &quot;変更、送ったよ。もうmainに入れちゃっていいよね？ おやつの時間なんだけど。&quot;
 <span class="ln" id="L59">59</span>      waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../github.html#git-pr-review--clarify">会話で読む</a><span class="ln" id="L60">60</span>  - Pura.say:
 <span class="ln" id="L61">61</span>      styles:
 <span class="ln" id="L62">62</span>      - pura
 <span class="ln" id="L63">63</span>      anchor: clarify
-<span class="ln" id="L64">64</span>      text: &quot;共同制作では、mainに取り込む前に変更を提案し、仲間に見て確かめてもらうと安心だよ。これをレビューと呼ぶんだ。&quot;
+<span class="ln" id="L64">64</span>      text: &quot;おやつの前に、もうひと手間だけ。共同制作では、mainに取り込む前に変更を提案し、仲間に見て確かめてもらうと安心です。これをレビューと呼びます。&quot;
 <span class="ln" id="L65">65</span>      waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../github.html#git-pr-review--answer">会話で読む</a><span class="ln" id="L66">66</span>  - Moko.say:
 <span class="ln" id="L67">67</span>      styles:
 <span class="ln" id="L68">68</span>      - moko
 <span class="ln" id="L69">69</span>      anchor: answer
-<span class="ln" id="L70">70</span>      text: &quot;その提案はGitHubではどうやって出すの？&quot;
+<span class="ln" id="L70">70</span>      text: &quot;提案って、GitHubだとどうやって出すの？&quot;
 <span class="ln" id="L71">71</span>      waitFor: advance
 </div><span class="ln" id="L72">72</span>  - goto: feature
 <span class="ln" id="L73">73</span><span id="scene-feature"></span>  feature:
@@ -106,9 +106,9 @@
 <span class="ln" id="L106">106</span>        - span: {text: &quot;Pull Request（プルリクエスト）&quot;, style: keyword}
 <span class="ln" id="L107">107</span>        - &quot;、略して&quot;
 <span class="ln" id="L108">108</span>        - span: {text: &quot;PR&quot;, style: keyword}
-<span class="ln" id="L109">109</span>        - &quot;を使うよ。&quot;
+<span class="ln" id="L109">109</span>        - &quot;を使います。&quot;
 <span class="ln" id="L110">110</span>        - span: {text: &quot;変更を取り込んでほしいという提案&quot;, style: keyword}
-<span class="ln" id="L111">111</span>        - &quot;なんだ。&quot;
+<span class="ln" id="L111">111</span>        - &quot;のことです。&quot;
 <span class="ln" id="L112">112</span>      figure:
 <span class="ln" id="L113">113</span>        asset: figure_git_pr_review
 <span class="ln" id="L114">114</span>        alt: &quot;変更を提案して相談しよう：提案元：head、PR：変更の差分と確認結果、取り込み先：base&quot;
@@ -118,37 +118,37 @@
 <span class="ln" id="L118">118</span>      styles:
 <span class="ln" id="L119">119</span>      - pura
 <span class="ln" id="L120">120</span>      anchor: feature-0
-<span class="ln" id="L121">121</span>      text: &quot;Issueは取り組む課題の記録。PRはそのために作った変更の提案。baseは取り込み先、headは提案元だよ。&quot;
+<span class="ln" id="L121">121</span>      text: &quot;Issueは、取り組む課題の記録です。PRは、そのために作った変更の提案です。baseは取り込み先、headは提案元を指しますよ。&quot;
 <span class="ln" id="L122">122</span>      waitFor: advance
 </div><div class="action" id="feature-1"><a class="say" href="../github.html#git-pr-review--feature-1">会話で読む</a><span class="ln" id="L123">123</span>  - Moko.say:
 <span class="ln" id="L124">124</span>      styles:
 <span class="ln" id="L125">125</span>      - moko
 <span class="ln" id="L126">126</span>      anchor: feature-1
-<span class="ln" id="L127">127</span>      text: 変更行が一つなら、レビューはなくてもいい？
+<span class="ln" id="L127">127</span>      text: &quot;変えたの一行だけだよ？ それでもレビューいるの？&quot;
 <span class="ln" id="L128">128</span>      waitFor: advance
 </div><div class="action" id="feature-2"><a class="say" href="../github.html#git-pr-review--feature-2">会話で読む</a><span class="ln" id="L129">129</span>  - Pura.say:
 <span class="ln" id="L130">130</span>      styles:
 <span class="ln" id="L131">131</span>      - pura
 <span class="ln" id="L132">132</span>      anchor: feature-2
-<span class="ln" id="L133">133</span>      text: &quot;変更の目的と差分を読み、実際に動かして確かめよう。レビューは単に賛成することではないよ。&quot;
+<span class="ln" id="L133">133</span>      text: &quot;はい、一行でもお願いします。変更の目的と差分を読み、実際に動かして確かめてください。レビューは、単に賛成することではないんですよ。&quot;
 <span class="ln" id="L134">134</span>      waitFor: advance
 </div><div class="action" id="review-example"><a class="say" href="../github.html#git-pr-review--review-example">会話で読む</a><span class="ln" id="L135">135</span>  - Moko.say:
 <span class="ln" id="L136">136</span>      styles:
 <span class="ln" id="L137">137</span>      - moko
 <span class="ln" id="L138">138</span>      anchor: review-example
-<span class="ln" id="L139">139</span>      text: &quot;「よさそう！」より「星6個を確認したけど、50の間隔で遊べるか試した？」の方が役に立つね。ぼくが今まで書いた『よさそう！』、全部書き直したくなってきた。&quot;
+<span class="ln" id="L139">139</span>      text: &quot;「よさそう！」より「星6個を確認したけど、50の間隔で遊べるか試した？」の方が役に立つのか。今まで書いた『よさそう！』、全部書き直したくなってきた。&quot;
 <span class="ln" id="L140">140</span>      waitFor: advance
 </div><div class="action" id="review-ai"><a class="say" href="../github.html#git-pr-review--review-ai">会話で読む</a><span class="ln" id="L141">141</span>  - Pura.say:
 <span class="ln" id="L142">142</span>      styles:
 <span class="ln" id="L143">143</span>      - pura
 <span class="ln" id="L144">144</span>      anchor: review-ai
-<span class="ln" id="L145">145</span>      text: &quot;その通り。AIが作った変更でも、何を確かめたかと分からない点を伝えるのが大事だよ。&quot;
+<span class="ln" id="L145">145</span>      text: &quot;その気持ちがあれば十分ですよ。AIが作った変更でも、何を確かめたかと、分からない点を伝えるのが大事です。&quot;
 <span class="ln" id="L146">146</span>      waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../github.html#git-pr-review--how">会話で読む</a><span class="ln" id="L147">147</span>  - Moko.say:
 <span class="ln" id="L148">148</span>      styles:
 <span class="ln" id="L149">149</span>      - moko
 <span class="ln" id="L150">150</span>      anchor: how
-<span class="ln" id="L151">151</span>      text: &quot;作者とレビューする人（レビュアー）の役を交代して、具体的な質問を出す練習をしよう。&quot;
+<span class="ln" id="L151">151</span>      text: &quot;じゃあ、作者とレビューする人（レビュアー）、交代でやろう。ちゃんと具体的に質問するからね。&quot;
 <span class="ln" id="L152">152</span>      waitFor: advance
 </div><span class="ln" id="L153">153</span>  - goto: practice
 <span class="ln" id="L154">154</span><span id="scene-practice"></span>  practice:
@@ -184,54 +184,54 @@
 <span class="ln" id="L184">184</span>      - pura
 <span class="ln" id="L185">185</span>      anchor: prepare
 <span class="ln" id="L186">186</span>      point: {block: key}
-<span class="ln" id="L187">187</span>      text: &quot;Gキーのコードを変えたら、どの数を確認する？練習ガイドの模擬PRを開こう。許可済みGitHub練習先がなくてもレビューの練習はできるよ。&quot;
+<span class="ln" id="L187">187</span>      text: &quot;Gキーのコードを変えたら、どの数を確認しますか？ 練習ガイドの模擬PRを開いてください。許可済みGitHub練習先がなくても、レビューの練習はできますよ。&quot;
 <span class="ln" id="L188">188</span>      waitFor: advance
 </div><div class="action" id="mock-first"><a class="say" href="../github.html#git-pr-review--mock-first">会話で読む</a><span class="ln" id="L189">189</span>  - Pura.say:
 <span class="ln" id="L190">190</span>      styles: [pura]
 <span class="ln" id="L191">191</span>      anchor: mock-first
 <span class="ln" id="L192">192</span>      point: tutorial.notes
-<span class="ln" id="L193">193</span>      text: &quot;まずは紙の上で試そう。「解説」の図で、提案を出す人と読む人を指でたどってみよう。&quot;
+<span class="ln" id="L193">193</span>      text: &quot;まずは紙の上で試しましょう。「解説」の図で、提案を出す人と読む人を指でたどってみてください。&quot;
 <span class="ln" id="L194">194</span>      waitFor: advance
 </div><div class="action" id="practice-0"><a class="say" href="../github.html#git-pr-review--practice-0">会話で読む</a><span class="ln" id="L195">195</span>  - Pura.say:
 <span class="ln" id="L196">196</span>      styles:
 <span class="ln" id="L197">197</span>      - pura
 <span class="ln" id="L198">198</span>      anchor: practice-0
-<span class="ln" id="L199">199</span>      text: &quot;模擬PRの課題、base=main、head=experiment、目的を読む。&quot;
+<span class="ln" id="L199">199</span>      text: &quot;模擬PRの課題、base=main、head=experiment、目的を読んでください。&quot;
 <span class="ln" id="L200">200</span>      waitFor: advance
 </div><div class="action" id="direction"><a class="say" href="../github.html#git-pr-review--direction">会話で読む</a><span class="ln" id="L201">201</span>  - Moko.say:
 <span class="ln" id="L202">202</span>      styles: [moko]
 <span class="ln" id="L203">203</span>      anchor: direction
-<span class="ln" id="L204">204</span>      text: &quot;取り込み先のbaseがmain。変更を出す側のheadがexperiment。どちらを変えたいかを先に読むんだね。&quot;
+<span class="ln" id="L204">204</span>      text: &quot;変更をもらう側のbaseがmain、出す側のheadがexperiment。先に、どっちが変わるのか見ておくんだね。&quot;
 <span class="ln" id="L205">205</span>      waitFor: advance
 </div><div class="action" id="practice-1"><a class="say" href="../github.html#git-pr-review--practice-1">会話で読む</a><span class="ln" id="L206">206</span>  - Moko.say:
 <span class="ln" id="L207">207</span>      styles:
 <span class="ln" id="L208">208</span>      - moko
 <span class="ln" id="L209">209</span>      anchor: practice-1
-<span class="ln" id="L210">210</span>      text: &quot;作者役は何をなぜ変えたか、確認した結果とまだ確認していないことを書く。&quot;
+<span class="ln" id="L210">210</span>      text: &quot;ぼくが作者役ね。何をなんで変えたか、確認した結果、それと……まだ確認してないこと。正直に書いたよ。&quot;
 <span class="ln" id="L211">211</span>      waitFor: advance
 </div><div class="action" id="review-gap"><a class="say" href="../github.html#git-pr-review--review-gap">会話で読む</a><span class="ln" id="L212">212</span>  - Pura.say:
 <span class="ln" id="L213">213</span>      styles: [pura]
 <span class="ln" id="L214">214</span>      anchor: review-gap
 <span class="ln" id="L215">215</span>      point: {block: call, input: count}
-<span class="ln" id="L216">216</span>      text: &quot;たとえば「間隔だけを変えた」と書かれていたら、左の個数は6のままかな？ 実行して確かめるところを決めよう。&quot;
+<span class="ln" id="L216">216</span>      text: &quot;たとえば「間隔だけを変えた」と書かれていたら、左の個数は6のままでしょうか？ 実行して確かめるところを決めましょう。&quot;
 <span class="ln" id="L217">217</span>      waitFor: advance
 </div><div class="action" id="practice-2"><a class="say" href="../github.html#git-pr-review--practice-2">会話で読む</a><span class="ln" id="L218">218</span>  - Pura.say:
 <span class="ln" id="L219">219</span>      styles:
 <span class="ln" id="L220">220</span>      - pura
 <span class="ln" id="L221">221</span>      anchor: practice-2
-<span class="ln" id="L222">222</span>      text: &quot;レビュアー役は差分と実行の観察結果を比べ、目的に合っているか判断する。&quot;
+<span class="ln" id="L222">222</span>      text: &quot;レビュアー役は、差分と実行の観察結果を比べ、目的に合っているか判断してください。&quot;
 <span class="ln" id="L223">223</span>      waitFor: advance
 </div><div class="action" id="practice-3"><a class="say" href="../github.html#git-pr-review--practice-3">会話で読む</a><span class="ln" id="L224">224</span>  - Moko.say:
 <span class="ln" id="L225">225</span>      styles:
 <span class="ln" id="L226">226</span>      - moko
 <span class="ln" id="L227">227</span>      anchor: practice-3
-<span class="ln" id="L228">228</span>      text: &quot;具体的な疑問を一つ書く。作者が改善案を返し、更新した差分を読む。&quot;
+<span class="ln" id="L228">228</span>      text: &quot;具体的な疑問を一つ書いた。作者から改善案が返ってきたら、更新した差分をもう一回読むね。&quot;
 <span class="ln" id="L229">229</span>      waitFor: advance
 </div><div class="action" id="practice-4"><a class="say" href="../github.html#git-pr-review--practice-4">会話で読む</a><span class="ln" id="L230">230</span>  - Pura.say:
 <span class="ln" id="L231">231</span>      styles:
 <span class="ln" id="L232">232</span>      - pura
 <span class="ln" id="L233">233</span>      anchor: practice-4
-<span class="ln" id="L234">234</span>      text: &quot;許可済み練習先がある場合だけ実PRを作成し、修正をコミット・pushして再レビューする。&quot;
+<span class="ln" id="L234">234</span>      text: &quot;実PRを作成するのは、許可済み練習先がある場合だけです。修正をコミット・pushして、再レビューしてもらいましょう。&quot;
 <span class="ln" id="L235">235</span>      waitFor: advance
 </div><span class="ln" id="L236">236</span>  - goto: more
 <span class="ln" id="L237">237</span><span id="scene-more"></span>  more:
@@ -266,38 +266,38 @@
 <span class="ln" id="L266">266</span>      styles:
 <span class="ln" id="L267">267</span>      - pura
 <span class="ln" id="L268">268</span>      anchor: question
-<span class="ln" id="L269">269</span>      text: '『よさそう！』だけのレビューと、確認結果を書いたレビューの違いは？
-</div><span class="ln" id="L270">270</span>
-<span class="ln" id="L271">271</span>        答えを考えてから次へ進もう。'
+<span class="ln" id="L269">269</span>      text: |-
+<span class="ln" id="L270">270</span>        『よさそう！』だけのレビューと、確認結果を書いたレビューの違いは何でしょうか？
+<span class="ln" id="L271">271</span>        答えを考えてから、次へ進んでくださいね。
 <span class="ln" id="L272">272</span>      waitFor: advance
-<div class="action" id="explanation"><a class="say" href="../github.html#git-pr-review--explanation">会話で読む</a><span class="ln" id="L273">273</span>  - Pura.say:
+</div><div class="action" id="explanation"><a class="say" href="../github.html#git-pr-review--explanation">会話で読む</a><span class="ln" id="L273">273</span>  - Pura.say:
 <span class="ln" id="L274">274</span>      styles:
 <span class="ln" id="L275">275</span>      - pura
 <span class="ln" id="L276">276</span>      anchor: explanation
-<span class="ln" id="L277">277</span>      text: 後者はどこを見て何を試したか伝えられる。問題が残っていれば具体的に指摘できる。
+<span class="ln" id="L277">277</span>      text: &quot;後者は、どこを見て何を試したかを伝えられます。問題が残っていれば、具体的に指摘できますよ。&quot;
 <span class="ln" id="L278">278</span>      waitFor: advance
 </div><div class="action" id="caution-0"><a class="say" href="../github.html#git-pr-review--caution-0">会話で読む</a><span class="ln" id="L279">279</span>  - Pura.say:
 <span class="ln" id="L280">280</span>      styles:
 <span class="ln" id="L281">281</span>      - pura
 <span class="ln" id="L282">282</span>      anchor: caution-0
-<span class="ln" id="L283">283</span>      text: 書込権限がない場合は公開PRの閲覧や模擬レビューを使う。承認される前に勝手にマージしない。
+<span class="ln" id="L283">283</span>      text: &quot;書込権限がない場合は、公開PRの閲覧や模擬レビューを使ってください。承認される前に、勝手にマージしないでくださいね。&quot;
 <span class="ln" id="L284">284</span>      waitFor: advance
 </div><div class="action" id="caution-1"><a class="say" href="../github.html#git-pr-review--caution-1">会話で読む</a><span class="ln" id="L285">285</span>  - Moko.say:
 <span class="ln" id="L286">286</span>      styles:
 <span class="ln" id="L287">287</span>      - moko
 <span class="ln" id="L288">288</span>      anchor: caution-1
-<span class="ln" id="L289">289</span>      text: 自分の変更について、相手が再現できる確認方法を書いてみよう。
+<span class="ln" id="L289">289</span>      text: &quot;ぼくの変更の確認方法、相手も同じようにできるかな。レシピみたいに、順番に書いてみるね。&quot;
 <span class="ln" id="L290">290</span>      waitFor: advance
 </div><span class="ln" id="L291">291</span>  - Moko.setSkin: MokoCelebrate
 <div class="action" id="takeaway"><a class="say" href="../github.html#git-pr-review--takeaway">会話で読む</a><span class="ln" id="L292">292</span>  - Moko.say:
 <span class="ln" id="L293">293</span>      styles:
 <span class="ln" id="L294">294</span>      - moko
 <span class="ln" id="L295">295</span>      anchor: takeaway
-<span class="ln" id="L296">296</span>      text: '終了時に確かめること：レビューコメントと修正・再レビューの記録。
-</div><span class="ln" id="L297">297</span>
-<span class="ln" id="L298">298</span>        操作できなかった部分は未実施として記録するね。'
+<span class="ln" id="L296">296</span>      text: |-
+<span class="ln" id="L297">297</span>        終わる前にチェック！ レビューコメントと、修正・再レビューの記録がある。
+<span class="ln" id="L298">298</span>        操作できなかったところは、未実施って記録しとくね。
 <span class="ln" id="L299">299</span>      waitFor: advance
-<span class="ln" id="L300">300</span>bubbleStyles:
+</div><span class="ln" id="L300">300</span>bubbleStyles:
 <span class="ln" id="L301">301</span>  pura:
 <span class="ln" id="L302">302</span>    fillColor: '#cfe2ff'
 <span class="ln" id="L303">303</span>  moko:

@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "\"Please don't open this box.\" Isn't that a little vague? Which box?",
+          "text": "\"Please don't open this box.\" Isn't that a bit stiff? And which box, anyway?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "Shall we put in the name of the box? Let's make sure we can see later what we changed.",
+          "text": "Then shall we put in the name of the box? Let us make sure we can see later what we changed.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "Yes. I want to leave the answer as it is.",
+          "text": "Yeah, put it in. I want to leave the answer alone.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,7 +80,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "YAML is a way of writing that shows which items belong together, with things like the spaces at the start of a line.",
+          "text": "YAML is a way of writing that shows which items belong together, with things like the spaces at the start of a line. Even the spaces have a meaning, which is so beautiful... oh, let us go on.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -95,7 +95,7 @@
         {
           "id": "look-closely",
           "actor": "pura",
-          "text": "welcome is the name of the scene, and Princess.say is the cue for the Princess to speak. First, find the line to the right of text. Leave the spaces at the start of the line as they are.",
+          "text": "welcome is the name of the scene, and Princess.say is the cue for the Princess to speak. First, please find the line to the right of text. Leave the spaces at the start of the line as they are.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -110,7 +110,7 @@
         {
           "id": "feature-0",
           "actor": "moko",
-          "text": "I'll change text in Princess.say to \"Please don't open this tamatebako.\"",
+          "text": "I changed text in Princess.say to \"Please don't open this tamatebako.\" I didn't touch the spaces.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -125,7 +125,7 @@
         {
           "id": "feature-1",
           "actor": "pura",
-          "text": "Look at the answer that follows and how long it's shown, too. Did only the line you meant change?",
+          "text": "Please look at the answer that follows and how long it is shown, too. Did only the line you meant change?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -140,7 +140,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "After saving, I look at the diff and write in the commit why I changed it.",
+          "text": "I save it and look at the diff. Then I write in the commit why I changed it. I forget things fast.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -161,7 +161,7 @@
         {
           "id": "diagram-pause",
           "actor": "pura",
-          "text": "In the moving picture in \"Explanation\", follow which part of the script's diff to keep.",
+          "text": "In the moving picture in \"Explanation\", let us follow which part of the script's diff to keep.",
           "point": "tutorial.notes",
           "placement": {
             "pura": {
@@ -177,7 +177,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "First, click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.",
+          "text": "First, please click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.",
           "point": {
             "block": "preview"
           },
@@ -205,7 +205,7 @@
         {
           "id": "preview-result",
           "actor": "pura",
-          "text": "Look at the last step. Tell the people who read it later, in a few words, why you added the name of the box.",
+          "text": "Please look at the last step. Tell the people who read it later, in a few words, why you added the name of the box.",
           "point": {
             "block": "finish"
           },
@@ -223,7 +223,7 @@
         {
           "id": "ready",
           "actor": "moko",
-          "text": "Now it's time to practice with the group. I opened the group's starting version. Before editing, I check that the list of changes is empty.",
+          "text": "Group practice time! I opened the group's starting version. Before editing, I check that the list of changes is empty.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -238,7 +238,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "On the practice branch lines, open the script embedded in the Stage. In welcome, change \"Please don't open this box.\" to \"Please don't open this tamatebako.\"",
+          "text": "On the practice branch lines, please open the script embedded in the Stage. In welcome, change \"Please don't open this box.\" to \"Please don't open this tamatebako.\"",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -253,7 +253,7 @@
         {
           "id": "practice-1",
           "actor": "pura",
-          "text": "Save and perform it, and check the answer and the ending. In the diff, tell the line of the script apart from the information that's updated automatically. Don't put the screen settings in this record.",
+          "text": "Please save and perform it, and check the answer and the ending. In the diff, tell the line of the script apart from the information that is updated automatically. Do not put the screen settings in this record.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -268,7 +268,7 @@
         {
           "id": "compare-result",
           "actor": "moko",
-          "text": "Now you can tell what the box is called. The answer that follows from Urashima hasn't changed too, has it?",
+          "text": "Now you can tell what the box is called! The answer that follows from Urashima hasn't changed too, has it? Let me look.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -283,7 +283,7 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "Record it with \"Give the name of the box to people who hear it for the first time\", and send it to the group's lines. Update the same branch in the other copy, and check what the Princess says.",
+          "text": "Please record it with \"Give the name of the box to people who hear it for the first time\", and send it to the group's lines. Update the same branch in the other copy, and check what the Princess says.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -298,7 +298,7 @@
         {
           "id": "check",
           "actor": "moko",
-          "text": "Let me make sure what to record. I changed one thing the Princess says, and checked the change in another copy.",
+          "text": "Quick check before I record. I changed one thing the Princess says, and saw the change in another copy, too.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -318,8 +318,8 @@
       "steps": [
         {
           "id": "question",
-          "actor": "pura",
-          "text": "You changed only one line. Why do the number of bytes and the integrity value change, too? Think of your answer, then go on.",
+          "actor": "moko",
+          "text": "You changed only one line. Why do the number of bytes and the integrity value change, too? Think of your own answer, then go on.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -333,8 +333,8 @@
         },
         {
           "id": "explanation",
-          "actor": "moko",
-          "text": "When you save, the length of the script and the value that checks its content are worked out again. Also check that the pictures and sounds haven't changed.",
+          "actor": "pura",
+          "text": "When you save, the length of the script and the value that checks its content are worked out again. Please also check that the pictures and sounds have not changed.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -349,7 +349,7 @@
         {
           "id": "recovery",
           "actor": "pura",
-          "text": "If you can't find the script tab, select the Stage again. Don't fix the integrity value in the JSON by hand. Start the edit over from the copy before the change.",
+          "text": "If you cannot find the script tab, please select the Stage again. Do not fix the integrity value in the JSON by hand. Start the edit over from the copy before the change.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -364,7 +364,7 @@
         {
           "id": "reflection",
           "actor": "moko",
-          "text": "I'll write what I could really do apart from what I worked out from the sample.",
+          "text": "I keep what I really did apart from what I only worked out from the sample.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -379,7 +379,7 @@
         {
           "id": "caution",
           "actor": "pura",
-          "text": "When you receive a change, update your copy, then open it again. Don't judge while you're still looking at the old screen.",
+          "text": "When you receive a change, please update your copy, then open it again. Please do not judge while you are still looking at the old screen.",
           "placement": {
             "pura": {
               "target": "code.workspace",

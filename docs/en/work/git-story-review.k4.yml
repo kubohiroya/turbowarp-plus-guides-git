@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I looked at the diff. "I'll take it home just as it is." I like it!
+        text: I looked at your diff, Pura. "I'll take it home just as it is." I like it!
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: Thanks. Did you perform the new one?
+        text: Thank you very much. By the way, did you perform the new one?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: Oh, the lid of the box is open!
+        text: Doing it now. ...Oh, the lid of the box is open!
         waitFor: advance
     - goto: feature
   feature:
@@ -111,11 +111,11 @@ scenes:
           - pura
         anchor: capability
         text:
-          - "When you "
+          - "You found it because you ran it. When you "
           - span:
               text: review
               style: keyword
-          - " a PR, open the version on the side that proposes it, and check the movement and the words together."
+          - " a PR, please open the version on the side that proposes it, and check the movement and the words together."
         waitFor: advance
         figure:
           asset: figure_git_story_review
@@ -125,25 +125,25 @@ scenes:
         styles:
           - moko
         anchor: feature-0
-        text: '"On the beach, the box opens just before Urashima talks about taking it home." Is that clear?'
+        text: '"On the beach, the box opens just before Urashima talks about taking it home." Does that make sense?'
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: feature-1
-        text: Yes. If you also tell me what you expected, I know which picture to change it to.
+        text: Yes, that is very clear. If you also tell me what you expected, I know which picture to change it to.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: look-closely
-        text: You hear "take it home", but what if the box is open in the picture? The reviewer watches until after the last line.
+        text: You hear "take it home", but what if the box is open in the picture? The reviewer should please watch until after the last line.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: I'll add, "Please show Urashima holding the closed box, and watch it again to the end."
+        text: Then I'll add, "Please show Urashima holding the closed box, and watch it again to the end."
         waitFor: advance
     - goto: practice
   practice:
@@ -179,13 +179,13 @@ scenes:
           - pura
         anchor: diagram-pause
         point: tutorial.notes
-        text: In the moving picture in "Explanation", follow the proposal until it reaches the other person.
+        text: In the moving picture in "Explanation", let us follow the proposal until it reaches the other person.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: prepare
-        text: First, click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.
+        text: First, please click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.
         waitFor: advance
         point:
           block: preview
@@ -195,43 +195,43 @@ scenes:
         anchor: preview-result
         point:
           block: finish
-        text: Look at the steps for the person who receives it. When you hear that it's fixed, get the new version again.
+        text: Please look at the steps for the person who receives it. When you hear that it is fixed, get the new version again.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: ready
-        text: Now it's time to practice with the group. We've shared ending-keep. If you're joining here, get the group's proposed version and the original version ready.
+        text: Group practice time! We've shared ending-keep. If you're joining here, get the group's proposed version and the original version ready.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-0
-        text: Open a PR from ending-keep into main. Write the issue's number, the scene you want people to look at, and the steps to play it.
+        text: Please open a PR from ending-keep into main. Write the issue's number, the scene you want people to look at, and the steps to play it.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-1
-        text: The reviewer compares Files changed with a performance of the proposed version. Check the last costume, the last line and the Dragon Castle scene.
+        text: The reviewer should please compare Files changed with a performance of the proposed version. Check the last costume, the last line and the Dragon Castle scene.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: compare-result
-        text: The last line is right. I can say, "The box is still open, so please change it to the closed costume."
+        text: The last line is right. But the box is still open. I can write, "Please change it to the closed costume."
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-2
-        text: The author sends the fix to the same branch, and the reviewer performs it again from the new commit. Write down the ID before the merge, for Unit 23.
+        text: The author should please send the fix to the same branch, and the reviewer performs it again from the new commit. Write down the ID before the merge, for Unit 23.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: check
-        text: Let me make sure what to record. We have the proposal, comments based on the performance, the fix and the second check.
+        text: Quick check before I record. The proposal, what we thought of the performance, the fix and the second check. We have records of them all!
         waitFor: advance
     - goto: more
   more:
@@ -262,35 +262,35 @@ scenes:
                     
                     4 
                   - variable: more_title
-    - Pura.say:
-        styles:
-          - pura
-        anchor: question
-        text: What could you add to "It was good!" so that it helps with the next edit? Think of your answer, then go on.
-        waitFor: advance
     - Moko.say:
         styles:
           - moko
+        anchor: question
+        text: What could you add to "It was good!" so that it helps with the next edit? Think of your own answer, then go on.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
         anchor: explanation
-        text: 'Say where you looked and what could be better: "No smoke came out on the beach. I could read the last line, but the hesitating line before it was too short."'
+        text: 'Please say where you looked and what could be better, for example: "No smoke came out on the beach. I could read the last line, but the hesitating line before it was too short."'
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: recovery
-        text: If the diff is empty, check which way you're comparing and which commits you've sent. Never write over the copy the other person is working on.
+        text: If the diff is empty, please check which way you are comparing and which commits you have sent. Please never write over the copy the other person is working on.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: reflection
-        text: I'll write what I could really do apart from what I worked out from the sample.
+        text: I keep what I really did apart from what I only worked out from the sample.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: caution
-        text: Add fixes to the same branch as the proposal. When the ID of the proposed version changes, get it again and check it.
+        text: Please add fixes to the same branch as the proposal. When the ID of the proposed version changes, get it again and check it.
         waitFor: advance
 bubbleStyles:
   pura:

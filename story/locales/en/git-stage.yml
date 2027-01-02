@@ -26,45 +26,45 @@ figures:
       en: A record of that code
 lines:
   want:
-    ja: 宿題とおやつを同じ袋に入れちゃだめって言われたことはあるけど……。星の間隔を変える作業と、まだ使っていない背景案を作る作業があるよ。まとめてコミットしちゃってもいい？
-    en: I've been told not to put homework and snacks in the same bag... I have work that changes the gap between the stars, and work that makes a backdrop idea I'm not using yet. Can I commit it all together?
+    ja: 宿題とおやつは同じ袋に入れちゃだめって言われたけど……。星の間隔を変えるのと、まだ使ってない背景案を作るの、まとめてコミットしちゃだめ？
+    en: "I've been told not to put homework and snacks in the same bag... But changing the gap between the stars, and making a backdrop idea I'm not using yet: can't I commit them together?"
   clarify:
-    ja: 後から変更の理由が分かるように、目的ごとに記録を分けると便利なんだ。
-    en: It helps to split the records by purpose, so that you can see later why you made each change.
+    ja: 袋と同じで、分けるのがおすすめです。目的ごとに記録を分けると、後から変更の理由が分かって便利ですよ。
+    en: Just like the bag, I suggest keeping them separate. If you split the records by purpose, it is easy to see later why you made each change.
   answer:
-    ja: でも、どの変更をコミットに入れるかどうやって決めるの？
-    en: But how do I decide which changes to put in a commit?
+    ja: でもさ、どの変更をコミットに入れるか、どうやって決めるの？
+    en: But how do I decide which changes go in a commit?
   capability:
-    ja: コミットするファイルを選ぶことができるよ。ひとつの目的として説明できて、動作も確かめられるまとまりにしよう。
-    en: You can choose which files to commit. Make a set you can explain as one purpose, and that you can check by running it.
+    ja: コミットするファイルを選べます。ひとつの目的として説明できて、動作も確かめられるまとまりにしましょう。
+    en: You can choose which files to commit. Please make a set you can explain as one purpose, and that you can check by running it.
   feature-0:
-    ja: 例えば星の間隔を調整する記録と、別の背景を考える記録は分けられるね。小さければ何でもいいというわけじゃないよ。
-    en: For example, a record that adjusts the gap between the stars and a record that tries out another backdrop can be split. That doesn't mean the smaller, the better.
+    ja: 例えば、星の間隔を調整する記録と、別の背景を考える記録は分けられます。ただし、小さければ何でもよいというわけではありませんよ。
+    en: For example, a record that adjusts the gap between the stars and a record that tries out another backdrop can be split. However, that does not mean the smaller, the better.
   feature-1:
-    ja: だったらコードだけ選べばいつもいいの？
-    en: So is it always OK to choose only the code?
+    ja: だったら、いつもコードだけ選べばいい？ それなら楽だし。
+    en: Then can I always choose only the code? That'd be easy.
   feature-2:
-    ja: コードが使う新しい画像や音など、動作に必要な素材は一緒に入れよう。実際に含まれる差分を読むのが大切だよ。
-    en: Put in the assets the project needs to work, too, such as a new picture or sound that the code uses. What matters is reading the diff of what really goes in.
+    ja: コードが使う新しい画像や音など、動作に必要な素材は一緒に入れてください。実際に含まれる差分を読むのが大切です。
+    en: Please put in the assets the project needs to work, too, such as a new picture or sound that the code uses. What matters is reading the diff of what really goes in.
   what-stage:
-    ja: Gitのステージって何なの？
-    en: What is staging in Git?
+    ja: Gitのステージって何？ ネコが立ってるとこじゃないよね。
+    en: What's staging in Git? Not the Stage where the cat stands, right?
   stage-definition:
-    ja: 外部Gitで、次のコミットに入れる内容をindexに準備することをステージと呼ぶよ。Plus Editorの記録対象のチェックは画面上の選択で、チェックだけでindexが変わるわけではないよ。
+    ja: 外部Gitで、次のコミットに入れる内容をindexに準備することをステージと呼びます。Plus Editorの記録対象のチェックは画面上の選択で、チェックだけでindexが変わるわけではありません。
     en:
-      - 'In external Git, preparing what goes into the next commit in the '
+      - "In external Git, preparing what goes into the next commit in the "
       - span:
           text: index
           style: keyword
-      - ' is called '
+      - " is called "
       - span:
           text: staging
           style: keyword
-      - '. The check marks for what to record in Plus Editor are '
+      - ". The check marks for what to record in Plus Editor are "
       - span:
           text: choices on the screen
           style: keyword
-      - '. Checking a box alone doesn''t change the '
+      - ". Checking a box alone does not change the "
       - span:
           text: index
           style: keyword
@@ -77,20 +77,20 @@ lines:
         ja: 意味のある記録を残そう
         en: Leave records that mean something
   how:
-    ja: 使っていない背景案なら、今回は記録せず手元に残せそうだね。
-    en: A backdrop idea I'm not using can stay on my device without being recorded this time.
+    ja: 使ってない背景案は、今回は記録しないで手元に残しとけばいいのか。おやつはあとで、だね。
+    en: So the backdrop idea I'm not using just stays on my device, not recorded this time. Snacks for later.
   prepare:
-    ja: 前の単元で背景に描いた印は作品の一部だったね。今回は別のファイルになった背景案を使うよ。
+    ja: 前の単元で背景に描いた印は、作品の一部でしたね。今回は、別のファイルになった背景案を使います。
     en: The mark you drew on the backdrop in the last unit was part of the project. This time we use a backdrop idea that is a separate file.
   practice-0:
-    ja: 練習ZIPの05-selectを新しく開こう。間隔を50にしたコードと、まだ作品で使っていない背景案があるよ。
-    en: Open 05-select from the practice ZIP afresh. It has code with the gap changed to 50, and a backdrop idea that the project doesn't use yet.
+    ja: 練習ZIPの05-selectを新しく開いてください。間隔を50にしたコードと、まだ作品で使っていない背景案があります。
+    en: Please open 05-select from the practice ZIP afresh. It has code with the gap changed to 50, and a backdrop idea that the project does not use yet.
   which-change:
-    ja: この右の数が間隔だね。練習フォルダで、ここを直した変更だけを記録したいな。
+    ja: この右の数が間隔だ。練習フォルダで、ここを直した変更だけを記録したいな。
     en: This number on the right is the gap. In the practice folder, I want to record only the change I made here.
   practice-1:
-    ja: '「コミット」で「講座：星集め」の「コード: 1 か所」を選ぼう。対応する作品ファイルは project.source.json だよ。'
-    en: 'Under "Commit", choose the code change of the "Lesson: Star Collecting" sprite. The matching project file is project.source.json.'
+    ja: '「コミット」で「講座：星集め」の「コード: 1 か所」を選ぶね。これの中身は project.source.json って作品ファイルなんだ。'
+    en: 'Under "Commit", I choose the code change of the "Lesson: Star Collecting" sprite. The project file behind it is project.source.json.'
     figure:
       alt:
         ja: '「変更されているもの」で「コード: 1 か所」にチェックが入り「コミットに含める」と出ている。下の background-draft.svg は「未追跡」で、チェックは入っていない。'
@@ -99,14 +99,14 @@ lines:
         ja: コードだけを選んだ画面：background-draft.svg のチェックは空けておく
         en: 'Only the code is chosen: leave the box for background-draft.svg empty'
   skip-draft:
-    ja: 背景案の background-draft.svg にはチェックを付けない。作品で使っている素材は、うっかり外さないようにね。
-    en: Don't check background-draft.svg, the backdrop idea. But be careful not to leave out assets the project uses.
+    ja: 背景案の background-draft.svg には、チェックを付けないでください。作品で使っている素材は、うっかり外さないようにしてくださいね。
+    en: Please do not check background-draft.svg, the backdrop idea. But please be careful not to leave out assets the project uses.
   practice-2:
-    ja: 必要な素材が他にも変更されていないか読み、選んだファイルと差分を確認する。今のチェックがindexそのものとは限らないよ。
-    en: Check whether other assets the project needs have changed, too, and look at the files you chose and the diff. What's checked now isn't necessarily the index itself.
+    ja: 必要な素材が他にも変更されていないか読み、選んだファイルと差分を確認してください。今のチェックが、indexそのものとは限りませんよ。
+    en: Please check whether other assets the project needs have changed, too, and look at the files you chose and the diff. What is checked now is not necessarily the index itself.
   practice-3:
-    ja: 星が重ならないよう間隔を50に変更、というメッセージを入力してコミットしよう。
-    en: Type the message "Change the gap to 50 so the stars don't overlap", and commit.
+    ja: メッセージは、星が重ならないよう間隔を50に変更、っと。入力したから、コミット！
+    en: For the message, I type "Change the gap to 50 so the stars don't overlap". And commit!
     figure:
       alt:
         ja: '選択したファイルは1件。コミットメッセージに「C: 星が重ならないよう間隔を50に変更」と入り、「コミットの実行」が赤い枠で囲まれている。'
@@ -115,14 +115,14 @@ lines:
         ja: メッセージを入れると「コミットの実行」が押せる
         en: Once you type a message, you can press "Run commit"
   commit-message:
-    ja: このメッセージは、後で履歴を読む人への説明なんだね。
-    en: So this message explains the change to people who read the history later.
+    ja: このメッセージ、あとで履歴を読む人への手紙みたいなものか。読むの、たぶんぼくだけど。
+    en: So this message is like a letter to whoever reads the history later. Probably me.
   check-c:
-    ja: 履歴で今のメッセージを探そう。今回の記録をCと呼ぶよ。
-    en: Find that message in the history. We'll call this record C.
+    ja: 履歴で、今のメッセージを探してください。今回の記録をCと呼びましょう。
+    en: Please find that message in the history. Let us call this record C.
   practice-4:
-    ja: 新しいCが6個・50か調べ、背景案が未記録か確認しよう。次の単元は背景案を別の場所に保管したクリーンな練習コピーで始めよう。
-    en: Check that the new C has 6 stars and a gap of 50, and that the backdrop idea isn't recorded. Start the next unit from a clean practice copy, with the backdrop idea kept somewhere else.
+    ja: 新しいCが6個・50か調べ、背景案が未記録か確認してください。次の単元は、背景案を別の場所に保管したクリーンな練習コピーで始めましょう。
+    en: Please check that the new C has 6 stars and a gap of 50, and that the backdrop idea is not recorded. Start the next unit from a clean practice copy, with the backdrop idea kept somewhere else.
     figure:
       alt:
         ja: 左の履歴のいちばん上に、新しいコミット C がある。右の一覧には background-draft.svg だけが「未追跡」で残っている。
@@ -131,21 +131,21 @@ lines:
         ja: コミットした後：履歴に C が増え、背景案は「未追跡」のまま残る
         en: 'After committing: C is added to the history, and the backdrop idea stays "Untracked"'
   question:
-    ja: '『変更しました』という記録は、未来の自分にどんな情報が足りない？
+    ja: '『変更しました』という記録では、未来の自分にどんな情報が足りないでしょうか？
 
-      答えを考えてから次へ進もう。'
-    en: 'If a record only says "Changed it", what would you be missing later?
-
-      Think of your answer, then go on.'
+      答えを考えてから、次へ進んでくださいね。'
+    en: |-
+      If a record only says "Changed it", what would you be missing later?
+      Please think of your answer, then go on.
   explanation:
-    ja: 何を、なぜ変更したか。例えば『星が重ならないよう間隔を50に変更』と動作確認を添える。
-    en: What you changed, and why. For example, write "Change the gap to 50 so the stars don't overlap" and add how you checked it.
+    ja: 何を、なぜ変更したかです。例えば『星が重ならないよう間隔を50に変更』と書き、動作確認を添えてください。
+    en: What you changed, and why. For example, please write "Change the gap to 50 so the stars don't overlap" and add how you checked it.
   caution-0:
-    ja: ファイル単位の選択では同じファイルに混ざった変更を分けられないことがある。無理に選ばず別作業として整理してから記録しよう。
-    en: Choosing by file might not be able to separate changes mixed in the same file. Don't force it. Sort them out as separate work, then record.
+    ja: ファイル単位の選択では、同じファイルに混ざった変更を分けられないことがあります。無理に選ばず、別作業として整理してから記録してください。
+    en: Choosing by file might not be able to separate changes mixed in the same file. Please do not force it. Sort them out as separate work, and then record.
   caution-1:
-    ja: 目的の異なる変更を二つのコミットに分け、それぞれのメッセージを考えよう。
-    en: Split changes with different purposes into two commits, and think of a message for each.
+    ja: 目的が違う変更なら、コミットも二つ。じゃあ、メッセージも二つ考えなきゃ。なんて書こうかな？
+    en: Different purposes, so two commits. That means I need two messages. What should I write?
   takeaway:
-    ja: Cには間隔の変更だけが入り、未使用の背景案は手元に残る。実際にできなければ未実施と記録するよ。
-    en: Only the change to the gap goes into C, and the unused backdrop idea stays on my device. If I couldn't really do it, I'll record it as not done.
+    ja: Cに入ったのは間隔の変更だけ。使ってない背景案は、ちゃんと手元に残ってる！ 実際にできなかったら、未実施って記録するよ。
+    en: Only the change to the gap went into C, and the unused backdrop idea is still on my device! If I couldn't really do it, I write it down as not done.

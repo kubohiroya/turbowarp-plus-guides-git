@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>台本：Git：作品を安全に公開しよう</title><style>:root{color-scheme:light dark;--page:#f3f5fa;--ink:#263044;--card:#fff;--line:#d8dce7;--link:#584087;--soft:#eee8ff;--muted:#6b7389;--quote:#f7f5fc;--hit:#fff3c4}@media (prefers-color-scheme:dark){:root{--page:#172037;--ink:#edf2ff;--card:#222e47;--line:#435371;--link:#cabaff;--soft:#3e386b;--muted:#a3adc6;--quote:#2a3552;--hit:#5b4b12}}body{font:16px/1.8 system-ui,sans-serif;background:var(--page);color:var(--ink);margin:0}main{max-width:1760px;margin:auto;padding:24px}article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:18px 0}h1{font-size:26px}h2{font-size:20px}a{color:var(--link)}a:focus-visible{outline:3px solid currentColor}img{max-width:100%;height:auto}nav,a[data-project]{display:block;margin:12px 0}a[data-project]{padding:8px 12px;background:var(--soft);border-radius:6px}details{margin-top:12px}li{margin:6px 0}pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 0;overflow-x:auto;font:13px/1.6 ui-monospace,monospace}span.ln{display:inline-block;width:4em;padding-right:1em;text-align:right;color:var(--muted);user-select:none}div.action{position:relative}a.say{position:absolute;right:12px;font:12px system-ui,sans-serif}li:target,div.action:target{background:var(--hit,#fff3c4);outline:3px solid #f0c24b;border-radius:6px}a.term{color:inherit;text-decoration:underline dotted var(--link,#7051b5) 2px;text-underline-offset:3px}dfn{font-style:normal;font-weight:bold}</style><turbowarp-plus-header family-only data-guide-family><a href="https://kubohiroya.github.io/turbowarp-plus-packages/" style="display:block;padding:.5rem 1rem;font:600 .92rem/1.6 system-ui,sans-serif">TurboWarp Plus</a></turbowarp-plus-header><script type="module" data-guide-family src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js"></script><main><div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="../../index.html">講座トップ</a></div><nav><a href="../../glossary.html">用語索引</a> · <a href="../index.html">講座一覧</a> · <a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&autoplay=1&screen=editor&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-publish-safely-4.0.sb3%3Fv%3D7082d1bbc00c66f3">作品をエディターで開く</a></nav><h1>台本：Git：作品を安全に公開しよう</h1><p>作品に入っている紙芝居の台本（<code>git-publish-safely.k4.yml</code>）です。黄色の枠は、索引から選んだセリフを表示するシーンのアクションです。場面：<a href="#scene-motivation">動機</a> · <a href="#scene-feature">機能</a> · <a href="#scene-practice">使い方</a> · <a href="#scene-more">補足</a></p><pre><span class="ln" id="L1">1</span># この単元の正本。会話・場面・操作の順序をここで編集します。
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>台本：Git：作品を安全に公開しよう</title><style>:root{color-scheme:light dark;--page:#f3f5fa;--ink:#263044;--card:#fff;--line:#d8dce7;--link:#584087;--soft:#eee8ff;--muted:#6b7389;--quote:#f7f5fc;--hit:#fff3c4}@media (prefers-color-scheme:dark){:root{--page:#172037;--ink:#edf2ff;--card:#222e47;--line:#435371;--link:#cabaff;--soft:#3e386b;--muted:#a3adc6;--quote:#2a3552;--hit:#5b4b12}}body{font:16px/1.8 system-ui,sans-serif;background:var(--page);color:var(--ink);margin:0}main{max-width:1760px;margin:auto;padding:24px}article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:18px 0}h1{font-size:26px}h2{font-size:20px}a{color:var(--link)}a:focus-visible{outline:3px solid currentColor}img{max-width:100%;height:auto}nav,a[data-project]{display:block;margin:12px 0}a[data-project]{padding:8px 12px;background:var(--soft);border-radius:6px}details{margin-top:12px}li{margin:6px 0}pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 0;overflow-x:auto;font:13px/1.6 ui-monospace,monospace}span.ln{display:inline-block;width:4em;padding-right:1em;text-align:right;color:var(--muted);user-select:none}div.action{position:relative}a.say{position:absolute;right:12px;font:12px system-ui,sans-serif}li:target,div.action:target{background:var(--hit,#fff3c4);outline:3px solid #f0c24b;border-radius:6px}a.term{color:inherit;text-decoration:underline dotted var(--link,#7051b5) 2px;text-underline-offset:3px}dfn{font-style:normal;font-weight:bold}</style><turbowarp-plus-header family-only data-guide-family><a href="https://kubohiroya.github.io/turbowarp-plus-packages/" style="display:block;padding:.5rem 1rem;font:600 .92rem/1.6 system-ui,sans-serif">TurboWarp Plus</a></turbowarp-plus-header><script type="module" data-guide-family src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js"></script><main><div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="../../index.html">講座トップ</a></div><nav><a href="../../glossary.html">用語索引</a> · <a href="../index.html">講座一覧</a> · <a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&autoplay=1&screen=editor&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-publish-safely-4.0.sb3%3Fv%3Dc423b3e183cc4cc4">作品をエディターで開く</a></nav><h1>台本：Git：作品を安全に公開しよう</h1><p>作品に入っている紙芝居の台本（<code>git-publish-safely.k4.yml</code>）です。黄色の枠は、索引から選んだセリフを表示するシーンのアクションです。場面：<a href="#scene-motivation">動機</a> · <a href="#scene-feature">機能</a> · <a href="#scene-practice">使い方</a> · <a href="#scene-more">補足</a></p><pre><span class="ln" id="L1">1</span># この単元の正本。会話・場面・操作の順序をここで編集します。
 <span class="ln" id="L2">2</span>kamishibai: '4.0'
 <span class="ln" id="L3">3</span>stage:
 <span class="ln" id="L4">4</span>  width: 480
@@ -55,19 +55,19 @@
 <span class="ln" id="L55">55</span>      styles:
 <span class="ln" id="L56">56</span>      - moko
 <span class="ln" id="L57">57</span>      anchor: want
-<span class="ln" id="L58">58</span>      text: 公開の直前に、作業メモやパスワードみたいな文字、借りた画像が入っているのを見つけた！
+<span class="ln" id="L58">58</span>      text: &quot;わっ、公開の直前なのに、作業メモとか、パスワードみたいな文字とか、借りた画像が入ってる！&quot;
 <span class="ln" id="L59">59</span>      waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../github.html#git-publish-safely--clarify">会話で読む</a><span class="ln" id="L60">60</span>  - Pura.say:
 <span class="ln" id="L61">61</span>      styles:
 <span class="ln" id="L62">62</span>      - pura
 <span class="ln" id="L63">63</span>      anchor: clarify
-<span class="ln" id="L64">64</span>      text: &quot;公開の前に、作品だけでなくファイルや履歴を確かめよう。秘密や借りた素材は、誰でも見られる場所へ送っていいとは限らないよ。&quot;
+<span class="ln" id="L64">64</span>      text: &quot;公開前に気づけてよかったです。作品だけでなく、ファイルや履歴も確かめましょう。秘密や借りた素材は、誰でも見られる場所へ送ってよいとは限りません。&quot;
 <span class="ln" id="L65">65</span>      waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../github.html#git-publish-safely--answer">会話で読む</a><span class="ln" id="L66">66</span>  - Moko.say:
 <span class="ln" id="L67">67</span>      styles:
 <span class="ln" id="L68">68</span>      - moko
 <span class="ln" id="L69">69</span>      anchor: answer
-<span class="ln" id="L70">70</span>      text: &quot;今の作品から消しておけば、昔の版も見えなくなるの？&quot;
+<span class="ln" id="L70">70</span>      text: &quot;今の作品から消しちゃえば、昔の版でも見えなくなる？&quot;
 <span class="ln" id="L71">71</span>      waitFor: advance
 </div><span class="ln" id="L72">72</span>  - goto: feature
 <span class="ln" id="L73">73</span><span id="scene-feature"></span>  feature:
@@ -102,19 +102,19 @@
 <span class="ln" id="L102">102</span>      styles:
 <span class="ln" id="L103">103</span>      - pura
 <span class="ln" id="L104">104</span>      anchor: capability
-<span class="ln" id="L105">105</span>      text: &quot;Gitには過去の記録が残るから、今のファイルだけを見ても不十分なんだ。&quot;
+<span class="ln" id="L105">105</span>      text: &quot;いいえ。Gitには過去の記録が残るので、今のファイルだけを見ても不十分なんです。&quot;
 <span class="ln" id="L106">106</span>      waitFor: advance
 </div><div class="action" id="feature-0"><a class="say" href="../github.html#git-publish-safely--feature-0">会話で読む</a><span class="ln" id="L107">107</span>  - Pura.say:
 <span class="ln" id="L108">108</span>      styles:
 <span class="ln" id="L109">109</span>      - pura
 <span class="ln" id="L110">110</span>      anchor: feature-0
-<span class="ln" id="L111">111</span>      text: &quot;共有先の公開範囲、権限、作者情報、記録するファイル、過去の履歴、素材の利用条件を確認しよう。&quot;
+<span class="ln" id="L111">111</span>      text: &quot;共有先の公開範囲、権限、作者情報、記録するファイル、過去の履歴、素材の利用条件を、一つずつ確認してください。&quot;
 <span class="ln" id="L112">112</span>      waitFor: advance
 </div><div class="action" id="feature-1"><a class="say" href="../github.html#git-publish-safely--feature-1">会話で読む</a><span class="ln" id="L113">113</span>  - Moko.say:
 <span class="ln" id="L114">114</span>      styles:
 <span class="ln" id="L115">115</span>      - moko
 <span class="ln" id="L116">116</span>      anchor: feature-1
-<span class="ln" id="L117">117</span>      text: .gitignoreに書けば、以前の秘密も全部消える？
+<span class="ln" id="L117">117</span>      text: &quot;.gitignoreってのに書けば、前に入れた秘密も全部消えてくれる？&quot;
 <span class="ln" id="L118">118</span>      waitFor: advance
 </div><div class="action" id="feature-2"><a class="say" href="../github.html#git-publish-safely--feature-2">会話で読む</a><span class="ln" id="L119">119</span>  - Pura.say:
 <span class="ln" id="L120">120</span>      styles:
@@ -124,9 +124,9 @@
 <span class="ln" id="L124">124</span>        - span: {text: &quot;.gitignore（ギットイグノア）&quot;, style: keyword}
 <span class="ln" id="L125">125</span>        - &quot;は主に&quot;
 <span class="ln" id="L126">126</span>        - span: {text: &quot;まだ追跡していないファイル&quot;, style: keyword}
-<span class="ln" id="L127">127</span>        - &quot;（Gitがまだ記録の対象にしていないファイル）を記録候補から外す設定。すでに追跡しているファイルや&quot;
+<span class="ln" id="L127">127</span>        - &quot;（Gitがまだ記録の対象にしていないファイル）を記録候補から外す設定です。すでに追跡しているファイルや&quot;
 <span class="ln" id="L128">128</span>        - span: {text: &quot;過去の記録は消さない&quot;, style: keyword}
-<span class="ln" id="L129">129</span>        - &quot;よ。&quot;
+<span class="ln" id="L129">129</span>        - &quot;のでご注意ください。&quot;
 <span class="ln" id="L130">130</span>      figure:
 <span class="ln" id="L131">131</span>        asset: figure_git_publish_safely
 <span class="ln" id="L132">132</span>        alt: &quot;作品を安全に公開しよう：未追跡のファイル：除外対象、追跡済みファイル：除外されない、過去のコミット：消えない&quot;
@@ -136,19 +136,19 @@
 <span class="ln" id="L136">136</span>      styles:
 <span class="ln" id="L137">137</span>      - moko
 <span class="ln" id="L138">138</span>      anchor: safety-exposure
-<span class="ln" id="L139">139</span>      text: &quot;本物の秘密を公開してしまったら？&quot;
+<span class="ln" id="L139">139</span>      text: &quot;本物の秘密を公開しちゃったら、どうすればいいの？&quot;
 <span class="ln" id="L140">140</span>      waitFor: advance
 </div><div class="action" id="safety-exposure-answer"><a class="say" href="../github.html#git-publish-safely--safety-exposure-answer">会話で読む</a><span class="ln" id="L141">141</span>  - Pura.say:
 <span class="ln" id="L142">142</span>      styles:
 <span class="ln" id="L143">143</span>      - pura
 <span class="ln" id="L144">144</span>      anchor: safety-exposure-answer
-<span class="ln" id="L145">145</span>      text: &quot;まず使えないよう失効・再発行し、関係者に知らせよう。履歴の対応は相談する。昔の版を復元するだけでは漏えいへの対策にならないよ。&quot;
+<span class="ln" id="L145">145</span>      text: &quot;まず使えないよう失効・再発行し、関係者に知らせてください。履歴の対応は相談しましょう。昔の版を復元するだけでは、漏えいへの対策になりません。&quot;
 <span class="ln" id="L146">146</span>      waitFor: advance
 </div><div class="action" id="how"><a class="say" href="../github.html#git-publish-safely--how">会話で読む</a><span class="ln" id="L147">147</span>  - Moko.say:
 <span class="ln" id="L148">148</span>      styles:
 <span class="ln" id="L149">149</span>      - moko
 <span class="ln" id="L150">150</span>      anchor: how
-<span class="ln" id="L151">151</span>      text: &quot;本物の秘密は使わず、ダミーのファイルで違いを確かめよう。ぼくの本物の秘密は、おやつの隠し場所くらいだけどね。&quot;
+<span class="ln" id="L151">151</span>      text: &quot;本物の秘密は使わない。ダミーのファイルで違いを見てみるね。&quot;
 <span class="ln" id="L152">152</span>      waitFor: advance
 </div><span class="ln" id="L153">153</span>  - goto: practice
 <span class="ln" id="L154">154</span><span id="scene-practice"></span>  practice:
@@ -184,30 +184,30 @@
 <span class="ln" id="L184">184</span>      - pura
 <span class="ln" id="L185">185</span>      anchor: prepare
 <span class="ln" id="L186">186</span>      point: {block: key}
-<span class="ln" id="L187">187</span>      text: &quot;Gキーのコード以外に、何が一緒に公開されるかな。ZIPの15-safetyを使おう。追跡済みと未追跡のダミー文字だけで練習するよ。&quot;
+<span class="ln" id="L187">187</span>      text: &quot;Gキーのコード以外に、何が一緒に公開されるでしょうか。ZIPの15-safetyを使ってください。追跡済みと未追跡の、ダミー文字だけで練習します。&quot;
 <span class="ln" id="L188">188</span>      waitFor: advance
 </div><div class="action" id="practice-0"><a class="say" href="../github.html#git-publish-safely--practice-0">会話で読む</a><span class="ln" id="L189">189</span>  - Pura.say:
 <span class="ln" id="L190">190</span>      styles:
 <span class="ln" id="L191">191</span>      - pura
 <span class="ln" id="L192">192</span>      anchor: practice-0
-<span class="ln" id="L193">193</span>      text: &quot;公開先、権限、公開範囲、作者名・メールを確認する。実際の送信は不要だよ。&quot;
+<span class="ln" id="L193">193</span>      text: &quot;公開先、権限、公開範囲、作者名・メールを確認してください。実際の送信は不要です。&quot;
 <span class="ln" id="L194">194</span>      waitFor: advance
 </div><div class="action" id="safety-locations"><a class="say" href="../github.html#git-publish-safely--safety-locations">会話で読む</a><span class="ln" id="L195">195</span>  - Pura.say:
 <span class="ln" id="L196">196</span>      styles: [pura]
 <span class="ln" id="L197">197</span>      anchor: safety-locations
 <span class="ln" id="L198">198</span>      point: tutorial.notes
-<span class="ln" id="L199">199</span>      text: &quot;「解説」で公開前の確認をたどろう。今の画面のほかに、昔の記録から読めるものにも注意してね。&quot;
+<span class="ln" id="L199">199</span>      text: &quot;「解説」で公開前の確認をたどりましょう。今の画面のほかに、昔の記録から読めるものにも注意してくださいね。&quot;
 <span class="ln" id="L200">200</span>      waitFor: advance
 </div><div class="action" id="terminal-dummy"><a class="say" href="../github.html#git-publish-safely--terminal-dummy">会話で読む</a><span class="ln" id="L201">201</span>  - Pura.say:
 <span class="ln" id="L202">202</span>      styles: [pura]
 <span class="ln" id="L203">203</span>      anchor: terminal-dummy
-<span class="ln" id="L204">204</span>      text: &quot;ここからは外部Gitを使うよ。15-safetyの中で、二つのファイル名を1行に一つずつ書いてね。&quot;
+<span class="ln" id="L204">204</span>      text: &quot;ここからは外部Gitを使います。15-safetyの中で、二つのファイル名を1行に一つずつ書いてください。&quot;
 <span class="ln" id="L205">205</span>      waitFor: advance
 </div><div class="action" id="practice-1"><a class="say" href="../github.html#git-publish-safely--practice-1">会話で読む</a><span class="ln" id="L206">206</span>  - Moko.say:
 <span class="ln" id="L207">207</span>      styles:
 <span class="ln" id="L208">208</span>      - moko
 <span class="ln" id="L209">209</span>      anchor: practice-1
-<span class="ln" id="L210">210</span>      text: &quot;.gitignoreに untracked-dummy.txt と tracked-dummy.txt を書き、git status と git ls-files で違いを確かめる。&quot;
+<span class="ln" id="L210">210</span>      text: &quot;.gitignoreに untracked-dummy.txt と tracked-dummy.txt を書いたよ。git status と git ls-files で見ると……二つで結果が違う。なんで？&quot;
 <span class="ln" id="L211">211</span>      figure:
 <span class="ln" id="L212">212</span>        asset: result_publish_safely_practice_1
 <span class="ln" id="L213">213</span>        alt: &quot;.gitignore に二つの名前を書いた後の結果。git status に untracked-dummy.txt は出ない。git ls-files には tracked-dummy.txt がまだ残っている。&quot;
@@ -217,13 +217,13 @@
 <span class="ln" id="L217">217</span>      styles: [pura]
 <span class="ln" id="L218">218</span>      anchor: predict-hidden
 <span class="ln" id="L219">219</span>      point: drawer.gitHistory
-<span class="ln" id="L220">220</span>      text: &quot;履歴に入れた方は、後から隠せるのかな。「Git 履歴」のように前の版を読める場所を思い出してね。&quot;
+<span class="ln" id="L220">220</span>      text: &quot;片方は、すでに履歴に入っているからです。そちらは後から隠せるでしょうか。「Git 履歴」のように、前の版を読める場所を思い出してくださいね。&quot;
 <span class="ln" id="L221">221</span>      waitFor: advance
 </div><div class="action" id="practice-2"><a class="say" href="../github.html#git-publish-safely--practice-2">会話で読む</a><span class="ln" id="L222">222</span>  - Pura.say:
 <span class="ln" id="L223">223</span>      styles:
 <span class="ln" id="L224">224</span>      - pura
 <span class="ln" id="L225">225</span>      anchor: practice-2
-<span class="ln" id="L226">226</span>      text: &quot;git show HEAD:tracked-dummy.txt で、既に記録したダミーが残ることを観察する。&quot;
+<span class="ln" id="L226">226</span>      text: &quot;git show HEAD:tracked-dummy.txt を実行して、既に記録したダミーが残ることを観察してください。&quot;
 <span class="ln" id="L227">227</span>      figure:
 <span class="ln" id="L228">228</span>        asset: result_publish_safely_practice_2
 <span class="ln" id="L229">229</span>        alt: &quot;git show HEAD:tracked-dummy.txt の出力に、ダミーの文字がそのまま出ている。&quot;
@@ -233,13 +233,13 @@
 <span class="ln" id="L233">233</span>      styles:
 <span class="ln" id="L234">234</span>      - moko
 <span class="ln" id="L235">235</span>      anchor: practice-3
-<span class="ln" id="L236">236</span>      text: &quot;READMEとNOTICEで素材の利用条件や著作者表示を確かめる。タグは完成した版を指す名前として使えるよ。&quot;
+<span class="ln" id="L236">236</span>      text: &quot;READMEとNOTICEで、素材の利用条件と著作者表示を見てきた。完成した版には、タグって名前を付けて指せるんだって。&quot;
 <span class="ln" id="L237">237</span>      waitFor: advance
 </div><div class="action" id="practice-4"><a class="say" href="../github.html#git-publish-safely--practice-4">会話で読む</a><span class="ln" id="L238">238</span>  - Pura.say:
 <span class="ln" id="L239">239</span>      styles:
 <span class="ln" id="L240">240</span>      - pura
 <span class="ln" id="L241">241</span>      anchor: practice-4
-<span class="ln" id="L242">242</span>      text: &quot;公開の許可を確認。接続解除とサービス側の認可取り消しは別だよ。公開しない選択もできる。&quot;
+<span class="ln" id="L242">242</span>      text: &quot;公開の許可を確認してください。念のため、接続解除と、サービス側の認可取り消しは別のものです。公開しない選択もできますよ。&quot;
 <span class="ln" id="L243">243</span>      waitFor: advance
 </div><span class="ln" id="L244">244</span>  - goto: more
 <span class="ln" id="L245">245</span><span id="scene-more"></span>  more:
@@ -274,38 +274,38 @@
 <span class="ln" id="L274">274</span>      styles:
 <span class="ln" id="L275">275</span>      - pura
 <span class="ln" id="L276">276</span>      anchor: question
-<span class="ln" id="L277">277</span>      text: '公開済みのファイルから秘密を削除して新しくコミットしたら、もう安全？
-</div><span class="ln" id="L278">278</span>
-<span class="ln" id="L279">279</span>        答えを考えてから次へ進もう。'
+<span class="ln" id="L277">277</span>      text: |-
+<span class="ln" id="L278">278</span>        公開済みのファイルから秘密を削除して、新しくコミットしたら、もう安全でしょうか？
+<span class="ln" id="L279">279</span>        答えを考えてから、次へ進んでくださいね。
 <span class="ln" id="L280">280</span>      waitFor: advance
-<div class="action" id="explanation"><a class="say" href="../github.html#git-publish-safely--explanation">会話で読む</a><span class="ln" id="L281">281</span>  - Pura.say:
+</div><div class="action" id="explanation"><a class="say" href="../github.html#git-publish-safely--explanation">会話で読む</a><span class="ln" id="L281">281</span>  - Pura.say:
 <span class="ln" id="L282">282</span>      styles:
 <span class="ln" id="L283">283</span>      - pura
 <span class="ln" id="L284">284</span>      anchor: explanation
-<span class="ln" id="L285">285</span>      text: いいえ。過去の履歴に残る。失効・再発行などを行い、履歴の対応は関係者と相談する。
+<span class="ln" id="L285">285</span>      text: &quot;いいえ。過去の履歴に残ります。失効・再発行などを行い、履歴の対応は関係者と相談してください。&quot;
 <span class="ln" id="L286">286</span>      waitFor: advance
 </div><div class="action" id="caution-0"><a class="say" href="../github.html#git-publish-safely--caution-0">会話で読む</a><span class="ln" id="L287">287</span>  - Pura.say:
 <span class="ln" id="L288">288</span>      styles:
 <span class="ln" id="L289">289</span>      - pura
 <span class="ln" id="L290">290</span>      anchor: caution-0
-<span class="ln" id="L291">291</span>      text: アカウントの年齢要件や学校・家庭のルール、素材の利用許諾を守る。AI生成でも権利や秘密の確認は必要。
+<span class="ln" id="L291">291</span>      text: &quot;アカウントの年齢要件、学校・家庭のルール、素材の利用許諾を守ってください。AI生成でも、権利や秘密の確認は必要です。&quot;
 <span class="ln" id="L292">292</span>      waitFor: advance
 </div><div class="action" id="caution-1"><a class="say" href="../github.html#git-publish-safely--caution-1">会話で読む</a><span class="ln" id="L293">293</span>  - Moko.say:
 <span class="ln" id="L294">294</span>      styles:
 <span class="ln" id="L295">295</span>      - moko
 <span class="ln" id="L296">296</span>      anchor: caution-1
-<span class="ln" id="L297">297</span>      text: 公開前チェックを自分の言葉で説明しよう。公開しなくても学習は完了できる。
+<span class="ln" id="L297">297</span>      text: &quot;公開の前に何を見るか、ぼくの言葉で言ってみるね。公開しなくても、学習は完了できるんだって。&quot;
 <span class="ln" id="L298">298</span>      waitFor: advance
 </div><span class="ln" id="L299">299</span>  - Moko.setSkin: MokoCelebrate
 <div class="action" id="takeaway"><a class="say" href="../github.html#git-publish-safely--takeaway">会話で読む</a><span class="ln" id="L300">300</span>  - Moko.say:
 <span class="ln" id="L301">301</span>      styles:
 <span class="ln" id="L302">302</span>      - moko
 <span class="ln" id="L303">303</span>      anchor: takeaway
-<span class="ln" id="L304">304</span>      text: '終了時に確かめること：公開可否を理由付きで判断。実公開は任意。
-</div><span class="ln" id="L305">305</span>
-<span class="ln" id="L306">306</span>        操作できなかった部分は未実施として記録するね。'
+<span class="ln" id="L304">304</span>      text: |-
+<span class="ln" id="L305">305</span>        終わる前にチェック！ 公開していいかどうか、理由付きで決めた。実際に公開するかは任意。
+<span class="ln" id="L306">306</span>        操作できなかったところは、未実施って記録しとくね。
 <span class="ln" id="L307">307</span>      waitFor: advance
-<span class="ln" id="L308">308</span>bubbleStyles:
+</div><span class="ln" id="L308">308</span>bubbleStyles:
 <span class="ln" id="L309">309</span>  pura:
 <span class="ln" id="L310">310</span>    fillColor: '#cfe2ff'
 <span class="ln" id="L311">311</span>  moko:

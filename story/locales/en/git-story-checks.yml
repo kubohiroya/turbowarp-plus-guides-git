@@ -22,21 +22,22 @@ figures:
       en: 3 Put Gong back
 lines:
   want:
-    ja: 赤い印が付いた。台本が全部だめってこと？
-    en: There's a red mark. Does that mean the whole script is bad?
+    ja: げっ、赤い印が付いた。台本、全部だめってこと？ 全部書き直しはやだよ。
+    en: Ugh, a red mark. Is the whole script bad? Please don't make me rewrite it all.
   clarify:
-    ja: どの検査が失敗したのかな？　最初に出たエラーを見てみよう。
-    en: Which check failed? Let's look at the first error.
+    ja: 全部とは限りませんよ。どの検査が失敗したのか、最初に出たエラーを見てみましょう。
+    en: Not necessarily all of it. Let us see which check failed, and look at the first error.
   answer:
-    ja: welcomeでGongが見つからないって。あっ、音のファイルを外したからだ！
-    en: It says Gong can't be found in welcome. Oh, it's because I took out the sound file!
+    ja: welcomeでGongが見つからないって。あっ、ぼくが音のファイルを外したからだ！
+    en: It says Gong can't be found in welcome. Oh, that's because I took out the sound file!
   capability:
-    ja: GitHub Actionsは、決めておいた検査などを、変更を送ったときに実行できる仕組みだよ。
+    ja: よく見つけましたね。GitHub Actionsは、決めておいた検査などを、変更を送ったときに実行できる仕組みです。
     en:
+      - "Well spotted. "
       - span:
           text: GitHub Actions
           style: keyword
-      - ' can run things like the checks you''ve set up, whenever you send a change.'
+      - " can run things like the checks you have set up, whenever you send a change."
     figure:
       alt:
         ja: Gong がないと検査は失敗する。元の場所に戻すと成功する。 Gongを外す → 参照エラー → Gongに戻す
@@ -45,56 +46,56 @@ lines:
         ja: 同じ検査を修正前後で比べる
         en: Compare the same check before and after the fix
   feature-0:
-    ja: Gongのファイルを戻したら、今度は新しいコミットの検査を見るんだね。
-    en: Once I've put the Gong file back, I look at the check of the new commit.
+    ja: じゃあGongのファイルを戻して、今度は新しいコミットの検査を見るね。
+    en: Then I put the Gong file back, and look at the check of the new commit.
   feature-1:
-    ja: うん。緑の印でも、銅鑼がセリフを邪魔するほど大きくないかは聞いてみなくちゃ。
-    en: Yes. Even with a green mark, you have to listen to find out whether the gong is so loud that it drowns the lines.
+    ja: はい、お願いします。ただ、緑の印でも、銅鑼がセリフを邪魔するほど大きくないかは、聞いてみないと分かりません。
+    en: Yes, please. However, even with a green mark, you have to listen to find out whether the gong is so loud that it drowns the lines.
   look-closely:
-    ja: 音が見つかるかは自動で調べられるよ。音が大きすぎてせりふを聞き逃さないかは、上演して判断しよう。
-    en: Whether the sound can be found can be checked automatically. Whether it's too loud to hear the lines, you decide by performing it.
+    ja: 音が見つかるかは、自動で調べられます。音が大きすぎてせりふを聞き逃さないかは、上演して判断してください。
+    en: Whether the sound can be found can be checked automatically. Whether it is too loud to hear the lines, please decide by performing it.
   how:
-    ja: じゃあ、失敗した版と直した版の記録に、聞いた感想も添えるよ。
-    en: Then I'll add what I heard to the records of the failed version and the fixed version.
+    ja: 分かった。失敗した版と直した版の記録に、聞いた感想も書いとく。「ゴーン、いい音」って。
+    en: Got it. To the records of the failed version and the fixed version, I'll add what I heard. "GONG. Nice sound."
   diagram-pause:
-    ja: 「解説」の動く図で、音が戻るまでを追ってみよう。
-    en: In the moving picture in "Explanation", follow it until the sound comes back.
+    ja: 「解説」の動く図で、音が戻るまでを追ってみましょう。
+    en: In the moving picture in "Explanation", let us follow it until the sound comes back.
   prepare:
-    ja: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。
-    en: First, click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.
+    ja: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習してください。班の作品にはまだ何も送られません。
+    en: First, please click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.
   preview-result:
-    ja: 最後の手順を見て。直したら同じ検査で確かめるよ。失敗版を本編へ入れないでね。
-    en: Look at the last step. After a fix, run the same check again. Don't put the failed version into the main line.
+    ja: 最後の手順を見てください。直したら、同じ検査で確かめます。失敗版を本編へ入れないでくださいね。
+    en: Please look at the last step. After a fix, run the same check again. Please do not put the failed version into the main line.
   ready:
-    ja: ここからは班の実習だね。検査が動く練習用リポジトリで、成功済みの版を確認した。
-    en: Now it's time to practice with the group. In a practice repository where the checks run, I found a version that passed.
+    ja: ここからは班の実習！ 検査が動く練習用リポジトリで、成功済みの版があるのを確認したよ。
+    en: Group practice time! In a practice repository where the checks run, I found a version that passed.
   practice-0:
-    ja: 練習専用ブランチで Gong の音声ファイルを一時的に外す実験をしよう。取り除く前にファイル名と直前のコミットを控えよう。
-    en: On a branch just for practice, let's try taking out the Gong sound file for a while. Before you remove it, write down the file name and the commit just before.
+    ja: 練習専用ブランチで、Gong の音声ファイルを一時的に外す実験をしましょう。取り除く前に、ファイル名と直前のコミットを控えてください。
+    en: On a branch just for practice, let us try taking out the Gong sound file for a while. Before you remove it, please write down the file name and the commit just before.
   practice-1:
-    ja: 練習PRの Checks から失敗した処理を開き、最初のエラーと不足した素材を記録しよう。失敗版は統合しない。
-    en: From Checks on the practice PR, open the step that failed, and record the first error and the missing asset. Don't merge the failed version.
+    ja: 練習PRの Checks から失敗した処理を開き、最初のエラーと不足した素材を記録してください。失敗版は統合しません。
+    en: From Checks on the practice PR, please open the step that failed, and record the first error and the missing asset. Do not merge the failed version.
   compare-result:
-    ja: まず失敗した所を一つだけ読む。Gong なら、その音の名前と置き場所を確かめよう。
-    en: First I read just one place that failed. If it's Gong, I check the name of that sound and where it's kept.
+    ja: エラー、いっぱい出てるけど全部は読まない。失敗したとこを、まず一つだけ。Gong なら、音の名前と置き場所を見るよ。
+    en: Loads of errors, but I'm not reading them all. Just one place that failed, first. If it's Gong, I check the name of that sound and where it's kept.
   practice-2:
-    ja: 同じ音声を元の位置に復元し、同じPRに追加で送ろう。検査が成功したら竜宮城の音とセリフの間を上演で確認しよう。
-    en: Put the same sound back where it was, and send it to the same PR. When the check passes, perform it and listen to the sound at Dragon Castle and the timing of the lines.
+    ja: 同じ音声を元の位置に復元し、同じPRに追加で送りましょう。検査が成功したら、竜宮城の音とセリフの間を上演で確認してください。
+    en: Please put the same sound back where it was, and send it to the same PR. When the check passes, perform it and listen to the sound at Dragon Castle and the timing of the lines.
   check:
-    ja: 記録に残すことを確かめるね。失敗ログと修正後の成功結果を同じPRで説明できる。
-    en: Let me make sure what to record. I can explain the log of the failure and the success after the fix in the same PR.
+    ja: 記録する前に確認ね。失敗ログと、修正後の成功結果。同じPRの中で、両方とも説明できるよ。
+    en: Quick check before I record. The log of the failure, and the success after the fix. I can explain both in the same PR.
   question:
-    ja: 検査が緑なら音の大きさもちょうどよい？　自分の答えを考えてから進もう。
-    en: If the check is green, is the volume of the sound right, too? Think of your answer, then go on.
+    ja: 検査が緑なら音の大きさもちょうどよい？　みんなも、自分の答えを考えてから進んでね。
+    en: If the check is green, is the volume of the sound right, too? Think of your own answer, then go on.
   explanation:
-    ja: ファイルがそろっていても、音の大きさや鳴るタイミングまでは判断できない。聞き手に確かめてもらう。
-    en: Even when all the files are there, it can't judge how loud a sound is or when it plays. Ask someone to listen.
+    ja: ファイルがそろっていても、音の大きさや鳴るタイミングまでは判断できません。聞き手に確かめてもらいましょう。
+    en: Even when all the files are there, it cannot judge how loud a sound is or when it plays. Please ask someone to listen.
   recovery:
-    ja: 検査自体が始まらないときは権限や実行条件を確認しよう。設定を勝手に変えず、先生の失敗・成功ログで読解だけを行おう。
-    en: If the check itself doesn't start, look at the permissions and at what makes it run. Don't change the settings on your own. Just read your teacher's logs of a failure and a success.
+    ja: 検査自体が始まらないときは、権限や実行条件を確認してください。設定を勝手に変えず、先生の失敗・成功ログで読解だけを行いましょう。
+    en: If the check itself does not start, please look at the permissions and at what makes it run. Do not change the settings on your own. Just read your teacher's logs of a failure and a success.
   reflection:
-    ja: 実際にできた操作と、見本で考えたことは分けて書くね。
-    en: I'll write what I could really do apart from what I worked out from the sample.
+    ja: ほんとにできた操作と、見本で考えただけのことは、分けて書いとくね。
+    en: I keep what I really did apart from what I only worked out from the sample.
   caution:
-    ja: 検査そのものが動いていない場合と、動いて失敗した場合を区別しよう。練習は本編と別の枝でね。
-    en: Tell a check that didn't run apart from a check that ran and failed. Practice on a branch other than the main line.
+    ja: 検査そのものが動いていない場合と、動いて失敗した場合を区別してください。念のため、練習は本編と別の枝で行ってくださいね。
+    en: Please tell a check that did not run apart from a check that ran and failed. To be safe, practice on a branch other than the main line.

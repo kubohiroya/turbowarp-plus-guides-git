@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I changed the backdrop! But on Pura's screen, the beach doesn't show up?
+        text: I changed the backdrop! But on your screen, Pura, there's no beach? How come?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: Even if the script calls the new name, it can't be shown unless the picture itself has arrived.
+        text: Even if the script calls the new name, it cannot be shown unless the picture itself has arrived.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: It's in the folder on my device. Where do I see whether I sent it?
+        text: It's in my folder. Where do I look to see if I really sent it?
         waitFor: advance
     - goto: feature
   feature:
@@ -111,7 +111,7 @@ scenes:
           - pura
         anchor: capability
         text:
-          - "A "
+          - "I will show you step by step. A "
           - span:
               text: reference
               style: keyword
@@ -125,25 +125,25 @@ scenes:
         styles:
           - pura
         anchor: look-closely
-        text: stage is the backdrop, and sound is the sound. First change only the backdrop and perform it. Then change the sound, too, and listen again. That's how you hear the difference.
+        text: stage is the backdrop, and sound is the sound. Please first change only the backdrop and perform it. Then change the sound, too, and listen again. That is how you hear the difference.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: feature-0
-        text: So I match the name in stage with the backdrop, and the name in sound with the sound.
+        text: "The name in stage and the backdrop, the name in sound and the sound. It's like a memory card game: I check that the pairs match."
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: feature-1
-        text: Yes. Also check that the files you added are in the commit.
+        text: Exactly. To be safe, please also check that the files you added are in the commit.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: I also write down the author, the source, the terms of use and what I changed.
+        text: I wrote down the author, the source, the terms of use and what I changed, too. It's a bother, but I'm not skipping it.
         waitFor: advance
     - goto: practice
   practice:
@@ -179,13 +179,13 @@ scenes:
           - pura
         anchor: diagram-pause
         point: tutorial.notes
-        text: In the moving picture in "Explanation", follow the order for naming a picture.
+        text: In the moving picture in "Explanation", let us follow the order for naming a picture.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: prepare
-        text: First, click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.
+        text: First, please click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.
         waitFor: advance
         point:
           block: preview
@@ -195,43 +195,43 @@ scenes:
         anchor: preview-result
         point:
           block: finish
-        text: Look at the last step. Also check that someone else can play it with the same pictures and sounds.
+        text: Please look at the last step. Let us also check that someone else can play it with the same pictures and sounds.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: ready
-        text: Now it's time to practice with the group. I moved to lines from Unit 18. If you're joining here, use a copy of the starting version.
+        text: Group practice time! I moved to lines from Unit 18. If you're joining here, use a copy of the starting version.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-0
-        text: On a trial branch, change only stage in the first scene, welcome, from Dragon Castle to Beach1. Save and perform it. In the next scene, ending, it's still the beach.
+        text: On a trial branch, please change only stage in the first scene, welcome, from Dragon Castle to Beach1. Save and perform it. In the next scene, ending, it is still the beach.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-1
-        text: Now change sound in welcome from Gong to Ocean Wave. Compared with changing only the picture, how do the start of the sound and the way it overlaps the lines differ?
+        text: Now please change sound in welcome from Gong to Ocean Wave. Compared with changing only the picture, how do the start of the sound and the way it overlaps the lines differ?
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: compare-result
-        text: If it starts on the beach, can people tell that Urashima came back from Dragon Castle? I also want to close my eyes and compare just the sounds.
+        text: If it starts on the beach, can people tell that Urashima came back from Dragon Castle? I want to close my eyes and compare just the sounds, too. I'm not napping, just listening.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-2
-        text: Record only the changes you want to keep. Check the authors, sources and terms in CREDITS.json, and perform it in another copy to see that the pictures and sounds are there. The next unit uses the original starting version.
+        text: Please record only the changes you want to keep. Check the authors, sources and terms in CREDITS.json, and perform it in another copy to see that the pictures and sounds are there. The next unit uses the original starting version.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: check
-        text: Let me make sure what to record. I reproduced one change in another copy, and took back the changes we don't need.
+        text: Quick check before I record. I reproduced one change in another copy, and took back the changes we don't need.
         waitFor: advance
     - goto: more
   more:
@@ -262,35 +262,35 @@ scenes:
                     
                     4 
                   - variable: more_title
-    - Pura.say:
-        styles:
-          - pura
-        anchor: question
-        text: The picture is missing only on your friend's screen. What do you compare? Think of your answer, then go on.
-        waitFor: advance
     - Moko.say:
         styles:
           - moko
+        anchor: question
+        text: The picture is missing only on your friend's screen. What do you compare? Think of your own answer, then go on.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
         anchor: explanation
-        text: Check whether you both have the same commit, whether the name in the script matches the backdrop's name in the project, and whether the image is in assets on the remote.
+        text: Please check whether you both have the same commit, whether the name in the script matches the backdrop's name in the project, and whether the image is in assets on the remote.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: recovery
-        text: If an asset is missing, go back to the original reference, or add an asset you've checked you can use, and send it. Don't write the location of a file that's only on your own device.
+        text: If an asset is missing, please go back to the original reference, or add an asset you have checked you can use, and send it. Please do not write the location of a file that is only on your own device.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: reflection
-        text: I'll write what I could really do apart from what I worked out from the sample.
+        text: I keep what I really did apart from what I only worked out from the sample.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: caution
-        text: Try it in a separate copy. The terms for assets you can use in the practice repository may differ from those for publishing to everyone.
+        text: Please try it in a separate copy. The terms for assets you can use in the practice repository may differ from those for publishing to everyone.
         waitFor: advance
 bubbleStyles:
   pura:

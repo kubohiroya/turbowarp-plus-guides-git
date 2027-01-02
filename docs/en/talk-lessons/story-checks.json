@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "There's a red mark. Does that mean the whole script is bad?",
+          "text": "Ugh, a red mark. Is the whole script bad? Please don't make me rewrite it all.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "Which check failed? Let's look at the first error.",
+          "text": "Not necessarily all of it. Let us see which check failed, and look at the first error.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "It says Gong can't be found in welcome. Oh, it's because I took out the sound file!",
+          "text": "It says Gong can't be found in welcome. Oh, that's because I took out the sound file!",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,7 +80,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "GitHub Actions can run things like the checks you've set up, whenever you send a change.",
+          "text": "Well spotted. GitHub Actions can run things like the checks you have set up, whenever you send a change.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -95,7 +95,7 @@
         {
           "id": "feature-0",
           "actor": "moko",
-          "text": "Once I've put the Gong file back, I look at the check of the new commit.",
+          "text": "Then I put the Gong file back, and look at the check of the new commit.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -110,7 +110,7 @@
         {
           "id": "feature-1",
           "actor": "pura",
-          "text": "Yes. Even with a green mark, you have to listen to find out whether the gong is so loud that it drowns the lines.",
+          "text": "Yes, please. However, even with a green mark, you have to listen to find out whether the gong is so loud that it drowns the lines.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -125,7 +125,7 @@
         {
           "id": "look-closely",
           "actor": "pura",
-          "text": "Whether the sound can be found can be checked automatically. Whether it's too loud to hear the lines, you decide by performing it.",
+          "text": "Whether the sound can be found can be checked automatically. Whether it is too loud to hear the lines, please decide by performing it.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -140,7 +140,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "Then I'll add what I heard to the records of the failed version and the fixed version.",
+          "text": "Got it. To the records of the failed version and the fixed version, I'll add what I heard. \"GONG. Nice sound.\"",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -161,7 +161,7 @@
         {
           "id": "diagram-pause",
           "actor": "pura",
-          "text": "In the moving picture in \"Explanation\", follow it until the sound comes back.",
+          "text": "In the moving picture in \"Explanation\", let us follow it until the sound comes back.",
           "point": "tutorial.notes",
           "placement": {
             "pura": {
@@ -177,7 +177,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "First, click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.",
+          "text": "First, please click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.",
           "point": {
             "block": "preview"
           },
@@ -205,7 +205,7 @@
         {
           "id": "preview-result",
           "actor": "pura",
-          "text": "Look at the last step. After a fix, run the same check again. Don't put the failed version into the main line.",
+          "text": "Please look at the last step. After a fix, run the same check again. Please do not put the failed version into the main line.",
           "point": {
             "block": "finish"
           },
@@ -223,7 +223,7 @@
         {
           "id": "ready",
           "actor": "moko",
-          "text": "Now it's time to practice with the group. In a practice repository where the checks run, I found a version that passed.",
+          "text": "Group practice time! In a practice repository where the checks run, I found a version that passed.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -238,7 +238,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "On a branch just for practice, let's try taking out the Gong sound file for a while. Before you remove it, write down the file name and the commit just before.",
+          "text": "On a branch just for practice, let us try taking out the Gong sound file for a while. Before you remove it, please write down the file name and the commit just before.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -253,7 +253,7 @@
         {
           "id": "practice-1",
           "actor": "pura",
-          "text": "From Checks on the practice PR, open the step that failed, and record the first error and the missing asset. Don't merge the failed version.",
+          "text": "From Checks on the practice PR, please open the step that failed, and record the first error and the missing asset. Do not merge the failed version.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -268,7 +268,7 @@
         {
           "id": "compare-result",
           "actor": "moko",
-          "text": "First I read just one place that failed. If it's Gong, I check the name of that sound and where it's kept.",
+          "text": "Loads of errors, but I'm not reading them all. Just one place that failed, first. If it's Gong, I check the name of that sound and where it's kept.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -283,7 +283,7 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "Put the same sound back where it was, and send it to the same PR. When the check passes, perform it and listen to the sound at Dragon Castle and the timing of the lines.",
+          "text": "Please put the same sound back where it was, and send it to the same PR. When the check passes, perform it and listen to the sound at Dragon Castle and the timing of the lines.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -298,7 +298,7 @@
         {
           "id": "check",
           "actor": "moko",
-          "text": "Let me make sure what to record. I can explain the log of the failure and the success after the fix in the same PR.",
+          "text": "Quick check before I record. The log of the failure, and the success after the fix. I can explain both in the same PR.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -318,8 +318,8 @@
       "steps": [
         {
           "id": "question",
-          "actor": "pura",
-          "text": "If the check is green, is the volume of the sound right, too? Think of your answer, then go on.",
+          "actor": "moko",
+          "text": "If the check is green, is the volume of the sound right, too? Think of your own answer, then go on.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -333,8 +333,8 @@
         },
         {
           "id": "explanation",
-          "actor": "moko",
-          "text": "Even when all the files are there, it can't judge how loud a sound is or when it plays. Ask someone to listen.",
+          "actor": "pura",
+          "text": "Even when all the files are there, it cannot judge how loud a sound is or when it plays. Please ask someone to listen.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -349,7 +349,7 @@
         {
           "id": "recovery",
           "actor": "pura",
-          "text": "If the check itself doesn't start, look at the permissions and at what makes it run. Don't change the settings on your own. Just read your teacher's logs of a failure and a success.",
+          "text": "If the check itself does not start, please look at the permissions and at what makes it run. Do not change the settings on your own. Just read your teacher's logs of a failure and a success.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -364,7 +364,7 @@
         {
           "id": "reflection",
           "actor": "moko",
-          "text": "I'll write what I could really do apart from what I worked out from the sample.",
+          "text": "I keep what I really did apart from what I only worked out from the sample.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -379,7 +379,7 @@
         {
           "id": "caution",
           "actor": "pura",
-          "text": "Tell a check that didn't run apart from a check that ran and failed. Practice on a branch other than the main line.",
+          "text": "Please tell a check that did not run apart from a check that ran and failed. To be safe, practice on a branch other than the main line.",
           "placement": {
             "pura": {
               "target": "code.workspace",
