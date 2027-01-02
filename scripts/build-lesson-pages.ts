@@ -259,7 +259,7 @@ export async function recordTalkBuild(root: string, course: any, lessons: any[])
         ...['build-talk-lessons.ts', 'build-talk-assets.ts', 'cast-art.ts', 'build-lesson-pages.ts', 'lesson-dsl.ts'].map(s => 'scripts/' + s),
         ...['pura-explain.svg', 'moko-think.svg', 'moko-celebrate.svg'].map(s => 'story/assets/' + s),
         ...(course.id === 'intro' ? ['story/specialist-courses.json', 'exercises/talk/functions-practice.sprite3', 'exercises/talk/keyword-search.sprite3'] :
-            ['scripts/simulator-intro.ts', 'scripts/render-simulator-gifs.ts', 'scripts/talk-sprite-builder.ts', 'scripts/talk-star-practice.ts', 'exercises/talk/practice.ts', ...course.extraSources])];
+            ['scripts/simulator-intro.ts', 'scripts/render-simulator-gifs.ts', 'exercises/talk/practice.ts', ...course.extraSources])];
     const glossary = await readGlossary(root);
     const files = ['../classroom.html', '../classroom.js', '../classroom.css', '../learning-file.js', '../questions.js',
         '../practice-coach.js', '../remote.html', '../remote.css', '../remote-model.js', '../remote-practice.js', '../remote-motion.js', '../remote.js',

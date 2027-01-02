@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
-import {starPractice} from '../../scripts/talk-star-practice.ts';
-import {SpriteBuilder, block, named} from '../../scripts/talk-sprite-builder.ts';
+import {starPractice} from '@kubohiroya/turbowarp-plus-guides-template/src/talk-star-practice.mjs';
+import {SpriteBuilder, block, named} from '@kubohiroya/turbowarp-plus-guides-template/src/talk-sprite-builder.mjs';
 import {topics} from '../../scripts/git-topics.ts';
 
 export function createPractice(unit: string, title: string) {

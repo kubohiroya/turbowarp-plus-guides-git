@@ -3,7 +3,7 @@
   "issue": "kubohiroya/turbowarp-plus-guides-editor#5",
   "course": "git",
   "lessons": 25,
-  "template": "0.14.0",
+  "template": "0.15.0",
   "sources": {
     "story/lessons/figures/repository.svg": "fb456ef48e36f6905c8832f7ac5b99f2837675701b4ec5ca4c9e191a4cba8436",
     "story/lessons/figures/results/repository-practice-1.svg": "2545b25006bf2702696cffa53c7f8cf841734269c452a30f1828bf3f75dad933",
@@ -145,16 +145,14 @@
     "scripts/build-talk-lessons.ts": "510aeb352efaf553b5842b76635f46cea55ec36797af3aa4b0f0902d093152b5",
     "scripts/build-talk-assets.ts": "0ebd602a1c79ad3c6f1a75d739be8106f205e2ab6ed6b48e48354f0ec5681a8e",
     "scripts/cast-art.ts": "7606df56018230b00d3c38fd9ca3b5aedf8be7228f8e231705a3f63380172d0d",
-    "scripts/build-lesson-pages.ts": "62c11c58ee898e0030a31cd857553b3627039f5feb49cb6a27b42aba5de38d55",
+    "scripts/build-lesson-pages.ts": "6050f21cf7ab5b4f7308abdc15f4d8aae98fadaeb16199878850861d7736e7a2",
     "scripts/lesson-dsl.ts": "150e5215ceac9769265a4ea183071104838e5bf3d4dd65143fb45700858a83ae",
     "story/assets/pura-explain.svg": "a6a703b83e73060eca277da1d1b544b62d09848e3560969a9f239730c86ccfa9",
     "story/assets/moko-think.svg": "56f3e86411114ed2ea182637e794aefdd65123d49db9abd45b4a89bb8f4d2289",
     "story/assets/moko-celebrate.svg": "c51ef7e88dc6b62824ed2ef4877e0664647693da258b6fb5902e5cd83fa691ea",
     "scripts/simulator-intro.ts": "917a18be01c745244ea751147c2604ca2a96c03809b4c845eabe09c1dc1df6b5",
     "scripts/render-simulator-gifs.ts": "e17849def4109f04a28884ff98a3772498e73b14ed4bccd698d35df1853cb788",
-    "scripts/talk-sprite-builder.ts": "f03c3e4f8ccab7ce56ba409c76625ff9559b935df37191e44349a06af9cae0aa",
-    "scripts/talk-star-practice.ts": "cb000e5867f5670d149b52d371958d368eb5675bbe64e63d6a2055fe2d9ceb05",
-    "exercises/talk/practice.ts": "eb034b3ccc0285c59ba6f4de2ba590ab69d79c1b1185aa6f24eb1bdc8afe5548"
+    "exercises/talk/practice.ts": "aca0b9adeacef7fa45f271dd21817f6336f6ac88d0b6eb1b713dbf6f6af2b3ca"
   },
   "files": {
     "../classroom.html": "fdf242aa2a25279a4ef5b55f8590e62e80a3715e7fdca447dc1c2764fe35c28b",

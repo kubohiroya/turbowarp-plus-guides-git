@@ -9,7 +9,7 @@ import {zipSync, strToU8} from 'fflate';
 import {localizeProject} from '@kubohiroya/turbowarp-plus-guides-template/src/i18n.mjs';
 import {fileURLToPath} from 'node:url';
 import {localeArgument, wording} from './locale.mjs';
-import {starPractice} from './talk-star-practice.ts';
+import {starPractice} from '@kubohiroya/turbowarp-plus-guides-template/src/talk-star-practice.mjs';
 
 // --locale=en を付けると、同じ履歴を英語の作品とコミットメッセージで作る。
 const locale = localeArgument(process.argv);
