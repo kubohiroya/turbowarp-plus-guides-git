@@ -86,11 +86,11 @@ strings:
     en: Undo the changes on your device
   - ja: 何から試せばいい？
     en: What should I try first?
-  - ja: 操作すると、グラフの下に手順が残ります。バーを動かして巻き戻し、「再生」で変化を追ってみよう。記録するのは直近60手です。巻き戻して操作し直すと、その先の手順が置き換わります。
+  - ja: 操作すると、グラフの下に手順が残ります。バーを動かして巻き戻し、「再生」で変化を追ってみましょう。記録するのは直近60手です。巻き戻して操作し直すと、その先の手順が置き換わります。
     en: Each thing you do is added to the steps below the graph. Move the slider to rewind, and follow the changes with "Play". The last 60 steps are kept. If you rewind and do something else, it replaces the steps after that.
-  - ja: まず星の数を変えてコミットしよう。古い丸を選んでも、手元の作品は変わらないよ。「ここから枝を作る」でその版から別の試作を始められるよ。
+  - ja: まず星の数を変えてコミットしましょう。古い丸を選んでも、手元の作品は変わりませんよ。「ここから枝を作る」でその版から別の試作を始められますよ。
     en: First, change the number of stars and commit. Choosing an old circle doesn't change the project on your device. "Make a branch from here" starts another trial from that version.
-  - ja: 統合するときは、作業中の枝が受け取る側。復元するときは、選んだ版と同じ内容の記録を作業中の枝に追加するよ。
+  - ja: 統合するときは、作業中の枝が受け取る側。復元するときは、選んだ版と同じ内容の記録を作業中の枝に追加しますよ。
     en: When you merge, the branch you're working on receives the changes. When you restore, a record with the same content as the version you chose is added to the branch you're working on.
   - ja: 第8単元から手順を練習する
     en: Practice the steps from Unit 8
@@ -146,7 +146,7 @@ strings:
     en: ' Your prediction: '
   - ja: ✓ 予想どおり！
     en: ✓ Just as you predicted!
-  - ja: 予想と違ったね。
+  - ja: 予想と違いましたね。
     en: That's not what you predicted.
   - ja: 未正解の問題へ →
     en: To an unsolved question →
@@ -198,9 +198,9 @@ strings:
     en: 'Problem: '
   - ja: '総合演習 '
     en: 'Full exercise: '
-  - ja: HEAD は今いる枝を示します。丸を選んで内容を比べよう。
+  - ja: HEAD は今いる枝を示します。丸を選んで内容を比べましょう。
     en: HEAD shows the branch you're on. Choose circles and compare what's in them.
-  - ja: 共通の記録 {0} は{1}。残す値を選ぼう。
+  - ja: 共通の記録 {0} は{1}。残す値を選びましょう。
     en: The common record {0} has {1}. Choose the values to keep.
   - ja: ' {0} の {1}'
     en: ' {0}: {1}'
@@ -224,49 +224,49 @@ strings:
     en: You kept the record that went wrong, too, and restored the earlier content.
   - ja: 未記録の変更があります。記録した内容で判定します。
     en: There are unrecorded changes. The check uses what's recorded.
-  - ja: C から試作の枝を作ると、その枝に C を残せます。復元する前に main に戻ったか確かめよう。
+  - ja: C から試作の枝を作ると、その枝に C を残せます。復元する前に main に戻ったか確かめましょう。
     en: If you make a trial branch from C, that branch keeps C. Check that you went back to main before you restored.
-  - ja: B と手元の間隔を比べよう。余計な変更を記録した場合は、一手戻してから直せます。
+  - ja: B と手元の間隔を比べましょう。余計な変更を記録した場合は、一手戻してから直せます。
     en: Compare the gap in B with the one on your device. If you've recorded an extra change, undo one step and fix it.
-  - ja: C の星の数と D の間隔を組み合わせます。C を丸ごと復元した場合は間隔も見直そう。
+  - ja: C の星の数と D の間隔を組み合わせます。C を丸ごと復元した場合は間隔も見直しましょう。
     en: Combine the number of stars in C with the gap in D. If you restored the whole of C, look at the gap again, too.
-  - ja: main は B のままですか？　別の枝が B を引き継ぎ、星8個・間隔50か見てみよう。
+  - ja: main は B のままですか？　別の枝が B を引き継ぎ、星8個・間隔50か見てみましょう。
     en: Is main still at B? See whether another branch goes on from B with 8 stars and a gap of 50.
-  - ja: main の履歴に C と D の両方がありますか？　星の数と間隔も確認しよう。
+  - ja: main の履歴に C と D の両方がありますか？　星の数と間隔も確認しましょう。
     en: Are both C and D in main's history? Check the number of stars and the gap, too.
-  - ja: main に C を残して、以前の版から復元した記録を作ろう。
+  - ja: main に C を残して、以前の版から復元した記録を作りましょう。
     en: Leave C on main, and make a record restored from an earlier version.
   - ja: 結果を予想
     en: Predict the result
-  - ja: 実行する前に、どの枝や記録が変わるか考えよう。
+  - ja: 実行する前に、どの枝や記録が変わるか考えましょう。
     en: Before you run it, think about which branches and records will change.
   - ja: 枝を間違えた
     en: Wrong branch
-  - ja: 試作用の星9個を main の C に記録してしまった！ C を試作の枝の先端に残し、main には B の内容を復元しよう。
+  - ja: 試作用の星9個を main の C に記録してしまった！ C を試作の枝の先端に残し、main には B の内容を復元しましょう。
     en: You recorded a trial with 9 stars as C on main! Keep C at the tip of a trial branch, and restore the content of B on main.
   - ja: 余計な変更
     en: Extra change
-  - ja: 星を8個に増やしたら、間隔も30に変わっていた。間隔は B と同じにして、星の変更だけを main に1回で記録しよう。
+  - ja: 星を8個に増やしたら、間隔も30に変わっていた。間隔は B と同じにして、星の変更だけを main に1回で記録しましょう。
     en: When you raised the stars to 8, the gap changed to 30, too. Keep the gap the same as B, and record only the star change on main, in one commit.
   - ja: 一部だけ復旧
     en: Recover one part
-  - ja: D で星を減らしすぎた。間隔40は残し、星の数だけ C と同じにしよう。D を消さず main に修正版を記録しよう。
+  - ja: D で星を減らしすぎた。間隔40は残し、星の数だけ C と同じにしましょう。D を消さず main に修正版を記録しましょう。
     en: D took away too many stars. Keep the gap of 40, and make only the number of stars the same as C. Don't delete D, and record the fixed version on main.
   - ja: 自由操作
     en: Try freely
-  - ja: 好きな順に試そう。丸い記録を選ぶと、その版から枝を作ったり、内容を取り戻したりできます。
+  - ja: 好きな順に試しましょう。丸い記録を選ぶと、その版から枝を作ったり、内容を取り戻したりできます。
     en: Try things in any order you like. Choose a round record to make a branch from that version or get its content back.
   - ja: 1　試作
     en: 1. Trial
-  - ja: 本編 main を B のまま残そう。B から別の枝を伸ばし、星を8個、間隔を50にした版を記録しよう。
+  - ja: 本編 main を B のまま残しましょう。B から別の枝を伸ばし、星を8個、間隔を50にした版を記録しましょう。
     en: Keep the main line, main, at B. Grow another branch from B, and record a version with 8 stars and a gap of 50.
   - ja: 2　統合
     en: 2. Merge
-  - ja: 本編の星7個と試作の星8個がぶつかった。班の合意は星8個、間隔50。両方の履歴を main に統合しよう。
+  - ja: 本編の星7個と試作の星8個がぶつかった。班の合意は星8個、間隔50。両方の履歴を main に統合しましょう。
     en: 7 stars on the main line and 8 on the trial are in conflict. The group agreed on 8 stars and a gap of 50. Merge both histories into main.
   - ja: 3　復旧
     en: 3. Recovery
-  - ja: C で星が減ってしまった。C を残したまま、星6個・間隔50だった過去の版を探し、その内容を main に復元しよう。
+  - ja: C で星が減ってしまった。C を残したまま、星6個・間隔50だった過去の版を探し、その内容を main に復元しましょう。
     en: C has fewer stars. Leave C there, find the earlier version with 6 stars and a gap of 50, and restore its content on main.
   - ja: 手元を変更しました。まだ履歴には残っていません。
     en: You changed the project on your device. It isn't in the history yet.
@@ -274,7 +274,7 @@ strings:
     en: It's the same as the record.
   - ja: 手元を現在の記録に戻しました。
     en: Your device is back to the current record.
-  - ja: 星の数か間隔を変えてから記録しよう。
+  - ja: 星の数か間隔を変えてから記録しましょう。
     en: Change the number of stars or the gap before you record.
   - ja: '{0} に手元の変更を記録しました。'
     en: Recorded the changes on your device as {0}.
@@ -306,7 +306,7 @@ strings:
     en: A new record, E, is added
   - ja: 手元だけ星9個になり、D は星6個のまま
     en: Only your device has 9 stars, and D still has 6
-  - ja: 編集した内容はまだ手元にあります。グラフの D と、手元の星の数を比べよう。
+  - ja: 編集した内容はまだ手元にあります。グラフの D と、手元の星の数を比べましょう。
     en: What you edited is still only on your device. Compare D in the graph with the number of stars on your device.
   - ja: main に星9個の未記録の変更があります。「変更をコミット」を押すと？
     en: main has an unrecorded change to 9 stars. What happens when you press "Commit the change"?
@@ -338,7 +338,7 @@ strings:
     en: 'Both are in it: 8 stars, gap 40'
   - ja: 試作1 の内容で置き換わり星8個・間隔50
     en: 'It''s replaced by trial 1: 8 stars, gap 50'
-  - ja: 元の B から別々の項目を変えたので、両方を取り込めます。E から親の C と D へ線をたどろう。
+  - ja: 元の B から別々の項目を変えたので、両方を取り込めます。E から親の C と D へ線をたどりましょう。
     en: They changed different things from the original B, so both can be taken in. Follow the lines from E to its parents, C and D.
   - ja: main の D で B を選んで「この版の内容を復元」を押すと？
     en: At D on main, you choose B and press "Restore the content of this version". What happens?

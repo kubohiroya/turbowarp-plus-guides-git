@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MPL-2.0
 type Route = {file: string; title: string; items: {id: string; title: string; unit: string}[]};
 const parts = [
-    {label: '前編', title: 'Gitで履歴を残す', goal: '作品の変更を記録し、違いを比べて、前の状態に戻してみよう。', note: 'GitHubアカウント不要'},
-    {label: '後編', title: 'GitHubで協力する', goal: '仲間に変更を送り、レビューを通して一つの作品にまとめよう。', note: '一人で練習可・共同実習にはアカウントが必要'},
-    {label: '応用編', title: '紙芝居を共同制作する', goal: '班でセリフや絵を分担し、別の結末を作って上演しよう。', note: '一人で予習してから、班で実習'}
+    {label: '前編', title: 'Gitで履歴を残す', goal: '作品の変更を記録し、違いを比べて、前の状態に戻してみましょう。', note: 'GitHubアカウント不要'},
+    {label: '後編', title: 'GitHubで協力する', goal: '仲間に変更を送り、レビューを通して一つの作品にまとめましょう。', note: '一人で練習可・共同実習にはアカウントが必要'},
+    {label: '応用編', title: '紙芝居を共同制作する', goal: '班でセリフや絵を分担し、別の結末を作って上演しましょう。', note: '一人で予習してから、班で実習'}
 ];
 const illustrations = [
     `<g transform="rotate(-10 120 60)"><rect x="66" y="21" width="85" height="85" rx="9" fill="#96baff"/></g>
@@ -43,8 +43,8 @@ export function school(routes: Route[], talk: boolean, scripts: string, version:
         const home = current < 0;
         const name = 'プラとモコのGit教室';
         const title = home ? (talk ? '会話と解説' : name) : parts[current].title;
-        const lead = home ? (talk ? 'プラとモコの会話で、実習の手順を確かめよう。' :
-            'Scratchの作品づくりを通して、変更の記録から仲間との共同制作まで学ぼう。') : parts[current].goal;
+        const lead = home ? (talk ? 'プラとモコの会話で、実習の手順を確かめましょう。' :
+            'Scratchの作品づくりを通して、変更の記録から仲間との共同制作まで学びましょう。') : parts[current].goal;
         const headings = routes.map((route,i) => {
             const {label,title,goal,note} = parts[i];
             return home ? `<a class="choice part-${i}" data-catalog href="${route.file}">

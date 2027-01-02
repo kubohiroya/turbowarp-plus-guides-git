@@ -58,7 +58,7 @@ try {
         await click('#original');
         await wait('#comparison','開始版');
         await click('#missing button:nth-child(1)');
-        await wait('#missing p','画像は戻らない');
+        await wait('#missing p','画像は戻りません');
         await click('#rights button:nth-child(1)');
         await wait('#rights p','✓');
         const progress = n=>page.evaluate(n=>gitLearning.get(n),n);
@@ -80,7 +80,7 @@ try {
         await wait('#feedback','どの版');
         await choose(1);
         await choose(1);
-        await wait('#feedback','姿が残る');
+        await wait('#feedback','姿が残り');
         await choose(3);
         await choose(1);
         await wait('#feedback','修正版も最後まで');

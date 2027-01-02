@@ -122,11 +122,11 @@ strings:
     en: Save Project
   - ja: プロジェクトのコピーを保存…
     en: Save a Copy of the Project…
-  - ja: 保存だけでは今の作品が更新されるよ。別の練習用コピーを作ろう。
+  - ja: 保存だけでは今の作品が更新されますよ。別の練習用コピーを作りましょう。
     en: If you only save, the current project is updated. Make a separate copy for practice.
   - ja: 履歴を作れる保存先は？
     en: Where can you save so that you get a history?
-  - ja: 今回はこのブラウザーの中で練習しよう。保存先の名前の最後まで読んでね。
+  - ja: 今回はこのブラウザーの中で練習しましょう。保存先の名前の最後まで読んでくださいね。
     en: This time, practice inside this browser. Read each place to save right to the end.
   - ja: SB3 ファイル
     en: SB3 file
@@ -150,13 +150,13 @@ strings:
     en: Save in This Browser…
   - ja: デバイス内に保存…
     en: Save on This Device…
-  - ja: デバイスでも Git は使えるよ。ここでは「ブラウザー内」の方を試そう。
+  - ja: デバイスでも Git は使えますよ。ここでは「ブラウザー内」の方を試しましょう。
     en: You can use Git on your device, too. Here, try the one in this browser.
-  - ja: 今回は保存と一緒に履歴の準備をしたいね。「Git 有効化」の付いた項目を探そう。
+  - ja: 今回は保存と一緒に履歴の準備をしたいですね。「Git 有効化」の付いた項目を探しましょう。
     en: This time we want to get the history ready as we save. Look for the one that says "Git enabled".
   - ja: 今開いているのは元の作品
     en: The original project is open now
-  - ja: コピーはもう保存されているよ。練習ではさっきの選択に戻れるよ。今度はコピーで作業を続けよう。
+  - ja: コピーはもう保存されていますよ。練習ではさっきの選択に戻れますよ。今度はコピーで作業を続けましょう。
     en: The copy is already saved. In this practice you can go back to that choice. This time, go on working in the copy.
   - ja: 保存したコピー
     en: Saved copy
@@ -164,9 +164,9 @@ strings:
     en: Star Collecting, for practice / Git enabled
   - ja: 作業する作品を選び直す
     en: Choose again which project to work on
-  - ja: どちらで編集を続けよう？
+  - ja: どちらで編集を続けましょうか？
     en: Which one do you go on editing?
-  - ja: 二つの作品があるよ。元の作品は残したまま、履歴を作れる方を開こう。
+  - ja: 二つの作品がありますよ。元の作品は残したまま、履歴を作れる方を開きましょう。
     en: There are two projects. Leave the original as it is, and open the one where you can make a history.
   - ja: 保存できた作品
     en: The project you saved
@@ -184,7 +184,7 @@ strings:
     en: There are no commits yet.
   - ja: コピーの履歴を見てみよう
     en: Look at the history of the copy
-  - ja: 「ローカル Git」で「Git 履歴」を開こう。保存しただけで、最初の記録はできたかな？
+  - ja: 「ローカル Git」で「Git 履歴」を開きましょう。保存しただけで、最初の記録はできたでしょうか？
     en: Open "Git history" in "Local Git". You've only saved. Has the first record been made?
   - ja: 保存したので1件ある
     en: I saved, so there's 1
@@ -194,17 +194,17 @@ strings:
     en: Local Git
   - ja: Git 履歴
     en: Git history
-  - ja: コピーの保存とコミットは別の操作だよ。履歴の欄を見てみよう。
+  - ja: コピーの保存とコミットは別の操作ですよ。履歴の欄を見てみましょう。
     en: Saving a copy and committing are different steps. Look at the history.
   - ja: Git の準備ができた！
     en: Git is ready!
-  - ja: 元の作品とコピーは別々だよ。次は保存とコミットの違いを比べよう。
+  - ja: 元の作品とコピーは別々ですよ。次は保存とコミットの違いを比べましょう。
     en: The original project and the copy are separate. Next, let's compare saving and committing.
   - ja: main　／　0件
     en: main / 0 commits
   - ja: '班の相談 #3'
     en: 'Group discussion #3'
-  - ja: 星がゴールに届かない。間隔を保って1個増やそう。
+  - ja: 星がゴールに届かない。間隔を保って1個増やしましょう。
     en: The stars don't reach the goal. Keep the gap and add one more.
   - ja: − ★ ★ ★ ★ ★　5個
     en: − ★ ★ ★ ★ ★ 5 stars
@@ -214,7 +214,7 @@ strings:
     en: Gap 60 (no change)
   - ja: 仲間に変更を見せよう
     en: Show your change to your friends
-  - ja: 提案をまとめて相談する場所がプルリクエスト（PR）だよ。手元の枝 stars でコミット B を作った。仲間にも見えるようにするには？
+  - ja: 提案をまとめて相談する場所がプルリクエスト（PR）ですよ。手元の枝 stars でコミット B を作った。仲間にも見えるようにするには？
     en: A pull request (PR) is a place where you put a proposal together and talk about it. You've made commit B on your own branch, stars. How can your friends see it, too?
   - ja: 手元　stars
     en: 'Your device: stars'
@@ -228,11 +228,11 @@ strings:
     en: Save again on your device
   - ja: 班の共有先に stars を送信する
     en: Send stars to the group's remote
-  - ja: 保存だけでは仲間に届かないよ。作業用の枝を送ろう。
+  - ja: 保存だけでは仲間に届きませんよ。作業用の枝を送りましょう。
     en: Just saving doesn't get it to your friends. Send your working branch.
   - ja: どちらへ取り込む？
     en: Which one takes in the changes?
-  - ja: 班の本編は main、試作は stars。本編に試作を提案しよう。矢印の先が受け取る側だよ。
+  - ja: 班の本編は main、試作は stars。本編に試作を提案しましょう。矢印の先が受け取る側ですよ。
     en: The group's main line is main, and the trial is stars. Propose the trial to the main line. The arrow points to the side that receives it.
   - ja: 班の共有先
     en: The group's remote
@@ -244,13 +244,13 @@ strings:
     en: Branch that sends changes (head)
   - ja: 受け取る枝（base）
     en: Branch that receives them (base)
-  - ja: 同じ枝同士だよ。別の枝を選ぼう。
+  - ja: 同じ枝同士ですよ。別の枝を選びましょう。
     en: Those are the same branch. Choose a different one.
-  - ja: 向きが逆だよ。受け取る本編を右側にしよう。
+  - ja: 向きが逆ですよ。受け取る本編を右側にしましょう。
     en: That's the wrong way round. Put the main line, which receives the changes, on the right.
   - ja: PRの説明を組み立てよう
     en: Put together the PR's description
-  - ja: 相談の番号と、実際に変えた内容、仲間が試せる手順を選んでね。
+  - ja: 相談の番号と、実際に変えた内容、仲間が試せる手順を選んでくださいね。
     en: Choose the number of the discussion, what you really changed, and steps your friends can try.
   - ja: 提案をプレビュー
     en: Preview the proposal
@@ -272,15 +272,15 @@ strings:
     en: Please have a look
   - ja: Gキーで6個目がゴールに届くか確認
     en: Press G and check that the 6th star reaches the goal
-  - ja: どの相談に応えたのかな？ 番号と目的を入れよう。
+  - ja: どの相談に応えたのでしょうか？ 番号と目的を入れましょう。
     en: Which discussion does it answer? Put in the number and the purpose.
-  - ja: 間隔は60のまま。差分を読み直そう。
+  - ja: 間隔は60のまま。差分を読み直しましょう。
     en: The gap is still 60. Read the diff again.
-  - ja: 初めて見る人にもキーと期待する動きが伝わる手順を選ぼう。
+  - ja: 初めて見る人にもキーと期待する動きが伝わる手順を選びましょう。
     en: Choose steps that tell even someone new which key to press and what should happen.
   - ja: 提案を作って相談しよう
     en: Make the proposal and talk about it
-  - ja: この班では、取り込む前に別の人に見てもらうよ。
+  - ja: この班では、取り込む前に別の人に見てもらいますよ。
     en: In this group, someone else looks at it before it's taken in.
   - ja: stars　B → main　A
     en: stars B → main A
@@ -290,11 +290,11 @@ strings:
     en: Take it into main straight away
   - ja: PRを作成してレビューを依頼する
     en: Create the PR and ask for a review
-  - ja: 提案と統合は別の操作。先に確認役を呼ぼう。
+  - ja: 提案と統合は別の操作。先に確認役を呼びましょう。
     en: Proposing and merging are separate steps. Call a reviewer first.
-  - ja: 提案を送れたね
+  - ja: 提案を送れましたね
     en: You sent a proposal
-  - ja: PRを作った段階では本編は5個のまま。次は確認役の返事と検査を見よう。
+  - ja: PRを作った段階では本編は5個のまま。次は確認役の返事と検査を見ましょう。
     en: When you've only created the PR, the main line still has 5. Next, look at what the reviewer says and at the checks.
   - ja: '模擬PR #4　確認待ち'
     en: 'Mock PR #4, waiting for review'
@@ -310,7 +310,7 @@ strings:
     en: '<1/>Review: '
   - ja: 取り込む前に検査を読もう
     en: Read the checks before you take it in
-  - ja: 班のルールは「最新の版で検査に成功し、別の人の承認を得る」。星を増やす提案が届いたよ。
+  - ja: 班のルールは「最新の版で検査に成功し、別の人の承認を得る」。星を増やす提案が届きましたよ。
     en: The group's rule is "the checks pass on the latest version, and someone else approves it". A proposal to add a star has arrived.
   - ja: 失敗　ゴール判定が5個のまま
     en: 'Failed: the goal still needs 5 stars'
@@ -320,11 +320,11 @@ strings:
     en: It's approved, so merge it
   - ja: 作者にゴール判定の修正を依頼
     en: Ask the author to fix the goal check
-  - ja: 検査が失敗しているよ。星の数とゴール判定が合っていないね。
+  - ja: 検査が失敗していますよ。星の数とゴール判定が合っていませんね。
     en: The checks have failed. The number of stars doesn't match the goal check.
-  - ja: 修正が届いたよ
+  - ja: 修正が届きましたよ
     en: A fix has arrived
-  - ja: 作者がゴール判定を直して、新しい版 C を送ったよ。承認されたのはどの版かな？
+  - ja: 作者がゴール判定を直して、新しい版 C を送りましたよ。承認されたのはどの版でしょうか？
     en: The author fixed the goal check and sent a new version, C. Which version was approved?
   - ja: C で成功
     en: Passed on C
@@ -336,11 +336,11 @@ strings:
     en: Go ahead with the earlier approval
   - ja: C を再生して再レビューを依頼
     en: Play C and ask for another review
-  - ja: 承認されたBの後に変更があるよ。最新のCも確認してもらおう。
+  - ja: 承認されたBの後に変更がありますよ。最新のCも確認してもらいましょう。
     en: There's a change after B, which was approved. Have the latest C checked, too.
   - ja: 最新の版を取り込もう
     en: Take in the latest version
-  - ja: 確認役もGキーで6個集めてゴールできたよ。班の本編に反映しよう。
+  - ja: 確認役もGキーで6個集めてゴールできましたよ。班の本編に反映しましょう。
     en: The reviewer pressed G, collected 6 stars and reached the goal, too. Bring it into the group's main line.
   - ja: C を承認済み
     en: C approved
@@ -352,11 +352,11 @@ strings:
     en: Close the PR without merging
   - ja: 確認した C を main に統合する
     en: Merge the checked C into main
-  - ja: 閉じるだけでは本編に変更が入らないよ。
+  - ja: 閉じるだけでは本編に変更が入りませんよ。
     en: If you only close it, the change doesn't get into the main line.
-  - ja: 手元にも届いたかな？
+  - ja: 手元にも届いたでしょうか？
     en: Has it reached your device, too?
-  - ja: 班の main に統合版 M ができたよ。手元は main で未保存の変更はないよ。
+  - ja: 班の main に統合版 M ができましたよ。手元は main で未保存の変更はありませんよ。
     en: The group's main now has the merged version M. You're on main with no unsaved changes.
   - ja: 共有先　main　M
     en: 'Remote: main M'
@@ -370,19 +370,19 @@ strings:
     en: Update main on your device
   - ja: Gキーで試す
     en: Try it with the G key
-  - ja: 5個でゴールしたね。手元はまだAだよ。共有先から取り込もう。
+  - ja: 5個でゴールしましたね。手元はまだAですよ。共有先から取り込みましょう。
     en: You reached the goal at 5 stars. Your device is still at A. Take in the changes from the remote.
-  - ja: 手元も本編とそろったね
+  - ja: 手元も本編とそろいましたね
     en: Your device now matches the main line
-  - ja: 検査と承認を同じ版で確認し、統合後に手元の main も更新したよ。
+  - ja: 検査と承認を同じ版で確認し、統合後に手元の main も更新しましたよ。
     en: You checked the tests and the approval on the same version, and updated main on your device after the merge.
   - ja: 共有先も手元も M
     en: The remote and your device are both at M
   - ja: ★★★★★★　6個でゴール！
     en: ★★★★★★ Goal at 6 stars!
-  - ja: 誰に見える設定かな？
+  - ja: 誰に見える設定でしょうか？
     en: Who can see it with these settings?
-  - ja: 先生から「自分の班の中だけで点検してね」と言われたよ。架空の練習先と、共有を許可された作者情報を選ぼう。
+  - ja: 先生から「自分の班の中だけで点検してね」と言われましたよ。架空の練習先と、共有を許可された作者情報を選びましょう。
     en: Your teacher said, "Only check this inside your own group." Choose the made-up practice remote and the author information you're allowed to share.
   - ja: 先生の指定
     en: What your teacher said
@@ -412,15 +412,15 @@ strings:
     en: Author name and email in commits
   - ja: 個人用の名前と連絡先
     en: Personal name and contact details
-  - ja: 閲覧だけの原作には送れないよ。所有者と書き込み権限を確認しよう。
+  - ja: 閲覧だけの原作には送れませんよ。所有者と書き込み権限を確認しましょう。
     en: You can't send to the original, which is read only. Check the owner and your write permission.
-  - ja: 班だけに見せる許可だね。全員に見える設定は避けよう。
+  - ja: 班だけに見せる許可ですね。全員に見える設定は避けましょう。
     en: You're allowed to show it to the group only. Avoid settings that show it to everyone.
-  - ja: コミットには作者情報が残るよ。今回の練習用の名前とメールを選ぼう。
+  - ja: コミットには作者情報が残りますよ。今回の練習用の名前とメールを選びましょう。
     en: Commits keep the author's information. Choose the name and email for this practice.
   - ja: 一覧から消えたら安全？
     en: Is it safe once it's gone from the list?
-  - ja: 二つとも練習用のダミーだよ。.gitignore に両方の名前を追加して、Git がすでに追跡しているファイルを調べよう。
+  - ja: 二つとも練習用のダミーですよ。.gitignore に両方の名前を追加して、Git がすでに追跡しているファイルを調べましょう。
     en: Both are practice dummies. Add both names to .gitignore, then look for files that Git already tracks.
   - ja: 以前の版 A に記録済み
     en: Recorded in the earlier version A
@@ -428,7 +428,7 @@ strings:
     en: Not recorded yet
   - ja: 両方を .gitignore に追加
     en: Add both to .gitignore
-  - ja: 未追跡のファイルは候補から消えたよ。どのファイルが今も追跡されている？
+  - ja: 未追跡のファイルは候補から消えましたよ。どのファイルが今も追跡されている？
     en: The untracked file is gone from the list. Which file is still tracked?
   - ja: どちらも追跡されていない
     en: Neither is tracked
@@ -438,13 +438,13 @@ strings:
     en: If I delete it from the latest version, the old versions are safe, too
   - ja: 本物なら送信を止め、管理者に相談する
     en: If it were real, I'd stop sending and talk to the administrator
-  - ja: .gitignore はすでに追跡したファイルには効かないよ。版 A に入れたのはどちら？
+  - ja: .gitignore はすでに追跡したファイルには効きませんよ。版 A に入れたのはどちら？
     en: .gitignore doesn't work on files that are already tracked. Which one is in version A?
-  - ja: 過去の版 A から読めるよ。本物の鍵なら管理者に相談して失効・再発行などの対応をしよう。
+  - ja: 過去の版 A から読めますよ。本物の鍵なら管理者に相談して失効・再発行などの対応をしましょう。
     en: You can still read it in the old version A. If it's a real key, talk to the administrator and have it revoked and reissued.
   - ja: 素材の条件を調べよう
     en: Check the conditions for the assets
-  - ja: 今回は作者名を表示する条件で背景を借りたよ。練習用の説明と配布物を見比べて、足りないものを選ぼう。
+  - ja: 今回は作者名を表示する条件で背景を借りましたよ。練習用の説明と配布物を見比べて、足りないものを選びましょう。
     en: You borrowed the backdrop on the condition that you show the author's name. Compare the practice description with what you're giving out, and choose what's missing.
   - ja: README　／　背景「星の海」
     en: README / Backdrop "Sea of Stars"
@@ -458,11 +458,11 @@ strings:
     en: Add the size of the picture
   - ja: 作者「モコ」を追記
     en: Add the author, Moko
-  - ja: 作者名を載せる約束だよ。README をもう一度読もう。
+  - ja: 作者名を載せる約束ですよ。README をもう一度読みましょう。
     en: You promised to include the author's name. Read the README once more.
   - ja: 一般公開の判断をしよう
     en: Decide whether to publish
-  - ja: 作者名を加え、記録もダミーだと確認したよ。班の外に届ける前に何が必要かな？
+  - ja: 作者名を加え、記録もダミーだと確認しましたよ。班の外に届ける前に何が必要でしょうか？
     en: You've added the author's name, and checked that what's in the history is a dummy. What do you need before you share it outside the group?
   - ja: 点検済み
     en: Checked
@@ -476,11 +476,11 @@ strings:
     en: The checks are done, so publish it
   - ja: 班外に見せる許可がないので見送る
     en: There's no permission to show it outside the group, so don't publish
-  - ja: 点検に合格しても一般公開の許可は別だよ。先生が決めた範囲を守ろう。
+  - ja: 点検に合格しても一般公開の許可は別ですよ。先生が決めた範囲を守りましょう。
     en: Permission to publish is separate from passing the checks. Keep to the limits your teacher set.
-  - ja: 公開を見送れたね
+  - ja: 公開を見送れましたね
     en: You decided not to publish
-  - ja: 保存した版の中身と、見せてよい範囲の両方を確かめられたね。
+  - ja: 保存した版の中身と、見せてよい範囲の両方を確かめられましたね。
     en: You checked both what's in the saved versions and who you may show them to.
   - ja: 判断の記録
     en: Record of the decision
@@ -516,7 +516,7 @@ strings:
     en: '{0} / {1}'
   - ja: <1>{7}</1>　{8}
     en: <1>{7}</1> {8}
-  - ja: セリフを進めながら、背景・話している人・箱の様子がどこで変わるか見てね。
+  - ja: セリフを進めながら、背景・話している人・箱の様子がどこで変わるか見てくださいね。
     en: Go through the lines and watch where the backdrop, the speaker and the box change.
   - ja: 頼み
     en: Request
@@ -536,19 +536,19 @@ strings:
     en: Performance {0} / 4
   - ja: どちらが改作する作品？
     en: Which project do you remake?
-  - ja: プラとモコの講座で操作を習い、練習用の紙芝居を作り替えるよ。最初に上演する作品を選ぼう。
+  - ja: プラとモコの講座で操作を習い、練習用の紙芝居を作り替えますよ。最初に上演する作品を選びましょう。
     en: You learn how to do things in Pura and Moko's course, and remake a kamishibai for practice. Choose the project to perform first.
   - ja: プラとモコのGit教室　講座用
     en: Pura and Moko's Git Course, for the course
   - ja: 玉手箱の約束　開始版
     en: The Promise of the Tamatebako, starting version
-  - ja: それは操作を学ぶ講座だよ。乙姫と浦島が登場する練習作品を開こう。
+  - ja: それは操作を学ぶ講座ですよ。乙姫と浦島が登場する練習作品を開きましょう。
     en: That's the course where you learn how to do things. Open the practice project with Otohime and Urashima.
   - ja: 開始版で約束を聞こう
     en: Hear the promise in the starting version
   - ja: 最初の場面を記録しよう
     en: Record the first scene
-  - ja: 今見たのは開始版だよ。最初の一言と、その後の浦島の行動を思い出してね。
+  - ja: 今見たのは開始版ですよ。最初の一言と、その後の浦島の行動を思い出してくださいね。
     en: What you just saw is the starting version. Remember the first line, and what Urashima did later.
   - ja: 浜辺で浦島が「開けないで」と頼んだ
     en: On the beach, Urashima asked, "Don't open it"
@@ -556,15 +556,15 @@ strings:
     en: At the Dragon Palace, Otohime asked, "Don't open it"
   - ja: 開始版をもう一度上演
     en: Perform the starting version again
-  - ja: 浜辺は最後の場面だね。最初の場面を見直してみよう。
+  - ja: 浜辺は最後の場面ですね。最初の場面を見直してみましょう。
     en: The beach is the last scene. Look at the first scene again.
   - ja: 完成見本で違いを探そう
     en: Look for the difference in the finished sample
-  - ja: 開始版では浜辺で箱を開けたね。今度はどうなるかな？
+  - ja: 開始版では浜辺で箱を開けましたね。今度はどうなるでしょうか？
     en: In the starting version, the box was opened on the beach. What happens this time?
   - ja: どこを変えると見本になる？
     en: What do you change to get the sample?
-  - ja: 開始版と完成見本の最後の一言と絵を比べてみよう。どちらも約束の場面から始まったね。
+  - ja: 開始版と完成見本の最後の一言と絵を比べてみましょう。どちらも約束の場面から始まりましたね。
     en: Compare the last line and picture of the starting version and the finished sample. Both started with the scene of the promise.
   - ja: 完成見本
     en: Finished sample
@@ -574,11 +574,11 @@ strings:
     en: Change the line on the beach and the box costume
   - ja: 見本をもう一度上演
     en: Perform the sample again
-  - ja: 言葉だけ変えると、持って帰ると言いながら箱を開けてしまうよ。
+  - ja: 言葉だけ変えると、持って帰ると言いながら箱を開けてしまいますよ。
     en: If you change only the words, the box is opened even though the line says it's taken home.
-  - ja: 二つの結末を見分けたね
+  - ja: 二つの結末を見分けましたね
     en: You can tell the two endings apart
-  - ja: 竜宮城での約束は同じ。浜辺で箱を持ったままにするには、セリフと衣装を合わせるんだね。
+  - ja: 竜宮城での約束は同じ。浜辺で箱を持ったままにするには、セリフと衣装を合わせるんですね。
     en: The promise at the Dragon Palace is the same. To keep the box closed on the beach, the line and the costume have to match.
   - ja: 元の作品　／　lines
     en: Original project / lines
@@ -586,7 +586,7 @@ strings:
     en: Another working copy / lines
   - ja: 乙姫の一言だけを変えよう
     en: Change only Otohime's line
-  - ja: 今は練習用の枝 lines。初めて聞く人にも箱の名前が伝わるように、見本と同じセリフにしてね。
+  - ja: 今は練習用の枝 lines。初めて聞く人にも箱の名前が伝わるように、見本と同じセリフにしてくださいね。
     en: You're on the practice branch lines. Make the line the same as the sample, so that even people hearing it for the first time know the name of the box.
   - ja: 変更の見本
     en: Sample of the change
@@ -600,15 +600,15 @@ strings:
     en: Otohime's line
   - ja: 浦島　{1}
     en: 'Urashima: {1}'
-  - ja: 玉手箱という名前と、読点や句点の位置も見本と比べてね。「見本を入力する」も使えるよ。
+  - ja: 玉手箱という名前と、読点や句点の位置も見本と比べてくださいね。「見本を入力する」も使えますよ。
     en: 'Compare with the sample: the name tamatebako, and the punctuation, too. You can also use "Type in the sample".'
   - ja: 変更した作品を上演しよう
     en: Perform the changed project
-  - ja: 浦島の返事と、最後に煙が出るところは元のままかな？
+  - ja: 浦島の返事と、最後に煙が出るところは元のままでしょうか？
     en: Are Urashima's reply and the smoke at the end still the same?
   - ja: 一言しか変えていないのに？
     en: But I only changed one line?
-  - ja: 保存すると台本の長さと、内容を確かめる値も自動で変わるよ。どの差分を作品の記録に残そう？
+  - ja: 保存すると台本の長さと、内容を確かめる値も自動で変わりますよ。どの差分を作品の記録に残しましょうか？
     en: When you save, the length of the script and a value that checks its content change by themselves. Which differences do you keep in the project's record?
   - ja: ＋ {1}
     en: + {1}
@@ -622,13 +622,13 @@ strings:
     en: Bytes and integrity data of the script
   - ja: この端末の画面設定
     en: Screen settings on this device
-  - ja: 画面設定は端末ごとの情報。作品に含めないよ。
+  - ja: 画面設定は端末ごとの情報。作品に含めませんよ。
     en: Screen settings belong to each device. Don't put them in the project.
-  - ja: セリフと自動更新された情報は同じ作品ファイルに入るよ。両方を選ぼう。
+  - ja: セリフと自動更新された情報は同じ作品ファイルに入りますよ。両方を選びましょう。
     en: The line and the data that's updated by itself are in the same project file. Choose both.
-  - ja: どうして変更したのかな？
+  - ja: どうして変更したのでしょうか？
     en: Why did you change it?
-  - ja: 後から読んで理由が分かる記録を選ぼう。記録した後で別の作業コピーを作るよ。
+  - ja: 後から読んで理由が分かる記録を選びましょう。記録した後で別の作業コピーを作りますよ。
     en: Choose a record that tells you the reason when you read it later. After recording, you make another working copy.
   - ja: lines　／　A からの変更
     en: lines / Changes from A
@@ -638,11 +638,11 @@ strings:
     en: Commit "Fixed it"
   - ja: コミット　「箱の名前を初めて聞く人にも伝える」
     en: Commit "Tell the name of the box to people hearing it for the first time"
-  - ja: 何のために変えたかを、後から読んで分かるようにしよう。
+  - ja: 何のために変えたかを、後から読んで分かるようにしましょう。
     en: Make sure someone who reads it later can tell why you changed it.
   - ja: コピーでだけ元の一言に戻そう
     en: Put back the original line in the copy only
-  - ja: 変更を記録した B からコピーを作ったよ。元の作品を保護し、コピーに A の内容を戻した記録を残そう。
+  - ja: 変更を記録した B からコピーを作りましたよ。元の作品を保護し、コピーに A の内容を戻した記録を残しましょう。
     en: You made a copy from B, where you recorded the change. Protect the original project, and add a record to the copy that goes back to the content of A.
   - ja: A → B　「この玉手箱は…」
     en: A → B "This tamatebako…"
@@ -652,19 +652,19 @@ strings:
     en: Open A in the copy and look
   - ja: コピーの履歴で A を選び「この版に戻す…」
     en: Choose A in the copy's history, then "Restore This Version…"
-  - ja: 元の B はそのまま残そう。今触るのは別のコピーだよ。
+  - ja: 元の B はそのまま残しましょう。今触るのは別のコピーですよ。
     en: Leave the original B as it is. The one you work on now is the other copy.
-  - ja: 見るだけではコピーの履歴は増えないよ。内容を戻した記録を追加しよう。
+  - ja: 見るだけではコピーの履歴は増えませんよ。内容を戻した記録を追加しましょう。
     en: Just looking doesn't add to the copy's history. Add a record that puts the content back.
-  - ja: B の記録は残ったかな？
+  - ja: B の記録は残ったでしょうか？
     en: Is the record of B still there?
-  - ja: 復元で新しい記録 R が増えたよ。元の作品とコピーで乙姫が何と言うか、両方を開いて確かめよう。
+  - ja: 復元で新しい記録 R が増えましたよ。元の作品とコピーで乙姫が何と言うか、両方を開いて確かめましょう。
     en: Restoring added a new record, R. Open both the original and the copy, and check what Otohime says in each.
   - ja: 元の作品　B
     en: 'Original project: B'
   - ja: 復元したコピー　R
     en: 'Restored copy: R'
-  - ja: 「元の作品 B を見る」か「コピーの復元版 R を見る」を選ぼう。
+  - ja: 「元の作品 B を見る」か「コピーの復元版 R を見る」を選びましょう。
     en: Choose "See the original project, B" or "See the restored version R of the copy".
   - ja: 元の作品 B を見る
     en: See the original project, B
@@ -672,11 +672,11 @@ strings:
     en: See the restored version R of the copy
   - ja: 元は「玉手箱」、コピーは「箱」と確認
     en: 'Checked: "tamatebako" in the original, "box" in the copy'
-  - ja: B と R を一つずつ選んで、吹き出しの違いを見てね。
+  - ja: B と R を一つずつ選んで、吹き出しの違いを見てくださいね。
     en: Choose B and R one at a time, and see how the speech bubbles differ.
-  - ja: 元の作品を守って復元できたね
+  - ja: 元の作品を守って復元できましたね
     en: You protected the original and restored a copy
-  - ja: コピーの R の内容は A と同じ。B の変更と理由は両方の履歴に残っているよ。
+  - ja: コピーの R の内容は A と同じ。B の変更と理由は両方の履歴に残っていますよ。
     en: The content of R in the copy is the same as A. The change in B and its reason are still in both histories.
   - ja: A → B → R　「この箱は…」
     en: A → B → R "this box…"
@@ -688,7 +688,7 @@ strings:
     en: He remembers the promise and takes the box home without opening it. No smoke.
   - ja: 本編を残して試作しよう
     en: Keep the main line and try something
-  - ja: 開始版 A の main では箱を開けるよ。今の版を残し、別の結末を試すには？
+  - ja: 開始版 A の main では箱を開けますよ。今の版を残し、別の結末を試すには？
     en: On main, at the starting version A, the box is opened. How do you try another ending and keep the current version?
   - ja: 現在の枝　main
     en: 'Current branch: main'
@@ -698,11 +698,11 @@ strings:
     en: Rewrite the ending on main
   - ja: A から ending-keep を作って切り替える
     en: Make ending-keep from A and switch to it
-  - ja: 本編をそのまま残すため、編集の前に試作用の枝を作ろう。
+  - ja: 本編をそのまま残すため、編集の前に試作用の枝を作りましょう。
     en: To leave the main line as it is, make a trial branch before you edit.
   - ja: セリフと衣装を合わせよう
     en: Match the lines and the costume
-  - ja: 作業先は ending-keep。候補を選ぶと最後の絵が変わるよ。浜辺の二言と衣装を決めて、通して上演しよう。
+  - ja: 作業先は ending-keep。候補を選ぶと最後の絵が変わりますよ。浜辺の二言と衣装を決めて、通して上演しましょう。
     en: You're working on ending-keep. When you choose an option, the last picture changes. Decide the two lines on the beach and the costume, then perform it all the way through.
   - ja: 試作を保存して上演
     en: Save the trial and perform
@@ -718,21 +718,21 @@ strings:
     en: ③ The last line
   - ja: 試作の演出を確かめよう
     en: Check how the trial plays
-  - ja: 浜辺で約束を思い出す一言を選ぼう。
+  - ja: 浜辺で約束を思い出す一言を選びましょう。
     en: Choose the line where he remembers the promise on the beach.
-  - ja: 箱を開けて煙が出ていたよ。閉じた箱を持つ衣装にしよう。
+  - ja: 箱を開けて煙が出ていましたよ。閉じた箱を持つ衣装にしましょう。
     en: The box was open and smoke came out. Use the costume where he holds the closed box.
-  - ja: 箱は閉じたね。持ち帰ることが伝わる最後の一言を選ぼう。
+  - ja: 箱は閉じましたね。持ち帰ることが伝わる最後の一言を選びましょう。
     en: The box is closed now. Choose a last line that shows he's taking it home.
   - ja: 試作をどこに記録する？
     en: Where do you record the trial?
-  - ja: 'Issue #1 の条件に合う上演を確認できたね。作業先と、どの相談に応えたかを記録に残そう。'
+  - ja: 'Issue #1 の条件に合う上演を確認できましたね。作業先と、どの相談に応えたかを記録に残しましょう。'
     en: 'You''ve checked that the performance meets the conditions in Issue #1. Record where you worked and which discussion it answers.'
   - ja: 記録せず main に切り替える
     en: Switch to main without recording
   - ja: ending-keep に「#1 約束を守って持ち帰る」と記録する
     en: Record "#1 Keep the promise and take it home" on ending-keep
-  - ja: まだ試作がコミットされていないよ。切り替える前に変更を記録しよう。
+  - ja: まだ試作がコミットされていませんよ。切り替える前に変更を記録しましょう。
     en: The trial isn't committed yet. Record your changes before you switch.
   - ja: 本編 main の上演
     en: Performance of the main line, main
@@ -740,7 +740,7 @@ strings:
     en: Performance of the trial, ending-keep
   - ja: 枝を切り替えて見比べよう
     en: Switch branches and compare
-  - ja: 作り手が枝を切り替えてから上演するよ。試作の B と本編の A を両方確かめよう。
+  - ja: 作り手が枝を切り替えてから上演しますよ。試作の B と本編の A を両方確かめましょう。
     en: The maker switches branches, then performs. Check both B on the trial and A on the main line.
   - ja: 現在の枝
     en: 'Current branch: '
@@ -750,11 +750,11 @@ strings:
     en: Perform main
   - ja: 本編は煙が出て、試作は箱が閉じている
     en: In the main line, smoke comes out. In the trial, the box is closed
-  - ja: 二つの枝で、それぞれ最後まで上演してね。
+  - ja: 二つの枝で、それぞれ最後まで上演してくださいね。
     en: Perform each of the two branches to the end.
-  - ja: 二つの結末が残ったね
+  - ja: 二つの結末が残りましたね
     en: Now you have two endings
-  - ja: 本編と試作を制作者が切り替えられたね。観客が途中で選べるようにするには、台本に選択肢と行き先が必要だよ。
+  - ja: 本編と試作を制作者が切り替えられましたね。観客が途中で選べるようにするには、台本に選択肢と行き先が必要ですよ。
     en: The maker can switch between the main line and the trial. To let the audience choose along the way, the script needs choices and where they lead.
   - ja: main　A
     en: main A

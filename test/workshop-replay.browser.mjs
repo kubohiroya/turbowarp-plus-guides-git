@@ -50,7 +50,7 @@ for (const width of [320,390,1080]) {
                 await fit();
             };
             await guess(1-index);
-            assert.match(await page.textContent('#verdict'),/違った/);
+            assert.match(await page.textContent('#verdict'),/違いました/);
             assert.equal((await state('predict')).state.correct.length,i);
             await click('compare');
             assert.deepEqual(await board(),before);

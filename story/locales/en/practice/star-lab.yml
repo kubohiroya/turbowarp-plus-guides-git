@@ -56,7 +56,7 @@ strings:
     en: History A
   - ja: 保存
     en: Save
-  - ja: 元のファイルが6個に変わるよ。5個のまま残すには、別の保存先が必要だね。
+  - ja: 元のファイルが6個に変わりますよ。5個のまま残すには、別の保存先が必要ですね。
     en: The original file changes to 6 stars. To keep it at 5, you need another place to save.
   - ja: コピーを保存
     en: Save a copy
@@ -66,41 +66,41 @@ strings:
     en: Original history A
   - ja: コピー保存のあと、元の作品を続けて編集したい。どちらを開いておく？
     en: After saving a copy, you want to go on editing the original. Which one do you keep open?
-  - ja: コピー先を選ぶと、次の保存先もコピー先になるよ。今は元の作品に続きを書こう。
+  - ja: コピー先を選ぶと、次の保存先もコピー先になりますよ。今は元の作品に続きを書きましょう。
     en: If you choose the copy, your next save goes to the copy, too. For now, go on in the original project.
   - ja: コピー元
     en: Original
-  - ja: コピー元で6個のまま「保存」したよ。元のGitの履歴は？
+  - ja: コピー元で6個のまま「保存」しましたよ。元のGitの履歴は？
     en: You used "Save" in the original with 6 stars. What about the original's Git history?
   - ja: 6個の版が増える
     en: It gains a version with 6 stars
-  - ja: 保存で変わったのはファイルだよ。履歴を増やす操作はコミットだね。
+  - ja: 保存で変わったのはファイルですよ。履歴を増やす操作はコミットですね。
     en: Saving changed the file. The step that adds to the history is committing.
   - ja: 5個の版のまま
     en: It still has the version with 5 stars
-  - ja: 保存先と履歴を区別できたね。
+  - ja: 保存先と履歴を区別できましたね。
     en: You can tell where you save from the history.
-  - ja: 別名でコピーを保存しても、元のファイルへ保存しても、コミットするまでは履歴の最後はAだよ。
+  - ja: 別名でコピーを保存しても、元のファイルへ保存しても、コミットするまでは履歴の最後はAですよ。
     en: Whether you save a copy under another name or save to the original file, A stays the last entry in the history until you commit.
   - ja: 5個の版が消える
     en: The version with 5 stars disappears
-  - ja: ファイルに上書き保存しても、すでにコミットした版は残るよ。
+  - ja: ファイルに上書き保存しても、すでにコミットした版は残りますよ。
     en: Even if you save over the file, the versions you've committed stay.
   - ja: コミット
     en: Commit
-  - ja: 記録できるのは保存した変更だよ。編集中の6個はまだファイルに入っていないし、別のファイルも作られないよ。
+  - ja: 記録できるのは保存した変更ですよ。編集中の6個はまだファイルに入っていないし、別のファイルも作られませんよ。
     en: You can only record changes you've saved. The 6 stars you're editing aren't in the file yet, and this doesn't make another file, either.
-  - ja: 星を5個から6個にしたよ。元のファイルを5個のままにして、別名で6個を残すには？
+  - ja: 星を5個から6個にしましたよ。元のファイルを5個のままにして、別名で6個を残すには？
     en: You changed 5 stars to 6. How do you keep the original file at 5 and keep the 6 under another name?
   - ja: 記録 A
     en: Record A
   - ja: 保存した作品
     en: Saved project
-  - ja: 依頼は「間隔を保って星を1個増やす」。保存したコードを調べよう。
+  - ja: 依頼は「間隔を保って星を1個増やす」。保存したコードを調べましょう。
     en: You were asked to keep the gap and add one star. Check the saved code.
   - ja: タイトルを比べる
     en: Compare the titles
-  - ja: 同じタイトルでもコードは変わるよ。
+  - ja: 同じタイトルでもコードは変わりますよ。
     en: The code can change even when the title is the same.
   - ja: Aとの差分を開く
     en: Open the diff from A
@@ -108,13 +108,13 @@ strings:
     en: − set the number of stars to 5\n+ set the number of stars to 6\n− set the gap to 60\n+ set the gap to 50
   - ja: − は前の行、＋ は今の行。予定にない変更は？
     en: − is the line before, + is the line now. Which change wasn't planned?
-  - ja: 星を増やすのは依頼どおりだよ。
+  - ja: 星を増やすのは依頼どおりですよ。
     en: Adding a star is what you were asked to do.
   - ja: 間隔の変更だけを取り消したらどう並ぶ？
     en: How will they line up if you take back only the change to the gap?
   - ja: 5個・間隔60
     en: 5 stars, gap 60
-  - ja: 個数の変更は残そう。
+  - ja: 個数の変更は残しましょう。
     en: Keep the change to the count.
   - ja: 6個・間隔60
     en: 6 stars, gap 60
@@ -122,9 +122,9 @@ strings:
     en: Fixed project
   - ja: − 星の数を 5 にする\n＋ 星の数を 6 にする\n　 間隔を 60 にする
     en: − set the number of stars to 5\n+ set the number of stars to 6\n  set the gap to 60
-  - ja: 差分を個数だけに絞れたね。
+  - ja: 差分を個数だけに絞れましたね。
     en: Now the diff is only the count.
-  - ja: 星の右端が伸びたね。間隔は60のまま、個数だけが変わったよ。まだコミットはしていないよ。
+  - ja: 星の右端が伸びましたね。間隔は60のまま、個数だけが変わりましたよ。まだコミットはしていませんよ。
     en: The stars reach further to the right. The gap is still 60, and only the count changed. You haven't committed yet.
   - ja: 星を並べる
     en: Line up stars
@@ -140,37 +140,37 @@ strings:
     en: '{0}: {1}\nset the number of stars to {2}\nset the gap to {3}'
   - ja: 　
     en: ' '
-  - ja: 昨日のBと今日のCを順に開いて、どの命令が変わったか報告しよう。
+  - ja: 昨日のBと今日のCを順に開いて、どの命令が変わったか報告しましょう。
     en: Open yesterday's B and today's C in turn, and report which command changed.
   - ja: 星の数が変わった
     en: The number of stars changed
-  - ja: AからBで変わったのが個数。BとCの個数も読もう。
+  - ja: AからBで変わったのが個数。BとCの個数も読みましょう。
     en: The count is what changed from A to B. Read the counts in B and C, too.
   - ja: 間隔が60から50になった
     en: The gap went from 60 to 50
-  - ja: BとCのコードを両方開いて確かめよう。
+  - ja: BとCのコードを両方開いて確かめましょう。
     en: Open the code of both B and C to check.
   - ja: 昨日 B
     en: 'Yesterday: B'
   - ja: 今日 C
     en: 'Today: C'
-  - ja: 変わった命令を特定できたね。
+  - ja: 変わった命令を特定できましたね。
     en: You found the command that changed.
-  - ja: BもCも星は6個。昔のコードを読んでも、今の作品はCのままだよ。
+  - ja: BもCも星は6個。昔のコードを読んでも、今の作品はCのままですよ。
     en: B and C both have 6 stars. Reading old code leaves your current project at C.
   - ja: 作業中 C
     en: Working on C
-  - ja: 保存済みの練習コピーで、昨日のBを試してから戻そう。最初は見るだけだよ。
+  - ja: 保存済みの練習コピーで、昨日のBを試してから戻しましょう。最初は見るだけですよ。
     en: In the saved practice copy, try yesterday's B, then go back to it. At first, only look.
   - ja: この版に戻す…
     en: Restore This Version…
-  - ja: 先に別プレイヤーで確かめよう。まだ今の作品は変えないよ。
+  - ja: 先に別プレイヤーで確かめましょう。まだ今の作品は変えませんよ。
     en: Check in a separate player first. Don't change the current project yet.
   - ja: Bを別プレイヤーで開く
     en: Open B in a separate player
   - ja: プレイヤー B（停止中）
     en: Player B (stopped)
-  - ja: 別プレイヤーを開いたよ。Gキーの動きを試そう。
+  - ja: 別プレイヤーを開きましたよ。Gキーの動きを試しましょう。
     en: A separate player is open. Try the G key.
   - ja: Gキーで実行
     en: Run with the G key
@@ -180,17 +180,17 @@ strings:
     en: The player reaches further to the right. What about your project just after you close it?
   - ja: Bに切り替わる
     en: It switches to B
-  - ja: 見ただけでは作業中のCは変わらないよ。
+  - ja: 見ただけでは作業中のCは変わりませんよ。
     en: Just looking doesn't change C, which you're working on.
   - ja: Cのまま閉じる
     en: It closes, still at C
   - ja: 戻したい版 B
     en: 'Version to go back to: B'
-  - ja: 今度は間隔を60に戻そう。作業中の変更はなく、復元先は練習コピーだよ。
+  - ja: 今度は間隔を60に戻しましょう。作業中の変更はなく、復元先は練習コピーですよ。
     en: Now put the gap back to 60. There are no changes in progress, and you restore in the practice copy.
   - ja: Bをもう一度開く
     en: Open B once more
-  - ja: 開くだけでは間隔は変わらないよ。
+  - ja: 開くだけでは間隔は変わりませんよ。
     en: Just opening it doesn't change the gap.
   - ja: Bを選んで「この版に戻す…」
     en: Choose B, then "Restore This Version…"
@@ -198,33 +198,33 @@ strings:
     en: C before restoring
   - ja: 復元後 R
     en: R after restoring
-  - ja: 実行と復元を使い分けたね。
+  - ja: 実行と復元を使い分けましたね。
     en: You used running and restoring for the right things.
-  - ja: 別プレイヤーで試す間は手元はCのまま。復元した今はBと同じ間隔60で、新しい記録Rが増えたよ。
+  - ja: 別プレイヤーで試す間は手元はCのまま。復元した今はBと同じ間隔60で、新しい記録Rが増えましたよ。
     en: While you tried it in the separate player, your project stayed at C. Now that you've restored, the gap is 60, the same as B, and there's a new record, R.
-  - ja: 星を並べるコードを比べよう。変わったのはどこ？
+  - ja: 星を並べるコードを比べましょう。変わったのはどこ？
     en: Compare the code that lines up the stars. What changed?
   - ja: 間隔だけ
     en: Only the gap
-  - ja: 間隔はどちらも60。左端をそろえて星の数を比べよう。
+  - ja: 間隔はどちらも60。左端をそろえて星の数を比べましょう。
     en: The gap is 60 in both. Line up the left ends and compare the number of stars.
   - ja: 個数だけ
     en: Only the count
   - ja: 両方
     en: Both
-  - ja: 右端の星は増えたけれど、隣り合う星の間隔は変わったかな？
+  - ja: 右端の星は増えたけれど、隣り合う星の間隔は変わったでしょうか？
     en: There's a new star on the right, but did the gap between neighboring stars change?
   - ja: Gキーの実行結果
     en: Result of running with the G key
-  - ja: 実行結果を読もう。星はどう並んだ？
+  - ja: 実行結果を読みましょう。星はどう並びましたか？
     en: Read the result. How did the stars line up?
-  - ja: それは前の版Aだよ。上の実行結果を数えよう。
+  - ja: それは前の版Aですよ。上の実行結果を数えましょう。
     en: That's the earlier version, A. Count the stars in the result above.
   - ja: 6個・間隔50
     en: 6 stars, gap 50
-  - ja: 個数は合っているよ。星と星の間隔も見直してみよう。
+  - ja: 個数は合っていますよ。星と星の間隔も見直してみましょう。
     en: The count is right. Look at the gap between the stars again, too.
-  - ja: 保存した変更を確認して、星を増やした理由が伝わる記録を作ろう。
+  - ja: 保存した変更を確認して、星を増やした理由が伝わる記録を作りましょう。
     en: Check the saved changes, and make a record that tells why you added a star.
   - ja: 差分を見る
     en: See the diff
@@ -234,49 +234,49 @@ strings:
     en: Commit
   - ja: この練習では、
     en: 'In this practice, '
-  - ja: 差分と実行結果を好きな順に確認しよう。
+  - ja: 差分と実行結果を好きな順に確認しましょう。
     en: check the diff and the result in any order you like.
-  - ja: 差分は確認済み。Gキーでも試そう。
+  - ja: 差分は確認済み。Gキーでも試しましょう。
     en: you've checked the diff. Try the G key, too.
-  - ja: 実行結果は確認済み。保存した差分も見よう。
+  - ja: 実行結果は確認済み。保存した差分も見ましょう。
     en: you've checked the result. Look at the saved diff, too.
   - ja: 保存済みの変更\n① 星の数　5 → 6\n② 背景の色　昼 → 夜（別の試作）
     en: 'Saved changes\n① Number of stars 5 → 6\n② Color of the backdrop: day → night (another trial)'
-  - ja: 背景の試作も保存してあったよ。星の変更だけをまとめるには、記録に何を含める？
+  - ja: 背景の試作も保存してありましたよ。星の変更だけをまとめるには、記録に何を含める？
     en: The backdrop trial was saved, too. To keep only the star change together, what do you put in the record?
   - ja: ①と②を一緒に記録する
     en: Record ① and ② together
-  - ja: 背景の試作は別の理由だよ。今回の記録から外そう。
+  - ja: 背景の試作は別の理由ですよ。今回の記録から外しましょう。
     en: The backdrop trial has a different reason. Leave it out of this record.
   - ja: ① 星の数だけを選ぶ
     en: Choose only ①, the number of stars
-  - ja: 個数の差分と実行結果が一致したよ。記録に進もう。
+  - ja: 個数の差分と実行結果が一致しましたよ。記録に進みましょう。
     en: The diff of the count matches the result. Go on to the record.
-  - ja: 個数だけが変わったね。次は動かしてみよう。
+  - ja: 個数だけが変わりましたね。次は動かしてみましょう。
     en: Only the count changed. Next, run it.
-  - ja: 予定どおり6個だね。次は差分を確認しよう。
+  - ja: 予定どおり6個ですね。次は差分を確認しましょう。
     en: There are 6, as planned. Next, check the diff.
   - ja: 記録する変更
     en: Changes to record
   - ja: 選択中　星の数　5 → 6\n次回に残す　背景の色
     en: 'Chosen: number of stars 5 → 6\nLeft for next time: color of the backdrop'
-  - ja: ゴールに届くように星を増やしたよ。後から読んで理由が分かる記録は？
+  - ja: ゴールに届くように星を増やしましたよ。後から読んで理由が分かる記録は？
     en: You added a star to reach the goal. Which record tells you the reason when you read it later?
   - ja: 間隔を広げてゴールまで並べた
     en: Made the gap wider so they reach the goal
-  - ja: 間隔は60のままだね。差分に合う言葉を選ぼう。
+  - ja: 間隔は60のままですね。差分に合う言葉を選びましょう。
     en: The gap is still 60. Choose words that match the diff.
   - ja: ゴールまで届くよう星を5個から6個に増やした
     en: Changed 5 stars to 6 so they reach the goal
   - ja: 新しい履歴 B
     en: New history B
-  - ja: Aを残してBを記録できたね。
+  - ja: Aを残してBを記録できましたね。
     en: You kept A and recorded B.
-  - ja: 差分の確認と実行はどちらが先でも大丈夫。今回は個数と理由だけを記録し、背景は次の変更に残せたね。
+  - ja: 差分の確認と実行はどちらが先でも大丈夫。今回は個数と理由だけを記録し、背景は次の変更に残せましたね。
     en: You can check the diff first or run it first. This time you recorded only the count and its reason, and left the backdrop for the next change.
   - ja: 修正した
     en: Fixed it
-  - ja: どこを直したかも、なぜ直したかも分からないね。あとで履歴から探せる言葉にしよう。
+  - ja: どこを直したかも、なぜ直したかも分かりませんね。あとで履歴から探せる言葉にしましょう。
     en: That doesn't tell what you fixed, or why. Use words you can search for in the history later.
   - ja: C（現在）
     en: C (current)
@@ -284,29 +284,29 @@ strings:
     en: You want to keep the current C and try the version with 6 stars and a gap of 60. What do you do first?
   - ja: 今の作品を直接書き換える
     en: Rewrite the current project directly
-  - ja: 編集中の作業が失われないように、元の作品を残してから試そう。
+  - ja: 編集中の作業が失われないように、元の作品を残してから試しましょう。
     en: Keep the original project before you try, so that you don't lose the work you're editing.
   - ja: 未保存の作業を保護し、フォルダを複製する
     en: Protect unsaved work and copy the folder
-  - ja: 元の作品は保管したよ。復元を試す場所を確認しよう。
+  - ja: 元の作品は保管しましたよ。復元を試す場所を確認しましょう。
     en: The original project is kept safe. Check where you try the restore.
   - ja: 元のフォルダで復元
     en: Restore in the original folder
-  - ja: 元の作品をそのまま残せる作業場所を選ぼう。
+  - ja: 元の作品をそのまま残せる作業場所を選びましょう。
     en: Choose a place to work where the original project stays as it is.
   - ja: 複製したフォルダで試す
     en: Try it in the copied folder
-  - ja: コピーの履歴から、星が6個・間隔60だった版を開こう。
+  - ja: コピーの履歴から、星が6個・間隔60だった版を開きましょう。
     en: From the copy's history, open the version that had 6 stars and a gap of 60.
   - ja: Aを開く
     en: Open A
-  - ja: 間隔は60だけど、星は5個だね。個数も見よう。
+  - ja: 間隔は60だけど、星は5個ですね。個数も見ましょう。
     en: The gap is 60, but there are 5 stars. Look at the count, too.
   - ja: Bを開く
     en: Open B
   - ja: Cを開く
     en: Open C
-  - ja: それは現在の版。星は6個だけど間隔は50だね。
+  - ja: それは現在の版。星は6個だけど間隔は50ですね。
     en: That's the current version. It has 6 stars, but the gap is 50.
   - ja: 別プレイヤー B
     en: 'Separate player: B'
@@ -316,25 +316,25 @@ strings:
     en: You opened B and tried it. What's the current version of the copy?
   - ja: Bに変わった
     en: It changed to B
-  - ja: 「この版を開く」は見るだけ。プレイヤーを閉じるとCのままだよ。
+  - ja: 「この版を開く」は見るだけ。プレイヤーを閉じるとCのままですよ。
     en: '"Open This Version" is only for looking. When you close the player, it''s still C.'
   - ja: Cのまま
     en: It's still C
   - ja: C（コピーの現在）
     en: C (the copy now)
-  - ja: 未記録の変更はないよ。コピーで「この版に戻す…」を選ぶのはどの版？
+  - ja: 未記録の変更はありませんよ。コピーで「この版に戻す…」を選ぶのはどの版？
     en: There are no unrecorded changes. In the copy, for which version do you choose "Restore This Version…"?
   - ja: Cを選ぶ
     en: Choose C
-  - ja: Cの間隔は50。戻したい内容を持つ版を選ぼう。
+  - ja: Cの間隔は50。戻したい内容を持つ版を選びましょう。
     en: The gap in C is 50. Choose the version with the content you want back.
   - ja: Bを選ぶ
     en: Choose B
-  - ja: 復元の確認画面だよ。個数と間隔はどう変わるはず？
+  - ja: 復元の確認画面ですよ。個数と間隔はどう変わるはず？
     en: This is the window that confirms the restore. How should the count and the gap change?
   - ja: 6個から5個に戻る
     en: From 6 stars back to 5
-  - ja: BもCも6個。Aの変更と取り違えていないかな？
+  - ja: BもCも6個。Aの変更と取り違えていないでしょうか？
     en: B and C both have 6. Are you mixing it up with the change in A?
   - ja: 6個のまま、間隔が50から60になる
     en: Still 6 stars, and the gap goes from 50 to 60
@@ -346,13 +346,13 @@ strings:
     en: 'The copy before restoring: C'
   - ja: コピーの復元版 R
     en: 'Restored version of the copy: R'
-  - ja: 復元を確定したよ。コピーの履歴はどうなった？
+  - ja: 復元を確定しましたよ。コピーの履歴はどうなった？
     en: You confirmed the restore. What happened to the copy's history?
-  - ja: Cは消えないよ。Bと同じ内容をもう一度記録するんだ。
+  - ja: Cは消えませんよ。Bと同じ内容をもう一度記録するんです。
     en: C doesn't disappear. The same content as B is recorded once more.
-  - ja: 元の作品を保護して復元できたね。
+  - ja: 元の作品を保護して復元できましたね。
     en: You protected the original and restored.
-  - ja: コピーにはCの後に新しいRが増えたね。元の作品はCのまま。実際の作品でも確かめよう。
+  - ja: コピーにはCの後に新しいRが増えましたね。元の作品はCのまま。実際の作品でも確かめましょう。
     en: The copy has a new R after C. The original is still at C. Check it in a real project, too.
   - ja: 講座：星集め
     en: 'Lesson: Star Collecting'
@@ -364,7 +364,7 @@ strings:
     en: 'Original: {0} stars, gap {1}. Copy: {2} stars, gap {3}. '
   - ja: 元のファイルには、変更していない07-recoveryのCを選びましょう。
     en: For the original file, choose the unchanged C of 07-recovery.
-  - ja: 個数も変わっています。Bを選んだか確かめよう。
+  - ja: 個数も変わっています。Bを選んだか確かめましょう。
     en: The count has changed, too. Check whether you chose B.
   - ja: 差がありません。同じファイルを選んでいないか、コピーに復元できたかを確認しましょう。
     en: There's no difference. Check that you didn't choose the same file twice, and that the copy was restored.

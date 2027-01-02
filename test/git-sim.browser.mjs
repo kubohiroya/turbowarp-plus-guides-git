@@ -36,7 +36,7 @@ try {
         await click('merge-a','merge-b','abort');
         assert.ok(await element('merge-a').isDisabled());
         await click('merge-b','one');
-        await check('feedback','食い違う');
+        await check('feedback','食い違い');
         await click('both','resolve');
         await check('feedback','三つ');
         await element('line').fill('<<<<<<< HEAD 約束 玉手箱は開けない');
@@ -52,7 +52,7 @@ try {
         await click('remove');
         await check('feedback','先に記録');
         await click('copy-path','remove','merge');
-        await check('feedback','止めた');
+        await check('feedback','止めまし');
         await click('missing');
         await check('feedback','ログ');
         await click('open-log','last');
@@ -107,7 +107,7 @@ try {
             await click('recheck');
             await check('viewer','revision-2');
             await click('send-back','latest');
-            await check('feedback','別だよ');
+            await check('feedback','別ですよ');
             await click('festival','log-issue');
             await check('feedback','再発');
             await element('idea').fill('公開前に箱の絵を確かめる');
