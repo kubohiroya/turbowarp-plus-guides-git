@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I changed the number of stars from 5 to 6 and saved. So Git's history has the 6 now, too, right?
+        text: I changed the stars from 5 to 6, and I saved, too. So Git's history has the 6 now, right? Snack time?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: Saving updates the original file. "Save a copy" makes another file. Neither one adds to Git's history.
+        text: Almost there. Saving updates the original file, and "Save a copy" makes another file. However, neither one adds to Git's history.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: What? Then how are saving and committing different?
+        text: What? Then what's the difference between saving and committing?
         waitFor: advance
     - goto: feature
   feature:
@@ -114,11 +114,11 @@ scenes:
           - span:
               text: Saving
               style: keyword
-          - " writes the project you're editing to a file. "
+          - " writes the project you are editing to a file. "
           - span:
               text: Committing
               style: keyword
-          - " records what you saved in Git's history as a new version."
+          - " records what you have saved in Git's history as a new version."
         figure:
           asset: git_snapshot
           alt: How saving, committing and pushing differ in where the record goes
@@ -128,7 +128,7 @@ scenes:
         styles:
           - pura
         anchor: feature-0
-        text: The project as it is now, saved in files, is called the working tree. Edits you haven't saved in the editor yet aren't in the working tree either.
+        text: The project as it is now, saved in files, is called the working tree. Edits you have not saved in the editor yet are not in the working tree either.
         waitFor: advance
     - Moko.say:
         styles:
@@ -140,13 +140,13 @@ scenes:
         styles:
           - pura
         anchor: feature-2
-        text: A commit stands for the whole state of the project you're recording at that moment. What's different from the version before is the diff. We'll try reading one in the next unit.
+        text: A commit stands for the whole state of the project you are recording at that moment. What is different from the version before is the diff. We will try reading one in the next unit.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: what-index
-        text: Before I commit, can I choose which files to record?
+        text: Before I commit, can I pick which files to record?
         waitFor: advance
     - Pura.say:
         styles:
@@ -158,13 +158,13 @@ scenes:
         styles:
           - pura
         anchor: selection-distinction
-        text: In "Local Git" in Plus Editor, you choose the files to record under "Commit". We'll try how to choose in Unit 4.
+        text: In "Local Git" in Plus Editor, you choose the files to record under "Commit". We will try how to choose in Unit 4.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: If I keep the version with 5 and then make one with 6, I can look at both. They line up by number of stars, like a photo album.
+        text: If I keep the version with 5 and then make one with 6, I can look at both. Like a photo album, lined up by number of stars.
         waitFor: advance
     - goto: practice
   practice:
@@ -199,7 +199,7 @@ scenes:
         styles:
           - pura
         anchor: prepare
-        text: Open the practice folder you made in Unit 1. If you start partway, open 03-start from the practice ZIP in another tab. It has 5 stars and a gap of 60, with no commits yet.
+        text: Please open the practice folder you made in Unit 1. If you start partway, open 03-start from the practice ZIP in another tab. It has 5 stars and a gap of 60, with no commits yet.
         waitFor: advance
     - Pura.say:
         styles:
@@ -207,20 +207,20 @@ scenes:
         anchor: practice-0
         point:
           block: key
-        text: Run the code for the G key, check that the count is 5 and the gap is 60, then stop it and save.
+        text: Please run the code for the G key, and check that the count is 5 and the gap is 60. Then stop it and save.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: record-a
-        text: "Under \"Commit\" in \"Local Git\", choose the project's files. Write \"A: 5 stars, gap 60\" and record it."
+        text: "Under \"Commit\" in \"Local Git\", please choose the project's files. Write \"A: 5 stars, gap 60\" and record it."
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: find-a
         point: drawer.gitHistory
-        text: There's one entry, A, in "Git history". Now I can go back to when there were 5 stars.
+        text: There's an A in "Git history"! So now I can go back to when there were 5 stars.
         waitFor: advance
     - Moko.say:
         styles:
@@ -229,7 +229,7 @@ scenes:
         point:
           block: call
           input: count
-        text: The number on the left of the example is the count. In the practice project, change 5 to 6, and look next to the project name before you save.
+        text: The number on the left of the example is the count, right? In the practice project, I changed 5 to 6. I don't save yet, and look next to the project name.
         figure:
           asset: result_snapshot_practice_1
           alt: At the top left of the screen, a red "*" is to the right of the project name, in a red frame. The call block below says "line up stars 6 60".
@@ -239,19 +239,19 @@ scenes:
         styles:
           - pura
         anchor: practice-2
-        text: Under "Save files", look at the unsaved differences, then save. After saving, check whether commit A still has 5.
+        text: Under "Save files", please look at the unsaved differences, and then save. After saving, check whether commit A still has 5.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: before-b
-        text: The project has 6, and A in the history has 5. Even after saving, there's still only one entry in the history!
+        text: The project has 6, and A in the history has 5. I saved, but there's still only one entry in the history! It really doesn't grow.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: practice-3
-        text: 'Under "Commit", choose the project file you changed and record it as B: 6 stars, gap 60. A and B should line up in the history.'
+        text: 'Under "Commit", I chose the project file I changed and recorded it as B: 6 stars, gap 60. And the history... A and B are lined up!'
         figure:
           asset: result_snapshot_practice_3
           alt: 'In the history, from the top, are B: 6 stars, gap 60 and A: 5 stars, gap 60. B is marked "main (current)".'
@@ -261,13 +261,13 @@ scenes:
         styles:
           - pura
         anchor: practice-4
-        text: Run the code for the G key and check that there are 6. You haven't sent anything to GitHub yet. The records so far are only on your device.
+        text: Please run the code for the G key and check that there are 6. Please note that you have not sent anything to GitHub yet. The records so far are only on your device.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: push-definition
-        text: Sending commits to a place like GitHub is called a push. We'll cover the steps for sharing in Unit 12.
+        text: Sending commits to a place like GitHub is called a push. We will cover the steps for sharing in Unit 12.
         waitFor: advance
     - goto: more
   more:
@@ -304,32 +304,32 @@ scenes:
         anchor: question
         text: |-
           You commit 6 stars, then change it to 7 and only save. How many stars does the latest commit have?
-          Think of your answer, then go on.
+          Please think of your answer, then go on.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: explanation
-        text: The commit has 6, and the saved project now has 7. The version in the history doesn't change until you add a record.
+        text: The commit has 6, and the saved project now has 7. The version in the history does not change until you add a record.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: caution-0
-        text: The values of variables and the positions while it runs can be saved, too. Tell the score apart from the maximum set in the code, and check with the list and diff under "Commit".
+        text: The values of variables and the positions while it runs can be saved, too. Please tell the score apart from the maximum set in the code, and check with the list and diff under "Commit".
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: caution-1
-        text: Try the change to 7 in another copy, or check the diff and change it back to 6.
+        text: I'll try the change to 7 in another copy. If I tried it here, I check the diff and then change it back to 6.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: takeaway
-        text: A has 5, and B has 6. I can tell saving from recording now. I'll record the parts I couldn't really do as not done.
+        text: A has 5, and B has 6. Just saving doesn't make a record. Anything I couldn't really do, I write down as not done.
         waitFor: advance
 bubbleStyles:
   pura:

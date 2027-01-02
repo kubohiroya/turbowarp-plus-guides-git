@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "I'll write the ending, Pura draws the pictures, and then we perform it together!",
+          "text": "I write the ending. You draw the pictures. Then we perform it together! Perfect!",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "Which should I draw, a picture of opening the box or of the closed box?",
+          "text": "That sounds fun. By the way, which should I draw, a picture of opening the box or of the closed box?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "Oh, you can't draw it until we decide on the ending.",
+          "text": "Oh, right. You can't draw it until we decide on the ending.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,7 +80,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "In an issue, write what you want to talk over, and what must be true for the work to count as finished.",
+          "text": "There is a good place for that. In an issue, please write what you want to talk over, and what must be true for the work to count as finished.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -95,7 +95,7 @@
         {
           "id": "feature-0",
           "actor": "moko",
-          "text": "How about \"Urashima doesn't open the box on the beach. It's finished when the picture and the words match\"?",
+          "text": "OK, \"Urashima doesn't open the box on the beach. It's finished when the picture and the words match\". How's that?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -110,7 +110,7 @@
         {
           "id": "feature-1",
           "actor": "pura",
-          "text": "Good. Once the script is decided, we match the pictures. Let's ask someone else for the last check.",
+          "text": "Excellent. Once the script is decided, we match the pictures. Let us ask someone else for the last check.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -125,7 +125,7 @@
         {
           "id": "look-closely",
           "actor": "pura",
-          "text": "\"Make a good ending\" alone doesn't tell you what to draw. \"The box is closed in the last picture\" is something others can check, too.",
+          "text": "\"Make a good ending\" alone does not tell you what to draw. \"The box is closed in the last picture\" is something others can check, too.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -140,7 +140,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "Besides who does it, I'll write which work it's waiting for.",
+          "text": "Besides who does it, I'll write which work it's waiting for. No serving the curry until the rice is cooked.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -161,7 +161,7 @@
         {
           "id": "diagram-pause",
           "actor": "pura",
-          "text": "In the moving picture in \"Explanation\", follow the order for matching the script and the pictures.",
+          "text": "In the moving picture in \"Explanation\", let us follow the order for matching the script and the pictures.",
           "point": "tutorial.notes",
           "placement": {
             "pura": {
@@ -177,7 +177,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "First, click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.",
+          "text": "First, please click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.",
           "point": {
             "block": "preview"
           },
@@ -205,7 +205,7 @@
         {
           "id": "preview-result",
           "actor": "pura",
-          "text": "Look at the third one. Tell the person who performs and checks which scene to stop at, too.",
+          "text": "Please look at the third one. Tell the person who performs and checks which scene to stop at, too.",
           "point": {
             "block": "finish"
           },
@@ -223,7 +223,7 @@
         {
           "id": "ready",
           "actor": "moko",
-          "text": "Now it's time to practice with the group. I checked the ending of the starting version on the group's main.",
+          "text": "Group practice time! I checked the ending of the starting version on the group's main.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -238,7 +238,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "Make an issue called \"An ending where Urashima keeps the promise\", and write the ending now and why you want to change it.",
+          "text": "Please make an issue called \"An ending where Urashima keeps the promise\", and write the ending now and why you want to change it.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -253,7 +253,7 @@
         {
           "id": "practice-1",
           "actor": "pura",
-          "text": "The writer checks the last two lines, the artist checks the last costume, and the director checks the beach scene. Talk over who changes which line of the script.",
+          "text": "The writer checks the last two lines, the artist checks the last costume, and the director checks the beach scene. Please talk over who changes which line of the script.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -268,7 +268,7 @@
         {
           "id": "compare-result",
           "actor": "moko",
-          "text": "I also write down who touches the script first: the one who decides the lines, or the one who changes the picture.",
+          "text": "The one who decides the lines, and the one who changes the picture. Who touches the script first? I'll write that down, too.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -283,7 +283,7 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "Decide the order for editing the same script, and write a condition that someone else can use to say pass or fail. If you're alone, check twice, once as the author and once as the reviewer.",
+          "text": "Please decide the order for editing the same script, and write a condition that someone else can use to say pass or fail. If you are alone, check twice, once as the author and once as the reviewer.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -298,7 +298,7 @@
         {
           "id": "check",
           "actor": "moko",
-          "text": "Let me make sure what to record. We have issues that each person can take on, someone to check, and the order of the work.",
+          "text": "Quick check before I record. We have issues that each person can take on. We also have someone to check, and the order of the work.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -318,8 +318,8 @@
       "steps": [
         {
           "id": "question",
-          "actor": "pura",
-          "text": "How would you rewrite \"Make it better\" as a condition you can check? Think of your answer, then go on.",
+          "actor": "moko",
+          "text": "How would you rewrite \"Make it better\" as a condition you can check? Think of your own answer, then go on.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -333,8 +333,8 @@
         },
         {
           "id": "explanation",
-          "actor": "moko",
-          "text": "On the beach, Urashima says \"I'll take it home just as it is.\", and no smoke comes out of the box. You can also hear the promise at Dragon Castle.",
+          "actor": "pura",
+          "text": "For example: on the beach, Urashima says \"I'll take it home just as it is.\", and no smoke comes out of the box. Add that you can also hear the promise at Dragon Castle.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -349,7 +349,7 @@
         {
           "id": "recovery",
           "actor": "pura",
-          "text": "If two people have their names on the same line of the script, show each other your ideas first. Then decide who puts it in and who checks it.",
+          "text": "If two people have their names on the same line of the script, please show each other your ideas first. Then decide who puts it in and who checks it.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -364,7 +364,7 @@
         {
           "id": "reflection",
           "actor": "moko",
-          "text": "I'll write what I could really do apart from what I worked out from the sample.",
+          "text": "I keep what I really did apart from what I only worked out from the sample.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -379,7 +379,7 @@
         {
           "id": "caution",
           "actor": "pura",
-          "text": "If you're alone, you can write the script in the evening and read it the next morning as if you were the audience. Record that separately from a review by someone else.",
+          "text": "If you are alone, you can write the script in the evening and read it the next morning as if you were the audience. Please record that separately from a review by someone else.",
           "placement": {
             "pura": {
               "target": "code.workspace",

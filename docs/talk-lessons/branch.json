@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "星の間隔を50で試したいけど、元の60も残しておきたい。",
+          "text": "星の間隔を50で試したい。でも元の60も残しておきたい。どっちかなんて選べないよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "今の版を残したまま、別の流れで試作できるよ。Gitではブランチ（branch）と呼ぶんだ。",
+          "text": "選ばなくて大丈夫ですよ。今の版を残したまま、別の流れで試作できます。Gitではブランチ（branch）と呼びます。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "ブランチって木の枝のこと？ 作品の未来を分けられるの？ パラレルワールドのモコに会えたりして。",
+          "text": "ブランチって木の枝のこと？ 作品の未来を分けられるの？ じゃあ、宿題をやってくれるモコもどこかの枝にいるかな。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,7 +80,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "そう。今のBから、mainとexperimentという二つの記録の流れを作ろう。",
+          "text": "はい、枝のことです。今のBから、mainとexperimentという二つの記録の流れを作りましょう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -95,7 +95,7 @@
         {
           "id": "feature-0",
           "actor": "pura",
-          "text": "ブランチはコミットを指す名前。最初はmainもexperimentも同じBを指すよ。",
+          "text": "ブランチはコミットを指す名前です。最初はmainもexperimentも同じBを指します。実は中身もコミットのIDを書いただけの小さな目印で……すみません、つい。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -110,7 +110,7 @@
         {
           "id": "feature-1",
           "actor": "moko",
-          "text": "ブランチを作ったらフォルダが丸ごとコピーされるの？",
+          "text": "ブランチを作ったら、フォルダが丸ごとコピーされるの？ 重たそう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -125,7 +125,7 @@
         {
           "id": "feature-2",
           "actor": "pura",
-          "text": "作品を丸ごと複製するわけではないよ。HEADは現在作業している位置を示す。experimentでコミットすると、experimentだけが進む。",
+          "text": "作品を丸ごと複製するわけではありません。HEADは、現在作業している位置を示します。experimentでコミットすると、experimentだけが進みますよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -140,7 +140,7 @@
         {
           "id": "branch-head-question",
           "actor": "moko",
-          "text": "mainに戻れば、試作Dがなくなるわけではないの？",
+          "text": "じゃあ、mainに戻っても、試作のDは消えたりしない？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -155,7 +155,7 @@
         {
           "id": "branch-head-answer",
           "actor": "pura",
-          "text": "Dはexperimentが指すコミットとして残るよ。枝の切替と、過去の版を復元して新しく記録する操作は別なんだ。",
+          "text": "Dは、experimentが指すコミットとして残ります。念のため、枝の切替と、過去の版を復元して新しく記録する操作は別のものですよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -170,7 +170,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "枝を切り替えれば、元の60と試作の50を比べられるんだね。",
+          "text": "枝を切り替えるだけで、元の60と試作の50を見比べられるのか。楽ちん！",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -185,7 +185,7 @@
         {
           "id": "simulator-0",
           "actor": "pura",
-          "text": "枝を作った瞬間に新しい版もできるかな？「練習 ↗」のグラフで、まず星が6個の B を選んでみよう。",
+          "text": "枝を作った瞬間に、新しい版もできるでしょうか？ 「練習 ↗」のグラフで、まず星が6個の B を選んでください。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -200,7 +200,7 @@
         {
           "id": "simulator-1",
           "actor": "moko",
-          "text": "試作の枝を作って切り替えたよ。名前は二つなのに、丸は増えていないね。",
+          "text": "試作の枝を作って切り替えたよ。あれ、名前は二つなのに、丸は増えてない。なんで？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -215,7 +215,7 @@
         {
           "id": "simulator-2",
           "actor": "pura",
-          "text": "丸は記録した版だよ。試作で間隔を50にして保存し、それからコミットしてみよう。どの瞬間に D が現れるかな？",
+          "text": "丸は、記録した版を表すからです。試作で間隔を50にして保存し、それからコミットしてください。どの瞬間に D が現れるでしょうか？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -230,7 +230,7 @@
         {
           "id": "simulator-3",
           "actor": "moko",
-          "text": "コミットしたときだ！　本編は B に残っているよ。ぼくの作品にも試作の枝ができたの？",
+          "text": "コミットしたときだ！　本編は B に残ってる。ぼくの作品にも、もう試作の枝ができてるの？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -245,7 +245,7 @@
         {
           "id": "simulator-4",
           "actor": "pura",
-          "text": "グラフの中だけだよ。「解説」の「練習」で、本物の履歴と比べよう。実際の枝を作るには、練習用の作品を開いて Git で操作しよう。",
+          "text": "いいえ、グラフの中だけです。「解説」の「練習」で、本物の履歴と比べてみましょう。実際の枝を作るには、練習用の作品を開いて Git で操作してください。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -260,7 +260,7 @@
         {
           "id": "simulator-5",
           "actor": "moko",
-          "text": "先にグラフで結果を予想して、次は作品の履歴で確かめるんだね。",
+          "text": "先にグラフで予想して、次に作品の履歴で答え合わせか。味見してから本番、だね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -281,7 +281,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "Gキーの下の数が、枝ごとにどう変わるか追ってみよう。練習用ZIPの08-branchを開こう。mainはB（6個・60）、まだ別の枝はないよ。",
+          "text": "Gキーの下の数が、枝ごとにどう変わるか追いましょう。練習用ZIPの08-branchを開いてください。mainはB（6個・60）、まだ別の枝はありません。",
           "point": {
             "block": "key"
           },
@@ -313,7 +313,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "現在のブランチmainとB、未保存・未コミットがないことを確認。",
+          "text": "現在のブランチがmainで、Bにいることを確認してください。未保存・未コミットの変更がないことも、忘れずに見てくださいね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -328,7 +328,7 @@
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "Bの履歴からexperimentというブランチを作り、作業先をexperimentに切り替える。外部Gitなら git switch -c experiment。",
+          "text": "Bの履歴からexperimentってブランチを作って、作業先をexperimentに切り替える。外部Gitなら git switch -c experiment だね。",
           "point": "drawer.gitHistory",
           "placement": {
             "pura": {
@@ -344,7 +344,7 @@
         {
           "id": "before-edit",
           "actor": "pura",
-          "text": "練習先の表示が experiment になったかな？ main のままなら、まだ編集せず切り替え直そう。",
+          "text": "練習先の表示は experiment になりましたか？ main のままなら、まだ編集せず、切り替え直してください。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -359,7 +359,7 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "間隔を50へ変更してGキーで実行。保存して差分を読み、Dとしてコミットする。",
+          "text": "間隔を50へ変更して、Gキーで実行しましょう。保存して差分を読み、Dとしてコミットしてください。",
           "point": {
             "block": "call",
             "input": "gap"
@@ -378,7 +378,7 @@
         {
           "id": "practice-3",
           "actor": "moko",
-          "text": "mainへ切り替えて再読込し、6個・60に戻ったか見よう。試作のDが消えたわけではないよ。",
+          "text": "mainへ切り替えて再読込。6個・60に戻ってる！ でも、試作のDが消えたわけじゃないんだよね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -393,7 +393,7 @@
         {
           "id": "edit-e",
           "actor": "pura",
-          "text": "次はmainで説明だけを直して、Eとして記録する。間隔を変えたのはどちらの枝だったかな？",
+          "text": "はい、Dは残っています。次はmainで説明だけを直して、Eとして記録してください。さて、間隔を変えたのはどちらの枝でしたか？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -408,7 +408,7 @@
         {
           "id": "practice-4",
           "actor": "pura",
-          "text": "experimentに戻って6個・50、履歴でDとEがBから分かれていることを確認する。",
+          "text": "experimentに戻って、6個・50であることを確認してください。履歴で、DとEがBから分かれていることも見ておきましょう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -429,7 +429,7 @@
         {
           "id": "question",
           "actor": "pura",
-          "text": "experimentでコミットするとmainの指す先もDに動く？\n答えを考えてから次へ進もう。",
+          "text": "experimentでコミットすると、mainの指す先もDに動くでしょうか？\n答えを考えてから、次へ進んでくださいね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -444,7 +444,7 @@
         {
           "id": "explanation",
           "actor": "pura",
-          "text": "mainは変わらない。experimentだけDに進む。HEADは作業先を示す。",
+          "text": "mainは変わりません。Dに進むのはexperimentだけです。HEADは、作業先を示します。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -459,7 +459,7 @@
         {
           "id": "caution-0",
           "actor": "pura",
-          "text": "未コミットの変更は切替時に持ち越されたり拒否されたりする。無理に切り替えず状態を調べよう。",
+          "text": "大事な注意です。未コミットの変更は、切替時に持ち越されたり、切替が拒否されたりします。無理に切り替えず、状態を調べてください。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -474,7 +474,7 @@
         {
           "id": "caution-1",
           "actor": "moko",
-          "text": "Bから別ブランチを作るならどのコミットを選ぶか考えてね。",
+          "text": "Bから別のブランチをもう一本作るなら、どのコミットを選べばいいんだろ？ ちょっと考えてみる。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -489,7 +489,7 @@
         {
           "id": "takeaway",
           "actor": "moko",
-          "text": "終了時に確かめること：main=E（説明変更）、experiment=D（6/50）。\n操作できなかった部分は未実施として記録するね。",
+          "text": "終わる前にチェック！ main=E（説明変更）、experiment=D（6/50）。\n操作できなかったところは、未実施って記録しとくね。",
           "placement": {
             "pura": {
               "target": "code.workspace",

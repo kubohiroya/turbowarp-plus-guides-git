@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "You changed it to 7 stars, and I changed it to 8. We both changed the same number. Shall we settle it with rock-paper-scissors? ...No, I guess not.",
+          "text": "You made it 7 stars, and I made it 8. We changed the same number. Rock-paper-scissors? ...No good?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "When the same count is set to different values, Git can't tell which one is right. This is a conflict.",
+          "text": "Before rock-paper-scissors, shall we talk? When the same count is set to different values, Git cannot tell which one is right. This is a conflict.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "So Git doesn't choose the answer, and the two of us talk it over?",
+          "text": "So Git doesn't decide for us, and we have to talk it over? I was hoping for the easy way.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,7 +80,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "Right. A conflict isn't so much a failure as a sign that people need to decide.",
+          "text": "Yes. A conflict is not so much a failure as a sign that people need to decide.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -95,7 +95,7 @@
         {
           "id": "feature-0",
           "actor": "pura",
-          "text": "It's 6 in B, which they share. It's 7 on Pura's main and 8 on Moko's experiment. Both are changes from B.",
+          "text": "It is 6 in B, which they share. It is 7 on Pura's main and 8 on Moko's experiment. Both are changes from B.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -110,7 +110,7 @@
         {
           "id": "feature-1",
           "actor": "moko",
-          "text": "Is it OK to just pick one of the values and be done?",
+          "text": "Can't we just pick one and call it done?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -125,7 +125,7 @@
         {
           "id": "feature-2",
           "actor": "pura",
-          "text": "Let's say I chose 7 so it wouldn't be too hard, and you chose 8 so people could play longer. Check what we both wanted, then agree.",
+          "text": "Let us say I chose 7 so it would not be too hard, and you chose 8 so people could play longer. It is important to check what we both wanted, and then agree.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -140,7 +140,7 @@
         {
           "id": "conflict-abort",
           "actor": "moko",
-          "text": "What if we can't agree?",
+          "text": "What if we talk and still can't agree?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -155,7 +155,7 @@
         {
           "id": "conflict-abort-answer",
           "actor": "pura",
-          "text": "You can stop the merge and go back to before it started. Don't just delete the conflict markers written in the file (such as <<<<<<<), and don't throw away one side without a reason.",
+          "text": "You can stop the merge and go back to before it started. Please do not just delete the conflict markers written in the file (such as <<<<<<<), and do not throw away one side without a reason.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -170,7 +170,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "Let's try 7. If it doesn't work out, we can stop the merge.",
+          "text": "OK, let's try 7. If it goes wrong, we can stop the merge.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -191,7 +191,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "What happens when two people change the same number under the G key? Open 10-conflict from the ZIP as a disposable copy. We practice with external Git here.",
+          "text": "What happens when two people change the same number under the G key? Please open 10-conflict from the ZIP as a disposable copy. We practice with external Git here.",
           "point": {
             "block": "key"
           },
@@ -223,7 +223,7 @@
         {
           "id": "before-conflict",
           "actor": "pura",
-          "text": "The number to compare is the count on the left. It was 6. On the two branches, it's changed to different numbers.",
+          "text": "The number to compare is the count on the left. It was 6, and on the two branches it has been changed to different numbers.",
           "point": {
             "block": "call",
             "input": "count"
@@ -242,7 +242,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "On main, run git merge experiment. Use git status to check project.source.json, which is in conflict.",
+          "text": "On main, please run git merge experiment. Then use git status to check project.source.json, which is in conflict.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -257,7 +257,7 @@
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "Compare the counts in the common B, main and experiment, and talk about why each was changed to 7 or 8.",
+          "text": "The common B has 6, main has 7 and experiment has 8. Let's talk about why it's 7 or 8. Me, I wanted to play longer.",
           "placement": {
             "pura": {
               "target": "editor.fileMenu",
@@ -272,7 +272,7 @@
         {
           "id": "stop-here",
           "actor": "pura",
-          "text": "To start over, run git merge --abort in the middle of the merge. Once you've stopped it, begin again from the first command. If you're going on, just continue.",
+          "text": "To start over, please run git merge --abort in the middle of the merge. Once you have stopped it, begin again from the first command. If you are going on, just continue.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -287,7 +287,7 @@
         {
           "id": "whole-file",
           "actor": "pura",
-          "text": "The next command makes the whole file match main. Don't use it on a project that has other edits.",
+          "text": "This is important. The next command makes the whole file match main. Please do not use it on a project that has other edits.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -302,7 +302,7 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "Let's say you agreed on 7 this time. For this practice only, use git restore --source=HEAD -- project.source.json to take the content of main.",
+          "text": "Let us say we agreed on 7 this time. For this practice only, please use git restore --source=HEAD -- project.source.json to take the content of main.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -317,7 +317,7 @@
         {
           "id": "practice-3",
           "actor": "moko",
-          "text": "Once the conflict markers are gone, I'll mark it as resolved with git add project.source.json, and record the merge with git commit.",
+          "text": "The conflict markers are gone. So I mark it as resolved with git add project.source.json, then record the merge with git commit.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -332,7 +332,7 @@
         {
           "id": "agreed",
           "actor": "pura",
-          "text": "In the picture in \"Explanation\", follow which one was kept, 7 or 8, then run it to check.",
+          "text": "In the picture in \"Explanation\", please follow which one was kept, 7 or 8, and then run it to check.",
           "point": "tutorial.notes",
           "placement": {
             "pura": {
@@ -348,7 +348,7 @@
         {
           "id": "practice-4",
           "actor": "pura",
-          "text": "Check that it has 7 stars and a gap of 60, that there are two parents, and that no conflicts are left. Open it in Plus Editor and try the G key, too.",
+          "text": "Please check that it has 7 stars and a gap of 60, that there are two parents, and that no conflicts are left. To be safe, open it in Plus Editor and try the G key, too.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -369,7 +369,7 @@
         {
           "id": "question",
           "actor": "pura",
-          "text": "If the conflict markers are gone, is the project always right?\nThink of your answer, then go on.",
+          "text": "If the conflict markers are gone, is the project always right?\nPlease think of your answer, then go on.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -384,7 +384,7 @@
         {
           "id": "explanation",
           "actor": "pura",
-          "text": "No. Check that it meets both purposes and that it really works.",
+          "text": "No. Please check that it meets both purposes and that it really works.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -399,7 +399,7 @@
         {
           "id": "caution-0",
           "actor": "pura",
-          "text": "You can also choose to stop the conflict and start over. Which side \"ours\" and \"theirs\" mean changes with the command, so don't decide by the names alone.",
+          "text": "You can also choose to stop the conflict and start over. Which side \"ours\" and \"theirs\" mean changes with the command, so please do not decide by the names alone.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -414,7 +414,7 @@
         {
           "id": "caution-1",
           "actor": "moko",
-          "text": "Think about problems that Git doesn't call a conflict, too, such as the gap getting so wide that stars go off the screen.",
+          "text": "Things can go wrong even when Git doesn't call it a conflict. Like the gap getting so wide that stars go off the screen. What else could happen?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -429,7 +429,7 @@
         {
           "id": "takeaway",
           "actor": "moko",
-          "text": "What to check at the end: the conflict is resolved with the 7 stars we agreed on, or we've stopped safely.\nI'll record the parts I couldn't do as not done.",
+          "text": "Final check! Either we resolved it with the 7 stars we agreed on, or we stopped safely.\nAnything I couldn't do, I write down as not done.",
           "placement": {
             "pura": {
               "target": "code.workspace",

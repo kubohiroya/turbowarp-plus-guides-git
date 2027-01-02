@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "そういうときはGit（ギット）という道具を使うといいよ！",
+          "text": "それは困りますね。そういうときは、Git（ギット）という道具がお役に立ちますよ！",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -74,7 +74,7 @@
         {
           "id": "git-definition",
           "actor": "pura",
-          "text": "Gitは作品の変更を記録して、前の状態と比べたり取り戻したりできる道具だよ。こういう仕組みをバージョン管理というんだ。",
+          "text": "はい、違います。Gitは作品の変更を記録して、前の状態と比べたり取り戻したりできる道具です。こういう仕組みをバージョン管理といいます。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -89,7 +89,7 @@
         {
           "id": "two-days",
           "actor": "pura",
-          "text": "月曜日は星が5個、火曜日は6個。月曜日の様子を残すには、5個のうちに記録しておくんだ。",
+          "text": "たとえば、月曜日は星が5個、火曜日は6個だとします。月曜日の様子を残すには、5個のうちに記録しておくんです。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -104,7 +104,7 @@
         {
           "id": "git-local",
           "actor": "pura",
-          "text": "Gitは自分の端末だけでも使えるよ。GitHub（ギットハブ）は、仲間と記録を共有できるサービスなんだ。端末の外で記録をやりとりする場所を共有先と呼ぶよ。",
+          "text": "Gitは自分の端末だけでも使えます。GitHub（ギットハブ）は、仲間と記録を共有できるサービスです。端末の外で記録をやりとりする場所を、共有先と呼びますよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -119,7 +119,7 @@
         {
           "id": "history-definition",
           "actor": "pura",
-          "text": "Gitで記録した一つ一つの状態を「版」、その記録を順に並べたものを「履歴」と呼ぶよ。",
+          "text": "Gitで記録した一つ一つの状態を「版」、その記録を順に並べたものを「履歴」と呼びます。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -134,7 +134,7 @@
         {
           "id": "sb3-definition",
           "actor": "pura",
-          "text": "SB3は作品のコードや素材を一つにまとめて持ち運ぶファイルだよ。履歴そのものは入っていないんだ。",
+          "text": "SB3は、作品のコードや素材を一つにまとめて持ち運ぶファイルです。中身はZIPで……おっと。履歴そのものは入っていません。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -149,7 +149,7 @@
         {
           "id": "commit-definition",
           "actor": "pura",
-          "text": "保存した作品を履歴に記録する操作や、記録された版を「コミット」と呼ぶよ。次の単元で実際に記録しよう。",
+          "text": "保存した作品を履歴に記録する操作や、記録された版を「コミット」と呼びます。次の単元で、実際に記録しましょう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -164,7 +164,7 @@
         {
           "id": "git-why",
           "actor": "moko",
-          "text": "なるほど！ まずは自分の作品の履歴を管理する場所を作りたいな。",
+          "text": "名前がいっぱい出てきた……。とにかく、ぼくの作品の履歴をしまっとく場所がほしい！",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -185,7 +185,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "その場所をリポジトリ（repository）と呼ぶよ。作品のファイルだけでなく、変更の記録も管理する場所なんだ。",
+          "text": "その場所をリポジトリ（repository）と呼びます。作品のファイルだけでなく、変更の記録も管理する場所です。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -200,7 +200,7 @@
         {
           "id": "feature-0",
           "actor": "pura",
-          "text": "Plus Editorでは作品フォルダに保存すると、コードと画像・音などの素材を別々のファイルとして扱えるよ。",
+          "text": "Plus Editorで作品フォルダに保存すると、コードと、画像・音などの素材を別々のファイルとして扱えますよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -215,7 +215,7 @@
         {
           "id": "what-init",
           "actor": "moko",
-          "text": "フォルダに置けば自動で記録が始まるの？",
+          "text": "フォルダに置いとけば、勝手に記録してくれるの？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -230,7 +230,7 @@
         {
           "id": "init-definition",
           "actor": "pura",
-          "text": "初期化という準備が必要だよ。Gitは .git という管理領域に履歴を保管する。初期化しただけではまだ作品の版は記録されないんだ。",
+          "text": "その前に、初期化という準備が必要です。Gitは .git という管理領域に履歴を保管します。初期化しただけでは、まだ作品の版は記録されません。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -245,7 +245,7 @@
         {
           "id": "feature-1",
           "actor": "moko",
-          "text": "GitHubのアカウントがないとリポジトリは作れないの？",
+          "text": "GitHubのアカウントがないと、リポジトリは作れない？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -260,7 +260,7 @@
         {
           "id": "feature-2",
           "actor": "pura",
-          "text": "自分の端末だけで作れるよ。これをローカルリポジトリと呼ぶんだ。GitHubへの共有は後の単元で試そう。",
+          "text": "いいえ、自分の端末だけで作れます。これをローカルリポジトリと呼びます。GitHubへの共有は、後の単元で試しましょう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -275,7 +275,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "なるほど。まずは自分だけの記録場所を作るんだね。",
+          "text": "なんだ、アカウントいらないんだ。じゃあ、まずはぼく専用の記録場所だね！",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -290,7 +290,7 @@
         {
           "id": "simulator-0",
           "actor": "pura",
-          "text": "作品を初めて保存するときは、会話のそばの「練習 ↗」からシミュレーターを開いてみよう。別のタブで試せるよ。",
+          "text": "作品を初めて保存するときは、会話のそばの「練習 ↗」からシミュレーターを開いてみてください。別のタブで試せます。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -305,7 +305,7 @@
         {
           "id": "simulator-1",
           "actor": "moko",
-          "text": "練習で「保存」を押すと、ぼくの作品も変わるの？",
+          "text": "練習で「保存」を押したら、ぼくの作品も変わっちゃう？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -320,7 +320,7 @@
         {
           "id": "simulator-2",
           "actor": "pura",
-          "text": "変わらないよ。シミュレーターは、ボタンを押したら何が起こるかを画面の中でまねする道具なんだ。「解説」の「練習」で、どこに残るかを図で見てみよう。",
+          "text": "変わりません。シミュレーターは、ボタンを押したら何が起こるかを画面の中でまねする道具です。「解説」の「練習」で、どこに残るかを図で見てくださいね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -335,7 +335,7 @@
         {
           "id": "simulator-3",
           "actor": "pura",
-          "text": "「プロジェクトのコピーを保存…」を選んでみよう。保存のあと、どちらの作品を開くか選べるよ。",
+          "text": "「プロジェクトのコピーを保存…」を選んでみてください。保存のあと、どちらの作品を開くか選べます。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -350,7 +350,7 @@
         {
           "id": "simulator-4",
           "actor": "moko",
-          "text": "「保存したコピーを開く」を選んだよ。これで明日もそのコピーを開ける？",
+          "text": "「保存したコピーを開く」を選んだよ。これで明日も、続きから開ける？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -365,7 +365,7 @@
         {
           "id": "simulator-5",
           "actor": "pura",
-          "text": "練習で作ったコピーは画面の中だけ。残るのは練習の完了マークだよ。自分の作品を残すには、このタブに戻って Plus Editor で保存しよう。",
+          "text": "いいえ、練習で作ったコピーは画面の中だけです。残るのは練習の完了マークです。自分の作品を残すには、このタブに戻って Plus Editor で保存してください。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -380,7 +380,7 @@
         {
           "id": "simulator-6",
           "actor": "moko",
-          "text": "自分の端末だけで使う Git も本物なんだね。練習のあとで、実際に履歴を作る準備をしてみるよ。",
+          "text": "自分の端末だけで使う Git も、ちゃんと本物なんだ。よーし、練習が終わったら、本物の履歴を作る準備をするよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -401,7 +401,7 @@
         {
           "id": "guide-toggle",
           "actor": "pura",
-          "text": "「とびだすガイド」をオンにすると、この講座の画面に矢印が出るよ。別のタブに移ったら同じ場所を探してね。",
+          "text": "「とびだすガイド」をオンにすると、この講座の画面に矢印が出ます。別のタブに移ったら、同じ場所を探してくださいね。",
           "point": "tutorial.toggle",
           "placement": {
             "pura": {
@@ -417,7 +417,7 @@
         {
           "id": "sample-count",
           "actor": "pura",
-          "text": "講座の「星を並べる」を見て。左の数が星の個数だよ。今日はこの5個の状態から始めよう。",
+          "text": "講座の「星を並べる」を見てください。左の数が星の個数です。今日は、この5個の状態から始めましょう。",
           "point": {
             "block": "call",
             "input": "count"
@@ -436,7 +436,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "実習ガイドの「星集めの練習SB3」を別のタブで開こう。講座を読むタブと、作品を保存するタブを分けておくよ。",
+          "text": "実習ガイドの「星集めの練習SB3」を、別のタブで開いてください。講座を読むタブと、作品を保存するタブを分けておきましょう。",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -473,7 +473,7 @@
         {
           "id": "which-tab",
           "actor": "moko",
-          "text": "保存するのは星集めの方だね。プラとモコのお話はここに残しておこう。",
+          "text": "保存するのは星集めの方だね。ぼくらのお話は、ここに置いとこう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -488,7 +488,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "「ファイル」→「プロジェクトのコピーを保存…」で「ブラウザー内のプロジェクトフォルダ（Git 有効化）」を選んで、「ブラウザー内に保存…」を押そう。",
+          "text": "「ファイル」→「プロジェクトのコピーを保存…」で「ブラウザー内のプロジェクトフォルダ（Git 有効化）」を選んで、「ブラウザー内に保存…」を押してください。",
           "point": "editor.fileMenu",
           "placement": {
             "pura": {
@@ -504,7 +504,7 @@
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "「どちらのプロジェクトで作業を続けますか？」って出たよ。",
+          "text": "なんか聞かれた。「どちらのプロジェクトで作業を続けますか？」だって。",
           "placement": {
             "pura": {
               "target": "editor.fileMenu",
@@ -519,7 +519,7 @@
         {
           "id": "open-copy",
           "actor": "pura",
-          "text": "「保存したコピーを開く」を選ぼう。これからはGitを使えるコピーで練習するよ。元の作品はそのまま残るよ。",
+          "text": "「保存したコピーを開く」を選んでください。これからは、Gitを使えるコピーで練習します。元の作品はそのまま残りますので、ご安心くださいね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -534,7 +534,7 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "コピーの「ローカル Git」→「Git 履歴」を開こう。まだコミットがないので、一覧が空なら準備完了！ 次もこのコピーを使うよ。",
+          "text": "コピーの「ローカル Git」→「Git 履歴」を開いてください。まだコミットがないので、一覧が空なら準備完了です！ 次もこのコピーを使いますよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -549,7 +549,7 @@
         {
           "id": "main-definition",
           "actor": "moko",
-          "text": "mainという名前も出てくるけど何？",
+          "text": "mainって名前も出てるよ。これ何？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -564,7 +564,7 @@
         {
           "id": "main-explain",
           "actor": "pura",
-          "text": "mainは最初の記録の流れにつける名前だよ。最初のコミットを作るとそこから履歴が始まる。流れを分ける話は第8単元で学ぼう。",
+          "text": "mainは、最初の記録の流れにつける名前です。最初のコミットを作ると、そこから履歴が始まります。流れを分ける話は、第8単元で学びましょう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -578,8 +578,8 @@
         },
         {
           "id": "practice-3",
-          "actor": "moko",
-          "text": "コミットには誰が記録したかを作者名とメールで残すよ。設定する画面が出たら、練習用の架空名と practice@example.invalid を使おう。実際のコミットで必要になるよ。",
+          "actor": "pura",
+          "text": "コミットには、誰が記録したかを作者名とメールで残します。実際のコミットで必要になりますので、設定する画面が出たら、練習用の架空名と practice@example.invalid を使ってください。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -594,7 +594,7 @@
         {
           "id": "practice-4",
           "actor": "pura",
-          "text": "Gitに記録する作者名はGitHubのログイン名とは別だね。最初のコミットは次の単元で作ろう。",
+          "text": "念のため、Gitに記録する作者名は、GitHubのログイン名とは別のものです。最初のコミットは、次の単元で作りましょう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -615,7 +615,7 @@
         {
           "id": "question",
           "actor": "pura",
-          "text": "空のリポジトリを初期化したら、作品はすでにコミットされた？\n答えを考えてから次へ進もう。",
+          "text": "空のリポジトリを初期化したら、作品はすでにコミットされたでしょうか？\n答えを考えてから、次へ進んでくださいね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -630,7 +630,7 @@
         {
           "id": "explanation",
           "actor": "pura",
-          "text": "いいえ。履歴の管理を始められる状態になっただけ。次に保存済みの内容を選んでコミットする。",
+          "text": "いいえ。履歴の管理を始められる状態になっただけです。次に、保存済みの内容を選んでコミットします。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -645,7 +645,7 @@
         {
           "id": "caution-0",
           "actor": "pura",
-          "text": "Plus Editorの公開版（Web版）と、GitHubに接続したWeb版やDesktop版では使える機能が違う。実技ができなければ未実施として記録しよう。",
+          "text": "Plus Editorの公開版（Web版）と、GitHubに接続したWeb版やDesktop版では、使える機能が違います。実技ができなければ、未実施として記録してください。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -660,7 +660,7 @@
         {
           "id": "external-git-definition",
           "actor": "pura",
-          "text": "Plus Editorの外で、命令を入力するなどしてGitを使う方法を、この講座では「外部Git」と呼ぶよ。",
+          "text": "Plus Editorの外で、命令を入力するなどしてGitを使う方法を、この講座では「外部Git」と呼びます。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -675,7 +675,7 @@
         {
           "id": "fallback",
           "actor": "pura",
-          "text": "フォルダを作れないときは、先生と一緒に練習ZIPの02-uninitializedを外部Gitで初期化する方法もあるよ。",
+          "text": "フォルダを作れないときは、先生と一緒に、練習ZIPの02-uninitializedを外部Gitで初期化する方法もありますよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -690,7 +690,7 @@
         {
           "id": "caution-1",
           "actor": "moko",
-          "text": "既存の履歴を持つ作品と未初期化の作品を状態表示から見分けよう。",
+          "text": "もう履歴がある作品と、まだ初期化してない作品。状態表示を見れば、どっちか分かるんだね。見比べてみる。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -705,7 +705,7 @@
         {
           "id": "takeaway",
           "actor": "moko",
-          "text": "履歴管理の準備ができたよ。まだコミットはない。次はこの練習作品に最初の記録を残そう！",
+          "text": "履歴管理の準備、できた！ コミットはまだ空っぽ。次はこの練習作品に、最初の記録を残すぞ！",
           "placement": {
             "pura": {
               "target": "code.workspace",

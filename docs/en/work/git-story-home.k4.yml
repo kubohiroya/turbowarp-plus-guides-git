@@ -69,13 +69,13 @@ scenes:
         styles:
           - pura
         anchor: clarify
-        text: Let's leave the official sample as it is, and make our group's own project.
+        text: Please do not worry. Let us leave the official sample as it is, and make our group's own project.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: So Pura and I each make a group project?
+        text: So you and I each make a group project?
         waitFor: advance
     - goto: feature
   feature:
@@ -111,7 +111,7 @@ scenes:
           - pura
         anchor: capability
         text:
-          - "A "
+          - "No, just one for the group. A "
           - span:
               text: template
               style: keyword
@@ -125,25 +125,25 @@ scenes:
         styles:
           - moko
         anchor: feature-0
-        text: So the group has one repository, and each of us has our own working copy.
+        text: The group has one repository, and we each have our own working copy. Like one big dish and a plate each?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: feature-1
-        text: Yes. Even if the names look alike, it's a different place when the owner is different.
+        text: That is a nice way to put it. Please note that even if the names look alike, it is a different place when the owner is different.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: look-closely
-        text: Tell apart where the original is, the group's remote, and the place where you work. The group makes its own place from the original only once.
+        text: Please tell apart where the original is, the group's remote, and the place where you work. The group makes its own place from the original only once.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: Let's read out the remote and the ID of the first commit to each other.
+        text: Let's read out the remote and the ID of the first commit to each other. Ready, go!
         waitFor: advance
     - goto: practice
   practice:
@@ -179,13 +179,13 @@ scenes:
           - pura
         anchor: diagram-pause
         point: tutorial.notes
-        text: In the moving picture in "Explanation", follow how the group's place is made.
+        text: In the moving picture in "Explanation", let us follow how the group's place is made.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: prepare
-        text: First, click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.
+        text: First, please click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.
         waitFor: advance
         point:
           block: preview
@@ -195,25 +195,25 @@ scenes:
         anchor: preview-result
         point:
           block: finish
-        text: If your teacher has already made the group's place, you can skip making it. Start by getting it from the group's remote to your device.
+        text: If your teacher has already made the group's place, you can skip making it. Please start by getting it from the group's remote to your device.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: ready
-        text: Now it's time to practice with the group. We have the starting version from Unit 16, and a practice repository on GitHub that the group may use.
+        text: Group practice time! We have the starting version from Unit 16, and a practice repository on GitHub that the group may use.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-0
-        text: On the practice template, make a new repository with "Use this template". Check the owner and who can see it, and make your group's practice repository. If your teacher has made one, use its URL. The script in the template is in Japanese.
+        text: On the practice template, please make a new repository with "Use this template". Check the owner and who can see it, and make your group's practice repository. If your teacher has made one, use its URL. The script in the template is in Japanese.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-1
-        text: Check your group's URL with Code, and get a working copy. Make sure that project.source.json and assets are at the top level.
+        text: Please check your group's URL with Code, and get a working copy. Make sure that project.source.json and assets are at the top level.
         waitFor: advance
     - Moko.say:
         styles:
@@ -225,13 +225,13 @@ scenes:
         styles:
           - pura
         anchor: practice-2
-        text: Get the same version in another place, too, and compare the IDs of the starting commits. Open the project where it's supported, and compare what the Princess says and the ending with your record from Unit 16.
+        text: Please get the same version in another place, too, and compare the IDs of the starting commits. Open the project where it is supported, and compare what the Princess says and the ending with your record from Unit 16.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: check
-        text: Let me make sure what to record. I wrote down the group's owner, where we send, the starting commit and how the performance went.
+        text: Quick check before I record. The group's owner, where we send, the starting commit and how the performance went. Yep, I wrote all four.
         waitFor: advance
     - goto: more
   more:
@@ -262,35 +262,35 @@ scenes:
                     
                     4 
                   - variable: more_title
-    - Pura.say:
-        styles:
-          - pura
-        anchor: question
-        text: There are two copies with the same project name. How do you tell which one is your group's? Think of your answer, then go on.
-        waitFor: advance
     - Moko.say:
         styles:
           - moko
+        anchor: question
+        text: There are two copies with the same project name. How do you tell which one is your group's? Think of your own answer, then go on.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
         anchor: explanation
-        text: Check the owner and the repository name of the place it sends to. To see whether the starting version is the same, compare the commit IDs of the group's two copies.
+        text: Please check the owner and the repository name of the place it sends to. To see whether the starting version is the same, compare the commit IDs of the group's two copies.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: recovery
-        text: If the URL is the original's, don't send anything. Get it again from your group's URL. If you can't open the folder, watch your teacher's starting version, and record the folder practice as not done.
+        text: If the URL is the original's, please do not send anything. Get it again from your group's URL. If you cannot open the folder, watch your teacher's starting version, and record the folder practice as not done.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: reflection
-        text: I'll write what I could really do apart from what I worked out from the sample.
+        text: I keep what I really did apart from what I only worked out from the sample.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: caution
-        text: If you don't have permission to create or join, check the practice repository your teacher prepared. Never share passwords.
+        text: If you do not have permission to create or join, please check the practice repository your teacher prepared. Please never share passwords.
         waitFor: advance
 bubbleStyles:
   pura:

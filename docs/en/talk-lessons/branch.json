@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "I want to try a gap of 50 between the stars, but I want to keep the original 60, too.",
+          "text": "I want to try a gap of 50 between the stars. But I want to keep the original 60, too. Don't make me pick one.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "You can try it on a separate line and keep the version you have. In Git, that's called a branch.",
+          "text": "You do not have to pick one. You can try it on a separate line and keep the version you have. In Git, that is called a branch.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "Like the branch of a tree? I can split the future of my project? Maybe I'll meet a Moko from a parallel world.",
+          "text": "Like the branch of a tree? I can split the future of my project? Then maybe on some branch there's a Moko who does my homework.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,7 +80,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "Yes. From B, where we are now, let's make two lines of records: main and experiment.",
+          "text": "Yes, like the branch of a tree. From B, where we are now, let us make two lines of records: main and experiment.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -95,7 +95,7 @@
         {
           "id": "feature-0",
           "actor": "pura",
-          "text": "A branch is a name that points to a commit. At first, main and experiment both point to B.",
+          "text": "A branch is a name that points to a commit. At first, main and experiment both point to B. In fact, inside it is only a tiny marker holding the ID of a commit, and... excuse me, I got carried away.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -110,7 +110,7 @@
         {
           "id": "feature-1",
           "actor": "moko",
-          "text": "If I make a branch, is the whole folder copied?",
+          "text": "If I make a branch, does the whole folder get copied? Sounds heavy.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -125,7 +125,7 @@
         {
           "id": "feature-2",
           "actor": "pura",
-          "text": "It doesn't duplicate the whole project. HEAD shows where you're working now. If you commit on experiment, only experiment moves ahead.",
+          "text": "It does not duplicate the whole project. HEAD shows where you are working now. If you commit on experiment, only experiment moves ahead.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -140,7 +140,7 @@
         {
           "id": "branch-head-question",
           "actor": "moko",
-          "text": "If I go back to main, my trial D doesn't disappear?",
+          "text": "So if I go back to main, my trial D doesn't vanish?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -155,7 +155,7 @@
         {
           "id": "branch-head-answer",
           "actor": "pura",
-          "text": "D stays as the commit that experiment points to. Switching branches is different from restoring an earlier version and recording it anew.",
+          "text": "D stays as the commit that experiment points to. To be clear, switching branches is different from restoring an earlier version and recording it anew.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -170,7 +170,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "If I switch branches, I can compare the original 60 with the 50 I'm trying.",
+          "text": "So I just switch branches to compare the original 60 with my trial 50. Easy!",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -185,7 +185,7 @@
         {
           "id": "simulator-0",
           "actor": "pura",
-          "text": "Is a new version made the moment you make a branch? In the graph under \"Practice ↗\", first choose B, which has 6 stars.",
+          "text": "Is a new version made the moment you make a branch? In the graph under \"Practice ↗\", please first choose B, which has 6 stars.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -200,7 +200,7 @@
         {
           "id": "simulator-1",
           "actor": "moko",
-          "text": "I made a trial branch and switched to it. There are two names, but no more circles.",
+          "text": "I made a trial branch and switched to it. Huh, there are two names but no more circles. Why?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -215,7 +215,7 @@
         {
           "id": "simulator-2",
           "actor": "pura",
-          "text": "A circle is a recorded version. On the trial branch, change the gap to 50, save it, and then commit. At what moment does D appear?",
+          "text": "Because each circle is a recorded version. On the trial branch, please change the gap to 50, save it, and then commit. At what moment does D appear?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -230,7 +230,7 @@
         {
           "id": "simulator-3",
           "actor": "moko",
-          "text": "When I committed! The main line is still at B. Is there a trial branch in my own project now, too?",
+          "text": "When I committed! The main line is still at B. So is there a trial branch in my own project now, too?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -245,7 +245,7 @@
         {
           "id": "simulator-4",
           "actor": "pura",
-          "text": "It's only inside the graph. Compare it with a real history under \"Practice\" in \"Explanation\". To make a real branch, open a practice project and use Git.",
+          "text": "No, it is only inside the graph. Please compare it with a real history under \"Practice\" in \"Explanation\". To make a real branch, open a practice project and use Git.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -260,7 +260,7 @@
         {
           "id": "simulator-5",
           "actor": "moko",
-          "text": "So first I predict the result in the graph, then check it in my project's history.",
+          "text": "Predict it in the graph, then check it in my project's history. Like tasting before you serve.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -281,7 +281,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "Let's follow how the numbers under the G key change on each branch. Open 08-branch from the practice ZIP. main is at B, with 6 stars and a gap of 60, and there are no other branches yet.",
+          "text": "Let us follow how the numbers under the G key change on each branch. Please open 08-branch from the practice ZIP. main is at B, with 6 stars and a gap of 60, and there are no other branches yet.",
           "point": {
             "block": "key"
           },
@@ -313,7 +313,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "Check that the current branch is main, that you're at B, and that nothing is unsaved or uncommitted.",
+          "text": "Please check that the current branch is main and that you are at B. Please also make sure that nothing is unsaved or uncommitted.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -328,7 +328,7 @@
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "From B in the history, make a branch called experiment and switch to it. In external Git, that's git switch -c experiment.",
+          "text": "From B in the history, I make a branch called experiment and switch to it. In external Git, that's git switch -c experiment.",
           "point": "drawer.gitHistory",
           "placement": {
             "pura": {
@@ -344,7 +344,7 @@
         {
           "id": "before-edit",
           "actor": "pura",
-          "text": "Does it now say you're working on experiment? If it's still main, don't edit yet, and switch again.",
+          "text": "Does it now say you are working on experiment? If it still says main, please do not edit yet. Switch again first.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -359,7 +359,7 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "Change the gap to 50 and run it with the G key. Save it, read the diff, and commit it as D.",
+          "text": "Please change the gap to 50 and run it with the G key. Then save it, read the diff, and commit it as D.",
           "point": {
             "block": "call",
             "input": "gap"
@@ -378,7 +378,7 @@
         {
           "id": "practice-3",
           "actor": "moko",
-          "text": "I'll switch to main, reload, and see whether it's back to 6 stars and a gap of 60. My trial D hasn't disappeared.",
+          "text": "I switch to main and reload. It's back to 6 stars and a gap of 60! But my trial D isn't gone, right?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -393,7 +393,7 @@
         {
           "id": "edit-e",
           "actor": "pura",
-          "text": "Next, on main, change only the notes, and record that as E. Which branch was it that changed the gap?",
+          "text": "Right, D is still there. Next, on main, please change only the notes, and record that as E. Now, which branch was it that changed the gap?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -408,7 +408,7 @@
         {
           "id": "practice-4",
           "actor": "pura",
-          "text": "Go back to experiment and check that it has 6 stars and a gap of 50, and that D and E split off from B in the history.",
+          "text": "Please go back to experiment and check that it has 6 stars and a gap of 50. Also check in the history that D and E split off from B.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -429,7 +429,7 @@
         {
           "id": "question",
           "actor": "pura",
-          "text": "If you commit on experiment, does main move to D, too?\nThink of your answer, then go on.",
+          "text": "If you commit on experiment, does main move to D, too?\nPlease think of your answer, then go on.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -444,7 +444,7 @@
         {
           "id": "explanation",
           "actor": "pura",
-          "text": "main doesn't change. Only experiment moves to D. HEAD shows where you're working.",
+          "text": "main does not change. Only experiment moves to D. HEAD shows where you are working.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -459,7 +459,7 @@
         {
           "id": "caution-0",
           "actor": "pura",
-          "text": "When you switch, uncommitted changes might come along with you, or the switch might be refused. Don't force it. Check the state.",
+          "text": "This is important. When you switch, uncommitted changes might come along with you, or the switch might be refused. Please do not force it. Check the state first.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -474,7 +474,7 @@
         {
           "id": "caution-1",
           "actor": "moko",
-          "text": "If you make another branch from B, think about which commit to choose.",
+          "text": "If I make another branch from B, which commit do I choose? Let me think about that one.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -489,7 +489,7 @@
         {
           "id": "takeaway",
           "actor": "moko",
-          "text": "What to check at the end: main = E, with the notes changed, and experiment = D, with 6 stars and a gap of 50.\nI'll record the parts I couldn't do as not done.",
+          "text": "Final check! main = E, with the notes changed, and experiment = D, with 6 stars and a gap of 50.\nAnything I couldn't do, I write down as not done.",
           "placement": {
             "pura": {
               "target": "code.workspace",

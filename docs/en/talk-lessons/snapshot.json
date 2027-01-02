@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "I changed the number of stars from 5 to 6 and saved. So Git's history has the 6 now, too, right?",
+          "text": "I changed the stars from 5 to 6, and I saved, too. So Git's history has the 6 now, right? Snack time?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "Saving updates the original file. \"Save a copy\" makes another file. Neither one adds to Git's history.",
+          "text": "Almost there. Saving updates the original file, and \"Save a copy\" makes another file. However, neither one adds to Git's history.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "What? Then how are saving and committing different?",
+          "text": "What? Then what's the difference between saving and committing?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,7 +80,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "Saving writes the project you're editing to a file. Committing records what you saved in Git's history as a new version.",
+          "text": "Saving writes the project you are editing to a file. Committing records what you have saved in Git's history as a new version.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -95,7 +95,7 @@
         {
           "id": "feature-0",
           "actor": "pura",
-          "text": "The project as it is now, saved in files, is called the working tree. Edits you haven't saved in the editor yet aren't in the working tree either.",
+          "text": "The project as it is now, saved in files, is called the working tree. Edits you have not saved in the editor yet are not in the working tree either.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -125,7 +125,7 @@
         {
           "id": "feature-2",
           "actor": "pura",
-          "text": "A commit stands for the whole state of the project you're recording at that moment. What's different from the version before is the diff. We'll try reading one in the next unit.",
+          "text": "A commit stands for the whole state of the project you are recording at that moment. What is different from the version before is the diff. We will try reading one in the next unit.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -140,7 +140,7 @@
         {
           "id": "what-index",
           "actor": "moko",
-          "text": "Before I commit, can I choose which files to record?",
+          "text": "Before I commit, can I pick which files to record?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -170,7 +170,7 @@
         {
           "id": "selection-distinction",
           "actor": "pura",
-          "text": "In \"Local Git\" in Plus Editor, you choose the files to record under \"Commit\". We'll try how to choose in Unit 4.",
+          "text": "In \"Local Git\" in Plus Editor, you choose the files to record under \"Commit\". We will try how to choose in Unit 4.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -185,7 +185,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "If I keep the version with 5 and then make one with 6, I can look at both. They line up by number of stars, like a photo album.",
+          "text": "If I keep the version with 5 and then make one with 6, I can look at both. Like a photo album, lined up by number of stars.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -206,7 +206,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "Open the practice folder you made in Unit 1. If you start partway, open 03-start from the practice ZIP in another tab. It has 5 stars and a gap of 60, with no commits yet.",
+          "text": "Please open the practice folder you made in Unit 1. If you start partway, open 03-start from the practice ZIP in another tab. It has 5 stars and a gap of 60, with no commits yet.",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -235,7 +235,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "Run the code for the G key, check that the count is 5 and the gap is 60, then stop it and save.",
+          "text": "Please run the code for the G key, and check that the count is 5 and the gap is 60. Then stop it and save.",
           "point": {
             "block": "key"
           },
@@ -253,7 +253,7 @@
         {
           "id": "record-a",
           "actor": "pura",
-          "text": "Under \"Commit\" in \"Local Git\", choose the project's files. Write \"A: 5 stars, gap 60\" and record it.",
+          "text": "Under \"Commit\" in \"Local Git\", please choose the project's files. Write \"A: 5 stars, gap 60\" and record it.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -268,7 +268,7 @@
         {
           "id": "find-a",
           "actor": "moko",
-          "text": "There's one entry, A, in \"Git history\". Now I can go back to when there were 5 stars.",
+          "text": "There's an A in \"Git history\"! So now I can go back to when there were 5 stars.",
           "point": "drawer.gitHistory",
           "placement": {
             "pura": {
@@ -284,7 +284,7 @@
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "The number on the left of the example is the count. In the practice project, change 5 to 6, and look next to the project name before you save.",
+          "text": "The number on the left of the example is the count, right? In the practice project, I changed 5 to 6. I don't save yet, and look next to the project name.",
           "point": {
             "block": "call",
             "input": "count"
@@ -303,7 +303,7 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "Under \"Save files\", look at the unsaved differences, then save. After saving, check whether commit A still has 5.",
+          "text": "Under \"Save files\", please look at the unsaved differences, and then save. After saving, check whether commit A still has 5.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -318,7 +318,7 @@
         {
           "id": "before-b",
           "actor": "moko",
-          "text": "The project has 6, and A in the history has 5. Even after saving, there's still only one entry in the history!",
+          "text": "The project has 6, and A in the history has 5. I saved, but there's still only one entry in the history! It really doesn't grow.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -333,7 +333,7 @@
         {
           "id": "practice-3",
           "actor": "moko",
-          "text": "Under \"Commit\", choose the project file you changed and record it as B: 6 stars, gap 60. A and B should line up in the history.",
+          "text": "Under \"Commit\", I chose the project file I changed and recorded it as B: 6 stars, gap 60. And the history... A and B are lined up!",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -348,7 +348,7 @@
         {
           "id": "practice-4",
           "actor": "pura",
-          "text": "Run the code for the G key and check that there are 6. You haven't sent anything to GitHub yet. The records so far are only on your device.",
+          "text": "Please run the code for the G key and check that there are 6. Please note that you have not sent anything to GitHub yet. The records so far are only on your device.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -363,7 +363,7 @@
         {
           "id": "push-definition",
           "actor": "pura",
-          "text": "Sending commits to a place like GitHub is called a push. We'll cover the steps for sharing in Unit 12.",
+          "text": "Sending commits to a place like GitHub is called a push. We will cover the steps for sharing in Unit 12.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -384,7 +384,7 @@
         {
           "id": "question",
           "actor": "pura",
-          "text": "You commit 6 stars, then change it to 7 and only save. How many stars does the latest commit have?\nThink of your answer, then go on.",
+          "text": "You commit 6 stars, then change it to 7 and only save. How many stars does the latest commit have?\nPlease think of your answer, then go on.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -399,7 +399,7 @@
         {
           "id": "explanation",
           "actor": "pura",
-          "text": "The commit has 6, and the saved project now has 7. The version in the history doesn't change until you add a record.",
+          "text": "The commit has 6, and the saved project now has 7. The version in the history does not change until you add a record.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -414,7 +414,7 @@
         {
           "id": "caution-0",
           "actor": "pura",
-          "text": "The values of variables and the positions while it runs can be saved, too. Tell the score apart from the maximum set in the code, and check with the list and diff under \"Commit\".",
+          "text": "The values of variables and the positions while it runs can be saved, too. Please tell the score apart from the maximum set in the code, and check with the list and diff under \"Commit\".",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -429,7 +429,7 @@
         {
           "id": "caution-1",
           "actor": "moko",
-          "text": "Try the change to 7 in another copy, or check the diff and change it back to 6.",
+          "text": "I'll try the change to 7 in another copy. If I tried it here, I check the diff and then change it back to 6.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -444,7 +444,7 @@
         {
           "id": "takeaway",
           "actor": "moko",
-          "text": "A has 5, and B has 6. I can tell saving from recording now. I'll record the parts I couldn't really do as not done.",
+          "text": "A has 5, and B has 6. Just saving doesn't make a record. Anything I couldn't really do, I write down as not done.",
           "placement": {
             "pura": {
               "target": "code.workspace",

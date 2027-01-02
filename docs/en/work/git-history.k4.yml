@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I forgot when I changed the gap between the stars to 50. There are lots of records. How do I find it?
+        text: When did I change the gap between the stars to 50? There are so many records, and digging through them is a pain. How do I find it?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: Open the Git history and check the message and diff of each commit.
+        text: Please leave it to me. Let us open the Git history, and check the message and diff of each commit.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: If I only look at the records, I don't have to change my current project, right?
+        text: If I'm only looking, I don't have to change my current project, right?
         waitFor: advance
     - goto: feature
   feature:
@@ -110,7 +110,7 @@ scenes:
         styles:
           - pura
         anchor: capability
-        text: Right. The commits are listed one by one in the history, so you can find out who recorded what.
+        text: Right, you do not have to change it. The commits are listed one by one in the history, so you can find out who recorded what.
         waitFor: advance
     - Pura.say:
         styles:
@@ -129,7 +129,7 @@ scenes:
           - span:
               text: commit ID
               style: keyword
-          - " that tells versions apart. The ID identifies a commit even when another has the same title."
+          - " that tells versions apart. The ID identifies a commit even when another has the same title. In fact, it is calculated from things like the content and the parent, and... oh, I will explain parents later."
         figure:
           asset: figure_git_history
           alt: "Read yesterday's code. Author: who recorded it. Message: what was recorded. Commit ID: tells versions apart"
@@ -139,31 +139,31 @@ scenes:
         styles:
           - moko
         anchor: feature-1
-        text: If the message is only "Fixed it", I can't tell what was fixed. I probably have ten commits that just say "Fixed it".
+        text: If the message is just "Fixed it", you can't tell what got fixed. I've probably got ten commits that only say "Fixed it".
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: feature-2
-        text: Then read the diff from the parent commit. The parent is the commit just before, the one this record was made from.
+        text: In that case, let us read the diff from the parent commit. The parent is the commit just before, the one this record was made from.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: parent-question
-        text: A leads to B, and B leads to C, so the parent of C is B.
+        text: A leads to B, and B leads to C. So the parent of C is B?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: parent-answer
-        text: That's right. C itself is the state with 6 stars and a gap of 50. The diff between B and C is the change of the gap from 60 to 50.
+        text: That is right. C itself stands for the state with 6 stars and a gap of 50. The diff between B and C is the change of the gap from 60 to 50.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: If I put together the message, the diff and what happens when I run it, I can explain when something changed, and what.
+        text: Read the message and the diff, then see what happens when it runs. Then I can say when something changed, and what. The culprit is past me!
         waitFor: advance
     - goto: practice
   practice:
@@ -198,14 +198,14 @@ scenes:
         styles:
           - pura
         anchor: prepare
-        text: Open the history up to C, which you made in Unit 4, in a practice copy with no extra work in it. If you start partway, use 06-history from the practice ZIP. A = 5 stars, gap 60. B = 6 stars, gap 60. C = 6 stars, gap 50.
+        text: Please open the history up to C, which you made in Unit 4, in a practice copy with no extra work in it. If you start partway, please use 06-history from the practice ZIP. A = 5 stars, gap 60. B = 6 stars, gap 60. C = 6 stars, gap 50.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-0
         point: drawer.gitHistory
-        text: Open the Git history and look at the order of A, B and C. The latest version is C.
+        text: Please open the Git history and look at the order of A, B and C. The latest version is C.
         figure:
           asset: result_history_practice_0
           alt: 'In the history, from the top, are C: 6 stars, gap 50, B: 6 stars, gap 60 and A: 5 stars, gap 60. The row for C shows "main (current)".'
@@ -215,13 +215,13 @@ scenes:
         styles:
           - moko
         anchor: read-up
-        text: C is at the top of the list, so if I read A, B, C from the bottom, that's the order in time.
+        text: C is at the top. So if I read A, B, C from the bottom, that's the order in time. Like eating a parfait from the bottom up.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: practice-1
-        text: Choose B and C, and read the ID, message and author of each.
+        text: I choose B and C, and read the ID, message and author of each.
         waitFor: advance
     - Pura.say:
         styles:
@@ -230,13 +230,13 @@ scenes:
         point:
           block: call
           input: count
-        text: First, compare only the count on the left. It's 5 in A and 6 in B.
+        text: First, let us compare only the count on the left. It is 5 in A and 6 in B.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-2
-        text: Look at the diff from A for B, and from B for C. Which one changes the count, and which one changes the gap?
+        text: Please look at the diff from A for B, and from B for C. Which one changes the count, and which one changes the gap?
         waitFor: advance
     - Moko.say:
         styles:
@@ -245,13 +245,13 @@ scenes:
         point:
           block: call
           input: gap
-        text: Next is the gap on the right. It's 60 in B and 50 in C. The stars should be a little closer together.
+        text: Next is the gap on the right. It's 60 in B and 50 in C, so the stars should get a bit closer.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: practice-3
-        text: Use "Open This Version" to open B and C in separate players, screens where you run and look at a project without editing it. Run the code for the G key and compare 6 stars with a gap of 60 to 6 stars with a gap of 50.
+        text: 'I used "Open This Version" to open B and C in separate players, screens where you run and look at a project without editing it. I ran the code for the G key: 6 stars with a gap of 60, and 6 stars with a gap of 50. Side by side, they really are closer!'
         figure:
           asset: result_history_practice_3
           alt: The menu opened from the "⋯" in the row for B. "Open This Version" is in a red frame. Below it are "Restore This Version…" and "Create branch here…".
@@ -261,7 +261,7 @@ scenes:
         styles:
           - pura
         anchor: practice-4
-        text: Close the players, then check that your original project is still C and that the latest commit in the history hasn't changed.
+        text: Please close the players. To be safe, check that your original project is still C and that the latest commit in the history has not changed.
         waitFor: advance
     - goto: more
   more:
@@ -297,33 +297,33 @@ scenes:
           - pura
         anchor: question
         text: |-
-          Which one changed the gap: A, B or C? Give two pieces of evidence.
-          Think of your answer, then go on.
+          Which one changed the gap: A, B or C? Please give two pieces of evidence.
+          Please think of your answer, then go on.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: explanation
-        text: C. The diff from its parent B shows 60 → 50, and when you run C, the result is 50, too.
+        text: The answer is C. The diff from its parent B shows 60 → 50, and when you run C, the result is 50, too.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: caution-0
-        text: Just looking at an old version doesn't add a record. Restoring means recording the old content as a new commit. We'll try it in the next unit.
+        text: Just looking at an old version does not add a record. Restoring means recording the old content as a new commit. We will try it in the next unit.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: caution-1
-        text: In external Git, you can look at the same history with git log --oneline --graph --all and git show.
+        text: You can look at the same history in external Git, too. It's git log --oneline --graph --all and git show. Long, but I can copy and paste.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: takeaway
-        text: We compared B and C, but didn't change the current project or the history. If I couldn't do it, I'll record the practical part as not done.
+        text: We compared B and C, but the current project and the history are just as they were. Looking is safe. If I couldn't do the practical part, I write it down as not done.
         waitFor: advance
 bubbleStyles:
   pura:

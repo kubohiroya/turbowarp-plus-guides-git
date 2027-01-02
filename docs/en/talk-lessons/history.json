@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "I forgot when I changed the gap between the stars to 50. There are lots of records. How do I find it?",
+          "text": "When did I change the gap between the stars to 50? There are so many records, and digging through them is a pain. How do I find it?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "Open the Git history and check the message and diff of each commit.",
+          "text": "Please leave it to me. Let us open the Git history, and check the message and diff of each commit.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "If I only look at the records, I don't have to change my current project, right?",
+          "text": "If I'm only looking, I don't have to change my current project, right?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,7 +80,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "Right. The commits are listed one by one in the history, so you can find out who recorded what.",
+          "text": "Right, you do not have to change it. The commits are listed one by one in the history, so you can find out who recorded what.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -95,7 +95,7 @@
         {
           "id": "feature-0",
           "actor": "pura",
-          "text": "A commit has an author, a message, and a commit ID that tells versions apart. The ID identifies a commit even when another has the same title.",
+          "text": "A commit has an author, a message, and a commit ID that tells versions apart. The ID identifies a commit even when another has the same title. In fact, it is calculated from things like the content and the parent, and... oh, I will explain parents later.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -110,7 +110,7 @@
         {
           "id": "feature-1",
           "actor": "moko",
-          "text": "If the message is only \"Fixed it\", I can't tell what was fixed. I probably have ten commits that just say \"Fixed it\".",
+          "text": "If the message is just \"Fixed it\", you can't tell what got fixed. I've probably got ten commits that only say \"Fixed it\".",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -125,7 +125,7 @@
         {
           "id": "feature-2",
           "actor": "pura",
-          "text": "Then read the diff from the parent commit. The parent is the commit just before, the one this record was made from.",
+          "text": "In that case, let us read the diff from the parent commit. The parent is the commit just before, the one this record was made from.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -140,7 +140,7 @@
         {
           "id": "parent-question",
           "actor": "moko",
-          "text": "A leads to B, and B leads to C, so the parent of C is B.",
+          "text": "A leads to B, and B leads to C. So the parent of C is B?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -155,7 +155,7 @@
         {
           "id": "parent-answer",
           "actor": "pura",
-          "text": "That's right. C itself is the state with 6 stars and a gap of 50. The diff between B and C is the change of the gap from 60 to 50.",
+          "text": "That is right. C itself stands for the state with 6 stars and a gap of 50. The diff between B and C is the change of the gap from 60 to 50.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -170,7 +170,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "If I put together the message, the diff and what happens when I run it, I can explain when something changed, and what.",
+          "text": "Read the message and the diff, then see what happens when it runs. Then I can say when something changed, and what. The culprit is past me!",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -191,7 +191,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "Open the history up to C, which you made in Unit 4, in a practice copy with no extra work in it. If you start partway, use 06-history from the practice ZIP. A = 5 stars, gap 60. B = 6 stars, gap 60. C = 6 stars, gap 50.",
+          "text": "Please open the history up to C, which you made in Unit 4, in a practice copy with no extra work in it. If you start partway, please use 06-history from the practice ZIP. A = 5 stars, gap 60. B = 6 stars, gap 60. C = 6 stars, gap 50.",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -220,7 +220,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "Open the Git history and look at the order of A, B and C. The latest version is C.",
+          "text": "Please open the Git history and look at the order of A, B and C. The latest version is C.",
           "point": "drawer.gitHistory",
           "placement": {
             "pura": {
@@ -236,7 +236,7 @@
         {
           "id": "read-up",
           "actor": "moko",
-          "text": "C is at the top of the list, so if I read A, B, C from the bottom, that's the order in time.",
+          "text": "C is at the top. So if I read A, B, C from the bottom, that's the order in time. Like eating a parfait from the bottom up.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -251,7 +251,7 @@
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "Choose B and C, and read the ID, message and author of each.",
+          "text": "I choose B and C, and read the ID, message and author of each.",
           "placement": {
             "pura": {
               "target": "editor.fileMenu",
@@ -266,7 +266,7 @@
         {
           "id": "read-count",
           "actor": "pura",
-          "text": "First, compare only the count on the left. It's 5 in A and 6 in B.",
+          "text": "First, let us compare only the count on the left. It is 5 in A and 6 in B.",
           "point": {
             "block": "call",
             "input": "count"
@@ -285,7 +285,7 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "Look at the diff from A for B, and from B for C. Which one changes the count, and which one changes the gap?",
+          "text": "Please look at the diff from A for B, and from B for C. Which one changes the count, and which one changes the gap?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -300,7 +300,7 @@
         {
           "id": "read-gap",
           "actor": "moko",
-          "text": "Next is the gap on the right. It's 60 in B and 50 in C. The stars should be a little closer together.",
+          "text": "Next is the gap on the right. It's 60 in B and 50 in C, so the stars should get a bit closer.",
           "point": {
             "block": "call",
             "input": "gap"
@@ -319,7 +319,7 @@
         {
           "id": "practice-3",
           "actor": "moko",
-          "text": "Use \"Open This Version\" to open B and C in separate players, screens where you run and look at a project without editing it. Run the code for the G key and compare 6 stars with a gap of 60 to 6 stars with a gap of 50.",
+          "text": "I used \"Open This Version\" to open B and C in separate players, screens where you run and look at a project without editing it. I ran the code for the G key: 6 stars with a gap of 60, and 6 stars with a gap of 50. Side by side, they really are closer!",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -334,7 +334,7 @@
         {
           "id": "practice-4",
           "actor": "pura",
-          "text": "Close the players, then check that your original project is still C and that the latest commit in the history hasn't changed.",
+          "text": "Please close the players. To be safe, check that your original project is still C and that the latest commit in the history has not changed.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -355,7 +355,7 @@
         {
           "id": "question",
           "actor": "pura",
-          "text": "Which one changed the gap: A, B or C? Give two pieces of evidence.\nThink of your answer, then go on.",
+          "text": "Which one changed the gap: A, B or C? Please give two pieces of evidence.\nPlease think of your answer, then go on.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -370,7 +370,7 @@
         {
           "id": "explanation",
           "actor": "pura",
-          "text": "C. The diff from its parent B shows 60 → 50, and when you run C, the result is 50, too.",
+          "text": "The answer is C. The diff from its parent B shows 60 → 50, and when you run C, the result is 50, too.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -385,7 +385,7 @@
         {
           "id": "caution-0",
           "actor": "pura",
-          "text": "Just looking at an old version doesn't add a record. Restoring means recording the old content as a new commit. We'll try it in the next unit.",
+          "text": "Just looking at an old version does not add a record. Restoring means recording the old content as a new commit. We will try it in the next unit.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -400,7 +400,7 @@
         {
           "id": "caution-1",
           "actor": "moko",
-          "text": "In external Git, you can look at the same history with git log --oneline --graph --all and git show.",
+          "text": "You can look at the same history in external Git, too. It's git log --oneline --graph --all and git show. Long, but I can copy and paste.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -415,7 +415,7 @@
         {
           "id": "takeaway",
           "actor": "moko",
-          "text": "We compared B and C, but didn't change the current project or the history. If I couldn't do it, I'll record the practical part as not done.",
+          "text": "We compared B and C, but the current project and the history are just as they were. Looking is safe. If I couldn't do the practical part, I write it down as not done.",
           "placement": {
             "pura": {
               "target": "code.workspace",

@@ -18,22 +18,22 @@ figures:
       en: 3 Record both
 lines:
   want:
-    ja: 背景を替えたよ！　でもプラの画面だと浜辺が出ないって？
-    en: I changed the backdrop! But on Pura's screen, the beach doesn't show up?
+    ja: 背景を替えたよ！　なのに、プラの画面だと浜辺が出ないって？ なんで？
+    en: I changed the backdrop! But on your screen, Pura, there's no beach? How come?
   clarify:
-    ja: 台本で新しい名前を呼んでも、絵そのものが届いていなければ表示できないよ。
-    en: Even if the script calls the new name, it can't be shown unless the picture itself has arrived.
+    ja: 台本で新しい名前を呼んでも、絵そのものが届いていなければ表示できないんです。
+    en: Even if the script calls the new name, it cannot be shown unless the picture itself has arrived.
   answer:
-    ja: 手元のフォルダにはあるよ。送ったかどうかはどこで見るの？
-    en: It's in the folder on my device. Where do I see whether I sent it?
+    ja: ぼくのフォルダにはあるよ。ちゃんと送ったかどうかって、どこを見れば分かるの？
+    en: It's in my folder. Where do I look to see if I really sent it?
   capability:
-    ja: 素材の参照は、台本から使いたい絵や音を指定することだよ。
+    ja: はい、順にご案内しますね。素材の参照は、台本から使いたい絵や音を指定することです。
     en:
-      - 'A '
+      - "I will show you step by step. A "
       - span:
           text: reference
           style: keyword
-      - ' to an asset names the picture or sound you want to use from the script.'
+      - " to an asset names the picture or sound you want to use from the script."
     figure:
       alt:
         ja: 竜宮城（Dragon Castle）では Gong、浜辺（Beach1）では Ocean Wave が鳴る。 背景を選ぶ → 台本で指定 → 一緒に記録
@@ -42,56 +42,56 @@ lines:
         ja: 同じせりふを別の場面で試す
         en: Try the same lines in another setting
   look-closely:
-    ja: stage は背景、sound は音。まず背景だけを変えて上演し、次に音も変えてもう一度聞くと、違いが分かるよ。
-    en: stage is the backdrop, and sound is the sound. First change only the backdrop and perform it. Then change the sound, too, and listen again. That's how you hear the difference.
+    ja: stage は背景、sound は音です。まず背景だけを変えて上演し、次に音も変えてもう一度聞いてください。違いがよく分かりますよ。
+    en: stage is the backdrop, and sound is the sound. Please first change only the backdrop and perform it. Then change the sound, too, and listen again. That is how you hear the difference.
   feature-0:
-    ja: stageの名前と背景、それからsoundの名前と音を照らし合わせるんだね。
-    en: So I match the name in stage with the backdrop, and the name in sound with the sound.
+    ja: stageの名前と背景、soundの名前と音。神経衰弱みたいに、ペアがそろってるか見ればいいんだね。
+    en: "The name in stage and the backdrop, the name in sound and the sound. It's like a memory card game: I check that the pairs match."
   feature-1:
-    ja: そう。追加したファイルがコミットに入ったかも確認しよう。
-    en: Yes. Also check that the files you added are in the commit.
+    ja: そのとおりです。念のため、追加したファイルがコミットに入ったかも確認しましょう。
+    en: Exactly. To be safe, please also check that the files you added are in the commit.
   how:
-    ja: 作者と出典、利用条件、どう加工したかも書いておくよ。
-    en: I also write down the author, the source, the terms of use and what I changed.
+    ja: 作者と出典、利用条件、どう加工したかも書いたよ。ここはめんどくさくても省かない。
+    en: I wrote down the author, the source, the terms of use and what I changed, too. It's a bother, but I'm not skipping it.
   diagram-pause:
-    ja: 「解説」の動く図で、絵を指定する順番を追ってみよう。
-    en: In the moving picture in "Explanation", follow the order for naming a picture.
+    ja: 「解説」の動く図で、絵を指定する順番を追ってみましょう。
+    en: In the moving picture in "Explanation", let us follow the order for naming a picture.
   prepare:
-    ja: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。
-    en: First, click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.
+    ja: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習してください。班の作品にはまだ何も送られません。
+    en: First, please click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.
   preview-result:
-    ja: 最後の手順に注目。別の人が同じ絵と音で再生できるかも確かめよう。
-    en: Look at the last step. Also check that someone else can play it with the same pictures and sounds.
+    ja: 最後の手順に注目してください。別の人が同じ絵と音で再生できるかも確かめましょう。
+    en: Please look at the last step. Let us also check that someone else can play it with the same pictures and sounds.
   ready:
-    ja: ここからは班の実習だね。第18単元の lines に移動した。途中からなら開始版のコピーを使う。
-    en: Now it's time to practice with the group. I moved to lines from Unit 18. If you're joining here, use a copy of the starting version.
+    ja: ここからは班の実習！ 第18単元の lines に移動したよ。途中から来た人は、開始版のコピーを使ってね。
+    en: Group practice time! I moved to lines from Unit 18. If you're joining here, use a copy of the starting version.
   practice-0:
-    ja: 試作ブランチで最初の場面 welcome の stage だけを Dragon Castle から Beach1 に替えよう。保存して上演すると、次の場面 ending でも浜辺のままだね。
-    en: On a trial branch, change only stage in the first scene, welcome, from Dragon Castle to Beach1. Save and perform it. In the next scene, ending, it's still the beach.
+    ja: 試作ブランチで最初の場面 welcome の stage だけを、Dragon Castle から Beach1 に替えてください。保存して上演すると、次の場面 ending でも浜辺のままです。
+    en: On a trial branch, please change only stage in the first scene, welcome, from Dragon Castle to Beach1. Save and perform it. In the next scene, ending, it is still the beach.
   practice-1:
-    ja: 今度は welcome の sound を Gong から Ocean Wave に替えよう。絵だけ替えたときと比べて、音の始まりやセリフとの重なりはどう変わったかな。
-    en: Now change sound in welcome from Gong to Ocean Wave. Compared with changing only the picture, how do the start of the sound and the way it overlaps the lines differ?
+    ja: 今度は welcome の sound を、Gong から Ocean Wave に替えてください。絵だけ替えたときと比べて、音の始まりやセリフとの重なりはどう変わったでしょうか。
+    en: Now please change sound in welcome from Gong to Ocean Wave. Compared with changing only the picture, how do the start of the sound and the way it overlaps the lines differ?
   compare-result:
-    ja: 初めから浜辺だと、竜宮城から戻ったことが伝わるかな。目を閉じて音だけでも比べたいな。
-    en: If it starts on the beach, can people tell that Urashima came back from Dragon Castle? I also want to close my eyes and compare just the sounds.
+    ja: 初めから浜辺だと、竜宮城から戻ったって分かるかな？ 目を閉じて、音だけでも比べたい。寝ないよ、聞くだけ。
+    en: If it starts on the beach, can people tell that Urashima came back from Dragon Castle? I want to close my eyes and compare just the sounds, too. I'm not napping, just listening.
   practice-2:
-    ja: 残す変更だけを記録しよう。CREDITS.json で作者・出典・利用条件を確かめて、別コピーでも絵と音が出るか上演しよう。次の単元では元の開始版を使うよ。
-    en: Record only the changes you want to keep. Check the authors, sources and terms in CREDITS.json, and perform it in another copy to see that the pictures and sounds are there. The next unit uses the original starting version.
+    ja: 残す変更だけを記録しましょう。CREDITS.json で作者・出典・利用条件を確かめて、別コピーでも絵と音が出るか上演してください。次の単元では元の開始版を使います。
+    en: Please record only the changes you want to keep. Check the authors, sources and terms in CREDITS.json, and perform it in another copy to see that the pictures and sounds are there. The next unit uses the original starting version.
   check:
-    ja: 記録に残すことを確かめるね。一つの演出変更を別コピーで再現し、不要な変更を戻した。
-    en: Let me make sure what to record. I reproduced one change in another copy, and took back the changes we don't need.
+    ja: 記録する前に確認ね。演出の変更を一つ、別コピーで再現できた。いらない変更は元に戻した。
+    en: Quick check before I record. I reproduced one change in another copy, and took back the changes we don't need.
   question:
-    ja: 友達の画面でだけ絵が出ないとき、何を比べる？　自分の答えを考えてから進もう。
-    en: The picture is missing only on your friend's screen. What do you compare? Think of your answer, then go on.
+    ja: 友達の画面でだけ絵が出ないとき、何を比べる？　みんなも、自分の答えを考えてから進んでね。
+    en: The picture is missing only on your friend's screen. What do you compare? Think of your own answer, then go on.
   explanation:
-    ja: 同じコミットか、台本の名前と作品の背景名が一致するか、対応する画像が共有先の assets にあるかを調べる。
-    en: Check whether you both have the same commit, whether the name in the script matches the backdrop's name in the project, and whether the image is in assets on the remote.
+    ja: 同じコミットか、台本の名前と作品の背景名が一致するか、対応する画像が共有先の assets にあるかを調べてください。
+    en: Please check whether you both have the same commit, whether the name in the script matches the backdrop's name in the project, and whether the image is in assets on the remote.
   recovery:
-    ja: 素材が欠けたら元の参照を戻すか、利用を確認した素材を登録し直して送ろう。自分の端末だけにあるファイルの場所は書かない。
-    en: If an asset is missing, go back to the original reference, or add an asset you've checked you can use, and send it. Don't write the location of a file that's only on your own device.
+    ja: 素材が欠けたら元の参照を戻すか、利用を確認した素材を登録し直して送りましょう。自分の端末だけにあるファイルの場所は書かないでください。
+    en: If an asset is missing, please go back to the original reference, or add an asset you have checked you can use, and send it. Please do not write the location of a file that is only on your own device.
   reflection:
-    ja: 実際にできた操作と、見本で考えたことは分けて書くね。
-    en: I'll write what I could really do apart from what I worked out from the sample.
+    ja: ほんとにできた操作と、見本で考えただけのことは、分けて書いとくね。
+    en: I keep what I really did apart from what I only worked out from the sample.
   caution:
-    ja: 別コピーで試そう。練習先で使える素材と、一般公開できる素材とで条件が違うこともあるよ。
-    en: Try it in a separate copy. The terms for assets you can use in the practice repository may differ from those for publishing to everyone.
+    ja: 別コピーで試してくださいね。練習先で使える素材と、一般公開できる素材とで、条件が違うこともありますよ。
+    en: Please try it in a separate copy. The terms for assets you can use in the practice repository may differ from those for publishing to everyone.

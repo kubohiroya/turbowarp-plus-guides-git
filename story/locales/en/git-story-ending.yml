@@ -18,18 +18,18 @@ figures:
       en: "3 Trial: box closed"
 lines:
   want:
-    ja: もし、太郎が箱を開けずに持って帰ったら？
-    en: What if Urashima took the box home without opening it?
+    ja: もしもさ、太郎が箱を開けないで持って帰ったら、どうなるの？
+    en: What if Urashima took the box home without opening it? What then?
   clarify:
-    ja: その結末も上演してみようか。
-    en: Shall we perform that ending, too?
+    ja: 気になりますね。その結末も上演してみましょうか。
+    en: That is an interesting question. Shall we perform that ending, too?
   answer:
-    ja: でも、前の結末も残しておきたいよ。
-    en: But I want to keep the ending we had, too.
+    ja: でも、前の結末も残しときたい。どっちも好きなんだもん。
+    en: But I want to keep the ending we had, too. I like them both.
   capability:
-    ja: ブランチで試作を分けよう。今の版を出発点に、別の結末を記録できるよ。
+    ja: それなら、ブランチで試作を分けましょう。今の版を出発点に、別の結末を記録できますよ。
     en:
-      - 'Let''s separate the trial on a '
+      - "In that case, let us separate the trial on a "
       - span:
           text: branch
           style: keyword
@@ -42,56 +42,56 @@ lines:
         ja: 二つの枝で別の結末を上演する
         en: Perform different endings on two branches
   feature-0:
-    ja: 観客が「開ける」と「開けない」を選べるようになるの？
-    en: Will the audience be able to choose "open" or "don't open"?
+    ja: おー、じゃあ観客が「開ける」と「開けない」を選べるようになるの？
+    en: Ooh, so the audience gets to choose "open" or "don't open"?
   feature-1:
-    ja: 今回は作る人が版を選ぶよ。観客に選んでもらうには、台本の中にも選択肢が必要だね。
-    en: This time, the people who make it choose the version. For the audience to choose, the script itself needs choices.
+    ja: 残念ながら、今回は作る人が版を選びます。観客に選んでもらうには、台本の中にも選択肢が必要なんです。
+    en: I am afraid that this time, the people who make it choose the version. For the audience to choose, the script itself needs choices.
   look-closely:
-    ja: 枝を選ぶのは作品を作る人だよ。上演中に観客が結末を選ぶ機能は増えないんだ。
-    en: The one who chooses the branch is the person making the project. The audience doesn't get a way to choose the ending during the performance.
+    ja: 大事なことなので、もう一度。枝を選ぶのは作品を作る人です。上演中に観客が結末を選ぶ機能は増えません。
+    en: This is important, so let me say it again. The one who chooses the branch is the person making the project. The audience does not get a way to choose the ending during the performance.
   how:
-    ja: じゃあ試作では、箱を持った姿のまま「このまま持って帰ろう。」と言わせるよ。
-    en: Then on the trial, Urashima keeps holding the box and says "I'll take it home just as it is."
+    ja: そっか。じゃあ試作だと、箱を持った姿のまま「このまま持って帰ろう。」って言わせるね。中身、おまんじゅうかもしれないのに。
+    en: I see. Then on the trial, Urashima keeps holding the box and says "I'll take it home just as it is." Even though there might be sweet buns inside.
   diagram-pause:
-    ja: 「解説」の動く図で、元の結末が残る枝を追ってみよう。
-    en: In the moving picture in "Explanation", follow the branch where the original ending stays.
+    ja: 「解説」の動く図で、元の結末が残る枝を追ってみましょう。
+    en: In the moving picture in "Explanation", let us follow the branch where the original ending stays.
   prepare:
-    ja: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。
-    en: First, click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.
+    ja: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習してください。班の作品にはまだ何も送られません。
+    en: First, please click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.
   preview-result:
-    ja: 最後は試作の結末だね。班の作品では枝の名前を確かめてから編集しよう。
-    en: The last one is the trial's ending. In your group's project, check the name of the branch before you edit.
+    ja: 最後は試作の結末ですね。班の作品では、枝の名前を確かめてから編集してください。
+    en: The last one is the trial's ending. In your group's project, please check the name of the branch before you edit.
   ready:
-    ja: ここからは班の実習だね。第20単元のIssueと開始版の main がある。
-    en: Now it's time to practice with the group. We have the issue from Unit 20 and main with the starting version.
+    ja: ここからは班の実習！ 第20単元のIssueと、開始版の main、どっちもそろってるよ。
+    en: Group practice time! We have the issue from Unit 20, and main with the starting version. All here.
   practice-0:
-    ja: main のコミットIDを控え、ending-keep を作ろう。今のブランチ名を確認しよう。
-    en: Write down the commit ID of main, and make ending-keep. Check the name of the current branch.
+    ja: main のコミットIDを控え、ending-keep を作ってください。今のブランチ名を確認しましょう。
+    en: Please write down the commit ID of main, and make ending-keep. Then check the name of the current branch.
   practice-1:
-    ja: ending で「中が気になるけど、約束したんだ。」と迷わせ、最後の衣装を Urashima-box-1 にして「このまま持って帰ろう。」で終えよう。
-    en: In ending, have Urashima hesitate with "I want to look inside but I promised." Change the last costume to Urashima-box-1, and finish with "I'll take it home just as it is."
+    ja: ending で「中が気になるけど、約束したんだ。」と迷わせてください。最後の衣装を Urashima-box-1 にして「このまま持って帰ろう。」で終えましょう。
+    en: In ending, please have Urashima hesitate with "I want to look inside but I promised." Change the last costume to Urashima-box-1, and finish with "I'll take it home just as it is."
   compare-result:
-    ja: 試作を開いたら閉じた箱、元の枝を開いたら煙。二つを順に見て確かめよう。
-    en: On the trial, the box is closed. On the original branch, there's smoke. Let's look at the two in turn.
+    ja: 試作を開いたら、箱は閉じてる。元の枝を開いたら、煙がもくもく。順番に見ると、ちゃんと違う！
+    en: "I open the trial: the box is closed. I open the original branch: smoke everywhere. One after the other, they really are different!"
   practice-2:
-    ja: 上演してIssueの条件を確認し、番号を記録に添えて送ろう。main に切り替えて元の結末が残っているかも見よう。
-    en: Perform it and check the condition in the issue. Add the issue's number to the record, and send it. Switch to main and see that the original ending is still there, too.
+    ja: 上演してIssueの条件を確認し、番号を記録に添えて送りましょう。main に切り替えて、元の結末が残っているかも見てください。
+    en: Please perform it and check the condition in the issue. Add the issue's number to the record, and send it. Switch to main and see that the original ending is still there, too.
   check:
-    ja: 記録に残すことを確かめるね。元の結末を保ったまま、別の結末をブランチに記録した。
-    en: Let me make sure what to record. I kept the original ending, and recorded another ending on a branch.
+    ja: 記録する前に確認ね。元の結末はそのまま。別の結末は、ブランチに記録した。
+    en: Quick check before I record. The original ending is as it was. The other ending is recorded on a branch.
   question:
-    ja: 上演中の観客はブランチを選んで結末を変えられる？　自分の答えを考えてから進もう。
-    en: Can the audience change the ending by choosing a branch during the performance? Think of your answer, then go on.
+    ja: 上演中の観客はブランチを選んで結末を変えられる？　みんなも、自分の答えを考えてから進んでね。
+    en: Can the audience change the ending by choosing a branch during the performance? Think of your own answer, then go on.
   explanation:
-    ja: 今回のブランチを選ぶのは制作者。観客が上演中に選ぶには、台本に選択肢と行き先を用意する必要がある。
+    ja: 今回のブランチを選ぶのは制作者です。観客が上演中に選ぶには、台本に選択肢と行き先を用意する必要があります。
     en: The people who make it choose the branch. For the audience to choose during the performance, the script needs choices and scenes they lead to.
   recovery:
-    ja: main で編集していたら、変更を捨てずに作業用ブランチへ引き継ごう。切り替えを拒否されたら別名で控えを保存してから相談しよう。
-    en: If you've been editing on main, don't throw the changes away. Carry them over to a working branch. If the switch is refused, save a spare copy under another name, then ask for help.
+    ja: main で編集していたら、変更を捨てずに作業用ブランチへ引き継いでください。切り替えを拒否されたら、別名で控えを保存してから相談しましょう。
+    en: If you have been editing on main, please do not throw the changes away. Carry them over to a working branch. If the switch is refused, save a spare copy under another name, then ask for help.
   reflection:
-    ja: 実際にできた操作と、見本で考えたことは分けて書くね。
-    en: I'll write what I could really do apart from what I worked out from the sample.
+    ja: ほんとにできた操作と、見本で考えただけのことは、分けて書いとくね。
+    en: I keep what I really did apart from what I only worked out from the sample.
   caution:
-    ja: 本編に戻る前に試作を保存してコミットしよう。上演するときは今どの枝か、確かめてね。
-    en: Save and commit the trial before you go back to the main line. When you perform it, check which branch you're on.
+    ja: 本編に戻る前に、試作を保存してコミットしてください。上演するときは、今どの枝にいるか確かめてくださいね。
+    en: Please save and commit the trial before you go back to the main line. When you perform it, check which branch you are on.

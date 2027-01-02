@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: Pura sent the change, but my screen still shows the old one. Mine is the only screen still living in yesterday.
+        text: Pura sent the change, but my screen is still the old one. I'm the only one still living in yesterday.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: Sending and receiving are separate steps. Let's tell the records in your own copy from the records on the remote.
+        text: Let us bring you back from yesterday. Sending and receiving are separate steps. Let us tell the records in your own copy from the records on the remote.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: So I have to go and get the record that Pura sent?
+        text: Aw, I have to go and get the record that Pura sent? No home delivery?
         waitFor: advance
     - goto: feature
   feature:
@@ -111,7 +111,7 @@ scenes:
           - pura
         anchor: capability
         text:
-          - "Yes. Sending commits to the remote is a "
+          - "Yes, you need to go and get it. Sending commits to the remote is a "
           - span:
               text: push
               style: keyword
@@ -135,13 +135,13 @@ scenes:
         styles:
           - moko
         anchor: feature-1
-        text: When I fetch, does my own project become new right away, too?
+        text: So if I fetch, does my own project become new right away, too?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: feature-2
-        text: A fetch alone doesn't change your main or your project. A pull takes the changes you got into your own copy.
+        text: No, a fetch alone does not change your main or your project. A pull takes the changes you got into your own copy.
         waitFor: advance
     - Moko.say:
         styles:
@@ -153,13 +153,13 @@ scenes:
         styles:
           - pura
         anchor: remote-diverged-answer
-        text: When the history has split, it can't fast-forward. In Plus Editor, a pull works only when it can fast-forward. In external Git, too, you can add --ff-only and see that it stops.
+        text: When the history has split, it cannot fast-forward. In Plus Editor, a pull works only when it can fast-forward. In external Git, too, you can add --ff-only and see that it stops.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: Send, get information, and take it into the project. I'll check the three separately.
+        text: Send, get information, take it into the project. I'd love to do it all at once, but I'll check the three separately.
         waitFor: advance
     - goto: practice
   practice:
@@ -196,7 +196,7 @@ scenes:
         anchor: prepare
         point:
           block: key
-        text: Let's compare the gap under the G key in our two versions. Extract the ZIP again and use pura, moko and shared.git. Both copies start from B.
+        text: Let us compare the gap under the G key in our two versions. Please extract the ZIP again and use pura, moko and shared.git. Both copies start from B.
         waitFor: advance
     - Pura.say:
         styles:
@@ -205,19 +205,19 @@ scenes:
         point:
           block: call
           input: gap
-        text: We start in pura. Let's call the version where the gap on the right is 60 B, and the version recorded after changing it to 50 C.
+        text: We start in pura. Let us call the version where the gap on the right is 60 B, and the version recorded after changing it to 50 C.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: local-target
-        text: With git remote -v, check that origin points to shared.git, for practice. If it doesn't, don't send anything. Check the practice ZIP.
+        text: With git remote -v, please check that origin points to shared.git, for practice. If it does not, do not send anything. Check the practice ZIP.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-0
-        text: In pura, change the gap to 50, save, and commit. Then send it to the remote on your device with git push origin main.
+        text: In pura, please change the gap to 50, save, and commit. Then send it to the remote on your device with git push origin main.
         figure:
           asset: result_remote_practice_0
           alt: The output of git push origin main. It says main went to main, and moved from B to C.
@@ -227,7 +227,7 @@ scenes:
         styles:
           - moko
         anchor: practice-1
-        text: In moko, I run git fetch origin. With git log --graph --all --oneline, I check that only origin/main has moved.
+        text: In moko, I run git fetch origin. Then I look with git log --graph --all --oneline, and only origin/main has moved. My main hasn't!
         figure:
           asset: result_remote_practice_1
           alt: In the history, origin/main is on the line of C, and HEAD and main are on the line of B.
@@ -238,13 +238,13 @@ scenes:
           - pura
         anchor: fetch-pause
         point: tutorial.notes
-        text: In "Explanation", follow what happens after sending. moko now knows that C exists, but its own project is still at B.
+        text: In "Explanation", let us follow what happens after sending. moko now knows that C exists, but its own project is still at B.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-2
-        text: Check the state of your work in moko, then take it in with git pull --ff-only origin main.
+        text: Please check the state of your work in moko, and then take it in with git pull --ff-only origin main.
         figure:
           asset: result_remote_practice_2
           alt: The output of git pull --ff-only says Fast-forward. In the history, HEAD, main and origin/main are all on the line of C.
@@ -254,13 +254,13 @@ scenes:
         styles:
           - moko
         anchor: practice-3
-        text: I open the project again in Plus Editor, and use the G key to check for 6 stars and a gap of 50.
+        text: I open the project again in Plus Editor and hit the G key. 6 stars and a gap of 50! I've finally caught up with today.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-4
-        text: When both of us have moved ahead separately, look at the diagram to see why it stops. We never force a push that overwrites the remote.
+        text: "When both of us have moved ahead separately, please look at the diagram to see why it stops. This is important, so let me be clear: we never force a push that overwrites the remote."
         figure:
           asset: result_remote_practice_4
           alt: The result of git pull --ff-only in moko. It says Not possible to fast-forward, aborting. and has stopped.
@@ -301,25 +301,25 @@ scenes:
         anchor: question
         text: |-
           GitHub has 5 stars, your own commit has 6, and the project you only saved has 7. How many does a normal push send?
-          Think of your answer, then go on.
+          Please think of your answer, then go on.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: explanation
-        text: 6. The 7 is saved, but it isn't committed, so it isn't sent.
+        text: The answer is 6. The 7 is saved, but it is not committed, so it is not sent.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: caution-0
-        text: Being connected doesn't mean that sending worked. Do it for real only with your shared practice repository. With the published editor, use external Git or the mock practice.
+        text: Being connected does not mean that sending worked. Please do it for real only with your shared practice repository. With the published editor, use external Git or the mock practice.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: caution-1
-        text: "Look at the three diagrams: your copy is ahead, your copy is behind, and both have moved so they've split (diverged). Explain which steps are possible in each."
+        text: "There are three diagrams: my copy is ahead, my copy is behind, and both have moved so they've split (diverged). When can I send, and when can I take in?"
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -327,8 +327,8 @@ scenes:
           - moko
         anchor: takeaway
         text: |-
-          What to check at the end: the version in each copy after sending, fetching and taking in.
-          I'll record the parts I couldn't do as not done.
+          Final check! I checked the version in each copy after sending, fetching and taking in.
+          Anything I couldn't do, I write down as not done.
         waitFor: advance
 bubbleStyles:
   pura:

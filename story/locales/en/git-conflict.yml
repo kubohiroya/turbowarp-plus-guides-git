@@ -20,29 +20,29 @@ figures:
       en: Talk over the reasons and agree, then run the project to check
 lines:
   want:
-    ja: プラは星を7個に、モコは8個にした。二人とも同じ数値を変えちゃった。じゃんけんで決める……のは、だめだよね。
-    en: You changed it to 7 stars, and I changed it to 8. We both changed the same number. Shall we settle it with rock-paper-scissors? ...No, I guess not.
+    ja: プラは星を7個に、ぼくは8個にした。同じ数値を変えちゃった。じゃんけんで決める……のは、だめ？
+    en: You made it 7 stars, and I made it 8. We changed the same number. Rock-paper-scissors? ...No good?
   clarify:
-    ja: 同じ個数の設定を別々の値に変えると、Gitはどちらが正しいか判断できないね。これが競合（conflict）だよ。
-    en: When the same count is set to different values, Git can't tell which one is right. This is a conflict.
+    ja: じゃんけんの前に、話し合いましょうか。同じ個数の設定を別々の値に変えると、Gitはどちらが正しいか判断できません。これが競合（conflict）です。
+    en: Before rock-paper-scissors, shall we talk? When the same count is set to different values, Git cannot tell which one is right. This is a conflict.
   answer:
-    ja: Gitに答えを決めてもらうのではなく、二人で相談するの？
-    en: So Git doesn't choose the answer, and the two of us talk it over?
+    ja: Gitが決めてくれるんじゃなくて、ぼくらが相談するの？ 楽できると思ったのに。
+    en: So Git doesn't decide for us, and we have to talk it over? I was hoping for the easy way.
   capability:
-    ja: うん。競合は失敗というより、人間が判断する必要があるという合図なんだ。
-    en: Right. A conflict isn't so much a failure as a sign that people need to decide.
+    ja: はい。競合は失敗というより、人間が判断する必要があるという合図なんです。
+    en: Yes. A conflict is not so much a failure as a sign that people need to decide.
   feature-0:
-    ja: 共通のBでは6個。プラのmainは7個、モコのexperimentは8個。どちらの変更もBからの変更だね。
+    ja: 共通のBでは6個。プラのmainは7個、モコのexperimentは8個。どちらの変更も、Bからの変更です。
     en:
-      - 'It''s 6 in '
+      - "It is 6 in "
       - span:
           text: B, which they share
           style: keyword
-      - '. It''s 7 on '
+      - ". It is 7 on "
       - span:
           text: Pura's main
           style: keyword
-      - ' and 8 on '
+      - " and 8 on "
       - span:
           text: Moko's experiment
           style: keyword
@@ -55,29 +55,29 @@ lines:
         ja: 同じ数を、別々の値に変えた
         en: The same number, changed to different values
   feature-1:
-    ja: 片方の値を選ぶだけで終わりにしていい？
-    en: Is it OK to just pick one of the values and be done?
+    ja: 片方の値を選んで、はいおしまい、じゃだめ？
+    en: Can't we just pick one and call it done?
   feature-2:
-    ja: プラは難しくしすぎないために7個、モコは長く遊べるよう8個にしたとしよう。両方の意図を確かめてから合意しよう。
-    en: Let's say I chose 7 so it wouldn't be too hard, and you chose 8 so people could play longer. Check what we both wanted, then agree.
+    ja: わたしは難しくしすぎないために7個、モコは長く遊べるよう8個にしたとしましょう。両方の意図を確かめてから合意するのが大切です。
+    en: Let us say I chose 7 so it would not be too hard, and you chose 8 so people could play longer. It is important to check what we both wanted, and then agree.
   conflict-abort:
-    ja: 相談がまとまらなかったら？
-    en: What if we can't agree?
+    ja: 相談してもまとまらなかったら？
+    en: What if we talk and still can't agree?
   conflict-abort-answer:
-    ja: マージを中止して開始前に戻せるよ。ファイルに書き込まれる競合の印（<<<<<<< など）だけを無理に消したり、理由もなく片方を捨てたりしないでね。
-    en: You can stop the merge and go back to before it started. Don't just delete the conflict markers written in the file (such as <<<<<<<), and don't throw away one side without a reason.
+    ja: マージを中止して、開始前に戻せます。ファイルに書き込まれる競合の印（<<<<<<< など）だけを無理に消したり、理由もなく片方を捨てたりしないでくださいね。
+    en: You can stop the merge and go back to before it started. Please do not just delete the conflict markers written in the file (such as <<<<<<<), and do not throw away one side without a reason.
   how:
-    ja: 7個で試してみよう。でもうまくいかなかったら、マージを中止できるんだね。
-    en: Let's try 7. If it doesn't work out, we can stop the merge.
+    ja: じゃあ7個で試そう。うまくいかなかったら、マージを中止すればいいんだもんね。
+    en: OK, let's try 7. If it goes wrong, we can stop the merge.
   prepare:
-    ja: Gキーの下で同じ数を二人が変えたらどうなるかな。ZIPの10-conflictを使い捨てコピーとして開く。ここは外部Gitで実習するよ。
-    en: What happens when two people change the same number under the G key? Open 10-conflict from the ZIP as a disposable copy. We practice with external Git here.
+    ja: Gキーの下で同じ数を二人が変えたら、どうなるでしょうか。ZIPの10-conflictを使い捨てコピーとして開いてください。ここは外部Gitで実習します。
+    en: What happens when two people change the same number under the G key? Please open 10-conflict from the ZIP as a disposable copy. We practice with external Git here.
   before-conflict:
-    ja: 見比べるのは左の個数だね。もとは6個。二つの枝で違う数にしてあるよ。
-    en: The number to compare is the count on the left. It was 6. On the two branches, it's changed to different numbers.
+    ja: 見比べるのは左の個数です。もとは6個で、二つの枝で違う数にしてあります。
+    en: The number to compare is the count on the left. It was 6, and on the two branches it has been changed to different numbers.
   practice-0:
-    ja: mainで git merge experiment を実行。git status で競合中の project.source.json を確認。
-    en: On main, run git merge experiment. Use git status to check project.source.json, which is in conflict.
+    ja: mainで git merge experiment を実行してください。次に git status で、競合中の project.source.json を確認しましょう。
+    en: On main, please run git merge experiment. Then use git status to check project.source.json, which is in conflict.
     figure:
       alt:
         ja: git merge experiment の出力に CONFLICT と出ている。git status では project.source.json が both modified になっている。
@@ -86,8 +86,8 @@ lines:
         ja: 同じ数を両方で変えたので止まる：競合中のファイルは both modified
         en: 'It stops because both changed the same number: the file in conflict is "both modified"'
   practice-1:
-    ja: 共通B・main・experimentの個数を比べ、どの理由で7個または8個にしたか話す。
-    en: Compare the counts in the common B, main and experiment, and talk about why each was changed to 7 or 8.
+    ja: 共通のBは6個、mainは7個、experimentは8個。なんで7個と8個にしたのか、二人で話してみよう。ぼくは長く遊びたかったんだ。
+    en: The common B has 6, main has 7 and experiment has 8. Let's talk about why it's 7 or 8. Me, I wanted to play longer.
     figure:
       alt:
         ja: 三つの版の project.source.json にある個数を取り出した結果。B は 6、main は 7、experiment は 8。
@@ -96,14 +96,14 @@ lines:
         ja: 共通の B は6個。main は7個、experiment は8個に変えていた
         en: The common B has 6. main changed it to 7, and experiment changed it to 8
   stop-here:
-    ja: やり直すなら統合の途中で git merge --abort を実行しよう。中止したら最初の命令から。続ける人はそのまま進んでね。
-    en: To start over, run git merge --abort in the middle of the merge. Once you've stopped it, begin again from the first command. If you're going on, just continue.
+    ja: やり直すなら、統合の途中で git merge --abort を実行してください。中止したら、最初の命令から始めます。続ける人は、そのまま進んでくださいね。
+    en: To start over, please run git merge --abort in the middle of the merge. Once you have stopped it, begin again from the first command. If you are going on, just continue.
   whole-file:
-    ja: 次の命令ではファイル全体がmainの内容になるよ。ほかの編集がある作品には使わないでね。
-    en: The next command makes the whole file match main. Don't use it on a project that has other edits.
+    ja: 大事な注意です。次の命令では、ファイル全体がmainの内容になります。ほかの編集がある作品には使わないでください。
+    en: This is important. The next command makes the whole file match main. Please do not use it on a project that has other edits.
   practice-2:
-    ja: 今回は7個に合意したとする。練習限定で git restore --source=HEAD -- project.source.json としてmainの内容を採用。
-    en: Let's say you agreed on 7 this time. For this practice only, use git restore --source=HEAD -- project.source.json to take the content of main.
+    ja: 今回は7個に合意したとします。練習限定で git restore --source=HEAD -- project.source.json とし、mainの内容を採用してください。
+    en: Let us say we agreed on 7 this time. For this practice only, please use git restore --source=HEAD -- project.source.json to take the content of main.
     figure:
       alt:
         ja: git restore で main の内容を採用した後、競合の印を探した結果が 0 件になっている。
@@ -112,14 +112,14 @@ lines:
         ja: 7個を選んだ後：競合の印（<<<<<<<）は残っていない
         en: 'After choosing 7: no conflict markers (<<<<<<<) are left'
   practice-3:
-    ja: 競合の印が消えたら git add project.source.json で解決済みにし、git commit で統合を記録しよう。
-    en: Once the conflict markers are gone, I'll mark it as resolved with git add project.source.json, and record the merge with git commit.
+    ja: 競合の印、消えてる。じゃあ git add project.source.json で解決済みにして、git commit で統合を記録するね。
+    en: The conflict markers are gone. So I mark it as resolved with git add project.source.json, then record the merge with git commit.
   agreed:
-    ja: 「解説」の図で7と8のうち、どちらを残したかをたどってから、動かして確認しよう。
-    en: In the picture in "Explanation", follow which one was kept, 7 or 8, then run it to check.
+    ja: 「解説」の図で、7と8のうちどちらを残したかをたどってから、動かして確認しましょう。
+    en: In the picture in "Explanation", please follow which one was kept, 7 or 8, and then run it to check.
   practice-4:
-    ja: 7個・60、二つの親、競合が残っていないことを確認。Plus Editorで開いてGキーでも試そう。
-    en: Check that it has 7 stars and a gap of 60, that there are two parents, and that no conflicts are left. Open it in Plus Editor and try the G key, too.
+    ja: 7個・60で、親が二つあり、競合が残っていないことを確認してください。念のため、Plus Editorで開いてGキーでも試しましょう。
+    en: Please check that it has 7 stars and a gap of 60, that there are two parents, and that no conflicts are left. To be safe, open it in Plus Editor and try the G key, too.
     figure:
       alt:
         ja: '履歴のいちばん上に「7個に合意して統合」があり、E: 星7個 と D: 星8個 の二つにつながっている。git status は変更なし。'
@@ -128,25 +128,25 @@ lines:
         ja: 記録した後：統合コミットから二本の線が出て、作業中の変更はない
         en: 'After recording: two lines come out of the merge commit, and there are no changes in progress'
   question:
-    ja: '競合の印が消えたら、作品は必ず正しい？
+    ja: '競合の印が消えたら、作品は必ず正しいでしょうか？
 
-      答えを考えてから次へ進もう。'
-    en: 'If the conflict markers are gone, is the project always right?
-
-      Think of your answer, then go on.'
+      答えを考えてから、次へ進んでくださいね。'
+    en: |-
+      If the conflict markers are gone, is the project always right?
+      Please think of your answer, then go on.
   explanation:
-    ja: いいえ。両方の目的を満たし、実際に動くかまで確認する。
-    en: No. Check that it meets both purposes and that it really works.
+    ja: いいえ。両方の目的を満たし、実際に動くかまで確認してください。
+    en: No. Please check that it meets both purposes and that it really works.
   caution-0:
-    ja: 競合を中止しやり直す選択もある。ours（自分の側）とtheirs（相手の側）は、操作によって指す側が変わるので、名前だけで決めない。
-    en: You can also choose to stop the conflict and start over. Which side "ours" and "theirs" mean changes with the command, so don't decide by the names alone.
+    ja: 競合を中止し、やり直す選択もあります。ours（自分の側）とtheirs（相手の側）は、操作によって指す側が変わるので、名前だけで決めないでくださいね。
+    en: You can also choose to stop the conflict and start over. Which side "ours" and "theirs" mean changes with the command, so please do not decide by the names alone.
   caution-1:
-    ja: 星の間隔が広がって画面からはみ出すような、Gitが競合と判断しなくても起きる問題も考えよう。
-    en: Think about problems that Git doesn't call a conflict, too, such as the gap getting so wide that stars go off the screen.
+    ja: Gitが競合って言わなくても、困ることはあるよね。星の間隔が広がって、画面からはみ出しちゃうとか。ほかにもないかな？
+    en: Things can go wrong even when Git doesn't call it a conflict. Like the gap getting so wide that stars go off the screen. What else could happen?
   takeaway:
-    ja: '終了時に確かめること：合意した7個で解消、または安全に中止。
+    ja: '終わる前にチェック！ 合意した7個で解消したか、または安全に中止したか。
 
-      操作できなかった部分は未実施として記録するね。'
-    en: 'What to check at the end: the conflict is resolved with the 7 stars we agreed on, or we''ve stopped safely.
-
-      I''ll record the parts I couldn''t do as not done.'
+      操作できなかったところは、未実施って記録しとくね。'
+    en: |-
+      Final check! Either we resolved it with the 7 stars we agreed on, or we stopped safely.
+      Anything I couldn't do, I write down as not done.

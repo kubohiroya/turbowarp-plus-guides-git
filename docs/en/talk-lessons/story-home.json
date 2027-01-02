@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "Let's leave the official sample as it is, and make our group's own project.",
+          "text": "Please do not worry. Let us leave the official sample as it is, and make our group's own project.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "So Pura and I each make a group project?",
+          "text": "So you and I each make a group project?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,7 +80,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "A template is a model for making a new project. One person makes the copy for the whole group.",
+          "text": "No, just one for the group. A template is a model for making a new project. One person makes the copy for the whole group.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -95,7 +95,7 @@
         {
           "id": "feature-0",
           "actor": "moko",
-          "text": "So the group has one repository, and each of us has our own working copy.",
+          "text": "The group has one repository, and we each have our own working copy. Like one big dish and a plate each?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -110,7 +110,7 @@
         {
           "id": "feature-1",
           "actor": "pura",
-          "text": "Yes. Even if the names look alike, it's a different place when the owner is different.",
+          "text": "That is a nice way to put it. Please note that even if the names look alike, it is a different place when the owner is different.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -125,7 +125,7 @@
         {
           "id": "look-closely",
           "actor": "pura",
-          "text": "Tell apart where the original is, the group's remote, and the place where you work. The group makes its own place from the original only once.",
+          "text": "Please tell apart where the original is, the group's remote, and the place where you work. The group makes its own place from the original only once.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -140,7 +140,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "Let's read out the remote and the ID of the first commit to each other.",
+          "text": "Let's read out the remote and the ID of the first commit to each other. Ready, go!",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -161,7 +161,7 @@
         {
           "id": "diagram-pause",
           "actor": "pura",
-          "text": "In the moving picture in \"Explanation\", follow how the group's place is made.",
+          "text": "In the moving picture in \"Explanation\", let us follow how the group's place is made.",
           "point": "tutorial.notes",
           "placement": {
             "pura": {
@@ -177,7 +177,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "First, click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.",
+          "text": "First, please click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.",
           "point": {
             "block": "preview"
           },
@@ -205,7 +205,7 @@
         {
           "id": "preview-result",
           "actor": "pura",
-          "text": "If your teacher has already made the group's place, you can skip making it. Start by getting it from the group's remote to your device.",
+          "text": "If your teacher has already made the group's place, you can skip making it. Please start by getting it from the group's remote to your device.",
           "point": {
             "block": "finish"
           },
@@ -223,7 +223,7 @@
         {
           "id": "ready",
           "actor": "moko",
-          "text": "Now it's time to practice with the group. We have the starting version from Unit 16, and a practice repository on GitHub that the group may use.",
+          "text": "Group practice time! We have the starting version from Unit 16, and a practice repository on GitHub that the group may use.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -238,7 +238,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "On the practice template, make a new repository with \"Use this template\". Check the owner and who can see it, and make your group's practice repository. If your teacher has made one, use its URL. The script in the template is in Japanese.",
+          "text": "On the practice template, please make a new repository with \"Use this template\". Check the owner and who can see it, and make your group's practice repository. If your teacher has made one, use its URL. The script in the template is in Japanese.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -253,7 +253,7 @@
         {
           "id": "practice-1",
           "actor": "pura",
-          "text": "Check your group's URL with Code, and get a working copy. Make sure that project.source.json and assets are at the top level.",
+          "text": "Please check your group's URL with Code, and get a working copy. Make sure that project.source.json and assets are at the top level.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -283,7 +283,7 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "Get the same version in another place, too, and compare the IDs of the starting commits. Open the project where it's supported, and compare what the Princess says and the ending with your record from Unit 16.",
+          "text": "Please get the same version in another place, too, and compare the IDs of the starting commits. Open the project where it is supported, and compare what the Princess says and the ending with your record from Unit 16.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -298,7 +298,7 @@
         {
           "id": "check",
           "actor": "moko",
-          "text": "Let me make sure what to record. I wrote down the group's owner, where we send, the starting commit and how the performance went.",
+          "text": "Quick check before I record. The group's owner, where we send, the starting commit and how the performance went. Yep, I wrote all four.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -318,8 +318,8 @@
       "steps": [
         {
           "id": "question",
-          "actor": "pura",
-          "text": "There are two copies with the same project name. How do you tell which one is your group's? Think of your answer, then go on.",
+          "actor": "moko",
+          "text": "There are two copies with the same project name. How do you tell which one is your group's? Think of your own answer, then go on.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -333,8 +333,8 @@
         },
         {
           "id": "explanation",
-          "actor": "moko",
-          "text": "Check the owner and the repository name of the place it sends to. To see whether the starting version is the same, compare the commit IDs of the group's two copies.",
+          "actor": "pura",
+          "text": "Please check the owner and the repository name of the place it sends to. To see whether the starting version is the same, compare the commit IDs of the group's two copies.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -349,7 +349,7 @@
         {
           "id": "recovery",
           "actor": "pura",
-          "text": "If the URL is the original's, don't send anything. Get it again from your group's URL. If you can't open the folder, watch your teacher's starting version, and record the folder practice as not done.",
+          "text": "If the URL is the original's, please do not send anything. Get it again from your group's URL. If you cannot open the folder, watch your teacher's starting version, and record the folder practice as not done.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -364,7 +364,7 @@
         {
           "id": "reflection",
           "actor": "moko",
-          "text": "I'll write what I could really do apart from what I worked out from the sample.",
+          "text": "I keep what I really did apart from what I only worked out from the sample.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -379,7 +379,7 @@
         {
           "id": "caution",
           "actor": "pura",
-          "text": "If you don't have permission to create or join, check the practice repository your teacher prepared. Never share passwords.",
+          "text": "If you do not have permission to create or join, please check the practice repository your teacher prepared. Please never share passwords.",
           "placement": {
             "pura": {
               "target": "code.workspace",

@@ -55,19 +55,19 @@ scenes:
       styles:
       - moko
       anchor: want
-      text: 変更を送ったから、もうmainに入れていいよね？
+      text: "変更、送ったよ。もうmainに入れちゃっていいよね？ おやつの時間なんだけど。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: clarify
-      text: "共同制作では、mainに取り込む前に変更を提案し、仲間に見て確かめてもらうと安心だよ。これをレビューと呼ぶんだ。"
+      text: "おやつの前に、もうひと手間だけ。共同制作では、mainに取り込む前に変更を提案し、仲間に見て確かめてもらうと安心です。これをレビューと呼びます。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: answer
-      text: "その提案はGitHubではどうやって出すの？"
+      text: "提案って、GitHubだとどうやって出すの？"
       waitFor: advance
   - goto: feature
   feature:
@@ -106,9 +106,9 @@ scenes:
         - span: {text: "Pull Request（プルリクエスト）", style: keyword}
         - "、略して"
         - span: {text: "PR", style: keyword}
-        - "を使うよ。"
+        - "を使います。"
         - span: {text: "変更を取り込んでほしいという提案", style: keyword}
-        - "なんだ。"
+        - "のことです。"
       figure:
         asset: figure_git_pr_review
         alt: "変更を提案して相談しよう：提案元：head、PR：変更の差分と確認結果、取り込み先：base"
@@ -118,37 +118,37 @@ scenes:
       styles:
       - pura
       anchor: feature-0
-      text: "Issueは取り組む課題の記録。PRはそのために作った変更の提案。baseは取り込み先、headは提案元だよ。"
+      text: "Issueは、取り組む課題の記録です。PRは、そのために作った変更の提案です。baseは取り込み先、headは提案元を指しますよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: feature-1
-      text: 変更行が一つなら、レビューはなくてもいい？
+      text: "変えたの一行だけだよ？ それでもレビューいるの？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: feature-2
-      text: "変更の目的と差分を読み、実際に動かして確かめよう。レビューは単に賛成することではないよ。"
+      text: "はい、一行でもお願いします。変更の目的と差分を読み、実際に動かして確かめてください。レビューは、単に賛成することではないんですよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: review-example
-      text: "「よさそう！」より「星6個を確認したけど、50の間隔で遊べるか試した？」の方が役に立つね。ぼくが今まで書いた『よさそう！』、全部書き直したくなってきた。"
+      text: "「よさそう！」より「星6個を確認したけど、50の間隔で遊べるか試した？」の方が役に立つのか。今まで書いた『よさそう！』、全部書き直したくなってきた。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: review-ai
-      text: "その通り。AIが作った変更でも、何を確かめたかと分からない点を伝えるのが大事だよ。"
+      text: "その気持ちがあれば十分ですよ。AIが作った変更でも、何を確かめたかと、分からない点を伝えるのが大事です。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: how
-      text: "作者とレビューする人（レビュアー）の役を交代して、具体的な質問を出す練習をしよう。"
+      text: "じゃあ、作者とレビューする人（レビュアー）、交代でやろう。ちゃんと具体的に質問するからね。"
       waitFor: advance
   - goto: practice
   practice:
@@ -184,54 +184,54 @@ scenes:
       - pura
       anchor: prepare
       point: {block: key}
-      text: "Gキーのコードを変えたら、どの数を確認する？練習ガイドの模擬PRを開こう。許可済みGitHub練習先がなくてもレビューの練習はできるよ。"
+      text: "Gキーのコードを変えたら、どの数を確認しますか？ 練習ガイドの模擬PRを開いてください。許可済みGitHub練習先がなくても、レビューの練習はできますよ。"
       waitFor: advance
   - Pura.say:
       styles: [pura]
       anchor: mock-first
       point: tutorial.notes
-      text: "まずは紙の上で試そう。「解説」の図で、提案を出す人と読む人を指でたどってみよう。"
+      text: "まずは紙の上で試しましょう。「解説」の図で、提案を出す人と読む人を指でたどってみてください。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-0
-      text: "模擬PRの課題、base=main、head=experiment、目的を読む。"
+      text: "模擬PRの課題、base=main、head=experiment、目的を読んでください。"
       waitFor: advance
   - Moko.say:
       styles: [moko]
       anchor: direction
-      text: "取り込み先のbaseがmain。変更を出す側のheadがexperiment。どちらを変えたいかを先に読むんだね。"
+      text: "変更をもらう側のbaseがmain、出す側のheadがexperiment。先に、どっちが変わるのか見ておくんだね。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: practice-1
-      text: "作者役は何をなぜ変えたか、確認した結果とまだ確認していないことを書く。"
+      text: "ぼくが作者役ね。何をなんで変えたか、確認した結果、それと……まだ確認してないこと。正直に書いたよ。"
       waitFor: advance
   - Pura.say:
       styles: [pura]
       anchor: review-gap
       point: {block: call, input: count}
-      text: "たとえば「間隔だけを変えた」と書かれていたら、左の個数は6のままかな？ 実行して確かめるところを決めよう。"
+      text: "たとえば「間隔だけを変えた」と書かれていたら、左の個数は6のままでしょうか？ 実行して確かめるところを決めましょう。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-2
-      text: "レビュアー役は差分と実行の観察結果を比べ、目的に合っているか判断する。"
+      text: "レビュアー役は、差分と実行の観察結果を比べ、目的に合っているか判断してください。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: practice-3
-      text: "具体的な疑問を一つ書く。作者が改善案を返し、更新した差分を読む。"
+      text: "具体的な疑問を一つ書いた。作者から改善案が返ってきたら、更新した差分をもう一回読むね。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-4
-      text: "許可済み練習先がある場合だけ実PRを作成し、修正をコミット・pushして再レビューする。"
+      text: "実PRを作成するのは、許可済み練習先がある場合だけです。修正をコミット・pushして、再レビューしてもらいましょう。"
       waitFor: advance
   - goto: more
   more:
@@ -266,36 +266,36 @@ scenes:
       styles:
       - pura
       anchor: question
-      text: '『よさそう！』だけのレビューと、確認結果を書いたレビューの違いは？
-
-        答えを考えてから次へ進もう。'
+      text: |-
+        『よさそう！』だけのレビューと、確認結果を書いたレビューの違いは何でしょうか？
+        答えを考えてから、次へ進んでくださいね。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: explanation
-      text: 後者はどこを見て何を試したか伝えられる。問題が残っていれば具体的に指摘できる。
+      text: "後者は、どこを見て何を試したかを伝えられます。問題が残っていれば、具体的に指摘できますよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: caution-0
-      text: 書込権限がない場合は公開PRの閲覧や模擬レビューを使う。承認される前に勝手にマージしない。
+      text: "書込権限がない場合は、公開PRの閲覧や模擬レビューを使ってください。承認される前に、勝手にマージしないでくださいね。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: caution-1
-      text: 自分の変更について、相手が再現できる確認方法を書いてみよう。
+      text: "ぼくの変更の確認方法、相手も同じようにできるかな。レシピみたいに、順番に書いてみるね。"
       waitFor: advance
   - Moko.setSkin: MokoCelebrate
   - Moko.say:
       styles:
       - moko
       anchor: takeaway
-      text: '終了時に確かめること：レビューコメントと修正・再レビューの記録。
-
-        操作できなかった部分は未実施として記録するね。'
+      text: |-
+        終わる前にチェック！ レビューコメントと、修正・再レビューの記録がある。
+        操作できなかったところは、未実施って記録しとくね。
       waitFor: advance
 bubbleStyles:
   pura:

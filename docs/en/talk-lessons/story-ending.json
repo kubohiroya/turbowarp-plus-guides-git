@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "What if Urashima took the box home without opening it?",
+          "text": "What if Urashima took the box home without opening it? What then?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "Shall we perform that ending, too?",
+          "text": "That is an interesting question. Shall we perform that ending, too?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "But I want to keep the ending we had, too.",
+          "text": "But I want to keep the ending we had, too. I like them both.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,7 +80,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "Let's separate the trial on a branch. You can start from the current version and record a different ending.",
+          "text": "In that case, let us separate the trial on a branch. You can start from the current version and record a different ending.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -95,7 +95,7 @@
         {
           "id": "feature-0",
           "actor": "moko",
-          "text": "Will the audience be able to choose \"open\" or \"don't open\"?",
+          "text": "Ooh, so the audience gets to choose \"open\" or \"don't open\"?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -110,7 +110,7 @@
         {
           "id": "feature-1",
           "actor": "pura",
-          "text": "This time, the people who make it choose the version. For the audience to choose, the script itself needs choices.",
+          "text": "I am afraid that this time, the people who make it choose the version. For the audience to choose, the script itself needs choices.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -125,7 +125,7 @@
         {
           "id": "look-closely",
           "actor": "pura",
-          "text": "The one who chooses the branch is the person making the project. The audience doesn't get a way to choose the ending during the performance.",
+          "text": "This is important, so let me say it again. The one who chooses the branch is the person making the project. The audience does not get a way to choose the ending during the performance.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -140,7 +140,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "Then on the trial, Urashima keeps holding the box and says \"I'll take it home just as it is.\"",
+          "text": "I see. Then on the trial, Urashima keeps holding the box and says \"I'll take it home just as it is.\" Even though there might be sweet buns inside.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -161,7 +161,7 @@
         {
           "id": "diagram-pause",
           "actor": "pura",
-          "text": "In the moving picture in \"Explanation\", follow the branch where the original ending stays.",
+          "text": "In the moving picture in \"Explanation\", let us follow the branch where the original ending stays.",
           "point": "tutorial.notes",
           "placement": {
             "pura": {
@@ -177,7 +177,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "First, click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.",
+          "text": "First, please click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.",
           "point": {
             "block": "preview"
           },
@@ -205,7 +205,7 @@
         {
           "id": "preview-result",
           "actor": "pura",
-          "text": "The last one is the trial's ending. In your group's project, check the name of the branch before you edit.",
+          "text": "The last one is the trial's ending. In your group's project, please check the name of the branch before you edit.",
           "point": {
             "block": "finish"
           },
@@ -223,7 +223,7 @@
         {
           "id": "ready",
           "actor": "moko",
-          "text": "Now it's time to practice with the group. We have the issue from Unit 20 and main with the starting version.",
+          "text": "Group practice time! We have the issue from Unit 20, and main with the starting version. All here.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -238,7 +238,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "Write down the commit ID of main, and make ending-keep. Check the name of the current branch.",
+          "text": "Please write down the commit ID of main, and make ending-keep. Then check the name of the current branch.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -253,7 +253,7 @@
         {
           "id": "practice-1",
           "actor": "pura",
-          "text": "In ending, have Urashima hesitate with \"I want to look inside but I promised.\" Change the last costume to Urashima-box-1, and finish with \"I'll take it home just as it is.\"",
+          "text": "In ending, please have Urashima hesitate with \"I want to look inside but I promised.\" Change the last costume to Urashima-box-1, and finish with \"I'll take it home just as it is.\"",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -268,7 +268,7 @@
         {
           "id": "compare-result",
           "actor": "moko",
-          "text": "On the trial, the box is closed. On the original branch, there's smoke. Let's look at the two in turn.",
+          "text": "I open the trial: the box is closed. I open the original branch: smoke everywhere. One after the other, they really are different!",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -283,7 +283,7 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "Perform it and check the condition in the issue. Add the issue's number to the record, and send it. Switch to main and see that the original ending is still there, too.",
+          "text": "Please perform it and check the condition in the issue. Add the issue's number to the record, and send it. Switch to main and see that the original ending is still there, too.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -298,7 +298,7 @@
         {
           "id": "check",
           "actor": "moko",
-          "text": "Let me make sure what to record. I kept the original ending, and recorded another ending on a branch.",
+          "text": "Quick check before I record. The original ending is as it was. The other ending is recorded on a branch.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -318,8 +318,8 @@
       "steps": [
         {
           "id": "question",
-          "actor": "pura",
-          "text": "Can the audience change the ending by choosing a branch during the performance? Think of your answer, then go on.",
+          "actor": "moko",
+          "text": "Can the audience change the ending by choosing a branch during the performance? Think of your own answer, then go on.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -333,7 +333,7 @@
         },
         {
           "id": "explanation",
-          "actor": "moko",
+          "actor": "pura",
           "text": "The people who make it choose the branch. For the audience to choose during the performance, the script needs choices and scenes they lead to.",
           "placement": {
             "pura": {
@@ -349,7 +349,7 @@
         {
           "id": "recovery",
           "actor": "pura",
-          "text": "If you've been editing on main, don't throw the changes away. Carry them over to a working branch. If the switch is refused, save a spare copy under another name, then ask for help.",
+          "text": "If you have been editing on main, please do not throw the changes away. Carry them over to a working branch. If the switch is refused, save a spare copy under another name, then ask for help.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -364,7 +364,7 @@
         {
           "id": "reflection",
           "actor": "moko",
-          "text": "I'll write what I could really do apart from what I worked out from the sample.",
+          "text": "I keep what I really did apart from what I only worked out from the sample.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -379,7 +379,7 @@
         {
           "id": "caution",
           "actor": "pura",
-          "text": "Save and commit the trial before you go back to the main line. When you perform it, check which branch you're on.",
+          "text": "Please save and commit the trial before you go back to the main line. When you perform it, check which branch you are on.",
           "placement": {
             "pura": {
               "target": "code.workspace",

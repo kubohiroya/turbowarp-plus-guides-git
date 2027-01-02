@@ -55,19 +55,19 @@ scenes:
       styles:
       - moko
       anchor: want
-      text: "星の間隔を60から50にしたよ。でも背景にも何か変化があったかもしれない。全部覚えていられないな。ぼくの記憶力は、おやつの隠し場所専用なんだ。"
+      text: "星の間隔を60から50にしたよ。背景も何か変えたかも？ 全部は覚えてられないな。ぼくの記憶力は、おやつの隠し場所専用なんだ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: clarify
-      text: "前のコミットと今の作品を比較してみよう。何が変わったかを差分と呼ぶんだ。"
+      text: "覚えておかなくても大丈夫ですよ。前のコミットと今の作品を比較しましょう。何が変わったかを差分と呼びます。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: answer
-      text: "差分を見れば変更した場所が分かるんだね。どうやって読むの？"
+      text: "差分を見れば、どこを変えたか分かるの？ どうやって読むの？"
       waitFor: advance
   - goto: feature
   feature:
@@ -107,7 +107,7 @@ scenes:
         - span: {text: "差分", style: keyword}
         - "を調べる"
         - span: {text: "diff（ディフ）", style: keyword}
-        - "という機能があるよ。Plus EditorのローカルGitではブロックや素材の変更も調べられる。"
+        - "という機能があります。Plus EditorのローカルGitでは、ブロックや素材の変更も調べられますよ。"
       figure:
         asset: figure_git_diff
         alt: "変更を読む。変更した引数を読む：変更前＝星を並べる (5) (60)、変更箇所＝2 番目の値だけ、変更後＝星を並べる (5) (70)"
@@ -117,49 +117,49 @@ scenes:
       styles:
       - pura
       anchor: feature-0
-      text: "状態一覧は変更されたファイルの名前や種類、差分は具体的にどこが変わったかを示すよ。"
+      text: "状態一覧は、変更されたファイルの名前や種類を示します。差分は、具体的にどこが変わったかを示します。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: diff-symbol
-      text: "テキストの差分にプラスとマイナスがあるのは？"
+      text: "テキストの差分に、プラスとマイナスがあるよ。算数はやめてほしいな……。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: diff-symbol-explain
-      text: "追加された行と削除された行の印だよ。ブロックなら追加・削除・入力値の変化、素材ならプレビューなどで違いを確かめる。"
+      text: "計算ではなく、追加された行と削除された行の印です。ブロックなら追加・削除・入力値の変化、素材ならプレビューなどで違いを確かめてください。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: feature-1
-      text: "何と何を比べているかはどこで分かるの？"
+      text: "これ、何と何を比べてるの？ どこで分かる？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: feature-2
-      text: "最後の記録を指すHEADと、未保存の編集や保存済みのファイルを比べる場合がある。比較元と比較先を画面で確かめよう。"
+      text: "最後の記録を指すHEADと、未保存の編集や保存済みのファイルを比べる場合があります。比較元と比較先を、画面で確かめてくださいね。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: head-question
-      text: "HEAD（ヘッド）って、最新の記録の目印なの？"
+      text: "HEAD（ヘッド）って、いちばん新しい記録の目印？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: head-explain
-      text: "HEADは普段、今の作業の流れを指す目印で、その先のコミットが比較元になるよ。記録の流れを分ける第8単元でもう一度出てくるよ。"
+      text: "HEADは普段、今の作業の流れを指す目印で、その先のコミットが比較元になります。記録の流れを分ける第8単元で、もう一度出てきますよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: how
-      text: "数値だけでなく画像や音の変更も、作品を動かすことと合わせて確認しよう。"
+      text: "数値だけじゃなくて、画像や音の変更も見る。で、作品も動かしてみる。おやつはそれからだね。"
       waitFor: advance
   - goto: practice
   practice:
@@ -194,14 +194,14 @@ scenes:
       styles:
       - pura
       anchor: prepare
-      text: "第2単元の練習フォルダを使おう。途中からなら練習ZIPの04-historyを開く。B=6個・間隔60が最新版で、まだ変更はないよ。"
+      text: "第2単元の練習フォルダを使いましょう。途中からなら、練習ZIPの04-historyを開いてください。B=6個・間隔60が最新版で、まだ変更はありません。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-0
       point: {block: key}
-      text: "Gキーのコードで6個・間隔60を確かめ、停止する。"
+      text: "Gキーのコードで6個・間隔60を確かめ、停止してください。"
       figure:
         asset: blocks_diff_g_gap
         alt: "「gキーが押されたとき」の台本。もしクローンか＝0なら「星を並べる 6 60」。この呼び出しが赤い枠で囲まれています。6が個数、60が間隔で、練習では60を50に変えます。"
@@ -212,7 +212,7 @@ scenes:
       - moko
       anchor: practice-1
       point: {block: call, input: gap}
-      text: "右の数が間隔だよ。練習用の作品で60を50に直そう。個数の6には触れないでね。"
+      text: "右の数が間隔か。練習用の作品で60を50に直すね。個数の6には触らない、触らない……。"
       figure:
         asset: blocks_diff_g_gap
         alt: "「gキーが押されたとき」の台本。もしクローンか＝0なら「星を並べる 6 60」。この呼び出しが赤い枠で囲まれています。6が個数、60が間隔で、練習では60を50に変えます。"
@@ -221,13 +221,13 @@ scenes:
   - Pura.say:
       styles: [pura]
       anchor: second-change
-      text: "次に背景の端に小さな印を描こう。まだ保存しないよ。これで見つける変更は二つだね。"
+      text: "次に、背景の端に小さな印を描いてください。まだ保存しないでくださいね。これで、見つける変更は二つになりました。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-2
-      text: "ローカルGitの「ファイルの保存」で、未保存のブロックや背景の差分を見てから保存する。"
+      text: "ローカルGitの「ファイルの保存」で、未保存のブロックや背景の差分を見てから、保存してください。"
       figure:
         asset: result_diff_practice_2
         alt: "ローカル Git の画面。「ファイルの保存」の数が1になり、赤い枠で囲まれている。project.source.json を選び、変更前と変更後のブロックが並んでいる。"
@@ -237,7 +237,7 @@ scenes:
       styles:
       - moko
       anchor: practice-3
-      text: "「コミット」の差分で、60から50になった入力値と背景の変更を読む。まだコミットしないよ。"
+      text: "「コミット」の差分を見ると……60から50になった入力値と、背景の変更。二つともあった！ まだコミットはしないよ。"
       figure:
         asset: result_diff_practice_3
         alt: "「ファイルの保存」は0、「コミット」は1。「コード: 1 か所」を選び、変更前は「星を並べる 6 60」、変更後は「星を並べる 6 50」のブロックが並んでいる。"
@@ -247,13 +247,13 @@ scenes:
       styles: [moko]
       anchor: same-count
       point: {block: call, input: count}
-      text: "左の6は変更前と同じだね。差分に出てこないところも見れば、個数を変えていないと確かめられるよ。"
+      text: "左の6は変更前と同じだ。差分に出てこないところも見ると、個数は変えてないって分かるんだね。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-4
-      text: "6個・50の動作を確認。間隔を変える目的と背景を変える目的が別であることをメモしよう。"
+      text: "6個・50の動作を確認してください。間隔を変える目的と、背景を変える目的は別です。そのこともメモしておきましょう。"
       waitFor: advance
   - goto: more
   more:
@@ -288,34 +288,34 @@ scenes:
       styles:
       - pura
       anchor: question
-      text: '間隔を変えたのに音素材が削除されていたら、そのまま記録していい？
-
-        答えを考えてから次へ進もう。'
+      text: |-
+        間隔を変えたのに、音素材が削除されていたら、そのまま記録してよいでしょうか？
+        答えを考えてから、次へ進んでくださいね。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: explanation
-      text: なぜ変わったか調べ、目的と無関係なら分ける。関連する素材が必要なら一緒に扱う。
+      text: "なぜ変わったかを調べ、目的と無関係なら分けてください。関連する素材が必要なら、一緒に扱いましょう。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: caution-0
-      text: "エディターの外でファイルが変わったときも、その変更を読み込む前に、未保存の編集を失わないか確かめよう。"
+      text: "大事な注意です。エディターの外でファイルが変わったときも、その変更を読み込む前に、未保存の編集を失わないか確かめてください。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: caution-1
-      text: "二つの変更が同じ作品ファイルに入ることもあるね。ファイル単位の選択では分けられない場合があるんだ。"
+      text: "二つの変更が、同じ作品ファイルに入っちゃうこともあるの？ それだと、ファイル単位で選んでも分けられないかもね。"
       waitFor: advance
   - Moko.setSkin: MokoCelebrate
   - Moko.say:
       styles:
       - moko
       anchor: takeaway
-      text: "狙った変更とそれ以外を見分けよう。ここでは未コミットのまま。実際に操作できなければ未実施と記録し、次は間隔の変更だけを記録するよ。"
+      text: "狙った変更とそれ以外、見分けられた！ まだコミットはしないでおくよ。操作できなかったら未実施って記録する。次は、間隔の変更だけを記録するんだ。"
       waitFor: advance
 bubbleStyles:
   pura:

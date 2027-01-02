@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "I changed the gap between the stars from 60 to 50. But something in the background might have changed, too. I can't remember everything. My memory is only for where I hide my snacks.",
+          "text": "I changed the gap between the stars from 60 to 50. Did I change the backdrop, too? I can't remember it all. My memory is reserved for where I hide my snacks.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "Let's compare the last commit with the project as it is now. What changed is called the diff.",
+          "text": "You do not have to remember it. Let us compare the last commit with the project as it is now. What changed is called the diff.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "So the diff shows me where it changed. How do I read it?",
+          "text": "So the diff shows me where I changed things? How do I read it?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -110,7 +110,7 @@
         {
           "id": "diff-symbol",
           "actor": "moko",
-          "text": "Why are there pluses and minuses in a text diff?",
+          "text": "There are pluses and minuses in the text diff. Please, no math...",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -125,7 +125,7 @@
         {
           "id": "diff-symbol-explain",
           "actor": "pura",
-          "text": "They mark lines that were added and lines that were removed. For blocks, look for added, removed and changed inputs. For assets, check the difference with a preview, for example.",
+          "text": "It is not math. They mark lines that were added and lines that were removed. For blocks, please look for added, removed and changed inputs. For assets, check the difference with a preview, for example.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -140,7 +140,7 @@
         {
           "id": "feature-1",
           "actor": "moko",
-          "text": "How can I tell what is being compared with what?",
+          "text": "What's it comparing with what? Where can I tell?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -155,7 +155,7 @@
         {
           "id": "feature-2",
           "actor": "pura",
-          "text": "Sometimes HEAD, which points to the last record, is compared with your unsaved edits or your saved files. Check on the screen what is compared with what.",
+          "text": "Sometimes HEAD, which points to the last record, is compared with your unsaved edits or your saved files. Please check on the screen what is compared with what.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -170,7 +170,7 @@
         {
           "id": "head-question",
           "actor": "moko",
-          "text": "Is HEAD a marker for the latest record?",
+          "text": "So HEAD marks the newest record?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -185,7 +185,7 @@
         {
           "id": "head-explain",
           "actor": "pura",
-          "text": "Usually HEAD is a marker that points to the line you're working on, and the commit it leads to is what you compare with. You'll see it again in Unit 8, where we split the line of records.",
+          "text": "Usually HEAD is a marker that points to the line you are working on, and the commit it leads to is what you compare with. You will see it again in Unit 8, where we split the line of records.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -200,7 +200,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "Let's check not only the numbers but also changes to pictures and sounds, and run the project, too.",
+          "text": "I look at the numbers, but also at changes to pictures and sounds. Then I run the project. Snacks come after that.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -221,7 +221,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "Use the practice folder from Unit 2. If you start partway, open 04-history from the practice ZIP. The latest version is B, with 6 stars and a gap of 60, and there are no changes yet.",
+          "text": "Let us use the practice folder from Unit 2. If you start partway, please open 04-history from the practice ZIP. The latest version is B, with 6 stars and a gap of 60, and there are no changes yet.",
           "placement": {
             "pura": {
               "target": "sprite.list",
@@ -254,7 +254,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "Run the code for the G key, check that there are 6 stars with a gap of 60, then stop it.",
+          "text": "Please run the code for the G key, check that there are 6 stars with a gap of 60, and then stop it.",
           "point": {
             "block": "key"
           },
@@ -272,7 +272,7 @@
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "The number on the right is the gap. In the practice project, change 60 to 50. Don't touch the 6, the count.",
+          "text": "The number on the right is the gap. In the practice project, I change 60 to 50. Hands off the 6, the count... hands off...",
           "point": {
             "block": "call",
             "input": "gap"
@@ -291,7 +291,7 @@
         {
           "id": "second-change",
           "actor": "pura",
-          "text": "Next, draw a small mark at the edge of the backdrop. Don't save yet. Now there are two changes to find.",
+          "text": "Next, please draw a small mark at the edge of the backdrop. Please do not save yet. Now there are two changes to find.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -306,7 +306,7 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "Under \"Save files\" in Local Git, look at the diff of the unsaved blocks and backdrop, then save.",
+          "text": "Under \"Save files\" in Local Git, please look at the diff of the unsaved blocks and backdrop, and then save.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -321,7 +321,7 @@
         {
           "id": "practice-3",
           "actor": "moko",
-          "text": "In the diff under \"Commit\", read the input that went from 60 to 50, and the change to the backdrop. Don't commit yet.",
+          "text": "In the diff under \"Commit\", I see... the input that went from 60 to 50, and the change to the backdrop. Found both! I'm not committing yet.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -336,7 +336,7 @@
         {
           "id": "same-count",
           "actor": "moko",
-          "text": "The 6 on the left is the same as before. If I also look at what isn't in the diff, I can be sure I didn't change the count.",
+          "text": "The 6 on the left is the same as before. If I also look at what isn't in the diff, I know I didn't change the count.",
           "point": {
             "block": "call",
             "input": "count"
@@ -355,7 +355,7 @@
         {
           "id": "practice-4",
           "actor": "pura",
-          "text": "Check that it works with 6 stars and a gap of 50. Note that changing the gap and changing the backdrop have different purposes.",
+          "text": "Please check that it works with 6 stars and a gap of 50. Changing the gap and changing the backdrop have different purposes, so please note that down, too.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -376,7 +376,7 @@
         {
           "id": "question",
           "actor": "pura",
-          "text": "You changed the gap, but a sound has been deleted, too. Is it OK to record it as it is?\nThink of your answer, then go on.",
+          "text": "You changed the gap, but a sound has been deleted, too. Is it OK to record it as it is?\nPlease think of your answer, then go on.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -391,7 +391,7 @@
         {
           "id": "explanation",
           "actor": "pura",
-          "text": "Find out why it changed. If it has nothing to do with the purpose, keep it apart. If the project needs a related asset, handle them together.",
+          "text": "Please find out why it changed. If it has nothing to do with the purpose, keep it apart. If the project needs a related asset, handle them together.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -406,7 +406,7 @@
         {
           "id": "caution-0",
           "actor": "pura",
-          "text": "When a file has changed outside the editor, too, make sure you won't lose your unsaved edits before you load that change.",
+          "text": "This is important. When a file has changed outside the editor, too, please make sure you will not lose your unsaved edits before you load that change.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -421,7 +421,7 @@
         {
           "id": "caution-1",
           "actor": "moko",
-          "text": "Sometimes two changes are in the same project file. Then choosing by file might not be able to separate them.",
+          "text": "So two changes can end up in the same project file? Then choosing by file might not split them.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -436,7 +436,7 @@
         {
           "id": "takeaway",
           "actor": "moko",
-          "text": "Let's tell the change we meant from the others. We leave it uncommitted here. If you couldn't really do it, record it as not done. Next, we'll record only the change to the gap.",
+          "text": "I can tell the change I meant from the rest! I leave it uncommitted here. If I couldn't do it, I write it down as not done. Next, we record only the change to the gap.",
           "placement": {
             "pura": {
               "target": "code.workspace",

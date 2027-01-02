@@ -342,7 +342,7 @@ test('snapshot explanation preserves text, named styles and figure when combinin
     assert.equal(action.text.filter(run => run.span).length, 2);
     assert.equal(action.figure.asset, 'git_snapshot');
     assert.equal(lesson.manifest.sections[1].steps.find(step => step.id === 'capability').text,
-        '保存は今編集中の作品をファイルに書く操作。コミットは保存された内容をGitの履歴に新しい版として記録する操作だよ。');
+        '保存は今編集中の作品をファイルに書く操作です。コミットは保存された内容をGitの履歴に新しい版として記録する操作です。');
     const {document} = combineCourse(course, lessons);
     assert.deepEqual(document.inlineStyles, lesson.document.inlineStyles);
     assert.equal(document.assets.git_snapshot.file, 'lessons/figures/snapshot.svg');

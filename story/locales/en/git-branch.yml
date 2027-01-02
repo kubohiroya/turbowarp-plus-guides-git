@@ -20,29 +20,29 @@ figures:
       en: A commit's arrow points to the record before it
 lines:
   want:
-    ja: 星の間隔を50で試したいけど、元の60も残しておきたい。
-    en: I want to try a gap of 50 between the stars, but I want to keep the original 60, too.
+    ja: 星の間隔を50で試したい。でも元の60も残しておきたい。どっちかなんて選べないよ。
+    en: I want to try a gap of 50 between the stars. But I want to keep the original 60, too. Don't make me pick one.
   clarify:
-    ja: 今の版を残したまま、別の流れで試作できるよ。Gitではブランチ（branch）と呼ぶんだ。
-    en: You can try it on a separate line and keep the version you have. In Git, that's called a branch.
+    ja: 選ばなくて大丈夫ですよ。今の版を残したまま、別の流れで試作できます。Gitではブランチ（branch）と呼びます。
+    en: You do not have to pick one. You can try it on a separate line and keep the version you have. In Git, that is called a branch.
   answer:
-    ja: ブランチって木の枝のこと？ 作品の未来を分けられるの？ パラレルワールドのモコに会えたりして。
-    en: Like the branch of a tree? I can split the future of my project? Maybe I'll meet a Moko from a parallel world.
+    ja: ブランチって木の枝のこと？ 作品の未来を分けられるの？ じゃあ、宿題をやってくれるモコもどこかの枝にいるかな。
+    en: Like the branch of a tree? I can split the future of my project? Then maybe on some branch there's a Moko who does my homework.
   capability:
-    ja: そう。今のBから、mainとexperimentという二つの記録の流れを作ろう。
-    en: 'Yes. From B, where we are now, let''s make two lines of records: main and experiment.'
+    ja: はい、枝のことです。今のBから、mainとexperimentという二つの記録の流れを作りましょう。
+    en: "Yes, like the branch of a tree. From B, where we are now, let us make two lines of records: main and experiment."
   feature-0:
-    ja: ブランチはコミットを指す名前。最初はmainもexperimentも同じBを指すよ。
+    ja: ブランチはコミットを指す名前です。最初はmainもexperimentも同じBを指します。実は中身もコミットのIDを書いただけの小さな目印で……すみません、つい。
     en:
-      - 'A '
+      - "A "
       - span:
           text: branch
           style: keyword
-      - ' is a '
+      - " is a "
       - span:
           text: name that points to a commit
           style: keyword
-      - . At first, main and experiment both point to B.
+      - . At first, main and experiment both point to B. In fact, inside it is only a tiny marker holding the ID of a commit, and... excuse me, I got carried away.
     figure:
       alt:
         ja: コミットAの次がB。BからE（説明を変更、mainが指す）とD（間隔を50に変更、experimentが指す）に分かれている。
@@ -51,32 +51,32 @@ lines:
         ja: ブランチは、コミットを指す名前
         en: A branch is a name that points to a commit
   feature-1:
-    ja: ブランチを作ったらフォルダが丸ごとコピーされるの？
-    en: If I make a branch, is the whole folder copied?
+    ja: ブランチを作ったら、フォルダが丸ごとコピーされるの？ 重たそう。
+    en: If I make a branch, does the whole folder get copied? Sounds heavy.
   feature-2:
-    ja: 作品を丸ごと複製するわけではないよ。HEADは現在作業している位置を示す。experimentでコミットすると、experimentだけが進む。
-    en: It doesn't duplicate the whole project. HEAD shows where you're working now. If you commit on experiment, only experiment moves ahead.
+    ja: 作品を丸ごと複製するわけではありません。HEADは、現在作業している位置を示します。experimentでコミットすると、experimentだけが進みますよ。
+    en: It does not duplicate the whole project. HEAD shows where you are working now. If you commit on experiment, only experiment moves ahead.
   branch-head-question:
-    ja: mainに戻れば、試作Dがなくなるわけではないの？
-    en: If I go back to main, my trial D doesn't disappear?
+    ja: じゃあ、mainに戻っても、試作のDは消えたりしない？
+    en: So if I go back to main, my trial D doesn't vanish?
   branch-head-answer:
-    ja: Dはexperimentが指すコミットとして残るよ。枝の切替と、過去の版を復元して新しく記録する操作は別なんだ。
-    en: D stays as the commit that experiment points to. Switching branches is different from restoring an earlier version and recording it anew.
+    ja: Dは、experimentが指すコミットとして残ります。念のため、枝の切替と、過去の版を復元して新しく記録する操作は別のものですよ。
+    en: D stays as the commit that experiment points to. To be clear, switching branches is different from restoring an earlier version and recording it anew.
   how:
-    ja: 枝を切り替えれば、元の60と試作の50を比べられるんだね。
-    en: If I switch branches, I can compare the original 60 with the 50 I'm trying.
+    ja: 枝を切り替えるだけで、元の60と試作の50を見比べられるのか。楽ちん！
+    en: So I just switch branches to compare the original 60 with my trial 50. Easy!
   simulator-0:
-    ja: 枝を作った瞬間に新しい版もできるかな？「練習 ↗」のグラフで、まず星が6個の B を選んでみよう。
-    en: Is a new version made the moment you make a branch? In the graph under "Practice ↗", first choose B, which has 6 stars.
+    ja: 枝を作った瞬間に、新しい版もできるでしょうか？ 「練習 ↗」のグラフで、まず星が6個の B を選んでください。
+    en: Is a new version made the moment you make a branch? In the graph under "Practice ↗", please first choose B, which has 6 stars.
   simulator-1:
-    ja: 試作の枝を作って切り替えたよ。名前は二つなのに、丸は増えていないね。
-    en: I made a trial branch and switched to it. There are two names, but no more circles.
+    ja: 試作の枝を作って切り替えたよ。あれ、名前は二つなのに、丸は増えてない。なんで？
+    en: I made a trial branch and switched to it. Huh, there are two names but no more circles. Why?
   simulator-2:
-    ja: 丸は記録した版だよ。試作で間隔を50にして保存し、それからコミットしてみよう。どの瞬間に D が現れるかな？
-    en: A circle is a recorded version. On the trial branch, change the gap to 50, save it, and then commit. At what moment does D appear?
+    ja: 丸は、記録した版を表すからです。試作で間隔を50にして保存し、それからコミットしてください。どの瞬間に D が現れるでしょうか？
+    en: Because each circle is a recorded version. On the trial branch, please change the gap to 50, save it, and then commit. At what moment does D appear?
   simulator-3:
-    ja: コミットしたときだ！　本編は B に残っているよ。ぼくの作品にも試作の枝ができたの？
-    en: When I committed! The main line is still at B. Is there a trial branch in my own project now, too?
+    ja: コミットしたときだ！　本編は B に残ってる。ぼくの作品にも、もう試作の枝ができてるの？
+    en: When I committed! The main line is still at B. So is there a trial branch in my own project now, too?
     figure:
       alt:
         ja: 本編と試作は B で分かれ、試作には間隔を50にした D がある。
@@ -85,20 +85,20 @@ lines:
         ja: 試作の D から親の B まで線をたどろう。本編の E はこのあとの変更だよ
         en: Follow the line from D on the trial branch to its parent, B. E on the main line is a change that comes later
   simulator-4:
-    ja: グラフの中だけだよ。「解説」の「練習」で、本物の履歴と比べよう。実際の枝を作るには、練習用の作品を開いて Git で操作しよう。
-    en: It's only inside the graph. Compare it with a real history under "Practice" in "Explanation". To make a real branch, open a practice project and use Git.
+    ja: いいえ、グラフの中だけです。「解説」の「練習」で、本物の履歴と比べてみましょう。実際の枝を作るには、練習用の作品を開いて Git で操作してください。
+    en: No, it is only inside the graph. Please compare it with a real history under "Practice" in "Explanation". To make a real branch, open a practice project and use Git.
   simulator-5:
-    ja: 先にグラフで結果を予想して、次は作品の履歴で確かめるんだね。
-    en: So first I predict the result in the graph, then check it in my project's history.
+    ja: 先にグラフで予想して、次に作品の履歴で答え合わせか。味見してから本番、だね。
+    en: Predict it in the graph, then check it in my project's history. Like tasting before you serve.
   prepare:
-    ja: Gキーの下の数が、枝ごとにどう変わるか追ってみよう。練習用ZIPの08-branchを開こう。mainはB（6個・60）、まだ別の枝はないよ。
-    en: Let's follow how the numbers under the G key change on each branch. Open 08-branch from the practice ZIP. main is at B, with 6 stars and a gap of 60, and there are no other branches yet.
+    ja: Gキーの下の数が、枝ごとにどう変わるか追いましょう。練習用ZIPの08-branchを開いてください。mainはB（6個・60）、まだ別の枝はありません。
+    en: Let us follow how the numbers under the G key change on each branch. Please open 08-branch from the practice ZIP. main is at B, with 6 stars and a gap of 60, and there are no other branches yet.
   practice-0:
-    ja: 現在のブランチmainとB、未保存・未コミットがないことを確認。
-    en: Check that the current branch is main, that you're at B, and that nothing is unsaved or uncommitted.
+    ja: 現在のブランチがmainで、Bにいることを確認してください。未保存・未コミットの変更がないことも、忘れずに見てくださいね。
+    en: Please check that the current branch is main and that you are at B. Please also make sure that nothing is unsaved or uncommitted.
   practice-1:
-    ja: Bの履歴からexperimentというブランチを作り、作業先をexperimentに切り替える。外部Gitなら git switch -c experiment。
-    en: From B in the history, make a branch called experiment and switch to it. In external Git, that's git switch -c experiment.
+    ja: Bの履歴からexperimentってブランチを作って、作業先をexperimentに切り替える。外部Gitなら git switch -c experiment だね。
+    en: From B in the history, I make a branch called experiment and switch to it. In external Git, that's git switch -c experiment.
     figure:
       alt:
         ja: 新しいブランチの名前に experiment と入り、「作ったら切り替える」にチェックが入っている。「ブランチを作る」が赤い枠で囲まれている。
@@ -107,11 +107,11 @@ lines:
         ja: B の「⋯」→「ここからブランチを作る…」：名前を入れ、「作ったら切り替える」のまま作る
         en: '"⋯" of B → "Create branch here…": type a name, leave "Switch to it" checked, and create it'
   before-edit:
-    ja: 練習先の表示が experiment になったかな？ main のままなら、まだ編集せず切り替え直そう。
-    en: Does it now say you're working on experiment? If it's still main, don't edit yet, and switch again.
+    ja: 練習先の表示は experiment になりましたか？ main のままなら、まだ編集せず、切り替え直してください。
+    en: Does it now say you are working on experiment? If it still says main, please do not edit yet. Switch again first.
   practice-2:
-    ja: 間隔を50へ変更してGキーで実行。保存して差分を読み、Dとしてコミットする。
-    en: Change the gap to 50 and run it with the G key. Save it, read the diff, and commit it as D.
+    ja: 間隔を50へ変更して、Gキーで実行しましょう。保存して差分を読み、Dとしてコミットしてください。
+    en: Please change the gap to 50 and run it with the G key. Then save it, read the diff, and commit it as D.
     figure:
       alt:
         ja: 履歴のいちばん上の D に「experiment (現在)」、その下の B に「main」と付いている。
@@ -120,14 +120,14 @@ lines:
         ja: D を記録した後：experiment が一つ先へ進み、main は B のまま
         en: 'After recording D: experiment moves one ahead, and main stays at B'
   practice-3:
-    ja: mainへ切り替えて再読込し、6個・60に戻ったか見よう。試作のDが消えたわけではないよ。
-    en: I'll switch to main, reload, and see whether it's back to 6 stars and a gap of 60. My trial D hasn't disappeared.
+    ja: mainへ切り替えて再読込。6個・60に戻ってる！ でも、試作のDが消えたわけじゃないんだよね。
+    en: I switch to main and reload. It's back to 6 stars and a gap of 60! But my trial D isn't gone, right?
   edit-e:
-    ja: 次はmainで説明だけを直して、Eとして記録する。間隔を変えたのはどちらの枝だったかな？
-    en: Next, on main, change only the notes, and record that as E. Which branch was it that changed the gap?
+    ja: はい、Dは残っています。次はmainで説明だけを直して、Eとして記録してください。さて、間隔を変えたのはどちらの枝でしたか？
+    en: Right, D is still there. Next, on main, please change only the notes, and record that as E. Now, which branch was it that changed the gap?
   practice-4:
-    ja: experimentに戻って6個・50、履歴でDとEがBから分かれていることを確認する。
-    en: Go back to experiment and check that it has 6 stars and a gap of 50, and that D and E split off from B in the history.
+    ja: experimentに戻って、6個・50であることを確認してください。履歴で、DとEがBから分かれていることも見ておきましょう。
+    en: Please go back to experiment and check that it has 6 stars and a gap of 50. Also check in the history that D and E split off from B.
     figure:
       alt:
         ja: 履歴で、D と E の二つのコミットが別々の線にあり、どちらも B につながっている。
@@ -136,25 +136,25 @@ lines:
         ja: D と E は、同じ B から分かれた二本の枝になる
         en: D and E become two branches that split from the same B
   question:
-    ja: 'experimentでコミットするとmainの指す先もDに動く？
+    ja: 'experimentでコミットすると、mainの指す先もDに動くでしょうか？
 
-      答えを考えてから次へ進もう。'
-    en: 'If you commit on experiment, does main move to D, too?
-
-      Think of your answer, then go on.'
+      答えを考えてから、次へ進んでくださいね。'
+    en: |-
+      If you commit on experiment, does main move to D, too?
+      Please think of your answer, then go on.
   explanation:
-    ja: mainは変わらない。experimentだけDに進む。HEADは作業先を示す。
-    en: main doesn't change. Only experiment moves to D. HEAD shows where you're working.
+    ja: mainは変わりません。Dに進むのはexperimentだけです。HEADは、作業先を示します。
+    en: main does not change. Only experiment moves to D. HEAD shows where you are working.
   caution-0:
-    ja: 未コミットの変更は切替時に持ち越されたり拒否されたりする。無理に切り替えず状態を調べよう。
-    en: When you switch, uncommitted changes might come along with you, or the switch might be refused. Don't force it. Check the state.
+    ja: 大事な注意です。未コミットの変更は、切替時に持ち越されたり、切替が拒否されたりします。無理に切り替えず、状態を調べてください。
+    en: This is important. When you switch, uncommitted changes might come along with you, or the switch might be refused. Please do not force it. Check the state first.
   caution-1:
-    ja: Bから別ブランチを作るならどのコミットを選ぶか考えてね。
-    en: If you make another branch from B, think about which commit to choose.
+    ja: Bから別のブランチをもう一本作るなら、どのコミットを選べばいいんだろ？ ちょっと考えてみる。
+    en: If I make another branch from B, which commit do I choose? Let me think about that one.
   takeaway:
-    ja: '終了時に確かめること：main=E（説明変更）、experiment=D（6/50）。
+    ja: '終わる前にチェック！ main=E（説明変更）、experiment=D（6/50）。
 
-      操作できなかった部分は未実施として記録するね。'
-    en: 'What to check at the end: main = E, with the notes changed, and experiment = D, with 6 stars and a gap of 50.
-
-      I''ll record the parts I couldn''t do as not done.'
+      操作できなかったところは、未実施って記録しとくね。'
+    en: |-
+      Final check! main = E, with the notes changed, and experiment = D, with 6 stars and a gap of 50.
+      Anything I couldn't do, I write down as not done.

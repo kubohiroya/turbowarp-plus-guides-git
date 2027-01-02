@@ -20,38 +20,38 @@ figures:
       en: Either way, the records A, B and C stay
 lines:
   want:
-    ja: 第6単元で昔の版を復元できたね。今度は試しに星を7個にしたけど、まだ記録していない。どの「戻す」操作でも同じなのかな？
-    en: We restored an old version in Unit 6. This time I changed the stars to 7 as a test, but I haven't recorded it yet. Is every way of "going back" the same?
+    ja: 第6単元で、昔の版を復元できたよね。今度は試しに星を7個にしたけど、まだ記録してない。「戻す」って、どれも同じ操作なの？
+    en: We restored an old version in Unit 6. This time I changed the stars to 7 as a test, but I haven't recorded it yet. Is every kind of "going back" the same?
   clarify:
-    ja: どこまで記録したかによって戻し方が違うよ。まず今の変更が未保存なのか、保存済みなのか、コミット済みなのかを調べよう。
-    en: How you go back depends on how far you've recorded. First, find out whether the change is unsaved, saved or committed.
+    ja: いいえ、どこまで記録したかによって戻し方が違います。まず、今の変更が未保存なのか、保存済みなのか、コミット済みなのかを調べてください。
+    en: No, how you go back depends on how far you have recorded. First, please find out whether the change is unsaved, saved or committed.
   answer:
-    ja: 未保存なら取り消し、記録済みなら昔の版を選ぶということ？
-    en: So if it's unsaved, I undo it, and if it's recorded, I choose an old version?
+    ja: 未保存なら取り消し、記録してあるなら昔の版を選ぶ。そういうこと？
+    en: Unsaved, I undo it. Recorded, I pick an old version. Is that it?
   capability:
-    ja: そう。まだ保存していない編集は通常の取り消しで戻せることがある。保存済みなら差分を読んで、直したい内容を編集して保存しよう。
-    en: Yes. You can sometimes take back edits you haven't saved with the normal undo. If you've saved them, read the diff, edit what you want to fix, and save again.
+    ja: はい。まだ保存していない編集は、通常の取り消しで戻せることがあります。保存済みなら差分を読んで、直したい内容を編集し、保存してください。
+    en: Yes. You can sometimes take back edits you have not saved with the normal undo. If you have saved them, please read the diff, edit what you want to fix, and save again.
   feature-0:
-    ja: コミットする対象を選び間違えただけなら選択を外す。作品のファイルを削除することとは違うよ。
-    en: If you only chose the wrong thing to commit, clear its check mark. That's not the same as deleting the project's file.
+    ja: コミットする対象を選び間違えただけなら、選択を外します。作品のファイルを削除することとは違いますよ。
+    en: If you only chose the wrong thing to commit, clear its check mark. That is not the same as deleting the project's file.
   feature-1:
-    ja: 昔の版に戻すことと、ひとつの変更だけを打ち消すことは違うの？
-    en: Is going back to an old version different from undoing just one change?
+    ja: 昔の版に戻すのと、ひとつの変更だけを打ち消すのは、別のこと？
+    en: So going back to an old version and undoing just one change are different things?
   feature-2:
-    ja: 昔の版の復元はその作品の内容を新しいコミットに記録する操作。昔の履歴は消さないよ。
-    en: Restoring an old version records the content of that project in a new commit. It doesn't delete the old history.
+    ja: 別の操作です。昔の版の復元は、その作品の内容を新しいコミットに記録する操作です。昔の履歴は消しません。
+    en: They are different. Restoring an old version records the content of that project in a new commit. It does not delete the old history.
   revert-definition:
-    ja: 外部Gitにはrevert（リバート）という、指定したコミットの変更を打ち消す新しいコミットを作る方法もあるよ。元の版全体を復元するのとは違うんだ。
+    ja: 外部Gitにはrevert（リバート）という、指定したコミットの変更を打ち消す新しいコミットを作る方法もあります。元の版全体を復元するのとは違いますよ。
     en:
-      - 'External Git also has '
+      - "External Git also has "
       - span:
           text: revert
           style: keyword
-      - ', which makes a new commit that '
+      - ", which makes a new commit that "
       - span:
           text: undoes the changes of the commit you name
           style: keyword
-      - . That's not the same as restoring the whole old version.
+      - . That is not the same as restoring the whole old version.
     figure:
       alt:
         ja: 版の復元は、Bと同じ内容の新しいコミットRを足す。revertは、Cの変更だけを逆にした新しいコミットVを足す。どちらもA、B、Cの記録は残る。
@@ -60,29 +60,29 @@ lines:
         ja: 消さずに、新しい記録を足して直す
         en: Fix it by adding a new record, not by deleting
   revert-warning:
-    ja: 変更の打ち消しが他の変更とぶつかることもあるから、いきなり共有先では試さないよ。
-    en: Undoing a change can clash with other changes, so I won't try it straight away on the remote.
+    ja: 打ち消した変更が、ほかの変更とぶつかることもあるんだって。だから、いきなり共有先では試さないよ。
+    en: Undoing a change can clash with other changes. So I won't try it straight away on the remote.
   how:
-    ja: どの段階の変更を戻すのか、予想してから操作しよう。あわてて全部戻して、朝ごはんまで戻っちゃったら困るし。
-    en: Let's predict which stage of the change we're taking back before we do anything. If I panic and take everything back, I might end up at breakfast.
+    ja: どの段階の変更を戻すのか、先に予想するね。あわてて全部戻して、朝ごはんまで戻っちゃったら困るし。
+    en: First I'll predict which stage of the change I'm taking back. If I panic and take everything back, I might end up at breakfast.
   prepare:
-    ja: 前の復元結果は使わないよ。練習ZIPの07-recoveryを別タブで開こう。A→B→Cまで記録した、練習専用のコピーだよ。
-    en: We won't use the result of the last restore. Open 07-recovery from the practice ZIP in another tab. It's a copy just for practice, with A→B→C recorded.
+    ja: 前の復元結果は使いません。練習ZIPの07-recoveryを、別タブで開いてください。A→B→Cまで記録した、練習専用のコピーです。
+    en: We will not use the result of the last restore. Please open 07-recovery from the practice ZIP in another tab. It is a copy just for practice, with A→B→C recorded.
   practice-0:
-    ja: 今は左の個数が6だね。練習コピーで7に変え、保存する前に「元に戻す」で6に戻してみよう。
-    en: The count on the left is 6 now. In the practice copy, change it to 7, and use Undo to put it back to 6 before you save.
+    ja: 今は左の個数が6ですね。練習コピーで7に変え、保存する前に「元に戻す」で6に戻してみてください。
+    en: The count on the left is 6 now. In the practice copy, please change it to 7, and use Undo to put it back to 6 before you save.
   saved-seven:
-    ja: もう一度7にして、今度は保存しよう。差分を見てから6に直して保存し直すよ。変更が残ったら新しいコピーでやり直そう。
-    en: Change it to 7 again, and this time save it. Look at the diff, then change it to 6 and save again. If a change is left over, start again with a new copy.
+    ja: もう一度7にして、今度は保存してください。差分を見てから6に直し、保存し直します。変更が残ったら、新しいコピーでやり直しましょう。
+    en: Please change it to 7 again, and this time save it. Look at the diff, then change it to 6 and save again. If a change is left over, start again with a new copy.
   practice-1:
-    ja: コミット対象を選び間違えたらチェックだけ外そう。別作業があれば別のコピーに保管して、復元を進めない。
-    en: If I chose the wrong thing to commit, I just clear the check mark. If there's other work, I keep it in another copy and don't go on with the restore.
+    ja: コミット対象を選び間違えたら、チェックだけ外すね。別の作業があるときは、別のコピーに保管する。そのまま復元を進めたりしないよ。
+    en: If I chose the wrong thing to commit, I just clear the check mark. If there's other work, I keep it in another copy. I don't go on with the restore.
   choose-b:
-    ja: ここからは記録済みの変更だね。「Git 履歴」でBを探そう。今回は個数は6のまま、間隔だけを60に戻すよ。
-    en: From here, it's about a recorded change. Find B in "Git history". This time the count stays at 6, and only the gap goes back to 60.
+    ja: ここからは、記録済みの変更です。「Git 履歴」でBを探してください。今回は個数は6のまま、間隔だけを60に戻します。
+    en: From here, it is about a recorded change. Please find B in "Git history". This time the count stays at 6, and only the gap goes back to 60.
   practice-2:
-    ja: 最新Cの状態で履歴のBの操作メニューから「この版に戻す…」を選ぶ。変更対象を読み、一度キャンセルしてCのままか確かめよう。
-    en: With the latest C open, choose "Restore This Version…" from the menu of B in the history. Read what will change, cancel once, and check that you're still at C.
+    ja: 最新Cの状態で、履歴のBの操作メニューから「この版に戻す…」を選んでください。変更対象を読み、一度キャンセルして、Cのままか確かめましょう。
+    en: With the latest C open, please choose "Restore This Version…" from the menu of B in the history. Read what will change, cancel once, and check that you are still at C.
     figure:
       alt:
         ja: B の行の「⋯」から出たメニュー。「この版に戻す…」が赤い枠で囲まれている。
@@ -91,8 +91,8 @@ lines:
         ja: B の「⋯」から「この版に戻す…」を選ぶ
         en: Choose "Restore This Version…" from the "⋯" of B
   practice-3:
-    ja: 保存されていない編集や未コミットの変更がないことを確かめ、復元を確定する。必要に応じて再読込し、Gキーのコードが6個・60になったことを実行して確認しよう。
-    en: Make sure there are no unsaved edits or uncommitted changes, then confirm the restore. Reload if you need to, run the code for the G key, and check that it now has 6 stars and a gap of 60.
+    ja: 保存されていない編集なし、未コミットの変更なし。確かめたから、復元を確定するね。必要なら再読込して、Gキーのコードを実行。うん、6個・60になってる！
+    en: No unsaved edits, no uncommitted changes. I checked, so I confirm the restore. I reload if I need to, and run the code for the G key. Yep, 6 stars and a gap of 60!
     figure:
       alt:
         ja: 上は戻す前で「星を並べる 6 50」。下は復元した後で「星を並べる 6 60」。
@@ -101,8 +101,8 @@ lines:
         ja: 復元を確定した後：間隔が50から60に戻る
         en: 'After confirming the restore: the gap goes from 50 back to 60'
   practice-4:
-    ja: 履歴を開いてCが残り、その後に新しいRができたかを見る。共有先へは自動で送られないよ。
-    en: Open the history and see whether C is still there, with a new R after it. Nothing is sent to the remote by itself.
+    ja: 履歴を開いてください。Cが残り、その後に新しいRができていますか？ 共有先へは自動で送られません。
+    en: Please open the history. Is C still there, with a new R after it? Nothing is sent to the remote by itself.
     figure:
       alt:
         ja: '履歴に、上から復元のコミット、C: 星6個・間隔50、B、A が並ぶ。'
@@ -111,21 +111,21 @@ lines:
         ja: C は消えず、その上に新しいコミット R が増える
         en: C doesn't disappear, and a new commit R is added on top of it
   question:
-    ja: '共有済みの変更を間違えたら、履歴を強制的に消した方がいい？
+    ja: '共有済みの変更を間違えたら、履歴を強制的に消した方がよいでしょうか？
 
-      答えを考えてから次へ進もう。'
-    en: 'You made a mistake in a change you''ve already shared. Should you force the history to be deleted?
-
-      Think of your answer, then go on.'
+      答えを考えてから、次へ進んでくださいね。'
+    en: |-
+      You made a mistake in a change you have already shared. Should you force the history to be deleted?
+      Please think of your answer, then go on.
   explanation:
-    ja: いいえ。他の人にも影響する。変更を修正するコミットやrevertを検討して相談する。
-    en: No. It affects other people, too. Think about a commit that fixes the change, or a revert, and talk it over.
+    ja: いいえ。他の人にも影響します。変更を修正するコミットやrevertを検討して、相談してください。
+    en: No. It affects other people, too. Please think about a commit that fixes the change, or a revert, and talk it over.
   caution-0:
-    ja: 未保存・未コミットの別作業があるなら中止して保護しよう。復元もrevertも、過去の履歴そのものを消す操作ではないよ。
-    en: If you have other work that's unsaved or uncommitted, stop and protect it. Neither restoring nor reverting deletes the past history itself.
+    ja: 未保存・未コミットの別作業があるなら、中止して保護してください。復元もrevertも、過去の履歴そのものを消す操作ではありません。
+    en: If you have other work that is unsaved or uncommitted, please stop and protect it. Neither restoring nor reverting deletes the past history itself.
   caution-1:
-    ja: 過去を見たい、内容を戻したい、ひとつの変更を打ち消したい、をそれぞれ説明しよう。
-    en: 'Explain each of these: wanting to look at the past, wanting to get content back, and wanting to undo one change.'
+    ja: 過去を見たいだけ。内容を戻したい。ひとつの変更を打ち消したい。この三つ、やり方がぜんぶ違うんだね。
+    en: I just want to look at the past. I want to get content back. I want to undo one change. Those are three different things to do.
   takeaway:
-    ja: Cの後にR=6個・60ができ、過去の履歴が残る。再読込・動作まで確認できなければ未実施と記録するね。
-    en: After C there's R, with 6 stars and a gap of 60, and the past history stays. If I couldn't check it all the way to reloading and running, I'll record it as not done.
+    ja: Cの後にR=6個・60ができて、過去の履歴も残ってる。再読込して動くとこまで確認できなかったら、未実施って記録するね。
+    en: After C there's R, with 6 stars and a gap of 60, and the past history is still there. If I couldn't check it all the way to reloading and running, I write it down as not done.

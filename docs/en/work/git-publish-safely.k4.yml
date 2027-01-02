@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: Just before publishing, I found a work memo, something like a password, and a borrowed picture in there!
+        text: Whoa, we're about to publish, and there's a work memo, something like a password, and a borrowed picture in there!
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: Before you publish, check not only the project but also the files and the history. You can't always send secrets or borrowed assets to a place anyone can see.
+        text: It is good that you noticed before publishing. Let us check not only the project but also the files and the history. You cannot always send secrets or borrowed assets to a place anyone can see.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: If I delete them from the current project, will the older versions be hidden, too?
+        text: If I delete them from the current project, do they vanish from the older versions, too?
         waitFor: advance
     - goto: feature
   feature:
@@ -110,19 +110,19 @@ scenes:
         styles:
           - pura
         anchor: capability
-        text: Git keeps the earlier records, so looking only at the current files isn't enough.
+        text: No. Git keeps the earlier records, so looking only at the current files is not enough.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: feature-0
-        text: Check who can see the remote, the permissions, the author information, the files you record, the earlier history, and the terms for using the assets.
+        text: "Please check these one by one: who can see the remote, the permissions, the author information, the files you record, the earlier history, and the terms for using the assets."
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: feature-1
-        text: If I write them in .gitignore, will the old secrets all disappear, too?
+        text: If I write them in that .gitignore thing, do the old secrets all disappear, too?
         waitFor: advance
     - Pura.say:
         styles:
@@ -136,7 +136,7 @@ scenes:
           - span:
               text: files that aren't tracked yet
               style: keyword
-          - " (files Git doesn't record yet) out of the list to record. It "
+          - " (files Git does not record yet) out of the list to record. Please note that it "
           - span:
               text: doesn't erase
               style: keyword
@@ -150,19 +150,19 @@ scenes:
         styles:
           - moko
         anchor: safety-exposure
-        text: What if I've published a real secret?
+        text: What do I do if I've published a real secret?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: safety-exposure-answer
-        text: "First make it useless: cancel it and get a new one. Then tell the people involved, and ask for help with the history. Restoring an old version alone doesn't fix a leak."
+        text: "First, please make it useless: cancel it and get a new one. Then tell the people involved, and ask for help with the history. Restoring an old version alone does not fix a leak."
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: Let's not use real secrets. We'll see the difference with dummy files. My only real secret is where I hide my snacks, though.
+        text: No real secrets here. I'll use dummy files to see the difference.
         waitFor: advance
     - goto: practice
   practice:
@@ -199,32 +199,32 @@ scenes:
         anchor: prepare
         point:
           block: key
-        text: What gets published along with the code for the G key? Use 15-safety from the ZIP. We practice only with dummy text, one file tracked and one untracked.
+        text: What gets published along with the code for the G key? Please use 15-safety from the ZIP. We practice only with dummy text, one file tracked and one untracked.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-0
-        text: Check where you'd publish, the permissions, who can see it, and the author name and email. You don't need to really send anything.
+        text: Please check where you would publish, the permissions, who can see it, and the author name and email. You do not need to really send anything.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: safety-locations
         point: tutorial.notes
-        text: In "Explanation", follow the checks before publishing. Besides the current screen, watch for things that can be read from old records.
+        text: In "Explanation", let us follow the checks before publishing. Besides the current screen, please watch for things that can be read from old records.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: terminal-dummy
-        text: From here we use external Git. In 15-safety, write the two file names, one on each line.
+        text: From here we use external Git. In 15-safety, please write the two file names, one on each line.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: practice-1
-        text: I write untracked-dummy.txt and tracked-dummy.txt in .gitignore, and see the difference with git status and git ls-files.
+        text: I wrote untracked-dummy.txt and tracked-dummy.txt in .gitignore. Then I looked with git status and git ls-files... and the two come out differently. Why?
         figure:
           asset: result_publish_safely_practice_1
           alt: The result after writing the two names in .gitignore. git status doesn't show untracked-dummy.txt. git ls-files still has tracked-dummy.txt.
@@ -235,13 +235,13 @@ scenes:
           - pura
         anchor: predict-hidden
         point: drawer.gitHistory
-        text: Can the one that's in the history be hidden later? Remember that there are places where you can read earlier versions, like "Git history".
+        text: Because one of them is already in the history. Can that one be hidden later? Please remember that there are places where you can read earlier versions, like "Git history".
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-2
-        text: With git show HEAD:tracked-dummy.txt, see that the dummy text you've already recorded is still there.
+        text: Please run git show HEAD:tracked-dummy.txt, and see that the dummy text you have already recorded is still there.
         figure:
           asset: result_publish_safely_practice_2
           alt: The output of git show HEAD:tracked-dummy.txt shows the dummy text just as it was.
@@ -251,13 +251,13 @@ scenes:
         styles:
           - moko
         anchor: practice-3
-        text: In README and NOTICE, I check the terms for using the assets and how to credit the authors. A tag can be used as a name that points to a finished version.
+        text: I looked in README and NOTICE for the terms for using the assets and how to credit the authors. And you can give a finished version a name that points to it, called a tag.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-4
-        text: Check that you have permission to publish. Disconnecting is different from taking back the authorization on the service. You can also choose not to publish.
+        text: Please check that you have permission to publish. To be clear, disconnecting is different from taking back the authorization on the service. You can also choose not to publish.
         waitFor: advance
     - goto: more
   more:
@@ -294,25 +294,25 @@ scenes:
         anchor: question
         text: |-
           You delete a secret from a published file and make a new commit. Is it safe now?
-          Think of your answer, then go on.
+          Please think of your answer, then go on.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: explanation
-        text: No. It stays in the earlier history. Cancel it and get a new one, and talk with the people involved about what to do with the history.
+        text: No. It stays in the earlier history. Please cancel it and get a new one, and talk with the people involved about what to do with the history.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: caution-0
-        text: Follow the age requirements for accounts, the rules of your school and family, and the terms for using assets. Even for things made by AI, you need to check rights and secrets.
+        text: Please follow the age requirements for accounts, the rules of your school and family, and the terms for using assets. Even for things made by AI, you need to check rights and secrets.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: caution-1
-        text: Explain the checks before publishing in your own words. You can finish learning without publishing.
+        text: I'll say in my own words what to look at before publishing. You can finish learning even if you don't publish.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
@@ -320,8 +320,8 @@ scenes:
           - moko
         anchor: takeaway
         text: |-
-          What to check at the end: decide whether to publish, with reasons. Really publishing is optional.
-          I'll record the parts I couldn't do as not done.
+          Final check! I decided whether to publish, with reasons. Really publishing is optional.
+          Anything I couldn't do, I write down as not done.
         waitFor: advance
 bubbleStyles:
   pura:

@@ -55,19 +55,19 @@ scenes:
       styles:
       - moko
       anchor: want
-      text: プラの作品をモコも直したい。SB3をメールで送れば履歴も共有できるのかな？
+      text: "プラの作品、ぼくも直したい。SB3をメールで送ってもらえば、履歴もついてくる？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: clarify
-      text: "SB3だけではGitの履歴を一緒に渡せないね。リポジトリのコピーを作るclone（クローン）を使おう。"
+      text: "残念ながら、SB3だけではGitの履歴を一緒に渡せません。リポジトリのコピーを作るclone（クローン）を使いましょう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: answer
-      text: "クローンなら、モコも同じ履歴を調べられるの？"
+      text: "クローンなら、ぼくも同じ履歴を調べられるの？"
       waitFor: advance
   - goto: feature
   feature:
@@ -102,18 +102,18 @@ scenes:
       styles:
       - pura
       anchor: capability
-      text: "そう。履歴を含む別のローカルリポジトリを作る操作だよ。"
+      text: "はい。履歴を含む、別のローカルリポジトリを作る操作です。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: feature-0
       text:
-        - "仲間と記録をやりとりするために置くリポジトリを共有リポジトリと呼ぶよ。二人が同じ共有リポジトリを"
+        - "仲間と記録をやりとりするために置くリポジトリを、共有リポジトリと呼びます。二人が同じ共有リポジトリを"
         - span: {text: "クローン", style: keyword}
         - "すれば、同じBから"
         - span: {text: "別々に作業", style: keyword}
-        - "できるよ。"
+        - "できますよ。"
       figure:
         asset: figure_git_clone
         alt: "共有リポジトリの履歴AとBを、プラとモコがそれぞれcloneする。二つのコピーは独立し、片方の編集はもう片方に自動では伝わらない。"
@@ -123,49 +123,49 @@ scenes:
       styles:
       - moko
       anchor: feature-1
-      text: originって誰の名前？
+      text: "originって出てきた。誰の名前？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: feature-2
-      text: "originは取得元につける名前の慣例。リモートは手元とは別のリポジトリで、GitHubは共有先の一例だよ。"
+      text: "originは、取得元につける名前の慣例です。リモートは手元とは別のリポジトリのことで、GitHubは共有先の一例ですよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: clone-rights
-      text: "読める共有先なら、必ず変更も送れる？"
+      text: "読めるってことは、変更も送っていいんだよね？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: clone-rights-answer
-      text: "読む権限と書く権限は別だよ。取得できても、送信が許可されているとは限らないんだ。"
+      text: "そうとは限りません。読む権限と書く権限は別です。取得できても、送信が許可されているとは限らないんですよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: how
-      text: "まずはアカウントなしで、二つのコピーが独立しているか見てみたい！コピーのぼくが代わりに宿題をやってくれたらいいのに……独立してるから無理か。"
+      text: "まずはアカウントなしで、二つのコピーが独立してるか見たい！ コピーのぼくが宿題をやってくれたらいいのに……独立してるから無理か。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: simulator-0
-      text: "友達と共有するとき、二人の手元とは別に、履歴を受け渡す場所を用意するよ。それがリモートリポジトリだ。GitHub などに置けるよ。"
+      text: "友達と共有するときは、二人の手元とは別に、履歴を受け渡す場所を用意します。それがリモートリポジトリです。GitHub などに置けますよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: simulator-1
-      text: "一人で練習するときは、友達のパソコンや共有先をどうやって用意するの？"
+      text: "一人で練習するときは？ 友達のパソコンとか共有先とか、用意するのめんどくさいよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: simulator-2
-      text: "「練習 ↗」を開いてみて。シミュレーターは、一つのブラウザーの中に、共有先とプラとモコの手元をまとめて再現するんだ。「解説」の「練習」で、複製の動きを見てみよう。"
+      text: "「練習 ↗」を開いてください。シミュレーターが、一つのブラウザーの中に、共有先とプラとモコの手元をまとめて再現します。「解説」の「練習」で、複製の動きを見ましょう。"
       figure:
         asset: sim_remote
         alt: "実習では各自の手元と本物の共有先の間で履歴を受け渡す。練習では三つとも一つのブラウザーの中にある。"
@@ -175,31 +175,31 @@ scenes:
       styles:
       - pura
       anchor: simulator-3
-      text: "共有先から複製して、新しい手元だけを星7個に変えて保存しよう。モコの B を選ぶと、星はいくつかな？"
+      text: "共有先から複製して、新しい手元だけを星7個に変えて保存してください。モコの B を選ぶと、星はいくつでしょうか？"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: simulator-4
-      text: "6個のままだ！　じゃあ、練習で送信したら、本当の友達にも届く？"
+      text: "6個のままだ！　じゃあさ、練習で送信したら、本当の友達にも届いちゃう？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: simulator-5
-      text: "届かないよ。練習で動くのは図の中だけ。実際に共有するには、本物の Git で記録し、許可された共有先に送る。友達はそこから変更を受け取るんだ。"
+      text: "届きません。練習で動くのは図の中だけです。実際に共有するには、本物の Git で記録し、許可された共有先に送ります。友達は、そこから変更を受け取るんですよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: simulator-6
-      text: "このあと使う ZIP の shared.git は、同じ端末に置いた本物の共有用リポジトリだよ。ここでの Git 操作はファイルに残るよ。"
+      text: "念のためお伝えします。このあと使う ZIP の shared.git は、同じ端末に置いた本物の共有用リポジトリです。ここでの Git 操作はファイルに残ります。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: simulator-7
-      text: "一台でも本物の Git を使えるんだね。ブラウザーで手順を試すのとは違うんだ。"
+      text: "一台だけで本物の Git が使えるんだ。ブラウザーで手順を試すのとは別ってことね。"
       waitFor: advance
   - goto: practice
   practice:
@@ -235,19 +235,19 @@ scenes:
       - pura
       anchor: prepare
       point: {block: key}
-      text: "Gキーのコードが新しい場所にも届くか見よう。練習ZIPのpura、moko、shared.gitを同じ場所に展開するよ。"
+      text: "Gキーのコードが、新しい場所にも届くか見ましょう。練習ZIPのpura、moko、shared.gitを同じ場所に展開してください。"
       waitFor: advance
   - Pura.say:
       styles: [pura]
       anchor: locations
       point: tutorial.notes
-      text: "puraとmokoは二人の作業場所。shared.gitは受け渡し用で、ここでは編集しないよ。今回は手元の端末で試せるんだ。"
+      text: "puraとmokoは、わたしたち二人の作業場所です。shared.gitは受け渡し用なので、ここでは編集しないでくださいね。今回は手元の端末だけで試せます。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-0
-      text: "外部Gitで展開先へ移動し、git clone shared.git practice-clone で新しいコピーを作る。"
+      text: "外部Gitで展開先へ移動し、git clone shared.git practice-clone で新しいコピーを作ってください。"
       figure:
         asset: result_clone_practice_0
         alt: "git clone shared.git practice-clone の出力と、フォルダの一覧。practice-clone が増えている。"
@@ -256,13 +256,13 @@ scenes:
   - Pura.say:
       styles: [pura]
       anchor: enter-copy
-      text: "新しくできた practice-clone の中に移ろう。git log の一覧を閉じられないときは q キーを押してね。"
+      text: "新しくできた practice-clone の中に移りましょう。ちなみに、git log の一覧を閉じられないときは q キーを押してください。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: practice-1
-      text: "practice-cloneで git log と git remote -v を実行し、取得した履歴Bと共有先を確認。"
+      text: "practice-cloneで git log と git remote -v を実行したよ。履歴のBと共有先、どっちも出てる。ちゃんと取れてるね。"
       figure:
         asset: result_clone_practice_1
         alt: "git log には B と A があり、git remote -v には origin と shared.git が出ている。"
@@ -272,25 +272,25 @@ scenes:
       styles:
       - pura
       anchor: practice-2
-      text: "pura、moko、practice-cloneの三つのコピーがB（6個・60）を持つことを確かめよう。"
+      text: "pura、moko、practice-cloneの三つのコピーが、どれもB（6個・60）を持つことを確かめましょう。"
       waitFor: advance
   - Moko.say:
       styles: [moko]
       anchor: predict-clone
       point: {block: call, input: count}
-      text: "左の数はどこでも6だね。練習で片方だけ7に変えたら、もう一方はいくつだろう？"
+      text: "左の数はどこでも6だ。練習で片方だけ7にしたら、もう一方はいくつになるかな？"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: practice-3
-      text: "一方のコピーで編集しても、他のコピーが自動で変わらないことを確かめる。"
+      text: "一方のコピーを編集。ほかのコピーは……勝手に変わってない。ほんとに独立してる！"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-4
-      text: "利用許可のあるGitHub練習先がある場合は「Git のリモートリポジトリを開く…」も試せるよ。"
+      text: "利用許可のあるGitHub練習先がある場合は、「Git のリモートリポジトリを開く…」も試せますよ。"
       waitFor: advance
   - goto: more
   more:
@@ -325,36 +325,36 @@ scenes:
       styles:
       - pura
       anchor: question
-      text: 'GitHubからSB3をダウンロードすることとcloneすることは同じ？
-
-        答えを考えてから次へ進もう。'
+      text: |-
+        GitHubからSB3をダウンロードすることと、cloneすることは同じでしょうか？
+        答えを考えてから、次へ進んでくださいね。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: explanation
-      text: "違う。cloneはGit履歴とブランチも取得し、別のローカルリポジトリで作業できる。"
+      text: "違います。cloneはGitの履歴とブランチも取得するので、別のローカルリポジトリで作業できます。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: caution-0
-      text: 勝手に他人の公開設定や書込権限を変更しない。アカウントは年齢条件・学校や家庭のルールを守る。
+      text: "他人の公開設定や書込権限を、勝手に変更しないでください。アカウントについては、年齢条件と、学校や家庭のルールを守りましょう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: caution-1
-      text: "プラとモコのコピーがそれぞれ独立していることを説明しよう。"
+      text: "プラのコピーとぼくのコピーは別々。ぼくが自分のをいじっても、プラのは変わらない。うん、説明できた！"
       waitFor: advance
   - Moko.setSkin: MokoCelebrate
   - Moko.say:
       styles:
       - moko
       anchor: takeaway
-      text: '終了時に確かめること：プラ・モコの別々のコピーがBを持つ。
-
-        操作できなかった部分は未実施として記録するね。'
+      text: |-
+        終わる前にチェック！ プラとモコの別々のコピーが、どっちもBを持ってる。
+        操作できなかったところは、未実施って記録しとくね。
       waitFor: advance
 bubbleStyles:
   pura:

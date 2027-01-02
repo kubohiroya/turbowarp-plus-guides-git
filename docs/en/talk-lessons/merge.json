@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "I want both improvements in one project: the gap between the stars, and the notes on the backdrop. It's like wanting both the cake and the pudding.",
+          "text": "I want both improvements in one project: the gap between the stars, and the notes on the backdrop. It's like wanting the cake and the pudding!",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "Let's bring the changes of the two branches from Unit 8 into one. This is called a merge.",
+          "text": "Then let us have both. We bring the changes of the two branches from Unit 8 into one. This is called a merge.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "So I can keep both, instead of overwriting one of the projects?",
+          "text": "So one doesn't overwrite the other? They both survive?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,7 +80,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "Yes. First, decide that main takes in the changes. Then merge the changes of experiment into it.",
+          "text": "Yes. First, let us decide that main takes in the changes. Then we merge the changes of experiment into it.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -95,7 +95,7 @@
         {
           "id": "feature-0",
           "actor": "pura",
-          "text": "B, where both branches start, is called the common ancestor. Git looks at what changed on each branch since B.",
+          "text": "B, where both branches start, is called the common ancestor. Git looks at what changed on each branch since B. It compares three versions, so this is called a three-way merge, and... excuse me, let us move on.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -125,7 +125,7 @@
         {
           "id": "feature-2",
           "actor": "pura",
-          "text": "If main is still at B, it's enough to move the main marker ahead to D. This is a fast-forward.",
+          "text": "No. If main is still at B, it is enough to move the main marker ahead to D. This is a fast-forward.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -140,7 +140,7 @@
         {
           "id": "merge-diverged",
           "actor": "moko",
-          "text": "What if main has moved to E, too?",
+          "text": "Fast-forward, nice. Like skipping through a video. What if main has moved to E, too?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -155,7 +155,7 @@
         {
           "id": "merge-two-parents",
           "actor": "pura",
-          "text": "If the changes work together, Git can make a new merge commit M with E and D as its parents. Always check that both changes are in it.",
+          "text": "If the changes work together, Git can make a new merge commit M with E and D as its parents. Please always check that both changes are in it.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -170,7 +170,7 @@
         {
           "id": "merge-squash",
           "actor": "moko",
-          "text": "Is there another way, too?",
+          "text": "Any other way to do it?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -185,7 +185,7 @@
         {
           "id": "merge-squash-answer",
           "actor": "pura",
-          "text": "A squash puts the changes together into one new commit. We'll look at the difference in Unit 14.",
+          "text": "There is a squash, which puts the changes together into one new commit. We will look at the difference in Unit 14.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -200,7 +200,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "I think I can tell a fast-forward from a merge of two branches by looking at the history!",
+          "text": "Fast-forward, or a merge of two branches? I bet I can tell from the shape of the history!",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -221,7 +221,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "The gap used in the code for the G key, and the notes written in another file. Let's put the two together. We'll try two ways, both in the practice ZIP.",
+          "text": "The gap used in the code for the G key, and the notes written in another file: let us put the two together. We will try two ways, both in the practice ZIP.",
           "point": {
             "block": "key"
           },
@@ -253,7 +253,7 @@
         {
           "id": "terminal",
           "actor": "pura",
-          "text": "From here, we use external Git. The screen where you type commands is called a terminal. If it's your first time, open the practice folder with your teacher.",
+          "text": "From here, we use external Git. The screen where you type commands is called a terminal. If it is your first time, please open the practice folder with your teacher.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -268,7 +268,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "First, run git log --graph --all --oneline in 09-fast-forward. It shows a commit graph, which uses lines to show how the versions connect. Check that main is at B and experiment is at D.",
+          "text": "First, please run git log --graph --all --oneline in 09-fast-forward. It shows a commit graph, which uses lines to show how the versions connect. Check that main is at B and experiment is at D.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -283,7 +283,7 @@
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "On main, run git merge --ff-only experiment. Check that main and experiment point to the same D.",
+          "text": "On main, I run git merge --ff-only experiment. Ooh, main and experiment point to the same D!",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -298,7 +298,7 @@
         {
           "id": "other-folder",
           "actor": "pura",
-          "text": "Next, look at the same graph in another folder, 09-merge. main has moved from B to E, too, so this time it can't just move ahead to D.",
+          "text": "Next, please look at the same graph in another folder, 09-merge. main has moved from B to E, too, so this time it cannot just move ahead to D.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -313,7 +313,7 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "On main in 09-merge, run git merge experiment. In the history, check the two parents of the new merge commit M.",
+          "text": "On main in 09-merge, let us run git merge experiment. In the history, please check the two parents of the new merge commit M.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -328,7 +328,7 @@
         {
           "id": "merge-check",
           "actor": "pura",
-          "text": "Follow the lines from M in the graph. When you've reached both D and E, check what's in the project.",
+          "text": "Please follow the lines from M in the graph. When you have reached both D and E, let us check what is in the project.",
           "point": "tutorial.notes",
           "placement": {
             "pura": {
@@ -344,7 +344,7 @@
         {
           "id": "practice-3",
           "actor": "moko",
-          "text": "Let's check that both are there: the project with 6 stars and a gap of 50, and the new notes file, background-note.txt.",
+          "text": "The project with 6 stars and a gap of 50 is there. And the new notes file, background-note.txt... is there, too! We kept both.",
           "point": {
             "block": "call",
             "input": "gap"
@@ -363,7 +363,7 @@
         {
           "id": "practice-4",
           "actor": "pura",
-          "text": "You'll learn how to propose changes on GitHub and have them taken in, in Units 13 and 14. Practice local merges with external Git.",
+          "text": "You will learn how to propose changes on GitHub and have them taken in, in Units 13 and 14. Please practice local merges with external Git.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -384,7 +384,7 @@
         {
           "id": "question",
           "actor": "pura",
-          "text": "If you merge in the opposite direction, which branch moves ahead?\nThink of your answer, then go on.",
+          "text": "If you merge in the opposite direction, which branch moves ahead?\nPlease think of your answer, then go on.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -399,7 +399,7 @@
         {
           "id": "explanation",
           "actor": "pura",
-          "text": "The current branch, the one that takes in the changes, moves ahead. The branch the changes come from doesn't always end up at the same version.",
+          "text": "The current branch, the one that takes in the changes, moves ahead. The branch the changes come from does not always end up at the same version.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -414,7 +414,7 @@
         {
           "id": "caution-0",
           "actor": "pura",
-          "text": "Even if Git can combine two changes by itself, the result might not work the way you meant.",
+          "text": "One more important thing. Even if Git can combine two changes by itself, the result might not work the way you meant.",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -429,7 +429,7 @@
         {
           "id": "caution-1",
           "actor": "moko",
-          "text": "Learn to tell apart the commit graphs of a fast-forward, a merge with two parents, and a squash.",
+          "text": "A fast-forward, a merge with two parents, a squash. Can I tell which is which from the commit graph?",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -444,7 +444,7 @@
         {
           "id": "takeaway",
           "actor": "moko",
-          "text": "What to check at the end: main points to D or to the merge M.\nI'll record the parts I couldn't do as not done.",
+          "text": "Final check! main points to D or to the merge M.\nAnything I couldn't do, I write down as not done.",
           "placement": {
             "pura": {
               "target": "code.workspace",

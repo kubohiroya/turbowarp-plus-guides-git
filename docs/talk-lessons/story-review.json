@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "差分を見たよ。「このまま持って帰ろう。」って、いいね！",
+          "text": "プラの差分、見たよ。「このまま持って帰ろう。」って、いいね！",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "ありがとう。新しいほうを上演してくれた？",
+          "text": "ありがとうございます。ちなみに、新しいほうを上演してみてくれましたか？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "あれ、箱のふたが開いちゃってるよ！",
+          "text": "今やってる。……あれ、箱のふたが開いちゃってるよ！",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,7 +80,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "PRをレビューするときは、提案した側の版を開いて、動きと文章を一緒に確かめよう。",
+          "text": "動かして見てくれたおかげですね。PRをレビューするときは、提案した側の版を開いて、動きと文章を一緒に確かめましょう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -95,7 +95,7 @@
         {
           "id": "feature-0",
           "actor": "moko",
-          "text": "「浜辺で、持ち帰ると言う直前に箱が開きます」なら分かる？",
+          "text": "「浜辺で、持ち帰ると言う直前に箱が開きます」。これで伝わる？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -110,7 +110,7 @@
         {
           "id": "feature-1",
           "actor": "pura",
-          "text": "うん。期待した姿も教えてくれると、どの絵に直せばよいか分かるよ。",
+          "text": "はい、よく分かります。期待した姿も教えてもらえると、どの絵に直せばよいか分かって助かります。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -125,7 +125,7 @@
         {
           "id": "look-closely",
           "actor": "pura",
-          "text": "「持って帰ろう」と聞こえても、絵で箱が開いていたらどうかな。確認役は、せりふの後まで見届けよう。",
+          "text": "「持って帰ろう」と聞こえても、絵で箱が開いていたらどうでしょうか。確認役は、せりふの後まで見届けてくださいね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -140,7 +140,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "「閉じた箱を持つ姿にして、最後まで見直してほしい」と添えるね。",
+          "text": "じゃあ、「閉じた箱を持つ姿にして、最後まで見直してほしい」って書き足すね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -161,7 +161,7 @@
         {
           "id": "diagram-pause",
           "actor": "pura",
-          "text": "「解説」の動く図で、提案が相手に届くまでを追ってみよう。",
+          "text": "「解説」の動く図で、提案が相手に届くまでを追ってみましょう。",
           "point": "tutorial.notes",
           "placement": {
             "pura": {
@@ -177,7 +177,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。",
+          "text": "最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習してください。班の作品にはまだ何も送られません。",
           "point": {
             "block": "preview"
           },
@@ -205,7 +205,7 @@
         {
           "id": "preview-result",
           "actor": "pura",
-          "text": "受け取る人の手順を見て。修正を知らせてもらったら新しい版を受け取り直すよ。",
+          "text": "受け取る人の手順を見てください。修正を知らせてもらったら、新しい版を受け取り直します。",
           "point": {
             "block": "finish"
           },
@@ -223,7 +223,7 @@
         {
           "id": "ready",
           "actor": "moko",
-          "text": "ここからは班の実習だね。ending-keep を共有した。途中参加なら班の提案版と元の版を用意する。",
+          "text": "ここからは班の実習！ ending-keep は共有してあるよ。途中から来た人は、班の提案版と元の版を用意してね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -238,7 +238,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "取り込み先 main、提案元 ending-keep でPRを開こう。Issue番号、見てほしい場面、再生手順を書こう。",
+          "text": "取り込み先 main、提案元 ending-keep でPRを開いてください。Issue番号、見てほしい場面、再生手順を書きましょう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -253,7 +253,7 @@
         {
           "id": "practice-1",
           "actor": "pura",
-          "text": "確認役は Files changed と提案版の上演を比べよう。最後の衣装、最後の一言、竜宮城の場面を点検しよう。",
+          "text": "確認役は、Files changed と提案版の上演を比べてください。最後の衣装、最後の一言、竜宮城の場面を点検しましょう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -268,7 +268,7 @@
         {
           "id": "compare-result",
           "actor": "moko",
-          "text": "最後のせりふは合っているよ。箱が開いたままだから、閉じた衣装に変えて、って伝えられるね。",
+          "text": "最後のせりふは合ってる。でも箱が開いたままだ。「閉じた衣装に変えて」って書けば伝わるね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -283,7 +283,7 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "作者は指摘への対応を同じブランチに送り、確認役は新しいコミットで再上演しよう。第23単元用に統合前のIDを控えよう。",
+          "text": "作者は指摘への対応を同じブランチに送り、確認役は新しいコミットで再上演してください。第23単元用に、統合前のIDを控えておきましょう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -298,7 +298,7 @@
         {
           "id": "check",
           "actor": "moko",
-          "text": "記録に残すことを確かめるね。提案、上演に基づく意見、修正、再確認の記録がそろった。",
+          "text": "記録する前に確認ね。提案、上演して思ったこと、修正、再確認。ぜんぶ記録がそろった！",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -318,8 +318,8 @@
       "steps": [
         {
           "id": "question",
-          "actor": "pura",
-          "text": "「よかった！」に何を加えると、次の編集に役立つ？　自分の答えを考えてから進もう。",
+          "actor": "moko",
+          "text": "「よかった！」に何を加えると、次の編集に役立つ？　みんなも、自分の答えを考えてから進んでね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -333,8 +333,8 @@
         },
         {
           "id": "explanation",
-          "actor": "moko",
-          "text": "「浜辺で煙は出なかった。最後の言葉は読めたけれど、その前の迷う一言が短かった」と、見た場所と改善案を伝える。",
+          "actor": "pura",
+          "text": "「浜辺で煙は出なかった。最後の言葉は読めたけれど、その前の迷う一言が短かった」のように、見た場所と改善案を伝えましょう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -349,7 +349,7 @@
         {
           "id": "recovery",
           "actor": "pura",
-          "text": "差分が空なら比較方向と送信済みコミットを確認しよう。相手の作業中のコピーを直接上書きしない。",
+          "text": "差分が空なら、比較方向と送信済みコミットを確認してください。相手の作業中のコピーを、直接上書きしないでくださいね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -364,7 +364,7 @@
         {
           "id": "reflection",
           "actor": "moko",
-          "text": "実際にできた操作と、見本で考えたことは分けて書くね。",
+          "text": "ほんとにできた操作と、見本で考えただけのことは、分けて書いとくね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -379,7 +379,7 @@
         {
           "id": "caution",
           "actor": "pura",
-          "text": "修正は提案と同じブランチに追加するよ。提案した版のIDが更新されたら、もう一度受け取って確かめよう。",
+          "text": "修正は、提案と同じブランチに追加します。提案した版のIDが更新されたら、もう一度受け取って確かめてください。",
           "placement": {
             "pura": {
               "target": "code.workspace",

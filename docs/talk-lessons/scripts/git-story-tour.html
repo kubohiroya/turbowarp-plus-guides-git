@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>台本：Git：みんなで紙芝居を作ろう！</title><style>:root{color-scheme:light dark;--page:#f3f5fa;--ink:#263044;--card:#fff;--line:#d8dce7;--link:#584087;--soft:#eee8ff;--muted:#6b7389;--quote:#f7f5fc;--hit:#fff3c4}@media (prefers-color-scheme:dark){:root{--page:#172037;--ink:#edf2ff;--card:#222e47;--line:#435371;--link:#cabaff;--soft:#3e386b;--muted:#a3adc6;--quote:#2a3552;--hit:#5b4b12}}body{font:16px/1.8 system-ui,sans-serif;background:var(--page);color:var(--ink);margin:0}main{max-width:1760px;margin:auto;padding:24px}article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:18px 0}h1{font-size:26px}h2{font-size:20px}a{color:var(--link)}a:focus-visible{outline:3px solid currentColor}img{max-width:100%;height:auto}nav,a[data-project]{display:block;margin:12px 0}a[data-project]{padding:8px 12px;background:var(--soft);border-radius:6px}details{margin-top:12px}li{margin:6px 0}pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 0;overflow-x:auto;font:13px/1.6 ui-monospace,monospace}span.ln{display:inline-block;width:4em;padding-right:1em;text-align:right;color:var(--muted);user-select:none}div.action{position:relative}a.say{position:absolute;right:12px;font:12px system-ui,sans-serif}li:target,div.action:target{background:var(--hit,#fff3c4);outline:3px solid #f0c24b;border-radius:6px}a.term{color:inherit;text-decoration:underline dotted var(--link,#7051b5) 2px;text-underline-offset:3px}dfn{font-style:normal;font-weight:bold}</style><turbowarp-plus-header family-only data-guide-family><a href="https://kubohiroya.github.io/turbowarp-plus-packages/" style="display:block;padding:.5rem 1rem;font:600 .92rem/1.6 system-ui,sans-serif">TurboWarp Plus</a></turbowarp-plus-header><script type="module" data-guide-family src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js"></script><main><div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="../../index.html">講座トップ</a></div><nav><a href="../../glossary.html">用語索引</a> · <a href="../index.html">講座一覧</a> · <a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&autoplay=1&screen=editor&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-story-tour-4.0.sb3%3Fv%3Dbaada62558ea4b6d">作品をエディターで開く</a></nav><h1>台本：Git：みんなで紙芝居を作ろう！</h1><p>作品に入っている紙芝居の台本（<code>git-story-tour.k4.yml</code>）です。黄色の枠は、索引から選んだセリフを表示するシーンのアクションです。場面：<a href="#scene-motivation">動機</a> · <a href="#scene-feature">機能</a> · <a href="#scene-practice">使い方</a> · <a href="#scene-more">補足</a></p><pre><span class="ln" id="L1">1</span># 会話と操作の順番をここで編集します。
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>台本：Git：みんなで紙芝居を作ろう！</title><style>:root{color-scheme:light dark;--page:#f3f5fa;--ink:#263044;--card:#fff;--line:#d8dce7;--link:#584087;--soft:#eee8ff;--muted:#6b7389;--quote:#f7f5fc;--hit:#fff3c4}@media (prefers-color-scheme:dark){:root{--page:#172037;--ink:#edf2ff;--card:#222e47;--line:#435371;--link:#cabaff;--soft:#3e386b;--muted:#a3adc6;--quote:#2a3552;--hit:#5b4b12}}body{font:16px/1.8 system-ui,sans-serif;background:var(--page);color:var(--ink);margin:0}main{max-width:1760px;margin:auto;padding:24px}article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:18px 0}h1{font-size:26px}h2{font-size:20px}a{color:var(--link)}a:focus-visible{outline:3px solid currentColor}img{max-width:100%;height:auto}nav,a[data-project]{display:block;margin:12px 0}a[data-project]{padding:8px 12px;background:var(--soft);border-radius:6px}details{margin-top:12px}li{margin:6px 0}pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 0;overflow-x:auto;font:13px/1.6 ui-monospace,monospace}span.ln{display:inline-block;width:4em;padding-right:1em;text-align:right;color:var(--muted);user-select:none}div.action{position:relative}a.say{position:absolute;right:12px;font:12px system-ui,sans-serif}li:target,div.action:target{background:var(--hit,#fff3c4);outline:3px solid #f0c24b;border-radius:6px}a.term{color:inherit;text-decoration:underline dotted var(--link,#7051b5) 2px;text-underline-offset:3px}dfn{font-style:normal;font-weight:bold}</style><turbowarp-plus-header family-only data-guide-family><a href="https://kubohiroya.github.io/turbowarp-plus-packages/" style="display:block;padding:.5rem 1rem;font:600 .92rem/1.6 system-ui,sans-serif">TurboWarp Plus</a></turbowarp-plus-header><script type="module" data-guide-family src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js"></script><main><div role="navigation" aria-label="上位の目次" data-guide-up style="display:flex;flex-wrap:wrap;gap:.25rem .6rem;align-items:center;margin:0 0 1rem;font:600 .92rem/2 system-ui,sans-serif"><a href="https://kubohiroya.github.io/turbowarp-plus-packages/courses.html">全講座一覧</a><span aria-hidden="true" style="opacity:.6">›</span><a data-catalog href="../../index.html">講座トップ</a></div><nav><a href="../../glossary.html">用語索引</a> · <a href="../index.html">講座一覧</a> · <a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&autoplay=1&screen=editor&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-plus-guides-git%2Fwork%2Fgit-story-tour-4.0.sb3%3Fv%3D42996d8997b7a832">作品をエディターで開く</a></nav><h1>台本：Git：みんなで紙芝居を作ろう！</h1><p>作品に入っている紙芝居の台本（<code>git-story-tour.k4.yml</code>）です。黄色の枠は、索引から選んだセリフを表示するシーンのアクションです。場面：<a href="#scene-motivation">動機</a> · <a href="#scene-feature">機能</a> · <a href="#scene-practice">使い方</a> · <a href="#scene-more">補足</a></p><pre><span class="ln" id="L1">1</span># 会話と操作の順番をここで編集します。
 <span class="ln" id="L2">2</span>kamishibai: &quot;4.0&quot;
 <span class="ln" id="L3">3</span>stage:
 <span class="ln" id="L4">4</span>  width: 480
@@ -60,19 +60,19 @@
 <span class="ln" id="L60">60</span>      styles:
 <span class="ln" id="L61">61</span>      - moko
 <span class="ln" id="L62">62</span>      anchor: want
-<span class="ln" id="L63">63</span>      text: あれっ、太郎は「約束します」って言ったのに、浜辺で箱を開けちゃった！
+<span class="ln" id="L63">63</span>      text: &quot;あれっ、太郎、「約束します」って言ったよね？ なのに浜辺で箱を開けちゃった！&quot;
 <span class="ln" id="L64">64</span>      waitFor: advance
 </div><div class="action" id="clarify"><a class="say" href="../applied.html#git-story-tour--clarify">会話で読む</a><span class="ln" id="L65">65</span>  - Pura.say:
 <span class="ln" id="L66">66</span>      styles:
 <span class="ln" id="L67">67</span>      - pura
 <span class="ln" id="L68">68</span>      anchor: clarify
-<span class="ln" id="L69">69</span>      text: そこを変えたいんだね。まず、今の結末まで、どんな絵と音が続いたか覚えてる？
+<span class="ln" id="L69">69</span>      text: &quot;そこを変えたいんですね。まず、今の結末まで、どんな絵と音が続いたか覚えていますか？&quot;
 <span class="ln" id="L70">70</span>      waitFor: advance
 </div><div class="action" id="answer"><a class="say" href="../applied.html#git-story-tour--answer">会話で読む</a><span class="ln" id="L71">71</span>  - Moko.say:
 <span class="ln" id="L72">72</span>      styles:
 <span class="ln" id="L73">73</span>      - moko
 <span class="ln" id="L74">74</span>      anchor: answer
-<span class="ln" id="L75">75</span>      text: 海の音は覚えてる。でも、いつから聞こえたっけ？
+<span class="ln" id="L75">75</span>      text: &quot;海の音は覚えてる。でも、いつから鳴ってたっけ？ お魚のこと考えてた。&quot;
 <span class="ln" id="L76">76</span>      waitFor: advance
 </div><span class="ln" id="L77">77</span>  - goto: feature
 <span class="ln" id="L78">78</span><span id="scene-feature"></span>  feature:
@@ -106,265 +106,264 @@
 <span class="ln" id="L106">106</span>      - pura
 <span class="ln" id="L107">107</span>      anchor: capability
 <span class="ln" id="L108">108</span>      text:
-<span class="ln" id="L109">109</span>      - span:
-<span class="ln" id="L110">110</span>          text: 台本
-<span class="ln" id="L111">111</span>          style: keyword
-<span class="ln" id="L112">112</span>      - には、場面ごとに、絵を出す順番やセリフ、音の名前が書いてあるよ。
-<span class="ln" id="L113">113</span>      waitFor: advance
-<span class="ln" id="L114">114</span>      figure:
-<span class="ln" id="L115">115</span>        asset: figure_git_story_tour
-<span class="ln" id="L116">116</span>        caption: &quot;上演中に見る二つの手がかり&quot;
-<span class="ln" id="L117">117</span>        alt: &quot;竜宮城で乙姫が約束を頼み、浜辺で浦島が箱を開ける。 開始版を開く → 浜辺まで上演 → 版と結果を記録&quot;
-</div><div class="action" id="look-closely"><a class="say" href="../applied.html#git-story-tour--look-closely">会話で読む</a><span class="ln" id="L118">118</span>  - Pura.say:
-<span class="ln" id="L119">119</span>      styles: [pura]
-<span class="ln" id="L120">120</span>      anchor: look-closely
-<span class="ln" id="L121">121</span>      text: &quot;上演は作品を動かして見ること。まずは竜宮城で聞こえた約束を一言、次に浜辺で見えた絵を一つ、メモしよう。&quot;
-<span class="ln" id="L122">122</span>      waitFor: advance
-</div><div class="action" id="feature-0"><a class="say" href="../applied.html#git-story-tour--feature-0">会話で読む</a><span class="ln" id="L123">123</span>  - Moko.say:
-<span class="ln" id="L124">124</span>      styles:
-<span class="ln" id="L125">125</span>      - moko
-<span class="ln" id="L126">126</span>      anchor: feature-0
-<span class="ln" id="L127">127</span>      text: 最初の場面 welcome で銅鑼が鳴るね。最後の場面 ending に移ると、浜辺で波の音がするよ。
-<span class="ln" id="L128">128</span>      waitFor: advance
-</div><div class="action" id="feature-1"><a class="say" href="../applied.html#git-story-tour--feature-1">会話で読む</a><span class="ln" id="L129">129</span>  - Pura.say:
-<span class="ln" id="L130">130</span>      styles:
-<span class="ln" id="L131">131</span>      - pura
-<span class="ln" id="L132">132</span>      anchor: feature-1
-<span class="ln" id="L133">133</span>      text: そう。使う絵や音を素材と呼ぶよ。台本の名前と実物を一組にして探そう。
-<span class="ln" id="L134">134</span>      waitFor: advance
-</div><div class="action" id="how"><a class="say" href="../applied.html#git-story-tour--how">会話で読む</a><span class="ln" id="L135">135</span>  - Moko.say:
-<span class="ln" id="L136">136</span>      styles:
-<span class="ln" id="L137">137</span>      - moko
-<span class="ln" id="L138">138</span>      anchor: how
-<span class="ln" id="L139">139</span>      text: じゃあ、乙姫の言葉と太郎の返事をメモして、あとで比べよう。
-<span class="ln" id="L140">140</span>      waitFor: advance
-</div><div class="action" id="simulator-0"><a class="say" href="../applied.html#git-story-tour--simulator-0">会話で読む</a><span class="ln" id="L141">141</span>  - Pura.say:
-<span class="ln" id="L142">142</span>      styles:
-<span class="ln" id="L143">143</span>      - pura
-<span class="ln" id="L144">144</span>      anchor: simulator-0
-<span class="ln" id="L145">145</span>      text: &quot;班の仲間がまだ集まっていなくても、「練習 ↗」で一人で上演を見比べられるよ。開始版と見本で、太郎が箱をどうしたか見てね。「解説」の「練習」でも二つの結末を比べられるよ。&quot;
-<span class="ln" id="L146">146</span>      waitFor: advance
-</div><div class="action" id="simulator-1"><a class="say" href="../applied.html#git-story-tour--simulator-1">会話で読む</a><span class="ln" id="L147">147</span>  - Moko.say:
-<span class="ln" id="L148">148</span>      styles:
-<span class="ln" id="L149">149</span>      - moko
-<span class="ln" id="L150">150</span>      anchor: simulator-1
-<span class="ln" id="L151">151</span>      text: &quot;開始版は煙が出た！　見本では箱を閉じたままだよ。セリフだけでなく、絵にも違いがあるね。&quot;
-<span class="ln" id="L152">152</span>      figure:
-<span class="ln" id="L153">153</span>        asset: figure_git_story_tour
-<span class="ln" id="L154">154</span>        alt: &quot;開始版では竜宮城の約束のあと、太郎が浜辺で箱を開ける。&quot;
-<span class="ln" id="L155">155</span>        caption: &quot;見本では、浜辺で箱を持つ姿がどう変わるかな？&quot;
-<span class="ln" id="L156">156</span>      waitFor: advance
-</div><div class="action" id="simulator-2"><a class="say" href="../applied.html#git-story-tour--simulator-2">会話で読む</a><span class="ln" id="L157">157</span>  - Pura.say:
-<span class="ln" id="L158">158</span>      styles:
-<span class="ln" id="L159">159</span>      - pura
-<span class="ln" id="L160">160</span>      anchor: simulator-2
-<span class="ln" id="L161">161</span>      text: &quot;作る役なら、どのセリフと絵を変えたい？　確かめる役なら、約束を守れたと分かる場面を探してみよう。&quot;
-<span class="ln" id="L162">162</span>      waitFor: advance
-</div><div class="action" id="simulator-3"><a class="say" href="../applied.html#git-story-tour--simulator-3">会話で読む</a><span class="ln" id="L163">163</span>  - Moko.say:
-<span class="ln" id="L164">164</span>      styles:
-<span class="ln" id="L165">165</span>      - moko
-<span class="ln" id="L166">166</span>      anchor: simulator-3
-<span class="ln" id="L167">167</span>      text: &quot;両方の役を試したら、班の作品にもこの結末が入るの？&quot;
-<span class="ln" id="L168">168</span>      waitFor: advance
-</div><div class="action" id="simulator-4"><a class="say" href="../applied.html#git-story-tour--simulator-4">会話で読む</a><span class="ln" id="L169">169</span>  - Pura.say:
-<span class="ln" id="L170">170</span>      styles:
-<span class="ln" id="L171">171</span>      - pura
-<span class="ln" id="L172">172</span>      anchor: simulator-4
-<span class="ln" id="L173">173</span>      text: &quot;練習だけでは班の台本も絵も変わらないよ。実習では班の作品を直し、Git で記録して共有しよう。仲間に上演してもらって初めて、意図が伝わったか分かるよ。&quot;
-<span class="ln" id="L174">174</span>      waitFor: advance
-</div><div class="action" id="simulator-5"><a class="say" href="../applied.html#git-story-tour--simulator-5">会話で読む</a><span class="ln" id="L175">175</span>  - Moko.say:
-<span class="ln" id="L176">176</span>      styles:
-<span class="ln" id="L177">177</span>      - moko
-<span class="ln" id="L178">178</span>      anchor: simulator-5
-<span class="ln" id="L179">179</span>      text: &quot;まず一人で見る場所を決めて、次は班のみんなと確認するんだね。&quot;
-<span class="ln" id="L180">180</span>      waitFor: advance
-</div><span class="ln" id="L181">181</span>  - goto: practice
-<span class="ln" id="L182">182</span><span id="scene-practice"></span>  practice:
-<span class="ln" id="L183">183</span>  - stage: board
-<span class="ln" id="L184">184</span>  - Pura.show:
-<span class="ln" id="L185">185</span>      skin: PuraExplain
-<span class="ln" id="L186">186</span>      x: -85
-<span class="ln" id="L187">187</span>      y: -95
-<span class="ln" id="L188">188</span>      scale: 22
-<span class="ln" id="L189">189</span>  - Moko.show:
-<span class="ln" id="L190">190</span>      skin: MokoThink
-<span class="ln" id="L191">191</span>      x: 85
-<span class="ln" id="L192">192</span>      y: -95
-<span class="ln" id="L193">193</span>      scale: 22
-<span class="ln" id="L194">194</span>  - Heading.show:
-<span class="ln" id="L195">195</span>      skin: Heading
-<span class="ln" id="L196">196</span>      x: 0
-<span class="ln" id="L197">197</span>      y: 146
-<span class="ln" id="L198">198</span>      scale: 100
-<span class="ln" id="L199">199</span>  - Heading.setText:
-<span class="ln" id="L200">200</span>      style: heading
-<span class="ln" id="L201">201</span>      text:
-<span class="ln" id="L202">202</span>        interpolate:
-<span class="ln" id="L203">203</span>          join:
-<span class="ln" id="L204">204</span>          - variable: title
-<span class="ln" id="L205">205</span>          - join:
-<span class="ln" id="L206">206</span>            - &quot;\n3 &quot;
-<span class="ln" id="L207">207</span>            - variable: practice_title
-<div class="action" id="diagram-pause"><a class="say" href="../applied.html#git-story-tour--diagram-pause">会話で読む</a><span class="ln" id="L208">208</span>  - Pura.say:
-<span class="ln" id="L209">209</span>      styles: [pura]
-<span class="ln" id="L210">210</span>      anchor: diagram-pause
-<span class="ln" id="L211">211</span>      point: tutorial.notes
-<span class="ln" id="L212">212</span>      text: &quot;「解説」の動く図で、どの場面を記録するかを追ってみよう。&quot;
-<span class="ln" id="L213">213</span>      waitFor: advance
-</div><div class="action" id="prepare"><a class="say" href="../applied.html#git-story-tour--prepare">会話で読む</a><span class="ln" id="L214">214</span>  - Pura.say:
-<span class="ln" id="L215">215</span>      styles:
-<span class="ln" id="L216">216</span>      - pura
-<span class="ln" id="L217">217</span>      anchor: prepare
-<span class="ln" id="L218">218</span>      text: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。
-<span class="ln" id="L219">219</span>      waitFor: advance
-<span class="ln" id="L220">220</span>      point:
-<span class="ln" id="L221">221</span>        block: preview
-</div><div class="action" id="preview-result"><a class="say" href="../applied.html#git-story-tour--preview-result">会話で読む</a><span class="ln" id="L222">222</span>  - Pura.say:
-<span class="ln" id="L223">223</span>      styles: [pura]
-<span class="ln" id="L224">224</span>      anchor: preview-result
-<span class="ln" id="L225">225</span>      point: {block: finish}
-<span class="ln" id="L226">226</span>      text: &quot;最後の「版と結果を記録」を見てね。版の名前と見た絵を対にして書くと、見本と混ざらないよ。&quot;
-<span class="ln" id="L227">227</span>      waitFor: advance
-</div><div class="action" id="ready"><a class="say" href="../applied.html#git-story-tour--ready">会話で読む</a><span class="ln" id="L228">228</span>  - Moko.say:
-<span class="ln" id="L229">229</span>      styles:
-<span class="ln" id="L230">230</span>      - moko
-<span class="ln" id="L231">231</span>      anchor: ready
-<span class="ln" id="L232">232</span>      text: ここからは班の実習だね。開始版と完成見本を別々に開ける。
-<span class="ln" id="L233">233</span>      waitFor: advance
-</div><div class="action" id="practice-0"><a class="say" href="../applied.html#git-story-tour--practice-0">会話で読む</a><span class="ln" id="L234">234</span>  - Pura.say:
-<span class="ln" id="L235">235</span>      styles:
-<span class="ln" id="L236">236</span>      - pura
-<span class="ln" id="L237">237</span>      anchor: practice-0
-<span class="ln" id="L238">238</span>      text: 「玉手箱の約束」の開始版を上演し、竜宮城で乙姫が何を頼んだか書こう。
-<span class="ln" id="L239">239</span>      waitFor: advance
-</div><div class="action" id="practice-1"><a class="say" href="../applied.html#git-story-tour--practice-1">会話で読む</a><span class="ln" id="L240">240</span>  - Pura.say:
-<span class="ln" id="L241">241</span>      styles:
-<span class="ln" id="L242">242</span>      - pura
-<span class="ln" id="L243">243</span>      anchor: practice-1
-<span class="ln" id="L244">244</span>      text: 浜辺で、浦島の最後の一言と手元の絵を記録しよう。完成見本も同じ場所で止めよう。
-<span class="ln" id="L245">245</span>      waitFor: advance
-</div><div class="action" id="compare-result"><a class="say" href="../applied.html#git-story-tour--compare-result">会話で読む</a><span class="ln" id="L246">246</span>  - Moko.say:
-<span class="ln" id="L247">247</span>      styles: [moko]
-<span class="ln" id="L248">248</span>      anchor: compare-result
-<span class="ln" id="L249">249</span>      text: &quot;最後の絵だけでも話の結末が分かりそう。次はどの行で絵が決まるのかな。&quot;
-<span class="ln" id="L250">250</span>      waitFor: advance
-</div><div class="action" id="practice-2"><a class="say" href="../applied.html#git-story-tour--practice-2">会話で読む</a><span class="ln" id="L251">251</span>  - Pura.say:
-<span class="ln" id="L252">252</span>      styles:
-<span class="ln" id="L253">253</span>      - pura
-<span class="ln" id="L254">254</span>      anchor: practice-2
-<span class="ln" id="L255">255</span>      text: 二つの台本の ending を比べ、絵を決めた行とセリフを決めた行を指そう。
-<span class="ln" id="L256">256</span>      waitFor: advance
-</div><div class="action" id="check"><a class="say" href="../applied.html#git-story-tour--check">会話で読む</a><span class="ln" id="L257">257</span>  - Moko.say:
-<span class="ln" id="L258">258</span>      styles:
-<span class="ln" id="L259">259</span>      - moko
-<span class="ln" id="L260">260</span>      anchor: check
-<span class="ln" id="L261">261</span>      text: 記録に残すことを確かめるね。二つの結末の違いと、変えたい箇所を一つ説明できる。
-<span class="ln" id="L262">262</span>      waitFor: advance
-</div><span class="ln" id="L263">263</span>  - goto: more
-<span class="ln" id="L264">264</span><span id="scene-more"></span>  more:
-<span class="ln" id="L265">265</span>  - stage: board
-<span class="ln" id="L266">266</span>  - Pura.show:
-<span class="ln" id="L267">267</span>      skin: PuraExplain
-<span class="ln" id="L268">268</span>      x: -85
-<span class="ln" id="L269">269</span>      y: -95
-<span class="ln" id="L270">270</span>      scale: 22
-<span class="ln" id="L271">271</span>  - Moko.show:
-<span class="ln" id="L272">272</span>      skin: MokoThink
-<span class="ln" id="L273">273</span>      x: 85
-<span class="ln" id="L274">274</span>      y: -95
-<span class="ln" id="L275">275</span>      scale: 22
-<span class="ln" id="L276">276</span>  - Heading.show:
-<span class="ln" id="L277">277</span>      skin: Heading
-<span class="ln" id="L278">278</span>      x: 0
-<span class="ln" id="L279">279</span>      y: 146
-<span class="ln" id="L280">280</span>      scale: 100
-<span class="ln" id="L281">281</span>  - Heading.setText:
-<span class="ln" id="L282">282</span>      style: heading
-<span class="ln" id="L283">283</span>      text:
-<span class="ln" id="L284">284</span>        interpolate:
-<span class="ln" id="L285">285</span>          join:
-<span class="ln" id="L286">286</span>          - variable: title
-<span class="ln" id="L287">287</span>          - join:
-<span class="ln" id="L288">288</span>            - &quot;\n4 &quot;
-<span class="ln" id="L289">289</span>            - variable: more_title
-<div class="action" id="question"><a class="say" href="../applied.html#git-story-tour--question">会話で読む</a><span class="ln" id="L290">290</span>  - Pura.say:
-<span class="ln" id="L291">291</span>      styles:
-<span class="ln" id="L292">292</span>      - pura
-<span class="ln" id="L293">293</span>      anchor: question
-<span class="ln" id="L294">294</span>      text: 最後のセリフだけ「持って帰ろう」に変えると、どこがおかしい？　自分の答えを考えてから進もう。
-<span class="ln" id="L295">295</span>      waitFor: advance
-</div><div class="action" id="explanation"><a class="say" href="../applied.html#git-story-tour--explanation">会話で読む</a><span class="ln" id="L296">296</span>  - Moko.say:
-<span class="ln" id="L297">297</span>      styles:
-<span class="ln" id="L298">298</span>      - moko
-<span class="ln" id="L299">299</span>      anchor: explanation
-<span class="ln" id="L300">300</span>      text: 絵では箱を開けて煙が出る。最後の Urashima.show の skin も Urashima-box-1 にすると、手に持ったままになる。
-<span class="ln" id="L301">301</span>      waitFor: advance
-</div><div class="action" id="recovery"><a class="say" href="../applied.html#git-story-tour--recovery">会話で読む</a><span class="ln" id="L302">302</span>  - Pura.say:
-<span class="ln" id="L303">303</span>      styles:
-<span class="ln" id="L304">304</span>      - pura
-<span class="ln" id="L305">305</span>      anchor: recovery
-<span class="ln" id="L306">306</span>      text: 話が始まらなければ作品名を確認しよう。公式のメニュー用SB3と、実習用の開始版は別のファイルだよ。
-<span class="ln" id="L307">307</span>      waitFor: advance
-</div><div class="action" id="reflection"><a class="say" href="../applied.html#git-story-tour--reflection">会話で読む</a><span class="ln" id="L308">308</span>  - Moko.say:
-<span class="ln" id="L309">309</span>      styles:
-<span class="ln" id="L310">310</span>      - moko
-<span class="ln" id="L311">311</span>      anchor: reflection
-<span class="ln" id="L312">312</span>      text: 実際にできた操作と、見本で考えたことは分けて書くね。
-<span class="ln" id="L313">313</span>      waitFor: advance
-</div><div class="action" id="caution"><a class="say" href="../applied.html#git-story-tour--caution">会話で読む</a><span class="ln" id="L314">314</span>  - Pura.say:
-<span class="ln" id="L315">315</span>      styles:
-<span class="ln" id="L316">316</span>      - pura
-<span class="ln" id="L317">317</span>      anchor: caution
-<span class="ln" id="L318">318</span>      text: 台本が短くてセリフが見つからないときは、公式のメニュー用と改作用を取り違えていないか調べよう。
-<span class="ln" id="L319">319</span>      waitFor: advance
-</div><span class="ln" id="L320">320</span>bubbleStyles:
-<span class="ln" id="L321">321</span>  pura:
-<span class="ln" id="L322">322</span>    fillColor: &quot;#cfe2ff&quot;
-<span class="ln" id="L323">323</span>  moko:
-<span class="ln" id="L324">324</span>    fillColor: &quot;#d3f1c8&quot;
-<span class="ln" id="L325">325</span>textStyles:
-<span class="ln" id="L326">326</span>  heading:
-<span class="ln" id="L327">327</span>    background: &quot;#343c78&quot;
-<span class="ln" id="L328">328</span>    color: &quot;#ffffff&quot;
-<span class="ln" id="L329">329</span>    size: 115
-<span class="ln" id="L330">330</span>    align: center
-<span class="ln" id="L331">331</span>assets:
-<span class="ln" id="L332">332</span>  PuraExplain:
-<span class="ln" id="L333">333</span>    kind: costume
-<span class="ln" id="L334">334</span>    target: Pura
-<span class="ln" id="L335">335</span>    name: PuraExplain
-<span class="ln" id="L336">336</span>  MokoThink:
-<span class="ln" id="L337">337</span>    kind: costume
-<span class="ln" id="L338">338</span>    target: Moko
-<span class="ln" id="L339">339</span>    name: MokoThink
-<span class="ln" id="L340">340</span>  MokoCelebrate:
-<span class="ln" id="L341">341</span>    kind: costume
-<span class="ln" id="L342">342</span>    target: Moko
-<span class="ln" id="L343">343</span>    name: MokoCelebrate
-<span class="ln" id="L344">344</span>  board:
-<span class="ln" id="L345">345</span>    kind: backdrop
-<span class="ln" id="L346">346</span>    name: board
-<span class="ln" id="L347">347</span>  Heading:
-<span class="ln" id="L348">348</span>    kind: costume
-<span class="ln" id="L349">349</span>    target: Heading
-<span class="ln" id="L350">350</span>    name: Heading
-<span class="ln" id="L351">351</span>  figure_git_story_tour:
-<span class="ln" id="L352">352</span>    kind: image
-<span class="ln" id="L353">353</span>    file: figures/story-tour.svg
-<span class="ln" id="L354">354</span>    delivery: embedded
-<span class="ln" id="L355">355</span>    loading: eager
-<span class="ln" id="L356">356</span>    retention: story
-<span class="ln" id="L357">357</span>actors:
-<span class="ln" id="L358">358</span>  Pura: PuraExplain
-<span class="ln" id="L359">359</span>  Moko: MokoThink
-<span class="ln" id="L360">360</span>  Heading: Heading
-<span class="ln" id="L361">361</span>cover:
-<span class="ln" id="L362">362</span>  backdrop: board
-<span class="ln" id="L363">363</span>controls:
-<span class="ln" id="L364">364</span>  keymaps:
-<span class="ln" id="L365">365</span>    tutorial:
-<span class="ln" id="L366">366</span>      ArrowLeft: history.previousAction
-<span class="ln" id="L367">367</span>      ArrowRight: navigation.nextAction
-<span class="ln" id="L368">368</span>      ArrowUp: history.previousScene
-<span class="ln" id="L369">369</span>      ArrowDown: navigation.nextScene
+<span class="ln" id="L109">109</span>        - &quot;大丈夫、書いたものがありますよ。&quot;
+<span class="ln" id="L110">110</span>        - span: {text: &quot;台本&quot;, style: keyword}
+<span class="ln" id="L111">111</span>        - &quot;には、場面ごとに、絵を出す順番やセリフ、音の名前が書いてあります。&quot;
+<span class="ln" id="L112">112</span>      waitFor: advance
+<span class="ln" id="L113">113</span>      figure:
+<span class="ln" id="L114">114</span>        asset: figure_git_story_tour
+<span class="ln" id="L115">115</span>        caption: &quot;上演中に見る二つの手がかり&quot;
+<span class="ln" id="L116">116</span>        alt: &quot;竜宮城で乙姫が約束を頼み、浜辺で浦島が箱を開ける。 開始版を開く → 浜辺まで上演 → 版と結果を記録&quot;
+</div><div class="action" id="look-closely"><a class="say" href="../applied.html#git-story-tour--look-closely">会話で読む</a><span class="ln" id="L117">117</span>  - Pura.say:
+<span class="ln" id="L118">118</span>      styles: [pura]
+<span class="ln" id="L119">119</span>      anchor: look-closely
+<span class="ln" id="L120">120</span>      text: &quot;上演とは、作品を動かして見ることです。まずは竜宮城で聞こえた約束を一言、次に浜辺で見えた絵を一つ、メモしてください。&quot;
+<span class="ln" id="L121">121</span>      waitFor: advance
+</div><div class="action" id="feature-0"><a class="say" href="../applied.html#git-story-tour--feature-0">会話で読む</a><span class="ln" id="L122">122</span>  - Moko.say:
+<span class="ln" id="L123">123</span>      styles:
+<span class="ln" id="L124">124</span>      - moko
+<span class="ln" id="L125">125</span>      anchor: feature-0
+<span class="ln" id="L126">126</span>      text: &quot;最初の場面 welcome で、銅鑼がゴーン。最後の場面 ending に移ると、浜辺で波の音がするよ。&quot;
+<span class="ln" id="L127">127</span>      waitFor: advance
+</div><div class="action" id="feature-1"><a class="say" href="../applied.html#git-story-tour--feature-1">会話で読む</a><span class="ln" id="L128">128</span>  - Pura.say:
+<span class="ln" id="L129">129</span>      styles:
+<span class="ln" id="L130">130</span>      - pura
+<span class="ln" id="L131">131</span>      anchor: feature-1
+<span class="ln" id="L132">132</span>      text: &quot;よく聞けました。使う絵や音を素材と呼びます。台本の名前と実物を一組にして探しましょう。&quot;
+<span class="ln" id="L133">133</span>      waitFor: advance
+</div><div class="action" id="how"><a class="say" href="../applied.html#git-story-tour--how">会話で読む</a><span class="ln" id="L134">134</span>  - Moko.say:
+<span class="ln" id="L135">135</span>      styles:
+<span class="ln" id="L136">136</span>      - moko
+<span class="ln" id="L137">137</span>      anchor: how
+<span class="ln" id="L138">138</span>      text: &quot;乙姫の言葉と太郎の返事も、メモしとくね。あとで比べるやつ。&quot;
+<span class="ln" id="L139">139</span>      waitFor: advance
+</div><div class="action" id="simulator-0"><a class="say" href="../applied.html#git-story-tour--simulator-0">会話で読む</a><span class="ln" id="L140">140</span>  - Pura.say:
+<span class="ln" id="L141">141</span>      styles:
+<span class="ln" id="L142">142</span>      - pura
+<span class="ln" id="L143">143</span>      anchor: simulator-0
+<span class="ln" id="L144">144</span>      text: &quot;班の仲間が集まる前でも、「練習 ↗」で一人で上演を見比べられます。開始版と見本で、太郎が箱をどうしたか見てください。「解説」の「練習」でも二つの結末を比べられますよ。&quot;
+<span class="ln" id="L145">145</span>      waitFor: advance
+</div><div class="action" id="simulator-1"><a class="say" href="../applied.html#git-story-tour--simulator-1">会話で読む</a><span class="ln" id="L146">146</span>  - Moko.say:
+<span class="ln" id="L147">147</span>      styles:
+<span class="ln" id="L148">148</span>      - moko
+<span class="ln" id="L149">149</span>      anchor: simulator-1
+<span class="ln" id="L150">150</span>      text: &quot;開始版は煙が出た！　見本だと、箱は閉じたまま。セリフだけじゃなくて、絵も違うんだ。&quot;
+<span class="ln" id="L151">151</span>      figure:
+<span class="ln" id="L152">152</span>        asset: figure_git_story_tour
+<span class="ln" id="L153">153</span>        alt: &quot;開始版では竜宮城の約束のあと、太郎が浜辺で箱を開ける。&quot;
+<span class="ln" id="L154">154</span>        caption: &quot;見本では、浜辺で箱を持つ姿がどう変わるかな？&quot;
+<span class="ln" id="L155">155</span>      waitFor: advance
+</div><div class="action" id="simulator-2"><a class="say" href="../applied.html#git-story-tour--simulator-2">会話で読む</a><span class="ln" id="L156">156</span>  - Pura.say:
+<span class="ln" id="L157">157</span>      styles:
+<span class="ln" id="L158">158</span>      - pura
+<span class="ln" id="L159">159</span>      anchor: simulator-2
+<span class="ln" id="L160">160</span>      text: &quot;作る役なら、どのセリフと絵を変えたいですか？　確かめる役なら、約束を守れたと分かる場面を探してみてください。&quot;
+<span class="ln" id="L161">161</span>      waitFor: advance
+</div><div class="action" id="simulator-3"><a class="say" href="../applied.html#git-story-tour--simulator-3">会話で読む</a><span class="ln" id="L162">162</span>  - Moko.say:
+<span class="ln" id="L163">163</span>      styles:
+<span class="ln" id="L164">164</span>      - moko
+<span class="ln" id="L165">165</span>      anchor: simulator-3
+<span class="ln" id="L166">166</span>      text: &quot;両方の役をやったら、班の作品もこの結末になってたりする？ だったら楽なんだけど。&quot;
+<span class="ln" id="L167">167</span>      waitFor: advance
+</div><div class="action" id="simulator-4"><a class="say" href="../applied.html#git-story-tour--simulator-4">会話で読む</a><span class="ln" id="L168">168</span>  - Pura.say:
+<span class="ln" id="L169">169</span>      styles:
+<span class="ln" id="L170">170</span>      - pura
+<span class="ln" id="L171">171</span>      anchor: simulator-4
+<span class="ln" id="L172">172</span>      text: &quot;練習だけでは、班の台本も絵も変わりません。実習では班の作品を直し、Git で記録して共有しましょう。仲間に上演してもらって初めて、意図が伝わったか分かるんです。&quot;
+<span class="ln" id="L173">173</span>      waitFor: advance
+</div><div class="action" id="simulator-5"><a class="say" href="../applied.html#git-story-tour--simulator-5">会話で読む</a><span class="ln" id="L174">174</span>  - Moko.say:
+<span class="ln" id="L175">175</span>      styles:
+<span class="ln" id="L176">176</span>      - moko
+<span class="ln" id="L177">177</span>      anchor: simulator-5
+<span class="ln" id="L178">178</span>      text: &quot;やっぱりか。じゃあ、まず一人で見る場所を決めて、それから班のみんなと確認するね。&quot;
+<span class="ln" id="L179">179</span>      waitFor: advance
+</div><span class="ln" id="L180">180</span>  - goto: practice
+<span class="ln" id="L181">181</span><span id="scene-practice"></span>  practice:
+<span class="ln" id="L182">182</span>  - stage: board
+<span class="ln" id="L183">183</span>  - Pura.show:
+<span class="ln" id="L184">184</span>      skin: PuraExplain
+<span class="ln" id="L185">185</span>      x: -85
+<span class="ln" id="L186">186</span>      y: -95
+<span class="ln" id="L187">187</span>      scale: 22
+<span class="ln" id="L188">188</span>  - Moko.show:
+<span class="ln" id="L189">189</span>      skin: MokoThink
+<span class="ln" id="L190">190</span>      x: 85
+<span class="ln" id="L191">191</span>      y: -95
+<span class="ln" id="L192">192</span>      scale: 22
+<span class="ln" id="L193">193</span>  - Heading.show:
+<span class="ln" id="L194">194</span>      skin: Heading
+<span class="ln" id="L195">195</span>      x: 0
+<span class="ln" id="L196">196</span>      y: 146
+<span class="ln" id="L197">197</span>      scale: 100
+<span class="ln" id="L198">198</span>  - Heading.setText:
+<span class="ln" id="L199">199</span>      style: heading
+<span class="ln" id="L200">200</span>      text:
+<span class="ln" id="L201">201</span>        interpolate:
+<span class="ln" id="L202">202</span>          join:
+<span class="ln" id="L203">203</span>          - variable: title
+<span class="ln" id="L204">204</span>          - join:
+<span class="ln" id="L205">205</span>            - &quot;\n3 &quot;
+<span class="ln" id="L206">206</span>            - variable: practice_title
+<div class="action" id="diagram-pause"><a class="say" href="../applied.html#git-story-tour--diagram-pause">会話で読む</a><span class="ln" id="L207">207</span>  - Pura.say:
+<span class="ln" id="L208">208</span>      styles: [pura]
+<span class="ln" id="L209">209</span>      anchor: diagram-pause
+<span class="ln" id="L210">210</span>      point: tutorial.notes
+<span class="ln" id="L211">211</span>      text: &quot;「解説」の動く図で、どの場面を記録するかを追ってみましょう。&quot;
+<span class="ln" id="L212">212</span>      waitFor: advance
+</div><div class="action" id="prepare"><a class="say" href="../applied.html#git-story-tour--prepare">会話で読む</a><span class="ln" id="L213">213</span>  - Pura.say:
+<span class="ln" id="L214">214</span>      styles:
+<span class="ln" id="L215">215</span>      - pura
+<span class="ln" id="L216">216</span>      anchor: prepare
+<span class="ln" id="L217">217</span>      text: &quot;最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習してください。班の作品にはまだ何も送られません。&quot;
+<span class="ln" id="L218">218</span>      waitFor: advance
+<span class="ln" id="L219">219</span>      point:
+<span class="ln" id="L220">220</span>        block: preview
+</div><div class="action" id="preview-result"><a class="say" href="../applied.html#git-story-tour--preview-result">会話で読む</a><span class="ln" id="L221">221</span>  - Pura.say:
+<span class="ln" id="L222">222</span>      styles: [pura]
+<span class="ln" id="L223">223</span>      anchor: preview-result
+<span class="ln" id="L224">224</span>      point: {block: finish}
+<span class="ln" id="L225">225</span>      text: &quot;最後の「版と結果を記録」を見てください。版の名前と見た絵を対にして書くと、見本と混ざりませんよ。&quot;
+<span class="ln" id="L226">226</span>      waitFor: advance
+</div><div class="action" id="ready"><a class="say" href="../applied.html#git-story-tour--ready">会話で読む</a><span class="ln" id="L227">227</span>  - Moko.say:
+<span class="ln" id="L228">228</span>      styles:
+<span class="ln" id="L229">229</span>      - moko
+<span class="ln" id="L230">230</span>      anchor: ready
+<span class="ln" id="L231">231</span>      text: &quot;ここからは班の実習！ 開始版と完成見本、別々に開けるようにしたよ。&quot;
+<span class="ln" id="L232">232</span>      waitFor: advance
+</div><div class="action" id="practice-0"><a class="say" href="../applied.html#git-story-tour--practice-0">会話で読む</a><span class="ln" id="L233">233</span>  - Pura.say:
+<span class="ln" id="L234">234</span>      styles:
+<span class="ln" id="L235">235</span>      - pura
+<span class="ln" id="L236">236</span>      anchor: practice-0
+<span class="ln" id="L237">237</span>      text: &quot;「玉手箱の約束」の開始版を上演し、竜宮城で乙姫が何を頼んだか書いてください。&quot;
+<span class="ln" id="L238">238</span>      waitFor: advance
+</div><div class="action" id="practice-1"><a class="say" href="../applied.html#git-story-tour--practice-1">会話で読む</a><span class="ln" id="L239">239</span>  - Pura.say:
+<span class="ln" id="L240">240</span>      styles:
+<span class="ln" id="L241">241</span>      - pura
+<span class="ln" id="L242">242</span>      anchor: practice-1
+<span class="ln" id="L243">243</span>      text: &quot;浜辺で、浦島の最後の一言と手元の絵を記録してください。完成見本も、同じ場所で止めましょう。&quot;
+<span class="ln" id="L244">244</span>      waitFor: advance
+</div><div class="action" id="compare-result"><a class="say" href="../applied.html#git-story-tour--compare-result">会話で読む</a><span class="ln" id="L245">245</span>  - Moko.say:
+<span class="ln" id="L246">246</span>      styles: [moko]
+<span class="ln" id="L247">247</span>      anchor: compare-result
+<span class="ln" id="L248">248</span>      text: &quot;最後の絵だけで、結末がだいたい分かっちゃうね。この絵って、台本のどの行で決まるの？&quot;
+<span class="ln" id="L249">249</span>      waitFor: advance
+</div><div class="action" id="practice-2"><a class="say" href="../applied.html#git-story-tour--practice-2">会話で読む</a><span class="ln" id="L250">250</span>  - Pura.say:
+<span class="ln" id="L251">251</span>      styles:
+<span class="ln" id="L252">252</span>      - pura
+<span class="ln" id="L253">253</span>      anchor: practice-2
+<span class="ln" id="L254">254</span>      text: &quot;二つの台本の ending を比べ、絵を決めた行とセリフを決めた行を指してみましょう。&quot;
+<span class="ln" id="L255">255</span>      waitFor: advance
+</div><div class="action" id="check"><a class="say" href="../applied.html#git-story-tour--check">会話で読む</a><span class="ln" id="L256">256</span>  - Moko.say:
+<span class="ln" id="L257">257</span>      styles:
+<span class="ln" id="L258">258</span>      - moko
+<span class="ln" id="L259">259</span>      anchor: check
+<span class="ln" id="L260">260</span>      text: &quot;記録する前に確認ね。二つの結末がどう違うかと、変えたい箇所を一つ、ちゃんと言えるよ。&quot;
+<span class="ln" id="L261">261</span>      waitFor: advance
+</div><span class="ln" id="L262">262</span>  - goto: more
+<span class="ln" id="L263">263</span><span id="scene-more"></span>  more:
+<span class="ln" id="L264">264</span>  - stage: board
+<span class="ln" id="L265">265</span>  - Pura.show:
+<span class="ln" id="L266">266</span>      skin: PuraExplain
+<span class="ln" id="L267">267</span>      x: -85
+<span class="ln" id="L268">268</span>      y: -95
+<span class="ln" id="L269">269</span>      scale: 22
+<span class="ln" id="L270">270</span>  - Moko.show:
+<span class="ln" id="L271">271</span>      skin: MokoThink
+<span class="ln" id="L272">272</span>      x: 85
+<span class="ln" id="L273">273</span>      y: -95
+<span class="ln" id="L274">274</span>      scale: 22
+<span class="ln" id="L275">275</span>  - Heading.show:
+<span class="ln" id="L276">276</span>      skin: Heading
+<span class="ln" id="L277">277</span>      x: 0
+<span class="ln" id="L278">278</span>      y: 146
+<span class="ln" id="L279">279</span>      scale: 100
+<span class="ln" id="L280">280</span>  - Heading.setText:
+<span class="ln" id="L281">281</span>      style: heading
+<span class="ln" id="L282">282</span>      text:
+<span class="ln" id="L283">283</span>        interpolate:
+<span class="ln" id="L284">284</span>          join:
+<span class="ln" id="L285">285</span>          - variable: title
+<span class="ln" id="L286">286</span>          - join:
+<span class="ln" id="L287">287</span>            - &quot;\n4 &quot;
+<span class="ln" id="L288">288</span>            - variable: more_title
+<div class="action" id="question"><a class="say" href="../applied.html#git-story-tour--question">会話で読む</a><span class="ln" id="L289">289</span>  - Moko.say:
+<span class="ln" id="L290">290</span>      styles:
+<span class="ln" id="L291">291</span>      - moko
+<span class="ln" id="L292">292</span>      anchor: question
+<span class="ln" id="L293">293</span>      text: &quot;最後のセリフだけ「持って帰ろう」に変えると、どこがおかしい？　みんなも、自分の答えを考えてから進んでね。&quot;
+<span class="ln" id="L294">294</span>      waitFor: advance
+</div><div class="action" id="explanation"><a class="say" href="../applied.html#git-story-tour--explanation">会話で読む</a><span class="ln" id="L295">295</span>  - Pura.say:
+<span class="ln" id="L296">296</span>      styles:
+<span class="ln" id="L297">297</span>      - pura
+<span class="ln" id="L298">298</span>      anchor: explanation
+<span class="ln" id="L299">299</span>      text: &quot;絵では、箱を開けて煙が出てしまいます。最後の Urashima.show の skin も Urashima-box-1 にすると、手に持ったままになります。&quot;
+<span class="ln" id="L300">300</span>      waitFor: advance
+</div><div class="action" id="recovery"><a class="say" href="../applied.html#git-story-tour--recovery">会話で読む</a><span class="ln" id="L301">301</span>  - Pura.say:
+<span class="ln" id="L302">302</span>      styles:
+<span class="ln" id="L303">303</span>      - pura
+<span class="ln" id="L304">304</span>      anchor: recovery
+<span class="ln" id="L305">305</span>      text: &quot;話が始まらなければ、作品名を確認してください。公式のメニュー用SB3と、実習用の開始版は別のファイルです。&quot;
+<span class="ln" id="L306">306</span>      waitFor: advance
+</div><div class="action" id="reflection"><a class="say" href="../applied.html#git-story-tour--reflection">会話で読む</a><span class="ln" id="L307">307</span>  - Moko.say:
+<span class="ln" id="L308">308</span>      styles:
+<span class="ln" id="L309">309</span>      - moko
+<span class="ln" id="L310">310</span>      anchor: reflection
+<span class="ln" id="L311">311</span>      text: &quot;ほんとにできた操作と、見本で考えただけのことは、分けて書いとくね。&quot;
+<span class="ln" id="L312">312</span>      waitFor: advance
+</div><div class="action" id="caution"><a class="say" href="../applied.html#git-story-tour--caution">会話で読む</a><span class="ln" id="L313">313</span>  - Pura.say:
+<span class="ln" id="L314">314</span>      styles:
+<span class="ln" id="L315">315</span>      - pura
+<span class="ln" id="L316">316</span>      anchor: caution
+<span class="ln" id="L317">317</span>      text: &quot;台本が短くてセリフが見つからないときは、公式のメニュー用と改作用を取り違えていないか調べてみてください。&quot;
+<span class="ln" id="L318">318</span>      waitFor: advance
+</div><span class="ln" id="L319">319</span>bubbleStyles:
+<span class="ln" id="L320">320</span>  pura:
+<span class="ln" id="L321">321</span>    fillColor: &quot;#cfe2ff&quot;
+<span class="ln" id="L322">322</span>  moko:
+<span class="ln" id="L323">323</span>    fillColor: &quot;#d3f1c8&quot;
+<span class="ln" id="L324">324</span>textStyles:
+<span class="ln" id="L325">325</span>  heading:
+<span class="ln" id="L326">326</span>    background: &quot;#343c78&quot;
+<span class="ln" id="L327">327</span>    color: &quot;#ffffff&quot;
+<span class="ln" id="L328">328</span>    size: 115
+<span class="ln" id="L329">329</span>    align: center
+<span class="ln" id="L330">330</span>assets:
+<span class="ln" id="L331">331</span>  PuraExplain:
+<span class="ln" id="L332">332</span>    kind: costume
+<span class="ln" id="L333">333</span>    target: Pura
+<span class="ln" id="L334">334</span>    name: PuraExplain
+<span class="ln" id="L335">335</span>  MokoThink:
+<span class="ln" id="L336">336</span>    kind: costume
+<span class="ln" id="L337">337</span>    target: Moko
+<span class="ln" id="L338">338</span>    name: MokoThink
+<span class="ln" id="L339">339</span>  MokoCelebrate:
+<span class="ln" id="L340">340</span>    kind: costume
+<span class="ln" id="L341">341</span>    target: Moko
+<span class="ln" id="L342">342</span>    name: MokoCelebrate
+<span class="ln" id="L343">343</span>  board:
+<span class="ln" id="L344">344</span>    kind: backdrop
+<span class="ln" id="L345">345</span>    name: board
+<span class="ln" id="L346">346</span>  Heading:
+<span class="ln" id="L347">347</span>    kind: costume
+<span class="ln" id="L348">348</span>    target: Heading
+<span class="ln" id="L349">349</span>    name: Heading
+<span class="ln" id="L350">350</span>  figure_git_story_tour:
+<span class="ln" id="L351">351</span>    kind: image
+<span class="ln" id="L352">352</span>    file: figures/story-tour.svg
+<span class="ln" id="L353">353</span>    delivery: embedded
+<span class="ln" id="L354">354</span>    loading: eager
+<span class="ln" id="L355">355</span>    retention: story
+<span class="ln" id="L356">356</span>actors:
+<span class="ln" id="L357">357</span>  Pura: PuraExplain
+<span class="ln" id="L358">358</span>  Moko: MokoThink
+<span class="ln" id="L359">359</span>  Heading: Heading
+<span class="ln" id="L360">360</span>cover:
+<span class="ln" id="L361">361</span>  backdrop: board
+<span class="ln" id="L362">362</span>controls:
+<span class="ln" id="L363">363</span>  keymaps:
+<span class="ln" id="L364">364</span>    tutorial:
+<span class="ln" id="L365">365</span>      ArrowLeft: history.previousAction
+<span class="ln" id="L366">366</span>      ArrowRight: navigation.nextAction
+<span class="ln" id="L367">367</span>      ArrowUp: history.previousScene
+<span class="ln" id="L368">368</span>      ArrowDown: navigation.nextScene
 </pre><script>const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView({block:"center"});</script></main></html>

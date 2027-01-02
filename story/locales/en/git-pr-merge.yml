@@ -20,35 +20,35 @@ figures:
       en: 'main: a new commit, S'
 lines:
   want:
-    ja: 赤は止まれって、横断歩道で習ったけど……。レビューはOKだったけど、自動検査の結果が赤だ。マージしていいかな？
-    en: I learned at the crosswalk that red means stop, but… The review was OK, and the automatic check is red. Can we merge?
+    ja: 赤は止まれって、横断歩道で習ったけど……。レビューはOKなのに、自動検査の結果が赤なんだ。マージしちゃっていい？
+    en: I learned at the crosswalk that red means stop, but... The review was OK, and the automatic check is red. Can I just merge?
   clarify:
-    ja: 待って。CI（シーアイ）という自動検査が失敗しているんだね。まず何が失敗したか読もう。
-    en: Wait. The automatic check, called CI, has failed. Let's read what failed first.
+    ja: 少し待ってください。CI（シーアイ）という自動検査が失敗しています。まず、何が失敗したかを読みましょう。
+    en: Please wait a moment. The automatic check, called CI, has failed. First, let us read what failed.
   answer:
-    ja: レビューと自動検査の両方を見る必要があるの？
-    en: Do we need to look at both the review and the automatic check?
+    ja: えー、レビューも自動検査も、両方見ないとだめ？
+    en: Aw, do we have to look at both the review and the automatic check?
   capability:
-    ja: うん。CIは変更のたびに決められた検査を実行する仕組み。レビューとは違う視点で問題を見つけるよ。
-    en: Yes. CI runs a fixed set of checks every time there's a change. It finds problems from a different angle than a review.
+    ja: はい、両方です。CIは、変更のたびに決められた検査を実行する仕組みです。レビューとは違う視点で問題を見つけてくれますよ。
+    en: Yes, both. CI runs a fixed set of checks every time there is a change. It finds problems from a different angle than a review.
   feature-0:
-    ja: 失敗の理由を読んで修正し、最新のコミットに対する検査とレビューを確認する。緑でも実際の遊びやすさまでは保証しない。
-    en: Read why it failed, fix it, and look at the checks and the review for the latest commit. Even green doesn't promise that the game is fun to play.
+    ja: 失敗の理由を読んで修正し、最新のコミットに対する検査とレビューを確認してください。なお、緑でも実際の遊びやすさまでは保証しません。
+    en: Please read why it failed, fix it, and look at the checks and the review for the latest commit. Note that even green does not promise that the game is fun to play.
   feature-1:
-    ja: スカッシュしてマージは普通のマージと同じなの？
-    en: Is "Squash and merge" the same as a normal merge?
+    ja: 「スカッシュしてマージ」ってボタンがある。普通のマージと同じ？
+    en: There's a "Squash and merge" button. Is it the same as a normal merge?
   feature-2:
-    ja: スカッシュマージは提案の変更を一つの新しいコミットにまとめてmainへ入れる方法。通常のマージとは履歴の形が違うよ。
+    ja: スカッシュマージは、提案の変更を一つの新しいコミットにまとめてmainへ入れる方法です。通常のマージとは、履歴の形が違います。
     en:
-      - 'A '
+      - "A "
       - span:
           text: squash merge
           style: keyword
-      - ' puts the proposed changes together into '
+      - " puts the proposed changes together into "
       - span:
           text: one new commit
           style: keyword
-      - ' and adds it to main. The history looks different from a normal merge.'
+      - " and adds it to main. The history looks different from a normal merge."
     figure:
       alt:
         ja: 完成した変更を取り込もう：提案：コミット D、E、スカッシュ：変更をまとめる、main：新しいコミット S
@@ -57,61 +57,61 @@ lines:
         ja: 完成した変更を取り込もう
         en: Take in the finished change
   ci-missing:
-    ja: 検査が表示されないのは、検査に合格したということ？
-    en: If no check is shown, does that mean it passed?
+    ja: 検査が何も出てない。ってことは、合格？
+    en: No checks showing at all. So that means it passed?
   ci-missing-answer:
-    ja: 違うよ。検査が設定されていない場合もある。必要な検査とルールを確かめよう。
-    en: No. Sometimes no checks have been set up. Find out which checks and rules you need.
+    ja: いいえ、違います。検査が設定されていない場合もあります。必要な検査とルールを確かめてください。
+    en: No, it does not. Sometimes no checks have been set up. Please find out which checks and rules you need.
   how:
-    ja: マージが済んでも、二人の手元にはまだ古い版があるかもしれないね。
-    en: Even after the merge, both of us might still have the old version on our own devices.
+    ja: マージが済んでも、ぼくらの手元はまだ古い版かも。冷蔵庫に昨日のおかずが残ってるみたいに。
+    en: Even after the merge, our own copies might still be the old version. Like yesterday's leftovers in the fridge.
   prepare:
-    ja: Gキーから始まる動きを、取り込む前にどう確かめる？練習ガイドの模擬PRの続きで、検査失敗、未設定、成功の違いを確認しよう。
-    en: How do you check what starts from the G key before you take the change in? Carry on with the mock PR in the practice guide, and look at how failed, not set up and passed checks differ.
+    ja: Gキーから始まる動きを、取り込む前にどう確かめましょうか？ 練習ガイドの模擬PRの続きで、検査失敗、未設定、成功の違いを確認してください。
+    en: How do you check what starts from the G key before you take the change in? Please carry on with the mock PR in the practice guide, and look at how failed, not set up and passed checks differ.
   practice-0:
-    ja: 最新の差分・取り込み先・レビュー・検査結果を読み、マージできる条件を挙げる。
-    en: Read the latest diff, the branch it goes into, the review and the check results, and list what must be true before you can merge.
+    ja: 最新の差分・取り込み先・レビュー・検査結果を読み、マージできる条件を挙げてください。
+    en: Please read the latest diff, the branch it goes into, the review and the check results, and list what must be true before you can merge.
   no-check:
-    ja: 「解説」で検査の順を見よう。結果の欄が空なら、成功したと決めず、何をどう確かめるか先生に相談しよう。
-    en: Look at the order of the checks in "Explanation". If the result is empty, don't decide that it passed. Ask your teacher what to check, and how.
+    ja: 「解説」で検査の順を見ましょう。結果の欄が空なら、成功したと決めず、何をどう確かめるか先生に相談してくださいね。
+    en: Let us look at the order of the checks in "Explanation". If the result is empty, please do not decide that it passed. Ask your teacher what to check, and how.
   practice-1:
-    ja: 検査が失敗している版は見送り、修正版の検査と再レビューを確認する。
-    en: I don't take in the version whose check failed. I look at the check and the second review of the fixed version.
+    ja: 検査が失敗してる版は、見送り。直した版の検査と再レビューを見てから決めるよ。
+    en: The version whose check failed? Not taking it in. I'll look at the check and the second review of the fixed version, then decide.
   mock-choice:
-    ja: 紙の上なら「今は見送る」「取り込んでよい」のどちらかと、根拠を書こう。ここからの実操作には許可が要るよ。
-    en: On paper, write either "Not yet" or "OK to take in", and your reasons. From here on, doing it for real needs permission.
+    ja: 紙の上で、「今は見送る」「取り込んでよい」のどちらかと、その根拠を書いてください。ここからの実操作には許可が要ります。
+    en: On paper, please write either "Not yet" or "OK to take in", and your reasons. From here on, doing it for real needs permission.
   practice-2:
-    ja: 許可された練習PRでのみマージ。スカッシュならmainに新しい一つのコミットができる。
-    en: Merge only in a practice PR you're allowed to use. With a squash, main gets one new commit.
+    ja: マージしてよいのは、許可された練習PRだけです。スカッシュなら、mainに新しい一つのコミットができます。
+    en: Please merge only in a practice PR you are allowed to use. With a squash, main gets one new commit.
   practice-3:
-    ja: 二人がmainへ切り替え、fetch・pullして新しい版を取得し、作品を再読込する。
-    en: We both switch to main, fetch and pull to get the new version, and load the project again.
+    ja: 二人ともmainへ切り替えて、fetch・pullで新しい版を取ってくる。それから作品を再読込！
+    en: We both switch to main, then fetch and pull to get the new version. Then load the project again!
   after-merge:
-    ja: 確認するのはこの右の数だね。二人で同じ版を開いて、間隔が提案どおりか読み上げよう。
-    en: The one to check is this number on the right. Let's both open the same version and read out whether the gap is what was proposed.
+    ja: 確かめるのはこの右の数だね。二人で同じ版を開いて、せーので読み上げよう。間隔、提案どおりになってる？
+    en: This number on the right is the one to check. Let's both open the same version and read it out together. Is the gap what was proposed?
   practice-4:
-    ja: 個数・間隔・背景を確認してから、不要な作業ブランチを片づける。模擬は実PR未実施と記録しよう。
-    en: Check the count, the gap and the backdrop, then clean up the work branch you don't need. If you did the mock practice, record that you didn't do a real PR.
+    ja: 個数・間隔・背景を確認してから、不要な作業ブランチを片づけましょう。模擬で行った場合は、実PR未実施と記録してください。
+    en: Please check the count, the gap and the backdrop, and then clean up the work branch you do not need. If you did the mock practice, please record that you did not do a real PR.
   question:
-    ja: 'GitHubでマージ済みと表示されたのに手元の画面は古い。何を確かめる？
+    ja: 'GitHubでマージ済みと表示されたのに、手元の画面は古いままです。何を確かめますか？
 
-      答えを考えてから次へ進もう。'
-    en: 'GitHub says it''s merged, but your own screen shows the old version. What do you check?
-
-      Think of your answer, then go on.'
+      答えを考えてから、次へ進んでくださいね。'
+    en: |-
+      GitHub says it is merged, but your own screen shows the old version. What do you check?
+      Please think of your answer, then go on.
   explanation:
-    ja: 共有先main、手元main、エディターが開いている版を区別して同期・再読込する。
-    en: Tell apart main on the remote, your own main, and the version open in the editor. Then sync and load it again.
+    ja: 共有先のmain、手元のmain、エディターが開いている版を区別して、同期・再読込してください。実はこの三つ、別々の場所にある別々の記録で……語り出すと長いので、ここまでにします。
+    en: Please tell apart main on the remote, your own main, and the version open in the editor. Then sync and load it again. In fact, these three are separate records kept in separate places, and... it is a long story, so I will stop here.
   caution-0:
-    ja: 競合や必要な検査の失敗があればマージしない。実際に操作できない場合は図で確認して未実施を記録する。
-    en: Don't merge if there's a conflict or a required check has failed. If you can't really do it, check with the diagram and record it as not done.
+    ja: 競合や必要な検査の失敗があれば、マージしないでください。実際に操作できない場合は、図で確認して未実施を記録しましょう。
+    en: Please do not merge if there is a conflict or a required check has failed. If you cannot really do it, check with the diagram and record it as not done.
   caution-1:
-    ja: 統合したコミットIDと期待した動作を相手に説明しよう。
-    en: Tell the other person the ID of the merged commit and how the project should behave.
+    ja: 統合したコミットIDと、どう動けば正解か。この二つを伝えれば、相手も確かめられるよね。
+    en: The ID of the merged commit, and how the project should behave. If I tell the other person those two, they can check it too.
   takeaway:
-    ja: '終了時に確かめること：マージ済み、両コピーのmainと作品が一致。
+    ja: '終わる前にチェック！ マージ済みで、両方のコピーのmainと作品が一致してる。
 
-      操作できなかった部分は未実施として記録するね。'
-    en: 'What to check at the end: it''s merged, and main and the project match in both copies.
-
-      I''ll record the parts I couldn''t do as not done.'
+      操作できなかったところは、未実施って記録しとくね。'
+    en: |-
+      Final check! It's merged, and main and the project match in both copies.
+      Anything I couldn't do, I write down as not done.

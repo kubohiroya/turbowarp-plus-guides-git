@@ -63,13 +63,13 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I changed what the Princess says, and you changed the same place, Pura?
+        text: I changed what the Princess says. Did you change the same place, Pura?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: I wanted to make the promise clear. What about you, Moko?
+        text: Yes, we overlapped. I wanted to make the promise clear. What did you want to do, Moko?
         waitFor: advance
     - Moko.say:
         styles:
@@ -111,11 +111,11 @@ scenes:
           - pura
         anchor: capability
         text:
-          - "When it stops with a "
+          - "No, it is too early to give up. When it stops with a "
           - span:
               text: conflict
               style: keyword
-          - ", put the line before the change next to our two ideas."
+          - ", let us put the line before the change next to our two ideas."
         waitFor: advance
         figure:
           asset: figure_git_story_conflict
@@ -125,25 +125,25 @@ scenes:
         styles:
           - moko
         anchor: feature-0
-        text: We could put "promise" and "tamatebako" together in one.
+        text: Oh, we could put "promise" and "tamatebako" together. Like curry and rice!
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: feature-1
-        text: Yes. Remove the markers and leave just one line, and check where the spaces and brackets are, too.
+        text: A fine idea. Please remove the conflict markers and leave just one line, and check where the spaces and brackets are, too.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: look-closely
-        text: So we both changed the same line of the Princess. Before we decide which words to keep, let's hear what each of us was aiming for.
+        text: So we both changed the same line of the Princess. Before we decide which words to keep, let us hear what each of us was aiming for.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: When it's performed, if the Princess speaks just once, both ideas come across.
+        text: The Princess speaks just once, and both our ideas come across. That's how I want it to go when we perform it.
         waitFor: advance
     - goto: practice
   practice:
@@ -179,13 +179,13 @@ scenes:
           - pura
         anchor: diagram-pause
         point: tutorial.notes
-        text: In the moving picture in "Explanation", follow where the merge stops.
+        text: In the moving picture in "Explanation", let us follow where the merge stops.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: prepare
-        text: First, click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.
+        text: First, please click the G key stack on the left to preview the three steps. Nothing is sent to your group's project yet.
         waitFor: advance
         point:
           block: preview
@@ -195,43 +195,43 @@ scenes:
         anchor: preview-result
         point:
           block: finish
-        text: Look at where the merge stops. To cancel a merge in external Git, use git merge --abort before you record it.
+        text: Please look at where the merge stops. To cancel a merge in external Git, use git merge --abort before you record it.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: ready
-        text: Now it's time to practice with the group. We can make two practice branches from the same starting commit.
+        text: Group practice time! We're all set to make two practice branches from the same starting commit.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-0
-        text: From a starting point just for practice, make promise-a and promise-b. Change the same line of the Princess to "Please don't open the tamatebako." and "Please don't forget your promise to me.", and record them separately.
+        text: From a starting point just for practice, please make promise-a and promise-b. Change the same line of the Princess to "Please don't open the tamatebako." and "Please don't forget your promise to me.", and record them separately.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-1
-        text: Merge A into the practice branch, then merge B. Use external Git if you need to, and look at the line in conflict and at both ideas.
+        text: Please merge A into the practice branch, and then merge B. Use external Git if you need to, and look at the line in conflict and at both ideas.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: compare-result
-        text: "\"You promised. Please don't open it.\" would tell both of our feelings. Let's talk it over, then make it one line."
+        text: "\"You promised. Please don't open it.\" would tell both of our feelings. I won't decide on my own. We talk it over, then make it one line."
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-2
-        text: In the editor, put the line you agreed on into the working script from the side you chose, and save it again. Check that there are no conflict markers, run the checks and perform it. Then record the merge, and both of you update.
+        text: In the editor, please put the line you agreed on into the working script from the side you chose, and save it again. Check that there are no conflict markers, run the checks and perform it. Then record the merge, and both of you update.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: check
-        text: Let me make sure what to record. I explained both ideas, and we both saw the same result in the merged version.
+        text: Quick check before I record. We explained both ideas, and we both saw the same result in the merged version.
         waitFor: advance
     - goto: more
   more:
@@ -262,35 +262,35 @@ scenes:
                     
                     4 
                   - variable: more_title
-    - Pura.say:
-        styles:
-          - pura
-        anchor: question
-        text: Is it OK to take the line from one side and the integrity value from the other? Think of your answer, then go on.
-        waitFor: advance
     - Moko.say:
         styles:
           - moko
+        anchor: question
+        text: Is it OK to take the line from one side and the integrity value from the other? Think of your own answer, then go on.
+        waitFor: advance
+    - Pura.say:
+        styles:
+          - pura
         anchor: explanation
-        text: They wouldn't match any more. Start from one side that works, edit it to "You promised. Please don't open the tamatebako.", save it, and check that the other changes are still there, too.
+        text: They would not match any more. Please start from one side that works, edit it to "You promised. Please don't open the tamatebako.", save it, and check that the other changes are still there, too.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: recovery
-        text: If you can't agree, cancel the practice merge and check the starting point. If you can't open the JSON during a conflict, read both ideas in separate copies, and resolve it with your teacher.
+        text: If you cannot agree, please cancel the practice merge and check the starting point. If you cannot open the JSON during a conflict, read both ideas in separate copies, and resolve it with your teacher.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: reflection
-        text: I'll write what I could really do apart from what I worked out from the sample.
+        text: I keep what I really did apart from what I only worked out from the sample.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: caution
-        text: If you aren't sure, don't finish the merge. Talk it over. Before you start other work, check the state you're in now.
+        text: If you are not sure, please do not finish the merge. Talk it over. Before you start other work, check the state you are in now.
         waitFor: advance
 bubbleStyles:
   pura:

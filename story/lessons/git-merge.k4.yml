@@ -55,19 +55,19 @@ scenes:
       styles:
       - moko
       anchor: want
-      text: "星の間隔と背景の説明、両方の改良を一つの作品にしたい。ケーキとプリン、どっちも食べたいのと同じだね。"
+      text: "星の間隔と背景の説明、両方の改良を一つの作品にしたい。ケーキとプリン、どっちも食べたいのと同じ！"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: clarify
-      text: "第8単元で作った二つの枝の変更を、一つに取り込もう。これをマージ（merge）と呼ぶよ。"
+      text: "両方いただきましょう。第8単元で作った二つの枝の変更を、一つに取り込みます。これをマージ（merge）と呼びますよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: answer
-      text: "どちらかの作品を上書きするのではなく、両方を生かせるの？"
+      text: "片方をもう片方で上書きしちゃうんじゃなくて、両方とも生き残るの？"
       waitFor: advance
   - goto: feature
   feature:
@@ -102,7 +102,7 @@ scenes:
       styles:
       - pura
       anchor: capability
-      text: "そう。まず取り込み先をmainに決め、そこへexperimentの変更をマージしよう。"
+      text: "はい。まず取り込み先をmainに決め、そこへexperimentの変更をマージしましょう。"
       waitFor: advance
   - Pura.say:
       styles:
@@ -111,7 +111,7 @@ scenes:
       text:
         - "両方の枝の出発点Bを"
         - span: {text: "共通祖先", style: keyword}
-        - "と呼ぶよ。GitはBからそれぞれ何が変わったか調べる。"
+        - "と呼びます。Gitは、Bからそれぞれ何が変わったかを調べます。三つを見比べるので3-wayマージといって……失礼、先へ進みますね。"
       figure:
         asset: figure_git_merge
         alt: "早送りではmainの目印をBからDへ進めるだけ。mainもEへ進んでいる場合は、EとDの二つを親に持つ新しいコミットMを作る。"
@@ -121,43 +121,43 @@ scenes:
       styles:
       - moko
       anchor: feature-1
-      text: マージすると必ず新しいコミットが作られるの？
+      text: "マージしたら、必ず新しいコミットができるの？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: feature-2
-      text: "mainがBのままなら、mainの目印をDまで進めるだけで済む。これがFast-forward（早送り）だよ。"
+      text: "いいえ。mainがBのままなら、mainの目印をDまで進めるだけで済みます。これがFast-forward（早送り）です。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: merge-diverged
-      text: "mainもEへ進んでいたら？"
+      text: "早送り、いいね。録画みたい。じゃあ、mainもEへ進んでたら？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: merge-two-parents
-      text: "変更が両立するなら、EとDを親に持つ新しいマージコミットMを作れるよ。両方の変更が入るかは必ず確認しよう。"
+      text: "変更が両立するなら、EとDを親に持つ新しいマージコミットMを作れます。両方の変更が入ったかは、必ず確認してくださいね。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: merge-squash
-      text: "別の方法もあるの？"
+      text: "ほかにもやり方ある？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: merge-squash-answer
-      text: "スカッシュ（squash）は変更をまとめて一つの新しいコミットにする方法。第14単元で違いを確かめよう。"
+      text: "スカッシュ（squash）という、変更をまとめて一つの新しいコミットにする方法があります。違いは第14単元で確かめましょう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: how
-      text: "早送りと二つの枝の統合は、履歴を見れば見分けられそう！"
+      text: "早送りしたのか、二つの枝を統合したのか、履歴の形を見れば分かりそう！"
       waitFor: advance
   - goto: practice
   practice:
@@ -193,18 +193,18 @@ scenes:
       - pura
       anchor: prepare
       point: {block: key}
-      text: "Gキーのコードで使う間隔と、別のファイルに書いた説明。二つを合わせてみよう。練習ZIPの中で、二通りを試すよ。"
+      text: "Gキーのコードで使う間隔と、別のファイルに書いた説明。この二つを合わせてみましょう。練習ZIPの中で、二通りを試します。"
       waitFor: advance
   - Pura.say:
       styles: [pura]
       anchor: terminal
-      text: "ここからは外部Gitを使うよ。命令を入力する画面を「端末」と呼ぶよ。初めてなら先生と練習フォルダを開こう。"
+      text: "ここからは外部Gitを使います。命令を入力する画面を「端末」と呼びます。初めてなら、先生と一緒に練習フォルダを開いてくださいね。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-0
-      text: "まず09-fast-forwardで git log --graph --all --oneline を実行。版のつながりを線で示すコミットグラフでmainがB、experimentがDか見よう。"
+      text: "まず09-fast-forwardで git log --graph --all --oneline を実行してください。版のつながりを線で示すコミットグラフで、mainがB、experimentがDか見ましょう。"
       figure:
         asset: result_merge_practice_0
         alt: "コマンド git log の出力。D: 間隔50、B: 星6個・間隔60、A: 星5個・間隔60 が一列に並び、main は B、experiment は D にある。"
@@ -214,7 +214,7 @@ scenes:
       styles:
       - moko
       anchor: practice-1
-      text: "mainで git merge --ff-only experiment。mainとexperimentが同じDを指すか確認。"
+      text: "mainで git merge --ff-only experiment っと。おー、mainとexperimentが同じDを指してる！"
       figure:
         asset: result_merge_practice_1
         alt: "git merge --ff-only experiment の出力に Fast-forward と出ている。続く履歴では、D の行に main と experiment の両方の名前がある。"
@@ -223,13 +223,13 @@ scenes:
   - Pura.say:
       styles: [pura]
       anchor: other-folder
-      text: "次は別の09-mergeで同じ図を見よう。mainもBからEへ進んでいるので、今度はそのままDへ進めないよ。"
+      text: "次は、別の09-mergeで同じ図を見てください。mainもBからEへ進んでいるので、今度はそのままDへ進めません。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-2
-      text: "09-mergeのmainで git merge experiment。新しい統合コミットMの二つの親を履歴で確認。"
+      text: "09-mergeのmainで git merge experiment を実行しましょう。新しい統合コミットMの二つの親を、履歴で確認してください。"
       figure:
         asset: result_merge_practice_2
         alt: "git merge experiment の後の履歴。いちばん上に統合コミットがあり、そこから D: 間隔50 と E: 背景案の説明 の二本に分かれ、B で合流する。"
@@ -239,14 +239,14 @@ scenes:
       styles: [pura]
       anchor: merge-check
       point: tutorial.notes
-      text: "図のMから線をたどろう。DとEの二つに着いたら、次は作品の中身を確かめよう。"
+      text: "図のMから線をたどってください。DとEの二つに着いたら、次は作品の中身を確かめましょう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: practice-3
       point: {block: call, input: gap}
-      text: "6個・50の作品と、新しい説明ファイル background-note.txt が両方残ったことを確認しよう。"
+      text: "6個・50の作品はある。新しい説明ファイル background-note.txt も……ある！ 両方残ってるよ。"
       figure:
         asset: result_merge_practice_3
         alt: "git show --stat で、二つの親から来た変更を確かめている。作品のファイル project.source.json と background-note.txt が並んでいる。"
@@ -256,7 +256,7 @@ scenes:
       styles:
       - pura
       anchor: practice-4
-      text: "GitHubで変更を提案して取り込む方法は第13・14単元で学ぶよ。ローカルマージは外部Gitで練習しよう。"
+      text: "GitHubで変更を提案して取り込む方法は、第13・14単元で学びます。ローカルマージは、外部Gitで練習してくださいね。"
       waitFor: advance
   - goto: more
   more:
@@ -291,36 +291,36 @@ scenes:
       styles:
       - pura
       anchor: question
-      text: 'マージする向きを逆にするとどちらのブランチが進む？
-
-        答えを考えてから次へ進もう。'
+      text: |-
+        マージする向きを逆にすると、どちらのブランチが進むでしょうか？
+        答えを考えてから、次へ進んでくださいね。
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: explanation
-      text: 取り込み先としている現在のブランチが進む。取り込み元が自動で同じ版になるとは限らない。
+      text: "進むのは、取り込み先としている現在のブランチです。取り込み元が、自動で同じ版になるとは限りません。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: caution-0
-      text: "Gitが自動で合わせられても、二つの変更を合わせたあと意図どおり動くとは限らない。"
+      text: "もう一つ大事なことを。Gitが自動で合わせられても、二つの変更を合わせたあと意図どおり動くとは限りません。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: caution-1
-      text: "早送り、二つの親を持つマージ、スカッシュのコミットグラフを見分けよう。"
+      text: "早送り、親が二つのマージ、スカッシュ。コミットグラフを見て、どれがどれか当てられるかな？"
       waitFor: advance
   - Moko.setSkin: MokoCelebrate
   - Moko.say:
       styles:
       - moko
       anchor: takeaway
-      text: '終了時に確かめること：mainがDまたは統合Mを指す。
-
-        操作できなかった部分は未実施として記録するね。'
+      text: |-
+        終わる前にチェック！ mainが指してるのは、Dか、または統合のM。
+        操作できなかったところは、未実施って記録しとくね。
       waitFor: advance
 bubbleStyles:
   pura:

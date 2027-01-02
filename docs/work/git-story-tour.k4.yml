@@ -60,19 +60,19 @@ scenes:
       styles:
       - moko
       anchor: want
-      text: あれっ、太郎は「約束します」って言ったのに、浜辺で箱を開けちゃった！
+      text: "あれっ、太郎、「約束します」って言ったよね？ なのに浜辺で箱を開けちゃった！"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: clarify
-      text: そこを変えたいんだね。まず、今の結末まで、どんな絵と音が続いたか覚えてる？
+      text: "そこを変えたいんですね。まず、今の結末まで、どんな絵と音が続いたか覚えていますか？"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: answer
-      text: 海の音は覚えてる。でも、いつから聞こえたっけ？
+      text: "海の音は覚えてる。でも、いつから鳴ってたっけ？ お魚のこと考えてた。"
       waitFor: advance
   - goto: feature
   feature:
@@ -106,10 +106,9 @@ scenes:
       - pura
       anchor: capability
       text:
-      - span:
-          text: 台本
-          style: keyword
-      - には、場面ごとに、絵を出す順番やセリフ、音の名前が書いてあるよ。
+        - "大丈夫、書いたものがありますよ。"
+        - span: {text: "台本", style: keyword}
+        - "には、場面ごとに、絵を出す順番やセリフ、音の名前が書いてあります。"
       waitFor: advance
       figure:
         asset: figure_git_story_tour
@@ -118,37 +117,37 @@ scenes:
   - Pura.say:
       styles: [pura]
       anchor: look-closely
-      text: "上演は作品を動かして見ること。まずは竜宮城で聞こえた約束を一言、次に浜辺で見えた絵を一つ、メモしよう。"
+      text: "上演とは、作品を動かして見ることです。まずは竜宮城で聞こえた約束を一言、次に浜辺で見えた絵を一つ、メモしてください。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: feature-0
-      text: 最初の場面 welcome で銅鑼が鳴るね。最後の場面 ending に移ると、浜辺で波の音がするよ。
+      text: "最初の場面 welcome で、銅鑼がゴーン。最後の場面 ending に移ると、浜辺で波の音がするよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: feature-1
-      text: そう。使う絵や音を素材と呼ぶよ。台本の名前と実物を一組にして探そう。
+      text: "よく聞けました。使う絵や音を素材と呼びます。台本の名前と実物を一組にして探しましょう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: how
-      text: じゃあ、乙姫の言葉と太郎の返事をメモして、あとで比べよう。
+      text: "乙姫の言葉と太郎の返事も、メモしとくね。あとで比べるやつ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: simulator-0
-      text: "班の仲間がまだ集まっていなくても、「練習 ↗」で一人で上演を見比べられるよ。開始版と見本で、太郎が箱をどうしたか見てね。「解説」の「練習」でも二つの結末を比べられるよ。"
+      text: "班の仲間が集まる前でも、「練習 ↗」で一人で上演を見比べられます。開始版と見本で、太郎が箱をどうしたか見てください。「解説」の「練習」でも二つの結末を比べられますよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: simulator-1
-      text: "開始版は煙が出た！　見本では箱を閉じたままだよ。セリフだけでなく、絵にも違いがあるね。"
+      text: "開始版は煙が出た！　見本だと、箱は閉じたまま。セリフだけじゃなくて、絵も違うんだ。"
       figure:
         asset: figure_git_story_tour
         alt: "開始版では竜宮城の約束のあと、太郎が浜辺で箱を開ける。"
@@ -158,25 +157,25 @@ scenes:
       styles:
       - pura
       anchor: simulator-2
-      text: "作る役なら、どのセリフと絵を変えたい？　確かめる役なら、約束を守れたと分かる場面を探してみよう。"
+      text: "作る役なら、どのセリフと絵を変えたいですか？　確かめる役なら、約束を守れたと分かる場面を探してみてください。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: simulator-3
-      text: "両方の役を試したら、班の作品にもこの結末が入るの？"
+      text: "両方の役をやったら、班の作品もこの結末になってたりする？ だったら楽なんだけど。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: simulator-4
-      text: "練習だけでは班の台本も絵も変わらないよ。実習では班の作品を直し、Git で記録して共有しよう。仲間に上演してもらって初めて、意図が伝わったか分かるよ。"
+      text: "練習だけでは、班の台本も絵も変わりません。実習では班の作品を直し、Git で記録して共有しましょう。仲間に上演してもらって初めて、意図が伝わったか分かるんです。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: simulator-5
-      text: "まず一人で見る場所を決めて、次は班のみんなと確認するんだね。"
+      text: "やっぱりか。じゃあ、まず一人で見る場所を決めて、それから班のみんなと確認するね。"
       waitFor: advance
   - goto: practice
   practice:
@@ -209,13 +208,13 @@ scenes:
       styles: [pura]
       anchor: diagram-pause
       point: tutorial.notes
-      text: "「解説」の動く図で、どの場面を記録するかを追ってみよう。"
+      text: "「解説」の動く図で、どの場面を記録するかを追ってみましょう。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: prepare
-      text: 最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習しよう。班の作品にはまだ何も送られないよ。
+      text: "最初に、左の「gキー」のかたまりをクリックして、三つの手順を予習してください。班の作品にはまだ何も送られません。"
       waitFor: advance
       point:
         block: preview
@@ -223,42 +222,42 @@ scenes:
       styles: [pura]
       anchor: preview-result
       point: {block: finish}
-      text: "最後の「版と結果を記録」を見てね。版の名前と見た絵を対にして書くと、見本と混ざらないよ。"
+      text: "最後の「版と結果を記録」を見てください。版の名前と見た絵を対にして書くと、見本と混ざりませんよ。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: ready
-      text: ここからは班の実習だね。開始版と完成見本を別々に開ける。
+      text: "ここからは班の実習！ 開始版と完成見本、別々に開けるようにしたよ。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-0
-      text: 「玉手箱の約束」の開始版を上演し、竜宮城で乙姫が何を頼んだか書こう。
+      text: "「玉手箱の約束」の開始版を上演し、竜宮城で乙姫が何を頼んだか書いてください。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-1
-      text: 浜辺で、浦島の最後の一言と手元の絵を記録しよう。完成見本も同じ場所で止めよう。
+      text: "浜辺で、浦島の最後の一言と手元の絵を記録してください。完成見本も、同じ場所で止めましょう。"
       waitFor: advance
   - Moko.say:
       styles: [moko]
       anchor: compare-result
-      text: "最後の絵だけでも話の結末が分かりそう。次はどの行で絵が決まるのかな。"
+      text: "最後の絵だけで、結末がだいたい分かっちゃうね。この絵って、台本のどの行で決まるの？"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: practice-2
-      text: 二つの台本の ending を比べ、絵を決めた行とセリフを決めた行を指そう。
+      text: "二つの台本の ending を比べ、絵を決めた行とセリフを決めた行を指してみましょう。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: check
-      text: 記録に残すことを確かめるね。二つの結末の違いと、変えたい箇所を一つ説明できる。
+      text: "記録する前に確認ね。二つの結末がどう違うかと、変えたい箇所を一つ、ちゃんと言えるよ。"
       waitFor: advance
   - goto: more
   more:
@@ -287,35 +286,35 @@ scenes:
           - join:
             - "\n4 "
             - variable: more_title
-  - Pura.say:
-      styles:
-      - pura
-      anchor: question
-      text: 最後のセリフだけ「持って帰ろう」に変えると、どこがおかしい？　自分の答えを考えてから進もう。
-      waitFor: advance
   - Moko.say:
       styles:
       - moko
+      anchor: question
+      text: "最後のセリフだけ「持って帰ろう」に変えると、どこがおかしい？　みんなも、自分の答えを考えてから進んでね。"
+      waitFor: advance
+  - Pura.say:
+      styles:
+      - pura
       anchor: explanation
-      text: 絵では箱を開けて煙が出る。最後の Urashima.show の skin も Urashima-box-1 にすると、手に持ったままになる。
+      text: "絵では、箱を開けて煙が出てしまいます。最後の Urashima.show の skin も Urashima-box-1 にすると、手に持ったままになります。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: recovery
-      text: 話が始まらなければ作品名を確認しよう。公式のメニュー用SB3と、実習用の開始版は別のファイルだよ。
+      text: "話が始まらなければ、作品名を確認してください。公式のメニュー用SB3と、実習用の開始版は別のファイルです。"
       waitFor: advance
   - Moko.say:
       styles:
       - moko
       anchor: reflection
-      text: 実際にできた操作と、見本で考えたことは分けて書くね。
+      text: "ほんとにできた操作と、見本で考えただけのことは、分けて書いとくね。"
       waitFor: advance
   - Pura.say:
       styles:
       - pura
       anchor: caution
-      text: 台本が短くてセリフが見つからないときは、公式のメニュー用と改作用を取り違えていないか調べよう。
+      text: "台本が短くてセリフが見つからないときは、公式のメニュー用と改作用を取り違えていないか調べてみてください。"
       waitFor: advance
 bubbleStyles:
   pura:

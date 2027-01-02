@@ -25,7 +25,7 @@
         {
           "id": "want",
           "actor": "moko",
-          "text": "星の間隔と背景の説明、両方の改良を一つの作品にしたい。ケーキとプリン、どっちも食べたいのと同じだね。",
+          "text": "星の間隔と背景の説明、両方の改良を一つの作品にしたい。ケーキとプリン、どっちも食べたいのと同じ！",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -44,7 +44,7 @@
         {
           "id": "clarify",
           "actor": "pura",
-          "text": "第8単元で作った二つの枝の変更を、一つに取り込もう。これをマージ（merge）と呼ぶよ。",
+          "text": "両方いただきましょう。第8単元で作った二つの枝の変更を、一つに取り込みます。これをマージ（merge）と呼びますよ。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -59,7 +59,7 @@
         {
           "id": "answer",
           "actor": "moko",
-          "text": "どちらかの作品を上書きするのではなく、両方を生かせるの？",
+          "text": "片方をもう片方で上書きしちゃうんじゃなくて、両方とも生き残るの？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -80,7 +80,7 @@
         {
           "id": "capability",
           "actor": "pura",
-          "text": "そう。まず取り込み先をmainに決め、そこへexperimentの変更をマージしよう。",
+          "text": "はい。まず取り込み先をmainに決め、そこへexperimentの変更をマージしましょう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -95,7 +95,7 @@
         {
           "id": "feature-0",
           "actor": "pura",
-          "text": "両方の枝の出発点Bを共通祖先と呼ぶよ。GitはBからそれぞれ何が変わったか調べる。",
+          "text": "両方の枝の出発点Bを共通祖先と呼びます。Gitは、Bからそれぞれ何が変わったかを調べます。三つを見比べるので3-wayマージといって……失礼、先へ進みますね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -110,7 +110,7 @@
         {
           "id": "feature-1",
           "actor": "moko",
-          "text": "マージすると必ず新しいコミットが作られるの？",
+          "text": "マージしたら、必ず新しいコミットができるの？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -125,7 +125,7 @@
         {
           "id": "feature-2",
           "actor": "pura",
-          "text": "mainがBのままなら、mainの目印をDまで進めるだけで済む。これがFast-forward（早送り）だよ。",
+          "text": "いいえ。mainがBのままなら、mainの目印をDまで進めるだけで済みます。これがFast-forward（早送り）です。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -140,7 +140,7 @@
         {
           "id": "merge-diverged",
           "actor": "moko",
-          "text": "mainもEへ進んでいたら？",
+          "text": "早送り、いいね。録画みたい。じゃあ、mainもEへ進んでたら？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -155,7 +155,7 @@
         {
           "id": "merge-two-parents",
           "actor": "pura",
-          "text": "変更が両立するなら、EとDを親に持つ新しいマージコミットMを作れるよ。両方の変更が入るかは必ず確認しよう。",
+          "text": "変更が両立するなら、EとDを親に持つ新しいマージコミットMを作れます。両方の変更が入ったかは、必ず確認してくださいね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -170,7 +170,7 @@
         {
           "id": "merge-squash",
           "actor": "moko",
-          "text": "別の方法もあるの？",
+          "text": "ほかにもやり方ある？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -185,7 +185,7 @@
         {
           "id": "merge-squash-answer",
           "actor": "pura",
-          "text": "スカッシュ（squash）は変更をまとめて一つの新しいコミットにする方法。第14単元で違いを確かめよう。",
+          "text": "スカッシュ（squash）という、変更をまとめて一つの新しいコミットにする方法があります。違いは第14単元で確かめましょう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -200,7 +200,7 @@
         {
           "id": "how",
           "actor": "moko",
-          "text": "早送りと二つの枝の統合は、履歴を見れば見分けられそう！",
+          "text": "早送りしたのか、二つの枝を統合したのか、履歴の形を見れば分かりそう！",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -221,7 +221,7 @@
         {
           "id": "prepare",
           "actor": "pura",
-          "text": "Gキーのコードで使う間隔と、別のファイルに書いた説明。二つを合わせてみよう。練習ZIPの中で、二通りを試すよ。",
+          "text": "Gキーのコードで使う間隔と、別のファイルに書いた説明。この二つを合わせてみましょう。練習ZIPの中で、二通りを試します。",
           "point": {
             "block": "key"
           },
@@ -253,7 +253,7 @@
         {
           "id": "terminal",
           "actor": "pura",
-          "text": "ここからは外部Gitを使うよ。命令を入力する画面を「端末」と呼ぶよ。初めてなら先生と練習フォルダを開こう。",
+          "text": "ここからは外部Gitを使います。命令を入力する画面を「端末」と呼びます。初めてなら、先生と一緒に練習フォルダを開いてくださいね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -268,7 +268,7 @@
         {
           "id": "practice-0",
           "actor": "pura",
-          "text": "まず09-fast-forwardで git log --graph --all --oneline を実行。版のつながりを線で示すコミットグラフでmainがB、experimentがDか見よう。",
+          "text": "まず09-fast-forwardで git log --graph --all --oneline を実行してください。版のつながりを線で示すコミットグラフで、mainがB、experimentがDか見ましょう。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -283,7 +283,7 @@
         {
           "id": "practice-1",
           "actor": "moko",
-          "text": "mainで git merge --ff-only experiment。mainとexperimentが同じDを指すか確認。",
+          "text": "mainで git merge --ff-only experiment っと。おー、mainとexperimentが同じDを指してる！",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -298,7 +298,7 @@
         {
           "id": "other-folder",
           "actor": "pura",
-          "text": "次は別の09-mergeで同じ図を見よう。mainもBからEへ進んでいるので、今度はそのままDへ進めないよ。",
+          "text": "次は、別の09-mergeで同じ図を見てください。mainもBからEへ進んでいるので、今度はそのままDへ進めません。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -313,7 +313,7 @@
         {
           "id": "practice-2",
           "actor": "pura",
-          "text": "09-mergeのmainで git merge experiment。新しい統合コミットMの二つの親を履歴で確認。",
+          "text": "09-mergeのmainで git merge experiment を実行しましょう。新しい統合コミットMの二つの親を、履歴で確認してください。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -328,7 +328,7 @@
         {
           "id": "merge-check",
           "actor": "pura",
-          "text": "図のMから線をたどろう。DとEの二つに着いたら、次は作品の中身を確かめよう。",
+          "text": "図のMから線をたどってください。DとEの二つに着いたら、次は作品の中身を確かめましょう。",
           "point": "tutorial.notes",
           "placement": {
             "pura": {
@@ -344,7 +344,7 @@
         {
           "id": "practice-3",
           "actor": "moko",
-          "text": "6個・50の作品と、新しい説明ファイル background-note.txt が両方残ったことを確認しよう。",
+          "text": "6個・50の作品はある。新しい説明ファイル background-note.txt も……ある！ 両方残ってるよ。",
           "point": {
             "block": "call",
             "input": "gap"
@@ -363,7 +363,7 @@
         {
           "id": "practice-4",
           "actor": "pura",
-          "text": "GitHubで変更を提案して取り込む方法は第13・14単元で学ぶよ。ローカルマージは外部Gitで練習しよう。",
+          "text": "GitHubで変更を提案して取り込む方法は、第13・14単元で学びます。ローカルマージは、外部Gitで練習してくださいね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -384,7 +384,7 @@
         {
           "id": "question",
           "actor": "pura",
-          "text": "マージする向きを逆にするとどちらのブランチが進む？\n答えを考えてから次へ進もう。",
+          "text": "マージする向きを逆にすると、どちらのブランチが進むでしょうか？\n答えを考えてから、次へ進んでくださいね。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -399,7 +399,7 @@
         {
           "id": "explanation",
           "actor": "pura",
-          "text": "取り込み先としている現在のブランチが進む。取り込み元が自動で同じ版になるとは限らない。",
+          "text": "進むのは、取り込み先としている現在のブランチです。取り込み元が、自動で同じ版になるとは限りません。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -414,7 +414,7 @@
         {
           "id": "caution-0",
           "actor": "pura",
-          "text": "Gitが自動で合わせられても、二つの変更を合わせたあと意図どおり動くとは限らない。",
+          "text": "もう一つ大事なことを。Gitが自動で合わせられても、二つの変更を合わせたあと意図どおり動くとは限りません。",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -429,7 +429,7 @@
         {
           "id": "caution-1",
           "actor": "moko",
-          "text": "早送り、二つの親を持つマージ、スカッシュのコミットグラフを見分けよう。",
+          "text": "早送り、親が二つのマージ、スカッシュ。コミットグラフを見て、どれがどれか当てられるかな？",
           "placement": {
             "pura": {
               "target": "code.workspace",
@@ -444,7 +444,7 @@
         {
           "id": "takeaway",
           "actor": "moko",
-          "text": "終了時に確かめること：mainがDまたは統合Mを指す。\n操作できなかった部分は未実施として記録するね。",
+          "text": "終わる前にチェック！ mainが指してるのは、Dか、または統合のM。\n操作できなかったところは、未実施って記録しとくね。",
           "placement": {
             "pura": {
               "target": "code.workspace",

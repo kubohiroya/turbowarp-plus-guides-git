@@ -63,19 +63,19 @@ scenes:
         styles:
           - moko
         anchor: want
-        text: I changed the gap between the stars from 60 to 50. But something in the background might have changed, too. I can't remember everything. My memory is only for where I hide my snacks.
+        text: I changed the gap between the stars from 60 to 50. Did I change the backdrop, too? I can't remember it all. My memory is reserved for where I hide my snacks.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: clarify
-        text: Let's compare the last commit with the project as it is now. What changed is called the diff.
+        text: You do not have to remember it. Let us compare the last commit with the project as it is now. What changed is called the diff.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: answer
-        text: So the diff shows me where it changed. How do I read it?
+        text: So the diff shows me where I changed things? How do I read it?
         waitFor: advance
     - goto: feature
   feature:
@@ -135,43 +135,43 @@ scenes:
         styles:
           - moko
         anchor: diff-symbol
-        text: Why are there pluses and minuses in a text diff?
+        text: There are pluses and minuses in the text diff. Please, no math...
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: diff-symbol-explain
-        text: They mark lines that were added and lines that were removed. For blocks, look for added, removed and changed inputs. For assets, check the difference with a preview, for example.
+        text: It is not math. They mark lines that were added and lines that were removed. For blocks, please look for added, removed and changed inputs. For assets, check the difference with a preview, for example.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: feature-1
-        text: How can I tell what is being compared with what?
+        text: What's it comparing with what? Where can I tell?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: feature-2
-        text: Sometimes HEAD, which points to the last record, is compared with your unsaved edits or your saved files. Check on the screen what is compared with what.
+        text: Sometimes HEAD, which points to the last record, is compared with your unsaved edits or your saved files. Please check on the screen what is compared with what.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: head-question
-        text: Is HEAD a marker for the latest record?
+        text: So HEAD marks the newest record?
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: head-explain
-        text: Usually HEAD is a marker that points to the line you're working on, and the commit it leads to is what you compare with. You'll see it again in Unit 8, where we split the line of records.
+        text: Usually HEAD is a marker that points to the line you are working on, and the commit it leads to is what you compare with. You will see it again in Unit 8, where we split the line of records.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: how
-        text: Let's check not only the numbers but also changes to pictures and sounds, and run the project, too.
+        text: I look at the numbers, but also at changes to pictures and sounds. Then I run the project. Snacks come after that.
         waitFor: advance
     - goto: practice
   practice:
@@ -206,7 +206,7 @@ scenes:
         styles:
           - pura
         anchor: prepare
-        text: Use the practice folder from Unit 2. If you start partway, open 04-history from the practice ZIP. The latest version is B, with 6 stars and a gap of 60, and there are no changes yet.
+        text: Let us use the practice folder from Unit 2. If you start partway, please open 04-history from the practice ZIP. The latest version is B, with 6 stars and a gap of 60, and there are no changes yet.
         waitFor: advance
     - Pura.say:
         styles:
@@ -214,7 +214,7 @@ scenes:
         anchor: practice-0
         point:
           block: key
-        text: Run the code for the G key, check that there are 6 stars with a gap of 60, then stop it.
+        text: Please run the code for the G key, check that there are 6 stars with a gap of 60, and then stop it.
         figure:
           asset: blocks_diff_g_gap
           alt: The script "when g key pressed". If is a clone = 0, then "line up stars 6 60". This call is in a red frame. 6 is the count and 60 is the gap. In the practice you change 60 to 50.
@@ -227,7 +227,7 @@ scenes:
         point:
           block: call
           input: gap
-        text: The number on the right is the gap. In the practice project, change 60 to 50. Don't touch the 6, the count.
+        text: The number on the right is the gap. In the practice project, I change 60 to 50. Hands off the 6, the count... hands off...
         figure:
           asset: blocks_diff_g_gap
           alt: The script "when g key pressed". If is a clone = 0, then "line up stars 6 60". This call is in a red frame. 6 is the count and 60 is the gap. In the practice you change 60 to 50.
@@ -237,13 +237,13 @@ scenes:
         styles:
           - pura
         anchor: second-change
-        text: Next, draw a small mark at the edge of the backdrop. Don't save yet. Now there are two changes to find.
+        text: Next, please draw a small mark at the edge of the backdrop. Please do not save yet. Now there are two changes to find.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-2
-        text: Under "Save files" in Local Git, look at the diff of the unsaved blocks and backdrop, then save.
+        text: Under "Save files" in Local Git, please look at the diff of the unsaved blocks and backdrop, and then save.
         figure:
           asset: result_diff_practice_2
           alt: The Local Git view. The number for "Save files" is 1, in a red frame. project.source.json is chosen, and the blocks before and after are side by side.
@@ -253,7 +253,7 @@ scenes:
         styles:
           - moko
         anchor: practice-3
-        text: In the diff under "Commit", read the input that went from 60 to 50, and the change to the backdrop. Don't commit yet.
+        text: In the diff under "Commit", I see... the input that went from 60 to 50, and the change to the backdrop. Found both! I'm not committing yet.
         figure:
           asset: result_diff_practice_3
           alt: '"Save files" is 0 and "Commit" is 1. The code change is chosen, with the block "line up stars 6 60" before and "line up stars 6 50" after.'
@@ -266,13 +266,13 @@ scenes:
         point:
           block: call
           input: count
-        text: The 6 on the left is the same as before. If I also look at what isn't in the diff, I can be sure I didn't change the count.
+        text: The 6 on the left is the same as before. If I also look at what isn't in the diff, I know I didn't change the count.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: practice-4
-        text: Check that it works with 6 stars and a gap of 50. Note that changing the gap and changing the backdrop have different purposes.
+        text: Please check that it works with 6 stars and a gap of 50. Changing the gap and changing the backdrop have different purposes, so please note that down, too.
         waitFor: advance
     - goto: more
   more:
@@ -309,32 +309,32 @@ scenes:
         anchor: question
         text: |-
           You changed the gap, but a sound has been deleted, too. Is it OK to record it as it is?
-          Think of your answer, then go on.
+          Please think of your answer, then go on.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: explanation
-        text: Find out why it changed. If it has nothing to do with the purpose, keep it apart. If the project needs a related asset, handle them together.
+        text: Please find out why it changed. If it has nothing to do with the purpose, keep it apart. If the project needs a related asset, handle them together.
         waitFor: advance
     - Pura.say:
         styles:
           - pura
         anchor: caution-0
-        text: When a file has changed outside the editor, too, make sure you won't lose your unsaved edits before you load that change.
+        text: This is important. When a file has changed outside the editor, too, please make sure you will not lose your unsaved edits before you load that change.
         waitFor: advance
     - Moko.say:
         styles:
           - moko
         anchor: caution-1
-        text: Sometimes two changes are in the same project file. Then choosing by file might not be able to separate them.
+        text: So two changes can end up in the same project file? Then choosing by file might not split them.
         waitFor: advance
     - Moko.setSkin: MokoCelebrate
     - Moko.say:
         styles:
           - moko
         anchor: takeaway
-        text: Let's tell the change we meant from the others. We leave it uncommitted here. If you couldn't really do it, record it as not done. Next, we'll record only the change to the gap.
+        text: I can tell the change I meant from the rest! I leave it uncommitted here. If I couldn't do it, I write it down as not done. Next, we record only the change to the gap.
         waitFor: advance
 bubbleStyles:
   pura:
