@@ -3,7 +3,7 @@
   "issue": "kubohiroya/turbowarp-plus-guides-editor#5",
   "course": "git",
   "lessons": 25,
-  "template": "0.15.0",
+  "template": "0.16.0",
   "sources": {
     "story/lessons/figures/repository.svg": "fb456ef48e36f6905c8832f7ac5b99f2837675701b4ec5ca4c9e191a4cba8436",
     "story/lessons/figures/results/repository-practice-1.svg": "2545b25006bf2702696cffa53c7f8cf841734269c452a30f1828bf3f75dad933",
