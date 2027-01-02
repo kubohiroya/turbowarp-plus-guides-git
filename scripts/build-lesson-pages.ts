@@ -8,7 +8,10 @@ import path from 'node:path';
 import {simulatorIntro} from './simulator-intro.ts';
 import {gitIndex, exercise, practiceLink, indexAssets, indexSources, unitDiagrams} from './git-index.ts';
 import {createHash} from 'node:crypto';
-import {analyse, checkGuideAnchors, glossaryPage, lineAnchor, linkTerms, readGlossary, targetScript, targetStyle, writeScriptPages, type Analysis, type Glossary} from './glossary.ts';
+import {analyse, checkGuideAnchors, glossaryPage, lineAnchor, linkTerms, readGlossary, targetScript, targetStyle, writeScriptPages} from '@kubohiroya/turbowarp-plus-guides-template/src/glossary.mjs';
+import template from '@kubohiroya/turbowarp-plus-guides-template/package.json' with {type: 'json'};
+type Analysis = ReturnType<typeof analyse>;
+type Glossary = Awaited<ReturnType<typeof readGlossary>>;
 const escape = (value: string) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 // Colors are variables so the same pages follow the reader's light or dark setting.
 const theme = ':root{color-scheme:light dark;--page:#f3f5fa;--ink:#263044;--card:#fff;--line:#d8dce7;--link:#584087;--soft:#eee8ff;--muted:#6b7389;--quote:#f7f5fc;--hit:#fff3c4}@media (prefers-color-scheme:dark){:root{--page:#172037;--ink:#edf2ff;--card:#222e47;--line:#435371;--link:#cabaff;--soft:#3e386b;--muted:#a3adc6;--quote:#2a3552;--hit:#5b4b12}}';
@@ -46,7 +49,7 @@ const transcript = (n: number, lesson: any, terms: {glossary: Glossary; analysis
         return `<h3>${escape(section.title)}</h3>${movie}<ol>${lines.join('')}</ol>${simulation}${sequence}`;
     }).join('');
 };
-/** 会話の場面の通し番号（glossary.ts の places と同じ数え方）。 */
+/** 会話の場面の通し番号（共通テンプレートの places と同じ数え方）。 */
 const sceneOrderOf = (analysis: Analysis, unit: string, _scene: string, index: number) => (analysis.sceneBase.get(unit) ?? 0) + index + 1;
 
 export async function buildLessonPages(root: string, course: any, lessons: any[]) {
@@ -252,7 +255,7 @@ export async function recordTalkBuild(root: string, course: any, lessons: any[])
     await addGuideNavigation(root, course.id);
     const output = path.join(root, 'docs/talk-lessons');
     const sha = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
-    const sources = [...(await visuals(root, lessons, false)).sources, 'scripts/record-first-save.mjs', 'scripts/conversation-visuals.ts', 'scripts/git-school.ts', 'scripts/git-routes.ts', 'story/applied-practice.json', 'scripts/guide-navigation.mjs', ...indexSources.map(file => 'scripts/' + file), ...indexAssets.map(file => 'story/' + file), 'story/course.json', 'story/glossary.yml', 'scripts/glossary.ts', ...(course.id === 'intro' ? [] : ['story/unit-notes.json']), ...lessons.flatMap(({entry}: any) => ['story/' + entry.source, 'story/' + entry.presentation]),
+    const sources = [...(await visuals(root, lessons, false)).sources, 'scripts/record-first-save.mjs', 'scripts/conversation-visuals.ts', 'scripts/git-school.ts', 'scripts/git-routes.ts', 'story/applied-practice.json', 'scripts/guide-navigation.mjs', ...indexSources.map(file => 'scripts/' + file), ...indexAssets.map(file => 'story/' + file), 'story/course.json', 'story/glossary.yml', ...(course.id === 'intro' ? [] : ['story/unit-notes.json']), ...lessons.flatMap(({entry}: any) => ['story/' + entry.source, 'story/' + entry.presentation]),
         ...['build-talk-lessons.ts', 'build-talk-assets.ts', 'cast-art.ts', 'build-lesson-pages.ts', 'lesson-dsl.ts'].map(s => 'scripts/' + s),
         ...['pura-explain.svg', 'moko-think.svg', 'moko-celebrate.svg'].map(s => 'story/assets/' + s),
         ...(course.id === 'intro' ? ['story/specialist-courses.json', 'exercises/talk/functions-practice.sprite3', 'exercises/talk/keyword-search.sprite3'] :
@@ -270,7 +273,7 @@ export async function recordTalkBuild(root: string, course: any, lessons: any[])
         '../star-lab.html', '../star-lab.css', '../star-lab.js', '../examples/first-save.mp4', '../conversation.js', '../git-school.css', 'index.json', 'index.html', '../glossary.html', ...glossary.scope.units.map(unit => 'scripts/' + unit + '.html'), ...(course.id === 'intro' ? ['specialists.html'] : ['../index.html', '../local.html', '../github.html', '../applied.html', 'applied.html', 'local.html', 'github.html', 'practice-checks.json']),
         ...lessons.map(({entry}: any) => entry.file), ...(await readdir(path.join(output, 'assets'))).map(file => 'assets/' + file)];
     await writeFile(path.join(output, 'build-manifest.json'), JSON.stringify({version: 1, issue: 'kubohiroya/turbowarp-plus-guides-editor#5',
-        course: course.id, lessons: lessons.length,
+        course: course.id, lessons: lessons.length, template: template.version,
         sources: Object.fromEntries(await Promise.all(sources.map(async file => [file, sha(await readFile(path.join(root, file)))]))),
         files: Object.fromEntries(await Promise.all(files.map(async file => [file, sha(await readFile(path.join(output, file)))])))}, null, 2) + '\n');
 }

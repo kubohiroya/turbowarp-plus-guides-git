@@ -118,9 +118,9 @@ npm run check:dsl
 
 ### 用語索引の共通処理
 
-このリポジトリの `scripts/glossary.ts` が用語の照合、初出検査、索引と台本ページ生成の正本です。入門講座とGit講座は `story/glossary.yml` で説明箇所を指定します。専門講座では `scripts/load-specialist.mjs` と `scripts/specialist-glossary.mjs` が台本と `story/terms.tsv` を読み、最初の出現に説明を付けます。台本のセリフは変更しません。
+用語の照合、初出検査、索引と台本ページの生成は、全講座で [講座の共通テンプレート](https://github.com/kubohiroya/turbowarp-plus-guides-template) の `src/glossary.mjs` を使います。入門講座とGit講座は `story/glossary.yml` で説明箇所を指定します。専門講座は台本と `story/terms.tsv` から、最初の出現に説明を付けます。台本のセリフは変更しません。
 
-各講座ではレビュー済みのGit講座をチェックアウトし、対象講座のルートで `node scripts/sync-glossary.mjs ../turbowarp-plus-guides-git` を実行して更新します。コミットとファイルのハッシュは glossary.lock.json に固定します。通常のビルドと検査はネットワーク不要で、更新を自動追従しません。更新後は各講座で再生成し、`npm run check:glossary` を実行します。
+版は各講座の `package.json` と `package-lock.json` で固定します。更新するときは依存の版を上げて再生成し、`npm run check:glossary` を実行します。
 
 ## 英語版
 
