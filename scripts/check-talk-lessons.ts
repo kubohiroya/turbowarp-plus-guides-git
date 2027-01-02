@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 import {checkRoutes, appliedPlan} from './git-routes.ts';
-import {readGlossary} from './glossary.ts';
+import {readGlossary} from '@kubohiroya/turbowarp-plus-guides-template/src/glossary.mjs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';

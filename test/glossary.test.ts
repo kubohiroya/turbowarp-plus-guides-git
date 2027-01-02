@@ -5,7 +5,7 @@ import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import {readCourse} from '../scripts/lesson-dsl.ts';
-import {analyse, findTerms, lineAnchor, readGlossary, readGuidePages, type Glossary} from '../scripts/glossary.ts';
+import {analyse, findTerms, lineAnchor, readGlossary, readGuidePages} from '@kubohiroya/turbowarp-plus-guides-template/src/glossary.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 
@@ -18,7 +18,7 @@ test('順に読むと、用語は説明より前に使われない', async () =>
 test('説明より前の使用を見つけ、同じ場面の問いかけは導入として許す', () => {
     const lesson = (id: string, lines: [string, string][]) => ({entry: {id}, manifest: {title: id, sections: [
         {id: 'motivation', title: '動機', steps: lines.map(([line, text]) => ({id: line, actor: 'pura', text}))}]}});
-    const glossary: Glossary = {title: 't', scope: {units: ['a', 'b']}, guideBase: '', terms: [
+    const glossary: any = {title: 't', scope: {units: ['a', 'b']}, guideBase: '', terms: [
         {id: 'commit', term: 'コミット', reading: 'こみっと', match: ['コミット'], definition: '', explained: [{unit: 'b', line: 'def'}]}]};
     const early = analyse(glossary, [lesson('a', [['x', 'コミットしよう']]), lesson('b', [['def', '記録することをコミットと呼ぶよ']])]);
     assert.equal(early.problems.length, 1);
@@ -110,7 +110,7 @@ test('複数の説明・except・二つの用語への一致を扱う', () => {
 });
 
 test('機能ガイドの節を読む順に検査し、用語リンクを付け直せる', async () => {
-    const {analyse: run, linkGuidePage, parseGuide} = await import('../scripts/glossary.ts');
+    const {analyse: run, linkGuidePage, parseGuide} = await import('@kubohiroya/turbowarp-plus-guides-template/src/glossary.mjs');
     const html = (body: string) => `<html><head><title>x</title></head><body><header>ヘッダーのコミット</header><main><p class="breadcrumb">パンくずのコミット</p><h1>保存</h1>${body}</main></body></html>`;
     const pages = [
         {page: 'save', title: '保存', file: '', html: html('<section id="a"><h2>保存する</h2><p>保存したらコミットします。</p></section><section id="b"><h2>記録</h2><p>変更を記録することをコミットと呼びます。コミットは何度でも。</p><!-- lesson-block:start --><p>コミット</p><!-- lesson-block:end --></section>')},
