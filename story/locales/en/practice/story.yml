@@ -12,7 +12,7 @@ strings:
     en: Unit 19 / Compare what you see and hear
   - ja: 浜辺から始めたら、何が変わる？
     en: What changes if it starts on the beach?
-  - ja: 乙姫から箱を受け取る場面を変えてみよう。まず背景だけ、次に音も替えて、最後の浜辺へ移ったときの印象を比べよう。
+  - ja: 乙姫から箱を受け取る場面を変えてみましょう。まず背景だけ、次に音も替えて、最後の浜辺へ移ったときの印象を比べましょう。
     en: Let's change the scene where Urashima is given the box by the Princess. Change just the backdrop first, then the sound, too, and compare how it feels when it moves to the beach at the end.
   - ja: 最初の場面 <1>welcome</1>
     en: 'First scene: <1>welcome</1>'
@@ -36,11 +36,11 @@ strings:
     en: Go back to the first picture and sound
   - ja: 絵が出ないときは、どこを調べる？
     en: If a picture doesn't show, where do you look?
-  - ja: 素材が見つからない例を試そう。この練習でファイルが消えることはないよ。
+  - ja: 素材が見つからない例を試しましょう。この練習でファイルが消えることはありませんよ。
     en: Let's try an example where an asset can't be found. No files disappear in this practice.
   - ja: 4つの素材の出典と条件を調べる
     en: Look up the sources and terms of the 4 assets
-  - ja: 作品に入っている素材の参照先だけを変更したよ。外から素材を足すなら、作者・出典・変更内容・再配布の条件を確認し、CREDITS.json に記録しよう。
+  - ja: 作品に入っている素材の参照先だけを変更しましたよ。外から素材を足すなら、作者・出典・変更内容・再配布の条件を確認し、CREDITS.json に記録しましょう。
     en: You only changed which assets in the project are used. If you add an asset from outside, check the author, the source, what was changed and the terms for sharing it again, and record them in CREDITS.json.
   - ja: ファイルを使わずに第18単元を模擬練習する
     en: Practice Unit 18 without using files
@@ -58,11 +58,11 @@ strings:
     en: Please don't open this tamatebako.
   - ja: プラ
     en: Pura
-  - ja: 箱の名前を伝えたいね。Bを試したあと、丁寧な言い方のAに戻そう。Bの記録も残るかな？
+  - ja: 箱の名前を伝えたいですね。Bを試したあと、丁寧な言い方のAに戻しましょう。Bの記録も残るでしょうか？
     en: We want to say what the box is called. After you try B, go back to A, the way it was said at first. Will the record of B stay, too?
   - ja: 練習用の作品で試そう（ひとり用）
     en: Try it in a practice project (for one person)
-  - ja: 下のZIPを練習ごとに新しく展開しよう。元の作品は触らず、展開した <1>tamatebako</1> フォルダーだけを使うよ。班の作品と分けて、ここでは main の開始版Aから練習しよう。記録者の練習用の名前とアドレスは、このフォルダーだけに設定済みだよ。
+  - ja: 下のZIPを練習ごとに新しく展開しましょう。元の作品は触らず、展開した <1>tamatebako</1> フォルダーだけを使いますよ。班の作品と分けて、ここでは main の開始版Aから練習しましょう。記録者の練習用の名前とアドレスは、このフォルダーだけに設定済みですよ。
     en: Unpack the ZIP below again for each practice. Leave the original project alone, and use only the unpacked <1>tamatebako</1> folder. Keep it apart from your group's project, and start here from starting version A on main. A practice name and address for the person recording are already set, only in this folder.
   - ja: '<1>練習用ZIPを保存（6.4 MB）</1>
 
@@ -70,31 +70,31 @@ strings:
     en: '<1>Save the practice ZIP (6.4 MB)</1>
 
       <2>Open Plus Editor in another tab ↗</2>'
-  - ja: パソコンの Chrome か Edge で「ファイル」→「別の場所から開く」→「フォルダを開く…」を選び、展開したフォルダーを開こう。まず緑の旗で上演し、スペースキーで先に進もう。停止してからステージを選び、台本のアイコンから YAML を開いてね。
+  - ja: パソコンの Chrome か Edge で「ファイル」→「別の場所から開く」→「フォルダを開く…」を選び、展開したフォルダーを開きましょう。まず緑の旗で上演し、スペースキーで先に進みましょう。停止してからステージを選び、台本のアイコンから YAML を開いてくださいね。
     en: In Chrome or Edge on a computer, choose "File" → "Open from Another Location" → "Open Folder…", and open the unpacked folder. First perform it with the green flag, and go on with the Space key. Stop it, select the Stage, and open the YAML from the script icon.
-  - ja: <1>welcome</1> の <2>Princess.say</2> の <3>text</3> だけを上のBに変更。句読点も合わせよう。検証して保存し、作品も保存。下で確認しよう。
+  - ja: <1>welcome</1> の <2>Princess.say</2> の <3>text</3> だけを上のBに変更。句読点も合わせましょう。検証して保存し、作品も保存。下で確認しましょう。
     en: Change only <3>text</3> of <2>Princess.say</2> in <1>welcome</1> to B above. Match the punctuation, too. Validate it and save it, then save the project. Check it below.
-  - ja: 「ローカル Git」の「コミット」を開こう。「ファイル単位の一覧」で <1>project.source.json</1> を確認して選択。「B　箱の名前が伝わるようにする」と理由を書き、「コミットの実行」を押そう。下でもう一度確認しよう。
+  - ja: 「ローカル Git」の「コミット」を開きましょう。「ファイル単位の一覧」で <1>project.source.json</1> を確認して選択。「B　箱の名前が伝わるようにする」と理由を書き、「コミットの実行」を押しましょう。下でもう一度確認しましょう。
     en: 'Open "Commit" in "Local Git". Under "List by file", check <1>project.source.json</1> and select it. Write the reason, "B: Say what the box is called", and press "Run commit". Check it below once more.'
-  - ja: 'Bの上演を確認し、未保存・未記録の変更がない状態で、フォルダーごと複製。Bを残し、コピーを開こう。コピーのGit履歴で「A: 乙姫が箱の約束を伝える」のメニューから「この版に戻す…」を選び、対象を読んで「復元してコミット」を押そう。「この版を開く」だけでは作業中の作品は変わらないよ。'
+  - ja: 'Bの上演を確認し、未保存・未記録の変更がない状態で、フォルダーごと複製。Bを残し、コピーを開きましょう。コピーのGit履歴で「A: 乙姫が箱の約束を伝える」のメニューから「この版に戻す…」を選び、対象を読んで「復元してコミット」を押しましょう。「この版を開く」だけでは作業中の作品は変わりませんよ。'
     en: 'Check how B performs, make sure there are no unsaved or unrecorded changes, and copy the whole folder. Keep B, and open the copy. In the copy''s Git history, choose "Restore This Version…" from the menu of "A: The Princess asks for a promise about the box", read what it affects, and press "Restore and Record". "Open This Version" alone doesn''t change the project you''re working on.'
-  - ja: もう一度上演して、乙姫がAのセリフを言い、浦島が「はい、約束します。」と答えるか見よう。下の「練習フォルダーを選ぶ」で、復元したコピーの履歴を確認しよう。
+  - ja: もう一度上演して、乙姫がAのセリフを言い、浦島が「はい、約束します。」と答えるか見ましょう。下の「練習フォルダーを選ぶ」で、復元したコピーの履歴を確認しましょう。
     en: Perform it once more, and see whether the Princess says the line of A and Urashima answers "I promise." With "Choose the practice folder" below, check the history of the restored copy.
   - ja: セリフは一つなのに、4か所変わるのはなぜ？
     en: It's just one line. Why do 4 places change?
-  - ja: セリフは台本の <1>text</1> の中にあるよ。文字が変わると、台本の長さを表す <2>byteLength</2> や、同じ台本か確かめるための <3>integrity</3> と <4>sourceIntegrity</4> も更新されるよ。自分で直す必要はないよ。
+  - ja: セリフは台本の <1>text</1> の中にありますよ。文字が変わると、台本の長さを表す <2>byteLength</2> や、同じ台本か確かめるための <3>integrity</3> と <4>sourceIntegrity</4> も更新されますよ。自分で直す必要はありませんよ。
     en: The line is inside <1>text</1> of the script. When the words change, <2>byteLength</2>, which gives the length of the script, and <3>integrity</3> and <4>sourceIntegrity</4>, which check that it's the same script, are updated, too. You don't need to fix them yourself.
-  - ja: 手でセリフを元に戻した場合は、変更を消す前に保存先を確かめてね。迷ったら記録済みのBをもう一度複製して、コピーの履歴からAを選ぼう。
+  - ja: 手でセリフを元に戻した場合は、変更を消す前に保存先を確かめてくださいね。迷ったら記録済みのBをもう一度複製して、コピーの履歴からAを選びましょう。
     en: If you put the line back by hand, check where it's saved before you discard changes. If you aren't sure, copy the recorded B once more, and choose A from the copy's history.
-  - ja: '<1>welcome</1> の <2>stage: Dragon Castle</2> を <3>stage: Beach1</3> に。検証して保存し、作品を保存。上演し、下で確認しよう。'
+  - ja: '<1>welcome</1> の <2>stage: Dragon Castle</2> を <3>stage: Beach1</3> に。検証して保存し、作品を保存。上演し、下で確認しましょう。'
     en: 'In <1>welcome</1>, change <2>stage: Dragon Castle</2> to <3>stage: Beach1</3>. Validate and save it, then save the project. Perform it, and check it below.'
-  - ja: '同じ場面の <1>sound: Gong</1> を <2>sound: Ocean Wave</2> に。保存と確認を繰り返そう。<3>assets</3> の一覧と <4>ending</4> はそのままにしてね。'
+  - ja: '同じ場面の <1>sound: Gong</1> を <2>sound: Ocean Wave</2> に。保存と確認を繰り返しましょう。<3>assets</3> の一覧と <4>ending</4> はそのままにしてくださいね。'
     en: 'In the same scene, change <1>sound: Gong</1> to <2>sound: Ocean Wave</2>. Save and check again. Leave the list of <3>assets</3> and <4>ending</4> as they are.'
-  - ja: 音が鳴り始めるのはいつ？　乙姫が話す間も聞こえる？　両方の場面を上演して比べよう。残したい変更だけをコミットし、別コピーでも上演してみよう。
+  - ja: 音が鳴り始めるのはいつ？　乙姫が話す間も聞こえる？　両方の場面を上演して比べましょう。残したい変更だけをコミットし、別コピーでも上演してみましょう。
     en: When does the sound start? Can you still hear it while the Princess is speaking? Perform both scenes and compare. Commit only the changes you want to keep, and perform it in another copy, too.
   - ja: 保存した結果を確かめる
     en: Check what you saved
-  - ja: 練習フォルダーをここにドロップするか、ボタンで選ぼう。保存し直したら「もう一度確認」を押してね。
+  - ja: 練習フォルダーをここにドロップするか、ボタンで選びましょう。保存し直したら「もう一度確認」を押してくださいね。
     en: Drop the practice folder here, or choose it with the button. When you've saved again, press "Check again".
   - ja: 練習フォルダーを選ぶ
     en: Choose the practice folder
@@ -110,7 +110,7 @@ strings:
     en: Unit 22 / Practice a review alone
   - ja: 「箱を開けずに持ち帰る」結末になった？
     en: Does it end with "taking the box home without opening it"?
-  - ja: '相談 #1 を受けて作者が浜辺のセリフを二つ変えたよ。レビューする人と作者を交代しながら、提案を確かめよう。GitHubへの投稿や作品の変更はありません。'
+  - ja: '相談 #1 を受けて作者が浜辺のセリフを二つ変えましたよ。レビューする人と作者を交代しながら、提案を確かめましょう。GitHubへの投稿や作品の変更はありません。'
     en: 'After issue #1, the author changed two lines on the beach. Take turns being the reviewer and the author, and check the proposal. Nothing is posted to GitHub, and no project is changed.'
   - ja: 指摘
     en: Comment
@@ -146,25 +146,25 @@ strings:
     en: Only the sound changed
   - ja: 背景と音を変更
     en: Backdrop and sound changed
-  - ja: 両方とも浜辺だね。
+  - ja: 両方とも浜辺ですね。
     en: 'Both scenes are on the beach. '
-  - ja: 竜宮城から浜辺に移るね。
+  - ja: 竜宮城から浜辺に移りますね。
     en: 'It moves from Dragon Castle to the beach. '
-  - ja: どちらも波の音。音だけで場面の変化に気づけるかな？
+  - ja: どちらも波の音。音だけで場面の変化に気づけるでしょうか？
     en: Both have the sound of waves. Can you tell from the sound alone that the scene changes?
-  - ja: ゴーンと鳴る音と波の音を聞き比べてみよう。
+  - ja: ゴーンと鳴る音と波の音を聞き比べてみましょう。
     en: Compare the booming gong with the sound of the waves.
   - ja: 　{0} ／ {1}
     en: ' {0} / {1}'
-  - ja: 素材一覧には Beach1 があるのに、別コピーの assets に画像がないよ。
+  - ja: 素材一覧には Beach1 があるのに、別コピーの assets に画像がありませんよ。
     en: Beach1 is in the list of assets, but the image isn't in assets in the other copy.
   - ja: 台本の Beach1 を Beach に書き直す
     en: Change Beach1 in the script to Beach
   - ja: 開始版から同じ画像を戻し、別コピーで上演する
     en: Put back the same image from the starting version, and perform it in another copy
-  - ja: 名前を変えても画像は戻らないよ。逆に画像があって絵が出ないときは、台本と一覧の名前を照らし合わせよう。
+  - ja: 名前を変えても画像は戻りませんよ。逆に画像があって絵が出ないときは、台本と一覧の名前を照らし合わせましょう。
     en: Changing the name doesn't bring the image back. When the image is there but doesn't show, compare the names in the script and in the list.
-  - ja: 元の画像を戻せば、同じ名前で呼び出せるね。台本だけを渡しても上演できないよ。
+  - ja: 元の画像を戻せば、同じ名前で呼び出せますね。台本だけを渡しても上演できませんよ。
     en: Once the original image is back, it can be called by the same name. Handing over just the script isn't enough to perform it.
   - ja: 変更した作品を配る前に確認することは？
     en: What do you check before you share a project you've changed?
@@ -172,15 +172,15 @@ strings:
     en: Check the sources and terms of use of the pictures and sounds, and add a record of the changes and the credits required
   - ja: 自分のパソコンで再生できれば十分
     en: It's enough if it plays on my own computer
-  - ja: この4点は MPL-2.0。乙姫の絵には別の条件があるよ。作品の CREDITS.json と LICENSE も一緒に確認しよう。
+  - ja: この4点は MPL-2.0。乙姫の絵には別の条件がありますよ。作品の CREDITS.json と LICENSE も一緒に確認しましょう。
     en: These 4 are under MPL-2.0. The picture of the Princess has different terms. Check CREDITS.json and LICENSE in the project, too.
-  - ja: 再生できることと、配布の条件を守ることは別だよ。上の出典を開いてみよう。
+  - ja: 再生できることと、配布の条件を守ることは別ですよ。上の出典を開いてみましょう。
     en: Being able to play it and keeping to the terms for sharing it are different things. Open the sources above.
-  - ja: どの絵と音を残す？　音とセリフの重なり、出典と配布条件の確認結果を書こう。
+  - ja: どの絵と音を残す？　音とセリフの重なり、出典と配布条件の確認結果を書きましょう。
     en: Which pictures and sounds do you keep? Write how the sound and the lines overlap, and what you found out about the sources and terms.
-  - ja: なぜAを選んだ？　Bとの違いと、上演したときの乙姫の言葉と浦島の返事を書こう。
+  - ja: なぜAを選びましたか？　Bとの違いと、上演したときの乙姫の言葉と浦島の返事を書きましょう。
     en: Why did you choose A? Write how it differs from B, and what the Princess says and Urashima answers in the performance.
-  - ja: '相談 #1 の目的は？　差分、再生手順、提案版と修正版の上演で気づいたことを書こう。'
+  - ja: '相談 #1 の目的は？　差分、再生手順、提案版と修正版の上演で気づいたことを書きましょう。'
     en: 'What is issue #1 for? Write what you noticed in the diff, the steps to play it, and the performances of the proposed and the fixed versions.'
   - ja: 玉手箱の約束　ひとり用練習
     en: 'The Promise of the Tamatebako: practice for one person'
@@ -222,7 +222,7 @@ strings:
     en: 'Proposed version: waiting to play'
   - ja: 修正版を再生
     en: Play the fixed version
-  - ja: 再生したら「次へ」で最後まで見よう。絵とセリフは合っているかな？
+  - ja: 再生したら「次へ」で最後まで見ましょう。絵とセリフは合っているでしょうか？
     en: Once it plays, use "Next" to watch it to the end. Do the picture and the words match?
   - ja: レビュアーとして、どの指摘を送る？
     en: You're the reviewer. Which comment do you send?
@@ -232,23 +232,23 @@ strings:
     en: The box is open in the last picture. Please use the closed box, to match the line about taking it home
   - ja: なんとなく変だから直してほしい
     en: It feels a bit odd, so please fix it
-  - ja: 差分だけで決めず、提案版を最後まで再生してみよう。
+  - ja: 差分だけで決めず、提案版を最後まで再生してみましょう。
     en: Don't decide from the diff alone. Play the proposed version to the end.
-  - ja: 言葉は合っているね。箱のふたと煙を見てみよう。
+  - ja: 言葉は合っていますね。箱のふたと煙を見てみましょう。
     en: The words are right. Now look at the lid of the box and the smoke.
-  - ja: どの場面で何が起きたか、どうなってほしいかを伝えよう。
+  - ja: どの場面で何が起きたか、どうなってほしいかを伝えましょう。
     en: Say in which scene, what happened, and what you'd like it to be.
-  - ja: 提案者が同じ現象を確かめられるように、指摘に添える情報を選ぼう。
+  - ja: 提案者が同じ現象を確かめられるように、指摘に添える情報を選びましょう。
     en: Choose what to add to your comment, so that the author can check the same thing.
   - ja: 提案版1の浜辺で「持って帰ろう」の絵を確認。差分ではセリフだけ変わり、姿は開けるまま
     en: I looked at the "take it home" picture on the beach in proposed version 1. In the diff, only the lines changed, and the pose is still the open one
   - ja: 修正版のことは作者に任せる
     en: I leave the fixed version to the author
-  - ja: どの版のどの場面か、差分と上演の両方を伝えよう。
+  - ja: どの版のどの場面か、差分と上演の両方を伝えましょう。
     en: Say which version and which scene, and tell both the diff and the performance.
   - ja: 届いた指摘　「最後の絵では箱が開いています。持ち帰るなら閉じたままにしてください」
     en: 'The comment you received: "In the last picture, the box is open. If Urashima takes it home, please keep it closed."'
-  - ja: 今度は作者だよ。修正を選んで記録しよう。
+  - ja: 今度は作者ですよ。修正を選んで記録しましょう。
     en: Now you're the author. Choose a fix and record it.
   - ja: セリフを「絶対に開けないよ」に変更
     en: Change the line to "I'll never open it"
@@ -256,23 +256,23 @@ strings:
     en: Change the backdrop to Dragon Castle
   - ja: 最後の姿を Urashima-box-1 に変更
     en: Change the last pose to Urashima-box-1
-  - ja: 箱を開けた姿が残るよ。最後の Urashima.show で指定する絵を見直そう。
+  - ja: 箱を開けた姿が残りますよ。最後の Urashima.show で指定する絵を見直しましょう。
     en: The pose with the open box is still there. Look again at the picture named in the last Urashima.show.
-  - ja: 作者が修正版を記録したよ。新しい差分と上演の両方を確認しよう。
+  - ja: 作者が修正版を記録しましたよ。新しい差分と上演の両方を確認しましょう。
     en: The author recorded a fixed version. Check both the new diff and the performance.
-  - ja: レビュアーに戻ろう。指摘は解決した？
+  - ja: レビュアーに戻りましょう。指摘は解決した？
     en: You're the reviewer again. Is the comment resolved?
   - ja: 箱が閉じたまま、持ち帰ると言った。指摘を解決する
     en: The box stayed closed, and Urashima said it goes home. Resolve the comment
   - ja: まだ煙が出ているので再修正を頼む
     en: There's still smoke, so ask for another fix
-  - ja: 前に見たのは提案版。修正版も最後まで再生してから判断しよう。
+  - ja: 前に見たのは提案版。修正版も最後まで再生してから判断しましょう。
     en: What you saw before was the proposed version. Play the fixed version to the end, too, before you decide.
-  - ja: 修正版の最後の姿をもう一度見よう。箱のふたはどうなっているかな？
+  - ja: 修正版の最後の姿をもう一度見ましょう。箱のふたはどうなっているでしょうか？
     en: Look at the last pose in the fixed version once more. What about the lid of the box?
   - ja: ✓ レビュー完了　絵とセリフの食い違いを伝え、作者が絵を変更。修正版の上演で約束を守る結末を確認しました。
     en: '✓ Review finished: you said that the picture and the words didn''t match, and the author changed the picture. You checked in the performance of the fixed version that the promise is kept at the end.'
-  - ja: 差分では変更した場所、上演では見え方を確認できたね。実際の共同作業でも、直ったことを確かめてから返事をしよう。
+  - ja: 差分では変更した場所、上演では見え方を確認できましたね。実際の共同作業でも、直ったことを確かめてから返事をしましょう。
     en: You checked the changed places in the diff, and how it looks in the performance. When you really work together, too, make sure it's fixed before you answer.
   - ja: 浦島が箱を開け、煙が出ている
     en: Urashima has opened the box, and smoke is coming out
@@ -286,41 +286,41 @@ strings:
     en: 'Next: see the ending'
   - ja: もう一度再生
     en: Play again
-  - ja: Bの記録を確認できません。練習用の開始版Aからセリフだけを変え、理由を書いてコミットしよう。
+  - ja: Bの記録を確認できません。練習用の開始版Aからセリフだけを変え、理由を書いてコミットしましょう。
     en: The record of B can't be confirmed. From the practice starting version A, change only the line, write the reason and commit it.
-  - ja: 履歴は判定できません。ZIPを展開した main の練習フォルダーを使ってね。履歴を圧縮した場合は対象外です。
+  - ja: 履歴は判定できません。ZIPを展開した main の練習フォルダーを使ってくださいね。履歴を圧縮した場合は対象外です。
     en: The history can't be checked. Use the practice folder on main, unpacked from the ZIP. A packed (compressed) history isn't covered.
-  - ja: 保存できました。まだAのままなので、次にBをコミットしよう。
+  - ja: 保存できました。まだAのままなので、次にBをコミットしましょう。
     en: It's saved. It's still A, so commit B next.
   - ja: 履歴は開始版Aだけです。
     en: The history has only starting version A.
-  - ja: ✓ Bを記録しました。履歴のAから「この版に戻す…」を試そう。
+  - ja: ✓ Bを記録しました。履歴のAから「この版に戻す…」を試しましょう。
     en: ✓ B is recorded. Now try "Restore This Version…" on A in the history.
-  - ja: Bが最新です。セリフを書き戻すだけでは復元の記録は残りません。未記録の変更を確認しよう。
+  - ja: Bが最新です。セリフを書き戻すだけでは復元の記録は残りません。未記録の変更を確認しましょう。
     en: B is the latest. Just writing the line back doesn't leave a record of restoring. Check the changes you haven't recorded.
   - ja: Bのあとに開始版Aを復元した記録が見つかりません。手で書き直した記録と、履歴からの復元は区別します。
     en: There's no record of restoring starting version A after B. Rewriting it by hand and restoring it from the history are treated as different records.
-  - ja: ✓ A → B → 復元を確認。Bを残して、Aと同じ内容の版が増えました。乙姫と浦島のやりとりを上演してみよう。
+  - ja: ✓ A → B → 復元を確認。Bを残して、Aと同じ内容の版が増えました。乙姫と浦島のやりとりを上演してみましょう。
     en: '✓ A → B → restore: confirmed. B is still there, and there''s one more version with the same content as A. Now perform what the Princess and Urashima say to each other.'
-  - ja: Aの復元記録はありますが、作業中のセリフが違います。保存先と最新の差分を確認しよう。
+  - ja: Aの復元記録はありますが、作業中のセリフが違います。保存先と最新の差分を確認しましょう。
     en: There's a record of restoring A, but the line you're working on is different. Check where it's saved and the latest diff.
-  - ja: 練習用の作品を読み取れません。project.source.json があるフォルダーを選び、Plus Editor で台本を検証して作品を保存し直そう。
+  - ja: 練習用の作品を読み取れません。project.source.json があるフォルダーを選び、Plus Editor で台本を検証して作品を保存し直しましょう。
     en: The practice project can't be read. Choose the folder with project.source.json, validate the script in Plus Editor, and save the project again.
-  - ja: '{0} のファイルがないか、中身が異なります。新しく展開した同じZIPの assets から元のファイルを戻そう。'
+  - ja: '{0} のファイルがないか、中身が異なります。新しく展開した同じZIPの assets から元のファイルを戻しましょう。'
     en: The file for {0} is missing, or its content is different. Put back the original file from assets in the same ZIP, freshly unpacked.
-  - ja: 開始版です。まず welcome の背景だけ替えてみよう。
+  - ja: 開始版です。まず welcome の背景だけ替えてみましょう。
     en: This is the starting version. First change only the backdrop of welcome.
-  - ja: ✓ 背景だけ替わりました。Gong を聞いてから音も替えよう。
+  - ja: ✓ 背景だけ替わりました。Gong を聞いてから音も替えましょう。
     en: ✓ Only the backdrop changed. Listen to Gong, then change the sound, too.
-  - ja: ✓ 背景と音が替わり、ending は元のままです。場面が変わる合図は分かるかな？
+  - ja: ✓ 背景と音が替わり、ending は元のままです。場面が変わる合図は分かるでしょうか？
     en: ✓ The backdrop and the sound changed, and ending is as it was. Can you tell when the scene changes?
-  - ja: welcome の背景と音以外にも変更があるか、変更の順序が違います。ending と素材名を見直そう。
+  - ja: welcome の背景と音以外にも変更があるか、変更の順序が違います。ending と素材名を見直しましょう。
     en: Something other than the backdrop and sound of welcome changed, too, or the changes were made in a different order. Look again at ending and the names of the assets.
   - ja: ' 絵と音の4ファイルを確認しました。'
     en: ' Checked the 4 picture and sound files.'
   - ja: ' 台本のみ確認。素材ファイルは未確認です。'
     en: ' Checked the script only. The asset files aren''t checked.'
-  - ja: 練習の台本と違います。welcome の Princess.say だけを変更し、句読点やほかの行も確かめよう。
+  - ja: 練習の台本と違います。welcome の Princess.say だけを変更し、句読点やほかの行も確かめましょう。
     en: This differs from the practice script. Change only Princess.say in welcome, and check the punctuation and the other lines, too.
   - ja: Aのセリフです。
     en: This is the line of A.
@@ -338,7 +338,7 @@ strings:
     en: Please turn on JavaScript to practice.
   - ja: 練習の進み具合
     en: Practice progress
-  - ja: 理由や気づいたことを書こう。個人情報は書かないでね。
+  - ja: 理由や気づいたことを書きましょう。個人情報は書かないでくださいね。
     en: Write your reasons and what you noticed. Don't write personal information.
   - ja: 記録をテキストで保存
     en: Save the record as text
@@ -368,7 +368,7 @@ strings:
     en: Order
   - ja: 確認
     en: Check
-  - ja: 先に終わらせる仕事と、確認役を決めた理由を書こう。
+  - ja: 先に終わらせる仕事と、確認役を決めた理由を書きましょう。
     en: Write which work to finish first, and why you chose the person who checks.
   - ja: 競合解消
     en: Resolve the conflict
@@ -378,7 +378,7 @@ strings:
     en: Conflict
   - ja: 解消
     en: Resolve
-  - ja: 二人が残したいことは何だった？　合意した文を選んだ理由を書こう。
+  - ja: 二人が残したいことは何だった？　合意した文を選んだ理由を書きましょう。
     en: What did the two of them want to keep? Write why you chose the line you agreed on.
   - ja: 自動検査
     en: Automatic checks
@@ -386,7 +386,7 @@ strings:
     en: Change
   - ja: ログを読む
     en: Read the log
-  - ja: 最初のエラーは何だった？　検査の後で、人が確かめることも書こう。
+  - ja: 最初のエラーは何だった？　検査の後で、人が確かめることも書きましょう。
     en: What was the first error? Also write what a person checks after the automatic check.
   - ja: 公開・復帰
     en: Publishing and going back
@@ -398,7 +398,7 @@ strings:
     en: Check what's shared
   - ja: 復帰
     en: Go back
-  - ja: どの版を誰に見せる？　その理由と次に直したいことを書こう。
+  - ja: どの版を誰に見せる？　その理由と次に直したいことを書きましょう。
     en: Which version do you show, and to whom? Write why, and what you want to fix next.
   - ja: 浜辺
     en: Beach
@@ -416,7 +416,7 @@ strings:
     en: To the Advanced checklist
   - ja: ふりかえり
     en: Looking back
-  - ja: 下の記録に自分の考えを書き足して、保存しておこう。
+  - ja: 下の記録に自分の考えを書き足して、保存しておきましょう。
     en: Add your own thoughts to the record below, and save it.
   - ja: 第{1}単元の確認問題を解く
     en: Take the quiz for Unit {1}
@@ -448,7 +448,7 @@ strings:
     en: '<1>B: Moko''s idea</1>"{1}"'
   - ja: 二人が同じセリフを書き替えたら？
     en: What if two people rewrite the same line?
-  - ja: もとの一言は「この箱は開けないでくださいね。」。プラとモコは、それぞれ何を大切にしたのかな？
+  - ja: もとの一言は「この箱は開けないでくださいね。」。プラとモコは、それぞれ何を大切にしたのでしょうか？
     en: The original line is "Please don't open this box." What mattered most to Pura, and what to Moko?
   - ja: ① Aを本編に取り込む
     en: ① Merge A into main
@@ -456,7 +456,7 @@ strings:
     en: ② Merge B into main, too
   - ja: 乙姫の一言を比べよう
     en: Compare what the Princess says
-  - ja: 同じ開始版から分かれた二つの枝で、どちらも最初の場面の Princess.say を編集したよ。
+  - ja: 同じ開始版から分かれた二つの枝で、どちらも最初の場面の Princess.say を編集しましたよ。
     en: On two branches from the same starting version, both edited Princess.say in the first scene.
   - ja: プラの案Aを本編に統合。乙姫が「{0}」と伝える。
     en: Merged Pura's idea A into main. The Princess says "{0}"
@@ -464,11 +464,11 @@ strings:
     en: ✓ A is merged into main
   - ja: Bを取り込むと同じ行で競合。自動統合は停止。
     en: Merging B causes a conflict on the same line. The automatic merge stopped.
-  - ja: 今回はプラの案を先に本編に入れよう。まだ同じ行の取り合いは起きていないよ。
+  - ja: 今回はプラの案を先に本編に入れましょう。まだ同じ行の取り合いは起きていませんよ。
     en: This time, put Pura's idea into main first. There's no clash over the same line yet.
   - ja: どちらの変更を残す？
     en: Which change do you keep?
-  - ja: 競合は二人で決める合図だよ。印の上側が今の本編、下側が取り込みたいモコの案だね。
+  - ja: 競合は二人で決める合図ですよ。印の上側が今の本編、下側が取り込みたいモコの案ですね。
     en: A conflict is a sign for the two of you to decide. Above the markers is main as it is now, and below is Moko's idea, which you want to merge.
   - ja: '&lt; 台本を抜き出した例 &gt;
 
@@ -502,9 +502,9 @@ strings:
     en: Decide together what to keep
   - ja: 実際のGitで中止するとき
     en: To cancel it in real Git
-  - ja: 作業を記録してから統合を始めよう。外部Gitでマージ中なら、先生と状態を確認して <1>git merge --abort</1> で開始前に戻せるよ。すでに統合したAは残るよ。
+  - ja: 作業を記録してから統合を始めましょう。外部Gitでマージ中なら、先生と状態を確認して <1>git merge --abort</1> で開始前に戻せますよ。すでに統合したAは残りますよ。
     en: Record your work before you start a merge. If you're in the middle of a merge in external Git, check the state with your teacher. <1>git merge --abort</1> takes you back to before it started. A, which is already merged, stays.
-  - ja: 台本と、それが変わっていないか確かめるための情報が食い違うよ。正常な一方のコピーを使おう。
+  - ja: 台本と、それが変わっていないか確かめるための情報が食い違いますよ。正常な一方のコピーを使いましょう。
     en: The script and the value that checks whether it has changed won't match. Use one copy that works.
   - ja: Bの統合を中止。本編はAのまま。Bの枝も保持。
     en: Canceled merging B. main stays at A. The branch of B is kept, too.
@@ -512,9 +512,9 @@ strings:
     en: 'What we agreed on: say both not to open the tamatebako and the promise.'
   - ja: 両方の意図を一言にまとめよう
     en: Put both ideas into one line
-  - ja: プラの案を土台に、乙姫のセリフを書き直そう。この練習では「約束」「玉手箱」「開けない」を手がかりに確かめるよ。
+  - ja: プラの案を土台に、乙姫のセリフを書き直しましょう。この練習では「約束」「玉手箱」「開けない」を手がかりに確かめますよ。
     en: Starting from Pura's idea, rewrite what the Princess says. This practice looks for "promise", "tamatebako" and "open".
-  - ja: 実際は競合印のあるJSONを直接編集せず、先生と外部Gitで正常な一方を選び、Plus Editorで台本を保存し直すよ。他の変更も残ったか確認しよう。
+  - ja: 実際は競合印のあるJSONを直接編集せず、先生と外部Gitで正常な一方を選び、Plus Editorで台本を保存し直しますよ。他の変更も残ったか確認しましょう。
     en: For real, you don't edit JSON with conflict markers directly. With your teacher, choose one side that works in external Git, and save the script again in Plus Editor. Check that the other changes are still there, too.
   - ja: 合意例を入れる
     en: Put in a sample we could agree on
@@ -524,7 +524,7 @@ strings:
     en: 'First scene: what the Princess says'
   - ja: 競合印と練習用の語句を確認します。実際の台本の構文検査は別途必要です。
     en: Checks for conflict markers and the practice words. For a real script, you also need to check the syntax.
-  - ja: 競合印が残っているよ。印を含まないセリフだけにしよう。
+  - ja: 競合印が残っていますよ。印を含まないセリフだけにしましょう。
     en: There's still a conflict marker. Leave only the line, without markers.
   - ja: 約束
     en: promise
@@ -532,7 +532,7 @@ strings:
     en: tamatebako
   - ja: 開けない
     en: open
-  - ja: 箱の名前、開けないこと、約束の三つが伝わるかな？　合意例も参考にしよう。
+  - ja: 箱の名前、開けないこと、約束の三つが伝わるでしょうか？　合意例も参考にしましょう。
     en: 'Does it say all three: the name of the box, not opening it, and the promise? You can look at the sample, too.'
   - ja: 競合印なし。セリフを「{0}」にそろえ、統合版を記録。
     en: No conflict markers. Set the line to "{0}" and recorded the merged version.
@@ -542,9 +542,9 @@ strings:
     en: not updated
   - ja: <1>{1}の手元　{2}</1>{3}
     en: '<1>{1}''s copy: {2}</1>{3}'
-  - ja: 二人の手元も同じになったかな？
+  - ja: 二人の手元も同じになったでしょうか？
     en: Are both copies the same now?
-  - ja: 本編が変わっても二人の作業コピーは自動では変わらないよ。両方を更新して、結末まで見よう。
+  - ja: 本編が変わっても二人の作業コピーは自動では変わりませんよ。両方を更新して、結末まで見ましょう。
     en: When main changes, the two working copies don't change by themselves. Update both, and watch to the ending.
   - ja: プラの手元を更新
     en: Update Pura's copy
@@ -554,17 +554,17 @@ strings:
     en: Perform both copies
   - ja: '{0}が統合版を取得。'
     en: '{0} got the merged version.'
-  - ja: 更新前のコピーがあるよ。まだ取り込んでいない人の手元を更新しよう。
+  - ja: 更新前のコピーがありますよ。まだ取り込んでいない人の手元を更新しましょう。
     en: One copy isn't updated yet. Update the one that hasn't received the merge.
   - ja: 二人の結末を比べる
     en: Compare the two endings
-  - ja: 二人の画面で乙姫の言葉がそろったね。
+  - ja: 二人の画面で乙姫の言葉がそろいましたね。
     en: What the Princess says is the same on both screens.
   - ja: 両方で乙姫の一言が一致。最後はどちらも箱を開ける結末。
     en: The Princess's line matches in both. In both, the box is opened at the end.
-  - ja: 二人の版が一致したよ
+  - ja: 二人の版が一致しましたよ
     en: The two versions match
-  - ja: 本編に残ったのは二人で考えた一言。変えていない最後の場面もそろったね。
+  - ja: 本編に残ったのは二人で考えた一言。変えていない最後の場面もそろいましたね。
     en: What stays in main is the line the two of you came up with. The last scene, which you didn't change, matches, too.
   - ja: しまった！　開けちゃった！
     en: Oh no! I opened it!
@@ -590,7 +590,7 @@ strings:
     en: 'Practice PR #2, {0}: Check project / npm run check: {1}'
   - ja: 音のファイルが一つ足りないと？
     en: What if one sound file is missing?
-  - ja: 竜宮城の場面では Gong を使うよ。成功した版のファイル名を控えて、練習用の枝だけで外してみよう。
+  - ja: 竜宮城の場面では Gong を使いますよ。成功した版のファイル名を控えて、練習用の枝だけで外してみましょう。
     en: The Dragon Castle scene uses Gong. Write down the file name in the version that passed, and take it out only on a practice branch.
   - ja: 最初の場面　welcome
     en: 'First scene: welcome'
@@ -610,7 +610,7 @@ strings:
     en: ✓ Recorded where it is in C0
   - ja: C0　welcome の Gong を記録　{0}
     en: 'C0: recorded Gong of welcome, {0}'
-  - ja: 元に戻せるように、ファイル名と成功した版を先に記録しよう。
+  - ja: 元に戻せるように、ファイル名と成功した版を先に記録しましょう。
     en: First record the file name and the version that passed, so that you can put it back.
   - ja: '✓ 台本を読む
 
@@ -632,7 +632,7 @@ strings:
       Process completed with exit code 1'
   - ja: 最初のエラーから原因を探そう
     en: Find the cause from the first error
-  - ja: Checks は検査結果の一覧。失敗した処理を開いて、エラーが指す場所を調べよう。
+  - ja: Checks は検査結果の一覧。失敗した処理を開いて、エラーが指す場所を調べましょう。
     en: Checks is the list of check results. Open the step that failed, and look at the place the error points to.
   - ja: Checks　失敗ログを開く
     en: 'Checks: open the log of the failure'
@@ -646,21 +646,21 @@ strings:
     en: Put the failed version into main
   - ja: どこで何が起きた？
     en: What happened, and where?
-  - ja: 失敗の記録があるので検査は開始されているよ。実行記録自体がなければ、先生と権限や実行条件を確かめよう。
+  - ja: 失敗の記録があるので検査は開始されていますよ。実行記録自体がなければ、先生と権限や実行条件を確かめましょう。
     en: There's a record of a failure, so the check did start. If there's no record of a run at all, check the permissions and what makes it run with your teacher.
-  - ja: 最後の行は失敗したという結果。最初の Error にあるファイル名を見よう。
+  - ja: 最後の行は失敗したという結果。最初の Error にあるファイル名を見ましょう。
     en: The last line only says that it failed. Look at the file name in the first Error.
-  - ja: 統合を止めたよ。検査に失敗したので配布物は作らず、本編はC0を維持するよ。
+  - ja: 統合を止めましたよ。検査に失敗したので配布物は作らず、本編はC0を維持しますよ。
     en: The merge was stopped. The check failed, so nothing is made to release, and main stays at C0.
-  - ja: 推測で直す前に、Checks で失敗ログを開こう。
+  - ja: 推測で直す前に、Checks で失敗ログを開きましょう。
     en: Before you fix it by guessing, open the log of the failure in Checks.
   - ja: 最初のエラーは ENOENT。welcome の Gong のファイルが見つからない。
     en: The first error is ENOENT. The file of Gong for welcome can't be found.
   - ja: 同じPRに修正を追加しよう
     en: Add the fix to the same PR
-  - ja: 別の音を足すだけでは、台本が探しているファイルは見つからないよ。C0 の記録と照らし合わせよう。
+  - ja: 別の音を足すだけでは、台本が探しているファイルは見つかりませんよ。C0 の記録と照らし合わせましょう。
     en: Just adding another sound doesn't give the script the file it's looking for. Compare it with your record of C0.
-  - ja: ENOENT は、指定された場所にファイルやフォルダーがないという意味だよ。
+  - ja: ENOENT は、指定された場所にファイルやフォルダーがないという意味ですよ。
     en: ENOENT means that there's no file or folder at the place given.
   - ja: 変更せずに再実行
     en: Run it again without changes
@@ -676,13 +676,13 @@ strings:
     en: Ocean Wave (the sound of waves)
   - ja: Gong（竜宮城の音）
     en: Gong (the sound of Dragon Castle)
-  - ja: 同じ版を検査しても ENOENT は変わらないよ。ファイルを戻した新しいコミットで試そう。
+  - ja: 同じ版を検査しても ENOENT は変わりませんよ。ファイルを戻した新しいコミットで試しましょう。
     en: Checking the same version won't change ENOENT. Put the file back, and try with a new commit.
-  - ja: C0から戻す音を選ぼう。
+  - ja: C0から戻す音を選びましょう。
     en: Choose the sound to put back from C0.
-  - ja: 緑のチェックだけで安心かな？
+  - ja: 緑のチェックだけで安心でしょうか？
     en: Is a green check enough?
-  - ja: 素材がそろっても、どんな間でセリフが出るかは上演しないと分からないよ。音と乙姫の言葉の順番を確かめよう。
+  - ja: 素材がそろっても、どんな間でセリフが出るかは上演しないと分かりませんよ。音と乙姫の言葉の順番を確かめましょう。
     en: Even with all the assets there, you can't tell when the lines appear until you perform it. Check the order of the sound and what the Princess says.
   - ja: 上演待ち
     en: Waiting to perform
@@ -698,21 +698,21 @@ strings:
     en: After the sound ended
   - ja: 乙姫のセリフはいつ出た？
     en: When did the Princess's line appear?
-  - ja: 音を出すときは端末の音量に気をつけよう。聞きやすい大きさかどうかは、聞く人にも確かめてね。
+  - ja: 音を出すときは端末の音量に気をつけましょう。聞きやすい大きさかどうかは、聞く人にも確かめてくださいね。
     en: When you play the sound, watch the volume of your device. Ask the people listening whether it's easy to hear, too.
-  - ja: Gong が終わり、乙姫のセリフが出たよ。
+  - ja: Gong が終わり、乙姫のセリフが出ましたよ。
     en: Gong ended, and the Princess's line appeared.
   - ja: ♪ ゴーン…
     en: ♪ Gonnng…
-  - ja: 音が再生できないときは「音なしで順番を見る」を使おう。
+  - ja: 音が再生できないときは「音なしで順番を見る」を使いましょう。
     en: If the sound can't be played, use "See the order without sound".
   - ja: ♪ Gong が鳴っている間（約4.76秒）
     en: ♪ While Gong plays (about 4.76 seconds)
   - ja: 音の終わりへ進む
     en: Go to the end of the sound
-  - ja: Gong が鳴っている間は効果音の表示だよ。終わったときにどんな言葉が出るかな？
+  - ja: Gong が鳴っている間は効果音の表示ですよ。終わったときにどんな言葉が出るでしょうか？
     en: While Gong is playing, only the sound is shown. What words appear when it ends?
-  - ja: まず上演を最後まで見よう。音なしでも順番を確かめられるよ。
+  - ja: まず上演を最後まで見ましょう。音なしでも順番を確かめられますよ。
     en: First watch the performance to the end. You can check the order without sound, too.
   - ja: 音あり
     en: with sound
@@ -722,7 +722,7 @@ strings:
     en: In the performance, checked that the Princess's line comes after Gong ({0}).
   - ja: 同じPRで検査が成功
     en: The check passed in the same PR
-  - ja: ログをたどって素材を戻し、上演でも確かめられたね。検査の成功と本編への統合は別の操作だよ。
+  - ja: ログをたどって素材を戻し、上演でも確かめられましたね。検査の成功と本編への統合は別の操作ですよ。
     en: You followed the log, put the asset back, and checked it in a performance, too. Passing a check and merging into main are separate steps.
   - ja: 班内の成果物
     en: the files inside the group
@@ -732,7 +732,7 @@ strings:
     en: '<1>{0}: {1}</1>Commit <2>{2}</2>'
   - ja: 文化祭の作品をどこまで見せる？
     en: How far do you show the festival's project?
-  - ja: 班で確かめた事実にチェックを入れよう。公開の許可がないときも、班内で作品の版を残せるよ。
+  - ja: 班で確かめた事実にチェックを入れましょう。公開の許可がないときも、班内で作品の版を残せますよ。
     en: Check the boxes for what your group has made sure of. Even without permission to publish, you can keep a version inside the group.
   - ja: 班の点検メモ
     en: The group's check notes
@@ -754,17 +754,17 @@ strings:
     en: There's no personal or secret information in the project or its history
   - ja: 素材の条件とクレジットを確認した
     en: We checked the terms and credits of the assets
-  - ja: 管理者が文化祭版Aの一般公開を許可。配布する版の照合が必要だよ。
+  - ja: 管理者が文化祭版Aの一般公開を許可。配布する版の照合が必要ですよ。
     en: The administrator allowed publishing festival version A to everyone. You need to match the version you release.
   - ja: ✓ 文化祭版の一般公開を許可済み
     en: ✓ Publishing the festival version is allowed
   - ja: 模擬の管理者が文化祭版Aの一般公開を許可。
     en: The practice administrator allowed publishing festival version A to everyone.
-  - ja: 文化祭版について許可が出たよ。次は配布範囲を決めよう。
+  - ja: 文化祭版について許可が出ましたよ。次は配布範囲を決めましょう。
     en: The festival version is allowed now. Next, decide who gets to see it.
-  - ja: 班内で見せる場合も、履歴と素材の両方を確かめよう。
+  - ja: 班内で見せる場合も、履歴と素材の両方を確かめましょう。
     en: Even if you show it only inside the group, check both the history and the assets.
-  - ja: 一般公開には管理者の許可が必要だよ。相談するか、班内で確認しよう。
+  - ja: 一般公開には管理者の許可が必要ですよ。相談するか、班内で確認しましょう。
     en: You need the administrator's permission to publish to everyone. Ask, or check it inside the group.
   - ja: 一般公開を見送り、班内に限定。
     en: Not published; kept inside the group.
@@ -774,7 +774,7 @@ strings:
     en: Checked the project, history and assets. {0}
   - ja: 文化祭で使う版を確定しよう
     en: Fix the version for the festival
-  - ja: タグは特定の版につける目印。検査に通った本編と同じコミットを指すタグを選ぼう。
+  - ja: タグは特定の版につける目印。検査に通った本編と同じコミットを指すタグを選びましょう。
     en: A tag marks one particular version. Choose the tag that points to the same commit as main, which passed the check.
   - ja: 本編 main　／　検査成功
     en: main / check passed
@@ -792,9 +792,9 @@ strings:
     en: draft / d483110
   - ja: festival-1 ／ a12f401
     en: festival-1 / a12f401
-  - ja: この練習のIDは架空の短縮表示だよ。実際のテンプレートで公開するときは、管理者が許可した main の完全なコミットIDで照合するよ。
+  - ja: この練習のIDは架空の短縮表示ですよ。実際のテンプレートで公開するときは、管理者が許可した main の完全なコミットIDで照合しますよ。
     en: The IDs in this practice are made up and shortened. When you really publish with the template, the administrator matches the full commit ID of main that was allowed.
-  - ja: 下書きは検査待ちだよ。main の a12f401 と同じ版を選ぼう。
+  - ja: 下書きは検査待ちですよ。main の a12f401 と同じ版を選びましょう。
     en: The draft is waiting for its check. Choose the same version as a12f401 on main.
   - ja: A　festival-1 ／ a12f401 を{0}に用意。
     en: 'A: festival-1 / a12f401 is ready in {0}.'
@@ -812,7 +812,7 @@ strings:
     en: Changed a line in the copy. The released version is as it was.
   - ja: 受け取る人の側から確かめよう
     en: Check it as the person who receives it
-  - ja: 文化祭版を再生し、コピーを取得して編集してみよう。元の作品はそのままかな？
+  - ja: 文化祭版を再生し、コピーを取得して編集してみましょう。元の作品はそのままでしょうか？
     en: Play the festival version, get a copy and edit it. Does the original project stay as it was?
   - ja: 手元のコピー　a12f401
     en: 'Your copy: a12f401'
@@ -822,25 +822,25 @@ strings:
     en: Try the updated version B inside the group
   - ja: 許可・検査済みの改訂版Bを模擬公開
     en: Publish updated version B, allowed and checked (practice)
-  - ja: 配布した版をそのまま残すため、先に手元へコピーを取得しよう。
+  - ja: 配布した版をそのまま残すため、先に手元へコピーを取得しましょう。
     en: First get a copy, so that the released version stays as it is.
   - ja: コピーに反映
     en: Put it in the copy
   - ja: コピーの最後のセリフ
     en: The last line in the copy
-  - ja: 手元のコピーだけ、最後の言葉を別の言い方にしてみよう。
+  - ja: 手元のコピーだけ、最後の言葉を別の言い方にしてみましょう。
     en: Only in your copy, say the last words in a different way.
   - ja: 編集したコピー　「{0}」
     en: 'Edited copy: "{0}"'
-  - ja: 先に文化祭版の再生・取得・編集をすべて試そう。
+  - ja: 先に文化祭版の再生・取得・編集をすべて試しましょう。
     en: 'First try all three with the festival version: play, get a copy and edit.'
   - ja: 別の改訂版B　revision-2 ／ b73ca02 を検査後に{0}へ反映。
     en: Another version, updated version B (revision-2 / b73ca02), was checked and put in {0}.
   - ja: 改訂版で、箱が開いてしまった！
     en: In the updated version, the box is open!
-  - ja: Bは検査に通ったのに絵とセリフが合わないね。文化祭のタグを残したまま、変更を打ち消す新しい記録を作ろう。
+  - ja: Bは検査に通ったのに絵とセリフが合いませんね。文化祭のタグを残したまま、変更を打ち消す新しい記録を作りましょう。
     en: B passed the check, but the picture and the words don't match. Keep the festival's tag, and make a new record that cancels the change.
-  - ja: 今も配布中なのは B だよ。文化祭の記録は <1>festival-1</1> からたどれるよ。
+  - ja: 今も配布中なのは B ですよ。文化祭の記録は <1>festival-1</1> からたどれますよ。
     en: B is still the one being released. You can find the festival's record from <1>festival-1</1>.
   - ja: 文化祭のタグをBに付け替える
     en: Move the festival's tag to B
@@ -858,9 +858,9 @@ strings:
     en: 'History of main: {0}'
   - ja: 秘密情報が出てしまった場合
     en: If secret information got out
-  - ja: すぐに管理者に相談し、配信停止や秘密情報の失効・再発行を依頼しよう。前の版を配り直しても過去の記録は残るよ。
+  - ja: すぐに管理者に相談し、配信停止や秘密情報の失効・再発行を依頼しましょう。前の版を配り直しても過去の記録は残りますよ。
     en: Talk to the administrator right away, and ask to stop the release and to have the secret canceled and a new one made. Releasing an earlier version again doesn't remove the earlier records.
-  - ja: タグを動かすと、文化祭の版が探しにくくなるよ。配布したBの絵も直らないよ。
+  - ja: タグを動かすと、文化祭の版が探しにくくなりますよ。配布したBの絵も直りませんよ。
     en: If you move the tag, the festival version gets harder to find. It doesn't fix the picture in the released B, either.
   - ja: Bの変更を打ち消し、Aと同じ内容のRを記録。A・Bの履歴を保持。
     en: Canceled the change in B and recorded R, with the same content as A. The history of A and B is kept.
@@ -868,7 +868,7 @@ strings:
     en: <1>Performing R</1>{0}
   - ja: Rを再検査し、閉じた箱とセリフを上演で確認。
     en: Checked R again, and saw the closed box and the line in the performance.
-  - ja: Rを記録しただけでは配布版はBのまま。Rの検査と上演を先に行おう。
+  - ja: Rを記録しただけでは配布版はBのまま。Rの検査と上演を先に行いましょう。
     en: Just recording R leaves B as the released version. Check and perform R first.
   - ja: R　repair-3 ／ c82db03 を{0}に反映。文化祭のタグはAのまま。
     en: 'R: repair-3 / c82db03 is now in {0}. The festival''s tag still points to A.'
@@ -880,7 +880,7 @@ strings:
     en: Just tell them where it's released now
   - ja: festival-1 ／ a12f401 の成果物を選ぶ
     en: Choose the files of festival-1 / a12f401
-  - ja: 見た目は同じでもRのIDは別だよ。文化祭のタグをたどろう。
+  - ja: 見た目は同じでもRのIDは別ですよ。文化祭のタグをたどりましょう。
     en: They look the same, but the ID of R is different. Follow the festival's tag.
   - ja: 改善案を記録して完了
     en: Record the idea and finish
@@ -888,25 +888,25 @@ strings:
     en: Leave the next improvement in a practice issue
   - ja: 例　箱の絵も上演で点検する
     en: 'Example: check the picture of the box in the performance, too'
-  - ja: 再発を防ぐために、どこを確かめたいかな？
+  - ja: 再発を防ぐために、どこを確かめたいでしょうか？
     en: What do you want to check, so that it doesn't happen again?
   - ja: 文化祭の版Aを特定。次の改善（模擬Issue）　{0}
     en: 'Found festival version A. Next improvement (practice issue): {0}'
-  - ja: 履歴を残して復帰できたよ
+  - ja: 履歴を残して復帰できましたよ
     en: You went back, and kept the history
-  - ja: 班内だけで配布と復帰を確かめたね。今回は一般公開を見送ったよ。
+  - ja: 班内だけで配布と復帰を確かめましたね。今回は一般公開を見送りましたよ。
     en: You checked releasing and going back inside the group. This time you decided not to publish to everyone.
-  - ja: いまの配布版はR。AとBの履歴も残して、文化祭の版を探せたね。
+  - ja: いまの配布版はR。AとBの履歴も残して、文化祭の版を探せましたね。
     en: The version released now is R. The history of A and B is still there, and you found the festival version.
   - ja: <1>班のリポジトリ　／　非公開</1><2>{0}</2>
     en: <1>Your group's repository / private</1><2>{0}</2>
   - ja: 班の作品をどこに作る？
     en: Where do you make your group's project?
-  - ja: プラとモコの班は team-sea。先生から「班の中だけで練習してね」と言われたよ。原作を残したまま、新しい入れ物を作ろう。
+  - ja: プラとモコの班は team-sea。先生から「班の中だけで練習してね」と言われましたよ。原作を残したまま、新しい入れ物を作りましょう。
     en: Pura and Moko's group is team-sea. Your teacher said, "Practice only inside the group." Leave the original as it is, and make a new place.
   - ja: <1>複製元　／　読み取り専用</1>original/tamatebako
     en: <1>Copied from / read only</1>original/tamatebako
-  - ja: 名前とIDは架空だよ。テンプレートから作ると、班専用の新しい履歴が始まるよ。
+  - ja: 名前とIDは架空ですよ。テンプレートから作ると、班専用の新しい履歴が始まりますよ。
     en: The names and IDs are made up. When you make it from a template, a new history just for your group begins.
   - ja: 所有者
     en: Owner
@@ -932,23 +932,23 @@ strings:
     en: Make the group's repository
   - ja: Use this template　新規作成
     en: 'Use this template: make a new one'
-  - ja: 作品名が同じでも所有者が違うよ。先生が指定した team-sea を選ぼう。
+  - ja: 作品名が同じでも所有者が違いますよ。先生が指定した team-sea を選びましょう。
     en: The project's name is the same, but the owner is different. Choose team-sea, as your teacher said.
-  - ja: ほかの人に公開する許可はないよ。班だけで使える範囲にしよう。
+  - ja: ほかの人に公開する許可はありませんよ。班だけで使える範囲にしましょう。
     en: You don't have permission to show it to other people. Make it so that only the group can use it.
-  - ja: 編集するのはプラとモコの二人だけだよ。
+  - ja: 編集するのはプラとモコの二人だけですよ。
     en: Only Pura and Moko edit it.
   - ja: テンプレートから {0} を非公開で作成。編集者はプラとモコ。
     en: Made {0} from the template, as private. Pura and Moko can edit it.
   - ja: 「Code」で複製元を確かめよう
     en: Check where you copy from with "Code"
-  - ja: プラが最初の作業コピーを取るよ。次に変更を送る先もこのリポジトリになるよ。所有者と作品名を両方読もう。
+  - ja: プラが最初の作業コピーを取りますよ。次に変更を送る先もこのリポジトリになりますよ。所有者と作品名を両方読みましょう。
     en: Pura gets the first working copy. Changes will be sent to this repository, too. Read both the owner and the project's name.
   - ja: 班の開始版
     en: The group's starting version
   - ja: main　4e4648f
     en: main 4e4648f
-  - ja: 作品の台本は project.source.json、絵や音は assets の中だよ。
+  - ja: 作品の台本は project.source.json、絵や音は assets の中ですよ。
     en: The script is in project.source.json, and the pictures and sounds are in assets.
   - ja: original/tamatebako を複製
     en: Clone original/tamatebako
@@ -958,15 +958,15 @@ strings:
     en: Clone team-sea/tamatebako with its history
   - ja: どこから取得する？
     en: Where do you get it from?
-  - ja: 原作者のリポジトリだよ。この宛先には送信しないで、班の Code から取り直そう。
+  - ja: 原作者のリポジトリですよ。この宛先には送信しないで、班の Code から取り直しましょう。
     en: That's the original author's repository. Don't send anything there. Get it again from your group's Code.
-  - ja: ここでの Download ZIP はファイルだけ。二人で履歴を照合するために、班のリポジトリを履歴ごと複製しよう。
+  - ja: ここでの Download ZIP はファイルだけ。二人で履歴を照合するために、班のリポジトリを履歴ごと複製しましょう。
     en: Here, Download ZIP gives you just the files. Clone the group's repository with its history, so that the two of you can compare the history.
   - ja: プラが {0} の main を履歴ごと取得。送信先も班のリポジトリ。
     en: Pura got main of {0} with its history. It also sends to the group's repository.
-  - ja: モコの手元と同じ版かな？
+  - ja: モコの手元と同じ版でしょうか？
     en: Is it the same version as Moko's?
-  - ja: コミットIDは記録した版の目印だよ。モコは別の場所に取得しよう。IDに加えて台本と素材がそろっているかも確かめてね。
+  - ja: コミットIDは記録した版の目印ですよ。モコは別の場所に取得しましょう。IDに加えて台本と素材がそろっているかも確かめてくださいね。
     en: A commit ID marks a recorded version. Get it in another place for Moko. Besides the ID, check that the script and assets are there, too.
   - ja: <1>プラのコピー　4e4648f</1>✓ project.source.json<2/>✓ assets/
     en: '<1>Pura''s copy: 4e4648f</1>✓ project.source.json<2/>✓ assets/'
@@ -980,9 +980,9 @@ strings:
     en: main 4e4648f (script and assets)
   - ja: 二つのコピーを照合する
     en: Compare the two copies
-  - ja: IDが同じでも絵と音が足りないね。assets を含めて取り直そう。
+  - ja: IDが同じでも絵と音が足りませんね。assets を含めて取り直しましょう。
     en: The ID is the same, but the pictures and sounds are missing. Get it again with assets.
-  - ja: プラの開始版は 4e4648f。班の main から同じ版を選ぼう。
+  - ja: プラの開始版は 4e4648f。班の main から同じ版を選びましょう。
     en: Pura's starting version is 4e4648f. Choose the same version from the group's main.
   - ja: 両方の開始版は 4e4648f。台本と assets を確認。
     en: Both starting versions are 4e4648f. The script and assets are there.
@@ -998,17 +998,17 @@ strings:
     en: "<1>{0}: 4e4648f</1>{1}\n                {2}"
   - ja: 最初の一言と結末を比べよう
     en: Compare the first line and the ending
-  - ja: 第16単元では、乙姫が箱を開けないよう頼んだのに、浦島は開けてしまったよ。Plus Editor で班の作品を開いたつもりで、二人のコピーを上演してみよう。
+  - ja: 第16単元では、乙姫が箱を開けないよう頼んだのに、浦島は開けてしまいましたよ。Plus Editor で班の作品を開いたつもりで、二人のコピーを上演してみましょう。
     en: In Unit 16, the Princess asked Urashima not to open the box, but Urashima did. Imagine you've opened the group's project in Plus Editor, and perform the two copies.
   - ja: 第16単元と同じだと確認
     en: It's the same as in Unit 16
-  - ja: 二人とも、最初の一言から浜辺の結末まで見て確かめよう。
+  - ja: 二人とも、最初の一言から浜辺の結末まで見て確かめましょう。
     en: Watch both of them, from the first line to the ending on the beach.
   - ja: 二人のコピーで乙姫の一言と箱を開ける結末が一致。
     en: In both copies, the Princess's line and the ending where the box is opened match.
-  - ja: 班の開始版がそろったよ
+  - ja: 班の開始版がそろいましたよ
     en: The group's starting versions match
-  - ja: 所有者・送信先とコミットIDは別の目印。次に編集する前にも両方を確認しよう。
+  - ja: 所有者・送信先とコミットIDは別の目印。次に編集する前にも両方を確認しましょう。
     en: The owner you send to and the commit ID are different marks. Check both before you edit next time, too.
   - ja: 脚本
     en: Script
@@ -1050,7 +1050,7 @@ strings:
     en: '<1>#{0} {1}: {2}</1>{3}'
   - ja: 結末を変えたい。何を相談する？
     en: You want to change the ending. What do you talk over?
-  - ja: Issue は、困っていることや直したい理由をみんなで読める作業メモだよ。浜辺の場面をどう変えたいか書いてみよう。
+  - ja: Issue は、困っていることや直したい理由をみんなで読める作業メモですよ。浜辺の場面をどう変えたいか書いてみましょう。
     en: An issue is a work note that everyone can read, about a problem or why you want to change something. Write how you want to change the beach scene.
   - ja: だれでも確認できる完了条件
     en: A condition for finishing that anyone can check
@@ -1068,15 +1068,15 @@ strings:
     en: Why you want to change it
   - ja: 例　乙姫との約束を大切にしたい
     en: 'Example: the promise to the Princess matters'
-  - ja: 何を変えるかと、なぜ変えるかを自分の言葉で書こう。個人名は不要だよ。
+  - ja: 何を変えるかと、なぜ変えるかを自分の言葉で書きましょう。個人名は不要ですよ。
     en: Write what you change and why, in your own words. You don't need anyone's name.
-  - ja: 「もっとよくなる」だけでは判定が難しいね。セリフと絵で確かめられる条件を選ぼう。
+  - ja: 「もっとよくなる」だけでは判定が難しいですね。セリフと絵で確かめられる条件を選びましょう。
     en: '"It gets better" is hard to judge. Choose a condition you can check with the words and the picture.'
   - ja: 相談　{0} ／ 浜辺の結末を変更する理由　{1}
     en: 'Issue: {0} / Why the beach ending changes: {1}'
   - ja: 三つのIssueを分担しよう
     en: Share out the three issues
-  - ja: 脚本と美術は同じ台本を編集するよ。今回は一人一役にして、演出担当が二人の変更を上演で確かめるよ。
+  - ja: 脚本と美術は同じ台本を編集しますよ。今回は一人一役にして、演出担当が二人の変更を上演で確かめますよ。
     en: Script and Art edit the same script. This time each person takes one role, and Directing checks both changes in a performance.
   - ja: <1>#{0}　{1}　／　{2}</1>{3}。
     en: '<1>#{0} {1}: {2}</1>{3}.'
@@ -1086,15 +1086,15 @@ strings:
     en: '#{0} {1}: who does it'
   - ja: 担当を決める
     en: Decide who does what
-  - ja: まだ担当のいないIssueがあるよ。
+  - ja: まだ担当のいないIssueがありますよ。
     en: One issue still has nobody.
-  - ja: 同じ人が二役になっているね。三人で一つずつ引き受けよう。
+  - ja: 同じ人が二役になっていますね。三人で一つずつ引き受けましょう。
     en: One person has two roles. Take one each, all three of you.
   - ja: '#{0} {1}（{2}）　浜辺 ／ {3}。理由　{4}。完了条件　{5}。'
     en: '#{0} {1} ({2}): beach / {3}. Why: {4}. Finished when: {5}.'
   - ja: 同じ台本を同時に直してもいい？
     en: Is it OK to edit the same script at the same time?
-  - ja: 脚本と美術では、どちらも ending を保存するよ。先の変更を取り込んでから次の作業を始めよう。
+  - ja: 脚本と美術では、どちらも ending を保存しますよ。先の変更を取り込んでから次の作業を始めましょう。
     en: Script and Art both save ending. Get the earlier change in before you start the next work.
   - ja: <1>同じファイル　project.source.json</1>脚本　最後の Urashima.say<2/>美術　最後の Urashima.show
     en: '<1>The same file: project.source.json</1>Script: the last Urashima.say<2/>Art: the last Urashima.show'
@@ -1112,11 +1112,11 @@ strings:
     en: Who checks both changes
   - ja: 作業順と確認担当を記録
     en: Record the order and who checks
-  - ja: 二人が同じファイルを同時に保存すると、片方の変更を上書きするかもしれないよ。順番を決めよう。
+  - ja: 二人が同じファイルを同時に保存すると、片方の変更を上書きするかもしれませんよ。順番を決めましょう。
     en: If two people save the same file at the same time, one change may be overwritten. Decide an order.
-  - ja: 通して上演するのは、セリフと衣装が両方そろってからだよ。
+  - ja: 通して上演するのは、セリフと衣装が両方そろってからですよ。
     en: You perform it from start to end once both the words and the costume are in.
-  - ja: 台本を変えた二人とは別の人に頼もう。演出担当は誰だったかな？
+  - ja: 台本を変えた二人とは別の人に頼みましょう。演出担当は誰だったでしょうか？
     en: Ask someone other than the two who changed the script. Who has the directing role?
   - ja: '#{0}　{1}'
     en: '#{0} {1}'
@@ -1124,7 +1124,7 @@ strings:
     en: 'Get the earlier change before the next one: {0} / Checked by {1}'
   - ja: 分担どおりに進めて上演しよう
     en: Work in that order, then perform it
-  - ja: 先の人の変更を引き継いで、言葉と絵が両方そろったら、確認役が上演しよう。
+  - ja: 先の人の変更を引き継いで、言葉と絵が両方そろったら、確認役が上演しましょう。
     en: Take over the earlier person's change. When both the words and the picture are in, the person checking performs it.
   - ja: 作業順　{0}
     en: 'Order: {0}'
@@ -1132,7 +1132,7 @@ strings:
     en: ' / '
   - ja: 班の作業一覧
     en: The group's work list
-  - ja: '先に #{0} の結果が必要だよ。作業順を確認しよう。'
+  - ja: '先に #{0} の結果が必要ですよ。作業順を確認しましょう。'
     en: 'You need the result of #{0} first. Check the order of the work.'
   - ja: 浜辺の結末へ
     en: Go to the ending on the beach
@@ -1148,5 +1148,5 @@ strings:
     en: '#{0} is in. {1}'
   - ja: 三つのIssueが完了
     en: The three issues are finished
-  - ja: 同じ台本を直す二人の順番と、最後の確認役を決められたね。次は班で実際に相談してみよう。
+  - ja: 同じ台本を直す二人の順番と、最後の確認役を決められましたね。次は班で実際に相談してみましょう。
     en: You decided the order for the two people editing the same script, and who checks at the end. Now talk it over for real in your group.

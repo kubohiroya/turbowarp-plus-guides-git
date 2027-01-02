@@ -134,15 +134,15 @@ strings:
     en: '{0}: {1}'
   - ja: 送信できません
     en: Can't push
-  - ja: 手元の {0} と共有先の {1} を比較しよう。相手の変更を取り込んでから送り直そう。
+  - ja: 手元の {0} と共有先の {1} を比較しましょう。相手の変更を取り込んでから送り直しましょう。
     en: Compare {0} in your copy with {1} on the remote. Take in the other person's change, then push again.
   - ja: 未記録
     en: nrecorded
-  - ja: 手元は{0}、最後の記録は{1}だよ。
+  - ja: 手元は{0}、最後の記録は{1}ですよ。
     en: Your copy has {0}, and the last record has {1}.
-  - ja: 公開中は {0}、共有先は {1}。点検と公開は別の操作だよ。
+  - ja: 公開中は {0}、共有先は {1}。点検と公開は別の操作ですよ。
     en: '{0} is published, and the remote is at {1}. Checking and publishing are separate steps.'
-  - ja: 確認役はモコ、提案者はプラだよ。提案欄で最新の版と依頼内容を比べよう。
+  - ja: 確認役はモコ、提案者はプラですよ。提案欄で最新の版と依頼内容を比べましょう。
     en: Moko checks, and Pura proposes. In the proposal, compare the latest version with what was asked for.
   - ja: 、
     en: ', '
@@ -190,7 +190,7 @@ strings:
     en: Not shared yet
   - ja: main　{0}　←　stars　{1}
     en: main {0} ← stars {1}
-  - ja: 統合済み。二人の main と共有先をそろえよう。
+  - ja: 統合済み。二人の main と共有先をそろえましょう。
     en: Merged. Get main to match in both copies and on the remote.
   - ja: モコから {0} への指摘「星8個・間隔50で遊べるようにしてね」
     en: 'Moko''s comment on {0}: "Make it playable with 8 stars and a gap of 50, please."'
@@ -218,7 +218,7 @@ strings:
     en: Each practice is saved in this browser.
   - ja: 履歴が3000手に達しました。一手戻すか、この練習を初めからやり直してください。
     en: The history has reached 3000 steps. Go back one step, or start this practice over.
-  - ja: 共通の版 {0}。残す値を選ぼう。
+  - ja: 共通の版 {0}。残す値を選びましょう。
     en: The common version is {0}. Choose the values to keep.
   - ja: 手元
     en: Your copy
@@ -234,7 +234,7 @@ strings:
     en: 'Pull: remote → {0}, own copy {1}'
   - ja: 振り返り中です。練習の記録は変わりません。
     en: You're looking back. The practice records don't change.
-  - ja: 振り返る前の状態に戻りました。練習を続けよう。
+  - ja: 振り返る前の状態に戻りました。練習を続けましょう。
     en: You're back to where you were before looking back. Go on with the practice.
   - ja: '{0} / {1} 手'
     en: '{0} / {1} steps'
@@ -282,33 +282,33 @@ strings:
     en: 'Have you done it all: asking for a fix, checking again and merging?'
   - ja: 点検した最新の版を公開しましたか？
     en: Did you publish the latest version you checked?
-  - ja: 両方の変更履歴と星8個・間隔40を残そう。
+  - ja: 両方の変更履歴と星8個・間隔40を残しましょう。
     en: Keep the history of both changes, with 8 stars and a gap of 40.
-  - ja: 必要な記録と手元の内容を比べよう。
+  - ja: 必要な記録と手元の内容を比べましょう。
     en: Compare the records you need with what's in the copies.
-  - ja: まだ途中です。{0}　共有先と二人の main の記号も確認しよう。
+  - ja: まだ途中です。{0}　共有先と二人の main の記号も確認しましょう。
     en: Not finished yet. {0} Also check the letters of main on the remote and in both copies.
   - ja: 最初の状態に戻しました。
     en: Back to how it was at the start.
   - ja: 自由操作
     en: Try freely
-  - ja: 片方で星を変えて記録し、共有先に送ってみよう。もう一人に交代して、取得と取り込みの違いを確かめよう。
+  - ja: 片方で星を変えて記録し、共有先に送ってみましょう。もう一人に交代して、取得と取り込みの違いを確かめましょう。
     en: Change the stars in one copy, record it, and send it to the remote. Switch to the other person and see how fetching and merging differ.
   - ja: 一人二役
     en: Two roles
-  - ja: プラの提案は星7個。モコの指摘を受けて星8個・間隔50に直し、再確認と統合を経て二人の main をそろえよう。
+  - ja: プラの提案は星7個。モコの指摘を受けて星8個・間隔50に直し、再確認と統合を経て二人の main をそろえましょう。
     en: Pura proposes 7 stars. Moko points something out, so change it to 8 stars with a gap of 50. Check again, merge, and get both people's main to match.
   - ja: 4　誤送信
     en: 4. Wrong push
-  - ja: プラが試作品 C を main に送ってしまった。C を履歴に残したまま、正しかった B の内容に戻し、二人の手元もそろえよう。
+  - ja: プラが試作品 C を main に送ってしまった。C を履歴に残したまま、正しかった B の内容に戻し、二人の手元もそろえましょう。
     en: Pura pushed the trial C to main by mistake. Keep C in the history, bring back the right content of B, and get both copies to match.
   - ja: 5　取り込み忘れ
     en: 5. Forgot to pull
-  - ja: モコが星を8個に変更。プラはそれを知らずに間隔を40にした。両方の記録を残して、共有先と二人の main をそろえよう。
+  - ja: モコが星を8個に変更。プラはそれを知らずに間隔を40にした。両方の記録を残して、共有先と二人の main をそろえましょう。
     en: Moko changed to 8 stars. Not knowing that, Pura changed the gap to 40. Keep both records, and get main on the remote and in both copies to match.
   - ja: 6　公開版の復旧
     en: 6. Fix the published version
-  - ja: 間違った C が公開中。正しい B の内容を新しい記録として共有し、点検した版を再公開しよう。二人の手元も更新しよう。
+  - ja: 間違った C が公開中。正しい B の内容を新しい記録として共有し、点検した版を再公開しましょう。二人の手元も更新しましょう。
     en: The wrong version C is published. Share the right content of B as a new record, and publish the version you checked. Update both copies, too.
   - ja: プラ
     en: Pura
@@ -316,9 +316,9 @@ strings:
     en: Moko
   - ja: 操作データを読み取れません。
     en: The step data can't be read.
-  - ja: 手元に未記録の変更があります。コミットするか、変更を取り消そう。
+  - ja: 手元に未記録の変更があります。コミットするか、変更を取り消しましょう。
     en: There are unrecorded changes in your copy. Commit them or undo them.
-  - ja: 提案は統合済みです。main に戻って取り込もう。
+  - ja: 提案は統合済みです。main に戻って取り込みましょう。
     en: The proposal is already merged. Go back to main and take it in.
   - ja: '{0} に交代しました。交代するだけでは手元は更新されません。'
     en: Switched to {0}. Switching alone doesn't update that copy.
@@ -326,7 +326,7 @@ strings:
     en: You changed only the stars in your copy. Commit to keep it in the history.
   - ja: 手元を記録 {0} に戻しました。
     en: Your copy is back to record {0}.
-  - ja: 先に星の数か間隔を変えよう。
+  - ja: 先に星の数か間隔を変えましょう。
     en: Change the number of stars or the gap first.
   - ja: '{0} を手元に記録しました。まだ共有先には届いていません。'
     en: Recorded {0} in your copy. It hasn't reached the remote yet.
@@ -336,9 +336,9 @@ strings:
     en: Recorded the content of B in your copy as a new record, {0}.
   - ja: 送る新しい記録はありません。
     en: There are no new records to send.
-  - ja: 未記録の変更は送れません。先にコミットしよう。
+  - ja: 未記録の変更は送れません。先にコミットしましょう。
     en: Unrecorded changes can't be sent. Commit them first.
-  - ja: 送信できません。共有先の {0} を含まないためです。fetch で確認し、pull で取り込もう。
+  - ja: 送信できません。共有先の {0} を含まないためです。fetch で確認し、pull で取り込みましょう。
     en: Can't push. Your copy doesn't include {0} from the remote. Check with a fetch, then take it in with a pull.
   - ja: 未記録の変更は手元だけに残りました。
     en: The unrecorded changes stayed only in your copy.
@@ -354,37 +354,37 @@ strings:
     en: Your copy already includes all the records on the remote.
   - ja: 早送りで {0} が {1} に進みました。
     en: '{0} fast-forwarded to {1}.'
-  - ja: 競合しています。どちらの値を残すか決めよう。
+  - ja: 競合しています。どちらの値を残すか決めましょう。
     en: There's a conflict. Decide which value to keep.
   - ja: '{0} に両方の履歴をまとめました。共有するには push します。'
     en: '{0} brings both histories together. Push to share it.'
   - ja: プラが提案用の枝から作成します。
     en: Pura makes the proposal from the branch for it.
-  - ja: 変更をコミットして提案用の stars に push しよう。
+  - ja: 変更をコミットして提案用の stars に push しましょう。
     en: Commit your changes and push them to stars, the branch for the proposal.
   - ja: 新しい変更がありません。
     en: There are no new changes.
-  - ja: 提案を作成しました。モコに交代して差分を見よう。
+  - ja: 提案を作成しました。モコに交代して差分を見ましょう。
     en: You made a proposal. Switch to Moko and look at the diff.
   - ja: モコが提案を読んで修正を依頼します。
     en: Moko reads the proposal and asks for a fix.
-  - ja: モコ「星を8個、間隔を50にしてほしいな」。プラに交代して修正しよう。
+  - ja: モコ「星を8個、間隔を50にしてほしいな」。プラに交代して修正しましょう。
     en: 'Moko: "I''d like 8 stars and a gap of 50." Switch to Pura and fix it.'
-  - ja: モコが修正を依頼し、プラの新しい記録が届いてから再確認しよう。
+  - ja: モコが修正を依頼し、プラの新しい記録が届いてから再確認しましょう。
     en: Check again after Moko has asked for a fix and Pura's new record has arrived.
   - ja: 最新の提案はまだ星8個・間隔50になっていません。
     en: The latest proposal doesn't have 8 stars and a gap of 50 yet.
-  - ja: プラの stars で最新の main を取り込み、競合を解消して再送しよう。
+  - ja: プラの stars で最新の main を取り込み、競合を解消して再送しましょう。
     en: On Pura's stars, take in the latest main, resolve the conflict and push again.
-  - ja: モコが最新の提案を承認しました。統合前にもう一度版を確認しよう。
+  - ja: モコが最新の提案を承認しました。統合前にもう一度版を確認しましょう。
     en: Moko approved the latest proposal. Check the version once more before merging.
   - ja: モコによる最新の提案の承認が必要です。
     en: Moko needs to approve the latest proposal.
-  - ja: 共有先の main に統合しました。二人とも main を取り込もう。
+  - ja: 共有先の main に統合しました。二人とも main を取り込みましょう。
     en: Merged into main on the remote. Both of you, take in main.
   - ja: 未送信の記録は手元の stars に残ります。
     en: The records you haven't sent stay on stars in your copy.
-  - ja: '{0}プラの main に戻りました。pull で統合版を取り込もう。'
+  - ja: '{0}プラの main に戻りました。pull で統合版を取り込みましょう。'
     en: '{0} Pura is back on main. Take in the merged version with a pull.'
   - ja: 検査失敗。共有先の main は星6個・間隔50ではありません。公開版は変わりません。
     en: The check failed. main on the remote doesn't have 6 stars and a gap of 50. The published version doesn't change.

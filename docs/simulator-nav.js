@@ -68,8 +68,8 @@
     let done=false;
     function show(){
         status.hidden=location.pathname+location.hash!==route;
-        status.textContent=done?'✓ 練習完了。元のタブに戻って、二人の会話の続きを読もう。':
-            '第'+unit.n+'単元の会話と連動中。今回の練習を最後まで進めよう。';
+        status.textContent=done?'✓ 練習完了。元のタブに戻って、二人の会話の続きを読みましょう。':
+            '第'+unit.n+'単元の会話と連動中。今回の練習を最後まで進めましょう。';
     }
     show();
     window.addEventListener('hashchange',show);

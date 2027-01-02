@@ -3,11 +3,11 @@
 window.gitRemote = (() => {
     const {label,mergePlan}=gitWorkshop;
     const modes={
-        sync:['自由操作','片方で星を変えて記録し、共有先に送ってみよう。もう一人に交代して、取得と取り込みの違いを確かめよう。'],
-        pair:['一人二役','プラの提案は星7個。モコの指摘を受けて星8個・間隔50に直し、再確認と統合を経て二人の main をそろえよう。'],
-        wrong:['4　誤送信','プラが試作品 C を main に送ってしまった。C を履歴に残したまま、正しかった B の内容に戻し、二人の手元もそろえよう。'],
-        behind:['5　取り込み忘れ','モコが星を8個に変更。プラはそれを知らずに間隔を40にした。両方の記録を残して、共有先と二人の main をそろえよう。'],
-        publish:['6　公開版の復旧','間違った C が公開中。正しい B の内容を新しい記録として共有し、点検した版を再公開しよう。二人の手元も更新しよう。']
+        sync:['自由操作','片方で星を変えて記録し、共有先に送ってみましょう。もう一人に交代して、取得と取り込みの違いを確かめましょう。'],
+        pair:['一人二役','プラの提案は星7個。モコの指摘を受けて星8個・間隔50に直し、再確認と統合を経て二人の main をそろえましょう。'],
+        wrong:['4　誤送信','プラが試作品 C を main に送ってしまった。C を履歴に残したまま、正しかった B の内容に戻し、二人の手元もそろえましょう。'],
+        behind:['5　取り込み忘れ','モコが星を8個に変更。プラはそれを知らずに間隔を40にした。両方の記録を残して、共有先と二人の main をそろえましょう。'],
+        publish:['6　公開版の復旧','間違った C が公開中。正しい B の内容を新しい記録として共有し、点検した版を再公開しましょう。二人の手元も更新しましょう。']
     };
     const names=['プラ','モコ'];
     const copy=({stars,space})=>({stars,space});
@@ -67,11 +67,11 @@ window.gitRemote = (() => {
         const [op,a,b]=action;
         const p=s.people[s.actor], h=p.head, r=s.shared;
         const target=p.feature?'stars':'main';
-        const pristine=()=>check(clean(s,p),'手元に未記録の変更があります。コミットするか、変更を取り消そう。');
+        const pristine=()=>check(clean(s,p),'手元に未記録の変更があります。コミットするか、変更を取り消しましょう。');
         const count={actor:2,edit:3,resolve:3};
         check(action.length===(Object.hasOwn(count,op)?count[op]:1));
         if(p.feature&&s.pr==='merged'&&['edit','commit','push','pull','resolve'].includes(op)){
-            throw Error('提案は統合済みです。main に戻って取り込もう。');
+            throw Error('提案は統合済みです。main に戻って取り込みましょう。');
         }
         switch(op){
         case 'actor':
@@ -86,7 +86,7 @@ window.gitRemote = (() => {
             move(s,p,h);
             return `手元を記録 ${label(h)} に戻しました。`;
         case 'commit':
-            check(!clean(s,p),'先に星の数か間隔を変えよう。');
+            check(!clean(s,p),'先に星の数か間隔を変えましょう。');
             return `${append(s,p,p.draft,[h])} を手元に記録しました。まだ共有先には届いていません。`;
         case 'revert':
             check(['wrong','publish'].includes(s.mode));
@@ -95,8 +95,8 @@ window.gitRemote = (() => {
             return `B の内容を新しい ${append(s,p,s.nodes[1],[h],{restored:true})} として手元に記録しました。`;
         case 'push': {
             const old=p.feature?s.proposal:r;
-            check(old!==h,clean(s,p)?'送る新しい記録はありません。':'未記録の変更は送れません。先にコミットしよう。');
-            check(old===null||reachable(s,h).has(old),`送信できません。共有先の ${label(old)} を含まないためです。fetch で確認し、pull で取り込もう。`);
+            check(old!==h,clean(s,p)?'送る新しい記録はありません。':'未記録の変更は送れません。先にコミットしましょう。');
+            check(old===null||reachable(s,h).has(old),`送信できません。共有先の ${label(old)} を含まないためです。fetch で確認し、pull で取り込みましょう。`);
             if(p.feature){
                 s.proposal=h;
                 if(s.pr) s.pr='updated';
@@ -123,7 +123,7 @@ window.gitRemote = (() => {
                 return `早送りで ${target} が ${label(r)} に進みました。`;
             }
             if(m.conflicts.length){
-                if(op==='pull') return '競合しています。どちらの値を残すか決めよう。';
+                if(op==='pull') return '競合しています。どちらの値を残すか決めましょう。';
                 for(const k of ['stars','space']){
                     const value=k==='stars'?a:b;
                     check(m.conflicts.includes(k)?[s.nodes[h][k],s.nodes[r][k]].includes(value):value===m.merged[k]);
@@ -134,34 +134,34 @@ window.gitRemote = (() => {
         }
         case 'pr':
             check(p.feature&&!s.pr,'プラが提案用の枝から作成します。');
-            check(s.proposal===h&&clean(s,p),'変更をコミットして提案用の stars に push しよう。');
+            check(s.proposal===h&&clean(s,p),'変更をコミットして提案用の stars に push しましょう。');
             check(!reachable(s,r).has(h),'新しい変更がありません。');
             s.pr='open';
-            return '提案を作成しました。モコに交代して差分を見よう。';
+            return '提案を作成しました。モコに交代して差分を見ましょう。';
         case 'request':
             check(s.actor===1&&['open','updated'].includes(s.pr),'モコが提案を読んで修正を依頼します。');
             s.pr='changes';
             s.requested=s.proposal;
-            return 'モコ「星を8個、間隔を50にしてほしいな」。プラに交代して修正しよう。';
+            return 'モコ「星を8個、間隔を50にしてほしいな」。プラに交代して修正しましょう。';
         case 'approve':
-            check(s.actor===1&&s.pr==='updated'&&s.requested!=null&&s.proposal!==s.requested,'モコが修正を依頼し、プラの新しい記録が届いてから再確認しよう。');
+            check(s.actor===1&&s.pr==='updated'&&s.requested!=null&&s.proposal!==s.requested,'モコが修正を依頼し、プラの新しい記録が届いてから再確認しましょう。');
             check(s.nodes[s.proposal].stars===8&&s.nodes[s.proposal].space===50,'最新の提案はまだ星8個・間隔50になっていません。');
-            check(plan(s,r,s.proposal).kind==='forward','プラの stars で最新の main を取り込み、競合を解消して再送しよう。');
+            check(plan(s,r,s.proposal).kind==='forward','プラの stars で最新の main を取り込み、競合を解消して再送しましょう。');
             s.pr='approved';
-            return 'モコが最新の提案を承認しました。統合前にもう一度版を確認しよう。';
+            return 'モコが最新の提案を承認しました。統合前にもう一度版を確認しましょう。';
         case 'merge':
             check(s.actor===1&&s.pr==='approved','モコによる最新の提案の承認が必要です。');
             s.shared=s.nodes.push({...copy(s.nodes[s.proposal]),parents:[r,s.proposal],owner:2})-1;
             s.mergeBase=r;
             s.pr='merged';
-            return '共有先の main に統合しました。二人とも main を取り込もう。';
+            return '共有先の main に統合しました。二人とも main を取り込みましょう。';
         case 'main':
             check(s.pr==='merged'&&p.feature);
             pristine();
             p.localStars=h;
             p.feature=false;
             move(s,p,1);
-            return `${h===s.proposal?'':'未送信の記録は手元の stars に残ります。'}プラの main に戻りました。pull で統合版を取り込もう。`;
+            return `${h===s.proposal?'':'未送信の記録は手元の stars に残ります。'}プラの main に戻りました。pull で統合版を取り込みましょう。`;
         case 'test':
             check(s.mode==='publish');
             check(same(s.nodes[r],s.nodes[1]),'検査失敗。共有先の main は星6個・間隔50ではありません。公開版は変わりません。');

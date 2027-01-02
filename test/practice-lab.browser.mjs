@@ -89,7 +89,7 @@ try {
         await click('reset');
         assert.equal((await state(1)).sim,true);
         await enter(13);
-        await reject('local',/届かない/);
+        await reject('local',/届きません/);
         await click('push');
         await reject('compare',/逆/);
         await choose('head','stars');

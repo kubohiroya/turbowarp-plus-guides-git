@@ -256,7 +256,7 @@ strings:
     en: '{0}: {1}'
   - ja: 復習
     en: Review
-  - ja: 該当する単元はありません。絞り込みを変えてみよう。
+  - ja: 該当する単元はありません。絞り込みを変えてみましょう。
     en: No units match. Try changing the filter.
   - ja: 復習する（{0}）
     en: To review ({0})
@@ -306,7 +306,7 @@ strings:
     en: 'Added to your review. The right answer is "{0}". '
   - ja: 　この単元は全問正解！
     en: ' You got everything right in this unit!'
-  - ja: モコ「{0}」と考えたときは、ここに注目してね。
+  - ja: モコ「{0}」と考えたときは、ここに注目してくださいね。
     en: 'Moko: If you thought "{0}", look here.'
   - ja: 第{0}単元の練習で確かめる →
     en: Check it in the practice of Unit {0} →
@@ -348,13 +348,13 @@ strings:
     en: Fix the published version
   - ja: 総合演習「{0}」に挑戦
     en: Try the full exercise "{0}"
-  - ja: 75問に正解し、全単元の模擬練習を終えました。今度は操作を組み合わせよう。
+  - ja: 75問に正解し、全単元の模擬練習を終えました。今度は操作を組み合わせましょう。
     en: You answered all 75 questions correctly and finished the mock practice of every unit. Now combine the steps.
   - ja: 課題を開く
     en: Open the challenge
   - ja: 次は自分で課題を作ろう
     en: Next, make a challenge yourself
-  - ja: 総合演習も達成しました。違う順序で統合すると、履歴はどう変わるかな？
+  - ja: 総合演習も達成しました。違う順序で統合すると、履歴はどう変わるでしょうか？
     en: You finished the full exercises, too. How does the history change if you merge in a different order?
   - ja: 自由操作へ
     en: Try freely
@@ -366,19 +366,19 @@ strings:
     en: 'Unit {0}: {1}'
   - ja: 問{0}を解き直す
     en: Answer question {0} again
-  - ja: この単元で{0}問を間違えました。図解と練習で確かめてから、もう一度考えよう。
+  - ja: この単元で{0}問を間違えました。図解と練習で確かめてから、もう一度考えましょう。
     en: You got {0} wrong in this unit. Check with the pictures and the practice, then think again.
   - ja: 復習印を見る
     en: See the review mark
-  - ja: 自分で復習に追加した単元です。操作の理由を説明できたら、復習の印を外そう。
+  - ja: 自分で復習に追加した単元です。操作の理由を説明できたら、復習の印を外しましょう。
     en: You added this unit to your review yourself. When you can explain why each step is needed, take the mark off.
   - ja: 問{0}に答える
     en: Answer question {0}
-  - ja: まず図解を読んで、練習と確認問題に進もう。
+  - ja: まず図解を読んで、練習と確認問題に進みましょう。
     en: Read the pictures first, then go on to the practice and the questions.
-  - ja: まだ答えていない問題があります。問{0}から続けよう。
+  - ja: まだ答えていない問題があります。問{0}から続けましょう。
     en: There are questions you haven't answered yet. Go on from question {0}.
-  - ja: 確認問題は全問正解です。次は自分で操作して結果を確かめよう。
+  - ja: 確認問題は全問正解です。次は自分で操作して結果を確かめましょう。
     en: You got all the questions right. Next, do it yourself and check the result.
   - ja: 　問{0}「{1}」
     en: ' Question {0}: "{1}"'

@@ -94,7 +94,7 @@
         $('guess').hidden=true;
         $('outcome').hidden=false;
         $('your-guess').textContent=q.prompt+'　あなたの予想：'+q.options[answer];
-        $('verdict').textContent=(ok?'✓ 予想どおり！':'予想と違ったね。')+'　'+q.options[q.correct];
+        $('verdict').textContent=(ok?'✓ 予想どおり！':'予想と違いましたね。')+'　'+q.options[q.correct];
         $('verdict').classList.toggle('miss',!ok);
         $('reason').textContent=q.why;
         $('next-question').textContent=question+1<questions.length?'次の問題へ →':
@@ -253,7 +253,7 @@
         s=saved.state || start(mode);
         timeline=new Timeline(s,saved.timeline);
         render();
-        notice('HEAD は今いる枝を示します。丸を選んで内容を比べよう。');
+        notice('HEAD は今いる枝を示します。丸を選んで内容を比べましょう。');
         $('notice').classList.add('quiet');
     }
     function save(message,added,passed=false){
@@ -283,7 +283,7 @@
         const plan=mergePlan(s,other);
         if (dirty(s)||!plan.conflicts?.length) return act('merge',{other});
         pending=plan.conflicts;
-        $('base').textContent=`共通の記録 ${label(plan.base)} は${summary(s.nodes[plan.base])}。残す値を選ぼう。`;
+        $('base').textContent=`共通の記録 ${label(plan.base)} は${summary(s.nodes[plan.base])}。残す値を選びましょう。`;
         $('conflict-fields').replaceChildren();
         for (const k of pending) {
             const field=document.createElement('fieldset');
@@ -328,12 +328,12 @@
             rescue:'新しい間隔を保ちながら星の数を取り戻せました。',
             branch:'本編を残して別の枝で試せました。',merge:'二つの変更履歴を残して合意した版にできました。',restore:'失敗した記録も残し、前の内容を復元できました。'})[mode],undefined,true);
         else notice(dirty(s)&&mode!=='extra'?'未記録の変更があります。記録した内容で判定します。':({
-            misplaced:'C から試作の枝を作ると、その枝に C を残せます。復元する前に main に戻ったか確かめよう。',
-            extra:'B と手元の間隔を比べよう。余計な変更を記録した場合は、一手戻してから直せます。',
-            rescue:'C の星の数と D の間隔を組み合わせます。C を丸ごと復元した場合は間隔も見直そう。',
-            branch:'main は B のままですか？　別の枝が B を引き継ぎ、星8個・間隔50か見てみよう。',
-            merge:'main の履歴に C と D の両方がありますか？　星の数と間隔も確認しよう。',
-            restore:'main に C を残して、以前の版から復元した記録を作ろう。'
+            misplaced:'C から試作の枝を作ると、その枝に C を残せます。復元する前に main に戻ったか確かめましょう。',
+            extra:'B と手元の間隔を比べましょう。余計な変更を記録した場合は、一手戻してから直せます。',
+            rescue:'C の星の数と D の間隔を組み合わせます。C を丸ごと復元した場合は間隔も見直しましょう。',
+            branch:'main は B のままですか？　別の枝が B を引き継ぎ、星8個・間隔50か見てみましょう。',
+            merge:'main の履歴に C と D の両方がありますか？　星の数と間隔も確認しましょう。',
+            restore:'main に C を残して、以前の版から復元した記録を作りましょう。'
         })[mode],true);
     };
     matchMedia('(max-width:480px)').addEventListener('change',()=>{graph();inspect();});

@@ -48,7 +48,7 @@ for(const link of document.querySelectorAll('.sim-action a')){
         const id=crypto.randomUUID(),url=new URL(link.href);
         url.searchParams.set('practice',id);
         const current=channel=new BroadcastChannel('git-practice-'+id);
-        note.textContent='このタブを残して、練習を最後まで進めよう。開かなかったらもう一度押してね。';
+        note.textContent='このタブを残して、練習を最後まで進めましょう。開かなかったらもう一度押してくださいね。';
         article.querySelector('.practice-conversation')?.remove();
         current.onmessage=({data})=>{
             if(current!==channel||data?.n!==n||data.route!==url.pathname+url.hash)return;

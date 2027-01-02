@@ -14,10 +14,10 @@
         if(error&&s&&mode!=='predict'){
             const p=s.people[s.actor];
             const detail=message.includes('送信できません')?
-                `手元の ${label(p.head)} と共有先の ${label(s.shared)} を比較しよう。相手の変更を取り込んでから送り直そう。`:
-                message.includes('未記録')?`手元は${summary(p.draft)}、最後の記録は${summary(s.nodes[p.head])}だよ。`:
-                mode==='publish'?`公開中は ${label(s.release)}、共有先は ${label(s.shared)}。点検と公開は別の操作だよ。`:
-                mode==='pair'?'確認役はモコ、提案者はプラだよ。提案欄で最新の版と依頼内容を比べよう。':'';
+                `手元の ${label(p.head)} と共有先の ${label(s.shared)} を比較しましょう。相手の変更を取り込んでから送り直しましょう。`:
+                message.includes('未記録')?`手元は${summary(p.draft)}、最後の記録は${summary(s.nodes[p.head])}ですよ。`:
+                mode==='publish'?`公開中は ${label(s.release)}、共有先は ${label(s.shared)}。点検と公開は別の操作ですよ。`:
+                mode==='pair'?'確認役はモコ、提案者はプラですよ。提案欄で最新の版と依頼内容を比べましょう。':'';
             if(detail){
                 const tip=document.createElement('small');
                 tip.textContent=detail;
@@ -73,7 +73,7 @@
         $('stage').textContent=stage[s.pr];
         const base=s.mergeBase??s.shared;
         $('diff').textContent=`main　${record(base)}　←　stars　${s.proposal===null?'まだ共有されていません':record(s.proposal)}`;
-        $('review-note').textContent=s.pr==='merged'?'統合済み。二人の main と共有先をそろえよう。':
+        $('review-note').textContent=s.pr==='merged'?'統合済み。二人の main と共有先をそろえましょう。':
             s.requested!=null?`モコから ${label(s.requested)} への指摘「星8個・間隔50で遊べるようにしてね」`:
             'プラが stars を送信して提案し、モコは main との差を比べて修正を依頼します。';
         $('pr').hidden=s.actor!==0||!!s.pr;
@@ -134,7 +134,7 @@
     }
     function openConflict(){
         const h=s.people[s.actor].head, m=plan(s,h,s.shared);
-        $('base').textContent=`共通の版 ${record(m.base)}。残す値を選ぼう。`;
+        $('base').textContent=`共通の版 ${record(m.base)}。残す値を選びましょう。`;
         $('choices').replaceChildren();
         for(const field of m.conflicts){
             const box=document.createElement('fieldset');
@@ -191,7 +191,7 @@
     };
     $('live').onclick=()=>{
         load();
-        status('振り返る前の状態に戻りました。練習を続けよう。');
+        status('振り返る前の状態に戻りました。練習を続けましょう。');
         $('reflect').focus({preventScroll:true});
     };
     function timeline(){
@@ -362,8 +362,8 @@
         } else {
             const hint=mode==='pair'&&s.pr!=='merged'?'修正の依頼・再確認・統合までできていますか？':
                 mode==='publish'&&s.release!==s.shared?'点検した最新の版を公開しましたか？':
-                mode==='behind'?'両方の変更履歴と星8個・間隔40を残そう。':'必要な記録と手元の内容を比べよう。';
-            status(`まだ途中です。${hint}　共有先と二人の main の記号も確認しよう。`,true);
+                mode==='behind'?'両方の変更履歴と星8個・間隔40を残しましょう。':'必要な記録と手元の内容を比べましょう。';
+            status(`まだ途中です。${hint}　共有先と二人の main の記号も確認しましょう。`,true);
         }
     };
     $('reset').onclick=()=>$('confirm').showModal();

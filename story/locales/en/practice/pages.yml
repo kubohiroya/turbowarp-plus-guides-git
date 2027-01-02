@@ -4,7 +4,7 @@ strings:
     en: Pura and Moko's Git Course
   - ja: プラ
     en: Pura
-  - ja: Scratchの作品づくりを通して、変更の記録から仲間との共同制作まで学ぼう。
+  - ja: Scratchの作品づくりを通して、変更の記録から仲間との共同制作まで学びましょう。
     en: Make a Scratch project and learn everything from recording your changes to building something together with friends.
   - ja: 一人で練習するには？ ↓
     en: How do I practice on my own? ↓
@@ -16,7 +16,7 @@ strings:
     en: <1>Part 1</1> Units 01–10
   - ja: Gitで履歴を残す
     en: Keep a history with Git
-  - ja: 作品の変更を記録し、違いを比べて、前の状態に戻してみよう。
+  - ja: 作品の変更を記録し、違いを比べて、前の状態に戻してみましょう。
     en: Record the changes to your project, compare them, and go back to an earlier state.
   - ja: "<1>GitHubアカウント不要</1>\n                <2>図解目次を開く <3>→</3></2>"
     en: <1>No GitHub account needed</1> <2>Open the picture index <3>→</3></2>
@@ -24,7 +24,7 @@ strings:
     en: <1>Part 2</1> Units 11–15
   - ja: GitHubで協力する
     en: Work together on GitHub
-  - ja: 仲間に変更を送り、レビューを通して一つの作品にまとめよう。
+  - ja: 仲間に変更を送り、レビューを通して一つの作品にまとめましょう。
     en: Send your changes to your friends, and bring them into one project through reviews.
   - ja: "<1>一人で練習可・共同実習にはアカウントが必要</1>\n                <2>図解目次を開く <3>→</3></2>"
     en: <1>You can practice on your own. You need an account to work together.</1> <2>Open the picture index <3>→</3></2>
@@ -32,7 +32,7 @@ strings:
     en: <1>Advanced</1> Units 16–25
   - ja: 紙芝居を共同制作する
     en: Make a kamishibai together
-  - ja: 班でセリフや絵を分担し、別の結末を作って上演しよう。
+  - ja: 班でセリフや絵を分担し、別の結末を作って上演しましょう。
     en: Share out the lines and pictures in your group, make a different ending, and perform it.
   - ja: "<1>一人で予習してから、班で実習</1>\n                <2>図解目次を開く <3>→</3></2>"
     en: <1>Prepare on your own, then practice in your group.</1> <2>Open the picture index <3>→</3></2>
@@ -732,7 +732,7 @@ strings:
     en: Conversations and explanations | Pura and Moko's Git Course
   - ja: 会話と解説
     en: Conversations and explanations
-  - ja: プラとモコの会話で、実習の手順を確かめよう。
+  - ja: プラとモコの会話で、実習の手順を確かめましょう。
     en: Check the steps of the practice in Pura and Moko's conversations.
   - ja: "<1>GitHubアカウント不要</1>\n                <2>会話の目次を開く <3>→</3></2>"
     en: <1>No GitHub account needed</1> <2>Open the list of conversations <3>→</3></2>

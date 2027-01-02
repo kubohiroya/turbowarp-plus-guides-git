@@ -60,7 +60,7 @@
             button.onclick=()=>choose(u);
             $('rows').append(button);
         }
-        if(!filtered.length)$('rows').textContent='該当する単元はありません。絞り込みを変えてみよう。';
+        if(!filtered.length)$('rows').textContent='該当する単元はありません。絞り込みを変えてみましょう。';
         $('next').textContent=`復習する（${records.filter(review).length}）`;
         const count=mistakes().length;
         $('mistakes').disabled=!count;
@@ -136,7 +136,7 @@
             if(!correct){
                 const host=$('coaching');
                 host.hidden=false;
-                host.textContent=`モコ「${wrong}」と考えたときは、ここに注目してね。`;
+                host.textContent=`モコ「${wrong}」と考えたときは、ここに注目してくださいね。`;
                 gitCoach.explain(host,u.n,index);
                 const link=document.createElement('a');
                 link.href=u.exercise;

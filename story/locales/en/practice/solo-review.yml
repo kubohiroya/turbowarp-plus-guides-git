@@ -72,7 +72,7 @@ strings:
     en: <1>Original version</1><2></2>"Oh no! I opened it!"<3/>The box opens, and smoke comes out.
   - ja: <1>最初の提案</1><2></2>「このまま持って帰ろう。」<3/>箱が開き、煙が出る。
     en: <1>First proposal</1><2></2>"I'll take it home just as it is."<3/>The box opens, and smoke comes out.
-  - ja: 相談した条件を満たしているかな？
+  - ja: 相談した条件を満たしているでしょうか？
     en: Does it meet the conditions you talked over?
   - ja: 取り込んでよい
     en: OK to merge
@@ -82,7 +82,7 @@ strings:
     en: The lines are right. Look once more at the box and the smoke at the end, and compare them with the third condition.
   - ja: そのとおり。せりふと絵が食い違っています。作者に、どの場面で何が見えたかを伝えましょう。
     en: That's right. The lines and the picture don't match. Tell the author what you saw, and in which scene.
-  - ja: 確認役から作者へ、見えたことと直してほしいことを書こう。
+  - ja: 確認役から作者へ、見えたことと直してほしいことを書きましょう。
     en: As the reviewer, write to the author what you saw and what you'd like fixed.
   - ja: レビューの記入例と、直したあとの結末を見る
     en: See an example review, and the ending after the fix

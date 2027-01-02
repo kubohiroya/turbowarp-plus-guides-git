@@ -68,10 +68,10 @@
         if(step===0){
             panel('元の星集めを残そう','この作品を残して、別の場所で履歴を作りたい。Plus Editor の「ファイル」メニューでどれを選ぶ？',
                 project(false),'<h3>ファイル</h3>'+stack(button('save','プロジェクトを保存'),button('copy','プロジェクトのコピーを保存…')));
-            on('save',()=>hint('保存だけでは今の作品が更新されるよ。別の練習用コピーを作ろう。'));
+            on('save',()=>hint('保存だけでは今の作品が更新されますよ。別の練習用コピーを作りましょう。'));
             on('copy',()=>go(1));
         } else if(step===1){
-            panel('履歴を作れる保存先は？','今回はこのブラウザーの中で練習しよう。保存先の名前の最後まで読んでね。',
+            panel('履歴を作れる保存先は？','今回はこのブラウザーの中で練習しましょう。保存先の名前の最後まで読んでくださいね。',
                 project(false),`<div class="window"><h3>プロジェクトのコピーを保存</h3>
                 <div>名前　<strong>星集め・練習用</strong>
                 <fieldset><legend>保存先</legend>${['SB3 ファイル','ブラウザー内のプロジェクトフォルダ','ブラウザー内のプロジェクトフォルダ（Git 有効化）',
@@ -85,18 +85,18 @@
             };
             on('store',()=>{
                 const dest=document.querySelector('[name=folder]:checked').value;
-                if(dest==='4')return hint('デバイスでも Git は使えるよ。ここでは「ブラウザー内」の方を試そう。');
-                if(dest!=='2')return hint('今回は保存と一緒に履歴の準備をしたいね。「Git 有効化」の付いた項目を探そう。');
+                if(dest==='4')return hint('デバイスでも Git は使えますよ。ここでは「ブラウザー内」の方を試しましょう。');
+                if(dest!=='2')return hint('今回は保存と一緒に履歴の準備をしたいですね。「Git 有効化」の付いた項目を探しましょう。');
                 go(2);
             });
         } else if(step===2){
             if(state.original){
-                panel('今開いているのは元の作品','コピーはもう保存されているよ。練習ではさっきの選択に戻れるよ。今度はコピーで作業を続けよう。',
+                panel('今開いているのは元の作品','コピーはもう保存されていますよ。練習ではさっきの選択に戻れますよ。今度はコピーで作業を続けましょう。',
                     project(false),sheet('保存したコピー','星集め・練習用　／　Git 有効',true)+button('retry','作業する作品を選び直す',true));
                 on('retry',()=>{state.original=false;render();});
                 return;
             }
-            panel('どちらで編集を続けよう？','二つの作品があるよ。元の作品は残したまま、履歴を作れる方を開こう。',
+            panel('どちらで編集を続けましょうか？','二つの作品がありますよ。元の作品は残したまま、履歴を作れる方を開きましょう。',
                 project(false)+sheet('保存できた作品','星集め・練習用　／　Git 有効',true),
                 `<div class="window"><h3>コピーを保存しました</h3><div><strong>どちらのプロジェクトで作業を続けますか？</strong>
                 ${stack(button('original','元のプロジェクトで続ける'),button('open','保存したコピーを開く',true))}</div></div>`);
@@ -104,29 +104,29 @@
             on('open',()=>go(3));
         } else if(step===3){
             const history=sheet('Git 履歴　／　main','まだコミットはありません。');
-            panel('コピーの履歴を見てみよう','「ローカル Git」で「Git 履歴」を開こう。保存しただけで、最初の記録はできたかな？',
+            panel('コピーの履歴を見てみよう','「ローカル Git」で「Git 履歴」を開きましょう。保存しただけで、最初の記録はできたでしょうか？',
                 project(true)+(state.history?history:''),
                 state.history?stack(button('one','保存したので1件ある'),button('zero','準備ができて、まだ0件')):
                     '<h3>ローカル Git</h3>'+button('history','Git 履歴',true));
             if(!state.history)on('history',()=>{state.history=true;render();});
             else {
-                on('one',()=>hint('コピーの保存とコミットは別の操作だよ。履歴の欄を見てみよう。'));
+                on('one',()=>hint('コピーの保存とコミットは別の操作ですよ。履歴の欄を見てみましょう。'));
                 on('zero',()=>go(4));
             }
-        } else finish('Git の準備ができた！','元の作品とコピーは別々だよ。次は保存とコミットの違いを比べよう。',project(true)+sheet('Git 履歴','main　／　0件'));
+        } else finish('Git の準備ができた！','元の作品とコピーは別々ですよ。次は保存とコミットの違いを比べましょう。',project(true)+sheet('Git 履歴','main　／　0件'));
     }
 
-    const goalStars = () => sheet('班の相談 #3','星がゴールに届かない。間隔を保って1個増やそう。');
+    const goalStars = () => sheet('班の相談 #3','星がゴールに届かない。間隔を保って1個増やしましょう。');
     const patchStars = '<div class="diff"><del>− ★ ★ ★ ★ ★　5個</del><ins>＋ ★ ★ ★ ★ ★ ★　6個</ins>間隔　60（変更なし）</div>';
     function proposal(){
         if(step===0){
-            panel('仲間に変更を見せよう','提案をまとめて相談する場所がプルリクエスト（PR）だよ。手元の枝 stars でコミット B を作った。仲間にも見えるようにするには？',
+            panel('仲間に変更を見せよう','提案をまとめて相談する場所がプルリクエスト（PR）ですよ。手元の枝 stars でコミット B を作った。仲間にも見えるようにするには？',
                 goalStars()+sheet('手元　stars','B　星を1個増やした',true)+sheet('班の共有先　main','A　星は5個'),
                 stack(button('local','手元でもう一度保存する'),button('push','班の共有先に stars を送信する')));
-            on('local',()=>hint('保存だけでは仲間に届かないよ。作業用の枝を送ろう。'));
+            on('local',()=>hint('保存だけでは仲間に届きませんよ。作業用の枝を送りましょう。'));
             on('push',()=>go(1));
         } else if(step===1){
-            panel('どちらへ取り込む？','班の本編は main、試作は stars。本編に試作を提案しよう。矢印の先が受け取る側だよ。',
+            panel('どちらへ取り込む？','班の本編は main、試作は stars。本編に試作を提案しましょう。矢印の先が受け取る側ですよ。',
                 sheet('班の共有先','main　A　★★★★★<br>stars　B　★★★★★★',true)+'<h3 id="direction"></h3>',
                 `<label>変更を送る枝（head）<select id="head"><option>main</option><option>stars</option></select></label>
                 <label>受け取る枝（base）<select id="base"><option>stars</option><option>main</option></select></label>${button('compare','差分を確認',true)}`);
@@ -134,102 +134,102 @@
             $('head').onchange=$('base').onchange=direction;
             direction();
             on('compare',()=>{
-                if($('head').value===$('base').value)return hint('同じ枝同士だよ。別の枝を選ぼう。');
-                if($('head').value!=='stars')return hint('向きが逆だよ。受け取る本編を右側にしよう。');
+                if($('head').value===$('base').value)return hint('同じ枝同士ですよ。別の枝を選びましょう。');
+                if($('head').value!=='stars')return hint('向きが逆ですよ。受け取る本編を右側にしましょう。');
                 go(2);
             });
         } else if(step===2){
-            panel('PRの説明を組み立てよう','相談の番号と、実際に変えた内容、仲間が試せる手順を選んでね。',goalStars()+patchStars,
+            panel('PRの説明を組み立てよう','相談の番号と、実際に変えた内容、仲間が試せる手順を選んでくださいね。',goalStars()+patchStars,
                 `<label>題名<select id="subject"><option>修正しました</option><option>#3 ゴールまで届くよう星を6個に</option></select></label>
                 <label>変更点<select id="change"><option>間隔を広げた</option><option>個数だけを5から6に変えた</option></select></label>
                 <label>確認手順<select id="how"><option>見てください</option><option>Gキーで6個目がゴールに届くか確認</option></select></label>${button('draft','提案をプレビュー',true)}`);
             on('draft',()=>{
-                if(!$('subject').selectedIndex)return hint('どの相談に応えたのかな？ 番号と目的を入れよう。');
-                if(!$('change').selectedIndex)return hint('間隔は60のまま。差分を読み直そう。');
-                if(!$('how').selectedIndex)return hint('初めて見る人にもキーと期待する動きが伝わる手順を選ぼう。');
+                if(!$('subject').selectedIndex)return hint('どの相談に応えたのでしょうか？ 番号と目的を入れましょう。');
+                if(!$('change').selectedIndex)return hint('間隔は60のまま。差分を読み直しましょう。');
+                if(!$('how').selectedIndex)return hint('初めて見る人にもキーと期待する動きが伝わる手順を選びましょう。');
                 state.draft=['subject','change','how'].map(id=>$(id).value).join('\n');
                 go(3);
             });
         } else if(step===3){
-            panel('提案を作って相談しよう','この班では、取り込む前に別の人に見てもらうよ。',sheet('stars　B → main　A','変更の提案',true)+'<pre id="draft-text"></pre>',
+            panel('提案を作って相談しよう','この班では、取り込む前に別の人に見てもらいますよ。',sheet('stars　B → main　A','変更の提案',true)+'<pre id="draft-text"></pre>',
                 stack(button('skip','すぐに main に取り込む'),button('create-pr','PRを作成してレビューを依頼する')));
             $('draft-text').textContent=state.draft;
-            on('skip',()=>hint('提案と統合は別の操作。先に確認役を呼ぼう。'));
+            on('skip',()=>hint('提案と統合は別の操作。先に確認役を呼びましょう。'));
             on('create-pr',()=>go(4));
-        } else finish('提案を送れたね','PRを作った段階では本編は5個のまま。次は確認役の返事と検査を見よう。',sheet('模擬PR #4　確認待ち','stars　B → main　A<br>班の相談 #3',true)+patchStars);
+        } else finish('提案を送れましたね','PRを作った段階では本編は5個のまま。次は確認役の返事と検査を見ましょう。',sheet('模擬PR #4　確認待ち','stars　B → main　A<br>班の相談 #3',true)+patchStars);
     }
     function integrate(){
         const status=(version,test,review)=>sheet('模擬PR #4　stars → main','提案の版　'+version+'<br>自動検査　'+test+'<br>レビュー　'+review,true)+patchStars;
         if(step===0){
-            panel('取り込む前に検査を読もう','班のルールは「最新の版で検査に成功し、別の人の承認を得る」。星を増やす提案が届いたよ。',
+            panel('取り込む前に検査を読もう','班のルールは「最新の版で検査に成功し、別の人の承認を得る」。星を増やす提案が届きましたよ。',
                 status('B','失敗　ゴール判定が5個のまま','B を承認済み'),
                 stack(button('force','承認済みなので統合する'),button('fix','作者にゴール判定の修正を依頼')));
-            on('force',()=>hint('検査が失敗しているよ。星の数とゴール判定が合っていないね。'));
+            on('force',()=>hint('検査が失敗していますよ。星の数とゴール判定が合っていませんね。'));
             on('fix',()=>go(1));
         } else if(step===1){
-            panel('修正が届いたよ','作者がゴール判定を直して、新しい版 C を送ったよ。承認されたのはどの版かな？',
+            panel('修正が届きましたよ','作者がゴール判定を直して、新しい版 C を送りましたよ。承認されたのはどの版でしょうか？',
                 status('C','C で成功','B を承認済み')+sheet('追加の差分','ゴール判定　5個 → 6個'),
                 stack(button('old','前の承認で進める'),button('review','C を再生して再レビューを依頼')));
-            on('old',()=>hint('承認されたBの後に変更があるよ。最新のCも確認してもらおう。'));
+            on('old',()=>hint('承認されたBの後に変更がありますよ。最新のCも確認してもらいましょう。'));
             on('review',()=>go(2));
         } else if(step===2){
-            panel('最新の版を取り込もう','確認役もGキーで6個集めてゴールできたよ。班の本編に反映しよう。',
+            panel('最新の版を取り込もう','確認役もGキーで6個集めてゴールできましたよ。班の本編に反映しましょう。',
                 status('C','C で成功','C を承認済み')+sheet('本編 main　A','星もゴール判定も5個'),
                 stack(button('close-pr','取り込まずにPRを閉じる'),button('merge','確認した C を main に統合する')));
-            on('close-pr',()=>hint('閉じるだけでは本編に変更が入らないよ。'));
+            on('close-pr',()=>hint('閉じるだけでは本編に変更が入りませんよ。'));
             on('merge',()=>go(3));
         } else if(step===3){
-            panel('手元にも届いたかな？','班の main に統合版 M ができたよ。手元は main で未保存の変更はないよ。',
+            panel('手元にも届いたでしょうか？','班の main に統合版 M ができましたよ。手元は main で未保存の変更はありませんよ。',
                 sheet('共有先　main　M','★★★★★★　6個でゴール',true)+sheet('手元　main　'+(state.updated?'M':'A'),state.updated?'★★★★★★　6個でゴール':'★★★★★　5個でゴール'),
                 stack(button('pull','手元の main を更新する'),button('test','Gキーで試す')));
             on('pull',()=>{state.updated=true;render();});
-            on('test',()=>state.updated?go(4):hint('5個でゴールしたね。手元はまだAだよ。共有先から取り込もう。'));
-        } else finish('手元も本編とそろったね','検査と承認を同じ版で確認し、統合後に手元の main も更新したよ。',sheet('共有先も手元も M','★★★★★★　6個でゴール！',true));
+            on('test',()=>state.updated?go(4):hint('5個でゴールしましたね。手元はまだAですよ。共有先から取り込みましょう。'));
+        } else finish('手元も本編とそろいましたね','検査と承認を同じ版で確認し、統合後に手元の main も更新しましたよ。',sheet('共有先も手元も M','★★★★★★　6個でゴール！',true));
     }
 
     function safety() {
         if(step===0){
-            panel('誰に見える設定かな？','先生から「自分の班の中だけで点検してね」と言われたよ。架空の練習先と、共有を許可された作者情報を選ぼう。',
+            panel('誰に見える設定でしょうか？','先生から「自分の班の中だけで点検してね」と言われましたよ。架空の練習先と、共有を許可された作者情報を選びましょう。',
                 sheet('先生の指定','班の保管場所　team-sea/stars<br>班だけに共有可。一般公開は未承認。')+
                 sheet('共有してよい作者情報','プラ　practice@example.invalid',true),
                 `<label>送信先と権限<select id="repo"><option value="">選ぼう</option><option value="other">原作　original/stars（閲覧のみ）</option><option value="team">班　team-sea/stars（編集可）</option></select></label>
                 <label>公開範囲<select id="access"><option value="">選ぼう</option><option value="public">全員に公開</option><option value="team">許可した班員のみ</option></select></label>
                 <label>コミットの作者名とメール<select id="author"><option value="">選ぼう</option><option value="real">個人用の名前と連絡先</option><option value="dummy">プラ　practice@example.invalid</option></select></label>${button('check','設定を点検する',true)}`);
             on('check',()=>{
-                if($('repo').value!=='team')return hint('閲覧だけの原作には送れないよ。所有者と書き込み権限を確認しよう。');
-                if($('access').value!=='team')return hint('班だけに見せる許可だね。全員に見える設定は避けよう。');
-                if($('author').value!=='dummy')return hint('コミットには作者情報が残るよ。今回の練習用の名前とメールを選ぼう。');
+                if($('repo').value!=='team')return hint('閲覧だけの原作には送れませんよ。所有者と書き込み権限を確認しましょう。');
+                if($('access').value!=='team')return hint('班だけに見せる許可ですね。全員に見える設定は避けましょう。');
+                if($('author').value!=='dummy')return hint('コミットには作者情報が残りますよ。今回の練習用の名前とメールを選びましょう。');
                 go(1);
             });
         } else if(step===1){
-            panel('一覧から消えたら安全？','二つとも練習用のダミーだよ。.gitignore に両方の名前を追加して、Git がすでに追跡しているファイルを調べよう。',
+            panel('一覧から消えたら安全？','二つとも練習用のダミーですよ。.gitignore に両方の名前を追加して、Git がすでに追跡しているファイルを調べましょう。',
                 sheet('tracked-dummy.txt','以前の版 A に記録済み')+sheet('untracked-dummy.txt','まだ記録していない',true)+
                 (state.ignored?'<pre>.gitignore\ntracked-dummy.txt\nuntracked-dummy.txt</pre>':''),
                 !state.ignored?button('ignore','両方を .gitignore に追加',true):
-                !state.past?stack('<p>未追跡のファイルは候補から消えたよ。どのファイルが今も追跡されている？</p>',button('none','どちらも追跡されていない'),button('tracked','tracked-dummy.txt')):
+                !state.past?stack('<p>未追跡のファイルは候補から消えましたよ。どのファイルが今も追跡されている？</p>',button('none','どちらも追跡されていない'),button('tracked','tracked-dummy.txt')):
                 '<pre>版 A　tracked-dummy.txt\nDUMMY_NOT_A_SECRET</pre>'+stack(button('erase','最新版から消せば過去の版も安全'),button('stop','本物なら送信を止め、管理者に相談する')));
             if(!state.ignored)on('ignore',()=>{state.ignored=true;render();});
             else if(!state.past){
-                on('none',()=>hint('.gitignore はすでに追跡したファイルには効かないよ。版 A に入れたのはどちら？'));
+                on('none',()=>hint('.gitignore はすでに追跡したファイルには効きませんよ。版 A に入れたのはどちら？'));
                 on('tracked',()=>{state.past=true;render();});
             } else {
-                on('erase',()=>hint('過去の版 A から読めるよ。本物の鍵なら管理者に相談して失効・再発行などの対応をしよう。'));
+                on('erase',()=>hint('過去の版 A から読めますよ。本物の鍵なら管理者に相談して失効・再発行などの対応をしましょう。'));
                 on('stop',()=>go(2));
             }
         } else if(step===2){
-            panel('素材の条件を調べよう','今回は作者名を表示する条件で背景を借りたよ。練習用の説明と配布物を見比べて、足りないものを選ぼう。',
+            panel('素材の条件を調べよう','今回は作者名を表示する条件で背景を借りましたよ。練習用の説明と配布物を見比べて、足りないものを選びましょう。',
                 sheet('README　／　背景「星の海」','作者　モコ<br>配布するときは作品名と作者名を書くこと。')+
                 sheet('NOTICE　／　現在の表示','背景「星の海」',true),
                 stack(button('size','画像の大きさを追記'),button('credit','作者「モコ」を追記')));
-            on('size',()=>hint('作者名を載せる約束だよ。README をもう一度読もう。'));
+            on('size',()=>hint('作者名を載せる約束ですよ。README をもう一度読みましょう。'));
             on('credit',()=>go(3));
         } else if(step===3){
-            panel('一般公開の判断をしよう','作者名を加え、記録もダミーだと確認したよ。班の外に届ける前に何が必要かな？',
+            panel('一般公開の判断をしよう','作者名を加え、記録もダミーだと確認しましたよ。班の外に届ける前に何が必要でしょうか？',
                 sheet('点検済み','✓ 練習用の作者情報<br>✓ 履歴のダミーを確認<br>✓ 背景「星の海」作者　モコ',true)+sheet('許可された範囲','班員のみ'),
                 stack(button('publish','点検が済んだので一般公開'),button('hold','班外に見せる許可がないので見送る')));
-            on('publish',()=>hint('点検に合格しても一般公開の許可は別だよ。先生が決めた範囲を守ろう。'));
+            on('publish',()=>hint('点検に合格しても一般公開の許可は別ですよ。先生が決めた範囲を守りましょう。'));
             on('hold',()=>go(4));
-        } else finish('公開を見送れたね','保存した版の中身と、見せてよい範囲の両方を確かめられたね。',sheet('判断の記録','班外への公開は保留。理由は一般公開の許可がないため。',true));
+        } else finish('公開を見送れましたね','保存した版の中身と、見せてよい範囲の両方を確かめられましたね。',sheet('判断の記録','班外への公開は保留。理由は一般公開の許可がないため。',true));
     }
 
     const before='この箱は開けないでくださいね。', after='この玉手箱は、開けないでね。';
@@ -252,7 +252,7 @@
     const example={thought:promise,last:keep,closed:true};
     function show(label,version,done,details=''){
         const i=state.frame||0;
-        panel(label,'セリフを進めながら、背景・話している人・箱の様子がどこで変わるか見てね。',
+        panel(label,'セリフを進めながら、背景・話している人・箱の様子がどこで変わるか見てくださいね。',
             scene(i,version),`<h3>上演　${i+1} / 4</h3>${details}
             <div class="frames">${['頼み','返事','迷い','結末'].map((name,j)=>`<span${j===i?' class="now"':''}>${name}</span>`).join('')}</div>
             ${stack(button('forward',i===3?'結末を確認した':'次のセリフへ',true),i?button('previous','一つ前のセリフへ'):'')}`);
@@ -267,47 +267,47 @@
     }
     function tour(){
         if(step===0){
-            panel('どちらが改作する作品？','プラとモコの講座で操作を習い、練習用の紙芝居を作り替えるよ。最初に上演する作品を選ぼう。',
+            panel('どちらが改作する作品？','プラとモコの講座で操作を習い、練習用の紙芝居を作り替えますよ。最初に上演する作品を選びましょう。',
                 scene(0),stack(button('course','プラとモコのGit教室　講座用'),button('story','玉手箱の約束　開始版')));
-            on('course',()=>hint('それは操作を学ぶ講座だよ。乙姫と浦島が登場する練習作品を開こう。'));
+            on('course',()=>hint('それは操作を学ぶ講座ですよ。乙姫と浦島が登場する練習作品を開きましょう。'));
             on('story',()=>go(1));
         } else if(step===1 && !state.watched){
             show('開始版で約束を聞こう',{},()=>{state.watched=true;render();});
         } else if(step===1){
-            panel('最初の場面を記録しよう','今見たのは開始版だよ。最初の一言と、その後の浦島の行動を思い出してね。',
+            panel('最初の場面を記録しよう','今見たのは開始版ですよ。最初の一言と、その後の浦島の行動を思い出してくださいね。',
                 scene(3),stack(button('beach','浜辺で浦島が「開けないで」と頼んだ'),button('castle','竜宮城で乙姫が「開けないで」と頼んだ'),button('replay','開始版をもう一度上演')));
-            on('beach',()=>hint('浜辺は最後の場面だね。最初の場面を見直してみよう。'));
+            on('beach',()=>hint('浜辺は最後の場面ですね。最初の場面を見直してみましょう。'));
             on('castle',()=>go(2));
             on('replay',()=>{state.watched=false;render();});
         } else if(step===2){
-            show('完成見本で違いを探そう',example,()=>go(3),'<p>開始版では浜辺で箱を開けたね。今度はどうなるかな？</p>');
+            show('完成見本で違いを探そう',example,()=>go(3),'<p>開始版では浜辺で箱を開けましたね。今度はどうなるでしょうか？</p>');
         } else if(step===3){
-            panel('どこを変えると見本になる？','開始版と完成見本の最後の一言と絵を比べてみよう。どちらも約束の場面から始まったね。',
+            panel('どこを変えると見本になる？','開始版と完成見本の最後の一言と絵を比べてみましょう。どちらも約束の場面から始まりましたね。',
                 compare('開始版','完成見本'),stack(button('words','浜辺のセリフだけを変える'),button('both','浜辺のセリフと箱の衣装を変える'),button('again','見本をもう一度上演')));
-            on('words',()=>hint('言葉だけ変えると、持って帰ると言いながら箱を開けてしまうよ。'));
+            on('words',()=>hint('言葉だけ変えると、持って帰ると言いながら箱を開けてしまいますよ。'));
             on('both',()=>go(4));
             on('again',()=>go(2));
-        } else finish('二つの結末を見分けたね','竜宮城での約束は同じ。浜辺で箱を持ったままにするには、セリフと衣装を合わせるんだね。',compare('開始版','完成見本'));
+        } else finish('二つの結末を見分けましたね','竜宮城での約束は同じ。浜辺で箱を持ったままにするには、セリフと衣装を合わせるんですね。',compare('開始版','完成見本'));
     }
 
     const changed={intro:after};
     const tracks=(source,copy)=>sheet('元の作品　／　lines',source)+sheet('別の作業コピー　／　lines',copy,true);
     function lines(){
         if(step===0){
-            panel('乙姫の一言だけを変えよう','今は練習用の枝 lines。初めて聞く人にも箱の名前が伝わるように、見本と同じセリフにしてね。',
+            panel('乙姫の一言だけを変えよう','今は練習用の枝 lines。初めて聞く人にも箱の名前が伝わるように、見本と同じセリフにしてくださいね。',
                 scene(0)+sheet('変更の見本',after,true),
                 `<small>ステージ　／　組込台本　／　welcome</small>
                 <label>乙姫のセリフ<input type="text" id="line" maxlength="45" autocomplete="off" value="${before}"></label>
                 <p>浦島　${reply}</p>${stack(button('fill','見本を入力する'),button('save-line','保存して上演する',true))}`);
             on('fill',()=>{ $('line').value=after; $('line').focus(); });
             on('save-line',()=>{
-                if($('line').value.trim()!==after)return hint('玉手箱という名前と、読点や句点の位置も見本と比べてね。「見本を入力する」も使えるよ。');
+                if($('line').value.trim()!==after)return hint('玉手箱という名前と、読点や句点の位置も見本と比べてくださいね。「見本を入力する」も使えますよ。');
                 go(1);
             });
         } else if(step===1){
-            show('変更した作品を上演しよう',changed,()=>go(2),'<p>浦島の返事と、最後に煙が出るところは元のままかな？</p>');
+            show('変更した作品を上演しよう',changed,()=>go(2),'<p>浦島の返事と、最後に煙が出るところは元のままでしょうか？</p>');
         } else if(step===2 && !state.staged){
-            panel('一言しか変えていないのに？','保存すると台本の長さと、内容を確かめる値も自動で変わるよ。どの差分を作品の記録に残そう？',
+            panel('一言しか変えていないのに？','保存すると台本の長さと、内容を確かめる値も自動で変わりますよ。どの差分を作品の記録に残しましょうか？',
                 `<h3>project.source.json</h3><div class="diff"><del>− ${before}</del><ins>＋ ${after}</ins></div><p>浦島　${reply}（変更なし）</p>`,
                 `<fieldset><legend>記録に含めるもの</legend>
                 <label><input id="source" type="checkbox">乙姫のセリフ</label>
@@ -315,28 +315,28 @@
                 <label><input id="layout" type="checkbox">この端末の画面設定</label>
                 </fieldset>${button('stage-line','記録する内容を確認',true)}`);
             on('stage-line',()=>{
-                if($('layout').checked)return hint('画面設定は端末ごとの情報。作品に含めないよ。');
-                if(!$('source').checked || !$('meta').checked)return hint('セリフと自動更新された情報は同じ作品ファイルに入るよ。両方を選ぼう。');
+                if($('layout').checked)return hint('画面設定は端末ごとの情報。作品に含めませんよ。');
+                if(!$('source').checked || !$('meta').checked)return hint('セリフと自動更新された情報は同じ作品ファイルに入りますよ。両方を選びましょう。');
                 state.staged=true; render();
             });
         } else if(step===2){
-            panel('どうして変更したのかな？','後から読んで理由が分かる記録を選ぼう。記録した後で別の作業コピーを作るよ。',
+            panel('どうして変更したのでしょうか？','後から読んで理由が分かる記録を選びましょう。記録した後で別の作業コピーを作りますよ。',
                 sheet('lines　／　A からの変更',after)+sheet('記録するファイル','project.source.json',true),
                 stack(button('vague','コミット　「直した」'),button('commit','コミット　「箱の名前を初めて聞く人にも伝える」')));
-            on('vague',()=>hint('何のために変えたかを、後から読んで分かるようにしよう。'));
+            on('vague',()=>hint('何のために変えたかを、後から読んで分かるようにしましょう。'));
             on('commit',()=>go(3));
         } else if(step===3 && !state.restored){
-            panel('コピーでだけ元の一言に戻そう','変更を記録した B からコピーを作ったよ。元の作品を保護し、コピーに A の内容を戻した記録を残そう。',
+            panel('コピーでだけ元の一言に戻そう','変更を記録した B からコピーを作りましたよ。元の作品を保護し、コピーに A の内容を戻した記録を残しましょう。',
                 tracks('A → B　「この玉手箱は…」','A → B　「この玉手箱は…」'),
                 stack(button('restore-source','元の作品を A に戻す'),button('view','コピーで A を開いて見る'),button('restore','コピーの履歴で A を選び「この版に戻す…」',true)));
-            on('restore-source',()=>hint('元の B はそのまま残そう。今触るのは別のコピーだよ。'));
-            on('view',()=>hint('見るだけではコピーの履歴は増えないよ。内容を戻した記録を追加しよう。'));
+            on('restore-source',()=>hint('元の B はそのまま残しましょう。今触るのは別のコピーですよ。'));
+            on('view',()=>hint('見るだけではコピーの履歴は増えませんよ。内容を戻した記録を追加しましょう。'));
             on('restore',()=>{state.restored=true;render();});
         } else if(step===3){
-            panel('B の記録は残ったかな？','復元で新しい記録 R が増えたよ。元の作品とコピーで乙姫が何と言うか、両方を開いて確かめよう。',
+            panel('B の記録は残ったでしょうか？','復元で新しい記録 R が増えましたよ。元の作品とコピーで乙姫が何と言うか、両方を開いて確かめましょう。',
                 tracks('A → B','A → B → R')+(state.version ?
                     '<h3>'+(state.version==='source'?'元の作品　B':'復元したコピー　R')+'</h3>'+scene(0,state.version==='source'?changed:{}) :
-                    '<p>「元の作品 B を見る」か「コピーの復元版 R を見る」を選ぼう。</p>'),
+                    '<p>「元の作品 B を見る」か「コピーの復元版 R を見る」を選びましょう。</p>'),
                 stack(button('source-b','元の作品 B を見る'),button('copy-r','コピーの復元版 R を見る'),button('verify','元は「玉手箱」、コピーは「箱」と確認',true)));
             const inspect=which=>{
                 state.version=which;
@@ -350,23 +350,23 @@
                 $(id).setAttribute('aria-pressed',String(state.version===which));
             }
             on('verify',()=>{
-                if(!state.source || !state.copy)return hint('B と R を一つずつ選んで、吹き出しの違いを見てね。');
+                if(!state.source || !state.copy)return hint('B と R を一つずつ選んで、吹き出しの違いを見てくださいね。');
                 go(4);
             });
-        } else finish('元の作品を守って復元できたね','コピーの R の内容は A と同じ。B の変更と理由は両方の履歴に残っているよ。',tracks('A → B　「この玉手箱は…」','A → B → R　「この箱は…」'));
+        } else finish('元の作品を守って復元できましたね','コピーの R の内容は A と同じ。B の変更と理由は両方の履歴に残っていますよ。',tracks('A → B　「この玉手箱は…」','A → B → R　「この箱は…」'));
     }
 
     function ending(){
         const branches=`<div class="branches"><span>main　A</span><span>ending-keep　${step===3?'B':'A'}</span></div>`;
         const goal=sheet('班の Issue #1　／　浜辺','約束を思い出し、箱を開けずに持ち帰る。煙は出さない。',true);
         if(step===0){
-            panel('本編を残して試作しよう','開始版 A の main では箱を開けるよ。今の版を残し、別の結末を試すには？',
+            panel('本編を残して試作しよう','開始版 A の main では箱を開けますよ。今の版を残し、別の結末を試すには？',
                 scene(3)+goal, sheet('現在の枝　main','A　／　'+storyFixture.start.slice(0,7))+
                 stack(button('direct','main で結末を書き換える'),button('fork','A から ending-keep を作って切り替える')));
-            on('direct',()=>hint('本編をそのまま残すため、編集の前に試作用の枝を作ろう。'));
+            on('direct',()=>hint('本編をそのまま残すため、編集の前に試作用の枝を作りましょう。'));
             on('fork',()=>go(1));
         } else if(step===1 && !state.playing){
-            panel('セリフと衣装を合わせよう','作業先は ending-keep。候補を選ぶと最後の絵が変わるよ。浜辺の二言と衣装を決めて、通して上演しよう。',
+            panel('セリフと衣装を合わせよう','作業先は ending-keep。候補を選ぶと最後の絵が変わりますよ。浜辺の二言と衣装を決めて、通して上演しましょう。',
                 branches+'<div id="preview"></div>'+goal,
                 `<label>① 浜辺で迷う一言<select id="thought"><option>${opening}</option><option>${promise}</option></select></label>
                 <label>② 最後の衣装<select id="skin"><option>箱を開ける　Urashima-open-3</option><option>箱を持つ　Urashima-box-1</option></select></label>
@@ -391,16 +391,16 @@
             show('試作の演出を確かめよう',state.edit,()=>{
                 const edit=state.edit;
                 state.playing=false;
-                if(edit.thought!==promise)state.reason='浜辺で約束を思い出す一言を選ぼう。';
-                else if(!edit.closed)state.reason='箱を開けて煙が出ていたよ。閉じた箱を持つ衣装にしよう。';
-                else if(edit.last!==keep)state.reason='箱は閉じたね。持ち帰ることが伝わる最後の一言を選ぼう。';
+                if(edit.thought!==promise)state.reason='浜辺で約束を思い出す一言を選びましょう。';
+                else if(!edit.closed)state.reason='箱を開けて煙が出ていましたよ。閉じた箱を持つ衣装にしましょう。';
+                else if(edit.last!==keep)state.reason='箱は閉じましたね。持ち帰ることが伝わる最後の一言を選びましょう。';
                 else return go(2);
                 render();
             },goal);
         } else if(step===2){
-            panel('試作をどこに記録する？','Issue #1 の条件に合う上演を確認できたね。作業先と、どの相談に応えたかを記録に残そう。',
+            panel('試作をどこに記録する？','Issue #1 の条件に合う上演を確認できましたね。作業先と、どの相談に応えたかを記録に残しましょう。',
                 branches+scene(3,state.edit),goal+stack(button('switch','記録せず main に切り替える'),button('record','ending-keep に「#1 約束を守って持ち帰る」と記録する',true)));
-            on('switch',()=>hint('まだ試作がコミットされていないよ。切り替える前に変更を記録しよう。'));
+            on('switch',()=>hint('まだ試作がコミットされていませんよ。切り替える前に変更を記録しましょう。'));
             on('record',()=>go(3));
         } else if(step===3 && state.showing){
             const original=state.showing==='main';
@@ -410,7 +410,7 @@
                 render();
             });
         } else if(step===3){
-            panel('枝を切り替えて見比べよう','作り手が枝を切り替えてから上演するよ。試作の B と本編の A を両方確かめよう。',
+            panel('枝を切り替えて見比べよう','作り手が枝を切り替えてから上演しますよ。試作の B と本編の A を両方確かめましょう。',
                 branches+'<h3>現在の枝　'+(state.current==='main'?'main':'ending-keep')+'</h3>'+scene(3,state.current==='main'?{}:state.edit),
                 stack(button('play-branch','ending-keep を上演'+(state.trial?' ✓':'')),
                     button('play-main','main を上演'+(state.main?' ✓':'')),
@@ -419,10 +419,10 @@
                 on(id,()=>{state.current=state.showing=name;render();});
             }
             on('finish',()=>{
-                if(!state.main||!state.trial)return hint('二つの枝で、それぞれ最後まで上演してね。');
+                if(!state.main||!state.trial)return hint('二つの枝で、それぞれ最後まで上演してくださいね。');
                 go(4);
             });
-        } else finish('二つの結末が残ったね','本編と試作を制作者が切り替えられたね。観客が途中で選べるようにするには、台本に選択肢と行き先が必要だよ。',compare('main　A','ending-keep　B'));
+        } else finish('二つの結末が残りましたね','本編と試作を制作者が切り替えられましたね。観客が途中で選べるようにするには、台本に選択肢と行き先が必要ですよ。',compare('main　A','ending-keep　B'));
     }
 
     function enter(){

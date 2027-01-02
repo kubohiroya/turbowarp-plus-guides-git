@@ -196,11 +196,11 @@ strings:
     en: Try it without following the steps
   - ja: 最初に<1>操作結果を予想する6問</1>で、操作後の作品や枝を想像します。答えを選んで「予想して実行」を押し、操作前後を切り替えて星とグラフを見比べましょう。間違えた問題は「もう一度考える」でやり直せます。
     en: First, with <1>6 questions where you predict the result</1>, imagine the project and the branches after the step. Choose an answer and press "Predict and run", then switch between before and after, and compare the stars and the graph. You can try a question you got wrong again with "Think again".
-  - ja: <1>Git履歴の自由操作</1>で二つの枝の丸を選び、星の数と間隔を比べよう。片方の枝に変更を記録すると、もう一方の星も変わるかな？　予想してから枝を切り替えてみよう。
+  - ja: <1>Git履歴の自由操作</1>で二つの枝の丸を選び、星の数と間隔を比べましょう。片方の枝に変更を記録すると、もう一方の星も変わるでしょうか？　予想してから枝を切り替えてみましょう。
     en: In <1>trying Git history freely</1>, choose the circles of two branches, and compare the number of stars and the gap. When you record a change on one branch, do the stars on the other change, too? Predict, then switch branches.
   - ja: HEAD は作業中の枝を示します。統合ではその枝が変更を受け取ります。共通の版から同じ項目を異なる値に変えると競合します。復元すると、過去の内容を現在の枝に新しく記録します。実際の作品やリモートリポジトリに影響はありません。
     en: HEAD shows the branch you're working on. In a merge, that branch receives the changes. If the same item is changed to different values from a shared version, there's a conflict. When you restore, the earlier content is recorded anew on the current branch. Your real project and the remote repository aren't affected.
-  - ja: 星を9個に変更し、コミットしてみよう。「最初へ」で巻き戻し、「再生」で星が増える瞬間とグラフに記録が増える瞬間を確かめます。再生中は一時停止できます。バーで前の手順を選び、別の操作をすると、その先の手順は置き換わります。練習ごとに直近60手を残します。
+  - ja: 星を9個に変更し、コミットしてみましょう。「最初へ」で巻き戻し、「再生」で星が増える瞬間とグラフに記録が増える瞬間を確かめます。再生中は一時停止できます。バーで前の手順を選び、別の操作をすると、その先の手順は置き換わります。練習ごとに直近60手を残します。
     en: Change it to 9 stars and commit. Rewind with "To the start", and use "Play" to see the moment the stars increase and the moment a record is added to the graph. You can pause while it plays. If you choose an earlier step on the bar and do something else, the steps after it are replaced. Each practice keeps the latest 60 steps.
   - ja: 巻き戻しは練習の時間を戻す操作です。「この版の内容を復元」は履歴を残したまま新しい記録を加えます。<1>枝を間違えた</1>、<2>余計な変更</2>、<3>一部だけ復旧</3>で、何を残すか考えて直し、「結果を判定」を押しましょう。
     en: Rewinding turns back the time of the practice. "Restore the content of this version" keeps the history and adds a new record. In <1>Wrong branch</1>, <2>Extra change</2> and <3>Recover one part</3>, think about what to keep, fix it, and press "Check the result".
