@@ -11,7 +11,7 @@ import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {unzipSync} from 'fflate';
 import {terminalsFor} from './terminal-figures.mjs';
-import {describe,publish} from './attach-figure.mjs';
+import {describe,publish} from '@kubohiroya/turbowarp-plus-guides-template/src/attach-figure.mjs';
 import {localeArgument,wording} from './locale.mjs';
 // 英語版は、docs/en の練習用ZIPで同じ操作をする。
 const locale=localeArgument(process.argv),t=await wording(process.cwd(),locale,['fixtures','figures']),{zip,terminals}=terminalsFor(t,locale);

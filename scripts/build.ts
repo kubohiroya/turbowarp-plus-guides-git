@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MPL-2.0
-const {syncAppVersionLabels} = await import('./app-version-labels.ts');
+const {syncAppVersionLabels} = await import('@kubohiroya/turbowarp-plus-guides-template/src/app-version-labels.mjs');
 await syncAppVersionLabels();
 await import('./build-practice-starter.ts');
 const {buildTalkLessons} = await import('./build-talk-lessons.ts');
